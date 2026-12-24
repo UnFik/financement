@@ -13,7 +13,7 @@ The Tech Lead Manager does sections 1 to 7. One developer does section 8. Sectio
 
 ## 3. Texts (Tech Lead Manager: `src/i18n`)
 
-- [ ] 3.1 Add the typed function `t`, the Indonesian texts and the names of days and months. Test: a variable goes into the text, a date has the form of the design, and the type check rejects an unknown key
+- [x] 3.1 Add the typed function `t`, the Indonesian texts and the names of days and months. Test: a variable goes into the text, a date has the form of the design, and the type check rejects an unknown key
 
 ## 4. Domain (Tech Lead Manager: `src/domain`)
 
