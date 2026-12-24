@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native';
-import { gap, inset, margin, touchTarget, useTheme } from '@/theme';
+import { gap, inset, margin, radius, touchTarget, useTheme } from '@/theme';
 import { AppText } from './AppText';
-import { Icon, type IconName } from './Icon';
+import type { IconName } from './Icon';
 import { IconTile, type IconTone } from './IconTile';
 import { ListRow } from './ListRow';
 import { Sheet } from './Sheet';
@@ -12,6 +12,7 @@ export interface Choice<Value extends string> {
   detail?: string;
   icon?: IconName;
   tone?: IconTone;
+  disabledReason?: string;
 }
 
 interface ChoiceSheetProps<Value extends string> {
@@ -69,7 +70,11 @@ export function ChoiceSheet<Value extends string>({
           />
         ))}
       </View>
-      {action && <ListRow {...action} hasArrow />}
+      {action && (
+        <View style={styles.action}>
+          <ListRow {...action} hasArrow />
+        </View>
+      )}
     </Sheet>
   );
 }
@@ -82,35 +87,40 @@ interface ChoiceRowProps {
 
 function ChoiceRow({ choice, isSelected, onPress }: ChoiceRowProps) {
   const { colors } = useTheme();
-  const { title, detail, icon, tone } = choice;
+  const { title, detail, icon, tone, disabledReason } = choice;
+  const isDisabled = Boolean(disabledReason);
+  const details = [detail, disabledReason].filter(Boolean);
   return (
     <Pressable
       accessibilityRole="radio"
-      accessibilityLabel={[title, detail].filter(Boolean).join(', ')}
+      accessibilityLabel={[title, ...details].join(', ')}
       aria-selected={isSelected}
       aria-checked={isSelected}
+      aria-disabled={isDisabled}
+      disabled={isDisabled}
       onPress={onPress}
-      style={({ pressed }) => [styles.row, pressed && { backgroundColor: colors.tint }]}
+      style={({ pressed }) => [
+        styles.row,
+        (pressed || isSelected) && { backgroundColor: colors.tint },
+        isSelected && { borderColor: colors.focus },
+      ]}
     >
       {icon && <IconTile name={icon} tone={tone} />}
       <View style={styles.names}>
-        <AppText variant="bodyLead">{title}</AppText>
-        {detail && (
-          <AppText variant="detailCaption" color="muted">
-            {detail}
+        <AppText variant="bodyLead" color={isDisabled ? 'muted' : 'ink'}>
+          {title}
+        </AppText>
+        {details.map((text) => (
+          <AppText key={text} variant="detailCaption" color="muted">
+            {text}
           </AppText>
-        )}
+        ))}
       </View>
-      <View
-        style={[
-          styles.mark,
-          isSelected
-            ? { backgroundColor: colors.primary, borderColor: colors.primary }
-            : { borderColor: colors.border },
-        ]}
-      >
-        {isSelected && <Icon name="check" size={14} color="onPrimary" />}
-      </View>
+      {!isDisabled && (
+        <View style={[styles.mark, { borderColor: colors[isSelected ? 'focus' : 'border'] }]}>
+          {isSelected && <View style={[styles.dot, { backgroundColor: colors.focus }]} />}
+        </View>
+      )}
     </Pressable>
   );
 }
@@ -123,9 +133,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: gap.stack,
-    paddingHorizontal: margin.row,
-    paddingVertical: gap.stack,
+    borderColor: 'transparent',
+    borderRadius: radius.card,
+    borderWidth: 2,
+    marginHorizontal: margin.card,
+    padding: gap.stack,
   },
+  action: { paddingHorizontal: gap.inline },
   names: { flex: 1 },
   mark: {
     width: 24,
@@ -135,4 +149,5 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 2,
   },
+  dot: { width: 12, height: 12, borderRadius: 6 },
 });

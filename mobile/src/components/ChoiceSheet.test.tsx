@@ -32,6 +32,33 @@ describe('ChoiceSheet', () => {
     expect(screen.getAllByRole('radio', { selected: true })).toHaveLength(1);
   });
 
+  it('AKSES-1: shows a row that is not possible, with its reason, and does not select it', async () => {
+    await render(
+      <ChoiceSheet
+        isOpen
+        title="Transfer ke"
+        closeLabel="Tutup"
+        choices={[
+          {
+            value: 'main',
+            title: 'Rekening Utama',
+            detail: 'Bank',
+            disabledReason: 'Sudah dipakai di Dari',
+          },
+          { value: 'cash', title: 'Tunai' },
+        ]}
+        onSelect={onSelect}
+        onClose={onClose}
+      />,
+    );
+    const row = screen.getByRole('radio', { name: 'Rekening Utama, Bank, Sudah dipakai di Dari' });
+    expect(row).toBeDisabled();
+    expect(screen.getByText('Sudah dipakai di Dari')).toBeOnTheScreen();
+    await fireEvent.press(row);
+    expect(onSelect).not.toHaveBeenCalled();
+    expect(screen.getByRole('radio', { name: 'Tunai' })).toBeEnabled();
+  });
+
   it('gives the value of the row that the user taps', async () => {
     await render(sheet());
     await fireEvent.press(screen.getByRole('radio', { name: 'Makan & Minum, Kategori' }));
