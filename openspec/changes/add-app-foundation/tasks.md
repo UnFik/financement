@@ -9,7 +9,7 @@ The Tech Lead Manager does sections 1 to 7. One developer does section 8. Sectio
 
 ## 2. Theme (Tech Lead Manager: `src/theme`)
 
-- [ ] 2.1 Add the colours for light and dark, the sizes, the font files, the text styles and `useTheme`. Test: the text colours have the contrast of AKSES-2, and each text style has a font that the app loads
+- [x] 2.1 Add the colours for light and dark, the sizes, the font files, the text styles and `useTheme`. Test: the text colours have the contrast of AKSES-2, and each text style has a font that the app loads
 
 ## 3. Texts (Tech Lead Manager: `src/i18n`)
 

@@ -14,6 +14,7 @@
     "check": "npm run typecheck && npm run lint && npm run test"
   },
   "dependencies": {
+    "@expo-google-fonts/manrope": "^0.4.3",
     "@react-native-community/datetimepicker": "9.2.1",
     "@tanstack/react-query": "^5.108.9",
     "expo": "~58.1.5",
