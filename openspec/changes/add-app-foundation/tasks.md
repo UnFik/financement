@@ -55,7 +55,7 @@ The numbers are the screens in the prototype and in the design file. Each part h
 - [x] 8.10 `EmptyState`: a picture, a title, one explanation and one next step. Screens 7845, 5737, 5719, 5773, 5809 and 6025. Test: the next step is a button (UMUM-3)
 - [x] 8.11 `Notice`: a message, an error or a success on the page. Screens 7891, 3003 and 3034. Test: the screen reader reads a new notice
 - [x] 8.12 `Keypad`: the digits, 000 and delete, with the amount above. Screen 2863. Test: a digit after the limit changes nothing, and a large amount stays on one line
-- [ ] 8.13 `BottomMenu`: Beranda, Anggaran, Catat, Tagihan and Laporan. Screens 2276 and 7845. Test: the current page has the state "selected"
+- [x] 8.13 `BottomMenu`: Beranda, Anggaran, Catat, Tagihan and Laporan. Screens 2276 and 7845. Test: the current page has the state "selected"
 
 ## 9. Phone tests (a person with a phone)
 
