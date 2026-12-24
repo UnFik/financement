@@ -1,4 +1,12 @@
 export const recordEntry = {
+  categoryExpense: 'Kategori',
+  categoryExpenseText: 'Dipakai untuk anggaran dan laporan.',
+  categoryExpenseTitle: 'Pilih kategori',
+  categoryIncome: 'Kategori pemasukan',
+  categoryIncomeText: 'Dipakai untuk laporan pemasukan.',
+  categoryIncomeTitle: 'Kategori pemasukan',
+  categorySplit: 'Bagi ke beberapa kategori',
+  categorySplitText: 'Untuk satu belanja campuran',
   dateNextMonth: 'Bulan berikutnya',
   datePreviousMonth: 'Bulan sebelumnya',
   dateSelected: 'dipilih',

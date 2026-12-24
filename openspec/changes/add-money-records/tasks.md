@@ -74,7 +74,7 @@ The foundation tests the rules for currencies, decimals, the rupiah format and r
 
 - [x] 3.1 `DatePicker` (no data). Screens 43175 to 44375. Test: a selection gives a local date, a day after the current day cannot be selected, and the current day and the selected day have different names for the screen reader (TGL-1)
 - [ ] 3.2 `WalletPicker` (no data). Screens 40824, 41118, 41526, 41799 and 41891. Test: the rows show the type, the name and the balance, a credit card shows "Terutang", the selected wallet has a mark (AKSES-1), and the wallet of the other side of a transfer shows "Sudah dipakai di Dari" and cannot be selected
-- [ ] 3.3 `CategoryPanel` (no data). Screens 24663 and 30043. Test: a selection gives one category, a close gives no change, and only an expense has "Bagi ke beberapa kategori" (CAT-13)
+- [x] 3.3 `CategoryPanel` (no data). Screens 24663 and 30043. Test: a selection gives one category, a close gives no change, and only an expense has "Bagi ke beberapa kategori" (CAT-13)
 - [ ] 3.4 `TransferFee` (no data). Screens 45187 to 45463. Test: an empty fee is "Tidak ada", Rp 2.500 shows "Total berkurang Rp 52.500", and "Hapus biaya" gives "Tidak ada" again (CAT-4)
 - [ ] 3.5 `SplitEditor` (no data). Screens 3034, 3059 and 45778 to 46196. Test: the texts for Rp 10.000 left, complete and "Lebih Rp 10.000 dari belanja" (R-4.2), a category of a different part cannot be selected, one category is refused (text in work), and the bar has text (AKSES-7)
 - [ ] 3.6 Add the state of the form. Test: a change of the type keeps amount, name and date, clears the category and removes the parts (CAT-12), and a favorite changes only the name (R-3.1)
