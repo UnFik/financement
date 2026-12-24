@@ -83,7 +83,8 @@ function ChipFrame({
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
-      accessibilityState={{ selected: isSelected, disabled: isDisabled }}
+      aria-selected={isSelected}
+      aria-disabled={isDisabled}
       disabled={isDisabled}
       onPress={onPress}
       style={({ pressed }) => [

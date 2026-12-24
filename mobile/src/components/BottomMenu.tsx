@@ -68,7 +68,7 @@ function MenuTab({ page, label, isCurrent, badge, onPress }: MenuTabProps) {
     <Pressable
       accessibilityRole="tab"
       accessibilityLabel={[label, shownBadge?.label].filter(Boolean).join(', ')}
-      accessibilityState={{ selected: isCurrent }}
+      aria-selected={isCurrent}
       onPress={onPress}
       style={({ pressed }) => [styles.tab, pressed && { backgroundColor: colors.tint }]}
     >

@@ -87,7 +87,8 @@ function ChoiceRow({ choice, isSelected, onPress }: ChoiceRowProps) {
     <Pressable
       accessibilityRole="radio"
       accessibilityLabel={[title, detail].filter(Boolean).join(', ')}
-      accessibilityState={{ selected: isSelected, checked: isSelected }}
+      aria-selected={isSelected}
+      aria-checked={isSelected}
       onPress={onPress}
       style={({ pressed }) => [styles.row, pressed && { backgroundColor: colors.tint }]}
     >
