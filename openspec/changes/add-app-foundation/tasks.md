@@ -51,7 +51,7 @@ The numbers are the screens in the prototype and in the design file. Each part h
 - [x] 8.6 `ChoiceSheet`: a list from the bottom with one selected value. Screen 24663. Test: the selected row has the state "selected", and the phone back button closes the sheet
 - [x] 8.7 `ConfirmSheet`: a question, an effect and two buttons. Screens 3298 and 3533. Test: a tap outside changes nothing
 - [x] 8.8 `TextField`: a label, a value, a help text and an error. Screens 2249, 3406, 3113 and 12325. Test: an error names the field and keeps the value (CAT-2)
-- [ ] 8.9 `Chip`: one choice in a row of choices. Screens 2863, 3208 and 2249. Test: the touch height is 48, and the state is not only a colour (AKSES-1)
+- [x] 8.9 `Chip`: one choice in a row of choices. Screens 2863, 3208 and 2249. Test: the touch height is 48, and the state is not only a colour (AKSES-1)
 - [ ] 8.10 `EmptyState`: a picture, a title, one explanation and one next step. Screens 7845, 5737, 5719, 5773, 5809 and 6025. Test: the next step is a button (UMUM-3)
 - [ ] 8.11 `Notice`: a message, an error or a success on the page. Screens 7891, 3003 and 3034. Test: the screen reader reads a new notice
 - [ ] 8.12 `Keypad`: the digits, 000 and delete, with the amount above. Screen 2863. Test: a digit after the limit changes nothing, and a large amount stays on one line
