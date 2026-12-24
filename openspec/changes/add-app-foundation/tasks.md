@@ -37,7 +37,7 @@ The Tech Lead Manager does sections 1 to 7. One developer does section 8. Sectio
 
 - [x] 7.1 Add `AppText`. Test: the text has the font and the colour of its style
 - [x] 7.2 Add the query client, the data provider and the start of the app. Test: a write marks all queries as old (CAT-5), and the start shows the correct message for each error code
-- [ ] 7.3 Add the root layout and one temporary screen. Test: the route shows an amount, a date and the version of the database
+- [x] 7.3 Add the root layout and one temporary screen. Test: the route shows an amount, a date and the version of the database
 
 ## 8. Shared parts (one developer: `src/components`)
 
