@@ -100,3 +100,46 @@ export async function insertRecord(
   const after = { ...toHistoryValue({ row, parts }), ...moreHistory };
   await saveHistory(sql, context, { entity: 'record', id: row.id, before: null, after });
 }
+
+export async function updateRecord(
+  sql: Sql,
+  context: Pick<DataContext, 'now'>,
+  before: SavedRecord,
+  values: Partial<RecordRow>,
+  parts: readonly PartRow[] = before.parts,
+): Promise<void> {
+  const { id } = before.row;
+  const hasNewParts = JSON.stringify(parts) !== JSON.stringify(before.parts);
+  const isSame = JSON.stringify({ ...before.row, ...values }) === JSON.stringify(before.row);
+  if (isSame && !hasNewParts) return;
+  const row = { ...before.row, ...values, updated_at: context.now() };
+  const names = Object.keys(values).concat('updated_at') as (keyof RecordRow)[];
+  await sql.run(
+    `UPDATE records SET ${names.map((name) => `${name} = ?`).join(', ')} WHERE id = ?`,
+    [...names.map((name) => row[name]), id],
+  );
+  if (hasNewParts) {
+    await sql.run('DELETE FROM record_parts WHERE record_id = ?', [id]);
+    await insertParts(sql, id, parts);
+  }
+  await saveHistory(sql, context, {
+    entity: 'record',
+    id,
+    before: toHistoryValue(before),
+    after: toHistoryValue({ row, parts }),
+  });
+}
+
+export async function removeFee(
+  sql: Sql,
+  context: Pick<DataContext, 'now'>,
+  fee: SavedRecord,
+): Promise<void> {
+  await sql.run('DELETE FROM records WHERE id = ?', [fee.row.id]);
+  await saveHistory(sql, context, {
+    entity: 'record',
+    id: fee.row.id,
+    before: toHistoryValue(fee),
+    after: null,
+  });
+}
