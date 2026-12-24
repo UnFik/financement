@@ -17,11 +17,12 @@ CREATE TABLE categories (
   type TEXT NOT NULL CHECK (type IN ('expense', 'income')),
   built_in_key TEXT,
   name TEXT CHECK (trim(name) <> ''),
+  icon TEXT CHECK (trim(icon) <> ''),
   position INTEGER NOT NULL,
   created_at INTEGER NOT NULL,
   updated_at INTEGER NOT NULL,
   archived_at INTEGER,
-  CHECK (built_in_key IS NOT NULL OR name IS NOT NULL),
+  CHECK (built_in_key IS NOT NULL OR (name IS NOT NULL AND icon IS NOT NULL)),
   UNIQUE (id, type),
   UNIQUE (type, built_in_key)
 ) STRICT;
@@ -81,10 +82,11 @@ CREATE TABLE favorites (
   record_type TEXT NOT NULL CHECK (record_type IN ('expense', 'income', 'transfer')),
   name TEXT NOT NULL CHECK (trim(name) <> ''),
   created_at INTEGER NOT NULL,
-  updated_at INTEGER NOT NULL
+  updated_at INTEGER NOT NULL,
+  last_used_at INTEGER NOT NULL
 ) STRICT;
 
-CREATE INDEX favorites_by_type ON favorites (record_type);
+CREATE INDEX favorites_by_type ON favorites (record_type, last_used_at);
 
 CREATE TABLE settings (
   key TEXT PRIMARY KEY NOT NULL,

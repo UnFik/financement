@@ -153,6 +153,8 @@ describe('first tables', () => {
     await driver.run("UPDATE categories SET name = 'Jajan' WHERE id = 'food'");
     const category = { id: 'new', type: 'expense', position: 9, ...times };
     await expect(insert('categories', category)).rejects.toThrow('CHECK');
+    await expect(insert('categories', { ...category, name: 'Olahraga' })).rejects.toThrow('CHECK');
+    await insert('categories', { ...category, id: 'sport', name: 'Olahraga', icon: 'sport' });
     await expect(insert('categories', { ...category, built_in_key: 'food' })).rejects.toThrow(
       'UNIQUE',
     );
@@ -189,7 +191,10 @@ describe('first tables', () => {
       'records_in_trash',
       'SELECT * FROM records WHERE deleted_at IS NOT NULL ORDER BY deleted_date DESC',
     ],
-    ['favorites_by_type', "SELECT * FROM favorites WHERE record_type = 'income'"],
+    [
+      'favorites_by_type',
+      "SELECT * FROM favorites WHERE record_type = 'income' ORDER BY last_used_at DESC",
+    ],
     [
       'change_log_by_entity',
       "SELECT * FROM change_log WHERE entity = 'record' AND entity_id = 'a'",
