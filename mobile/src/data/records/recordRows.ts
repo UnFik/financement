@@ -1,5 +1,6 @@
 import type { DataContext } from '@/data/context';
 import type { Sql, SqlValue } from '@/data/database/types';
+import { removeDataWarning } from '@/data/settings/introduction';
 import type { RecordType } from '@/data/types';
 import type { LocalDate } from '@/domain/localDate';
 import type { CurrencyCode } from '@/domain/money';
@@ -90,6 +91,7 @@ export async function insertRecord(
     Object.values(row) as SqlValue[],
   );
   await insertParts(sql, row.id, parts);
+  await removeDataWarning(sql);
   const after = { ...toHistoryValue({ row, parts }), ...moreHistory };
   await saveHistory(sql, context, { entity: 'record', id: row.id, before: null, after });
 }
