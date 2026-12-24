@@ -41,6 +41,8 @@ The order is: read `PRAGMA cipher_version`, set the key, read `PRAGMA cipher_sta
 
 - The key is 32 random bytes from `expo-crypto`. The app saves the key before it uses the key. A crash between the two steps loses nothing.
 - When the key does not open the file, the app stops with the code `database_unreadable`. It does not make a new file and it deletes nothing.
+- When the file has data and the key store has no key, the app gives the same code. It does not make a new key.
+- After the user confirms "Mulai baru" (owner decision 62), the app makes a new file with the next number and its own key. It saves the number after the new file opens. The old file and the old key stay.
 - A production build without SQLCipher stops with the code `encryption_missing`.
 - A development build without SQLCipher opens the file and the app shows a notice.
 
@@ -75,6 +77,6 @@ The rule `import/no-restricted-paths` can check folders, but it needs one entry 
 ## Risks / Trade-offs
 
 - [The lock makes reads wait for a write] → A write on the phone takes a few milliseconds. The tests show the order.
-- [The key is lost after a restore to a different phone] → The app shows a message and keeps the file. The owner decides the next step (see the open questions in the proposal).
+- [The key is lost after a restore to a different phone] → The app keeps the file and offers "Coba lagi" and "Mulai baru" (owner decision 62).
 - [The tests do not use `expo-sqlite`] → The driver is a small file without logic. A phone test checks it together with the encryption.
 - [The first migration can change while the specs of stage 1 change] → No release has it. After the first tag, only a new migration can change a table.

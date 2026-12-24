@@ -47,7 +47,12 @@ None.
 | App lock with a PIN or a fingerprint (AMAN-3) | Stage 10, or before it in a change of its own |
 | The app icon, the product name and the package name | Before the first build for a phone. The template icon stays until then |
 
+## Owner decisions for this change
+
+| Decision | Result |
+|---|---|
+| 62 | When the app cannot open the data, it offers "Coba lagi" and "Mulai baru". "Mulai baru" asks first and starts with an empty file. The app keeps the old file |
+
 ## Open questions for the owner
 
-1. What does the app offer when it cannot open the data on the phone? This occurs when the key is lost, for example after a restore to a different phone. In this change the app shows a message, and it deletes nothing.
-2. What is the name of the product? The first table of the PRD shows it as open. The configuration has the work name "Personal Finance" and no package name. A package name is necessary before the first build for a phone.
+1. What is the name of the product? The first table of the PRD shows it as open. The configuration has the work name "Personal Finance" and no package name. A package name is necessary before the first build for a phone.

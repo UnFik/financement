@@ -1,0 +1,73 @@
+import { useFonts } from 'expo-font';
+import { hideAsync, preventAutoHideAsync } from 'expo-splash-screen';
+import { useEffect, useState } from 'react';
+import { openData, startNewData, type OpenedData } from '@/data/openData';
+import { DomainError, type DomainErrorCode } from '@/domain/errors';
+import { fontFiles } from '@/theme';
+
+export type AppStart =
+  | { status: 'loading' }
+  | { status: 'ready'; data: OpenedData }
+  | {
+      status: 'failed';
+      code: DomainErrorCode | 'unknown';
+      isBusy: boolean;
+      retry: () => Promise<void>;
+      startNew: () => Promise<void>;
+    };
+
+type Result =
+  | { status: 'loading' }
+  | { status: 'ready'; data: OpenedData }
+  | { status: 'failed'; code: DomainErrorCode | 'unknown' };
+
+preventAutoHideAsync().catch(() => undefined);
+
+async function resultOf(open: () => Promise<OpenedData>): Promise<Result> {
+  try {
+    return { status: 'ready', data: await open() };
+  } catch (error) {
+    return { status: 'failed', code: error instanceof DomainError ? error.code : 'unknown' };
+  }
+}
+
+export function useAppStart(): AppStart {
+  const [areFontsLoaded, fontError] = useFonts(fontFiles);
+  const [result, setResult] = useState<Result>({ status: 'loading' });
+  const [isBusy, setIsBusy] = useState(false);
+  const areFontsReady = areFontsLoaded || fontError !== null;
+  const isLoading = result.status === 'loading' || !areFontsReady;
+
+  useEffect(() => {
+    let isMounted = true;
+    const start = async () => {
+      const opened = await resultOf(openData);
+      if (isMounted) setResult(opened);
+      else if (opened.status === 'ready') await opened.data.context.database.close();
+    };
+    void start();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isLoading) hideAsync().catch(() => undefined);
+  }, [isLoading]);
+
+  const openAgain = async (open: () => Promise<OpenedData>) => {
+    if (isBusy) return;
+    setIsBusy(true);
+    setResult(await resultOf(open));
+    setIsBusy(false);
+  };
+
+  if (result.status === 'loading' || !areFontsReady) return { status: 'loading' };
+  if (result.status === 'ready') return result;
+  return {
+    ...result,
+    isBusy,
+    retry: () => openAgain(openData),
+    startNew: () => openAgain(startNewData),
+  };
+}
