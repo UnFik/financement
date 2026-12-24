@@ -19,7 +19,7 @@ The Tech Lead Manager does sections 1 to 7. One developer does section 8. Sectio
 
 - [x] 4.1 Add `DomainError` and money. Test: the examples of UANG-1 to UANG-6, the limits and the input of the keypad (CAT-2)
 - [x] 4.2 Add the local date. Test: leap years, month ends and the date of the phone at 00.30 (TGL-1)
-- [ ] 4.3 Add the period with a start day. Test: the example of R-2.1, start day 31, and no missing or double day in ten years (TGL-5)
+- [x] 4.3 Add the period with a start day. Test: the example of R-2.1, start day 31, and no missing or double day in ten years (TGL-5)
 
 ## 5. Data (Tech Lead Manager: `src/data/database`, `src/data/migrations`)
 
