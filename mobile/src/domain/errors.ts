@@ -6,11 +6,14 @@ export type DomainErrorCode =
   | 'database_unreadable'
   | 'date_invalid'
   | 'encryption_missing'
+  | 'input_invalid'
   | 'key_store_unavailable'
   | 'migration_failed'
   | 'start_day_invalid'
   | 'time_zone_invalid'
-  | 'transaction_ended';
+  | 'transaction_ended'
+  | 'wallet_archived'
+  | 'wallet_not_found';
 
 export class DomainError extends Error {
   readonly code: DomainErrorCode;
