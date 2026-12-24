@@ -1,0 +1,60 @@
+import type { DataContext } from '@/data/context';
+import type { Category } from '@/data/types';
+import { DomainError } from '@/domain/errors';
+import { builtInCategories } from './builtInCategories';
+import { insertCategory, readCategories, readCategoryRow, updateCategory } from './categoryRows';
+
+export interface CategoryLists {
+  readonly expense: readonly Category[];
+  readonly income: readonly Category[];
+  readonly archived: readonly Category[];
+}
+
+export function addBuiltInCategories(context: DataContext): Promise<void> {
+  return context.database.write(async (sql) => {
+    const rows = await sql.all<{ id: string }>(
+      "SELECT type || ' ' || built_in_key AS id FROM categories WHERE built_in_key IS NOT NULL",
+    );
+    const existing = new Set(rows.map(({ id }) => id));
+    for (const { type, key } of builtInCategories) {
+      if (existing.has(`${type} ${key}`)) continue;
+      await insertCategory(sql, context, {
+        id: context.newId(),
+        type,
+        built_in_key: key,
+        name: null,
+        icon: null,
+      });
+    }
+  });
+}
+
+export async function listCategories({ database }: DataContext): Promise<CategoryLists> {
+  const categories = await readCategories(database);
+  const active = categories.filter(({ isArchived }) => !isArchived);
+  return {
+    expense: active.filter(({ type }) => type === 'expense'),
+    income: active.filter(({ type }) => type === 'income'),
+    archived: categories.filter(({ isArchived }) => isArchived),
+  };
+}
+
+export function archiveCategory(context: DataContext, id: string): Promise<void> {
+  return context.database.write(async (sql) => {
+    const row = await readCategoryRow(sql, id);
+    if (row.archived_at !== null) return;
+    const others = await readCategories(sql, 'archived_at IS NULL AND type = ? AND id <> ?', [
+      row.type,
+      id,
+    ]);
+    if (others.length === 0) throw new DomainError('last_active_category');
+    await updateCategory(sql, context, row, { archived_at: context.now() });
+  });
+}
+
+export function activateCategory(context: DataContext, id: string): Promise<void> {
+  return context.database.write(async (sql) => {
+    const row = await readCategoryRow(sql, id);
+    if (row.archived_at !== null) await updateCategory(sql, context, row, { archived_at: null });
+  });
+}

@@ -1,6 +1,7 @@
 export type DomainErrorCode =
   | 'amount_invalid'
   | 'amount_out_of_range'
+  | 'category_not_found'
   | 'currency_mismatch'
   | 'database_newer'
   | 'database_unreadable'
@@ -8,6 +9,7 @@ export type DomainErrorCode =
   | 'encryption_missing'
   | 'input_invalid'
   | 'key_store_unavailable'
+  | 'last_active_category'
   | 'migration_failed'
   | 'start_day_invalid'
   | 'time_zone_invalid'
