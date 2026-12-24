@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { AppText } from '@/components/AppText';
+import { TestNotice } from '@/components/TestNotice';
 import { todayOf } from '@/data/context';
 import { readVersion } from '@/data/migrations/runMigrations';
 import { partsOf } from '@/domain/localDate';
@@ -28,6 +29,7 @@ export function FoundationScreen() {
         </AppText>
         <AppText variant="amountTotal">{formatMoney(sampleAmount)}</AppText>
         <AppText>{formatDate(partsOf(todayOf(context)), 'weekdayYear')}</AppText>
+        <TestNotice />
         {version !== undefined && (
           <AppText color="muted">{t('foundation.version', { version })}</AppText>
         )}

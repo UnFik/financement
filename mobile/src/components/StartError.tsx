@@ -6,6 +6,7 @@ import { t } from '@/i18n';
 import { gap, inset, useTheme } from '@/theme';
 import { AppText } from './AppText';
 import { Button } from './Button';
+import { ConfirmSheet } from './ConfirmSheet';
 
 type FailedStart = Extract<AppStart, { status: 'failed' }>;
 
@@ -23,9 +24,7 @@ const messageOf = (code: FailedStart['code']) =>
 export function StartError({ code, isBusy, retry, startNew }: FailedStart) {
   const { colors } = useTheme();
   const [isAsking, setIsAsking] = useState(false);
-  const message = isAsking
-    ? ({ title: 'start.confirmTitle', text: 'start.confirmText' } as const)
-    : messageOf(code);
+  const message = messageOf(code);
 
   return (
     <SafeAreaView style={[styles.page, { backgroundColor: colors.canvas }]}>
@@ -36,30 +35,28 @@ export function StartError({ code, isBusy, retry, startNew }: FailedStart) {
         <AppText color="muted" accessibilityLiveRegion="polite">
           {t(message.text)}
         </AppText>
-        {isAsking ? (
-          <>
-            <Button label={t('start.confirm')} isBusy={isBusy} onPress={startNew} />
-            <Button
-              variant="second"
-              label={t('common.cancel')}
-              isDisabled={isBusy}
-              onPress={() => setIsAsking(false)}
-            />
-          </>
-        ) : (
-          <>
-            <Button label={t('start.retry')} isBusy={isBusy} onPress={retry} />
-            {code === 'database_unreadable' && (
-              <Button
-                variant="second"
-                label={t('start.startNew')}
-                isDisabled={isBusy}
-                onPress={() => setIsAsking(true)}
-              />
-            )}
-          </>
+        <Button label={t('start.retry')} isBusy={isBusy && !isAsking} onPress={retry} />
+        {code === 'database_unreadable' && (
+          <Button
+            variant="second"
+            label={t('start.startNew')}
+            isDisabled={isBusy}
+            onPress={() => setIsAsking(true)}
+          />
         )}
       </ScrollView>
+      <ConfirmSheet
+        isOpen={isAsking}
+        icon="warning"
+        question={t('start.confirmTitle')}
+        effect={t('start.confirmText')}
+        confirmLabel={t('start.startNew')}
+        cancelLabel={t('common.cancel')}
+        isDanger
+        isBusy={isBusy}
+        onConfirm={startNew}
+        onCancel={() => setIsAsking(false)}
+      />
     </SafeAreaView>
   );
 }

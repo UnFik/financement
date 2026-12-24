@@ -3,6 +3,7 @@ import { Text } from 'react-native';
 import { useAppStart, type AppStart } from '@/hooks/useAppStart';
 import { createTestData } from '@/test/createTestData';
 import { AppFrame } from './AppFrame';
+import { TestNotice } from './TestNotice';
 
 jest.mock('@/hooks/useAppStart', () => ({ useAppStart: jest.fn() }));
 
@@ -16,6 +17,8 @@ function show(start: AppStart) {
   return render(
     <AppFrame>
       <Text>Isi app</Text>
+      <TestNotice />
+      <TestNotice isShort />
     </AppFrame>,
   );
 }
@@ -34,18 +37,18 @@ describe('AppFrame', () => {
 
   it.each([
     [true, 0],
-    [false, 1],
+    [false, 2],
   ])(
-    'AMAN-1: with encryption %s, shows %d notices about sample data',
+    'AMAN-1: with encryption %s, shows %d notices about the test version',
     async (isEncrypted, count) => {
       await show({ status: 'ready', data: { context: await createTestData(), isEncrypted } });
       expect(screen.getByText('Isi app')).toBeOnTheScreen();
-      expect(screen.queryAllByText(/Pakai data contoh saja/)).toHaveLength(count);
+      expect(screen.queryAllByText(/^Versi uji\./)).toHaveLength(count);
     },
   );
 
   it.each<[FailedStart['code'], string]>([
-    ['database_unreadable', 'Data belum bisa dibuka'],
+    ['database_unreadable', 'Data belum bisa dibuka dengan aman'],
     ['database_newer', 'App perlu diperbarui'],
     ['encryption_missing', 'Datamu belum bisa dikunci'],
     ['key_store_unavailable', 'App belum bisa dibuka'],
@@ -69,12 +72,12 @@ describe('AppFrame', () => {
   it('decision 62: asks and explains before it starts with new data', async () => {
     await showError('database_unreadable');
     await press('Mulai baru');
-    expect(screen.getByText(/File lamanya tetap ada di HP/)).toBeOnTheScreen();
+    expect(screen.getByText(/berkasnya tidak dihapus otomatis/)).toBeOnTheScreen();
     await press('Batal');
-    expect(screen.getByText('Data belum bisa dibuka')).toBeOnTheScreen();
+    expect(screen.queryByText('Mulai baru?')).toBeNull();
     expect(startNew).not.toHaveBeenCalled();
     await press('Mulai baru');
-    await press('Ya, mulai baru');
+    await fireEvent.press(screen.getAllByRole('button', { name: 'Mulai baru' }).at(-1)!);
     expect(startNew).toHaveBeenCalledTimes(1);
   });
 

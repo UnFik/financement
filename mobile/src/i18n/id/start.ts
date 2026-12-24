@@ -1,7 +1,6 @@
 export const start = {
-  unreadableTitle: 'Data belum bisa dibuka',
-  unreadableText:
-    'App tidak bisa membaca data di HP ini. Coba lagi dulu. Kalau tetap gagal, kamu bisa mulai dengan data baru.',
+  unreadableTitle: 'Data belum bisa dibuka dengan aman',
+  unreadableText: 'Catatanmu tidak dihapus.',
   newerTitle: 'App perlu diperbarui',
   newerText:
     'Datamu dibuat oleh versi app yang lebih baru. Perbarui app untuk membukanya. Datamu tidak dihapus.',
@@ -12,9 +11,9 @@ export const start = {
   otherText: 'Ada gangguan saat menyiapkan data. Datamu tidak dihapus. Coba lagi.',
   retry: 'Coba lagi',
   startNew: 'Mulai baru',
-  confirmTitle: 'Mulai dengan data baru?',
+  confirmTitle: 'Mulai baru?',
   confirmText:
-    'Catatan lama tidak bisa dibuka lagi dari app ini. File lamanya tetap ada di HP dan tidak dihapus.',
-  confirm: 'Ya, mulai baru',
-  sampleNotice: 'Versi uji tanpa kunci data. Pakai data contoh saja.',
+    'Kamu mulai dari data kosong. Data lama tetap tidak bisa dibuka, dan berkasnya tidak dihapus otomatis.',
+  testNotice: 'Versi uji. Data belum dienkripsi, jadi jangan isi data keuangan asli.',
+  testNoticeShort: 'Versi uji. Jangan isi data keuangan asli.',
 } as const;
