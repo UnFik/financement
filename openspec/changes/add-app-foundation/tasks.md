@@ -45,7 +45,7 @@ The numbers are the screens in the prototype and in the design file. Each part h
 
 - [x] 8.1 `Icon`: the line icons of the design as SVG, with a size and a colour name. Screens 24663, 12097 and 2276. Test: each icon name draws, and an unknown name fails the type check
 - [x] 8.2 `Button`: the main button, the second button, the text button and the button for a danger. States: pressed, off and busy. Screens 2229, 2863 and 3298. Test: a busy button ignores a tap (CAT-8), and the height is 48 or more
-- [ ] 8.3 `PageHeader`: the title in the centre, the back button and one action on the right. Screens 3208, 3242 and 3406. Test: the back button has a name, and a long title stays complete
+- [x] 8.3 `PageHeader`: the title in the centre, the back button and one action on the right. Screens 3208, 3242 and 3406. Test: the back button has a name, and a long title stays complete
 - [x] 8.4 `ListRow`: an icon, a title, a detail, an amount and an arrow. Screens 3208, 3340, 3506 and 2380. Test: the screen reader reads the title, the detail and the amount with its sign (AKSES-5)
 - [ ] 8.5 `Card`: a box with a title and an action. Screens 2276 and 3381. Test: a card with an action is one button with one name
 - [ ] 8.6 `ChoiceSheet`: a list from the bottom with one selected value. Screen 24663. Test: the selected row has the state "selected", and the phone back button closes the sheet
