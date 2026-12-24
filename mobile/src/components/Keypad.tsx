@@ -1,0 +1,99 @@
+import type { ReactNode } from 'react';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { formatMoney, pressKey, type KeypadKey, type Money } from '@/domain/money';
+import { gap, inset, radius, touchTarget, useTheme } from '@/theme';
+import { AppText } from './AppText';
+import { Icon } from './Icon';
+
+interface KeypadProps {
+  value: Money;
+  label: string;
+  deleteLabel: string;
+  children?: ReactNode;
+  footer?: ReactNode;
+  onChange: (value: Money) => void;
+}
+
+const ROWS: readonly (readonly KeypadKey[])[] = [
+  ['1', '2', '3'],
+  ['4', '5', '6'],
+  ['7', '8', '9'],
+  ['000', '0', 'delete'],
+];
+
+export function Keypad({ value, label, deleteLabel, children, footer, onChange }: KeypadProps) {
+  const { colors } = useTheme();
+  const amount = formatMoney(value);
+  const press = (key: KeypadKey) => {
+    const next = pressKey(value, key);
+    if (next.amount !== value.amount) onChange(next);
+  };
+  return (
+    <View style={styles.page}>
+      <ScrollView
+        style={styles.entry}
+        contentContainerStyle={styles.entryContent}
+        keyboardShouldPersistTaps="handled"
+      >
+        <AppText
+          variant="amountEntry"
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          accessibilityLabel={`${label}, ${amount}`}
+          accessibilityLiveRegion="polite"
+          style={styles.amount}
+        >
+          {amount}
+        </AppText>
+        {children}
+      </ScrollView>
+      <SafeAreaView edges={['bottom']} style={[styles.panel, { backgroundColor: colors.panel }]}>
+        {ROWS.map((row) => (
+          <View key={row[0]} style={styles.row}>
+            {row.map((key) => (
+              <Pressable
+                key={key}
+                accessibilityRole="button"
+                accessibilityLabel={key === 'delete' ? deleteLabel : key}
+                onPress={() => press(key)}
+                style={({ pressed }) => [
+                  styles.key,
+                  { backgroundColor: colors[pressed ? 'tint' : 'key'] },
+                ]}
+              >
+                {key === 'delete' ? (
+                  <Icon name="backspace" />
+                ) : (
+                  <AppText variant={key === '000' ? 'keyTriple' : 'keyDigit'}>{key}</AppText>
+                )}
+              </Pressable>
+            ))}
+          </View>
+        ))}
+        {footer}
+      </SafeAreaView>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  page: { flex: 1 },
+  entry: { flex: 1 },
+  entryContent: { flexGrow: 1, justifyContent: 'center', gap: gap.stack, padding: inset.row },
+  amount: { textAlign: 'center' },
+  panel: {
+    gap: gap.inline,
+    borderTopLeftRadius: radius.sheet,
+    borderTopRightRadius: radius.sheet,
+    padding: inset.row,
+  },
+  row: { flexDirection: 'row', gap: gap.inline },
+  key: {
+    flex: 1,
+    minHeight: touchTarget + gap.inline,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: radius.choice,
+  },
+});
