@@ -1,6 +1,7 @@
 import type { DataContext } from '@/data/context';
 import type { Sql } from '@/data/database/types';
 import type { EntryInput, MoneyRecord } from '@/data/types';
+import { checkOpeningDates, writeWithWallets } from '@/data/wallets/walletEffects';
 import { DomainError } from '@/domain/errors';
 import { checkEntry } from './entryCheck';
 import { readRecords } from './recordReader';
@@ -33,8 +34,17 @@ export function saveRecord(context: DataContext, input: EntryInput): Promise<voi
     const { values, parts, fee } = await checkEntry(sql, context, input);
     const { id, type, amount } = input;
     const row = { id, type, currency: amount.currency, transfer_id: null, ...values };
-    await insertRecord(sql, context, row, parts);
-    if (fee !== null) await insertFee(sql, context, row, fee);
+    const walletIds = [values.wallet_id, values.destination_wallet_id];
+    if (!input.movesOpeningBalance) await checkOpeningDates(sql, walletIds, input.date);
+    await writeWithWallets(
+      sql,
+      context,
+      { walletIds, date: input.date, keeps: 'balance' },
+      async () => {
+        await insertRecord(sql, context, row, parts);
+        if (fee !== null) await insertFee(sql, context, row, fee);
+      },
+    );
   });
 }
 

@@ -6,6 +6,7 @@ export type DomainErrorCode =
   | 'currency_mismatch'
   | 'database_newer'
   | 'database_unreadable'
+  | 'date_before_opening_balance'
   | 'date_invalid'
   | 'encryption_missing'
   | 'input_invalid'
