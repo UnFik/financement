@@ -38,6 +38,7 @@ describe('ListRow', () => {
     const amount = screen.getByText(expense);
     expect(StyleSheet.flatten(amount.props.style).textAlign).toBe(side);
     expect(amount.props.numberOfLines).toBeUndefined();
+    await screen.unmount();
     Dimensions.set({ window: before });
   });
 });
