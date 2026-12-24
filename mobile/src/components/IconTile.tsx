@@ -11,10 +11,10 @@ interface IconTileProps {
 }
 
 const TONES: Record<IconTone, { glyph: ColorName; tile: ColorName }> = {
-  rose: { glyph: 'alert', tile: 'surface' },
-  orange: { glyph: 'late', tile: 'warm' },
-  mint: { glyph: 'positive', tile: 'surface' },
-  lilac: { glyph: 'focus', tile: 'tint' },
+  rose: { glyph: 'alert', tile: 'roseTile' },
+  orange: { glyph: 'late', tile: 'goldTile' },
+  mint: { glyph: 'positive', tile: 'mintTile' },
+  lilac: { glyph: 'focus', tile: 'irisTile' },
 };
 
 export function IconTile({ name, tone = 'lilac', size = 44 }: IconTileProps) {
@@ -25,7 +25,7 @@ export function IconTile({ name, tone = 'lilac', size = 44 }: IconTileProps) {
       aria-hidden
       style={[styles.tile, { width: size, height: size, backgroundColor: colors[tile] }]}
     >
-      <Icon name={name} color={glyph} />
+      <Icon name={name} color={glyph} scheme="light" />
     </View>
   );
 }

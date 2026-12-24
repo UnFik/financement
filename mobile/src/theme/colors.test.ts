@@ -21,8 +21,8 @@ function luminance(color: string) {
   return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
 }
 
-function contrast(scheme: Scheme, text: ColorName, background: ColorName) {
-  const first = luminance(colors[scheme][text]);
+function contrast(scheme: Scheme, text: ColorName, background: ColorName, textScheme = scheme) {
+  const first = luminance(colors[textScheme][text]);
   const second = luminance(colors[scheme][background]);
   return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
 }
@@ -44,6 +44,16 @@ describe.each(SCHEMES)('%s colours', (scheme) => {
       expect(contrast(scheme, text, background)).toBeGreaterThanOrEqual(4.5);
     },
   );
+
+  it.each([
+    ['alert', 'roseTile'],
+    ['late', 'goldTile'],
+    ['positive', 'mintTile'],
+    ['focus', 'irisTile'],
+  ] as const)('AKSES-2: the light %s icon has a contrast of 4.5 or more on %s', (icon, tile) => {
+    expect(contrast(scheme, icon, tile, 'light')).toBeGreaterThanOrEqual(4.5);
+    expect(BACKGROUNDS.map((name) => colors[scheme][name])).not.toContain(colors[scheme][tile]);
+  });
 
   it.each(['primary', 'pressed'] as const)('AKSES-2: the text is readable on %s', (button) => {
     expect(contrast(scheme, 'onPrimary', button)).toBeGreaterThanOrEqual(4.5);

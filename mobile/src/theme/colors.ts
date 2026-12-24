@@ -21,6 +21,10 @@ const light = {
   mint: '#4ED6B6',
   gold: '#FFBC5D',
   iris: '#AA91FF',
+  roseTile: '#FFE1E8',
+  goldTile: '#FFEBCA',
+  mintTile: '#CCF5ED',
+  irisTile: '#E8E0FF',
 };
 
 export type Colors = typeof light;
@@ -50,6 +54,10 @@ const dark: Colors = {
   mint: '#4ED6B6',
   gold: '#FFBC5D',
   iris: '#AA91FF',
+  roseTile: '#FFE1E8',
+  goldTile: '#FFEBCA',
+  mintTile: '#CCF5ED',
+  irisTile: '#E8E0FF',
 };
 
 export const colors: Record<Scheme, Colors> = { light, dark };

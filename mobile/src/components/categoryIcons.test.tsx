@@ -17,6 +17,6 @@ describe('categoryIcons', () => {
 
   it('draws a tile in the tone of the category', async () => {
     await render(<IconTile name="shopping" tone={categoryIconTones.shopping} />);
-    expect(screen.root).toHaveStyle({ width: 44, backgroundColor: colors.light.warm });
+    expect(screen.root).toHaveStyle({ width: 44, backgroundColor: colors.light.goldTile });
   });
 });
