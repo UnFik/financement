@@ -43,7 +43,7 @@ The Tech Lead Manager does sections 1 to 7. One developer does section 8. Sectio
 
 The numbers are the screens in the prototype and in the design file. Each part has its texts from the props, a role and a name for the screen reader, and light and dark colours.
 
-- [ ] 8.1 `Icon`: the line icons of the design as SVG, with a size and a colour name. Screens 24663, 12097 and 2276. Test: each icon name draws, and an unknown name fails the type check
+- [x] 8.1 `Icon`: the line icons of the design as SVG, with a size and a colour name. Screens 24663, 12097 and 2276. Test: each icon name draws, and an unknown name fails the type check
 - [ ] 8.2 `Button`: the main button, the second button, the text button and the button for a danger. States: pressed, off and busy. Screens 2229, 2863 and 3298. Test: a busy button ignores a tap (CAT-8), and the height is 48 or more
 - [ ] 8.3 `PageHeader`: the title in the centre, the back button and one action on the right. Screens 3208, 3242 and 3406. Test: the back button has a name, and a long title stays complete
 - [ ] 8.4 `ListRow`: an icon, a title, a detail, an amount and an arrow. Screens 3208, 3340, 3506 and 2380. Test: the screen reader reads the title, the detail and the amount with its sign (AKSES-5)
