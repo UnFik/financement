@@ -26,7 +26,7 @@ The Tech Lead Manager does sections 1 to 7. One developer does section 8. Sectio
 - [x] 5.1 Add the interfaces `Sql` and `Database`, the queue and the drivers for `expo-sqlite` and `node:sqlite`. Test: two writes at the same time do not mix, and an error removes all statements of its transaction
 - [x] 5.2 Add the migration runner. Test: each migration runs one time, a failed migration changes nothing, and a newer database gives an error
 - [x] 5.3 Add the check of the encryption and the key store. Test: each step of decision 3 in `design.md`, with a driver that acts as SQLCipher
-- [ ] 5.4 Add the first migration. Test: the table rules reject bad rows, and the lists use their indexes
+- [x] 5.4 Add the first migration. Test: the table rules reject bad rows, and the lists use their indexes
 - [ ] 5.5 Add `DataContext`. Test: the ids are different, and the clock gives the local date
 
 ## 6. Test tools (Tech Lead Manager: `src/test`)
