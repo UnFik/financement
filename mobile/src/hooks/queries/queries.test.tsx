@@ -7,6 +7,7 @@ import { periodOf } from '@/domain/period';
 import { createTestData, type TestData } from '@/test/createTestData';
 import { createWrapper } from '@/test/renderWithData';
 import {
+  useActivateCategory,
   useArchiveCategory,
   useAddCategory,
   useCategories,
@@ -14,14 +15,29 @@ import {
 } from './useCategories';
 import { useCompleteIntroduction, useIntroduction, useSkipIntroduction } from './useIntroduction';
 import {
+  useAddFavorite,
+  useDeleteFavorite,
+  useFavorites,
+  useRenameFavorite,
+  useSelectFavorite,
+} from './useFavorites';
+import {
+  useChangeRecord,
+  useDeletedRecords,
+  useDeleteRecord,
   useHasRecords,
   usePeriodTotals,
   useRecord,
   useRecords,
+  useRestoreRecord,
+  useSaveAdjustment,
   useSaveRecord,
   useWalletTotals,
 } from './useRecords';
 import {
+  useActivateWallet,
+  useArchivedWallets,
+  useArchiveWallet,
   useChangeWallet,
   useCreateWallet,
   useDefaultWallets,
@@ -69,6 +85,9 @@ const useReads = () => ({
   walletTotals: useWalletTotals('cash', month).data,
   categories: useCategories().data,
   introduction: useIntroduction().data,
+  archivedWallets: useArchivedWallets().data,
+  deletedRecords: useDeletedRecords().data,
+  favorites: useFavorites().data,
 });
 
 const useWrites = () => ({
@@ -78,6 +97,17 @@ const useWrites = () => ({
   addCategory: useAddCategory(builtInNames).mutateAsync,
   changeCategory: useChangeCategory(builtInNames).mutateAsync,
   archiveCategory: useArchiveCategory().mutateAsync,
+  activateCategory: useActivateCategory().mutateAsync,
+  archiveWallet: useArchiveWallet().mutateAsync,
+  activateWallet: useActivateWallet().mutateAsync,
+  changeRecord: useChangeRecord().mutateAsync,
+  deleteRecord: useDeleteRecord().mutateAsync,
+  restoreRecord: useRestoreRecord().mutateAsync,
+  adjust: useSaveAdjustment().mutateAsync,
+  addFavorite: useAddFavorite().mutateAsync,
+  renameFavorite: useRenameFavorite().mutateAsync,
+  selectFavorite: useSelectFavorite().mutateAsync,
+  deleteFavorite: useDeleteFavorite().mutateAsync,
   complete: useCompleteIntroduction().mutateAsync,
   skip: useSkipIntroduction().mutateAsync,
 });
@@ -156,6 +186,8 @@ describe('queries and writes', () => {
     expect(read().categories?.expense.at(-1)).toMatchObject({ name: 'Peliharaan' });
     await run((write) => write.archiveCategory('pet'));
     expect(read().categories?.archived).toMatchObject([{ id: 'pet' }]);
+    await run((write) => write.activateCategory('pet'));
+    expect(read().categories?.archived).toEqual([]);
   });
 
   it('gives the end of the introduction after "Lewati" and after the first wallet', async () => {
@@ -169,6 +201,82 @@ describe('queries and writes', () => {
     const second = await start();
     await second.run((write) => write.complete(wallet('cash')));
     expect(second.read().introduction).toEqual({ isComplete: true, showsDataWarning: false });
+  });
+
+  it('CAT-5, CAT-9: gives the new balance after a change, a deletion and a restoration', async () => {
+    const { read, run } = await start();
+    await run((write) => write.create(wallet('cash')));
+    const coffee = {
+      id: 'coffee',
+      type: 'expense' as const,
+      amount: rupiah(25_500),
+      name: 'Kopi',
+      date: today,
+      walletId: 'cash',
+      categoryId: read().categories?.expense[0]?.id ?? null,
+    };
+    await run((write) => write.save(coffee));
+    await run((write) => write.changeRecord({ ...coffee, amount: rupiah(20_000) }));
+    expect(read().wallets).toMatchObject([{ balance: rupiah(80_000) }]);
+    await run((write) => write.deleteRecord('coffee'));
+    expect(read()).toMatchObject({
+      wallets: [{ balance: rupiah(100_000) }],
+      totals: { moneyOut: rupiah(0) },
+      hasRecords: false,
+      deletedRecords: [{ record: { name: 'Kopi' }, daysLeft: 30 }],
+    });
+    await run((write) => write.restoreRecord('coffee'));
+    expect(read()).toMatchObject({
+      wallets: [{ balance: rupiah(80_000) }],
+      totals: { moneyOut: rupiah(20_000) },
+      deletedRecords: [],
+    });
+  });
+
+  it('gives an archived wallet, and the wallet that a restoration activates', async () => {
+    const { read, run } = await start();
+    await run((write) => write.create(wallet('cash')));
+    await run((write) =>
+      write.save({
+        id: 'coffee',
+        type: 'expense',
+        amount: rupiah(25_500),
+        name: 'Kopi',
+        date: today,
+        walletId: 'cash',
+        categoryId: read().categories?.expense[0]?.id ?? null,
+      }),
+    );
+    await run((write) => write.deleteRecord('coffee'));
+    await run((write) =>
+      write.adjust({ id: 'adjustment', walletId: 'cash', shownRealBalance: rupiah(0) }),
+    );
+    expect(read().wallets).toMatchObject([{ balance: rupiah(0) }]);
+    await run((write) => write.archiveWallet('cash'));
+    expect(read()).toMatchObject({ wallets: [], archivedWallets: [{ id: 'cash' }] });
+    await run((write) => write.activateWallet('cash'));
+    expect(read()).toMatchObject({ wallets: [{ id: 'cash' }], archivedWallets: [] });
+    await run((write) => write.archiveWallet('cash'));
+    await run((write) =>
+      expect(write.restoreRecord('coffee')).resolves.toMatchObject([
+        { id: 'cash', balance: rupiah(-25_500) },
+      ]),
+    );
+    expect(read()).toMatchObject({ wallets: [{ id: 'cash' }], archivedWallets: [] });
+  });
+
+  it('gives the new favorites after each write', async () => {
+    const { read, run } = await start();
+    const names = () => read().favorites?.expense.map(({ name }) => name);
+    await run((write) => write.addFavorite({ id: 'coffee', type: 'expense', name: 'Kopi' }));
+    await run((write) => write.addFavorite({ id: 'park', type: 'expense', name: 'Parkir' }));
+    expect(names()).toEqual(['Parkir', 'Kopi']);
+    await run((write) => write.selectFavorite('coffee'));
+    expect(names()).toEqual(['Kopi', 'Parkir']);
+    await run((write) => write.renameFavorite({ id: 'coffee', name: 'Kopi susu' }));
+    expect(names()).toEqual(['Kopi susu', 'Parkir']);
+    await run((write) => write.deleteFavorite('coffee'));
+    expect(names()).toEqual(['Parkir']);
   });
 
   it('keeps the error of a refused write for the screen', async () => {

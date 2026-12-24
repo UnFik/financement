@@ -1,7 +1,9 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { saveAdjustment } from '@/data/records/adjustment';
 import { listRecords, type FixedNames, type RecordFilter } from '@/data/records/recordList';
-import { getRecord, saveRecord } from '@/data/records/recordRepository';
+import { changeRecord, getRecord, saveRecord } from '@/data/records/recordRepository';
 import { getPeriodTotals, getWalletTotals, hasRecords } from '@/data/records/recordTotals';
+import { deleteRecord, listDeletedRecords, restoreRecord } from '@/data/records/trash';
 import type { Period } from '@/domain/period';
 import { useData } from '@/hooks/DataProvider';
 import { useRead } from './useRead';
@@ -27,3 +29,13 @@ export const useWalletTotals = (walletId: string, period: Period) =>
   useRead(['walletTotals', walletId, period], (data) => getWalletTotals(data, walletId, period));
 
 export const useSaveRecord = () => useWrite(saveRecord);
+
+export const useChangeRecord = () => useWrite(changeRecord);
+
+export const useSaveAdjustment = () => useWrite(saveAdjustment);
+
+export const useDeletedRecords = () => useRead(['deletedRecords'], listDeletedRecords);
+
+export const useDeleteRecord = () => useWrite(deleteRecord);
+
+export const useRestoreRecord = () => useWrite(restoreRecord);

@@ -1,8 +1,11 @@
 import {
+  activateWallet,
+  archiveWallet,
   changeWallet,
   createWallet,
   getFirstRecordDate,
   getWallet,
+  listArchivedWallets,
   listWallets,
 } from '@/data/wallets/walletRepository';
 import { getWalletCalculation } from '@/data/wallets/walletTotals';
@@ -25,3 +28,9 @@ export const useDefaultWallets = () => useRead(['defaultWallets'], getDefaultWal
 export const useCreateWallet = () => useWrite(createWallet);
 
 export const useChangeWallet = () => useWrite(changeWallet);
+
+export const useArchivedWallets = () => useRead(['archivedWallets'], listArchivedWallets);
+
+export const useArchiveWallet = () => useWrite(archiveWallet);
+
+export const useActivateWallet = () => useWrite(activateWallet);
