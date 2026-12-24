@@ -48,7 +48,7 @@ The numbers are the screens in the prototype and in the design file. Each part h
 - [x] 8.3 `PageHeader`: the title in the centre, the back button and one action on the right. Screens 3208, 3242 and 3406. Test: the back button has a name, and a long title stays complete
 - [x] 8.4 `ListRow`: an icon, a title, a detail, an amount and an arrow. Screens 3208, 3340, 3506 and 2380. Test: the screen reader reads the title, the detail and the amount with its sign (AKSES-5)
 - [x] 8.5 `Card`: a box with a title and an action. Screens 2276 and 3381. Test: a card with an action is one button with one name
-- [ ] 8.6 `ChoiceSheet`: a list from the bottom with one selected value. Screen 24663. Test: the selected row has the state "selected", and the phone back button closes the sheet
+- [x] 8.6 `ChoiceSheet`: a list from the bottom with one selected value. Screen 24663. Test: the selected row has the state "selected", and the phone back button closes the sheet
 - [ ] 8.7 `ConfirmSheet`: a question, an effect and two buttons. Screens 3298 and 3533. Test: a tap outside changes nothing
 - [x] 8.8 `TextField`: a label, a value, a help text and an error. Screens 2249, 3406, 3113 and 12325. Test: an error names the field and keeps the value (CAT-2)
 - [ ] 8.9 `Chip`: one choice in a row of choices. Screens 2863, 3208 and 2249. Test: the touch height is 48, and the state is not only a colour (AKSES-1)
