@@ -1,5 +1,11 @@
-import { addBuiltInCategories, listCategories } from '@/data/categories/categoryRepository';
-import type { BuiltInCategoryKey, EntryInput } from '@/data/types';
+import { builtInCategories, type BuiltInNames } from '@/data/categories/builtInCategories';
+import {
+  addBuiltInCategories,
+  archiveCategory,
+  changeCategory,
+  listCategories,
+} from '@/data/categories/categoryRepository';
+import type { BuiltInCategoryKey, EntryInput, TransferInput } from '@/data/types';
 import { createWallet, getWallet } from '@/data/wallets/walletRepository';
 import { parseLocalDate } from '@/domain/localDate';
 import { money, rupiah } from '@/domain/money';
@@ -166,6 +172,117 @@ describe('recordRepository', () => {
       await expect(saveRecord(data, expense())).rejects.toThrow();
       expect(await countRecords()).toBe(0);
       expect(await balanceOf('cash')).toEqual(rupiah(100_000));
+    });
+  });
+
+  describe('transfer', () => {
+    const transfer = (values: Partial<TransferInput> = {}): TransferInput => ({
+      id: 'transfer',
+      type: 'transfer',
+      amount: rupiah(50_000),
+      name: 'Tarik tunai',
+      date: today,
+      walletId: 'bank',
+      destinationWalletId: 'cash',
+      fee: null,
+      ...values,
+    });
+    const readFees = () =>
+      data.database.all<{ id: string; amount: number; category_id: string }>(
+        'SELECT id, amount, category_id FROM records WHERE transfer_id IS NOT NULL',
+      );
+    const feeOf = async () => getRecord(data, (await readFees())[0]?.id ?? '');
+
+    it('CAT-3: moves the same amount between two wallets', async () => {
+      await saveRecord(data, transfer());
+      expect(await balanceOf('bank')).toEqual(rupiah(950_000));
+      expect(await balanceOf('cash')).toEqual(rupiah(150_000));
+      expect(await countRecords()).toBe(1);
+      expect(await getRecord(data, 'transfer')).toMatchObject({
+        kind: 'transfer',
+        name: 'Tarik tunai',
+        wallet: { name: 'Rekening Utama' },
+        destinationWallet: { id: 'cash', name: 'Tunai', type: 'cash' },
+        fee: null,
+      });
+    });
+
+    it('CAT-4: the source pays the fee, which is an expense with a link', async () => {
+      await saveRecord(data, transfer({ fee: rupiah(2_500) }));
+      expect(await balanceOf('bank')).toEqual(rupiah(947_500));
+      expect(await balanceOf('cash')).toEqual(rupiah(150_000));
+      expect(await getRecord(data, 'transfer')).toMatchObject({ fee: rupiah(2_500) });
+      expect(await feeOf()).toMatchObject({
+        kind: 'fee',
+        transferId: 'transfer',
+        amount: rupiah(2_500),
+        date: today,
+        category: { builtInKey: 'fee', name: null },
+      });
+    });
+
+    it('CAT-13: the fee keeps its category after a new name and an archive', async () => {
+      const id = category('fee');
+      const names = Object.fromEntries(
+        builtInCategories.map(({ key }) => [key, key]),
+      ) as BuiltInNames;
+      await changeCategory(data, { id, name: 'Biaya bank', icon: 'fee' }, names);
+      await archiveCategory(data, id);
+      await saveRecord(data, transfer({ fee: rupiah(2_500) }));
+      expect(await feeOf()).toMatchObject({ category: { id, name: 'Biaya bank' } });
+    });
+
+    it('CAT-8: two saves make one transfer and one fee', async () => {
+      const input = transfer({ fee: rupiah(2_500) });
+      await Promise.all([saveRecord(data, input), saveRecord(data, input)]);
+      expect(await countRecords()).toBe(2);
+    });
+
+    it('PRD 4.3: refuses the same wallet two times, and gives all problems together', async () => {
+      const input = transfer({
+        amount: rupiah(0),
+        name: '',
+        destinationWalletId: 'bank',
+        fee: rupiah(-1),
+      });
+      await expect(saveRecord(data, input)).rejects.toHaveProperty('problems', {
+        amount: 'not_positive',
+        name: 'empty',
+        destinationWallet: 'same_wallet',
+        fee: 'not_positive',
+      });
+      await expect(
+        saveRecord(data, transfer({ destinationWalletId: null })),
+      ).rejects.toHaveProperty('problems.destinationWallet', 'missing');
+      expect(await countRecords()).toBe(0);
+    });
+
+    it('CAT-4: a fee of Rp 0 is no fee', async () => {
+      await saveRecord(data, transfer({ fee: rupiah(0) }));
+      expect(await countRecords()).toBe(1);
+    });
+
+    it('PRD 4.3: a stop before the fee is saved changes nothing', async () => {
+      await data.database.run(`CREATE TRIGGER stop_fee BEFORE INSERT ON records
+        WHEN NEW.transfer_id IS NOT NULL BEGIN SELECT RAISE(ABORT, 'stopped'); END`);
+      await expect(saveRecord(data, transfer({ fee: rupiah(2_500) }))).rejects.toThrow();
+      expect(await countRecords()).toBe(0);
+      expect(await balanceOf('bank')).toEqual(rupiah(1_000_000));
+      expect(await balanceOf('cash')).toEqual(rupiah(100_000));
+    });
+
+    it('CAT-10: the payment of a credit card makes no second expense', async () => {
+      await addWallet('card', 'Kartu pribadi', 500_000, { type: 'credit_card' });
+      await saveRecord(data, expense({ amount: rupiah(100_000), walletId: 'card' }));
+      expect(await balanceOf('card')).toEqual(rupiah(-600_000));
+      await saveRecord(
+        data,
+        transfer({ amount: rupiah(600_000), destinationWalletId: 'card', name: 'Bayar kartu' }),
+      );
+      expect(await balanceOf('card')).toEqual(rupiah(0));
+      expect(await balanceOf('bank')).toEqual(rupiah(400_000));
+      const expenses = await data.database.all("SELECT id FROM records WHERE type = 'expense'");
+      expect(expenses).toHaveLength(1);
     });
   });
 });

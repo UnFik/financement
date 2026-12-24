@@ -39,7 +39,8 @@ const selectRecords = `
   JOIN wallets w ON w.id = r.wallet_id
   LEFT JOIN wallets d ON d.id = r.destination_wallet_id
   LEFT JOIN categories c ON c.id = r.category_id
-  LEFT JOIN records f ON f.transfer_id = r.id`;
+  LEFT JOIN records f ON f.transfer_id = r.id
+  LEFT JOIN records t ON t.id = r.transfer_id`;
 
 const selectParts = `
   SELECT p.record_id, p.amount, p.category_id, ${categoryColumns}
@@ -47,7 +48,8 @@ const selectParts = `
   JOIN record_parts p ON p.record_id = r.id
   JOIN categories c ON c.id = p.category_id`;
 
-const newestFirst = 'r.local_date DESC, r.created_at DESC, r.rowid DESC';
+const newestFirst = `r.local_date DESC, r.created_at DESC,
+  COALESCE(t.rowid, r.rowid) DESC, r.transfer_id IS NOT NULL`;
 
 function required<Value>(value: Value | null): Value {
   if (value === null) throw new DomainError('database_unreadable');

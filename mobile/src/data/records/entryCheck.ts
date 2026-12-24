@@ -21,13 +21,17 @@ function categoryProblems(input: EntryInput): InputProblems {
   return { category: input.categoryId === null ? 'missing' : undefined };
 }
 
+const feeOf = (input: EntryInput) =>
+  input.type === 'transfer' && input.fee?.amount !== 0 ? input.fee : null;
+
 function transferProblems(input: EntryInput): InputProblems {
   if (input.type !== 'transfer') return {};
   const isSame = input.destinationWalletId === input.walletId;
+  const fee = feeOf(input);
   return {
     destinationWallet:
       input.destinationWalletId === null ? 'missing' : isSame ? 'same_wallet' : undefined,
-    fee: input.fee ? amountProblem(input.fee) : undefined,
+    fee: fee ? amountProblem(fee) : undefined,
   };
 }
 
@@ -92,5 +96,5 @@ export async function checkEntry(
   for (const id of [values.category_id, ...parts.map(({ category_id }) => category_id)]) {
     if (id !== null) await checkCategory(sql, id, input.type, before);
   }
-  return { values, parts, fee: isTransfer ? (input.fee?.amount ?? null) : null };
+  return { values, parts, fee: feeOf(input)?.amount ?? null };
 }
