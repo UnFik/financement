@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { AppStart } from '@/hooks/useAppStart';
 import { t } from '@/i18n';
-import { gap, inset, radius, touchTarget, useTheme } from '@/theme';
+import { gap, inset, useTheme } from '@/theme';
 import { AppText } from './AppText';
+import { Button } from './Button';
 
 type FailedStart = Extract<AppStart, { status: 'failed' }>;
 
@@ -37,20 +38,22 @@ export function StartError({ code, isBusy, retry, startNew }: FailedStart) {
         </AppText>
         {isAsking ? (
           <>
-            <StartButton label={t('start.confirm')} isBusy={isBusy} onPress={startNew} isMain />
-            <StartButton
+            <Button label={t('start.confirm')} isBusy={isBusy} onPress={startNew} />
+            <Button
+              variant="second"
               label={t('common.cancel')}
-              isBusy={isBusy}
+              isDisabled={isBusy}
               onPress={() => setIsAsking(false)}
             />
           </>
         ) : (
           <>
-            <StartButton label={t('start.retry')} isBusy={isBusy} onPress={retry} isMain />
+            <Button label={t('start.retry')} isBusy={isBusy} onPress={retry} />
             {code === 'database_unreadable' && (
-              <StartButton
+              <Button
+                variant="second"
                 label={t('start.startNew')}
-                isBusy={isBusy}
+                isDisabled={isBusy}
                 onPress={() => setIsAsking(true)}
               />
             )}
@@ -61,39 +64,7 @@ export function StartError({ code, isBusy, retry, startNew }: FailedStart) {
   );
 }
 
-interface StartButtonProps {
-  label: string;
-  isBusy: boolean;
-  isMain?: boolean;
-  onPress: () => void;
-}
-
-function StartButton({ label, isBusy, isMain = false, onPress }: StartButtonProps) {
-  const { colors } = useTheme();
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ busy: isBusy, disabled: isBusy }}
-      disabled={isBusy}
-      onPress={onPress}
-      style={[styles.button, { backgroundColor: isMain ? colors.primary : colors.key }]}
-    >
-      <AppText variant="bodyStrong" color={isMain ? 'onPrimary' : 'ink'}>
-        {label}
-      </AppText>
-    </Pressable>
-  );
-}
-
 const styles = StyleSheet.create({
   page: { flex: 1 },
   content: { flexGrow: 1, justifyContent: 'center', gap: gap.stack, padding: inset.page },
-  button: {
-    minHeight: touchTarget,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: radius.choice,
-    paddingHorizontal: inset.page,
-    paddingVertical: gap.stack,
-  },
 });
