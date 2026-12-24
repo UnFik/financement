@@ -67,7 +67,10 @@ export function CategoryPanel({
   );
 }
 
-export function categoryChoice({ id, name, icon }: CategoryOption, detail: string): Choice<string> {
+export function categoryChoice(
+  { id, name, icon }: CategoryOption,
+  detail?: string,
+): Choice<string> {
   const iconName = isCategoryIconName(icon) ? icon : 'category';
   return { value: id, title: name, detail, icon: iconName, tone: categoryIconTones[iconName] };
 }
