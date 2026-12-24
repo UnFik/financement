@@ -1,0 +1,38 @@
+import type { DataContext } from '@/data/context';
+import { readWallet } from '@/data/wallets/walletRows';
+import { readMovement } from '@/data/wallets/walletTotals';
+import { money, type Money } from '@/domain/money';
+import type { Period } from '@/domain/period';
+
+export interface PeriodTotals {
+  readonly moneyIn: Money;
+  readonly moneyOut: Money;
+}
+
+export async function getPeriodTotals(
+  { database }: DataContext,
+  { start, end }: Period,
+): Promise<PeriodTotals> {
+  const row = await database.first<{ money_in: number; money_out: number }>(
+    `SELECT
+       COALESCE(SUM(CASE WHEN type = 'income' THEN amount END), 0) AS money_in,
+       COALESCE(SUM(CASE WHEN type = 'expense' THEN amount END), 0) AS money_out
+     FROM records WHERE deleted_at IS NULL AND local_date BETWEEN ? AND ?`,
+    [start, end],
+  );
+  return { moneyIn: money(row?.money_in ?? 0), moneyOut: money(row?.money_out ?? 0) };
+}
+
+export async function getWalletTotals(
+  { database }: DataContext,
+  walletId: string,
+  { start, end }: Period,
+): Promise<PeriodTotals> {
+  const wallet = await readWallet(database, walletId);
+  const movement = await readMovement(database, wallet, 'local_date BETWEEN ? AND ?', [start, end]);
+  return { moneyIn: movement.moneyIn, moneyOut: movement.moneyOut };
+}
+
+export async function hasRecords({ database }: DataContext): Promise<boolean> {
+  return (await database.first('SELECT 1 FROM records WHERE deleted_at IS NULL LIMIT 1')) !== null;
+}
