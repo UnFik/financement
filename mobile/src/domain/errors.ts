@@ -10,6 +10,7 @@ export type DomainErrorCode =
   | 'date_before_opening_balance'
   | 'date_invalid'
   | 'encryption_missing'
+  | 'favorite_not_found'
   | 'fee_follows_transfer'
   | 'input_invalid'
   | 'key_store_unavailable'
@@ -21,6 +22,7 @@ export type DomainErrorCode =
   | 'time_zone_invalid'
   | 'transaction_ended'
   | 'wallet_archived'
+  | 'wallet_not_empty'
   | 'wallet_not_found';
 
 export class DomainError extends Error {

@@ -74,8 +74,28 @@ export function changeWallet(context: DataContext, input: WalletInput): Promise<
   });
 }
 
+export function archiveWallet(context: DataContext, id: string): Promise<void> {
+  return context.database.write(async (sql) => {
+    const { balance, isArchived } = await readWallet(sql, id);
+    if (isArchived) return;
+    if (balance.amount !== 0) throw new DomainError('wallet_not_empty');
+    await updateWallet(sql, context, id, { archived_at: context.now() });
+  });
+}
+
+export function activateWallet(context: DataContext, id: string): Promise<void> {
+  return context.database.write(async (sql) => {
+    const { isArchived } = await readWallet(sql, id);
+    if (isArchived) await updateWallet(sql, context, id, { archived_at: null });
+  });
+}
+
 export function listWallets({ database }: DataContext): Promise<Wallet[]> {
   return readWallets(database, 'archived_at IS NULL');
+}
+
+export function listArchivedWallets({ database }: DataContext): Promise<Wallet[]> {
+  return readWallets(database, 'archived_at IS NOT NULL');
 }
 
 export function getWallet({ database }: DataContext, id: string): Promise<Wallet | null> {
