@@ -31,7 +31,7 @@ The Tech Lead Manager does sections 1 to 7. One developer does section 8. Sectio
 
 ## 6. Test tools (Tech Lead Manager: `src/test`)
 
-- [ ] 6.1 Add the test database, the test context and the render helper. Test: a sample part reads a value from the database and shows it
+- [x] 6.1 Add the test database, the test context and the render helper. Test: a sample part reads a value from the database and shows it
 
 ## 7. Start of the app (Tech Lead Manager: `src/app`, `src/hooks`, `src/components/AppText`)
 
