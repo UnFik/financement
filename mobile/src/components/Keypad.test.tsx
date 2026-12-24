@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { formatMoney, largestEntry, rupiah, zeroMoney, type Money } from '@/domain/money';
+import { textStyles } from '@/theme';
 import { Keypad } from './Keypad';
 
 const onChange = jest.fn();
@@ -35,6 +36,25 @@ describe('Keypad', () => {
     await press('0');
     await press('Hapus angka');
     expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    [9_999_999, 53],
+    [10_000_000, 46],
+    [100_000_000, 42],
+    [1_000_000_000, 38],
+    [10_000_000_000, 36],
+    [999_999_999_999, 33],
+  ])('shows %d in the size %d', async (amount, fontSize) => {
+    await render(keypad(rupiah(amount)));
+    expect(screen.getByText(formatMoney(rupiah(amount)))).toHaveStyle({ fontSize });
+  });
+
+  it('uses the full size for an empty amount', async () => {
+    await render(keypad(zeroMoney));
+    expect(screen.getByText(formatMoney(zeroMoney))).toHaveStyle({
+      fontSize: textStyles.amountEntry.fontSize,
+    });
   });
 
   it('AKSES-5: keeps a large amount on one line, and gives it a name', async () => {

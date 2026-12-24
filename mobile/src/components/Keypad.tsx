@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { formatMoney, pressKey, type KeypadKey, type Money } from '@/domain/money';
-import { gap, inset, radius, touchTarget, useTheme } from '@/theme';
+import { gap, inset, radius, textStyles, touchTarget, useTheme } from '@/theme';
 import { AppText } from './AppText';
 import { Icon } from './Icon';
 
@@ -21,6 +21,14 @@ const ROWS: readonly (readonly KeypadKey[])[] = [
   ['7', '8', '9'],
   ['000', '0', 'delete'],
 ];
+
+const FULL_SIZE_DIGITS = 7;
+const LONG_AMOUNT_SIZES = [46, 42, 38, 36, 33];
+
+function amountSize(amount: string) {
+  const extraDigits = amount.replace(/\D/g, '').length - FULL_SIZE_DIGITS;
+  return LONG_AMOUNT_SIZES[extraDigits - 1] ?? textStyles.amountEntry.fontSize;
+}
 
 export function Keypad({ value, label, deleteLabel, children, footer, onChange }: KeypadProps) {
   const { colors } = useTheme();
@@ -42,7 +50,7 @@ export function Keypad({ value, label, deleteLabel, children, footer, onChange }
           adjustsFontSizeToFit
           accessibilityLabel={`${label}, ${amount}`}
           accessibilityLiveRegion="polite"
-          style={styles.amount}
+          style={[styles.amount, { fontSize: amountSize(amount) }]}
         >
           {amount}
         </AppText>
@@ -81,7 +89,7 @@ const styles = StyleSheet.create({
   page: { flex: 1 },
   entry: { flex: 1 },
   entryContent: { flexGrow: 1, justifyContent: 'center', gap: gap.stack, padding: inset.row },
-  amount: { textAlign: 'center' },
+  amount: { marginHorizontal: -gap.inline, textAlign: 'center' },
   panel: {
     gap: gap.inline,
     borderTopLeftRadius: radius.sheet,
