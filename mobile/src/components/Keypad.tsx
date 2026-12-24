@@ -32,11 +32,6 @@ function amountSize(amount: string) {
 
 export function Keypad({ value, label, deleteLabel, children, footer, onChange }: KeypadProps) {
   const { colors } = useTheme();
-  const amount = formatMoney(value);
-  const press = (key: KeypadKey) => {
-    const next = pressKey(value, key);
-    if (next.amount !== value.amount) onChange(next);
-  };
   return (
     <View style={styles.page}>
       <ScrollView
@@ -44,45 +39,69 @@ export function Keypad({ value, label, deleteLabel, children, footer, onChange }
         contentContainerStyle={styles.entryContent}
         keyboardShouldPersistTaps="handled"
       >
-        <View style={styles.amountArea}>
-          <AppText
-            variant="amountEntry"
-            numberOfLines={1}
-            adjustsFontSizeToFit
-            accessibilityLabel={`${label}, ${amount}`}
-            accessibilityLiveRegion="polite"
-            style={[styles.amount, { fontSize: amountSize(amount) }]}
-          >
-            {amount}
-          </AppText>
-        </View>
+        <EntryAmount value={value} label={label} />
         {children}
       </ScrollView>
       <SafeAreaView edges={['bottom']} style={[styles.panel, { backgroundColor: colors.panel }]}>
-        {ROWS.map((row) => (
-          <View key={row[0]} style={styles.row}>
-            {row.map((key) => (
-              <Pressable
-                key={key}
-                accessibilityRole="button"
-                accessibilityLabel={key === 'delete' ? deleteLabel : key}
-                onPress={() => press(key)}
-                style={({ pressed }) => [
-                  styles.key,
-                  { backgroundColor: colors[pressed ? 'tint' : 'key'] },
-                ]}
-              >
-                {key === 'delete' ? (
-                  <Icon name="backspace" />
-                ) : (
-                  <AppText variant={key === '000' ? 'keyTriple' : 'keyDigit'}>{key}</AppText>
-                )}
-              </Pressable>
-            ))}
-          </View>
-        ))}
+        <Keys value={value} deleteLabel={deleteLabel} onChange={onChange} />
         {footer}
       </SafeAreaView>
+    </View>
+  );
+}
+
+export function EntryAmount({ value, label }: Pick<KeypadProps, 'value' | 'label'>) {
+  const amount = formatMoney(value);
+  return (
+    <View style={styles.amountArea}>
+      <AppText
+        variant="amountEntry"
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        accessibilityLabel={`${label}, ${amount}`}
+        accessibilityLiveRegion="polite"
+        style={[styles.amount, { fontSize: amountSize(amount) }]}
+      >
+        {amount}
+      </AppText>
+    </View>
+  );
+}
+
+export function Keys({
+  value,
+  deleteLabel,
+  onChange,
+}: Pick<KeypadProps, 'value' | 'deleteLabel' | 'onChange'>) {
+  const { colors } = useTheme();
+  const press = (key: KeypadKey) => {
+    const next = pressKey(value, key);
+    if (next.amount !== value.amount) onChange(next);
+  };
+  return (
+    <View style={styles.keys}>
+      {ROWS.map((row) => (
+        <View key={row[0]} style={styles.row}>
+          {row.map((key) => (
+            <Pressable
+              key={key}
+              accessibilityRole="button"
+              accessibilityLabel={key === 'delete' ? deleteLabel : key}
+              onPress={() => press(key)}
+              style={({ pressed }) => [
+                styles.key,
+                { backgroundColor: colors[pressed ? 'tint' : 'key'] },
+              ]}
+            >
+              {key === 'delete' ? (
+                <Icon name="backspace" />
+              ) : (
+                <AppText variant={key === '000' ? 'keyTriple' : 'keyDigit'}>{key}</AppText>
+              )}
+            </Pressable>
+          ))}
+        </View>
+      ))}
     </View>
   );
 }
@@ -103,6 +122,7 @@ const styles = StyleSheet.create({
     borderTopRightRadius: radius.sheet,
     padding: inset.row,
   },
+  keys: { gap: gap.inline },
   row: { flexDirection: 'row', gap: gap.inline },
   key: {
     flex: 1,
