@@ -1,13 +1,45 @@
 import type { DataContext } from '@/data/context';
-import type { Category } from '@/data/types';
+import type { Sql } from '@/data/database/types';
+import type { Category, CategoryType } from '@/data/types';
 import { DomainError } from '@/domain/errors';
-import { builtInCategories } from './builtInCategories';
+import { throwProblems } from '@/domain/records/inputError';
+import { cleanName, nameProblem } from '@/domain/records/names';
+import {
+  builtInCategories,
+  builtInIcons,
+  categoryNameOf,
+  type BuiltInNames,
+} from './builtInCategories';
 import { insertCategory, readCategories, readCategoryRow, updateCategory } from './categoryRows';
 
 export interface CategoryLists {
   readonly expense: readonly Category[];
   readonly income: readonly Category[];
   readonly archived: readonly Category[];
+}
+
+export interface CategoryChange {
+  readonly id: string;
+  readonly name: string;
+  readonly icon: string;
+}
+
+export interface CategoryInput extends CategoryChange {
+  readonly type: CategoryType;
+}
+
+async function checkName(
+  sql: Sql,
+  { id, type, name }: Omit<CategoryInput, 'icon'>,
+  builtInNames: BuiltInNames,
+) {
+  const others = await readCategories(sql, 'type = ? AND id <> ?', [type, id]);
+  throwProblems({
+    name: nameProblem(
+      name,
+      others.map((other) => categoryNameOf(other, builtInNames)),
+    ),
+  });
 }
 
 export function addBuiltInCategories(context: DataContext): Promise<void> {
@@ -37,6 +69,42 @@ export async function listCategories({ database }: DataContext): Promise<Categor
     income: active.filter(({ type }) => type === 'income'),
     archived: categories.filter(({ isArchived }) => isArchived),
   };
+}
+
+export function addCategory(
+  context: DataContext,
+  input: CategoryInput,
+  builtInNames: BuiltInNames,
+): Promise<void> {
+  return context.database.write(async (sql) => {
+    if ((await readCategories(sql, 'id = ?', [input.id])).length > 0) return;
+    await checkName(sql, input, builtInNames);
+    const { id, type, name, icon } = input;
+    await insertCategory(sql, context, {
+      id,
+      type,
+      built_in_key: null,
+      name: cleanName(name),
+      icon,
+    });
+  });
+}
+
+export function changeCategory(
+  context: DataContext,
+  { id, name, icon }: CategoryChange,
+  builtInNames: BuiltInNames,
+): Promise<void> {
+  return context.database.write(async (sql) => {
+    const row = await readCategoryRow(sql, id);
+    await checkName(sql, { id, type: row.type, name }, builtInNames);
+    const newName = cleanName(name);
+    const key = row.built_in_key;
+    await updateCategory(sql, context, row, {
+      name: key !== null && newName === builtInNames[key] ? null : newName,
+      icon: key !== null && icon === builtInIcons[key] ? null : icon,
+    });
+  });
 }
 
 export function archiveCategory(context: DataContext, id: string): Promise<void> {

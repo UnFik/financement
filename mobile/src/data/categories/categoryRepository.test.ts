@@ -5,7 +5,9 @@ import { categoryNameOf, type BuiltInNames } from './builtInCategories';
 import {
   activateCategory,
   addBuiltInCategories,
+  addCategory,
   archiveCategory,
+  changeCategory,
   listCategories,
 } from './categoryRepository';
 
@@ -115,5 +117,85 @@ describe('categoryRepository', () => {
     expect(names).toContain('Entertainment');
     expect(names).toContain('Rumah kontrakan');
     expect(categoryNameOf({ builtInKey: null, name: 'Hiburan' }, english)).toBe('Hiburan');
+  });
+
+  describe('add and change', () => {
+    const category = (values = {}) => ({
+      id: 'sport',
+      type: 'expense' as const,
+      name: ' Olahraga ',
+      icon: 'sport',
+      ...values,
+    });
+    const nameError = (name: string) => ({ code: 'input_invalid', problems: { name } });
+
+    it('CAT-13: adds a category to one list, one time for one id', async () => {
+      await Promise.all([
+        addCategory(data, category(), indonesian),
+        addCategory(data, category(), indonesian),
+      ]);
+      expect(await namesOf('expense')).toEqual([...expenseNames, 'Olahraga']);
+      expect(await namesOf('income')).not.toContain('Olahraga');
+      expect((await listCategories(data)).expense.at(-1)?.icon).toBe('sport');
+      expect(await listHistory(data, 'category', 'sport')).toHaveLength(1);
+    });
+
+    it('CAT-2: refuses an empty name and a name of 51 characters', async () => {
+      const longest = 'Belanja bulanan keluarga di Pasar Minggu dan Depok';
+      const tooLong = 'Belanja bulanan keluarga di Pasar Minggu dan Blok M';
+      const add = (name: string) => addCategory(data, category({ name }), indonesian);
+      await expect(add('  ')).rejects.toMatchObject(nameError('empty'));
+      await expect(add(tooLong)).rejects.toMatchObject(nameError('too_long'));
+      await add(longest);
+      expect(await namesOf('expense')).toContain(longest);
+    });
+
+    it('decision 70: refuses an equal name in the same list, also from the archive', async () => {
+      const add = (type: CategoryType) =>
+        addCategory(data, category({ id: type, type, name: ' hiburan ' }), indonesian);
+      await expect(add('expense')).rejects.toMatchObject(nameError('taken'));
+      await archiveCategory(data, await idOf('expense', 'Hiburan'));
+      await expect(add('expense')).rejects.toMatchObject(nameError('taken'));
+      await add('income');
+      expect(await namesOf('income')).toContain('hiburan');
+      const change = { id: await idOf('expense', 'Rumah'), name: 'HIBURAN', icon: 'house' };
+      await expect(changeCategory(data, change, indonesian)).rejects.toMatchObject(
+        nameError('taken'),
+      );
+    });
+
+    it('decision 70: changes only the capital letters of a name', async () => {
+      await addCategory(data, category({ name: 'olahraga' }), indonesian);
+      await changeCategory(data, category({ name: 'Olahraga' }), indonesian);
+      expect(await namesOf('expense')).toContain('Olahraga');
+    });
+
+    it('CAT-13: keeps the changed name of a built-in category after a new start', async () => {
+      const id = await idOf('expense', 'Hiburan');
+      await changeCategory(data, { id, name: 'Hobi', icon: 'star' }, indonesian);
+      await addBuiltInCategories(data);
+      expect(await namesOf('expense', english)).toContain('Hobi');
+      expect(await namesOf('expense')).toHaveLength(9);
+      const [, changed] = await listHistory(data, 'category', id);
+      expect(changed).toMatchObject({
+        valueBefore: { name: null },
+        valueAfter: { name: 'Hobi', icon: 'star' },
+      });
+    });
+
+    it('UMUM-6: a change of only the icon keeps the name of the language', async () => {
+      const id = await idOf('expense', 'Hiburan');
+      await changeCategory(data, { id, name: 'Hiburan', icon: 'gift' }, indonesian);
+      expect(await namesOf('expense', english)).toContain('Entertainment');
+    });
+
+    it('CAT-2: keeps the old name when the new name is empty', async () => {
+      const id = await idOf('expense', 'Hiburan');
+      const change = { id, name: '', icon: 'music' };
+      await expect(changeCategory(data, change, indonesian)).rejects.toMatchObject(
+        nameError('empty'),
+      );
+      expect(await namesOf('expense')).toEqual(expenseNames);
+    });
   });
 });
