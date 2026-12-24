@@ -3,11 +3,17 @@ import type { LocalDate } from '@/domain/localDate';
 
 export type AmountProblem = 'not_positive' | 'too_large';
 export type NameProblem = 'empty' | 'too_long' | 'taken';
+export type PartsProblem = 'too_few' | 'category_twice' | 'not_positive' | 'sum_different';
 
 export interface InputProblems {
   amount?: AmountProblem;
   name?: NameProblem;
   type?: 'fixed';
+  wallet?: 'missing';
+  destinationWallet?: 'missing' | 'same_wallet';
+  category?: 'missing';
+  parts?: PartsProblem;
+  fee?: AmountProblem;
   date?: 'after_today' | 'after_first_record';
 }
 
