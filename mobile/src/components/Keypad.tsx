@@ -44,16 +44,18 @@ export function Keypad({ value, label, deleteLabel, children, footer, onChange }
         contentContainerStyle={styles.entryContent}
         keyboardShouldPersistTaps="handled"
       >
-        <AppText
-          variant="amountEntry"
-          numberOfLines={1}
-          adjustsFontSizeToFit
-          accessibilityLabel={`${label}, ${amount}`}
-          accessibilityLiveRegion="polite"
-          style={[styles.amount, { fontSize: amountSize(amount) }]}
-        >
-          {amount}
-        </AppText>
+        <View style={styles.amountArea}>
+          <AppText
+            variant="amountEntry"
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            accessibilityLabel={`${label}, ${amount}`}
+            accessibilityLiveRegion="polite"
+            style={[styles.amount, { fontSize: amountSize(amount) }]}
+          >
+            {amount}
+          </AppText>
+        </View>
         {children}
       </ScrollView>
       <SafeAreaView edges={['bottom']} style={[styles.panel, { backgroundColor: colors.panel }]}>
@@ -89,7 +91,12 @@ const styles = StyleSheet.create({
   page: { flex: 1 },
   entry: { flex: 1 },
   entryContent: { flexGrow: 1, justifyContent: 'center', gap: gap.stack, padding: inset.row },
-  amount: { marginHorizontal: -gap.inline, textAlign: 'center' },
+  amountArea: {
+    minHeight: textStyles.amountEntry.fontSize * 1.4,
+    justifyContent: 'center',
+    marginHorizontal: -gap.inline,
+  },
+  amount: { textAlign: 'center' },
   panel: {
     gap: gap.inline,
     borderTopLeftRadius: radius.sheet,

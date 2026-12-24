@@ -47,7 +47,9 @@ describe('Keypad', () => {
     [999_999_999_999, 33],
   ])('shows %d in the size %d', async (amount, fontSize) => {
     await render(keypad(rupiah(amount)));
-    expect(screen.getByText(formatMoney(rupiah(amount)))).toHaveStyle({ fontSize });
+    const text = screen.getByText(formatMoney(rupiah(amount)));
+    expect(text).toHaveStyle({ fontSize });
+    expect(text.parent).toHaveStyle({ minHeight: textStyles.amountEntry.fontSize * 1.4 });
   });
 
   it('uses the full size for an empty amount', async () => {
