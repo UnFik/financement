@@ -39,9 +39,9 @@ export function saveRecord(context: DataContext, input: EntryInput): Promise<voi
     await writeWithWallets(
       sql,
       context,
-      { walletIds, date: input.date, keeps: 'balance' },
+      { walletIds, move: { walletIds, date: input.date, keeps: 'balance' } },
       async () => {
-        await insertRecord(sql, context, row, parts);
+        await insertRecord(sql, context, row, { parts });
         if (fee !== null) await insertFee(sql, context, row, fee);
       },
     );

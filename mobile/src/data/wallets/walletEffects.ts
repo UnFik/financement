@@ -5,28 +5,28 @@ import type { LocalDate } from '@/domain/localDate';
 import { OpeningDateError } from '@/domain/wallets/openingDateError';
 import { readWallet, updateWallet } from './walletRows';
 
-interface WalletEffects {
-  readonly walletIds: readonly (string | null | undefined)[];
-  readonly date?: LocalDate;
-  readonly datedWalletIds?: readonly (string | null | undefined)[];
-  readonly keeps: 'balance' | 'opening balance';
+type WalletIds = readonly (string | null)[];
+
+interface OpeningMove {
+  readonly walletIds: WalletIds;
+  readonly date: LocalDate;
+  readonly keeps: 'balance' | 'opening_balance';
 }
 
-const uniqueIds = (ids: readonly (string | null | undefined)[]) => [
-  ...new Set(ids.filter((id) => typeof id === 'string')),
-];
+interface WalletEffects {
+  readonly walletIds: WalletIds;
+  readonly move?: OpeningMove;
+}
 
-async function readAll(sql: Sql, ids: readonly (string | null | undefined)[]) {
+const uniqueIds = (ids: WalletIds) => [...new Set(ids.filter((id) => typeof id === 'string'))];
+
+async function readAll(sql: Sql, ids: WalletIds) {
   const wallets = [];
   for (const id of uniqueIds(ids)) wallets.push(await readWallet(sql, id));
   return wallets;
 }
 
-export async function checkOpeningDates(
-  sql: Sql,
-  ids: readonly (string | null | undefined)[],
-  date: LocalDate,
-): Promise<void> {
+export async function checkOpeningDates(sql: Sql, ids: WalletIds, date: LocalDate): Promise<void> {
   const later = (await readAll(sql, ids)).filter(({ openingDate }) => openingDate > date);
   if (later.length === 0) return;
   throw new OpeningDateError(later.map(({ id, openingDate }) => ({ walletId: id, openingDate })));
@@ -35,19 +35,19 @@ export async function checkOpeningDates(
 export async function writeWithWallets(
   sql: Sql,
   context: DataContext,
-  { walletIds, date, datedWalletIds = walletIds, keeps }: WalletEffects,
+  { walletIds, move }: WalletEffects,
   write: () => Promise<void>,
 ): Promise<ActivatedWallet[]> {
-  const before = await readAll(sql, [...walletIds, ...datedWalletIds]);
+  const before = await readAll(sql, walletIds);
   await write();
   const activated: ActivatedWallet[] = [];
   for (const { id, openingBalance, openingDate, balance: oldBalance, isArchived } of before) {
-    if (date && openingDate > date && datedWalletIds.includes(id)) {
+    if (move && openingDate > move.date && move.walletIds.includes(id)) {
       const { balance } = await readWallet(sql, id);
-      const correction = keeps === 'balance' ? oldBalance.amount - balance.amount : 0;
+      const correction = move.keeps === 'balance' ? oldBalance.amount - balance.amount : 0;
       await updateWallet(sql, context, id, {
         opening_balance: openingBalance.amount + correction,
-        opening_date: date,
+        opening_date: move.date,
       });
     }
     if (!isArchived) continue;

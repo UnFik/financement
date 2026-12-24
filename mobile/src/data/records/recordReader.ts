@@ -19,6 +19,8 @@ interface JoinedRow extends RecordRow, CategoryColumns {
   destination_name: string | null;
   destination_type: WalletType | null;
   fee_amount: number | null;
+  recorded_balance: number | null;
+  real_balance: number | null;
 }
 
 interface JoinedPart extends CategoryColumns {
@@ -30,11 +32,19 @@ const categoryColumns = `
   c.type AS category_type, c.built_in_key AS category_key,
   c.name AS category_name, c.icon AS category_icon`;
 
+const firstHistory = (name: string) => `
+  CASE WHEN r.type = 'adjustment' THEN (
+    SELECT json_extract(value_after, '$.${name}') FROM change_log
+    WHERE entity = 'record' AND entity_id = r.id ORDER BY change_log.id LIMIT 1
+  ) END AS ${name}`;
+
 const selectRecords = `
   SELECT r.*, ${categoryColumns},
     w.name AS wallet_name, w.type AS wallet_type,
     d.name AS destination_name, d.type AS destination_type,
-    f.amount AS fee_amount
+    f.amount AS fee_amount,
+    ${firstHistory('recorded_balance')},
+    ${firstHistory('real_balance')}
   FROM records r
   JOIN wallets w ON w.id = r.wallet_id
   LEFT JOIN wallets d ON d.id = r.destination_wallet_id
@@ -76,7 +86,14 @@ function toRecord(row: JoinedRow, parts: readonly RecordPart[]): MoneyRecord {
     createdAt: row.created_at,
     wallet: { id: row.wallet_id, name: row.wallet_name, type: row.wallet_type },
   };
-  if (row.type === 'adjustment') return { ...base, kind: 'adjustment' };
+  if (row.type === 'adjustment') {
+    return {
+      ...base,
+      kind: 'adjustment',
+      recordedBalance: money(required(row.recorded_balance), row.currency),
+      realBalance: money(required(row.real_balance), row.currency),
+    };
+  }
   if (row.transfer_id !== null) {
     return { ...base, kind: 'fee', transferId: row.transfer_id, category: categoryOf(row) };
   }

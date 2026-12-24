@@ -91,6 +91,8 @@ export interface TransferRecord extends RecordBase {
 
 export interface AdjustmentRecord extends RecordBase {
   readonly kind: 'adjustment';
+  readonly recordedBalance: Money;
+  readonly realBalance: Money;
 }
 
 export type MoneyRecord =

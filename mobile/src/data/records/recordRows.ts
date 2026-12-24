@@ -69,18 +69,23 @@ async function insertParts(sql: Sql, id: string, parts: readonly PartRow[]) {
   }
 }
 
+interface InsertOptions {
+  readonly parts?: readonly PartRow[];
+  readonly origin?: Pick<RecordRow, 'created_at' | 'time_zone'>;
+  readonly moreHistory?: object;
+}
+
 export async function insertRecord(
   sql: Sql,
   context: Pick<DataContext, 'now' | 'timeZone'>,
   newRow: NewRecordRow,
-  parts: readonly PartRow[] = [],
-  moreHistory: object = {},
+  { parts = [], origin, moreHistory }: InsertOptions = {},
 ): Promise<void> {
   const now = context.now();
   const row: RecordRow = {
     ...newRow,
-    time_zone: context.timeZone(),
-    created_at: now,
+    time_zone: origin?.time_zone ?? context.timeZone(),
+    created_at: origin?.created_at ?? now,
     updated_at: now,
     deleted_at: null,
     deleted_date: null,
