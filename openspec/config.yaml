@@ -1,0 +1,40 @@
+schema: spec-driven
+skillsScope: project
+
+context: |
+  The product is a personal finance app for Android and iPhone. The data stays on the phone first. A server comes in stage 2.
+  Product documents are not in this repository. `docs/README.md` gives their location. Read PRD.md, KEPUTUSAN.md and the design before you write an artifact.
+  A newer owner decision in KEPUTUSAN.md replaces older PRD text.
+  If the PRD, the decisions, the design or a spec are different, stop and report the difference. Do not choose one.
+  Do not add behaviour that is not in the PRD or in the decisions.
+  Each stage builds only its row of PRD section 3. Name the stage that owns each part that is out of scope.
+  Write all artifacts in ASD-STE100 English. Put Indonesian screen text in quotation marks, exactly as in the design.
+  Use sample data only. Do not write real money data, account numbers or credentials.
+  Obey the layers, the data rules and the test method in `docs/architecture.md`.
+
+rules:
+  proposal:
+    - Name the PRD stage and list the PRD codes that the change covers.
+    - Give a list of the parts that are out of scope, each with its stage.
+    - Give a list of the open questions for the owner. Do not answer them with an assumption.
+  specs:
+    - Describe behaviour that a person can see or a test can measure. Do not name classes, tables or libraries.
+    - Write the PRD code in each requirement, for example CAT-8.
+    - Use the example amounts of the PRD in the scenarios.
+    - Give a scenario for each error state, each empty state and the use without internet.
+  design:
+    - Write a design only when there is a decision with more than one good option. Give the reason for the decision.
+  tasks:
+    - Group the tasks by build track, so that developers can work in parallel. Each track names the folders that it owns.
+    - One task is one small commit. Each task names its test.
+    - Put the tasks that change shared files in the group of the Tech Lead Manager.
+    - Add the mark "phone test" to a task that needs a physical phone.
+
+operations:
+  apply:
+    guidance:
+      - Run `npm run check` in `mobile` before each commit.
+      - Set a task to done only after its test passes. Say clearly which parts are not tested.
+  archive:
+    guidance:
+      - Archive a change only after the owner accepts the stage.

@@ -1,0 +1,88 @@
+# Architecture of the app
+
+This document gives the rules that each developer must obey in `mobile`. The specs in `openspec` give the behaviour. This document gives the structure.
+
+## Folders and layers
+
+All source code is in `mobile/src`.
+
+| Folder | Contents | Can import from |
+|---|---|---|
+| `app` | The routes of Expo Router. A route file imports one screen and shows it. It has no logic | `features`, `components`, `hooks`, `theme`, `i18n` |
+| `features/<name>` | The screens, the parts and the hooks of one feature | `components`, `hooks`, `data`, `domain`, `theme`, `i18n` |
+| `components` | The shared parts of the user interface, made from the design system | `hooks`, `domain`, `theme`, `i18n` |
+| `hooks` | The shared hooks. This is the only folder that can use `useEffect` | `data`, `domain`, `theme`, `i18n` |
+| `data` | The database, the migrations and the repositories. This is the only folder with SQL | `domain` |
+| `domain` | Pure TypeScript: money, dates, periods, balances and checks. No React and no database | nothing |
+| `i18n` | The screen texts and the translate function | nothing |
+| `theme` | The design tokens and the text styles | nothing |
+| `test` | Tools for tests only | all folders |
+
+- A feature does not import from a different feature. If two features need the same part, move the part to `components`, `hooks` or `domain`.
+- ESLint checks these rules. Do not disable a rule to make a check pass.
+
+## State
+
+- Screens read data with TanStack Query. The query function calls a repository.
+- After each write, the app marks all queries as old. SQLite is on the phone, so a new read is fast. This rule prevents an old balance on a screen (CAT-5).
+- A form keeps its state in `useReducer` or `useState`. A change of the record type keeps the amount, the name and the date (CAT-12).
+- Do not use `useEffect` in a component. Calculate a value during the render, or do the work in the event handler.
+
+## Money
+
+- An amount is a safe integer in the smallest unit of the currency, together with a currency code (UANG-1, UANG-2). IDR has 2 decimals (UANG-3), thus Rp 25.500 is `2550000`.
+- Do not use a number with a decimal point for money. Do not use `parseFloat` for money.
+- The largest amount that a user can enter is Rp 999.999.999.999.
+- Round only at the end of a calculation, away from zero at the middle (UANG-5). The functions in `domain/money` do this.
+- `formatMoney` in `domain/money` is the only function that makes money text. It shows `Rp 25.500`, with a no-break space, as in the design. It shows sen only when there are sen (UANG-4).
+
+## Dates
+
+- A record has a local date (`YYYY-MM-DD`), an IANA time zone and the UTC time of its creation. Use the local date for days, months and lists (TGL-1).
+- Do not make a `Date` object from a local date to calculate days. Use the functions in `domain/localDate`.
+- "Month" means a period with a start day. The start day is 1 in stage 1. Use `domain/period`, so that stage 3 can change the start day (TGL-5).
+
+## Database
+
+- The app has one connection to one SQLite file. `data/database` opens it and runs the migrations. `PRAGMA user_version` has the number of the last migration.
+- A migration that is in a tag does not change again. Add a new migration.
+- A repository is a set of functions. Each function gets the `DataContext`: the database, the clock, the id maker and the time zone. Tests give their own values.
+- Each write runs in one transaction, together with its row in `change_log`. The row has the time, the value before and the value after (PRD 4.4). In stage 2, the same rows are the queue for the sync.
+- Ids are UUIDs. The form makes the id of a new record when it opens. A second save with the same id does not make a second record (CAT-8).
+- The balance is not a column. The app calculates it: the opening balance plus all records that are not deleted (PRD 4.4).
+- Delete sets `deleted_at`. The app removes the row and its history permanently 30 days later (CAT-6).
+- A repository throws a `DomainError` with a code. The screen changes the code into text. An error contains no amounts and no names (PRIV-1).
+
+## Encryption
+
+- The production app uses SQLCipher (AMAN-1). The key is a random value in `expo-secure-store`.
+- Expo Go and the web test tool have no SQLCipher and give no error. For this reason the app reads `PRAGMA cipher_version` before it sets the key.
+- A production build without SQLCipher does not open the database and shows an error.
+- A development build without SQLCipher opens the database and shows a notice that only sample data is permitted.
+
+## Screen texts
+
+- All texts are in `src/i18n/id`, with one file for each feature. Each developer changes only the file of their own feature.
+- Use `t('feature.key')`. TypeScript rejects a key that is not there.
+- Do not make a sentence from parts, because a different language can have a different order. Use one text with variables.
+
+## User interface
+
+- Take each colour, size and text style from `theme`. Do not write a colour or a font size in a feature.
+- A touch target is 48 or more in height and width.
+- Each button has a role and a name for the screen reader. An amount has a sign or a word. Colour alone gives no information (AKSES-1, AKSES-5).
+- Do not give a fixed height to a box that contains text. The text must stay complete at 200% (AKSES-3).
+- Use `FlatList` or `SectionList` for a list of records.
+
+## Tests
+
+| Part | Method |
+|---|---|
+| `domain` | Unit tests with the examples of the PRD |
+| `data` | Tests with a real SQLite database in memory. The SQL is the same as in the app |
+| `features` | Render the screen with the database in memory, press the buttons and read the result |
+| Phone | A person does the tasks with the mark "phone test". Report them as not tested until then |
+
+- Put a test next to its file, with the name `<file>.test.ts` or `<file>.test.tsx`.
+- Write the PRD code in the test name, for example `CAT-8: saves one record after two fast taps`.
+- The web version is a test tool only. It lets the team look at a screen in a browser. The product has no web version.
