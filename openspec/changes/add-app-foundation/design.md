@@ -48,6 +48,8 @@ The order is: read `PRAGMA cipher_version`, set the key, read `PRAGMA cipher_sta
 
 Android can copy the app files to the Google account. The key in `expo-secure-store` cannot go with them, because the phone hardware protects it. The copy of the database is then unreadable on a new phone. For this reason `android.allowBackup` is `false`. In stage 2, the account gives the backup.
 
+Some phones with Android 12 or later ignore this setting when they copy the files directly to a new phone. The plugin of `expo-secure-store` adds rules that permit only the shared preferences in such a copy. The database file stays on the old phone, and the app on the new phone starts empty.
+
 ### 5. One font family for each weight
 
 Expo SDK 58 can load a variable font, and it can put more than one weight in a family. On Android 9 and older, a font that the app loads at run time shows only one weight of the family. The font plugin does not work in Expo Go and on web.

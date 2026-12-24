@@ -4,8 +4,8 @@ The Tech Lead Manager does sections 1 to 7. One developer does section 8. Sectio
 
 ## 1. Configuration (Tech Lead Manager: the root of `mobile`)
 
-- [ ] 1.1 Set the package name, the scripts, the app config, TypeScript, Metro, Prettier and Jest. Remove the template code. Check: `npm run typecheck` passes, and `npx expo config` shows the plugins
-- [ ] 1.2 Add the ESLint config with the rules for the layers, the effects and the comments. Test: `eslint.config.test.ts` gives a bad and a good example to each rule
+- [x] 1.1 Set the package name, the scripts, the app config, TypeScript, Metro, Prettier, Jest and the standard lint rules. Remove the template code. Check: `npm run check` passes, and `npx expo config` shows the plugins
+- [ ] 1.2 Add our own lint rules for the layers, the effects and the comments. Test: `eslint.config.test.ts` gives a bad and a good example to each rule
 
 ## 2. Theme (Tech Lead Manager: `src/theme`)
 

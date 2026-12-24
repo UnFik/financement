@@ -1,0 +1,7 @@
+.expo/
+expo-env.d.ts
+.kotlin/
+.metro-health-check*
+*.orig.*
+yarn-debug.*
+yarn-error.*
