@@ -14,7 +14,7 @@ export const start = {
   startNew: 'Mulai baru',
   confirmTitle: 'Mulai dengan data baru?',
   confirmText:
-    'Catatan lama tidak tampil lagi di app. File lamanya tetap ada di HP dan tidak dihapus.',
+    'Catatan lama tidak bisa dibuka lagi dari app ini. File lamanya tetap ada di HP dan tidak dihapus.',
   confirm: 'Ya, mulai baru',
   sampleNotice: 'Versi uji tanpa kunci data. Pakai data contoh saja.',
 } as const;
