@@ -1,7 +1,9 @@
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { Text } from 'react-native';
+import { useCategories } from '@/hooks/queries/useCategories';
 import { useAppStart, type AppStart } from '@/hooks/useAppStart';
 import { createTestData } from '@/test/createTestData';
+import { builtInCategoryNames } from '@/i18n';
 import { AppFrame } from './AppFrame';
 import { TestNotice } from './TestNotice';
 
@@ -17,11 +19,21 @@ function show(start: AppStart) {
   return render(
     <AppFrame>
       <Text>Isi app</Text>
+      <CategoryNames />
       <TestNotice />
       <TestNotice isShort />
     </AppFrame>,
   );
 }
+
+function CategoryNames() {
+  const { data } = useCategories();
+  const categories = data ? [...data.expense, ...data.income] : [];
+  return categories.map(({ id, builtInKey }) => (
+    <Text key={id}>{builtInKey && builtInCategoryNames[builtInKey]}</Text>
+  ));
+}
+
 const showError = (code: FailedStart['code'], isBusy = false) =>
   show({ status: 'failed', code, isBusy, retry, startNew });
 const button = (name: string) => screen.queryByRole('button', { name });
@@ -46,6 +58,13 @@ describe('AppFrame', () => {
       expect(screen.queryAllByText(/^Versi uji\./)).toHaveLength(count);
     },
   );
+
+  it('CAT-7: adds the built-in categories, and each one has a name', async () => {
+    await show({ status: 'ready', data: { context: await createTestData(), isEncrypted: true } });
+    await waitFor(() => expect(screen.getByText('Makan & Minum')).toBeOnTheScreen());
+    expect(screen.getAllByText('Lainnya')).toHaveLength(2);
+    expect(screen.getByText('Gaji')).toBeOnTheScreen();
+  });
 
   it.each<[FailedStart['code'], string]>([
     ['database_unreadable', 'Data belum bisa dibuka dengan aman'],

@@ -1,4 +1,4 @@
-import { categories } from './categories';
+import { builtInCategoryNames, categories } from './categories';
 import { common } from './common';
 import { dateNames, dates } from './dates';
 import { favorites } from './favorites';
@@ -29,4 +29,4 @@ export const texts = {
   trash,
   wallets,
 };
-export { dateNames };
+export { builtInCategoryNames, dateNames };
