@@ -1,10 +1,12 @@
 import { fireEvent } from '@testing-library/react-native';
 import { renderRouter, screen, testRouter } from 'expo-router/testing-library';
 import { PermissionsAndroid } from 'react-native';
+import { createTestData } from '@/test/createTestData';
+import { createWrapper } from '@/test/renderWithData';
 import { PrivacyScreen } from './PrivacyScreen';
 import { WelcomeScreen } from './WelcomeScreen';
 
-const show = (initialUrl: string) =>
+const show = async (initialUrl: string) =>
   renderRouter(
     {
       'onboarding/index': WelcomeScreen,
@@ -12,7 +14,7 @@ const show = (initialUrl: string) =>
       'onboarding/wallet': () => null,
       'onboarding/later/[part]': () => null,
     },
-    { initialUrl },
+    { initialUrl, wrapper: createWrapper(await createTestData()) },
   );
 const press = (name: string) => fireEvent.press(screen.getByRole('button', { name }));
 

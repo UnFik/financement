@@ -1,5 +1,5 @@
-import { fireEvent, waitFor } from '@testing-library/react-native';
-import { renderRouter, screen } from 'expo-router/testing-library';
+import { act, fireEvent, waitFor } from '@testing-library/react-native';
+import { renderRouter, screen, testRouter } from 'expo-router/testing-library';
 import { openData } from '@/data/openData';
 import { getIntroduction } from '@/data/settings/introduction';
 import { listWallets } from '@/data/wallets/walletRepository';
@@ -28,7 +28,7 @@ const enterName = (name: string) =>
   fireEvent.changeText(screen.getByLabelText('Nama dompet'), name);
 const expectHome = () => waitFor(() => expect(screen).toHavePathname('/'));
 
-describe('Introduction, first wallet', () => {
+describe('Introduction, first wallet and skip', () => {
   it('UMUM-2: makes the wallet, opens Beranda and does not come again', async () => {
     const context = await createTestData();
     await openWallet(context);
@@ -90,6 +90,70 @@ describe('Introduction, first wallet', () => {
     ).toHaveDisplayValue('Uang harian');
     write.mockRestore();
     await press('Coba lagi');
+    await expectHome();
+    expect(await listWallets(context)).toHaveLength(1);
+  });
+
+  it.each(['/onboarding', '/onboarding/privacy', '/onboarding/wallet'] as const)(
+    'decision 54: "Lewati" on %s makes one wallet "Tunai" with Rp 0',
+    async (path) => {
+      const context = await createTestData();
+      await start(context);
+      await screen.findByRole('button', { name: 'Mulai' });
+      if (path !== '/onboarding') await testRouter.push(path);
+      await press('Lewati');
+      await expectHome();
+      expect(await listWallets(context)).toMatchObject([
+        { name: 'Tunai', type: 'cash', balance: rupiah(0), openingDate: '2026-12-21' },
+      ]);
+    },
+  );
+
+  it('decision 54: "Lewati" does not use the input of page 3', async () => {
+    const context = await createTestData();
+    await openWallet(context);
+    await press('Rekening bank');
+    await press('Saldo awal, Rp\u00a00');
+    await press('5');
+    await press('Simpan');
+    await enterName('Uang harian');
+    await press('Lewati');
+    await expectHome();
+    expect(await listWallets(context)).toMatchObject([
+      { name: 'Tunai', type: 'cash', balance: rupiah(0) },
+    ]);
+  });
+
+  it('CAT-8: two fast taps on "Lewati" make one wallet', async () => {
+    const context = await createTestData();
+    await start(context);
+    const { write } = context.database;
+    let finish = () => {};
+    const isReady = new Promise<void>((resolve) => {
+      finish = resolve;
+    });
+    jest.spyOn(context.database, 'write').mockImplementation(async (work) => {
+      await isReady;
+      return write(work);
+    });
+    await press('Lewati');
+    await press('Lewati');
+    await act(async () => finish());
+    await expectHome();
+    expect(await listWallets(context)).toHaveLength(1);
+  });
+
+  it('shows the error page after a failed "Lewati" and tries again', async () => {
+    const context = await createTestData();
+    await start(context);
+    await screen.findByRole('button', { name: 'Lewati' });
+    jest.spyOn(console, 'error').mockImplementation();
+    const write = jest.spyOn(context.database, 'write').mockRejectedValueOnce(new Error('full'));
+    await press('Lewati');
+    expect(await screen.findByText('Halaman belum bisa dibuka')).toBeOnTheScreen();
+    write.mockRestore();
+    await press('Coba lagi');
+    await press('Lewati');
     await expectHome();
     expect(await listWallets(context)).toHaveLength(1);
   });

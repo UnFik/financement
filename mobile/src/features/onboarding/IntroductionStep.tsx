@@ -1,9 +1,12 @@
 import { useRouter } from 'expo-router';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { AppText } from '@/components/AppText';
+import { Button } from '@/components/Button';
 import { IconButton } from '@/components/IconButton';
+import { useData } from '@/hooks/DataProvider';
+import { useSkipIntroduction } from '@/hooks/queries/useIntroduction';
 import { t } from '@/i18n';
 import { gap, inset, margin, touchTarget, useTheme } from '@/theme';
 
@@ -42,7 +45,9 @@ export function IntroductionStep({
             )}
           </View>
           <Progress step={step} />
-          <View style={styles.side} />
+          <View style={[styles.side, styles.end]}>
+            <SkipButton />
+          </View>
         </View>
       </SafeAreaView>
       <KeyboardAvoidingView behavior="padding" style={styles.page}>
@@ -64,6 +69,22 @@ export function IntroductionStep({
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
+  );
+}
+
+function SkipButton() {
+  const { newId } = useData();
+  const [id] = useState(() => newId());
+  const skip = useSkipIntroduction();
+  if (skip.error) throw skip.error;
+  return (
+    <Button
+      label={t('onboarding.skip')}
+      variant="text"
+      isCompact
+      isBusy={skip.isPending}
+      onPress={() => skip.mutate({ id, name: t('onboarding.skippedWallet') })}
+    />
   );
 }
 
@@ -103,6 +124,7 @@ const styles = StyleSheet.create({
     paddingVertical: gap.inline,
   },
   side: { flex: 1, minHeight: touchTarget, justifyContent: 'center', alignItems: 'flex-start' },
+  end: { alignItems: 'flex-end' },
   progress: { flexDirection: 'row', alignItems: 'center', gap: gap.inline },
   bar: { width: 28, borderRadius: 3 },
   scroll: { flexGrow: 1 },

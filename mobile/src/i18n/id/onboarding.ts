@@ -17,6 +17,8 @@ export const onboarding = {
   privacyTitle: 'Datamu disimpan di HP ini',
   progress: '%{step}/%{count}',
   progressName: 'Langkah %{step} dari %{count}',
+  skip: 'Lewati',
+  skippedWallet: 'Tunai',
   start: 'Mulai',
   walletTitle: 'Dompet pertama',
   welcomeTitle: 'Catat uang, tahu sisanya.',
