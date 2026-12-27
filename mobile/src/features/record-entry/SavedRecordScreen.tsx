@@ -5,11 +5,12 @@ import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { EmptyState } from '@/components/EmptyState';
 import { PageHeader } from '@/components/PageHeader';
+import { Receipt } from '@/components/Receipt';
 import { formatMoney } from '@/domain/money';
 import { useRecord } from '@/hooks/queries/useRecords';
 import { t } from '@/i18n';
 import { inset, margin, radius, useTheme } from '@/theme';
-import { SavedReceipt } from './SavedReceipt';
+import { savedRecordView } from './savedRecord';
 
 const CONTENT_WIDTH = 480;
 
@@ -40,9 +41,13 @@ export function SavedRecordScreen() {
                 {`${entry.name} · ${formatMoney(entry.amount)}`}
               </AppText>
             </View>
-            <SavedReceipt
+            <Receipt
               record={entry}
-              onPress={() => router.push({ pathname: '/records/[id]', params: { id } })}
+              {...savedRecordView(entry)}
+              open={{
+                hint: t('recordEntry.savedOpen'),
+                onPress: () => router.push({ pathname: '/records/[id]', params: { id } }),
+              }}
             />
             <View style={styles.footer}>
               <Button label={t('recordEntry.savedDone')} onPress={finish} />

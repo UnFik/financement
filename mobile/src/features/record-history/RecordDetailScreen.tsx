@@ -7,12 +7,12 @@ import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { ConfirmSheet } from '@/components/ConfirmSheet';
 import { PageHeader } from '@/components/PageHeader';
+import { Receipt } from '@/components/Receipt';
 import { SaveFailed } from '@/components/SaveFailed';
 import { useDeleteRecord, useRecord } from '@/hooks/queries/useRecords';
 import { t } from '@/i18n';
 import { inset, margin, useTheme } from '@/theme';
 import { deleteQuestion } from './deleteQuestion';
-import { DetailReceipt } from './DetailReceipt';
 import { recordDetail } from './recordDetail';
 import { RecordMissing } from './RecordMissing';
 
@@ -58,7 +58,12 @@ export function RecordDetailScreen() {
         {detail ? (
           <>
             <ActivatedWallets />
-            <DetailReceipt record={record} detail={detail} />
+            <Receipt
+              record={record}
+              amount={detail.amount}
+              type={detail.type}
+              values={detail.values}
+            />
             {detail.note && (
               <AppText variant="detailCaption" color="muted" style={styles.note}>
                 {detail.note}

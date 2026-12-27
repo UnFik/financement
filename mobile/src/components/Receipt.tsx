@@ -1,41 +1,47 @@
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Line, Svg } from 'react-native-svg';
-import { AppText } from '@/components/AppText';
-import { IconTile } from '@/components/IconTile';
-import { recordName, recordPicture } from '@/components/RecordRow';
-import type { MoneyRecord } from '@/data/types';
 import { gap, inset, margin, radius, useTheme } from '@/theme';
-import type { RecordDetail } from './recordDetail';
+import { AppText } from './AppText';
+import { IconTile } from './IconTile';
+import { recordName, recordPicture, type RowRecord } from './RecordRow';
 
-interface DetailReceiptProps {
-  record: MoneyRecord;
-  detail: RecordDetail;
+export interface ReceiptValue {
+  readonly label: string;
+  readonly value: string;
+}
+
+interface ReceiptProps {
+  record: RowRecord;
+  amount: string;
+  type: string;
+  values: readonly ReceiptValue[];
+  open?: { hint: string; onPress: () => void };
 }
 
 const CIRCLE = 76;
 const NOTCH = 22;
 const LARGE_TEXT = 1.3;
 
-export function DetailReceipt({ record, detail }: DetailReceiptProps) {
+export function Receipt({ record, amount, type, values, open }: ReceiptProps) {
   const { colors } = useTheme();
   const { fontScale } = useWindowDimensions();
   const { icon, tone } = recordPicture(record);
   const isLarge = fontScale >= LARGE_TEXT;
   const canvas = { backgroundColor: colors.canvas };
-  return (
-    <View style={[styles.receipt, { backgroundColor: colors.surface }]}>
+  const content = (
+    <>
       <View style={styles.summary}>
         <View style={[styles.circle, canvas]}>
           <IconTile name={icon} tone={tone} />
         </View>
         <AppText variant="amountTotal" numberOfLines={1} adjustsFontSizeToFit>
-          {detail.amount}
+          {amount}
         </AppText>
         <AppText variant="titleDialog" style={styles.center}>
           {recordName(record)}
         </AppText>
         <AppText variant="detailCaption" color="muted" style={styles.center}>
-          {detail.type}
+          {type}
         </AppText>
       </View>
       <View style={styles.tear}>
@@ -54,11 +60,11 @@ export function DetailReceipt({ record, detail }: DetailReceiptProps) {
         <View style={[styles.notch, canvas]} />
       </View>
       <View style={styles.values}>
-        {detail.values.map(({ label, value }, index) => (
+        {values.map(({ label, value }, index) => (
           <View
             key={`${index} ${label}`}
-            accessible
-            accessibilityLabel={`${label}, ${value}`}
+            accessible={!open}
+            accessibilityLabel={open ? undefined : `${label}, ${value}`}
             style={[
               isLarge ? styles.stacked : styles.row,
               index > 0 && [styles.separator, { borderColor: colors.track }],
@@ -71,7 +77,23 @@ export function DetailReceipt({ record, detail }: DetailReceiptProps) {
           </View>
         ))}
       </View>
-    </View>
+    </>
+  );
+  if (!open) {
+    return <View style={[styles.receipt, { backgroundColor: colors.surface }]}>{content}</View>;
+  }
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityHint={open.hint}
+      onPress={open.onPress}
+      style={({ pressed }) => [
+        styles.receipt,
+        { backgroundColor: colors[pressed ? 'key' : 'surface'] },
+      ]}
+    >
+      {content}
+    </Pressable>
   );
 }
 

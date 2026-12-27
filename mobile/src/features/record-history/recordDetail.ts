@@ -1,3 +1,4 @@
+import type { ReceiptValue } from '@/components/Receipt';
 import { categoryNameOf } from '@/data/categories/builtInCategories';
 import type { AdjustmentRecord, CategoryLabel, MoneyRecord, TransferRecord } from '@/data/types';
 import { partsOf } from '@/domain/localDate';
@@ -5,15 +6,10 @@ import { addMoney, formatMoney, negateMoney } from '@/domain/money';
 import { isCreditCard, toShownBalance } from '@/domain/wallets/walletType';
 import { builtInCategoryNames, formatDate, t } from '@/i18n';
 
-export interface DetailValue {
-  readonly label: string;
-  readonly value: string;
-}
-
 export interface RecordDetail {
   readonly amount: string;
   readonly type: string;
-  readonly values: readonly DetailValue[];
+  readonly values: readonly ReceiptValue[];
   readonly note?: string;
 }
 
@@ -75,14 +71,14 @@ export function recordDetail(record: OwnRecord): RecordDetail {
   }
 }
 
-const categoryValue = (category: CategoryLabel): DetailValue => ({
+const categoryValue = (category: CategoryLabel): ReceiptValue => ({
   label: t('recordHistory.category'),
   value: nameOf(category),
 });
 
 function transferDetail(
   { amount, fee, wallet, destinationWallet }: TransferRecord,
-  date: DetailValue,
+  date: ReceiptValue,
 ): RecordDetail {
   const total =
     fee &&
@@ -108,7 +104,7 @@ function transferDetail(
 
 function adjustmentDetail(
   { amount, wallet: { type }, recordedBalance, realBalance }: AdjustmentRecord,
-  values: readonly DetailValue[],
+  values: readonly ReceiptValue[],
 ): RecordDetail {
   const texts = isCreditCard(type) ? creditCardTexts : ordinaryTexts;
   return {
