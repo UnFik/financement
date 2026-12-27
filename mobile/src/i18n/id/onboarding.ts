@@ -1,1 +1,21 @@
-export const onboarding = {} as const;
+export const onboarding = {
+  account: 'Sudah punya akun? Masuk',
+  aboutData: 'Tentang data',
+  dataWarning:
+    'Tanpa akun, data bisa hilang bila HP rusak atau app dihapus. Buat akun kapan saja untuk cadangan.',
+  next: 'Lanjut',
+  pictureBill: 'Tagihan',
+  pictureBillDate: '25 Des',
+  pictureRecord: 'Kopi',
+  pictureRecordAmount: '18.000',
+  pointFast: 'Catat dalam beberapa detik',
+  pointNoAccount: 'Tidak perlu akun untuk mulai',
+  pointOffline: 'Bisa dipakai tanpa internet',
+  pointPlan: 'Pantau anggaran dan tagihan',
+  pointPrivate: 'Tidak dijual dan tidak untuk iklan',
+  privacyTitle: 'Datamu disimpan di HP ini',
+  progress: '%{step}/%{count}',
+  progressName: 'Langkah %{step} dari %{count}',
+  start: 'Mulai',
+  welcomeTitle: 'Catat uang, tahu sisanya.',
+} as const;

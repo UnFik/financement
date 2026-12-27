@@ -1,5 +1,1 @@
-import { TemporaryScreen } from '@/features/foundation/TemporaryScreen';
-
-export default function OnboardingPrivacyRoute() {
-  return <TemporaryScreen />;
-}
+export { PrivacyScreen as default } from '@/features/onboarding/PrivacyScreen';
