@@ -1,26 +1,24 @@
 import { useRouter } from 'expo-router';
 import { useReducer, useState } from 'react';
-import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
+import { Keyboard, KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { AppText } from '@/components/AppText';
-import type { CategoryOption } from '@/components/CategoryPanel';
 import { EntryAmount, Keys } from '@/components/Keypad';
 import { TestNotice } from '@/components/TestNotice';
 import type { WalletOption } from '@/components/WalletPicker';
-import type { CategoryType } from '@/domain/records/recordType';
-import { partsOf } from '@/domain/localDate';
 import { useToday } from '@/hooks/useToday';
-import { formatDate, t } from '@/i18n';
+import { t } from '@/i18n';
 import { gap, inset, radius, useTheme } from '@/theme';
 import { CategoryAndWallet } from './CategoryAndWallet';
 import { changeEntryForm, startEntryForm, type EntryFormStart } from './entryForm';
+import { EntryDate } from './EntryDate';
 import { EntryHeader } from './EntryHeader';
+import { EntryPanels, type CategoryOptions, type EntryPanel } from './EntryPanels';
 import { NameField } from './NameField';
 
 interface EntryPageProps {
   start: EntryFormStart;
   wallets: readonly WalletOption[];
-  categories: Readonly<Record<CategoryType, readonly CategoryOption[]>>;
+  categories: CategoryOptions;
 }
 
 const CONTENT_WIDTH = 480;
@@ -31,10 +29,28 @@ export function EntryPage({ start, wallets, categories }: EntryPageProps) {
   const today = useToday();
   const [form, change] = useReducer(changeEntryForm, start, startEntryForm);
   const [isTyping, setIsTyping] = useState(false);
+  const [panel, setPanel] = useState<EntryPanel | null>(null);
+  const [knownWalletIds, setKnownWalletIds] = useState<readonly string[] | null>(null);
   const { type, amount, name, date } = form;
   const wallet = wallets.find(({ id }) => id === form.walletIds[type]);
   const options = type === 'transfer' ? [] : categories[type];
   const category = options.find(({ id }) => id === form.categoryId);
+
+  const newWallet = knownWalletIds && wallets.find(({ id }) => !knownWalletIds.includes(id));
+  if (newWallet) {
+    setKnownWalletIds(null);
+    change({ change: 'wallet', walletId: newWallet.id });
+  }
+
+  const open = (next: EntryPanel) => {
+    Keyboard.dismiss();
+    setPanel(next);
+  };
+  const addWallet = () => {
+    setPanel(null);
+    setKnownWalletIds(wallets.map(({ id }) => id));
+    router.push({ pathname: '/wallets/new', params: { from: 'record' } });
+  };
 
   return (
     <SafeAreaView
@@ -56,14 +72,7 @@ export function EntryPage({ start, wallets, categories }: EntryPageProps) {
         >
           <View style={styles.top}>
             <TestNotice isShort />
-            <AppText color="muted">
-              {t('recordEntry.scope', {
-                date:
-                  date === today
-                    ? t('recordEntry.scopeToday')
-                    : formatDate(partsOf(date), 'shortWeekday'),
-              })}
-            </AppText>
+            <EntryDate date={date} today={today} onPress={() => open('date')} />
           </View>
           <EntryAmount value={amount} label={t('recordEntry.amount')} />
           <NameField
@@ -76,8 +85,8 @@ export function EntryPage({ start, wallets, categories }: EntryPageProps) {
             <CategoryAndWallet
               category={category}
               wallet={wallet}
-              onOpenCategories={() => {}}
-              onOpenWallets={() => {}}
+              onOpenCategories={() => open('category')}
+              onOpenWallets={() => open('wallet')}
             />
           )}
         </ScrollView>
@@ -96,6 +105,16 @@ export function EntryPage({ start, wallets, categories }: EntryPageProps) {
           </SafeAreaView>
         )}
       </KeyboardAvoidingView>
+      <EntryPanels
+        panel={panel}
+        form={form}
+        today={today}
+        wallets={wallets}
+        categories={categories}
+        onChange={change}
+        onAddWallet={addWallet}
+        onClose={() => setPanel(null)}
+      />
     </SafeAreaView>
   );
 }

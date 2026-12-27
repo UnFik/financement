@@ -9,6 +9,7 @@ export const recordEntry = {
   categoryIncomeTitle: 'Kategori pemasukan',
   categorySplit: 'Bagi ke beberapa kategori',
   categorySplitText: 'Untuk satu belanja campuran',
+  dateChange: 'Ganti tanggal',
   dateNextMonth: 'Bulan berikutnya',
   datePreviousMonth: 'Bulan sebelumnya',
   dateSelected: 'dipilih',

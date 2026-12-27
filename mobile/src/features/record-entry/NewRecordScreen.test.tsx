@@ -6,7 +6,10 @@ import { PageStack } from '@/components/PageStack';
 import { createRecordFixtures, type RecordFixtures } from '@/data/records/recordFixtures';
 import { saveRecord } from '@/data/records/recordRepository';
 import { hasRecords } from '@/data/records/recordTotals';
+import { parseLocalDate } from '@/domain/localDate';
+import { rupiah } from '@/domain/money';
 import { DataProvider } from '@/hooks/DataProvider';
+import { useCreateWallet } from '@/hooks/queries/useWallets';
 import { t } from '@/i18n';
 import { createTestData, type TestData } from '@/test/createTestData';
 import { createWrapper } from '@/test/renderWithData';
@@ -20,12 +23,34 @@ const OtherPage = () => {
   return <Text onPress={() => router.back()}>Halaman lain</Text>;
 };
 
+const NewWalletPage = () => {
+  const router = useRouter();
+  const { mutate } = useCreateWallet();
+  const save = () =>
+    mutate(
+      {
+        id: 'Dompet kerja',
+        name: 'Dompet kerja',
+        type: 'digital',
+        shownOpeningBalance: rupiah(10_000),
+        openingDate: parseLocalDate('2026-12-21'),
+      },
+      { onSuccess: () => router.back() },
+    );
+  return <Text onPress={save}>Simpan dompet</Text>;
+};
+
 const pages = {
   _layout: PageStack,
   index: () => <Text>Beranda</Text>,
   'records/new': NewRecordScreen,
   'later/[part]': OtherPage,
+  'wallets/new': NewWalletPage,
 };
+
+async function expectForm(...values: string[]) {
+  for (const value of values) await screen.findByLabelText(value);
+}
 
 async function openForm(wrapper = createWrapper(context)) {
   await renderRouter(pages, { initialUrl: '/', wrapper });
@@ -35,6 +60,7 @@ async function openForm(wrapper = createWrapper(context)) {
 
 const button = (name: string | RegExp) => screen.getByRole('button', { name });
 const press = (name: string | RegExp) => fireEvent.press(button(name));
+const choose = (name: string | RegExp) => fireEvent.press(screen.getByRole('radio', { name }));
 const nameInput = () => screen.getByLabelText('Nama');
 
 async function typeAmount(...keys: string[]) {
@@ -43,7 +69,7 @@ async function typeAmount(...keys: string[]) {
 
 async function selectType(from: string, to: string) {
   await press(from);
-  await fireEvent.press(screen.getByRole('radio', { name: to }));
+  await choose(to);
 }
 
 beforeEach(async () => {
@@ -82,7 +108,7 @@ describe('new record form', () => {
     expect(screen.getAllByRole('radio')).toHaveLength(3);
     expect(screen.getByRole('radio', { name: 'Pengeluaran' })).toBeChecked();
     expect(screen.getByRole('radio', { name: 'Pemasukan' })).not.toBeChecked();
-    await fireEvent.press(screen.getByRole('radio', { name: 'Pemasukan' }));
+    await choose('Pemasukan');
     expect(button('Pemasukan')).toBeOnTheScreen();
     expect(screen.queryByRole('radio')).toBeNull();
     expect(screen.getByLabelText('Nominal, Rp\u00a050.000')).toBeOnTheScreen();
@@ -128,5 +154,82 @@ describe('new record form', () => {
     expect(screen.getByLabelText('Nominal, Rp\u00a05.000')).toBeOnTheScreen();
     await selectType('Pengeluaran', 'Pemasukan');
     expect(screen.queryByRole('button', { name: 'Foto struk' })).toBeNull();
+  });
+});
+
+describe('choices of the form', () => {
+  beforeEach(async () => {
+    await openForm();
+    await typeAmount('1', '8', '000');
+    await fireEvent.changeText(nameInput(), 'Kopi');
+  });
+
+  it('CAT-13: a category changes only the category', async () => {
+    await press('Kategori, Pilih kategori');
+    await choose('Makan & Minum, Kategori');
+    await expectForm(
+      'Kategori, Makan & Minum',
+      'Dompet, Tunai',
+      'Pribadi · Hari ini',
+      'Nominal, Rp\u00a018.000',
+    );
+    expect(nameInput()).toHaveDisplayValue('Kopi');
+  });
+
+  it('CAT-13: shows only the categories of an income for an income', async () => {
+    await selectType('Pengeluaran', 'Pemasukan');
+    await press('Kategori, Pilih kategori');
+    expect(screen.queryByRole('radio', { name: /^Makan & Minum/ })).toBeNull();
+    await choose('Gaji, Kategori pemasukan');
+    await expectForm('Kategori, Gaji', 'Dompet, Tunai', 'Nominal, Rp\u00a018.000');
+  });
+
+  it('CAT-13: a wallet changes only the wallet of the current type', async () => {
+    await press('Dompet, Tunai');
+    await choose(/^Rekening Utama/);
+    await expectForm(
+      'Dompet, Rekening Utama',
+      'Kategori, Pilih kategori',
+      'Pribadi · Hari ini',
+      'Nominal, Rp\u00a018.000',
+    );
+    await selectType('Pengeluaran', 'Pemasukan');
+    await expectForm('Dompet, Tunai');
+  });
+
+  it('CAT-13: a date changes only the date', async () => {
+    await press('Pribadi · Hari ini');
+    await press(/19 Des/);
+    await press(/^Pakai/);
+    await expectForm(
+      'Pribadi · Sab, 19 Des',
+      'Kategori, Pilih kategori',
+      'Dompet, Tunai',
+      'Nominal, Rp\u00a018.000',
+    );
+  });
+
+  it('closes a panel without a change', async () => {
+    await press('Dompet, Tunai');
+    await fireEvent.press(screen.getAllByRole('button', { name: 'Tutup' }).at(-1)!);
+    expect(screen.queryByText('Pilih dompet')).toBeNull();
+    await expectForm('Dompet, Tunai');
+  });
+
+  it('comes back from "Tambah dompet" with the new wallet and all input', async () => {
+    await press('Kategori, Pilih kategori');
+    await choose('Makan & Minum, Kategori');
+    await press('Dompet, Tunai');
+    await press(/^Tambah dompet/);
+    await waitFor(() => expect(screen).toHavePathname('/wallets/new'));
+    await fireEvent.press(screen.getByText('Simpan dompet'));
+    await waitFor(() => expect(screen).toHavePathname('/records/new'));
+    await expectForm(
+      'Dompet, Dompet kerja',
+      'Kategori, Makan & Minum',
+      'Pribadi · Hari ini',
+      'Nominal, Rp\u00a018.000',
+    );
+    expect(nameInput()).toHaveDisplayValue('Kopi');
   });
 });
