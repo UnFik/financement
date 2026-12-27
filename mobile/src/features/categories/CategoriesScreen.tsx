@@ -1,0 +1,118 @@
+import { useRouter } from 'expo-router';
+import { useState } from 'react';
+import { SectionList, StyleSheet, View } from 'react-native';
+import { Button } from '@/components/Button';
+import { EmptyState } from '@/components/EmptyState';
+import { ListRow } from '@/components/ListRow';
+import { SectionHeading } from '@/components/SectionHeading';
+import type { CategoryLists } from '@/data/categories/categoryRepository';
+import { nameContains } from '@/domain/records/names';
+import { useCategories } from '@/hooks/queries/useCategories';
+import { t } from '@/i18n';
+import { inset, margin } from '@/theme';
+import { categoryContent, CategoryFrame } from './CategoryPage';
+import { listNameOf, nameOf, rowOf } from './categoryRows';
+import { CategorySearch } from './CategorySearch';
+
+const FIRST_ROWS = 20;
+
+export function CategoriesScreen() {
+  const router = useRouter();
+  const [search, setSearch] = useState('');
+  const { data: lists, error } = useCategories();
+  if (error) throw error;
+  if (!lists) return null;
+  const text = search.trim();
+  const isSearch = text !== '';
+  const sections = isSearch ? resultsOf(lists, text) : groupsOf(lists);
+  const clear = () => setSearch('');
+  const add = (name?: string) => router.push({ pathname: '/categories/new', params: { name } });
+
+  return (
+    <CategoryFrame
+      title={t('categories.title')}
+      action={
+        isSearch ? undefined : { icon: 'add', label: t('categories.add'), onPress: () => add() }
+      }
+    >
+      <SectionList
+        sections={sections}
+        keyExtractor={({ id }) => id}
+        initialNumToRender={FIRST_ROWS}
+        stickySectionHeadersEnabled={false}
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={categoryContent.content}
+        ListHeaderComponent={<CategorySearch value={search} onChange={setSearch} />}
+        renderSectionHeader={({ section }) => (
+          <SectionHeading title={section.title} detail={section.detail} />
+        )}
+        renderItem={({ item }) => (
+          <ListRow
+            {...rowOf(item, isSearch ? listNameOf(item) : t('categories.active'))}
+            hasArrow
+            onPress={() => router.push({ pathname: '/categories/[id]', params: { id: item.id } })}
+          />
+        )}
+        ListEmptyComponent={
+          <EmptyState
+            picture="search"
+            title={t('categories.noResult')}
+            text={t('categories.noResultText')}
+            action={{ label: t('categories.searchClear'), onPress: clear }}
+            secondAction={{
+              label: t('categories.addName', { name: text }),
+              onPress: () => add(text),
+            }}
+          />
+        }
+        ListFooterComponent={
+          isSearch ? (
+            <ClearSearch isShown={sections.length > 0} onPress={clear} />
+          ) : (
+            <ListRow
+              title={t('categories.archived')}
+              detail={t('categories.count', { count: lists.archived.length })}
+              icon="archive"
+              hasArrow
+              onPress={() => router.push('/categories/archived')}
+            />
+          )
+        }
+      />
+    </CategoryFrame>
+  );
+}
+
+function ClearSearch({ isShown, onPress }: { isShown: boolean; onPress: () => void }) {
+  if (!isShown) return null;
+  return (
+    <View style={styles.clear}>
+      <Button label={t('categories.searchClear')} variant="second" onPress={onPress} />
+    </View>
+  );
+}
+
+const groupsOf = ({ expense, income }: CategoryLists) => [
+  { title: t('categories.expense'), detail: activeText(expense), data: expense },
+  { title: t('categories.income'), detail: activeText(income), data: income },
+];
+
+const activeText = ({ length }: readonly unknown[]) =>
+  t('categories.activeCount', { count: length });
+
+function resultsOf({ expense, income }: CategoryLists, text: string) {
+  const data = [...expense, ...income].filter((category) => nameContains(nameOf(category), text));
+  return data.length === 0
+    ? []
+    : [
+        {
+          title: t('categories.results'),
+          detail: t('categories.count', { count: data.length }),
+          data,
+        },
+      ];
+}
+
+const styles = StyleSheet.create({
+  clear: { paddingHorizontal: margin.button, paddingTop: inset.row },
+});

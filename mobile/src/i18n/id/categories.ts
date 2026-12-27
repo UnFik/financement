@@ -1,4 +1,20 @@
-export const categories = {} as const;
+export const categories = {
+  active: 'Aktif',
+  activeCount: '%{count} aktif',
+  add: 'Tambah kategori',
+  addName: 'Tambah %{name}',
+  archived: 'Diarsipkan',
+  count: '%{count} kategori',
+  expense: 'Pengeluaran',
+  income: 'Pemasukan',
+  noResult: 'Tidak ada hasil',
+  noResultText: 'Coba nama kategori lain.',
+  results: 'Hasil',
+  search: 'Cari kategori',
+  searchClear: 'Hapus pencarian',
+  searchEmpty: 'Kosongkan',
+  title: 'Kategori',
+} as const;
 
 export const builtInCategoryNames = {
   food: 'Makan & Minum',
