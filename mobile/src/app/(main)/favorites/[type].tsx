@@ -1,5 +1,1 @@
-import { TemporaryScreen } from '@/features/foundation/TemporaryScreen';
-
-export default function FavoritesRoute() {
-  return <TemporaryScreen />;
-}
+export { FavoritesScreen as default } from '@/features/favorites/FavoritesScreen';

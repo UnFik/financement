@@ -32,6 +32,12 @@ interface EntryPageProps {
   categories: CategoryOptions;
   feeCategory: string;
   favorites: FavoriteLists;
+  picked?: PickedFavorite;
+}
+
+interface PickedFavorite {
+  readonly pick: string;
+  readonly name: string;
 }
 
 interface WalletAddition {
@@ -46,7 +52,14 @@ const panelAtStart = (
   wallets: readonly WalletOption[],
 ): EntryPanel | null => (type === 'transfer' && wallets.length < 2 ? 'oneWallet' : null);
 
-export function EntryPage({ start, wallets, categories, feeCategory, favorites }: EntryPageProps) {
+export function EntryPage({
+  start,
+  wallets,
+  categories,
+  feeCategory,
+  favorites,
+  picked,
+}: EntryPageProps) {
   const { colors } = useTheme();
   const router = useRouter();
   const today = useToday();
@@ -54,6 +67,7 @@ export function EntryPage({ start, wallets, categories, feeCategory, favorites }
   const [isTyping, setIsTyping] = useState(false);
   const [panel, setPanel] = useState(() => panelAtStart(start.type, wallets));
   const [addition, setAddition] = useState<WalletAddition | null>(null);
+  const [usedPick, setUsedPick] = useState<string>();
   const { type, amount, name, date } = form;
   const wallet = wallets.find(({ id }) => id === form.walletIds[type]);
   const destination = wallets.find(({ id }) => id === form.destinationWalletId);
@@ -66,6 +80,10 @@ export function EntryPage({ start, wallets, categories, feeCategory, favorites }
   if (newWallet) {
     setAddition(null);
     change({ change: addition.side, walletId: newWallet.id });
+  }
+  if (picked && picked.pick !== usedPick) {
+    setUsedPick(picked.pick);
+    change({ change: 'name', name: picked.name });
   }
 
   const open = (next: EntryPanel) => {

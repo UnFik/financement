@@ -10,7 +10,11 @@ import { EntryPage } from './EntryPage';
 import { moveBalanceStart } from './moveBalance';
 
 export function NewRecordScreen() {
-  const { moveBalanceOf } = useLocalSearchParams<{ moveBalanceOf?: string }>();
+  const { moveBalanceOf, favoriteId, pick } = useLocalSearchParams<{
+    moveBalanceOf?: string;
+    favoriteId?: string;
+    pick?: string;
+  }>();
   const today = useToday();
   const wallets = useWallets();
   const defaultWallets = useDefaultWallets();
@@ -27,6 +31,10 @@ export function NewRecordScreen() {
   }
 
   const { expense, income, archived } = categories.data;
+  const lists = favorites.data;
+  const picked = [...lists.expense, ...lists.income, ...lists.transfer].find(
+    ({ id }) => id === favoriteId,
+  );
   const feeCategory = [...expense, ...archived].find(({ builtInKey }) => builtInKey === 'fee');
   return (
     <EntryPage
@@ -37,7 +45,8 @@ export function NewRecordScreen() {
         income: income.map(optionOf),
       }}
       feeCategory={feeCategory ? optionOf(feeCategory).name : builtInCategoryNames.fee}
-      favorites={favorites.data}
+      favorites={lists}
+      picked={pick && picked ? { pick, name: picked.name } : undefined}
     />
   );
 }
