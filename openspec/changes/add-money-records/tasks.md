@@ -148,7 +148,7 @@ The foundation tests the rules for currencies, decimals, the rupiah format and r
 - [x] 8.3 Give each built-in category a fixed id. Test: two phones give the same ids, and all ids are different (CAT-7)
 - [x] 8.4 Start the work of each day in `AppFrame`, and add the names of the built-in categories to the texts. Test: the 13 categories are there after the first start, and each key has a name (CAT-6, CAT-7)
 - [x] 8.5 Say each change on the page on iPhone and on Android. Test: iPhone gets one announcement for each change, and Android uses only the live region (AKSES-5)
-- [ ] 8.6 Add the error page for a page that fails. Test: the page shows "Coba lagi" and not the text of the error (PRIV-1)
+- [x] 8.6 Add the error page for a page that fails. Test: the page shows "Coba lagi" and not the text of the error (PRIV-1)
 - [ ] 8.7 Keep the start image until the app knows the state of the introduction, and open the correct first page. Test: a new phone opens step 1, a completed introduction opens Beranda, and the introduction does not open again (UMUM-2)
 - [ ] 8.8 Set the React Compiler on. Test: all tests pass, and the app bundle builds
 - [x] 8.9 Show the delete button for each part of a split, and open the amount after the category of a new part. Test: one of two parts can go away, and "Simpan" is refused with one part (R-4.2)
