@@ -17,6 +17,8 @@ export interface RecordDetail {
   readonly note?: string;
 }
 
+export type OwnRecord = Exclude<MoneyRecord, { kind: 'fee' }>;
+
 const ordinaryTexts = {
   up: 'wallets.adjustUp',
   down: 'wallets.adjustDown',
@@ -33,7 +35,7 @@ const creditCardTexts = {
 
 const nameOf = (category: CategoryLabel) => categoryNameOf(category, builtInCategoryNames);
 
-export function recordDetail(record: Exclude<MoneyRecord, { kind: 'fee' }>): RecordDetail {
+export function recordDetail(record: OwnRecord): RecordDetail {
   const date = {
     label: t('recordHistory.date'),
     value: formatDate(partsOf(record.date), 'weekdayYear'),

@@ -328,6 +328,18 @@ describe('the filters of "Transaksi"', () => {
     expect(screen.getByLabelText('Cari nama transaksi')).toHaveDisplayValue('');
   });
 
+  it('decision 72: tells which wallets of the archive are active again', async () => {
+    await fixtures.addWallet('Uang harian', 50_000);
+    await renderRouter(pages, {
+      initialUrl: '/records?activated=Uang harian',
+      wrapper: createWrapper(context),
+    });
+    expect(await screen.findByText('Uang harian aktif lagi')).toBeOnTheScreen();
+    expect(screen.getByText('Saldonya sekarang Rp\u00a050.000.')).toBeOnTheScreen();
+    await press('Tutup');
+    expect(screen.queryByText('Uang harian aktif lagi')).toBeNull();
+  });
+
   it('PRD 2.1: the wallet choice shows the owed amount of a credit card', async () => {
     await fixtures.addWallet('Kartu', 500_000, { type: 'credit_card' });
     await show();

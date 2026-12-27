@@ -11,7 +11,7 @@ import { useWallets } from '@/hooks/queries/useWallets';
 import { builtInCategoryNames, formatDate, t } from '@/i18n';
 import { dateNames } from '@/i18n/id';
 import { gap } from '@/theme';
-import { balanceText } from './balanceText';
+import { balanceText } from '@/components/balanceText';
 import { FilterChip } from './FilterChip';
 import { MonthSheet } from './MonthSheet';
 import type { Filters, MonthFilter } from './recordFilter';

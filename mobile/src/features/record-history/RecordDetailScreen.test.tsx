@@ -1,10 +1,12 @@
-import { fireEvent } from '@testing-library/react-native';
+import { act, fireEvent, waitFor } from '@testing-library/react-native';
 import { renderRouter, screen, testRouter } from 'expo-router/testing-library';
+import { ActivatedWallets } from '@/components/ActivatedWallets';
 import { PageStack } from '@/components/PageStack';
 import { createRecordFixtures, type RecordFixtures } from '@/data/records/recordFixtures';
 import { saveAdjustment } from '@/data/records/adjustment';
 import { saveRecord } from '@/data/records/recordRepository';
 import type { EntryInput } from '@/data/types';
+import { archiveWallet } from '@/data/wallets/walletRepository';
 import { rupiah } from '@/domain/money';
 import { createTestData, type TestData } from '@/test/createTestData';
 import { createWrapper } from '@/test/renderWithData';
@@ -26,6 +28,7 @@ const pages = {
   'records/[id]/index': RecordDetailScreen,
   'records/[id]/edit': () => null,
   'wallets/[id]/adjust': () => null,
+  trash: ActivatedWallets,
 };
 const press = async (name: string | RegExp) =>
   fireEvent.press(await screen.findByRole('button', { name }));
@@ -158,5 +161,113 @@ describe('the detail of an adjustment', () => {
     expectTexts('−Rp 50.000');
     expect(screen.getByLabelText('Saldo terutang tercatat, Rp\u00a0200.000')).toBeOnTheScreen();
     expect(screen.getByLabelText('Saldo terutang sebenarnya, Rp\u00a0250.000')).toBeOnTheScreen();
+  });
+});
+
+describe('the deletion of a record', () => {
+  const ask = () => press('Hapus transaksi');
+  const expectTrash = () => waitFor(() => expect(screen).toHavePathname('/trash'));
+  const coffee = () => fixtures.expense({ walletId: 'Tunai' });
+  const adjust = (whole: number) =>
+    saveAdjustment(context, {
+      id: 'adjustment',
+      walletId: 'Tunai',
+      shownRealBalance: rupiah(whole),
+    });
+
+  it('AKSES-6: asks first, and "Batal" changes nothing', async () => {
+    await open(/^Kopi/, coffee());
+    await ask();
+    await screen.findByText('Hapus Kopi?');
+    expectTexts('Rp 18.000 kembali ke saldo Tunai. Bisa dipulihkan selama 30 hari.');
+    await press('Batal');
+    await waitFor(() => expect(screen.queryByText('Hapus Kopi?')).toBeNull());
+    expect(screen.getByText('Kopi')).toBeOnTheScreen();
+    expect(await fixtures.balanceOf('Tunai')).toEqual(rupiah(1_432_000));
+  });
+
+  it('CAT-6: "Hapus" puts the money back and opens the trash', async () => {
+    await open(/^Kopi/, coffee());
+    await ask();
+    await press('Hapus');
+    await expectTrash();
+    expect(screen.queryByText('Catatan tidak ditemukan')).toBeNull();
+    expect(await fixtures.balanceOf('Tunai')).toEqual(rupiah(1_450_000));
+    await act(async () => testRouter.back());
+    expect(screen).toHavePathname('/records');
+    expect(await screen.findByText('Belum ada transaksi')).toBeOnTheScreen();
+  });
+
+  it('CAT-6: an income is taken from the balance', async () => {
+    await open(/^Gaji/, fixtures.income({ walletId: 'Rekening Utama', amount: rupiah(5_000_000) }));
+    await ask();
+    await screen.findByText('Hapus Gaji?');
+    expectTexts(
+      'Rp 5.000.000 dikurangi dari saldo Rekening Utama. Bisa dipulihkan selama 30 hari.',
+    );
+  });
+
+  it('CAT-6: a transfer tells its two wallets and its fee', async () => {
+    const transfer = fixtures.transfer({
+      walletId: 'Rekening Utama',
+      destinationWalletId: 'Tunai',
+      fee: rupiah(2_500),
+    });
+    await open(/^Tarik tunai/, transfer);
+    await ask();
+    await screen.findByText('Hapus transfer Tarik tunai?');
+    expectTexts(
+      'Rp 50.000 kembali dari Tunai ke Rekening Utama, dan biaya Rp 2.500 ikut kembali. Bisa dipulihkan selama 30 hari.',
+    );
+    await press('Hapus');
+    await expectTrash();
+    expect(await fixtures.balanceOf('Rekening Utama')).toEqual(rupiah(24_800_000));
+    expect(await fixtures.balanceOf('Tunai')).toEqual(rupiah(1_450_000));
+  });
+
+  it('CAT-6: a transfer without a fee does not tell about a fee', async () => {
+    await open(
+      /^Tarik tunai/,
+      fixtures.transfer({ walletId: 'Rekening Utama', destinationWalletId: 'Tunai' }),
+    );
+    await ask();
+    await screen.findByText('Hapus transfer Tarik tunai?');
+    expectTexts('Rp 50.000 kembali dari Tunai ke Rekening Utama. Bisa dipulihkan selama 30 hari.');
+  });
+
+  it.each([
+    [1_440_000, 'Rp 10.000 kembali ke saldo Tunai. Bisa dipulihkan selama 30 hari.'],
+    [1_460_000, 'Rp 10.000 dikurangi dari saldo Tunai. Bisa dipulihkan selama 30 hari.'],
+  ])('CAT-6: an adjustment to %d has the correct direction', async (whole, effect) => {
+    await adjust(whole);
+    await open(/^Penyesuaian saldo/);
+    await ask();
+    await screen.findByText('Hapus penyesuaian saldo?');
+    expectTexts(effect);
+  });
+
+  it('PRD 4.2: tells that a wallet of the archive is active again', async () => {
+    await fixtures.addWallet('Uang harian', 18_000);
+    await saveRecord(context, fixtures.expense({ walletId: 'Uang harian' }));
+    await archiveWallet(context, 'Uang harian');
+    await open(/^Kopi/);
+    await ask();
+    await press('Hapus');
+    await expectTrash();
+    expect(await screen.findByText('Uang harian aktif lagi')).toBeOnTheScreen();
+    expectTexts('Saldonya sekarang Rp 18.000.');
+    await press('Tutup');
+    await waitFor(() => expect(screen.queryByText('Uang harian aktif lagi')).toBeNull());
+  });
+
+  it('CAT-2: a deletion that fails changes nothing and can be sent again', async () => {
+    await open(/^Kopi/, coffee());
+    jest.spyOn(context.database, 'write').mockRejectedValueOnce(new Error('full'));
+    await ask();
+    await press('Hapus');
+    expect(await screen.findByText('Belum tersimpan')).toBeOnTheScreen();
+    expect(await fixtures.balanceOf('Tunai')).toEqual(rupiah(1_432_000));
+    await press('Coba lagi');
+    await expectTrash();
   });
 });
