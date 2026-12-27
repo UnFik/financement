@@ -43,8 +43,11 @@ const mainRoutes = [
   '/later/budget',
 ] as const satisfies readonly Href[];
 
-const findPage = (path: string) => screen.findByRole('header', { name: path });
-const findHome = () => screen.findByText(/^Versi database/);
+async function expectPage(path: string) {
+  await waitFor(() => expect(screen).toHavePathname(path));
+  expect(screen.queryByText('Halaman belum bisa dibuka')).toBeNull();
+  expect(screen.queryByText('Unmatched Route')).toBeNull();
+}
 
 const complete = (context: TestData) =>
   completeIntroduction(context, {
@@ -66,23 +69,30 @@ async function openAndGoBack(
 ) {
   for (const path of paths) {
     await testRouter.push(path);
-    expect(await findPage(path)).toBeOnTheScreen();
+    await expectPage(path);
     await testRouter.back(first);
   }
 }
 
 describe('routes of stage 1', () => {
+  it('finds an address without a page', async () => {
+    const context = await createTestData();
+    await complete(context);
+    await start(context, '/no-page');
+    await expect(expectPage('/no-page')).rejects.toThrow();
+  });
+
   it('opens each route and goes back', async () => {
     const context = await createTestData();
     await complete(context);
     await start(context, '/settings');
-    await findPage('/settings');
+    await expectPage('/settings');
     await openAndGoBack(mainRoutes, '/settings');
   });
 
   it('UMUM-2: a new phone opens the introduction and no other page', async () => {
     await start(await createTestData());
-    await findPage('/onboarding');
+    await expectPage('/onboarding');
     await openAndGoBack(['/onboarding/privacy', '/onboarding/wallet'], '/onboarding');
   });
 
@@ -90,21 +100,20 @@ describe('routes of stage 1', () => {
     const context = await createTestData();
     await complete(context);
     await start(context);
-    expect(await findHome()).toBeOnTheScreen();
+    await expectPage('/');
     expect(testRouter.canGoBack()).toBe(false);
   });
 
   it('UMUM-2: goes to Beranda after the last step, and back does not open the introduction', async () => {
     const context = await createTestData();
     await start(context);
-    await findPage('/onboarding');
+    await expectPage('/onboarding');
     await testRouter.push('/onboarding/wallet');
     await act(async () => {
       await complete(context);
       await mockClient.invalidateQueries();
     });
-    expect(await findHome()).toBeOnTheScreen();
-    await waitFor(() => expect(screen).toHavePathname('/'));
+    await expectPage('/');
     expect(testRouter.canGoBack()).toBe(false);
   });
 });
