@@ -1,6 +1,6 @@
 import { parseLocalDate } from '@/domain/localDate';
 import { rupiah } from '@/domain/money';
-import { changeEntry, startEntry, toEntryInput, type EntryAction } from './entryState';
+import { changeEntry, startEntry, type EntryAction } from './entryState';
 
 const start = startEntry({
   date: parseLocalDate('2026-12-21'),
@@ -55,28 +55,5 @@ describe('problems of the form', () => {
     );
     expect(left.category).toBeUndefined();
     expect(left.name).toBe('empty');
-  });
-});
-
-describe('input for the save', () => {
-  it('sends the parts of a split and not a category', () => {
-    const { form } = after({ change: 'category', categoryId: 'food' }, { change: 'parts', parts });
-    const input = toEntryInput(form, 'one', false);
-    expect(input).toMatchObject({ id: 'one', type: 'expense', walletId: 'cash', parts });
-    expect(input.categoryId).toBeUndefined();
-  });
-
-  it('sends the two wallets and the fee of a transfer', () => {
-    const { form } = after(
-      { change: 'type', type: 'transfer' },
-      { change: 'fee', fee: rupiah(2_500) },
-    );
-    expect(toEntryInput(form, 'one', true)).toMatchObject({
-      type: 'transfer',
-      walletId: 'bank',
-      destinationWalletId: 'cash',
-      fee: rupiah(2_500),
-      movesOpeningBalance: true,
-    });
   });
 });

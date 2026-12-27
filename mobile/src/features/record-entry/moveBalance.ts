@@ -1,7 +1,7 @@
 import type { WalletOption } from '@/components/WalletPicker';
 import { zeroMoney } from '@/domain/money';
+import type { EntryFormStart } from '@/domain/records/entryForm';
 import { t } from '@/i18n';
-import type { EntryFormStart } from './entryForm';
 
 export function moveBalanceStart(
   start: EntryFormStart,

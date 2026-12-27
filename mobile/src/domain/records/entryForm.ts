@@ -1,9 +1,11 @@
-import type { PartInput } from '@/data/types';
 import type { LocalDate } from '@/domain/localDate';
 import { zeroMoney, type Money } from '@/domain/money';
-import type { EntryType } from '@/domain/records/recordType';
+import type { EntryPart } from './entryAmount';
+import type { EntryType } from './recordType';
 
 export type WalletOfType = Readonly<Record<EntryType, string | null>>;
+
+export type WalletSide = 'wallet' | 'destination';
 
 export interface EntryForm {
   readonly type: EntryType;
@@ -14,7 +16,7 @@ export interface EntryForm {
   readonly destinationWalletId: string | null;
   readonly fee: Money | null;
   readonly categoryId: string | null;
-  readonly parts: readonly PartInput[];
+  readonly parts: readonly EntryPart[];
 }
 
 export type EntryFormAction =
@@ -26,7 +28,7 @@ export type EntryFormAction =
   | { readonly change: 'destination'; readonly walletId: string }
   | { readonly change: 'fee'; readonly fee: Money | null }
   | { readonly change: 'category'; readonly categoryId: string }
-  | { readonly change: 'parts'; readonly parts: readonly PartInput[] };
+  | { readonly change: 'parts'; readonly parts: readonly EntryPart[] };
 
 export interface EntryFormStart {
   date: LocalDate;
@@ -68,5 +70,18 @@ export function changeEntryForm(form: EntryForm, action: EntryFormAction): Entry
       return { ...form, categoryId: action.categoryId, parts: [] };
     case 'parts':
       return { ...form, categoryId: null, parts: action.parts };
+  }
+}
+
+export function toEntryInput(form: EntryForm, id: string, movesOpeningBalance: boolean) {
+  const { type, amount, name, date, categoryId, parts } = form;
+  const entry = { id, amount, name, date, walletId: form.walletIds[type], movesOpeningBalance };
+  switch (type) {
+    case 'expense':
+      return parts.length > 0 ? { ...entry, type, parts } : { ...entry, type, categoryId };
+    case 'income':
+      return { ...entry, type, categoryId };
+    case 'transfer':
+      return { ...entry, type, destinationWalletId: form.destinationWalletId, fee: form.fee };
   }
 }

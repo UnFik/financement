@@ -1,7 +1,7 @@
 import type { InputProblems } from '@/domain/records/inputError';
 import { t } from '@/i18n';
 
-type ErrorTexts = Partial<Record<keyof InputProblems, string>>;
+export type ErrorTexts = Partial<Record<keyof InputProblems, string>>;
 
 const amountTexts = {
   not_positive: 'recordEntry.errorAmount',

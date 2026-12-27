@@ -1,11 +1,10 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
+import { toEntryInput, type EntryForm } from '@/domain/records/entryForm';
 import { InputError, type InputProblems } from '@/domain/records/inputError';
 import { OpeningDateError } from '@/domain/wallets/openingDateError';
 import { useData } from '@/hooks/DataProvider';
 import { useSaveRecord } from '@/hooks/queries/useRecords';
-import type { EntryForm } from './entryForm';
-import { toEntryInput } from './entryState';
 
 interface SaveQuestion {
   readonly openings: OpeningDateError['wallets'];

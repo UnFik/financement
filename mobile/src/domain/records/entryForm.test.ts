@@ -1,5 +1,5 @@
 import { rupiah, zeroMoney } from '@/domain/money';
-import { changeEntryForm, startEntryForm, type EntryFormAction } from './entryForm';
+import { changeEntryForm, startEntryForm, toEntryInput, type EntryFormAction } from './entryForm';
 
 const start = startEntryForm({
   date: '2026-12-21',
@@ -97,5 +97,28 @@ describe('entryForm', () => {
     expect(transfer.walletIds).toEqual({ expense: 'cash', income: 'bank', transfer: 'digital' });
     expect(changeEntryForm(transfer, { change: 'fee', fee: null }).fee).toBeNull();
     expect(changeEntryForm(transfer, { change: 'type', type: 'expense' }).fee).toBeNull();
+  });
+});
+
+describe('input for the save', () => {
+  it('sends the parts of a split and not a category', () => {
+    const form = change({ change: 'category', categoryId: 'food' }, { change: 'parts', parts });
+    const input = toEntryInput(form, 'one', false);
+    expect(input).toMatchObject({ id: 'one', type: 'expense', walletId: 'cash', parts });
+    expect(input).not.toHaveProperty('categoryId');
+  });
+
+  it('sends the two wallets and the fee of a transfer', () => {
+    const form = change(
+      { change: 'type', type: 'transfer' },
+      { change: 'fee', fee: rupiah(2_500) },
+    );
+    expect(toEntryInput(form, 'one', true)).toMatchObject({
+      type: 'transfer',
+      walletId: 'bank',
+      destinationWalletId: 'cash',
+      fee: rupiah(2_500),
+      movesOpeningBalance: true,
+    });
   });
 });

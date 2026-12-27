@@ -1,71 +1,74 @@
-import { useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
 import { Keyboard, StyleSheet, View } from 'react-native';
 import { Button } from '@/components/Button';
 import type { CategoryOption } from '@/components/CategoryPanel';
 import { ConfirmSheet } from '@/components/ConfirmSheet';
+import { errorTextsOf } from '@/components/entryErrors';
+import { EntryPanels, type EntryPanel } from '@/components/EntryPanels';
 import { Notice } from '@/components/Notice';
 import { OpeningBalanceQuestion } from '@/components/OpeningBalanceQuestion';
 import { WalletAmount } from '@/components/WalletAmount';
 import type { WalletOption } from '@/components/WalletPicker';
 import { amountProblem } from '@/domain/records/entryAmount';
+import {
+  changeEntryForm,
+  type EntryForm,
+  type EntryFormAction,
+  type WalletSide,
+} from '@/domain/records/entryForm';
 import type { InputProblems } from '@/domain/records/inputError';
+import { useToday } from '@/hooks/useToday';
+import { useWalletAddition } from '@/hooks/useWalletAddition';
 import { t } from '@/i18n';
 import { margin } from '@/theme';
-import { changeErrors } from './changeErrors';
 import { ChangeFields } from './ChangeFields';
-import { problemsAfter, type ChangeForm, type FormChange } from './changeForm';
+import { problemsAfter } from './changeForm';
 import { ChangePage, type PageScroll } from './ChangePage';
-import { ChangePanels, type ChangePanel, type WalletSide } from './ChangePanels';
 import { useSaveChange } from './useSaveChange';
 
 interface ChangeRecordProps {
-  start: ChangeForm;
+  id: string;
+  start: EntryForm;
   wallets: readonly WalletOption[];
   categories: readonly CategoryOption[];
   feeCategory: string;
 }
 
-export function ChangeRecord({ start, wallets, categories, feeCategory }: ChangeRecordProps) {
-  const router = useRouter();
+export function ChangeRecord({ id, start, wallets, categories, feeCategory }: ChangeRecordProps) {
+  const today = useToday();
   const scroll = useRef<PageScroll>(null);
   const [form, setForm] = useState(start);
   const [problems, setProblems] = useState<InputProblems>({});
-  const [panel, setPanel] = useState<ChangePanel | null>(null);
-  const [adding, setAdding] = useState<{ side: WalletSide; knownIds: string[] } | null>(null);
-  const errors = changeErrors(problems);
+  const [panel, setPanel] = useState<EntryPanel | null>(null);
+  const errors = errorTextsOf(problems);
 
-  const change = (values: FormChange) => {
-    setForm((current) => ({ ...current, ...values }));
-    setProblems((current) => problemsAfter(current, values));
+  const change = (action: EntryFormAction) => {
+    setForm((current) => changeEntryForm(current, action));
+    setProblems((current) => problemsAfter(current, action.change));
   };
   const showProblems = (found: InputProblems) => {
     setProblems(found);
     if (found.amount) scroll.current?.scrollTo({ y: 0, animated: false });
   };
-  const saving = useSaveChange(form, showProblems);
+  const saving = useSaveChange(id, form, showProblems);
 
-  const newWallet = adding && wallets.find(({ id }) => !adding.knownIds.includes(id));
-  if (newWallet) {
-    setAdding(null);
-    change({ [adding.side]: newWallet.id });
-  }
+  const startAddition = useWalletAddition(wallets, (side, walletId) =>
+    change({ change: side, walletId }),
+  );
 
-  const open = (next: ChangePanel) => {
+  const open = (next: EntryPanel) => {
     Keyboard.dismiss();
     setPanel(next);
   };
   const addWallet = (side: WalletSide) => {
     setPanel(null);
-    setAdding({ side, knownIds: wallets.map(({ id }) => id) });
-    router.push({ pathname: '/wallets/new', params: { from: 'record' } });
+    startAddition(side);
   };
   const openSplit = () => {
     const amount = amountProblem(form.amount);
     if (amount) showProblems({ ...problems, amount });
     setPanel(amount ? null : 'split');
   };
-  const walletName = (id: string) => wallets.find((wallet) => wallet.id === id)?.name;
 
   return (
     <>
@@ -73,7 +76,7 @@ export function ChangeRecord({ start, wallets, categories, feeCategory }: Change
         <WalletAmount
           label={t('recordEntry.amount')}
           value={form.amount}
-          onChange={(amount) => change({ amount })}
+          onChange={(amount) => change({ change: 'amount', amount })}
         />
         {errors.amount && (
           <View style={styles.inset}>
@@ -100,9 +103,10 @@ export function ChangeRecord({ start, wallets, categories, feeCategory }: Change
           />
         </View>
       </ChangePage>
-      <ChangePanels
+      <EntryPanels
         panel={panel}
         form={form}
+        today={today}
         wallets={wallets}
         categories={categories}
         onChange={change}
@@ -113,7 +117,7 @@ export function ChangeRecord({ start, wallets, categories, feeCategory }: Change
       <OpeningBalanceQuestion
         isOpen={saving.sheet === 'opening'}
         wallets={saving.openings.map(({ walletId, openingDate }) => ({
-          name: walletName(walletId) ?? '',
+          name: wallets.find((wallet) => wallet.id === walletId)?.name ?? '',
           openingDate,
         }))}
         date={form.date}

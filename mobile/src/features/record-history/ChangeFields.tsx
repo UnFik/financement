@@ -1,24 +1,24 @@
 import { View } from 'react-native';
 import type { CategoryOption } from '@/components/CategoryPanel';
+import type { ErrorTexts } from '@/components/entryErrors';
+import type { EntryPanel } from '@/components/EntryPanels';
 import { SelectField } from '@/components/SelectField';
 import { TextField } from '@/components/TextField';
 import type { WalletOption } from '@/components/WalletPicker';
 import { partsOf } from '@/domain/localDate';
+import type { EntryForm, EntryFormAction } from '@/domain/records/entryForm';
 import { formatDate, t } from '@/i18n';
-import type { changeErrors } from './changeErrors';
 import { ChangeFee } from './ChangeFee';
-import type { ChangeForm, FormChange } from './changeForm';
-import type { ChangePanel } from './ChangePanels';
 import { LinkedField } from './LinkedField';
 
 interface ChangeFieldsProps {
-  form: ChangeForm;
+  form: EntryForm;
   wallets: readonly WalletOption[];
   categories: readonly CategoryOption[];
   feeCategory: string;
-  errors: ReturnType<typeof changeErrors>;
-  onChange: (change: FormChange) => void;
-  onOpen: (panel: ChangePanel) => void;
+  errors: ErrorTexts;
+  onChange: (action: EntryFormAction) => void;
+  onOpen: (panel: EntryPanel) => void;
 }
 
 export function ChangeFields({
@@ -30,8 +30,8 @@ export function ChangeFields({
   onChange,
   onOpen,
 }: ChangeFieldsProps) {
-  const { parts } = form;
-  const isTransfer = form.type === 'transfer';
+  const { type, parts } = form;
+  const isTransfer = type === 'transfer';
   const nameOfWallet = (id: string | null) => wallets.find((wallet) => wallet.id === id)?.name;
   return (
     <View>
@@ -43,7 +43,7 @@ export function ChangeFields({
           placeholder={t('recordEntry.namePlaceholder')}
           error={errors.name}
           returnKeyType="done"
-          onChangeText={(name) => onChange({ name })}
+          onChangeText={(name) => onChange({ change: 'name', name })}
         />
       </LinkedField>
       <LinkedField>
@@ -61,7 +61,7 @@ export function ChangeFields({
         <SelectField
           label={t(isTransfer ? 'recordEntry.source' : 'recordHistory.wallet')}
           icon="wallet"
-          value={nameOfWallet(form.walletId)}
+          value={nameOfWallet(form.walletIds[type])}
           placeholder={t('recordEntry.walletTitle')}
           onPress={() => onOpen('wallet')}
         />
@@ -81,10 +81,10 @@ export function ChangeFields({
             <ChangeFee
               fee={form.fee}
               amount={form.amount}
-              walletName={nameOfWallet(form.walletId) ?? ''}
+              walletName={nameOfWallet(form.walletIds[type]) ?? ''}
               categoryName={feeCategory}
               error={errors.fee}
-              onChange={(fee) => onChange({ fee })}
+              onChange={(fee) => onChange({ change: 'fee', fee })}
             />
           </LinkedField>
         </>

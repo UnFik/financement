@@ -3,23 +3,25 @@ import { useReducer, useState } from 'react';
 import { Keyboard, KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '@/components/Button';
+import type { CategoryOption } from '@/components/CategoryPanel';
 import { ConfirmSheet } from '@/components/ConfirmSheet';
+import { errorTextsOf } from '@/components/entryErrors';
+import { EntryPanels, type EntryPanel } from '@/components/EntryPanels';
 import { EntryAmount, Keys } from '@/components/Keypad';
 import { OpeningBalanceQuestion } from '@/components/OpeningBalanceQuestion';
 import { TestNotice } from '@/components/TestNotice';
 import type { WalletOption } from '@/components/WalletPicker';
 import { amountProblem } from '@/domain/records/entryAmount';
-import type { EntryType } from '@/domain/records/recordType';
+import type { EntryFormStart, WalletSide } from '@/domain/records/entryForm';
+import type { CategoryType, EntryType } from '@/domain/records/recordType';
 import { useToday } from '@/hooks/useToday';
+import { useWalletAddition } from '@/hooks/useWalletAddition';
 import { t } from '@/i18n';
 import { gap, inset, radius, useTheme } from '@/theme';
 import { CategoryAndWallet } from './CategoryAndWallet';
-import { errorTextsOf } from './entryErrors';
-import type { EntryFormStart } from './entryForm';
 import { EntryDate } from './EntryDate';
 import { EntryFavorites, type FavoriteLists } from './EntryFavorites';
 import { EntryHeader } from './EntryHeader';
-import { EntryPanels, type CategoryOptions, type EntryPanel, type WalletSide } from './EntryPanels';
 import { changeEntry, startEntry } from './entryState';
 import { FeeAndWallets } from './FeeAndWallets';
 import { FieldError } from './FieldError';
@@ -29,7 +31,7 @@ import { useSaveEntry } from './useSaveEntry';
 interface EntryPageProps {
   start: EntryFormStart;
   wallets: readonly WalletOption[];
-  categories: CategoryOptions;
+  categories: Readonly<Record<CategoryType, readonly CategoryOption[]>>;
   feeCategory: string;
   favorites: FavoriteLists;
   picked?: PickedFavorite;
@@ -40,17 +42,14 @@ interface PickedFavorite {
   readonly name: string;
 }
 
-interface WalletAddition {
-  readonly side: WalletSide;
-  readonly knownIds: readonly string[];
-}
+type PagePanel = EntryPanel | 'oneWallet';
 
 const CONTENT_WIDTH = 480;
 
 const panelAtStart = (
   type: EntryType | undefined,
   wallets: readonly WalletOption[],
-): EntryPanel | null => (type === 'transfer' && wallets.length < 2 ? 'oneWallet' : null);
+): PagePanel | null => (type === 'transfer' && wallets.length < 2 ? 'oneWallet' : null);
 
 export function EntryPage({
   start,
@@ -66,7 +65,6 @@ export function EntryPage({
   const [{ form, problems }, change] = useReducer(changeEntry, start, startEntry);
   const [isTyping, setIsTyping] = useState(false);
   const [panel, setPanel] = useState(() => panelAtStart(start.type, wallets));
-  const [addition, setAddition] = useState<WalletAddition | null>(null);
   const [usedPick, setUsedPick] = useState<string>();
   const { type, amount, name, date } = form;
   const wallet = wallets.find(({ id }) => id === form.walletIds[type]);
@@ -76,11 +74,9 @@ export function EntryPage({
 
   const errors = errorTextsOf(problems);
   const saving = useSaveEntry(form, (found) => change({ change: 'problems', problems: found }));
-  const newWallet = addition && wallets.find(({ id }) => !addition.knownIds.includes(id));
-  if (newWallet) {
-    setAddition(null);
-    change({ change: addition.side, walletId: newWallet.id });
-  }
+  const startAddition = useWalletAddition(wallets, (side, walletId) =>
+    change({ change: side, walletId }),
+  );
   if (picked && picked.pick !== usedPick) {
     setUsedPick(picked.pick);
     change({ change: 'name', name: picked.name });
@@ -92,8 +88,7 @@ export function EntryPage({
   };
   const addWallet = (side: WalletSide) => {
     setPanel(null);
-    setAddition({ side, knownIds: wallets.map(({ id }) => id) });
-    router.push({ pathname: '/wallets/new', params: { from: 'record' } });
+    startAddition(side);
   };
 
   const openSplit = () => {
@@ -199,15 +194,25 @@ export function EntryPage({
         </SafeAreaView>
       </KeyboardAvoidingView>
       <EntryPanels
-        panel={panel}
+        panel={panel === 'oneWallet' ? null : panel}
         form={form}
         today={today}
         wallets={wallets}
-        categories={categories}
+        categories={options}
         onChange={change}
         onAddWallet={addWallet}
         onSplit={openSplit}
         onClose={() => setPanel(null)}
+      />
+      <ConfirmSheet
+        isOpen={panel === 'oneWallet'}
+        icon="wallet"
+        question={t('recordEntry.oneWallet')}
+        effect={t('recordEntry.oneWalletText')}
+        confirmLabel={t('recordEntry.walletAdd')}
+        cancelLabel={t('common.cancel')}
+        onConfirm={() => addWallet(form.walletIds.transfer ? 'destination' : 'wallet')}
+        onCancel={() => setPanel(null)}
       />
       <OpeningBalanceQuestion
         isOpen={saving.sheet === 'opening'}

@@ -41,12 +41,13 @@ function ChangeableForm({ record }: { record: ChangeableRecord }) {
   if (!wallets.data || !archivedWallets.data || !categories.data) return null;
 
   const start = formOf(record);
-  const walletIds = [start.walletId, start.destinationWalletId];
+  const walletIds = [start.walletIds[start.type], start.destinationWalletId];
   const categoryIds = [start.categoryId, ...start.parts.map(({ categoryId }) => categoryId)];
   const { expense, archived } = categories.data;
   const feeCategory = [...expense, ...archived].find(({ builtInKey }) => builtInKey === 'fee');
   return (
     <ChangeRecord
+      id={record.id}
       start={start}
       wallets={[
         ...wallets.data,
