@@ -38,6 +38,7 @@ export const recordHistory = {
   notCounted: 'Tidak dihitung sebagai pemasukan atau pengeluaran.',
   openList: 'Lihat transaksi',
   resultCount: '%{count} transaksi',
+  saveChange: 'Simpan perubahan',
   search: 'Cari nama transaksi',
   splitDetail: '%{wallet} · %{count} kategori',
   splitType: 'Pengeluaran, dibagi %{count} kategori',

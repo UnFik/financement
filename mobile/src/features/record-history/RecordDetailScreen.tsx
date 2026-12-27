@@ -2,11 +2,10 @@ import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { activatedParams } from '@/components/ActivatedWallets';
+import { ActivatedWallets, activatedParams } from '@/components/ActivatedWallets';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { ConfirmSheet } from '@/components/ConfirmSheet';
-import { EmptyState } from '@/components/EmptyState';
 import { PageHeader } from '@/components/PageHeader';
 import { SaveFailed } from '@/components/SaveFailed';
 import { useDeleteRecord, useRecord } from '@/hooks/queries/useRecords';
@@ -15,6 +14,7 @@ import { inset, margin, useTheme } from '@/theme';
 import { deleteQuestion } from './deleteQuestion';
 import { DetailReceipt } from './DetailReceipt';
 import { recordDetail } from './recordDetail';
+import { RecordMissing } from './RecordMissing';
 
 const CONTENT_WIDTH = 480;
 
@@ -57,6 +57,7 @@ export function RecordDetailScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         {detail ? (
           <>
+            <ActivatedWallets />
             <DetailReceipt record={record} detail={detail} />
             {detail.note && (
               <AppText variant="detailCaption" color="muted" style={styles.note}>
@@ -83,15 +84,7 @@ export function RecordDetailScreen() {
             </View>
           </>
         ) : (
-          <EmptyState
-            picture="search"
-            title={t('recordEntry.savedMissing')}
-            text={t('recordEntry.savedMissingText')}
-            action={{
-              label: t('recordHistory.openList'),
-              onPress: () => router.dismissTo('/records'),
-            }}
-          />
+          <RecordMissing />
         )}
       </ScrollView>
       {record && (

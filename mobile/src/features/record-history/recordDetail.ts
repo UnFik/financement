@@ -33,7 +33,7 @@ const creditCardTexts = {
   real: 'wallets.adjustRealOwed',
 } as const;
 
-const nameOf = (category: CategoryLabel) => categoryNameOf(category, builtInCategoryNames);
+export const nameOf = (category: CategoryLabel) => categoryNameOf(category, builtInCategoryNames);
 
 export function recordDetail(record: OwnRecord): RecordDetail {
   const date = {

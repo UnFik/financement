@@ -3,17 +3,17 @@ import { StyleSheet, View } from 'react-native';
 import { categoryChoice } from '@/components/CategoryPanel';
 import { ChoiceSheet } from '@/components/ChoiceSheet';
 import { walletIcons } from '@/components/WalletPicker';
-import { categoryNameOf } from '@/data/categories/builtInCategories';
 import type { Category } from '@/data/types';
 import { partsOf, type LocalDate } from '@/domain/localDate';
 import { useCategories } from '@/hooks/queries/useCategories';
 import { useWallets } from '@/hooks/queries/useWallets';
-import { builtInCategoryNames, formatDate, t } from '@/i18n';
+import { formatDate, t } from '@/i18n';
 import { dateNames } from '@/i18n/id';
 import { gap } from '@/theme';
 import { balanceText } from '@/components/balanceText';
 import { FilterChip } from './FilterChip';
 import { MonthSheet } from './MonthSheet';
+import { nameOf } from './recordDetail';
 import type { Filters, MonthFilter } from './recordFilter';
 
 interface RecordFiltersProps {
@@ -26,7 +26,6 @@ type FilterName = 'month' | 'wallet' | 'category';
 
 const ALL = 'all';
 const idOf = (value: string) => (value === ALL ? null : value);
-const nameOf = (category: Category) => categoryNameOf(category, builtInCategoryNames);
 
 function monthLabel(month: MonthFilter, today: LocalDate) {
   if (month === 'all') return t('recordHistory.monthAll');
