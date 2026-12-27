@@ -1,0 +1,82 @@
+import { useRouter } from 'expo-router';
+import { FlatList, StyleSheet, View } from 'react-native';
+import { AppText } from '@/components/AppText';
+import { Button } from '@/components/Button';
+import { EmptyState } from '@/components/EmptyState';
+import { ListRow } from '@/components/ListRow';
+import { SaveFailed } from '@/components/SaveFailed';
+import { walletIcons } from '@/components/WalletPicker';
+import { useActivateWallet, useArchivedWallets } from '@/hooks/queries/useWallets';
+import { t } from '@/i18n';
+import { gap, margin } from '@/theme';
+import { walletContent, WalletFrame } from './WalletPage';
+import { balanceText, typeText } from './walletTexts';
+
+export function ArchivedWalletsScreen() {
+  const router = useRouter();
+  const { data: wallets, error } = useArchivedWallets();
+  const activation = useActivateWallet();
+  if (error) throw error;
+  if (!wallets) return null;
+  const goToList = () => router.dismissTo('/wallets');
+  const activate = (id: string) => activation.mutate(id, { onSuccess: goToList });
+
+  return (
+    <WalletFrame title={t('wallets.archived')}>
+      <FlatList
+        data={wallets}
+        keyExtractor={({ id }) => id}
+        contentContainerStyle={[walletContent.content, styles.list]}
+        ListHeaderComponent={
+          wallets.length > 0 ? (
+            <AppText color="muted" style={styles.text}>
+              {t('wallets.archivedText')}
+            </AppText>
+          ) : undefined
+        }
+        renderItem={({ item: { id, name, type, balance } }) => (
+          <View>
+            <ListRow
+              title={name}
+              detail={t('recordEntry.walletDetail', {
+                type: typeText(type),
+                balance: balanceText(type, balance),
+              })}
+              icon={walletIcons[type]}
+            />
+            <View style={styles.action}>
+              <Button
+                label={t('wallets.activate', { name })}
+                variant="second"
+                isBusy={activation.isPending && activation.variables === id}
+                isDisabled={activation.isPending}
+                onPress={() => activate(id)}
+              />
+            </View>
+          </View>
+        )}
+        ListEmptyComponent={
+          <EmptyState
+            picture="wallets"
+            title={t('wallets.archivedEmpty')}
+            text={t('wallets.archivedEmptyText')}
+            action={{ label: t('wallets.backToList'), onPress: goToList }}
+          />
+        }
+      />
+      <SaveFailed
+        error={activation.error}
+        onRetry={() => {
+          if (activation.variables) activate(activation.variables);
+        }}
+        onClose={activation.reset}
+      />
+    </WalletFrame>
+  );
+}
+
+const styles = StyleSheet.create({
+  list: { gap: gap.stack },
+  text: { paddingHorizontal: margin.row },
+  action: { paddingHorizontal: margin.button },
+});

@@ -8,6 +8,7 @@ import { toShownBalance } from '@/domain/wallets/walletType';
 import { useArchivedWallets, useChangeWallet, useWallets } from '@/hooks/queries/useWallets';
 import { useToday } from '@/hooks/useToday';
 import { t } from '@/i18n';
+import { ArchiveWallet } from './ArchiveWallet';
 import { WalletById } from './WalletById';
 import { WalletPage } from './WalletPage';
 
@@ -46,7 +47,10 @@ function ChangeWallet({ wallet }: { wallet: Wallet }) {
       title={t('wallets.change')}
       footer={
         !wallet.isArchived && (
-          <Button label={t('common.save')} isBusy={change.isPending} onPress={save} />
+          <>
+            <Button label={t('common.save')} isBusy={change.isPending} onPress={save} />
+            <ArchiveWallet wallet={wallet} />
+          </>
         )
       }
     >
