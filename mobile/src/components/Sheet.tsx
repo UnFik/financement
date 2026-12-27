@@ -7,10 +7,11 @@ interface SheetProps {
   isOpen: boolean;
   onRequestClose: () => void;
   outside?: { label: string; onPress: () => void };
+  contentKey?: string;
   children: ReactNode;
 }
 
-export function Sheet({ isOpen, onRequestClose, outside, children }: SheetProps) {
+export function Sheet({ isOpen, onRequestClose, outside, contentKey, children }: SheetProps) {
   const { colors } = useTheme();
   return (
     <Modal
@@ -33,7 +34,7 @@ export function Sheet({ isOpen, onRequestClose, outside, children }: SheetProps)
         )}
         <View style={[styles.sheet, { backgroundColor: colors.surface }]}>
           <View style={[styles.handle, { backgroundColor: colors.key }]} />
-          <ScrollView contentContainerStyle={styles.content}>
+          <ScrollView key={contentKey} contentContainerStyle={styles.content}>
             {children}
             <SafeAreaView edges={['bottom']} />
           </ScrollView>

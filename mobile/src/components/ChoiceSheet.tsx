@@ -15,11 +15,9 @@ export interface Choice<Value extends string> {
   disabledReason?: string;
 }
 
-interface ChoiceSheetProps<Value extends string> {
-  isOpen: boolean;
+interface ChoiceListProps<Value extends string> {
   title: string;
   text?: string;
-  closeLabel: string;
   choices: readonly Choice<Value>[];
   selected?: Value;
   action?: {
@@ -30,19 +28,19 @@ interface ChoiceSheetProps<Value extends string> {
     onPress: () => void;
   };
   onSelect: (value: Value) => void;
+}
+
+interface ChoiceSheetProps<Value extends string> extends ChoiceListProps<Value> {
+  isOpen: boolean;
+  closeLabel: string;
   onClose: () => void;
 }
 
 export function ChoiceSheet<Value extends string>({
   isOpen,
-  title,
-  text,
   closeLabel,
-  choices,
-  selected,
-  action,
-  onSelect,
   onClose,
+  ...list
 }: ChoiceSheetProps<Value>) {
   return (
     <Sheet
@@ -50,6 +48,21 @@ export function ChoiceSheet<Value extends string>({
       onRequestClose={onClose}
       outside={{ label: closeLabel, onPress: onClose }}
     >
+      <ChoiceList {...list} />
+    </Sheet>
+  );
+}
+
+export function ChoiceList<Value extends string>({
+  title,
+  text,
+  choices,
+  selected,
+  action,
+  onSelect,
+}: ChoiceListProps<Value>) {
+  return (
+    <>
       <View style={styles.texts}>
         <AppText variant="titleDialog" accessibilityRole="header" style={styles.center}>
           {title}
@@ -75,7 +88,7 @@ export function ChoiceSheet<Value extends string>({
           <ListRow {...action} hasArrow />
         </View>
       )}
-    </Sheet>
+    </>
   );
 }
 

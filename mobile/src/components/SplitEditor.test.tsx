@@ -119,7 +119,6 @@ describe('SplitEditor', () => {
     expect(screen.queryByRole('alert')).toBeNull();
     expect(screen.getByLabelText('Rumah, 0%')).toBeOnTheScreen();
 
-    await press(amountName('Rumah', 0));
     expect(screen.getByText(`Tersedia ${money(10_000)} untuk bagian ini.`)).toBeOnTheScreen();
     await press('Tutup');
     await enter('Rumah', 0, ['1', '0', '000']);
@@ -151,12 +150,21 @@ describe('SplitEditor', () => {
     expect(onSave).toHaveBeenCalledWith([part('food', 70_000), part('house', 30_000)]);
   });
 
-  it('deletes a part when more than two are there', async () => {
+  it('R-4.2: deletes one of two parts, and then refuses one category', async () => {
+    await open([part('food', 60_000), part('daily', 40_000)]);
+    await press('Hapus Belanja Harian');
+    expect(screen.getByText(rest(40_000))).toBeOnTheScreen();
+    await press('Simpan');
+    expect(onSave).not.toHaveBeenCalled();
+    expect(screen.getByRole('alert', { name: 'Pilih minimal dua kategori' })).toBeOnTheScreen();
+  });
+
+  it('shows the delete button for each part', async () => {
     await open([part('food', 60_000), part('daily', 30_000), part('house', 10_000)]);
     await press('Hapus Rumah');
     expect(screen.queryByText('Rumah')).toBeNull();
     expect(screen.getByText(rest(10_000))).toBeOnTheScreen();
-    expect(screen.queryByRole('button', { name: /^Hapus/ })).toBeNull();
+    expect(screen.getAllByRole('button', { name: /^Hapus/ })).toHaveLength(2);
   });
 
   it('forgets the changes when the user goes back', async () => {

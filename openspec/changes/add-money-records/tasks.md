@@ -151,4 +151,4 @@ The foundation tests the rules for currencies, decimals, the rupiah format and r
 - [ ] 8.6 Add the error page for a page that fails. Test: the page shows "Coba lagi" and not the text of the error (PRIV-1)
 - [ ] 8.7 Keep the start image until the app knows the state of the introduction, and open the correct first page. Test: a new phone opens step 1, a completed introduction opens Beranda, and the introduction does not open again (UMUM-2)
 - [ ] 8.8 Set the React Compiler on. Test: all tests pass, and the app bundle builds
-- [ ] 8.9 Show the delete button for each part of a split, and open the amount after the category of a new part. Test: one of two parts can go away, and "Simpan" is refused with one part (R-4.2)
+- [x] 8.9 Show the delete button for each part of a split, and open the amount after the category of a new part. Test: one of two parts can go away, and "Simpan" is refused with one part (R-4.2)

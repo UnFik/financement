@@ -5,17 +5,18 @@ import { formatMoney, negateMoney, subtractMoney, zeroMoney, type Money } from '
 import { useAnnouncement } from '@/hooks/useAnnouncement';
 import { t } from '@/i18n';
 import { gap, inset, margin, radius, touchTarget, useTheme, type ColorName } from '@/theme';
-import { AmountSheet } from './AmountSheet';
+import { AmountEntry } from './AmountSheet';
 import { AppText } from './AppText';
 import { Button } from './Button';
 import { Card } from './Card';
 import { categoryChoice, type CategoryOption } from './CategoryPanel';
-import { ChoiceSheet, type Choice } from './ChoiceSheet';
+import { ChoiceList, type Choice } from './ChoiceSheet';
 import { Icon } from './Icon';
 import { IconButton } from './IconButton';
 import { IconTile } from './IconTile';
 import { Notice } from './Notice';
 import { PageHeader } from './PageHeader';
+import { Sheet } from './Sheet';
 
 export interface SplitPart {
   readonly categoryId: string;
@@ -56,7 +57,8 @@ export function SplitEditor({ isOpen, ...editor }: SplitEditorProps) {
 function Editor({ amount, parts: savedParts, categories, onSave, onClose }: EditorProps) {
   const { colors } = useTheme();
   const [parts, setParts] = useState(savedParts);
-  const [panel, setPanel] = useState<Panel | null>(null);
+  const [panel, setPanel] = useState<Panel>({ use: 'add' });
+  const [isPanelOpen, setIsPanelOpen] = useState(false);
   const [isRefused, setIsRefused] = useState(false);
   const rest = restOf(amount, parts);
   const problem = problemOf(parts, rest);
@@ -71,17 +73,20 @@ function Editor({ amount, parts: savedParts, categories, onSave, onClose }: Edit
     );
   const change = (next: readonly SplitPart[]) => {
     setParts(next);
-    setPanel(null);
+    setIsPanelOpen(false);
     setIsRefused(false);
   };
-  const selectCategory = (categoryId: string) =>
-    change(
-      panel?.use === 'change'
-        ? parts.map((part) =>
-            part.categoryId === panel.categoryId ? { ...part, categoryId } : part,
-          )
-        : [...parts, { categoryId, amount: zeroMoney }],
-    );
+  const openPanel = (next: Panel) => {
+    setPanel(next);
+    setIsPanelOpen(true);
+  };
+  const closePanel = () => setIsPanelOpen(false);
+  const changeCategory = (from: string, categoryId: string) =>
+    change(parts.map((part) => (part.categoryId === from ? { ...part, categoryId } : part)));
+  const addCategory = (categoryId: string) => {
+    change([...parts, { categoryId, amount: zeroMoney }]);
+    openPanel({ use: 'amount', categoryId });
+  };
   const save = () => (problem ? setIsRefused(true) : onSave(parts));
 
   return (
@@ -100,20 +105,16 @@ function Editor({ amount, parts: savedParts, categories, onSave, onClose }: Edit
             key={part.categoryId}
             part={part}
             choice={choiceOf(part.categoryId)}
-            onChangeCategory={() => setPanel({ use: 'change', categoryId: part.categoryId })}
-            onChangeAmount={() => setPanel({ use: 'amount', categoryId: part.categoryId })}
-            onDelete={
-              parts.length > FEWEST_PARTS
-                ? () => change(parts.filter((other) => other !== part))
-                : undefined
-            }
+            onChangeCategory={() => openPanel({ use: 'change', categoryId: part.categoryId })}
+            onChangeAmount={() => openPanel({ use: 'amount', categoryId: part.categoryId })}
+            onDelete={() => change(parts.filter((other) => other !== part))}
           />
         ))}
         <View style={styles.button}>
           <Button
             label={t('recordEntry.splitAdd')}
             variant="second"
-            onPress={() => setPanel({ use: 'add' })}
+            onPress={() => openPanel({ use: 'add' })}
           />
         </View>
       </ScrollView>
@@ -123,32 +124,41 @@ function Editor({ amount, parts: savedParts, categories, onSave, onClose }: Edit
           <Button label={t('common.save')} onPress={save} />
         </View>
       </View>
-      {panel?.use === 'amount' ? (
-        <PartAmount
-          choice={choiceOf(panel.categoryId)}
-          value={parts.find(({ categoryId }) => categoryId === panel.categoryId)?.amount}
-          rest={restOf(
-            amount,
-            parts.filter(({ categoryId }) => categoryId !== panel.categoryId),
-          )}
-          onSave={(value) =>
-            change(
-              parts.map((part) =>
-                part.categoryId === panel.categoryId ? { ...part, amount: value } : part,
-              ),
-            )
-          }
-          onClose={() => setPanel(null)}
-        />
-      ) : (
-        <PartCategory
-          panel={panel}
-          parts={parts}
-          categories={categories}
-          onSelect={selectCategory}
-          onClose={() => setPanel(null)}
-        />
-      )}
+      <Sheet
+        isOpen={isPanelOpen}
+        contentKey={panel.use}
+        onRequestClose={closePanel}
+        outside={{ label: t('common.close'), onPress: closePanel }}
+      >
+        {panel.use === 'amount' ? (
+          <PartAmount
+            choice={choiceOf(panel.categoryId)}
+            value={parts.find(({ categoryId }) => categoryId === panel.categoryId)?.amount}
+            rest={restOf(
+              amount,
+              parts.filter(({ categoryId }) => categoryId !== panel.categoryId),
+            )}
+            onSave={(value) =>
+              change(
+                parts.map((part) =>
+                  part.categoryId === panel.categoryId ? { ...part, amount: value } : part,
+                ),
+              )
+            }
+          />
+        ) : (
+          <PartCategory
+            current={panel.use === 'change' ? panel.categoryId : undefined}
+            parts={parts}
+            categories={categories}
+            onSelect={(categoryId) =>
+              panel.use === 'change'
+                ? changeCategory(panel.categoryId, categoryId)
+                : addCategory(categoryId)
+            }
+          />
+        )}
+      </Sheet>
     </SafeAreaView>
   );
 }
@@ -227,7 +237,7 @@ interface PartRowProps {
   choice: Choice<string>;
   onChangeCategory: () => void;
   onChangeAmount: () => void;
-  onDelete?: () => void;
+  onDelete: () => void;
 }
 
 function PartRow({ part, choice, onChangeCategory, onChangeAmount, onDelete }: PartRowProps) {
@@ -264,13 +274,11 @@ function PartRow({ part, choice, onChangeCategory, onChangeAmount, onDelete }: P
         >
           <AppText variant="detailValue">{amountText}</AppText>
         </Pressable>
-        {onDelete && (
-          <IconButton
-            icon="close"
-            label={t('recordEntry.splitDelete', { category: title })}
-            onPress={onDelete}
-          />
-        )}
+        <IconButton
+          icon="close"
+          label={t('recordEntry.splitDelete', { category: title })}
+          onPress={onDelete}
+        />
       </View>
     </View>
   );
@@ -281,34 +289,28 @@ interface PartAmountProps {
   value?: Money;
   rest: Money;
   onSave: (value: Money) => void;
-  onClose: () => void;
 }
 
-function PartAmount({ choice, value = zeroMoney, rest, onSave, onClose }: PartAmountProps) {
+function PartAmount({ choice, value = zeroMoney, rest, onSave }: PartAmountProps) {
   const available = formatMoney(rest.amount > 0 ? rest : zeroMoney);
   return (
-    <AmountSheet
-      isOpen
+    <AmountEntry
       title={t('recordEntry.splitPartAmount', { category: choice.title })}
       value={value}
       textsFor={() => [t('recordEntry.splitAvailable', { amount: available })]}
       onSave={onSave}
-      onClose={onClose}
     />
   );
 }
 
 interface PartCategoryProps {
-  panel: Panel | null;
+  current?: string;
   parts: readonly SplitPart[];
   categories: readonly CategoryOption[];
   onSelect: (categoryId: string) => void;
-  onClose: () => void;
 }
 
-function PartCategory({ panel, parts, categories, onSelect, onClose }: PartCategoryProps) {
-  const isChange = panel?.use === 'change';
-  const current = isChange ? panel.categoryId : undefined;
+function PartCategory({ current, parts, categories, onSelect }: PartCategoryProps) {
   const choices = categories.map((category) => {
     const isUsed =
       category.id !== current && parts.some(({ categoryId }) => categoryId === category.id);
@@ -317,15 +319,12 @@ function PartCategory({ panel, parts, categories, onSelect, onClose }: PartCateg
       : categoryChoice(category, t('recordEntry.categoryExpense'));
   });
   return (
-    <ChoiceSheet
-      isOpen={panel !== null}
-      title={t(isChange ? 'recordEntry.splitChange' : 'recordEntry.splitAdd')}
-      text={t(isChange ? 'recordEntry.splitChangeText' : 'recordEntry.splitAddText')}
-      closeLabel={t('common.close')}
+    <ChoiceList
+      title={t(current ? 'recordEntry.splitChange' : 'recordEntry.splitAdd')}
+      text={t(current ? 'recordEntry.splitChangeText' : 'recordEntry.splitAddText')}
       choices={choices}
       selected={current}
       onSelect={onSelect}
-      onClose={onClose}
     />
   );
 }

@@ -28,12 +28,12 @@ export function AmountSheet({ isOpen, onClose, ...entry }: AmountSheetProps) {
       onRequestClose={onClose}
       outside={{ label: t('common.close'), onPress: onClose }}
     >
-      <Entry {...entry} />
+      <AmountEntry {...entry} />
     </Sheet>
   );
 }
 
-function Entry({ title, value, textsFor, remove, onSave }: EntryProps) {
+export function AmountEntry({ title, value, textsFor, remove, onSave }: EntryProps) {
   const [draft, setDraft] = useState(value);
   return (
     <>
