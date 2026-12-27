@@ -12,25 +12,27 @@ import { listNameOf, nameOf, rowOf } from './categoryRows';
 interface CategoryChangedProps {
   category: Category;
   activeCount: number;
+  isNew: boolean;
+  onShowAll: () => void;
 }
 
-export function CategoryChanged({ category, activeCount }: CategoryChangedProps) {
+const ADDED_TEXTS = {
+  expense: 'categories.addedExpense',
+  income: 'categories.addedIncome',
+} as const;
+
+export function CategoryChanged({ category, activeCount, isNew, onShowAll }: CategoryChangedProps) {
   const router = useRouter();
+  const name = nameOf(category);
   return (
     <CategoryPage
       title={t('categories.title')}
-      footer={
-        <Button
-          label={t('categories.all')}
-          variant="second"
-          onPress={() => router.setParams({ changed: undefined, change: undefined })}
-        />
-      }
+      footer={<Button label={t('categories.all')} variant="second" onPress={onShowAll} />}
     >
       <Notice
         kind="success"
-        title={t('categories.activated', { name: nameOf(category) })}
-        text={t('categories.activatedText')}
+        title={t(isNew ? 'categories.added' : 'categories.activated', { name })}
+        text={t(isNew ? ADDED_TEXTS[category.type] : 'categories.activatedText')}
       />
       <View>
         <SectionHeading

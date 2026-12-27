@@ -19,7 +19,7 @@ const FIRST_ROWS = 20;
 
 export function CategoriesScreen() {
   const router = useRouter();
-  const { changed } = useLocalSearchParams<{ changed?: string }>();
+  const { changed, change } = useLocalSearchParams<{ changed?: string; change?: string }>();
   const [search, setSearch] = useState('');
   const { data: lists, error } = useCategories();
   if (error) throw error;
@@ -27,7 +27,17 @@ export function CategoriesScreen() {
   const active = [...lists.expense, ...lists.income];
   const category = active.find(({ id }) => id === changed);
   if (category) {
-    return <CategoryChanged category={category} activeCount={lists[category.type].length} />;
+    return (
+      <CategoryChanged
+        category={category}
+        activeCount={lists[category.type].length}
+        isNew={change === 'added'}
+        onShowAll={() => {
+          setSearch('');
+          router.setParams({ changed: undefined, change: undefined });
+        }}
+      />
+    );
   }
   const text = search.trim();
   const isSearch = text !== '';

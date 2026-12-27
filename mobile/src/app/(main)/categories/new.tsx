@@ -1,5 +1,1 @@
-import { TemporaryScreen } from '@/features/foundation/TemporaryScreen';
-
-export default function NewCategoryRoute() {
-  return <TemporaryScreen />;
-}
+export { AddCategoryScreen as default } from '@/features/categories/AddCategoryScreen';

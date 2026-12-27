@@ -1,5 +1,6 @@
 import { categoryChoice } from '@/components/CategoryPanel';
 import { categoryNameOf } from '@/data/categories/builtInCategories';
+import type { CategoryLists } from '@/data/categories/categoryRepository';
 import type { Category } from '@/data/types';
 import { builtInCategoryNames, t } from '@/i18n';
 
@@ -19,3 +20,14 @@ export function rowOf(category: Category, detail: string) {
   );
   return { title, detail, icon, tone };
 }
+
+export const allOf = ({ expense, income, archived }: CategoryLists) => [
+  ...expense,
+  ...income,
+  ...archived,
+];
+
+export const otherNamesOf = (lists: CategoryLists, { id, type }: Pick<Category, 'id' | 'type'>) =>
+  allOf(lists)
+    .filter((category) => category.type === type && category.id !== id)
+    .map(nameOf);

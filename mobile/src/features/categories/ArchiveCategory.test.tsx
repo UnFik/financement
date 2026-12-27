@@ -103,7 +103,7 @@ describe('archive of a category', () => {
     expect((await listCategories(context)).income).toHaveLength(1);
   });
 
-  it('PRIV-7: a failed write keeps the category and can be tried again', async () => {
+  it('CAT-2: a failed write keeps the category and can be tried again', async () => {
     await show(`/categories/${ENTERTAINMENT}`);
     await button('Arsipkan kategori');
     jest.spyOn(context.database, 'write').mockRejectedValueOnce(new Error('full'));
