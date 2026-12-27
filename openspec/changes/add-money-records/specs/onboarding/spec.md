@@ -7,7 +7,7 @@ Explains the app in three short steps at the first start and helps a user to mak
 ## ADDED Requirements
 
 ### Requirement: The introduction shows only at the first start
-The app SHALL show the introduction of three steps at the first start (UMUM-2). The introduction SHALL be complete after "Mulai mencatat" or "Lewati". After that, the app SHALL open Beranda at each start.
+The app SHALL show the introduction of three steps at the first start (UMUM-2). The introduction SHALL be complete after "Mulai mencatat" or "Lewati". After that, the app SHALL open Beranda at each start. The app SHALL NOT show Beranda before it knows which of the two pages is correct. The back button SHALL NOT open a completed introduction.
 
 #### Scenario: First start
 - **GIVEN** the app is new on the phone
@@ -17,7 +17,12 @@ The app SHALL show the introduction of three steps at the first start (UMUM-2). 
 #### Scenario: Next start
 - **GIVEN** the user completed or skipped the introduction
 - **WHEN** the user opens the app again
-- **THEN** Beranda opens
+- **THEN** Beranda opens, and the introduction does not show before it
+
+#### Scenario: Back after the introduction
+- **GIVEN** the user completed or skipped the introduction, and Beranda is open
+- **WHEN** the user goes back
+- **THEN** the introduction does not open
 
 #### Scenario: The user closes the app on step 2
 - **GIVEN** the user is on step 2

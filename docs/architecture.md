@@ -46,9 +46,10 @@ All source code is in `mobile/src`.
 
 - The app has one connection to one SQLite file. `data/database` opens it and runs the migrations. `PRAGMA user_version` has the number of the last migration.
 - A migration that is in a tag does not change again. Add a new migration.
+- A migration runs with the foreign keys off, because SQLite deletes the rows of the parts and the fees when a migration makes the table of the records again. `runMigrations` does this and checks all references before the end of the transaction.
 - A repository is a set of functions. Each function gets the `DataContext`: the database, the clock, the id maker and the time zone. Tests give their own values.
 - Each write runs in one transaction, together with its row in `change_log`. The row has the time, the value before and the value after (PRD 4.4). In stage 2, the same rows are the queue for the sync.
-- Ids are UUIDs. The form makes the id of a new record when it opens. A second save with the same id does not make a second record (CAT-8).
+- Ids are UUIDs. A built-in category has the same id on each phone, so that the sync of stage 2 does not make it two times. The form makes the id of a new record when it opens. A second save with the same id does not make a second record (CAT-8).
 - The balance is not a column. The app calculates it: the opening balance plus all records that are not deleted (PRD 4.4).
 - Delete sets `deleted_at`. The app removes the row and its history permanently 30 days later (CAT-6).
 - A repository throws a `DomainError` with a code. The screen changes the code into text. An error contains no amounts and no names (PRIV-1).
@@ -73,6 +74,9 @@ All source code is in `mobile/src`.
 - Each button has a role and a name for the screen reader. An amount has a sign or a word. Colour alone gives no information (AKSES-1, AKSES-5).
 - Do not give a fixed height to a box that contains text. The text must stay complete at 200% (AKSES-3).
 - Use `FlatList` or `SectionList` for a list of records.
+- For a text that changes on the page, use `useAnnouncement` in `hooks`. Android reads a live region and iPhone does not, thus the hook makes an announcement on iPhone only.
+- `app/_layout.tsx` has the error page for all routes and selects the introduction or Beranda. Do not show the text of an error.
+- The React Compiler is on. Do not add `useMemo`, `useCallback` or `memo`, unless a measurement shows that they are necessary.
 
 ## Tests
 

@@ -32,6 +32,28 @@ The app SHALL store a record on the phone before it shows the result of the save
 - **WHEN** the user closes the app immediately and opens it again
 - **THEN** "Transaksi" has "Kopi" one time, and the balance is the same as before the app closed
 
+### Requirement: An update of the app keeps all data
+A new version of the app SHALL keep all wallets, records, parts, fees, categories and favorites (CAT-9). When the app cannot complete the change of the storage, it SHALL change nothing and SHALL show an error.
+
+#### Scenario: Update with a split and a transfer fee
+- **GIVEN** the phone has a split expense with two parts and a transfer with a fee, and a new version changes the storage of the records
+- **WHEN** the user opens the new version
+- **THEN** the records, the parts, the fee and all balances are the same as before the update
+
+#### Scenario: The change of the storage fails
+- **GIVEN** a test makes the change of the storage fail
+- **WHEN** the app opens
+- **THEN** the app shows an error, and the data on the phone is the same as before
+
+### Requirement: A page that fails shows a way to continue
+When a page cannot show because of an error in the app, the app SHALL show an error page with "Coba lagi". The page SHALL NOT show the text of the error, because the text can contain private data (PRIV-1).
+
+#### Scenario: A page fails
+- **GIVEN** a test makes the page "Transaksi" fail with an error that contains "Kopi" and "18.000"
+- **WHEN** the user opens "Transaksi"
+- **THEN** the app shows an error page with "Coba lagi", and the page has no "Kopi" and no "18.000"
+- **AND** after the cause goes away, "Coba lagi" shows the page
+
 ### Requirement: A change is complete or does not occur
 When the app cannot save a change, it SHALL change no balance and SHALL show an error (CAT-2, PRD 4.3). The input SHALL stay in the form, so that the user can try again.
 

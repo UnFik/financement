@@ -82,7 +82,7 @@ The app SHALL calculate the balance of a wallet from its opening balance and all
 - **THEN** the app saves the record and shows the balance −Rp 15.500
 
 ### Requirement: A user can see the calculation of a balance
-The app SHALL show the calculation of a balance on one page: "Saldo sekarang", "Saldo awal" with its date, the money in, the money out and the records (CAT-1, PRD 4.4). This page SHALL open after the user makes a wallet, and after a tap on the balance on the page of a wallet.
+The app SHALL show the calculation of a balance on one page: "Saldo sekarang", "Saldo awal" with its date, the money in, the money out and the records (CAT-1, PRD 4.4). When the wallet has an adjustment, the page SHALL also show "Penyesuaian" with the sum of all adjustments and its sign. This page SHALL open after the user makes a wallet, and after a tap on the balance on the page of a wallet.
 
 #### Scenario: Calculation of the example in the PRD
 - **GIVEN** a wallet with an opening balance of Rp 100.000 on 21 December 2026 and one expense "Makan" of Rp 25.500 on the same day
@@ -92,6 +92,12 @@ The app SHALL show the calculation of a balance on one page: "Saldo sekarang", "
 #### Scenario: Calculation of a new wallet
 - **WHEN** the user saves a new wallet with an opening balance of Rp 100.000
 - **THEN** the page shows "Saldo sekarang" Rp 100.000 and no record
+- **AND** the page does not show "Penyesuaian"
+
+#### Scenario: Calculation after an adjustment
+- **GIVEN** a wallet with an opening balance of Rp 100.000 and one expense of Rp 25.500
+- **WHEN** the user adjusts the balance to Rp 64.500 and opens the calculation
+- **THEN** the page shows "Saldo sekarang" Rp 64.500, "Saldo awal" Rp 100.000, "Keluar" −Rp 25.500 and "Penyesuaian" −Rp 10.000
 
 ### Requirement: "Saldo pribadi" is the total of the personal wallets
 The app SHALL show the sum of the balances of all wallets with the type "Tunai", "Rekening bank" or "Dompet digital" as "Saldo pribadi" (UMUM-1). The app SHALL NOT include a credit card in this total, because the card shows money that the user owes (KAY-1).

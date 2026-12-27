@@ -7,12 +7,22 @@ Lets a user divide one expense into two or more categories, so that each categor
 ## ADDED Requirements
 
 ### Requirement: A split opens from the category panel of an expense
-The row "Bagi ke beberapa kategori" in the category panel of an expense SHALL open the page "Bagi kategori" (R-4.1). The user SHALL enter the amount of the expense first. The page SHALL show this amount. An income and a transfer SHALL NOT have a split.
+The row "Bagi ke beberapa kategori" in the category panel of an expense SHALL open the page "Bagi kategori" (R-4.1). The user SHALL enter the amount of the expense first. The page SHALL show this amount. An income and a transfer SHALL NOT have a split. The category that the form has already SHALL be the first part, with no amount. If the form has no category, the page SHALL open without a part.
 
 #### Scenario: Open the split
 - **GIVEN** the form "Pengeluaran" has Rp 100.000 and "Belanja dapur"
 - **WHEN** the user opens the category panel and taps "Bagi ke beberapa kategori"
 - **THEN** the page "Bagi kategori" shows "Belanja" with Rp 100.000
+
+#### Scenario: The form has a category
+- **GIVEN** the form "Pengeluaran" has Rp 100.000 and the category "Makan & Minum"
+- **WHEN** the user opens "Bagi kategori"
+- **THEN** the page shows one part, "Makan & Minum", with "Isi nominal", and "Sisa Rp 100.000 belum dibagi"
+
+#### Scenario: The form has no category
+- **GIVEN** the form "Pengeluaran" has Rp 100.000 and "Pilih kategori"
+- **WHEN** the user opens "Bagi kategori"
+- **THEN** the page shows no part and "Sisa Rp 100.000 belum dibagi"
 
 #### Scenario: The amount is Rp 0
 - **GIVEN** the form "Pengeluaran" has the name "Belanja dapur" and the amount Rp 0
@@ -39,7 +49,7 @@ The page SHALL show the category, the amount and the percentage of each part, an
 - **THEN** the page shows 70%, 30% and "Semua sudah dibagi"
 
 ### Requirement: Each part has its own category and amount
-The app SHALL let a user add, change and delete a part. A category SHALL be in only one part. The amount of a part SHALL be more than Rp 0.
+The app SHALL let a user add, change and delete a part. A category SHALL be in only one part. The amount of a part SHALL be more than Rp 0. The user SHALL be able to delete each part at any time, also when two parts or one part are left. After the user selects the category of a new part, the app SHALL open the amount of this part.
 
 #### Scenario: Add a part
 - **GIVEN** an expense of Rp 100.000 with the part "Makan & Minum" of Rp 60.000 and the part "Belanja Harian" of Rp 30.000
@@ -62,13 +72,18 @@ The app SHALL let a user add, change and delete a part. A category SHALL be in o
 - **WHEN** the user deletes the part of Rp 10.000
 - **THEN** the page shows two parts and "Sisa Rp 10.000 belum dibagi"
 
+#### Scenario: Delete one of two parts
+- **GIVEN** an expense of Rp 100.000 has the parts "Makan & Minum" Rp 70.000 and "Rumah" Rp 30.000
+- **WHEN** the user deletes "Rumah" and taps "Simpan"
+- **THEN** the page shows one part and "Pilih minimal dua kategori", and the page stays open
+
 ### Requirement: An incomplete split cannot be saved
 The app SHALL refuse a split when it has fewer than two categories, or when the sum of the parts is not equal to the amount (R-4.2). The app SHALL compare the amounts, not the percentages (UANG-7). All parts SHALL stay on the page.
 
 #### Scenario: Only one category
 - **GIVEN** an expense of Rp 100.000 with one part, "Makan & Minum" of Rp 100.000
 - **WHEN** the user taps "Simpan" on "Bagi kategori"
-- **THEN** the app explains that a split needs two categories (text in work), and the page stays open with the part
+- **THEN** the app shows "Pilih minimal dua kategori", and the page stays open with the part
 
 #### Scenario: Rp 10.000 is left
 - **GIVEN** an expense of Rp 100.000 with the parts Rp 60.000 and Rp 30.000

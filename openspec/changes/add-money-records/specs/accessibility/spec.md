@@ -63,6 +63,14 @@ The screen reader SHALL say the name of each button, each amount with its sign, 
 - **WHEN** the user taps "Simpan"
 - **THEN** the reader says "Isi nominal di atas nol"
 
+### Requirement: The screen reader says a change on the page
+When a text changes without a move of the focus, the screen reader SHALL say the new text one time (AKSES-5). This rule SHALL apply to an error, a notice, the entered amount, the month of the calendar and the rest of a split. It SHALL apply on Android and on iPhone (UMUM-4).
+
+#### Scenario: The rest of a split changes
+- **GIVEN** the screen reader is on, and "Bagi kategori" shows "Sisa Rp 100.000 belum dibagi"
+- **WHEN** the user enters Rp 70.000 for one part
+- **THEN** the reader says "Sisa Rp 30.000 belum dibagi" one time, on Android and on iPhone
+
 ### Requirement: A user can check, cancel or confirm a change
 Each change or deletion of data SHALL have a check before the save, a confirmation, or a way back (AKSES-6).
 

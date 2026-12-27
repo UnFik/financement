@@ -6,7 +6,8 @@
 2. The Tech Lead Manager does section 1.
 3. Track A starts. Tracks B, C and D start at the same time with the tasks that have the mark "no data", because these tasks get all values from props.
 4. The other tasks of B, C and D start when the A task in their brackets is complete.
-5. Sections 6 and 7 come last.
+5. The Tech Lead Manager does section 8 before the open tasks of tracks B, C and D.
+6. Sections 6 and 7 come last.
 
 These tasks are ready early, because a different track waits for them:
 
@@ -83,7 +84,7 @@ The foundation tests the rules for currencies, decimals, the rupiah format and r
 - [ ] 3.9 Save an expense and an income, with the errors next to the fields (2.5, 2.17). Screens 3003, 13490 and 57412. Test: all errors show together, the input stays (CAT-2), two fast taps make one record (CAT-8), and a failed save keeps the form
 - [ ] 3.10 Build "Catatan tersimpan" for an expense, an income and a transfer. Screens 3553 and 46430 (screen in work for an income and a transfer). Test: the page shows the saved values of each type, a split shows "Dibagi 2 kategori", and the back button does not open the saved form (AKSES-6, CAT-8)
 - [ ] 3.11 Build the form "Transfer" with the fee (2.8, 3.4). Screens 2967, 12097, 13785, 13877 and 42167. Test: the example of CAT-4 from the form to the balances, the wallet of the other side is not a possible choice, and the text for one wallet only
-- [ ] 3.12 Build "Bagi kategori" for a new expense (2.9, 3.5). Screens 3034, 3059, 46234 and 46332. Test: the example of R-4.1, a refused save (R-4.2), an amount of Rp 0 does not open the page, "Simpan" goes back to the form and saves no record, and a return without a change
+- [ ] 3.12 Build "Bagi kategori" for a new expense (2.9, 3.5). Screens 3034, 3059, 46234 and 46332. Test: the example of R-4.1, the category of the form is the first part with no amount, a form without a category starts without a part, a refused save (R-4.2), an amount of Rp 0 does not open the page, "Simpan" goes back to the form and saves no record, and a return without a change
 - [ ] 3.13 Show the favorites of the current type on the forms (2.15). Screens 2863, 11442, 2932 and 2967. Test: two rows at most and one row for a transfer, "Tambah" is the last button (R-3.3), only an equal name has the mark, and the last used favorite is first at the next start of the form
 - [ ] 3.14 Build the page "Favorit" with add, change and delete (2.15). Screens 3084, 12325, 3113, 5773 and 58025. Test: a tap fills only the name (R-3.1), the form keeps its input, an equal name and a name of 51 characters show an error (text in work), old records keep their names (R-3.2), and a deletion asks first (AKSES-6)
 - [ ] 3.15 Build `OpeningBalanceQuestion` and ask before a save from before the opening balance, for an expense, an income and a transfer (2.19, 3.9, 3.11). Screens 57720 and 57818. The text for two wallets is not in the design (text in work). Test: "Majukan saldo awal ke 19 Des" saves the record and keeps the balance of Rp 100.000, "Ganti tanggal catatan" opens the calendar and keeps the input, and the same day as the opening balance gives no question (PRD 4.4)
@@ -97,7 +98,7 @@ The foundation tests the rules for currencies, decimals, the rupiah format and r
 - [ ] 4.5 Build step 3 and open Beranda at the next start (2.2, 2.16, 4.3). Screen 2249. Test: "Uang harian" with Rp 500.000 is on Beranda, and the introduction does not come again (UMUM-2)
 - [ ] 4.6 Add "Lewati" to the three steps (2.16). Screen 7891. Test: each step makes one wallet "Tunai" with Rp 0, and the input of step 3 is not used (owner decision 54)
 - [ ] 4.7 Build "Dompet" with the shares (2.6, 2.7). Screens 3340, 5719, 58100 and 58379. Test: the example with 87%, 8% and 5%, the text for each bar part (AKSES-7), no shares at Rp 0, a credit card shows "Terutang Rp 500.000" and no share, and the empty state (UMUM-3)
-- [ ] 4.8 Build "Tambah dompet" and the calculation of the balance (2.6, 4.3, 5.1). Screens 3406 and 3433. Test: the example of CAT-1, a new wallet opens its calculation, and a tap on the balance of a wallet opens it again
+- [ ] 4.8 Build "Tambah dompet" and the calculation of the balance (2.6, 4.3, 5.1). Screens 3406 and 3433. Test: the example of CAT-1, a new wallet opens its calculation, "Penyesuaian" shows only after an adjustment (PRD 4.4), and a tap on the balance of a wallet opens it again
 - [ ] 4.9 Build the page of a wallet (2.13, 2.14, 5.2). Screens 3381, 58445 and 58826. Test: "Masuk" and "Keluar" include transfers and the heading says so (CAT-3), and the empty state has one next step (UMUM-3)
 - [ ] 4.10 Build "Ubah dompet" (4.3). Screens 3457 and 58509 (screen in work for the balance date). Test: Rp 1.500.000 to Rp 1.600.000 changes the balance by Rp 100.000 (CAT-5), a new balance date shows in the calculation, and a new name shows on old records. A date after the first record shows the latest possible day and keeps the input (owner decision 73) (text in work)
 - [ ] 4.11 Build "Sesuaikan saldo" (2.10). Screens 3480 and 58801. Test: the difference shows before the save (AKSES-6), Rp 0 is accepted, and two fast taps make one adjustment (CAT-8)
@@ -139,3 +140,15 @@ The foundation tests the rules for currencies, decimals, the rupiah format and r
 - [ ] 7.6 phone test: change the time zone from Jakarta to Jayapura near midnight (TGL-1)
 - [ ] 7.7 phone test: compare the same sample data on Android and on iPhone (UMUM-4)
 - [ ] 7.8 phone test: read the network traffic of a version with SQLCipher, and look for an amount or a name in the device log (PRD 5.1, PRIV-1, AMAN-1)
+
+## 8. Fixes from the practice review (Tech Lead Manager)
+
+- [ ] 8.1 Run each migration with the foreign keys off, check the references before the end of the transaction, and set the foreign keys on again. Test: a migration that makes the table of the records again keeps the records, the parts and the fees, and a migration that breaks a reference is refused and changes nothing (CAT-9)
+- [ ] 8.2 Add the migration 002 and store the recorded balance and the real balance of an adjustment in its record, not only in the history. Test: an old adjustment keeps its two balances after the migration, and an adjustment without history shows its balances (PRD 4.4)
+- [ ] 8.3 Give each built-in category a fixed id. Test: two phones give the same ids, and all ids are different (CAT-7)
+- [ ] 8.4 Start the work of each day in `AppFrame`, and add the names of the built-in categories to the texts. Test: the 13 categories are there after the first start, and each key has a name (CAT-6, CAT-7)
+- [ ] 8.5 Say each change on the page on iPhone and on Android. Test: iPhone gets one announcement for each change, and Android uses only the live region (AKSES-5)
+- [ ] 8.6 Add the error page for a page that fails. Test: the page shows "Coba lagi" and not the text of the error (PRIV-1)
+- [ ] 8.7 Keep the start image until the app knows the state of the introduction, and open the correct first page. Test: a new phone opens step 1, a completed introduction opens Beranda, and the introduction does not open again (UMUM-2)
+- [ ] 8.8 Set the React Compiler on. Test: all tests pass, and the app bundle builds
+- [ ] 8.9 Show the delete button for each part of a split, and open the amount after the category of a new part. Test: one of two parts can go away, and "Simpan" is refused with one part (R-4.2)
