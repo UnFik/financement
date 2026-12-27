@@ -1,5 +1,1 @@
-import { TemporaryScreen } from '@/features/foundation/TemporaryScreen';
-
-export default function TrashRoute() {
-  return <TemporaryScreen />;
-}
+export { TrashScreen as default } from '@/features/trash/TrashScreen';
