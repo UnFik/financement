@@ -112,7 +112,7 @@ The foundation tests the rules for currencies, decimals, the rupiah format and r
 ## 5. Track D: list, detail, change, trash and Beranda (waits for `add-app-foundation` section 8)
 
 - [x] 5.1 `RecordRow` (no data). Screens 3208 and 3381. Test: an expense has "−", an income has "+" and a transfer has no sign (AKSES-1), a split shows "2 kategori", and the screen reader reads the name, the wallet and the amount (AKSES-5)
-- [ ] 5.2 `RecordDays`: the records in groups by day (no data). Screens 3208 and 3381. Test: the newest day is first, and "Hari ini" and "Kam, 17 Des" are correct (PRD 2.1, TGL-1)
+- [x] 5.2 `RecordDays`: the records in groups by day (no data). Screens 3208 and 3381. Test: the newest day is first, and "Hari ini" and "Kam, 17 Des" are correct (PRD 2.1, TGL-1)
 - [ ] 5.3 Build the list "Transaksi" (2.13, 2.14). Screens 3208 and 5737. Test: the example of two days, the total does not count a transfer (CAT-3) or an income and counts a fee (CAT-4), a day with only an income has no total, and the empty month has one next step (UMUM-3)
 - [ ] 5.4 Add the search. Screens 15949 and 5755. Test: "kopi" gives "2 transaksi" and −Rp 40.000, and the search stays after a return from the detail (PRD 2.1)
 - [ ] 5.5 Add the filters and "Hapus filter". Screens 15949, 5755 and 52360 to 52924. Test: the filters work together with the search, "Semua bulan" shows all months, a category filter shows only the part of a split, and "Hapus filter" selects the current month (PRD 2.1, AKSES-1)

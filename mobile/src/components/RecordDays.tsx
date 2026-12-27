@@ -1,0 +1,108 @@
+import type { ReactElement } from 'react';
+import { SectionList, StyleSheet, View } from 'react-native';
+import { partsOf, type LocalDate } from '@/domain/localDate';
+import { formatMoney, type Money } from '@/domain/money';
+import { formatDate, t } from '@/i18n';
+import { gap, inset, margin } from '@/theme';
+import { AppText } from './AppText';
+import { RecordRow, type RecordRowProps, type RowRecord } from './RecordRow';
+
+type DayRow<Row extends RowRecord> = Readonly<Pick<RecordRowProps<Row>, 'record' | 'shownAmount'>>;
+
+export interface RecordDaysDay<Row extends RowRecord> {
+  readonly date: LocalDate;
+  readonly total: Money | null;
+  readonly records: readonly DayRow<Row>[];
+}
+
+interface RecordDaysProps<Row extends RowRecord> {
+  days: readonly RecordDaysDay<Row>[];
+  today: LocalDate;
+  header?: ReactElement;
+  footer?: ReactElement;
+  empty?: ReactElement;
+  detailOf?: (record: Row) => string;
+  onOpen: (id: string) => void;
+}
+
+const CONTENT_WIDTH = 600;
+
+export function RecordDays<Row extends RowRecord>({
+  days,
+  today,
+  header,
+  footer,
+  empty,
+  detailOf,
+  onOpen,
+}: RecordDaysProps<Row>) {
+  return (
+    <SectionList
+      sections={days.map(({ date, total, records }) => ({ date, total, data: records }))}
+      keyExtractor={({ record }) => record.id}
+      renderSectionHeader={({ section: { date, total } }) => (
+        <DayHeading
+          title={
+            date === today ? t('recordHistory.today') : formatDate(partsOf(date), 'shortWeekday')
+          }
+          total={total}
+        />
+      )}
+      renderItem={({ item: { record, shownAmount } }) => (
+        <RecordRow
+          record={record}
+          shownAmount={shownAmount}
+          detail={detailOf?.(record)}
+          onOpen={onOpen}
+        />
+      )}
+      ListHeaderComponent={header}
+      ListFooterComponent={footer}
+      ListEmptyComponent={empty}
+      stickySectionHeadersEnabled={false}
+      keyboardShouldPersistTaps="handled"
+      contentContainerStyle={styles.content}
+    />
+  );
+}
+
+function DayHeading({ title, total }: { title: string; total: Money | null }) {
+  const amount = total && formatMoney(total);
+  return (
+    <View
+      accessible
+      accessibilityRole="header"
+      accessibilityLabel={[title, amount].filter(Boolean).join(', ')}
+      style={styles.day}
+    >
+      <AppText variant="bodyLabel" style={styles.title}>
+        {title}
+      </AppText>
+      {amount && (
+        <AppText variant="detailMuted" color="muted">
+          {amount}
+        </AppText>
+      )}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  content: {
+    flexGrow: 1,
+    width: '100%',
+    maxWidth: CONTENT_WIDTH,
+    alignSelf: 'center',
+    paddingBottom: inset.page,
+  },
+  day: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    columnGap: gap.stack,
+    paddingHorizontal: margin.row,
+    paddingTop: inset.row,
+    paddingBottom: gap.inline / 2,
+  },
+  title: { flexGrow: 1, flexShrink: 1 },
+});
