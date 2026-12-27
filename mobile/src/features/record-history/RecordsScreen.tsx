@@ -1,23 +1,43 @@
 import { useRouter } from 'expo-router';
-import { KeyboardAvoidingView, StyleSheet } from 'react-native';
+import { useState } from 'react';
+import { KeyboardAvoidingView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Button } from '@/components/Button';
 import { EmptyState } from '@/components/EmptyState';
 import { PageHeader } from '@/components/PageHeader';
-import { RecordDays } from '@/components/RecordDays';
-import { periodOf } from '@/domain/period';
+import { DayHeading, RecordDays } from '@/components/RecordDays';
+import { SearchField } from '@/components/SearchField';
 import { useRecords } from '@/hooks/queries/useRecords';
+import { useAnnouncement } from '@/hooks/useAnnouncement';
 import { useToday } from '@/hooks/useToday';
 import { t } from '@/i18n';
-import { useTheme } from '@/theme';
-import { fixedNames, START_DAY } from './recordFilter';
+import { gap, margin, useTheme } from '@/theme';
+import {
+  countTransactions,
+  fixedNames,
+  hasFilter,
+  noFilters,
+  toRecordFilter,
+} from './recordFilter';
 
 export function RecordsScreen() {
   const { colors } = useTheme();
   const router = useRouter();
   const today = useToday();
-  const records = useRecords({ period: periodOf(today, START_DAY) }, fixedNames());
+  const [filters, setFilters] = useState(noFilters);
+  const { data, error, isPlaceholderData } = useRecords(
+    toRecordFilter(filters, today),
+    fixedNames(),
+  );
 
-  if (records.error) throw records.error;
+  const isFiltered = hasFilter(filters);
+  const count = data ? countTransactions(data) : 0;
+  const result =
+    count === 0 ? t('recordHistory.noResult') : t('recordHistory.resultCount', { count });
+  useAnnouncement(isFiltered && !isPlaceholderData ? result : undefined);
+
+  if (error) throw error;
+  const clear = { label: t('recordHistory.clearFilters'), onPress: () => setFilters(noFilters) };
   return (
     <SafeAreaView style={[styles.page, { backgroundColor: colors.canvas }]}>
       <PageHeader
@@ -30,20 +50,50 @@ export function RecordsScreen() {
         }}
       />
       <KeyboardAvoidingView behavior="padding" style={styles.page}>
-        {records.data && (
+        {data && (
           <RecordDays
-            days={records.data.days}
+            days={data.days}
             today={today}
+            header={
+              <View style={styles.filters}>
+                <SearchField
+                  label={t('recordHistory.search')}
+                  value={filters.search}
+                  onChange={(search) => setFilters({ ...filters, search })}
+                />
+                {isFiltered && count > 0 && (
+                  <View accessibilityLiveRegion="polite">
+                    <DayHeading title={result} total={data.total} />
+                  </View>
+                )}
+              </View>
+            }
             empty={
-              <EmptyState
-                picture="records"
-                title={t('recordHistory.emptyTitle')}
-                text={t('recordHistory.emptyText')}
-                action={{
-                  label: t('recordHistory.addRecord'),
-                  onPress: () => router.push('/records/new'),
-                }}
-              />
+              isPlaceholderData ? undefined : isFiltered ? (
+                <EmptyState
+                  picture="search"
+                  title={t('recordHistory.noResult')}
+                  text={t('recordHistory.noResultText')}
+                  action={clear}
+                />
+              ) : (
+                <EmptyState
+                  picture="records"
+                  title={t('recordHistory.emptyTitle')}
+                  text={t('recordHistory.emptyText')}
+                  action={{
+                    label: t('recordHistory.addRecord'),
+                    onPress: () => router.push('/records/new'),
+                  }}
+                />
+              )
+            }
+            footer={
+              isFiltered && count > 0 ? (
+                <View style={styles.clear}>
+                  <Button {...clear} variant="text" />
+                </View>
+              ) : undefined
             }
             onOpen={(id) => router.push({ pathname: '/records/[id]', params: { id } })}
           />
@@ -55,4 +105,6 @@ export function RecordsScreen() {
 
 const styles = StyleSheet.create({
   page: { flex: 1 },
+  filters: { gap: gap.stack, paddingTop: gap.stack },
+  clear: { paddingHorizontal: margin.button, paddingTop: gap.stack },
 });

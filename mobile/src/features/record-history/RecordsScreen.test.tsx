@@ -142,3 +142,56 @@ describe('the list of "Transaksi"', () => {
     expect(screen).toHavePathname('/records/new');
   });
 });
+
+const search = async (text: string) =>
+  fireEvent.changeText(await screen.findByLabelText('Cari nama transaksi'), text);
+
+describe('the search of "Transaksi"', () => {
+  it('PRD 2.1: finds the names with no difference of capital letters', async () => {
+    await save(
+      expense('Parkir', 5_000),
+      expense('Kopi', 18_000),
+      expense('Kopi susu', 22_000, { date: parseLocalDate('2026-12-19') }),
+    );
+    await show();
+    await search('kopi');
+    await screen.findByText('2 transaksi');
+    expect(days()).toEqual([
+      '2 transaksi, −Rp 40.000',
+      'Hari ini, −Rp 18.000',
+      'Sab, 19 Des, −Rp 22.000',
+    ]);
+    expect(rows()).toEqual(['Kopi, Tunai, −Rp 18.000', 'Kopi susu, Tunai, −Rp 22.000']);
+  });
+
+  it('PRD 2.1: a transfer and its fee are one transaction', async () => {
+    await save(toDigital({ name: 'Biaya transfer sekolah', fee: rupiah(2_500) }));
+    await show();
+    await search('biaya');
+    expect(await screen.findByText('1 transaksi')).toBeOnTheScreen();
+    expect(rows()).toHaveLength(2);
+  });
+
+  it('PRD 2.1: stays after a return from the detail', async () => {
+    await save(expense('Parkir', 5_000), expense('Kopi', 18_000));
+    await show();
+    await search('Kopi');
+    await screen.findByText('1 transaksi');
+    await press(/^Kopi/);
+    expect(screen).toHavePathname('/records/Kopi');
+    await testRouter.back('/records');
+    expect(await screen.findByDisplayValue('Kopi')).toBeOnTheScreen();
+    expect(rows()).toEqual(['Kopi, Tunai, −Rp 18.000']);
+  });
+
+  it('UMUM-3: a search without a result can go back to all records', async () => {
+    await save(expense('Kopi', 18_000));
+    await show();
+    await search('Parkir');
+    expect(await screen.findByText('Tidak ada hasil')).toBeOnTheScreen();
+    expect(screen.getByText('Coba tanpa penyaring.')).toBeOnTheScreen();
+    await press('Hapus filter');
+    expect(await screen.findByText('Kopi')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Cari nama transaksi')).toHaveDisplayValue('');
+  });
+});
