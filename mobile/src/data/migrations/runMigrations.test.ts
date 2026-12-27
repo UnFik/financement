@@ -37,4 +37,34 @@ describe('runMigrations', () => {
     await expect(runMigrations(driver, [first])).rejects.toThrow('database_newer');
     expect(await readVersion(driver)).toBe(2);
   });
+
+  describe('with references', () => {
+    const parents = `
+      CREATE TABLE parents (id INTEGER PRIMARY KEY);
+      CREATE TABLE children (parent_id INTEGER REFERENCES parents (id) ON DELETE CASCADE);
+      INSERT INTO parents VALUES (1);
+      INSERT INTO children VALUES (1);`;
+    const makeAgain = `
+      CREATE TABLE new_parents (id INTEGER PRIMARY KEY, name TEXT);
+      INSERT INTO new_parents (id) SELECT id FROM parents;
+      DROP TABLE parents;
+      ALTER TABLE new_parents RENAME TO parents;`;
+    const children = () => driver.all('SELECT parent_id FROM children');
+
+    it('CAT-9: keeps the rows that refer to a table that a migration makes again', async () => {
+      await runMigrations(driver, [parents]);
+      await runMigrations(driver, [parents, makeAgain]);
+      expect(await children()).toEqual([{ parent_id: 1 }]);
+      await driver.execute('DELETE FROM parents');
+      expect(await children()).toEqual([]);
+    });
+
+    it('CAT-9: refuses a migration that breaks a reference and changes nothing', async () => {
+      const breaking = 'DELETE FROM parents;';
+      await expect(runMigrations(driver, [parents, breaking])).rejects.toThrow('migration_failed');
+      expect(await readVersion(driver)).toBe(1);
+      expect(await driver.all('SELECT id FROM parents')).toEqual([{ id: 1 }]);
+      expect(await driver.first('PRAGMA foreign_keys')).toEqual({ foreign_keys: 1 });
+    });
+  });
 });

@@ -117,7 +117,6 @@ async function prepare(
   isEncrypted: boolean,
 ): Promise<OpenedDatabase> {
   try {
-    await driver.execute('PRAGMA foreign_keys = ON');
     await runMigrations(driver, migrations);
     return { database: createDatabase(driver), isEncrypted };
   } catch (error) {
