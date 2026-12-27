@@ -137,7 +137,7 @@ describe('transfer between two wallets', () => {
     await openTransfer();
     await press('Simpan');
     expect(await screen.findByText('Isi nominal di atas nol')).toBeOnTheScreen();
-    expect(screen.getByText('Isi nama dulu, misalnya Kopi')).toBeOnTheScreen();
+    expect(screen.getByText('Isi nama dulu, misalnya Tarik tunai')).toBeOnTheScreen();
     expect(screen.getAllByRole('alert')).toHaveLength(2);
     expect(button('Dari, Rekening Utama')).toBeOnTheScreen();
     expect(button('Ke, Tunai')).toBeOnTheScreen();

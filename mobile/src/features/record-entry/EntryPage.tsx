@@ -76,7 +76,7 @@ export function EntryPage({
   const options = type === 'transfer' ? [] : categories[type];
   const category = options.find((option) => option.id === form.categoryId);
 
-  const errors = errorTextsOf(problems);
+  const errors = errorTextsOf(problems, type);
   const saving = useEntrySave({
     id,
     form,

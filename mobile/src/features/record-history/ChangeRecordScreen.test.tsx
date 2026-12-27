@@ -222,6 +222,24 @@ describe('the change of an expense or an income', () => {
     });
   });
 
+  it.each([
+    ['income', /^Gaji/, 'Gaji'],
+    ['transfer', /^Tarik tunai/, 'Tarik tunai'],
+  ] as const)('U-7: the example of an empty name for an %s', async (type, row, example) => {
+    await fixtures.addWallet('bank', 1_000_000);
+    await openChange(
+      row,
+      type === 'income'
+        ? fixtures.income({ walletId: 'Tunai' })
+        : fixtures.transfer({ walletId: 'bank', destinationWalletId: 'Tunai' }),
+    );
+    await typeName(' ');
+    await saveChange();
+    expect(
+      await screen.findByLabelText(`Nama: Isi nama dulu, misalnya ${example}`),
+    ).toBeOnTheScreen();
+  });
+
   it('decision 72: tells the user that an archived wallet is active again', async () => {
     await fixtures.addWallet('Uang harian', 18_000);
     await saveRecord(context, coffee({ walletId: 'Uang harian' }));

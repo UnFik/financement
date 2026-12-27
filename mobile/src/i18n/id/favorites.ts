@@ -8,7 +8,6 @@ export const favorites = {
   emptyText: 'Simpan nama yang sering kamu catat, misalnya Kopi.',
   emptyTitle: 'Belum ada favorit',
   name: 'Nama',
-  nameEmpty: 'Isi nama dulu, misalnya Kopi',
   nameTaken: 'Favorit %{name} sudah ada. Pakai nama lain.',
   nameTooLong: 'Nama paling panjang 50 huruf',
   recordsStay: 'Catatan lama tidak berubah.',

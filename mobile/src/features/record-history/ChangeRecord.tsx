@@ -43,7 +43,7 @@ export function ChangeRecord({ id, start, wallets, categories, feeCategory }: Ch
   const [form, setForm] = useState(start);
   const [problems, setProblems] = useState<InputProblems>({});
   const [panel, setPanel] = useState<EntryPanel | null>(null);
-  const errors = errorTextsOf(problems);
+  const errors = errorTextsOf(problems, form.type);
 
   const change = (action: EntryFormAction) => {
     setForm((current) => changeEntryForm(current, action));

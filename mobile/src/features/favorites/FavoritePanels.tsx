@@ -2,22 +2,25 @@ import { StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { ConfirmSheet } from '@/components/ConfirmSheet';
+import { emptyNameText } from '@/components/entryErrors';
 import { SaveFailed } from '@/components/SaveFailed';
 import { Sheet } from '@/components/Sheet';
 import { TextField } from '@/components/TextField';
 import type { Favorite } from '@/data/types';
 import { InputError } from '@/domain/records/inputError';
 import { isSameName } from '@/domain/records/names';
+import type { EntryType } from '@/domain/records/recordType';
 import { t } from '@/i18n';
 import { gap, inset, margin } from '@/theme';
 import type { FavoritePanelState } from './useFavoritePanel';
 
 interface FavoritePanelsProps {
   panel: FavoritePanelState;
+  type: EntryType;
   favorites: readonly Favorite[];
 }
 
-export function FavoritePanels({ panel, favorites }: FavoritePanelsProps) {
+export function FavoritePanels({ panel, type, favorites }: FavoritePanelsProps) {
   const { draft, error, isSaving } = panel;
   const isFailed = error !== null && !(error instanceof InputError);
   const isChange = draft?.kind === 'change';
@@ -46,7 +49,7 @@ export function FavoritePanels({ panel, favorites }: FavoritePanelsProps) {
           label={t('favorites.name')}
           icon="text"
           value={name}
-          error={nameError(error, name, otherNames)}
+          error={nameError(error, type, name, otherNames)}
           returnKeyType="done"
           onChangeText={panel.enterName}
         />
@@ -79,11 +82,16 @@ export function FavoritePanels({ panel, favorites }: FavoritePanelsProps) {
   );
 }
 
-function nameError(error: Error | null, name: string, otherNames: readonly string[]) {
+function nameError(
+  error: Error | null,
+  type: EntryType,
+  name: string,
+  otherNames: readonly string[],
+) {
   if (!(error instanceof InputError)) return undefined;
   switch (error.problems.name) {
     case 'empty':
-      return t('favorites.nameEmpty');
+      return emptyNameText(type);
     case 'too_long':
       return t('favorites.nameTooLong');
     case 'taken':

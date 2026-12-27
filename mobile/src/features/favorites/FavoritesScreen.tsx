@@ -89,7 +89,7 @@ export function FavoritesScreen() {
           </View>
         </>
       )}
-      <FavoritePanels panel={panel} favorites={favorites} />
+      <FavoritePanels panel={panel} type={type} favorites={favorites} />
     </SafeAreaView>
   );
 }

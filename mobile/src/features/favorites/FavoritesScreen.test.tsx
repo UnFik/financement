@@ -94,6 +94,16 @@ describe('add', () => {
     expect(await savedNames('expense')).toEqual([]);
   });
 
+  it.each([
+    ['income', 'Isi nama dulu, misalnya Gaji'],
+    ['transfer', 'Isi nama dulu, misalnya Tarik tunai'],
+  ])('U-7: the example of an empty name for %s', async (type, message) => {
+    await show(`/favorites/${type}?add=1`);
+    await screen.findByLabelText('Nama');
+    await press('Simpan');
+    expect(await screen.findByText(message)).toBeOnTheScreen();
+  });
+
   it('U-22: accepts 50 characters, and keeps the text of 51 characters', async () => {
     await show('/favorites/expense?add=1');
     await screen.findByLabelText('Nama');

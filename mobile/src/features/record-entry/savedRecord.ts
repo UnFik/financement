@@ -52,10 +52,9 @@ export function savedRecordView(record: SavedEntry): SavedRecordView {
           date,
           { label: t('recordEntry.source'), value: record.wallet.name },
           { label: t('recordEntry.destination'), value: record.destinationWallet.name },
-          {
-            label: t('recordEntry.feeTitle'),
-            value: record.fee ? formatMoney(record.fee) : t('recordEntry.feeNone'),
-          },
+          ...(record.fee
+            ? [{ label: t('recordEntry.savedFee'), value: formatMoney(record.fee) }]
+            : []),
         ],
       };
   }

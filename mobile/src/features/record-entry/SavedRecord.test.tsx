@@ -88,16 +88,18 @@ describe('values of a saved record', () => {
       'Rekening Utama',
       'Ke',
       'Tunai',
-      'Biaya transfer',
+      'Biaya',
       'Rp\u00a02.500',
     );
     expect(screen.queryByText('Kategori')).toBeNull();
     expect(screen.queryByText('Dompet')).toBeNull();
   });
 
-  it('AKSES-6: a transfer without a fee', async () => {
+  it('AKSES-6: a transfer without a fee has no row for the fee', async () => {
     await openSaved(fixtures.transfer());
-    expectTexts('Biaya transfer', 'Tidak ada');
+    expectTexts('Dari', 'Rekening Utama', 'Ke', 'Tunai');
+    expect(screen.queryByText(/^Biaya/)).toBeNull();
+    expect(screen.queryByText('Tidak ada')).toBeNull();
   });
 
   it('AKSES-6: a split expense', async () => {

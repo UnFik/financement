@@ -87,6 +87,15 @@ describe('save of a new record', () => {
     expect(await hasRecords(context)).toBe(false);
   });
 
+  it('U-7: the example of an empty name follows the type', async () => {
+    await press('Simpan');
+    expect(await screen.findByText('Isi nama dulu, misalnya Kopi')).toBeOnTheScreen();
+    await press('Pengeluaran');
+    await choose('Pemasukan');
+    expect(screen.getByText('Isi nama dulu, misalnya Gaji')).toBeOnTheScreen();
+    expect(screen.queryByText('Isi nama dulu, misalnya Kopi')).toBeNull();
+  });
+
   it('CAT-2: keeps the input, and a correction removes only its error', async () => {
     await fireEvent.changeText(nameInput(), 'Kopi');
     await press('Simpan');
