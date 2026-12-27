@@ -74,6 +74,19 @@ A local date is a string `YYYY-MM-DD`. The calculations use integers and not `Da
 
 The rule `import/no-restricted-paths` can check folders, but it needs one entry for each feature. A new feature folder would have no check until a person adds it. Our rule reads the feature name from the file path, so a new feature has the check immediately. A test gives a bad example and a good example to each rule.
 
+### 9. A development build on the build service of Expo
+
+Expo Go has no SQLCipher, and this laptop has no Android SDK. The owner permits the build service of Expo for test builds (owner decision 82). The decision covers the free plan and Android. It does not cover a payment, an Apple account or a store.
+
+- The profile `development` makes a debug APK with `expo-dev-client`. A debug APK lets `adb` copy the database file from the phone. A release APK does not.
+- The Android package is `com.example.personalfinance`. It is temporary. The final name is a different app for Android, with its own empty data. Google Play does not accept `com.example`, so this name cannot go to the store by mistake.
+- The file `.easignore` is in the root of the repository, because EAS CLI reads it only there. It replaces all `.gitignore` files. For this reason it repeats their rules for secrets, keys and databases. It also keeps `.agents`, `.claude`, `docs` and `openspec` on the laptop.
+- Before the first upload, a person or an agent reads the list of files that EAS CLI would send.
+- EAS CLI is not a dependency of the app. The commands use `npx` with a fixed version.
+- The token of the Expo account is in OpenBot only. It is not in a file of the repository, in a log or in a report.
+
+The proof of AMAN-1 uses a copy of the file. The copy does not start with the text `SQLite format 3`, and SQLite without the key cannot read a table. The hidden notice is not sufficient proof, because the app itself decides to hide it.
+
 ## Risks / Trade-offs
 
 - [The lock makes reads wait for a write] → A write on the phone takes a few milliseconds. The tests show the order.

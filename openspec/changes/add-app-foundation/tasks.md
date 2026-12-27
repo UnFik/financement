@@ -1,6 +1,6 @@
 # Tasks
 
-The Tech Lead Manager does sections 1 to 7. One developer does section 8. Section 9 needs a physical phone.
+The Tech Lead Manager does sections 1 to 7. One developer does section 8. Section 9 needs a physical phone. The Mobile Developer does section 10, and its result is necessary for task 9.2.
 
 ## 1. Configuration (Tech Lead Manager: the root of `mobile`)
 
@@ -63,3 +63,10 @@ The numbers are the screens in the prototype and in the design file. Each part h
 - [ ] 9.2 Phone test: make a development build with SQLCipher. The notice does not show, and a copy of the database file is not readable without the key (AMAN-1)
 - [ ] 9.3 Phone test: start a production build. The splash screen changes to the first screen without a white flash in light and in dark
 - [ ] 9.4 Phone test: set the text size of the phone to 200%. All text on the temporary screen stays complete (AKSES-3)
+
+## 10. Development build (Mobile Developer: the app config, `eas.json` and `.easignore`)
+
+- [ ] 10.1 Add `expo-dev-client`, the temporary Android package, `eas.json` with the profile `development`, and `.easignore`. Check: `npm run check` and `npx expo-doctor` pass, and `npx expo config` shows the package and `useSQLCipher`
+- [ ] 10.2 Connect the project to the Expo account and read the files that EAS CLI would send. Check: the list has no secret, no key, no database and none of `.agents`, `.claude`, `docs` and `openspec`
+- [ ] 10.3 Make the Android build on the free plan. Check: the build has the status "finished", the APK is a debug APK, and it contains the library of SQLCipher
+- [ ] 10.4 Write the steps for the phone test of 9.2, with the copy of the database file. Check: each command is correct on this laptop, as far as possible without a phone

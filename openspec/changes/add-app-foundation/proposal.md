@@ -33,7 +33,7 @@ None.
 ## Impact
 
 - Code: all of `mobile`, except the features.
-- Dependencies: the packages in `mobile/package.json`. No service and no account is necessary.
+- Dependencies: the packages in `mobile/package.json`. The app needs no service and no account. The test build uses the build service of Expo (owner decision 82).
 - Data: a new SQLite file on the phone. No old data exists.
 
 ## Out of scope
@@ -45,14 +45,15 @@ None.
 | Account, sync and the queue to the server | Stage 2 |
 | A start day of the month that the user can change | Stage 3. The calculation is in this change |
 | App lock with a PIN or a fingerprint (AMAN-3) | Stage 10, or before it in a change of its own |
-| The app icon, the product name and the package name | Before the first build for a phone. The template icon stays until then |
+| The app icon, the product name and the final package name | Before the first build for a store. The test build has the template icon and a temporary package name |
 
 ## Owner decisions for this change
 
 | Decision | Result |
 |---|---|
 | 62 | When the app cannot open the data, it offers "Coba lagi" and "Mulai baru". "Mulai baru" asks first and starts with an empty file. The app keeps the old file |
+| 82 | The build service of Expo makes the test build, on the free plan. A payment, an Apple account and a store are not permitted |
 
 ## Open questions for the owner
 
-1. What is the name of the product? The first table of the PRD shows it as open. The configuration has the work name "Personal Finance" and no package name. A package name is necessary before the first build for a phone.
+1. What is the name of the product? The first table of the PRD shows it as open. The configuration has the work name "Personal Finance" and a temporary package name for the test build. The final package name is necessary before the first build for a store.
