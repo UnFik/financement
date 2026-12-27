@@ -1,5 +1,1 @@
-import { TemporaryScreen } from '@/features/foundation/TemporaryScreen';
-
-export default function SavedRecordRoute() {
-  return <TemporaryScreen />;
-}
+export { SavedRecordScreen as default } from '@/features/record-entry/SavedRecordScreen';

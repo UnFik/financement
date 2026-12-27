@@ -27,7 +27,10 @@ export function useSaveEntry(form: EntryForm, onProblems: (problems: InputProble
 
   const send = (moves: boolean) =>
     mutate(toEntryInput(form, id, moves), {
-      onSuccess: () => router.replace({ pathname: '/records/[id]/saved', params: { id } }),
+      onSuccess: () => {
+        router.dismissTo('/');
+        router.push({ pathname: '/records/[id]/saved', params: { id } });
+      },
       onError: (error) => {
         if (error instanceof InputError) {
           setSheet(null);
