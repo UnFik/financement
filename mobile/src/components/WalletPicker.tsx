@@ -44,6 +44,13 @@ const TYPES = {
   credit_card: { name: 'recordEntry.walletCreditCard', icon: 'card', tone: 'lilac' },
 } as const satisfies Record<WalletType, { name: string; icon: IconName; tone: IconTone }>;
 
+export const walletIcons: Readonly<Record<WalletType, IconName>> = {
+  cash: TYPES.cash.icon,
+  bank: TYPES.bank.icon,
+  digital: TYPES.digital.icon,
+  credit_card: TYPES.credit_card.icon,
+};
+
 export function WalletPicker({
   isOpen,
   use,
