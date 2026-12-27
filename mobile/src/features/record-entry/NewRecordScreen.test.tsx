@@ -100,6 +100,16 @@ describe('new record form', () => {
     expect(button('Dompet, Tunai')).toBeOnTheScreen();
   });
 
+  it('CAT-1: starts with the values of now after a change on a different page', async () => {
+    await openForm();
+    expect(button('Dompet, Tunai')).toBeOnTheScreen();
+    await press('Tutup');
+    await saveRecord(context, fixtures.expense({ walletId: 'Rekening Utama' }));
+    await testRouter.push('/records/new');
+    await screen.findByRole('button', { name: 'Pengeluaran' });
+    expect(button('Dompet, Rekening Utama')).toBeOnTheScreen();
+  });
+
   it('CAT-12: gives a mark to the current type and keeps the amount and the name', async () => {
     await openForm();
     await typeAmount('5', '0', '000');

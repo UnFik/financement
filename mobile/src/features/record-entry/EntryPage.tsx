@@ -17,6 +17,7 @@ import { CategoryAndWallet } from './CategoryAndWallet';
 import { errorTextsOf } from './entryErrors';
 import type { EntryFormStart } from './entryForm';
 import { EntryDate } from './EntryDate';
+import { EntryFavorites, type FavoriteLists } from './EntryFavorites';
 import { EntryHeader } from './EntryHeader';
 import { EntryPanels, type CategoryOptions, type EntryPanel, type WalletSide } from './EntryPanels';
 import { changeEntry, startEntry } from './entryState';
@@ -30,6 +31,7 @@ interface EntryPageProps {
   wallets: readonly WalletOption[];
   categories: CategoryOptions;
   feeCategory: string;
+  favorites: FavoriteLists;
 }
 
 interface WalletAddition {
@@ -44,7 +46,7 @@ const panelAtStart = (
   wallets: readonly WalletOption[],
 ): EntryPanel | null => (type === 'transfer' && wallets.length < 2 ? 'oneWallet' : null);
 
-export function EntryPage({ start, wallets, categories, feeCategory }: EntryPageProps) {
+export function EntryPage({ start, wallets, categories, feeCategory, favorites }: EntryPageProps) {
   const { colors } = useTheme();
   const router = useRouter();
   const today = useToday();
@@ -122,6 +124,13 @@ export function EntryPage({ start, wallets, categories, feeCategory }: EntryPage
             error={errors.name}
             onChange={(next) => change({ change: 'name', name: next })}
             onFocusChange={setIsTyping}
+          />
+          <EntryFavorites
+            type={type}
+            name={name}
+            favorites={favorites}
+            pageWidth={CONTENT_WIDTH}
+            onSelect={(next) => change({ change: 'name', name: next })}
           />
           {type === 'transfer' ? (
             <FeeAndWallets
