@@ -1,1 +1,20 @@
-export const laterStage = {} as const;
+export const laterStage = {
+  account: 'Akun',
+  aiFeatures: 'Fitur AI',
+  bills: 'Tagihan',
+  budget: 'Anggaran',
+  camera: 'Kamera',
+  dataInfo: 'Tentang data',
+  import: 'Impor transaksi',
+  notifications: 'Notifikasi',
+  receiptPhotos: 'Simpan foto struk',
+  recurring: 'Transaksi rutin',
+  reports: 'Laporan',
+  security: 'Keamanan',
+  sharedWallets: 'Dompet bersama',
+  startDay: 'Awal bulan',
+  text: 'Halaman ini hanya ada di versi uji.',
+  title: 'Belum tersedia',
+  wealth: 'Kekayaan pribadi',
+  whenReady: 'Bagian ini dibuat di tahap berikutnya',
+} as const;

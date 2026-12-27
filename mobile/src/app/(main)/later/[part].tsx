@@ -1,5 +1,5 @@
-import { TemporaryScreen } from '@/features/foundation/TemporaryScreen';
+import { LaterScreen } from '@/features/later-stage/LaterScreen';
 
-export default function LaterStageRoute() {
-  return <TemporaryScreen />;
+export default function LaterRoute() {
+  return <LaterScreen />;
 }
