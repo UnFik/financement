@@ -12,6 +12,7 @@ import { useAnnouncement } from '@/hooks/useAnnouncement';
 import { useToday } from '@/hooks/useToday';
 import { t } from '@/i18n';
 import { gap, margin, useTheme } from '@/theme';
+import { RecordFilters } from './RecordFilters';
 import {
   countTransactions,
   fixedNames,
@@ -61,6 +62,7 @@ export function RecordsScreen() {
                   value={filters.search}
                   onChange={(search) => setFilters({ ...filters, search })}
                 />
+                <RecordFilters filters={filters} today={today} onChange={setFilters} />
                 {isFiltered && count > 0 && (
                   <View accessibilityLiveRegion="polite">
                     <DayHeading title={result} total={data.total} />

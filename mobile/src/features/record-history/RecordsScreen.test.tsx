@@ -1,10 +1,12 @@
 import { fireEvent } from '@testing-library/react-native';
 import { renderRouter, screen, testRouter } from 'expo-router/testing-library';
 import { PageStack } from '@/components/PageStack';
+import { archiveCategory } from '@/data/categories/categoryRepository';
 import { saveAdjustment } from '@/data/records/adjustment';
 import { createRecordFixtures, type RecordFixtures } from '@/data/records/recordFixtures';
 import { saveRecord } from '@/data/records/recordRepository';
 import type { EntryInput, IncomeInput, TransferInput } from '@/data/types';
+import { archiveWallet } from '@/data/wallets/walletRepository';
 import { parseLocalDate } from '@/domain/localDate';
 import { rupiah } from '@/domain/money';
 import { createTestData, type TestData } from '@/test/createTestData';
@@ -193,5 +195,148 @@ describe('the search of "Transaksi"', () => {
     await press('Hapus filter');
     expect(await screen.findByText('Kopi')).toBeOnTheScreen();
     expect(screen.getByLabelText('Cari nama transaksi')).toHaveDisplayValue('');
+  });
+});
+
+const november = parseLocalDate('2026-11-20');
+async function choose(filter: string, choice: RegExp) {
+  await press(new RegExp(`^${filter}, `));
+  await fireEvent.press(await screen.findByRole('radio', { name: choice }));
+}
+const chip = (name: string) => screen.findByRole('button', { name });
+const choicesOf = async (filter: string) => {
+  await press(new RegExp(`^${filter}, `));
+  await screen.findAllByRole('radio');
+  const labels = screen.getAllByRole('radio').map(({ props }) => String(props.accessibilityLabel));
+  await press('Tutup');
+  return labels.map((label) => label.replaceAll('\u00a0', ' '));
+};
+
+describe('the filters of "Transaksi"', () => {
+  it('PRD 2.1: shows one month or all months', async () => {
+    await save(expense('Buku', 40_000, { date: november }), expense('Kopi', 18_000));
+    await show();
+    await screen.findByText('Kopi');
+    expect(screen.queryByText('Buku')).toBeNull();
+    expect(screen.getByText('Desember')).toBeOnTheScreen();
+    await choose('Bulan', /^November 2026, Bulan lalu/);
+    expect(await screen.findByText('Buku')).toBeOnTheScreen();
+    expect(rows()).toEqual(['Buku, Tunai, −Rp 40.000']);
+    expect(await chip('Bulan, November')).toBeSelected();
+    await choose('Bulan', /^Semua bulan, Sejak catatan pertama/);
+    await screen.findByText('2 transaksi');
+    expect(rows()).toEqual(['Kopi, Tunai, −Rp 18.000', 'Buku, Tunai, −Rp 40.000']);
+    await choose('Bulan', /^Desember 2026, Bulan ini/);
+    await screen.findByText('Hari ini');
+    expect(await chip('Bulan, Desember')).not.toBeSelected();
+    expect(screen.queryByText('1 transaksi')).toBeNull();
+  });
+
+  it('PRD 2.1: offers three months or more', async () => {
+    await save(expense('Kopi', 18_000));
+    await show();
+    await screen.findByText('Kopi');
+    expect(await choicesOf('Bulan')).toEqual([
+      'Semua bulan, Sejak catatan pertama',
+      'Desember 2026, Bulan ini',
+      'November 2026, Bulan lalu',
+      'Oktober 2026, 2 bulan lalu',
+    ]);
+  });
+
+  it('PRD 2.1: offers each month from the first record', async () => {
+    const date = parseLocalDate('2025-11-30');
+    await fixtures.addWallet('Lama', 0, { openingDate: date });
+    await save(expense('Buku', 40_000, { walletId: 'Lama', date }));
+    await show();
+    const all = await choicesOf('Bulan');
+    expect(all).toHaveLength(15);
+    expect(all.at(-1)).toBe('November 2025, 13 bulan lalu');
+  });
+
+  it('PRD 2.1, AKSES-1: the wallet works together with the search', async () => {
+    await save(
+      expense('Kopi', 18_000),
+      expense('Kopi susu', 22_000, { date: thursday }),
+      expense('Kopi digital', 25_000, { walletId: 'Dompet digital' }),
+      expense('Parkir', 5_000),
+    );
+    await show();
+    await search('Kopi');
+    await choose('Dompet', /^Tunai/);
+    expect(await screen.findByLabelText(/^2 transaksi, −Rp.40\.000$/)).toBeOnTheScreen();
+    expect(rows()).toEqual(['Kopi, Tunai, −Rp 18.000', 'Kopi susu, Tunai, −Rp 22.000']);
+    expect(await chip('Dompet, Tunai')).toBeSelected();
+    expect(await chip('Kategori, Semua kategori')).not.toBeSelected();
+  });
+
+  it('CAT-3: a transfer is in the list of its two wallets', async () => {
+    await save(toDigital());
+    await show();
+    for (const wallet of ['Rekening Utama', 'Dompet digital']) {
+      await choose('Dompet', new RegExp(`^${wallet}`));
+      await chip(`Dompet, ${wallet}`);
+      expect(await screen.findByText('Isi dompet digital')).toBeOnTheScreen();
+    }
+    await choose('Dompet', /^Tunai/);
+    expect(await screen.findByText('Tidak ada hasil')).toBeOnTheScreen();
+  });
+
+  it('PRD 2.1, R-4.1: a category shows only its part of a split', async () => {
+    await save(
+      expense('Belanja', 100_000, {
+        parts: [
+          { categoryId: fixtures.category('food'), amount: rupiah(70_000) },
+          { categoryId: fixtures.category('shopping'), amount: rupiah(30_000) },
+        ],
+      }),
+      expense('Bensin', 50_000, { categoryId: fixtures.category('transport') }),
+    );
+    await show();
+    await choose('Kategori', /^Belanja Harian, Pengeluaran/);
+    expect(await screen.findByLabelText(/^1 transaksi, −Rp.30\.000$/)).toBeOnTheScreen();
+    expect(rows()).toEqual(['Belanja, Tunai · 2 kategori, −Rp 30.000']);
+  });
+
+  it('PRD 2.1: an archived wallet or category is not a choice, but its records stay', async () => {
+    await fixtures.addWallet('Uang harian', 18_000);
+    const categoryId = fixtures.category('entertainment');
+    await save(expense('Kopi', 18_000, { walletId: 'Uang harian', categoryId }));
+    await archiveWallet(context, 'Uang harian');
+    await archiveCategory(context, categoryId);
+    await show();
+    expect(await screen.findByText('Kopi')).toBeOnTheScreen();
+    expect(rows()).toEqual(['Kopi, Uang harian, −Rp 18.000']);
+    expect((await choicesOf('Dompet')).join()).not.toMatch(/Uang harian/);
+    expect((await choicesOf('Kategori')).join()).not.toMatch(/Hiburan/);
+  });
+
+  it('PRD 2.1: "Hapus filter" goes back to the current month', async () => {
+    await save(expense('Buku', 40_000, { date: november }), expense('Kopi', 18_000));
+    await show();
+    await search('Buku');
+    await choose('Dompet', /^Tunai/);
+    await choose('Kategori', /^Makan & Minum/);
+    await choose('Bulan', /^November 2026/);
+    await screen.findByText('1 transaksi');
+    await press('Hapus filter');
+    expect(await screen.findByText('Kopi')).toBeOnTheScreen();
+    expect(rows()).toEqual(['Kopi, Tunai, −Rp 18.000']);
+    await chip('Bulan, Desember');
+    await chip('Dompet, Semua dompet');
+    await chip('Kategori, Semua kategori');
+    expect(screen.getByLabelText('Cari nama transaksi')).toHaveDisplayValue('');
+  });
+
+  it('PRD 2.1: the wallet choice shows the owed amount of a credit card', async () => {
+    await fixtures.addWallet('Kartu', 500_000, { type: 'credit_card' });
+    await show();
+    expect(await choicesOf('Dompet')).toEqual([
+      'Semua dompet, Termasuk transfer antar dompet',
+      'Tunai, Rp 1.450.000',
+      'Rekening Utama, Rp 24.800.000',
+      'Dompet digital, Rp 2.150.000',
+      'Kartu, Terutang Rp 500.000',
+    ]);
   });
 });
