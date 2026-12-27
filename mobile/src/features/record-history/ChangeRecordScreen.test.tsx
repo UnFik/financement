@@ -416,3 +416,85 @@ describe('the change of a transfer', () => {
     expect(await screen.findByText('Lama aktif lagi')).toBeOnTheScreen();
   });
 });
+
+describe('the change of a split expense', () => {
+  const groceries = () =>
+    ({
+      id: 'groceries',
+      type: 'expense',
+      amount: rupiah(100_000),
+      name: 'Belanja dapur',
+      date: parseLocalDate('2026-12-21'),
+      walletId: 'Belanja',
+      parts: [
+        { categoryId: fixtures.category('food'), amount: rupiah(70_000) },
+        { categoryId: fixtures.category('house'), amount: rupiah(30_000) },
+      ],
+    }) satisfies EntryInput;
+  const openSplit = async () => {
+    await press('Kategori, Dibagi 2 kategori');
+    await press(/^Bagi ke beberapa kategori/);
+  };
+
+  beforeEach(async () => {
+    await fixtures.addWallet('Belanja', 500_000);
+    await openChange(/^Belanja dapur/, groceries());
+  });
+
+  it('R-4.2: refuses a new amount with the old split, and saves the correct split', async () => {
+    await enterAmount('1', '2', '0', '000');
+    await saveChange();
+    expect(
+      await screen.findByLabelText('Kategori: Pembagian belum sesuai. Periksa lagi.'),
+    ).toBeOnTheScreen();
+    expect(await getRecord(context, 'groceries')).toMatchObject({ amount: rupiah(100_000) });
+    expect(await fixtures.balanceOf('Belanja')).toEqual(rupiah(400_000));
+
+    await openSplit();
+    expect(screen.getByText(text('Sisa Rp 20.000 belum dibagi'))).toBeOnTheScreen();
+    await press('Nominal Rumah, Rp 30.000');
+    for (let digit = 0; digit < 5; digit += 1) await pressLast('Hapus angka');
+    for (const key of ['5', '0', '000']) await pressLast(key);
+    await pressLast('Simpan');
+    expect(screen.getByText('Semua sudah dibagi')).toBeOnTheScreen();
+    await pressLast('Simpan');
+    await saveChange();
+    await expectDetail('−Rp 120.000', 'groceries');
+    expect(await fixtures.balanceOf('Belanja')).toEqual(rupiah(380_000));
+    expect(await getRecord(context, 'groceries')).toMatchObject({
+      kind: 'split',
+      parts: [{ amount: rupiah(70_000) }, { amount: rupiah(50_000) }],
+    });
+  });
+
+  it('CAT-5: a different name keeps the split', async () => {
+    await typeName('Belanja bulanan');
+    await saveChange();
+    await expectDetail('−Rp 100.000', 'groceries');
+    expect(await getRecord(context, 'groceries')).toMatchObject({
+      kind: 'split',
+      name: 'Belanja bulanan',
+      parts: [{ amount: rupiah(70_000) }, { amount: rupiah(30_000) }],
+    });
+  });
+
+  it('CAT-5: one category replaces the split', async () => {
+    await press('Kategori, Dibagi 2 kategori');
+    await choose(/^Rumah/);
+    expect(await button('Kategori, Rumah')).toBeOnTheScreen();
+    await saveChange();
+    await expectDetail('−Rp 100.000', 'groceries');
+    expect(await getRecord(context, 'groceries')).toMatchObject({
+      kind: 'expense',
+      category: { builtInKey: 'house' },
+    });
+    expect(await fixtures.balanceOf('Belanja')).toEqual(rupiah(400_000));
+  });
+
+  it('CAT-2: an amount of zero does not open the split', async () => {
+    await enterAmount();
+    await openSplit();
+    expect(screen.queryByRole('header', { name: 'Bagi kategori' })).toBeNull();
+    expect(screen.getByLabelText('Isi nominal di atas nol')).toBeOnTheScreen();
+  });
+});
