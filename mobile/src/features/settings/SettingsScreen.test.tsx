@@ -1,0 +1,70 @@
+import { fireEvent } from '@testing-library/react-native';
+import { usePathname } from 'expo-router';
+import { renderRouter, screen, testRouter } from 'expo-router/testing-library';
+import type { PropsWithChildren } from 'react';
+import { Text } from 'react-native';
+import { addBuiltInCategories } from '@/data/categories/categoryRepository';
+import { DataProvider } from '@/hooks/DataProvider';
+import { createQueryClient } from '@/hooks/queryClient';
+import { createTestData } from '@/test/createTestData';
+import { SettingsScreen } from './SettingsScreen';
+
+const Page = () => <Text>{usePathname()}</Text>;
+const row = (name: string | RegExp) => screen.findByRole('button', { name });
+
+async function show({ isEncrypted = true } = {}) {
+  const context = await createTestData();
+  await addBuiltInCategories(context);
+  const client = createQueryClient(Infinity);
+  const wrapper = ({ children }: PropsWithChildren) => (
+    <DataProvider context={context} client={client} isEncrypted={isEncrypted}>
+      {children}
+    </DataProvider>
+  );
+  await renderRouter(
+    { settings: SettingsScreen, 'later/[part]': Page, 'categories/index': Page },
+    { initialUrl: '/settings', wrapper },
+  );
+}
+
+describe('SettingsScreen', () => {
+  it('UMUM-7: "Kategori" shows the number of active categories and opens the page', async () => {
+    await show();
+    await fireEvent.press(await row('Kategori, 13 aktif'));
+    expect(screen).toHavePathname('/categories');
+  });
+
+  it.each([
+    ['Awal bulan', 'startDay'],
+    ['Notifikasi', 'notifications'],
+    ['Transaksi rutin', 'recurring'],
+    ['Impor transaksi', 'import'],
+    ['Fitur AI', 'aiFeatures'],
+    ['Simpan foto struk', 'receiptPhotos'],
+    ['Keamanan', 'security'],
+    ['Tentang data', 'dataInfo'],
+  ])('UMUM-3, UMUM-7: "%s" is of a later stage and opens its page', async (name, part) => {
+    await show();
+    await fireEvent.press(await row(`${name}, Tahap berikutnya`));
+    expect(screen).toHavePathname(`/later/${part}`);
+    await testRouter.back('/settings');
+  });
+
+  it('UMUM-3: shows no account and no false state', async () => {
+    await show();
+    await row('Kategori, 13 aktif');
+    for (const text of [/@/, /Sinkronisasi/, /menunggu konfirmasi/, /Tanggal 25/, /Diizinkan/]) {
+      expect(screen.queryByText(text)).toBeNull();
+    }
+    await fireEvent.press(await row('Belum ada akun, Data hanya ada di HP ini'));
+    expect(screen).toHavePathname('/later/account');
+  });
+
+  it.each([true, false])('shows the test notice when the data is encrypted: %s', async (is) => {
+    await show({ isEncrypted: is });
+    await row('Kategori, 13 aktif');
+    const notice = screen.queryByText(/^Versi uji\. Data belum dienkripsi/);
+    if (is) expect(notice).toBeNull();
+    else expect(notice).toBeOnTheScreen();
+  });
+});

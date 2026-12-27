@@ -1,1 +1,19 @@
-export const settings = {} as const;
+export const settings = {
+  account: 'Belum ada akun',
+  accountText: 'Data hanya ada di HP ini',
+  activeCategories: '%{count} aktif',
+  aiFeatures: 'Fitur AI',
+  categories: 'Kategori',
+  dataInfo: 'Tentang data',
+  groupData: 'Keamanan dan data',
+  groupPhotos: 'Foto struk dan AI',
+  groupRecords: 'Pencatatan',
+  import: 'Impor transaksi',
+  laterStage: 'Tahap berikutnya',
+  notifications: 'Notifikasi',
+  receiptPhotos: 'Simpan foto struk',
+  recurring: 'Transaksi rutin',
+  security: 'Keamanan',
+  startDay: 'Awal bulan',
+  title: 'Pengaturan',
+} as const;

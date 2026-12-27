@@ -1,5 +1,5 @@
-import { TemporaryScreen } from '@/features/foundation/TemporaryScreen';
+import { SettingsScreen } from '@/features/settings/SettingsScreen';
 
 export default function SettingsRoute() {
-  return <TemporaryScreen />;
+  return <SettingsScreen />;
 }

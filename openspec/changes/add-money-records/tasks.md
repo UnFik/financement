@@ -94,7 +94,7 @@ The foundation tests the rules for currencies, decimals, the rupiah format and r
 ## 4. Track C: wallets, categories, start and settings (waits for `add-app-foundation` section 8)
 
 - [x] 4.1 Build the page for later stages and connect its entrances (no data). Screens 59778, 59814 and 59850. Test: each entrance of the spec `app-navigation` opens the page with its name and without an amount (UMUM-3, UMUM-7)
-- [ ] 4.2 Build "Pengaturan" (2.3). Screens 59610 and 59691. Test: "Kategori" shows "13 aktif", each row of a later stage shows "Tahap berikutnya", and the account card shows "Belum ada akun" (UMUM-3, UMUM-7). A test version shows `TestNotice`
+- [x] 4.2 Build "Pengaturan" (2.3). Screens 59610 and 59691. Test: "Kategori" shows "13 aktif", each row of a later stage shows "Tahap berikutnya", and the account card shows "Belum ada akun" (UMUM-3, UMUM-7). A test version shows `TestNotice`
 - [ ] 4.3 `WalletFields` for "Dompet pertama", "Tambah dompet" and "Ubah dompet" (3.1). Screens 2249 and 3406. Test: "Kartu kredit" has the label "Saldo awal terutang", an empty name, an equal name and a name of 51 characters show their errors (CAT-2) (text in work), a day after the current day cannot be selected, and "Ubah dompet" does not permit a change to or from "Kartu kredit"
 - [ ] 4.4 Build steps 1 and 2 of the introduction (no data). Screens 2229 and 7785. Test: the texts are complete, and the app asks for no permission (UMUM-2)
 - [ ] 4.5 Build step 3 and open Beranda at the next start (2.2, 2.16, 4.3). Screen 2249. Test: "Uang harian" with Rp 500.000 is on Beranda, and the introduction does not come again (UMUM-2)
