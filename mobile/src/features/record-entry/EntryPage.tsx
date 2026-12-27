@@ -2,6 +2,8 @@ import { useRouter } from 'expo-router';
 import { useReducer, useState } from 'react';
 import { Keyboard, KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Button } from '@/components/Button';
+import { ConfirmSheet } from '@/components/ConfirmSheet';
 import { EntryAmount, Keys } from '@/components/Keypad';
 import { TestNotice } from '@/components/TestNotice';
 import type { WalletOption } from '@/components/WalletPicker';
@@ -9,11 +11,15 @@ import { useToday } from '@/hooks/useToday';
 import { t } from '@/i18n';
 import { gap, inset, radius, useTheme } from '@/theme';
 import { CategoryAndWallet } from './CategoryAndWallet';
-import { changeEntryForm, startEntryForm, type EntryFormStart } from './entryForm';
+import { errorTextsOf } from './entryErrors';
+import type { EntryFormStart } from './entryForm';
 import { EntryDate } from './EntryDate';
 import { EntryHeader } from './EntryHeader';
 import { EntryPanels, type CategoryOptions, type EntryPanel } from './EntryPanels';
+import { changeEntry, startEntry } from './entryState';
+import { FieldError } from './FieldError';
 import { NameField } from './NameField';
+import { useSaveEntry } from './useSaveEntry';
 
 interface EntryPageProps {
   start: EntryFormStart;
@@ -27,7 +33,7 @@ export function EntryPage({ start, wallets, categories }: EntryPageProps) {
   const { colors } = useTheme();
   const router = useRouter();
   const today = useToday();
-  const [form, change] = useReducer(changeEntryForm, start, startEntryForm);
+  const [{ form, problems }, change] = useReducer(changeEntry, start, startEntry);
   const [isTyping, setIsTyping] = useState(false);
   const [panel, setPanel] = useState<EntryPanel | null>(null);
   const [knownWalletIds, setKnownWalletIds] = useState<readonly string[] | null>(null);
@@ -36,6 +42,10 @@ export function EntryPage({ start, wallets, categories }: EntryPageProps) {
   const options = type === 'transfer' ? [] : categories[type];
   const category = options.find(({ id }) => id === form.categoryId);
 
+  const errors = errorTextsOf(problems);
+  const { save, isSaving, hasFailed, closeFailure } = useSaveEntry(form, (found) =>
+    change({ change: 'problems', problems: found }),
+  );
   const newWallet = knownWalletIds && wallets.find(({ id }) => !knownWalletIds.includes(id));
   if (newWallet) {
     setKnownWalletIds(null);
@@ -73,11 +83,20 @@ export function EntryPage({ start, wallets, categories }: EntryPageProps) {
           <View style={styles.top}>
             <TestNotice isShort />
             <EntryDate date={date} today={today} onPress={() => open('date')} />
+            {errors.date && (
+              <FieldError field={t('recordEntry.dateTitle')} text={errors.date} isCentered />
+            )}
           </View>
-          <EntryAmount value={amount} label={t('recordEntry.amount')} />
+          <View>
+            <EntryAmount value={amount} label={t('recordEntry.amount')} />
+            {errors.amount && (
+              <FieldError field={t('recordEntry.amount')} text={errors.amount} isCentered />
+            )}
+          </View>
           <NameField
             value={name}
             isFocused={isTyping}
+            error={errors.name}
             onChange={(next) => change({ change: 'name', name: next })}
             onFocusChange={setIsTyping}
           />
@@ -85,25 +104,34 @@ export function EntryPage({ start, wallets, categories }: EntryPageProps) {
             <CategoryAndWallet
               category={category}
               wallet={wallet}
+              categoryError={errors.category ?? errors.parts}
+              walletError={errors.wallet}
               onOpenCategories={() => open('category')}
               onOpenWallets={() => open('wallet')}
             />
           )}
         </ScrollView>
-        {!isTyping && (
-          <SafeAreaView
-            edges={['bottom']}
-            style={[styles.panel, { backgroundColor: colors.panel }]}
-          >
-            <View style={styles.keys}>
+        <SafeAreaView
+          edges={isTyping ? [] : ['bottom']}
+          style={[styles.panel, { backgroundColor: colors.panel }]}
+        >
+          <View style={styles.keys}>
+            {!isTyping && (
               <Keys
                 value={amount}
                 deleteLabel={t('recordEntry.deleteDigit')}
                 onChange={(next) => change({ change: 'amount', amount: next })}
               />
-            </View>
-          </SafeAreaView>
-        )}
+            )}
+            <Button
+              label={t('common.save')}
+              onPress={() => {
+                Keyboard.dismiss();
+                save();
+              }}
+            />
+          </View>
+        </SafeAreaView>
       </KeyboardAvoidingView>
       <EntryPanels
         panel={panel}
@@ -114,6 +142,17 @@ export function EntryPage({ start, wallets, categories }: EntryPageProps) {
         onChange={change}
         onAddWallet={addWallet}
         onClose={() => setPanel(null)}
+      />
+      <ConfirmSheet
+        isOpen={hasFailed}
+        icon="warning"
+        question={t('recordEntry.saveFailed')}
+        effect={t('recordEntry.saveFailedText')}
+        confirmLabel={t('common.retry')}
+        cancelLabel={t('recordEntry.saveFailedBack')}
+        isBusy={isSaving}
+        onConfirm={save}
+        onCancel={closeFailure}
       />
     </SafeAreaView>
   );
@@ -138,5 +177,5 @@ const styles = StyleSheet.create({
     borderTopRightRadius: radius.sheet,
     padding: inset.row,
   },
-  keys: { alignSelf: 'center', width: '100%', maxWidth: CONTENT_WIDTH, gap: gap.inline },
+  keys: { alignSelf: 'center', width: '100%', maxWidth: CONTENT_WIDTH, gap: gap.stack },
 });

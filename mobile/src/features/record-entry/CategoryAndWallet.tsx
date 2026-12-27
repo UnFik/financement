@@ -11,6 +11,8 @@ import { EntryChoice } from './EntryChoice';
 interface CategoryAndWalletProps {
   category?: CategoryOption;
   wallet?: WalletOption;
+  categoryError?: string;
+  walletError?: string;
   onOpenCategories: () => void;
   onOpenWallets: () => void;
 }
@@ -20,6 +22,8 @@ const TILE = 36;
 export function CategoryAndWallet({
   category,
   wallet,
+  categoryError,
+  walletError,
   onOpenCategories,
   onOpenWallets,
 }: CategoryAndWalletProps) {
@@ -28,12 +32,14 @@ export function CategoryAndWallet({
       <EntryChoice
         label={t('recordEntry.categoryExpense')}
         value={category?.name ?? t('recordEntry.categoryExpenseTitle')}
-        picture={<CategoryPicture category={category} />}
+        error={categoryError}
+        picture={<CategoryPicture category={category} isWrong={Boolean(categoryError)} />}
         onPress={onOpenCategories}
       />
       <EntryChoice
         label={t('recordEntry.wallet')}
         value={wallet?.name ?? t('recordEntry.walletTitle')}
+        error={walletError}
         picture={<Icon name={wallet ? walletIcons[wallet.type] : 'wallet'} />}
         onPress={onOpenWallets}
       />
@@ -41,12 +47,17 @@ export function CategoryAndWallet({
   );
 }
 
-function CategoryPicture({ category }: Pick<CategoryAndWalletProps, 'category'>) {
+interface CategoryPictureProps {
+  category?: CategoryOption;
+  isWrong: boolean;
+}
+
+function CategoryPicture({ category, isWrong }: CategoryPictureProps) {
   const { colors } = useTheme();
   if (!category) {
     return (
       <View aria-hidden style={[styles.tile, { backgroundColor: colors.surface }]}>
-        <Icon name="category" color="muted" />
+        <Icon name="category" color={isWrong ? 'alert' : 'muted'} />
       </View>
     );
   }
