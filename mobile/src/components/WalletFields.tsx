@@ -17,6 +17,7 @@ import { SelectField } from './SelectField';
 import { TextField } from './TextField';
 import { WalletAmount } from './WalletAmount';
 import { walletIcons } from './WalletPicker';
+import { walletTypeText } from './walletTypeText';
 
 export interface WalletValues {
   name: string;
@@ -35,11 +36,11 @@ interface WalletFieldsProps {
 }
 
 const TYPES = {
-  cash: { name: 'wallets.typeCash', text: 'wallets.typeCashText', tone: 'orange' },
-  bank: { name: 'wallets.typeBank', text: 'wallets.typeBankText', tone: 'lilac' },
-  digital: { name: 'wallets.typeDigital', text: 'wallets.typeDigitalText', tone: 'lilac' },
-  credit_card: { name: 'wallets.typeCreditCard', text: 'wallets.typeCreditCardText', tone: 'rose' },
-} as const satisfies Record<WalletType, { name: string; text: string; tone: IconTone }>;
+  cash: { text: 'wallets.typeCashText', tone: 'orange' },
+  bank: { text: 'wallets.typeBankText', tone: 'lilac' },
+  digital: { text: 'wallets.typeDigitalText', tone: 'lilac' },
+  credit_card: { text: 'wallets.typeCreditCardText', tone: 'rose' },
+} as const satisfies Record<WalletType, { text: string; tone: IconTone }>;
 
 const TYPE_ORDER = ['cash', 'bank', 'digital', 'credit_card'] as const;
 const TILE_CENTER = 20;
@@ -68,7 +69,7 @@ export function WalletFields({
           {TYPE_ORDER.map((choice) => (
             <View key={choice} style={styles.chip}>
               <Chip
-                label={t(TYPES[choice].name)}
+                label={walletTypeText(choice)}
                 isSelected={choice === type}
                 onPress={() => change({ type: choice })}
               />
@@ -100,7 +101,7 @@ export function WalletFields({
               <SelectField
                 label={t('wallets.type')}
                 icon="wallet"
-                value={t(TYPES[type].name)}
+                value={walletTypeText(type)}
                 placeholder={t('wallets.typeTitle')}
                 onPress={() => setOpenSheet('type')}
               />
@@ -126,7 +127,7 @@ export function WalletFields({
         closeLabel={t('common.close')}
         choices={TYPE_ORDER.map((choice) => ({
           value: choice,
-          title: t(TYPES[choice].name),
+          title: walletTypeText(choice),
           detail: t(TYPES[choice].text),
           icon: walletIcons[choice],
           tone: TYPES[choice].tone,
@@ -153,7 +154,7 @@ export function WalletFields({
 
 function FixedType({ type }: { type: WalletType }) {
   const label = t('wallets.type');
-  const name = t(TYPES[type].name);
+  const name = walletTypeText(type);
   return (
     <FieldFrame label={label} icon="wallet" help={t('wallets.typeCreditCardFixed')}>
       <AppText variant="titleItem" accessibilityLabel={`${label}, ${name}`} style={styles.fixed}>

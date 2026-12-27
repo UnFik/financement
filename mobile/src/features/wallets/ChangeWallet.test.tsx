@@ -52,7 +52,7 @@ describe('Ubah dompet', () => {
     await press('Simpan');
     await expectList();
     expect(await screen.findByText('Rp\u00a01.750.000')).toBeOnTheScreen();
-    expect(await button('Uang tunai, Tunai, Rp\u00a01.550.000')).toBeOnTheScreen();
+    expect(await button('Tunai, Tunai, Rp\u00a01.550.000')).toBeOnTheScreen();
   });
 
   it('CAT-5: an old record shows the new name', async () => {
@@ -117,7 +117,7 @@ describe('Ubah dompet', () => {
     );
     await press('Simpan');
     await expectList();
-    expect(await button('Digital, GoPay, Rp\u00a0150.000')).toBeOnTheScreen();
+    expect(await button('Dompet digital, GoPay, Rp\u00a0150.000')).toBeOnTheScreen();
   });
 
   it('CAT-10: a card shows its owed amount and keeps its type', async () => {
@@ -140,7 +140,7 @@ describe('Ubah dompet', () => {
     await enterAmount('Saldo awal, Rp\u00a00', 0, ['1', '0', '0', '000']);
     await press('Simpan');
     await expectList();
-    expect(await button('Uang tunai, Tunai, Rp\u00a074.500')).toBeOnTheScreen();
+    expect(await button('Tunai, Tunai, Rp\u00a074.500')).toBeOnTheScreen();
   });
 
   it('CAT-2: refuses the name of a different wallet, also in the archive', async () => {

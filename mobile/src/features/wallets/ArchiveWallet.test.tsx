@@ -199,7 +199,7 @@ describe('activation of a wallet', () => {
     expect(
       await screen.findByText('Tidak muncul di daftar dan pilihan dompet. Catatan lama tetap ada.'),
     ).toBeOnTheScreen();
-    expect(screen.getByLabelText('Uang harian, Uang tunai · Rp\u00a00')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Uang harian, Tunai · Rp\u00a00')).toBeOnTheScreen();
     await press('Aktifkan Uang harian lagi');
     await expectList();
     expect(await screen.findByText('4 dompet')).toBeOnTheScreen();

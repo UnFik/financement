@@ -9,6 +9,7 @@ import { RecordRow } from '@/components/RecordRow';
 import { SectionHeading } from '@/components/SectionHeading';
 import { TestNotice } from '@/components/TestNotice';
 import { walletIcons } from '@/components/WalletPicker';
+import { walletTypeText } from '@/components/walletTypeText';
 import { formatMoney } from '@/domain/money';
 import { periodOf } from '@/domain/period';
 import { personalBalance } from '@/domain/wallets/personalBalance';
@@ -22,7 +23,7 @@ import { DataWarning } from './DataWarning';
 import { FirstRecordHint } from './FirstRecordHint';
 import { MonthSummary } from './MonthSummary';
 import { NoRecords } from './NoRecords';
-import { fixedNames, walletTypeNames } from './homeTexts';
+import { fixedNames } from './homeTexts';
 
 const CONTENT_WIDTH = 600;
 const MONTH_START = 1;
@@ -84,7 +85,7 @@ export function HomeScreen() {
                       <ListRow
                         key={id}
                         title={name}
-                        detail={t(walletTypeNames[type])}
+                        detail={walletTypeText(type)}
                         amount={balanceText(type, balance)}
                         icon={walletIcons[type]}
                       />

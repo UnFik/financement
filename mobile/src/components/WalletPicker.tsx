@@ -1,9 +1,11 @@
-import { formatMoney, negateMoney, type Money } from '@/domain/money';
-import { isCreditCard, toShownBalance, type WalletType } from '@/domain/wallets/walletType';
+import type { Money } from '@/domain/money';
+import type { WalletType } from '@/domain/wallets/walletType';
 import { t } from '@/i18n';
+import { balanceText } from './balanceText';
 import { ChoiceSheet, type Choice } from './ChoiceSheet';
 import type { IconName } from './Icon';
 import type { IconTone } from './IconTile';
+import { walletTypeText } from './walletTypeText';
 
 export interface WalletOption {
   id: string;
@@ -38,11 +40,11 @@ const TEXTS = {
 } as const;
 
 const TYPES = {
-  cash: { name: 'recordEntry.walletCash', icon: 'cash', tone: 'orange' },
-  bank: { name: 'recordEntry.walletBank', icon: 'wallet', tone: 'lilac' },
-  digital: { name: 'recordEntry.walletDigital', icon: 'digital', tone: 'lilac' },
-  credit_card: { name: 'recordEntry.walletCreditCard', icon: 'card', tone: 'lilac' },
-} as const satisfies Record<WalletType, { name: string; icon: IconName; tone: IconTone }>;
+  cash: { icon: 'cash', tone: 'orange' },
+  bank: { icon: 'wallet', tone: 'lilac' },
+  digital: { icon: 'digital', tone: 'lilac' },
+  credit_card: { icon: 'card', tone: 'lilac' },
+} as const satisfies Record<WalletType, { icon: IconName; tone: IconTone }>;
 
 export const walletIcons: Readonly<Record<WalletType, IconName>> = {
   cash: TYPES.cash.icon,
@@ -91,23 +93,15 @@ export function WalletPicker({
 }
 
 function walletChoice({ id, name, type, balance }: WalletOption): Choice<string> {
-  const { name: typeName, icon, tone } = TYPES[type];
+  const { icon, tone } = TYPES[type];
   return {
     value: id,
     title: name,
     detail: t('recordEntry.walletDetail', {
-      type: t(typeName),
+      type: walletTypeText(type),
       balance: balanceText(type, balance),
     }),
     icon,
     tone,
   };
-}
-
-function balanceText(type: WalletType, balance: Money) {
-  if (!isCreditCard(type)) return formatMoney(balance);
-  const owed = toShownBalance(type, balance);
-  return owed.amount < 0
-    ? t('recordEntry.walletOverpaid', { amount: formatMoney(negateMoney(owed)) })
-    : t('recordEntry.walletOwed', { amount: formatMoney(owed) });
 }

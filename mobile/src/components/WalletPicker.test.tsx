@@ -23,9 +23,9 @@ describe('WalletPicker', () => {
   it('CAT-10: shows the name, the type and the balance of each wallet', async () => {
     await show({ use: 'expense' });
     expect(names()).toEqual([
-      `Rekening Utama, Bank · ${formatMoney(rupiah(24_800_000))}`,
-      `Dompet digital, Digital · ${formatMoney(rupiah(-15_500))}`,
-      `Tunai, Uang tunai · ${formatMoney(rupiah(1_450_000))}`,
+      `Rekening Utama, Rekening bank · ${formatMoney(rupiah(24_800_000))}`,
+      `Dompet digital, Dompet digital · ${formatMoney(rupiah(-15_500))}`,
+      `Tunai, Tunai · ${formatMoney(rupiah(1_450_000))}`,
       `Kartu pribadi, Kartu kredit · Terutang ${formatMoney(rupiah(500_000))}`,
     ]);
     expect(
@@ -68,7 +68,7 @@ describe('WalletPicker', () => {
       expect(screen.getByRole('header', { name: title })).toBeOnTheScreen();
       const row = screen.getByRole('radio', { name: /^Rekening Utama/ });
       expect(row).toHaveAccessibleName(
-        `Rekening Utama, Bank · ${formatMoney(rupiah(24_800_000))}, ${reason}`,
+        `Rekening Utama, Rekening bank · ${formatMoney(rupiah(24_800_000))}, ${reason}`,
       );
       expect(row).toBeDisabled();
       expect(screen.getByText(reason)).toBeOnTheScreen();

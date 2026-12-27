@@ -1,16 +1,17 @@
 import { useRouter } from 'expo-router';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/AppText';
+import { balanceText } from '@/components/balanceText';
 import { Button } from '@/components/Button';
 import { EmptyState } from '@/components/EmptyState';
 import { ListRow } from '@/components/ListRow';
 import { SaveFailed } from '@/components/SaveFailed';
 import { walletIcons } from '@/components/WalletPicker';
+import { walletTypeText } from '@/components/walletTypeText';
 import { useActivateWallet, useArchivedWallets } from '@/hooks/queries/useWallets';
 import { t } from '@/i18n';
 import { gap, margin } from '@/theme';
 import { walletContent, WalletFrame } from './WalletPage';
-import { balanceText, typeText } from './walletTexts';
 
 export function ArchivedWalletsScreen() {
   const router = useRouter();
@@ -39,7 +40,7 @@ export function ArchivedWalletsScreen() {
             <ListRow
               title={name}
               detail={t('recordEntry.walletDetail', {
-                type: typeText(type),
+                type: walletTypeText(type),
                 balance: balanceText(type, balance),
               })}
               icon={walletIcons[type]}

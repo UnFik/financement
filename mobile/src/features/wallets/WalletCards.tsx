@@ -1,12 +1,13 @@
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { AppText } from '@/components/AppText';
+import { balanceText } from '@/components/balanceText';
 import { Icon } from '@/components/Icon';
+import { walletTypeText } from '@/components/walletTypeText';
 import type { Wallet } from '@/data/types';
 import { t } from '@/i18n';
 import { colors as schemes, gap, inset, margin, radius, useTheme } from '@/theme';
 import { walletColors } from './walletColors';
-import { balanceText, typeText } from './walletTexts';
 
 interface WalletCardsProps {
   wallets: readonly Wallet[];
@@ -22,7 +23,7 @@ export function WalletCards({ wallets, onOpen, onAdd }: WalletCardsProps) {
   return (
     <View style={styles.cards}>
       {wallets.map(({ id, name, type, balance }) => {
-        const texts = [typeText(type), name, balanceText(type, balance)] as const;
+        const texts = [walletTypeText(type), name, balanceText(type, balance)] as const;
         return (
           <Cell key={id}>
             <Pressable
