@@ -1,0 +1,94 @@
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { AppText } from '@/components/AppText';
+import { formatMoney, type Money } from '@/domain/money';
+import { t } from '@/i18n';
+import { gap, inset, margin, radius, touchTarget, useTheme } from '@/theme';
+
+interface MonthSummaryProps {
+  balance: Money;
+  totals?: { readonly moneyIn: Money; readonly moneyOut: Money };
+  onPress: () => void;
+}
+
+const LARGE_TEXT = 1.3;
+
+export function MonthSummary({ balance, totals, onPress }: MonthSummaryProps) {
+  const { colors } = useTheme();
+  const { fontScale } = useWindowDimensions();
+  const isStacked = fontScale >= LARGE_TEXT;
+  const parts = totals
+    ? ([
+        [t('home.moneyIn'), formatMoney(totals.moneyIn)],
+        [t('home.moneyOut'), formatMoney(totals.moneyOut)],
+      ] as const)
+    : [];
+  const shownBalance = formatMoney(balance);
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={[[t('home.balance'), shownBalance], ...parts]
+        .map((texts) => texts.join(' '))
+        .join(', ')}
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.card,
+        !isStacked && styles.sideBySide,
+        { backgroundColor: colors[pressed ? 'key' : 'surface'] },
+      ]}
+    >
+      <View style={!isStacked && styles.part}>
+        <AppText variant="detailMuted" color="muted">
+          {t('home.balance')}
+        </AppText>
+        <AppText
+          variant={totals ? 'titleSection' : 'amountTotal'}
+          numberOfLines={1}
+          adjustsFontSizeToFit
+        >
+          {shownBalance}
+        </AppText>
+      </View>
+      {parts.length > 0 && (
+        <View
+          style={[
+            styles.totals,
+            !isStacked && styles.part,
+            !isStacked && [styles.line, { borderLeftColor: colors.line }],
+          ]}
+        >
+          {parts.map(([label, amount]) => (
+            <View key={label} style={styles.total}>
+              <AppText variant="detailMuted" color="muted">
+                {label}
+              </AppText>
+              <AppText
+                variant="detailStrong"
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                style={styles.amount}
+              >
+                {amount}
+              </AppText>
+            </View>
+          ))}
+        </View>
+      )}
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  card: {
+    minHeight: touchTarget,
+    gap: inset.row,
+    borderRadius: radius.card,
+    marginHorizontal: margin.card,
+    padding: margin.card,
+  },
+  sideBySide: { flexDirection: 'row', alignItems: 'center' },
+  part: { flex: 1 },
+  totals: { gap: gap.inline },
+  line: { borderLeftWidth: 1, paddingLeft: inset.row },
+  total: { flexDirection: 'row', alignItems: 'center', gap: gap.inline },
+  amount: { flex: 1, textAlign: 'right' },
+});

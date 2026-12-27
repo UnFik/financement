@@ -123,8 +123,8 @@ The foundation tests the rules for currencies, decimals, the rupiah format and r
 - [ ] 5.10 Add the change of a transfer and its fee (3.4). Screens 49977 to 50795. Test: the two balances follow a change of the amount, of a wallet and of the fee (Rp 2.500 to Rp 5.000, and no fee) (CAT-5, PRD 4.3)
 - [ ] 5.11 Add the change of a split expense (3.5). Screens 51396 to 51805 and 46489 to 46600. Test: a new amount with an old split shows "Pembagian belum sesuai. Periksa lagi." and saves nothing (R-4.2). For an adjustment, connect "Sesuaikan saldo lagi"
 - [x] 5.12 Build "Tempat sampah" (2.12). Screens 3318, 5809 and 47968. Test: 30, 27 and 23 days, the row of each type is correct, a restore gives the same numbers and opens "Transaksi" (CAT-6), two fast taps restore one time, and the empty state has one next step (UMUM-3). When the restore activates an archived wallet, the app tells the user (owner decision 72) (text in work)
-- [ ] 5.13 Build Beranda without records (2.16). Screens 7845, 7891 and 59443. Test: the wallet card, the hint, no sample data (UMUM-3), and the warning only after "Lewati"
-- [ ] 5.14 Build Beranda with records and its entrances (2.14). Screens 59211 and 59327. Test: the month totals of the spec `home`, a day without records shows "Belum ada catatan hari ini", a purchase with a credit card does not change "Saldo pribadi", a new month starts at Rp 0, and each entrance opens its page (UMUM-1, UMUM-7). A test version shows `TestNotice`
+- [x] 5.13 Build Beranda without records (2.16). Screens 7845, 7891 and 59443. Test: the wallet card, the hint, no sample data (UMUM-3), and the warning only after "Lewati"
+- [x] 5.14 Build Beranda with records and its entrances (2.14). Screens 59211 and 59327. Test: the month totals of the spec `home`, a day without records shows "Belum ada catatan hari ini", a purchase with a credit card does not change "Saldo pribadi", a new month starts at Rp 0, and each entrance opens its page (UMUM-1, UMUM-7). A test version shows `TestNotice`
 
 ## 6. Checks of all parts together (Tech Lead Manager)
 

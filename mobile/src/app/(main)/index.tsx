@@ -1,5 +1,1 @@
-import { FoundationScreen } from '@/features/foundation/FoundationScreen';
-
-export default function HomeRoute() {
-  return <FoundationScreen />;
-}
+export { HomeScreen as default } from '@/features/home/HomeScreen';

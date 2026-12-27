@@ -1,1 +1,20 @@
-export const home = {} as const;
+export const home = {
+  addRecord: 'Catat transaksi',
+  balance: 'Saldo pribadi',
+  bills: 'Tagihan',
+  budgets: 'Anggaran',
+  dataWarning:
+    'Tanpa akun, data bisa hilang bila HP rusak atau app dihapus. Buat akun kapan saja untuk cadangan.',
+  dayMoneyOut: 'Keluar %{amount}',
+  emptyDayText: 'Ketuk + untuk mencatat.',
+  emptyDayTitle: 'Belum ada catatan hari ini',
+  emptyText: 'Catatan pertamamu akan muncul di sini.',
+  emptyTitle: 'Belum ada catatan',
+  firstRecordHint: 'Ketuk + untuk catatan pertama',
+  moneyIn: 'Masuk',
+  moneyOut: 'Keluar',
+  reports: 'Laporan',
+  settings: 'Pengaturan',
+  title: 'Beranda',
+  today: 'Hari ini',
+} as const;
