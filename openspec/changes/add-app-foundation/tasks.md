@@ -66,7 +66,7 @@ The numbers are the screens in the prototype and in the design file. Each part h
 
 ## 10. Development build (Mobile Developer: the app config, `eas.json` and `.easignore`)
 
-- [ ] 10.1 Add `expo-dev-client`, the temporary Android package, `eas.json` with the profile `development`, and `.easignore`. Check: `npm run check` and `npx expo-doctor` pass, and `npx expo config` shows the package and `useSQLCipher`
+- [x] 10.1 Add `expo-dev-client`, the temporary Android package, `eas.json` with the profile `development`, and `.easignore`. Check: `npm run check` and `npx expo-doctor` pass, and `npx expo config` shows the package and `useSQLCipher`
 - [ ] 10.2 Connect the project to the Expo account and read the files that EAS CLI would send. Check: the list has no secret, no key, no database and none of `.agents`, `.claude`, `docs` and `openspec`
 - [ ] 10.3 Make the Android build on the free plan. Check: the build has the status "finished", the APK is a debug APK, and it contains the library of SQLCipher
 - [ ] 10.4 Write the steps for the phone test of 9.2, with the copy of the database file. Check: each command is correct on this laptop, as far as possible without a phone
