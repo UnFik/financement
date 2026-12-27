@@ -28,6 +28,7 @@ export function EntrySaveSheets({ saving, wallets, date, onChangeDate }: EntrySa
           closeSheet();
           onChangeDate();
         }}
+        onClose={closeSheet}
       />
       <ConfirmSheet
         isOpen={sheet === 'failure'}

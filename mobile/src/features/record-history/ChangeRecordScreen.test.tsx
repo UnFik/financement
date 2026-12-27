@@ -72,6 +72,13 @@ const coffee = (values: Partial<EntryInput> = {}) =>
 const lunch = () =>
   fixtures.expense({ id: 'lunch', name: 'Makan siang', amount: rupiah(32_000), walletId: 'bank' });
 
+async function goBackFromSheet() {
+  const [modal] = screen.container.queryAll(
+    ({ props }) => 'onRequestClose' in props && props.visible !== false,
+  );
+  await fireEvent(modal!, 'requestClose');
+}
+
 async function enterAmount(...keys: string[]) {
   await press(/^Nominal, /);
   for (let digit = 0; digit < 6; digit += 1) await press('Hapus angka');
@@ -220,6 +227,22 @@ describe('the change of an expense or an income', () => {
       openingDate: '2026-12-19',
       balance: rupiah(74_500),
     });
+  });
+
+  it('PRD 4.4: the back button of the phone closes the question and keeps the form', async () => {
+    const openingDate = parseLocalDate('2026-12-21');
+    await fixtures.addWallet('Uang harian', 100_000, { openingDate });
+    await openChange(/^Kopi/, coffee({ walletId: 'Uang harian' }));
+    await press('Tanggal, 21 Des 2026');
+    await press(/19 Des/);
+    await press(/^Pakai /);
+    await saveChange();
+    expect(await screen.findByText('Sebelum saldo awal')).toBeOnTheScreen();
+    await goBackFromSheet();
+    expect(screen.queryByText('Sebelum saldo awal')).toBeNull();
+    expect(screen.queryByText('Desember 2026')).toBeNull();
+    expect(await button('Tanggal, 19 Des 2026')).toBeOnTheScreen();
+    expect(await getRecord(context, 'coffee')).toMatchObject({ date: '2026-12-21' });
   });
 
   it.each([

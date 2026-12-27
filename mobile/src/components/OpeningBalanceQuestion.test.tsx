@@ -4,6 +4,7 @@ import { OpeningBalanceQuestion, type WalletOpening } from './OpeningBalanceQues
 
 const onMove = jest.fn();
 const onChangeDate = jest.fn();
+const onClose = jest.fn();
 
 const wallet = (name: string, date: string): WalletOpening => ({
   name,
@@ -18,10 +19,22 @@ const ask = (...wallets: WalletOpening[]) =>
       date={parseLocalDate('2026-12-19')}
       onMove={onMove}
       onChangeDate={onChangeDate}
+      onClose={onClose}
     />,
   );
 
 describe('OpeningBalanceQuestion', () => {
+  beforeEach(() => jest.clearAllMocks());
+
+  it('closes with the back button of the phone and does not change the date', async () => {
+    await ask(wallet('Uang harian', '2026-12-21'));
+    const [modal] = screen.container.queryAll(({ props }) => 'onRequestClose' in props);
+    await fireEvent(modal!, 'requestClose');
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(onChangeDate).not.toHaveBeenCalled();
+    expect(onMove).not.toHaveBeenCalled();
+  });
+
   it('asks about one wallet', async () => {
     await ask(wallet('Uang harian', '2026-12-21'));
     expect(screen.getByRole('header', { name: 'Sebelum saldo awal' })).toBeOnTheScreen();

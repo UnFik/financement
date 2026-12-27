@@ -17,6 +17,7 @@ interface ConfirmSheetProps {
   isBusy?: boolean;
   onConfirm: () => void;
   onCancel: () => void;
+  onClose?: () => void;
 }
 
 export function ConfirmSheet({
@@ -30,9 +31,10 @@ export function ConfirmSheet({
   isBusy = false,
   onConfirm,
   onCancel,
+  onClose = onCancel,
 }: ConfirmSheetProps) {
   const goBack = () => {
-    if (!isBusy) onCancel();
+    if (!isBusy) onClose();
   };
   return (
     <Sheet isOpen={isOpen} onRequestClose={goBack}>

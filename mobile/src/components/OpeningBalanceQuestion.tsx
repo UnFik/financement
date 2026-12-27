@@ -14,6 +14,7 @@ interface OpeningBalanceQuestionProps {
   isBusy?: boolean;
   onMove: () => void;
   onChangeDate: () => void;
+  onClose: () => void;
 }
 
 export function OpeningBalanceQuestion({
@@ -23,6 +24,7 @@ export function OpeningBalanceQuestion({
   isBusy,
   onMove,
   onChangeDate,
+  onClose,
 }: OpeningBalanceQuestionProps) {
   const day = dayOf(date);
   return (
@@ -36,6 +38,7 @@ export function OpeningBalanceQuestion({
       isBusy={isBusy}
       onConfirm={onMove}
       onCancel={onChangeDate}
+      onClose={onClose}
     />
   );
 }

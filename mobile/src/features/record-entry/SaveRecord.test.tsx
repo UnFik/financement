@@ -53,6 +53,13 @@ beforeEach(async () => {
   fixtures = await createRecordFixtures(context);
 });
 
+async function goBackFromSheet() {
+  const [modal] = screen.container.queryAll(
+    ({ props }) => 'onRequestClose' in props && props.visible !== false,
+  );
+  await fireEvent(modal!, 'requestClose');
+}
+
 describe('save of a new record', () => {
   beforeEach(async () => {
     await fixtures.addWallet('Tunai', 100_000);
@@ -236,6 +243,20 @@ describe('a record from before the opening balance', () => {
     await press('Simpan');
     await isSaved();
     expect(await fixtures.balanceOf('Uang harian')).toEqual(rupiah(74_500));
+  });
+
+  it('PRD 4.4: the back button of the phone closes the question and keeps the form', async () => {
+    await selectDay('Pribadi · Hari ini', /19 Des/);
+    await press('Simpan');
+    await screen.findByText('Sebelum saldo awal');
+    await goBackFromSheet();
+    expect(screen.queryByText('Sebelum saldo awal')).toBeNull();
+    expect(screen.queryByText('Desember 2026')).toBeNull();
+    expect(button(/^Pribadi · .*19 Des/)).toBeOnTheScreen();
+    expect(nameInput()).toHaveDisplayValue('Makan siang');
+    expect(await hasRecords(context)).toBe(false);
+    await press('Simpan');
+    expect(await screen.findByText('Sebelum saldo awal')).toBeOnTheScreen();
   });
 
   it('PRD 4.4: does not ask on the day of the opening balance', async () => {
