@@ -3,6 +3,7 @@ import type { Category } from '@/data/types';
 import { useCategories } from '@/hooks/queries/useCategories';
 import { useRecord } from '@/hooks/queries/useRecords';
 import { useArchivedWallets, useWallets } from '@/hooks/queries/useWallets';
+import { builtInCategoryNames } from '@/i18n';
 import { formOf, type ChangeableRecord } from './changeForm';
 import { ChangePage } from './ChangePage';
 import { ChangeRecord } from './ChangeRecord';
@@ -24,7 +25,6 @@ export function ChangeRecordScreen() {
   switch (record.kind) {
     case 'fee':
     case 'adjustment':
-    case 'transfer':
       return <Redirect href={{ pathname: '/records/[id]', params: { id } }} />;
     default:
       return <ChangeableForm key={id} record={record} />;
@@ -41,18 +41,22 @@ function ChangeableForm({ record }: { record: ChangeableRecord }) {
   if (!wallets.data || !archivedWallets.data || !categories.data) return null;
 
   const start = formOf(record);
+  const walletIds = [start.walletId, start.destinationWalletId];
   const categoryIds = [start.categoryId, ...start.parts.map(({ categoryId }) => categoryId)];
+  const { expense, archived } = categories.data;
+  const feeCategory = [...expense, ...archived].find(({ builtInKey }) => builtInKey === 'fee');
   return (
     <ChangeRecord
       start={start}
       wallets={[
         ...wallets.data,
-        ...archivedWallets.data.filter(({ id }) => id === record.wallet.id),
+        ...archivedWallets.data.filter(({ id }) => walletIds.includes(id)),
       ]}
       categories={[
-        ...categories.data[start.type],
+        ...(start.type === 'transfer' ? [] : categories.data[start.type]),
         ...categories.data.archived.filter(({ id }) => categoryIds.includes(id)),
       ].map(optionOf)}
+      feeCategory={feeCategory ? nameOf(feeCategory) : builtInCategoryNames.fee}
     />
   );
 }

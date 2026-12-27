@@ -6,35 +6,33 @@ import type { CategoryOption } from '@/components/CategoryPanel';
 import { ConfirmSheet } from '@/components/ConfirmSheet';
 import { Notice } from '@/components/Notice';
 import { OpeningBalanceQuestion } from '@/components/OpeningBalanceQuestion';
-import { SelectField } from '@/components/SelectField';
-import { TextField } from '@/components/TextField';
 import { WalletAmount } from '@/components/WalletAmount';
 import type { WalletOption } from '@/components/WalletPicker';
-import { partsOf } from '@/domain/localDate';
 import { amountProblem } from '@/domain/records/entryAmount';
 import type { InputProblems } from '@/domain/records/inputError';
-import { formatDate, t } from '@/i18n';
+import { t } from '@/i18n';
 import { margin } from '@/theme';
 import { changeErrors } from './changeErrors';
+import { ChangeFields } from './ChangeFields';
 import { problemsAfter, type ChangeForm, type FormChange } from './changeForm';
 import { ChangePage, type PageScroll } from './ChangePage';
-import { ChangePanels, type ChangePanel } from './ChangePanels';
-import { LinkedField } from './LinkedField';
+import { ChangePanels, type ChangePanel, type WalletSide } from './ChangePanels';
 import { useSaveChange } from './useSaveChange';
 
 interface ChangeRecordProps {
   start: ChangeForm;
   wallets: readonly WalletOption[];
   categories: readonly CategoryOption[];
+  feeCategory: string;
 }
 
-export function ChangeRecord({ start, wallets, categories }: ChangeRecordProps) {
+export function ChangeRecord({ start, wallets, categories, feeCategory }: ChangeRecordProps) {
   const router = useRouter();
   const scroll = useRef<PageScroll>(null);
   const [form, setForm] = useState(start);
   const [problems, setProblems] = useState<InputProblems>({});
   const [panel, setPanel] = useState<ChangePanel | null>(null);
-  const [knownWalletIds, setKnownWalletIds] = useState<readonly string[] | null>(null);
+  const [adding, setAdding] = useState<{ side: WalletSide; knownIds: string[] } | null>(null);
   const errors = changeErrors(problems);
 
   const change = (values: FormChange) => {
@@ -47,19 +45,19 @@ export function ChangeRecord({ start, wallets, categories }: ChangeRecordProps) 
   };
   const saving = useSaveChange(form, showProblems);
 
-  const newWallet = knownWalletIds && wallets.find(({ id }) => !knownWalletIds.includes(id));
+  const newWallet = adding && wallets.find(({ id }) => !adding.knownIds.includes(id));
   if (newWallet) {
-    setKnownWalletIds(null);
-    change({ walletId: newWallet.id });
+    setAdding(null);
+    change({ [adding.side]: newWallet.id });
   }
 
   const open = (next: ChangePanel) => {
     Keyboard.dismiss();
     setPanel(next);
   };
-  const addWallet = () => {
+  const addWallet = (side: WalletSide) => {
     setPanel(null);
-    setKnownWalletIds(wallets.map(({ id }) => id));
+    setAdding({ side, knownIds: wallets.map(({ id }) => id) });
     router.push({ pathname: '/wallets/new', params: { from: 'record' } });
   };
   const openSplit = () => {
@@ -82,54 +80,15 @@ export function ChangeRecord({ start, wallets, categories }: ChangeRecordProps) 
             <Notice kind="error" text={errors.amount} />
           </View>
         )}
-        <View>
-          <LinkedField>
-            <TextField
-              label={t('recordEntry.name')}
-              icon="text"
-              value={form.name}
-              placeholder={t('recordEntry.namePlaceholder')}
-              error={errors.name}
-              returnKeyType="done"
-              onChangeText={(name) => change({ name })}
-            />
-          </LinkedField>
-          <LinkedField>
-            <SelectField
-              label={t('recordHistory.date')}
-              icon="calendar"
-              tone="orange"
-              value={formatDate(partsOf(form.date), 'dayMonthYear')}
-              placeholder={t('recordEntry.dateChange')}
-              error={errors.date}
-              onPress={() => open('date')}
-            />
-          </LinkedField>
-          <LinkedField>
-            <SelectField
-              label={t('recordHistory.wallet')}
-              icon="wallet"
-              value={walletName(form.walletId)}
-              placeholder={t('recordEntry.walletTitle')}
-              onPress={() => open('wallet')}
-            />
-          </LinkedField>
-          <LinkedField isLast>
-            <SelectField
-              label={t('recordHistory.category')}
-              icon="category"
-              tone="rose"
-              value={
-                form.parts.length > 0
-                  ? t('recordEntry.savedSplit', { count: form.parts.length })
-                  : categories.find(({ id }) => id === form.categoryId)?.name
-              }
-              placeholder={t('recordEntry.categoryExpenseTitle')}
-              error={errors.parts}
-              onPress={() => open('category')}
-            />
-          </LinkedField>
-        </View>
+        <ChangeFields
+          form={form}
+          wallets={wallets}
+          categories={categories}
+          feeCategory={feeCategory}
+          errors={errors}
+          onChange={change}
+          onOpen={open}
+        />
         <View style={[styles.inset, styles.footer]}>
           <Button
             label={t('recordHistory.saveChange')}

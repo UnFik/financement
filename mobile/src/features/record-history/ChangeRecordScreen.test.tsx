@@ -8,7 +8,7 @@ import { saveAdjustment } from '@/data/records/adjustment';
 import { createRecordFixtures, type RecordFixtures } from '@/data/records/recordFixtures';
 import { getRecord, saveRecord } from '@/data/records/recordRepository';
 import { getPeriodTotals } from '@/data/records/recordTotals';
-import type { EntryInput } from '@/data/types';
+import type { EntryInput, TransferInput } from '@/data/types';
 import { archiveWallet } from '@/data/wallets/walletRepository';
 import { parseLocalDate } from '@/domain/localDate';
 import { rupiah } from '@/domain/money';
@@ -57,6 +57,8 @@ const text = (value: string) => value.replaceAll('Rp ', 'Rp\u00a0');
 const button = (name: string | RegExp) =>
   screen.findByRole('button', { name: typeof name === 'string' ? text(name) : name });
 const press = async (name: string | RegExp) => fireEvent.press(await button(name));
+const pressLast = async (name: string) =>
+  fireEvent.press((await screen.findAllByRole('button', { name })).at(-1)!);
 const choose = async (name: RegExp) =>
   fireEvent.press((await screen.findAllByRole('radio', { name })).at(-1)!);
 const typeName = (name: string) => fireEvent.changeText(screen.getByLabelText('Nama'), name);
@@ -285,5 +287,132 @@ describe('the change of an expense or an income', () => {
     });
     expect(await button('Sesuaikan saldo lagi')).toBeOnTheScreen();
     expect(screen).toHavePathname('/records/adjustment');
+  });
+});
+
+describe('the change of a transfer', () => {
+  const cashWithdrawal = (values: Partial<TransferInput> = {}) =>
+    fixtures.transfer({ walletId: 'Rekening Utama', destinationWalletId: 'Tunai', ...values });
+  const expectBalances = async (...amounts: number[]) =>
+    expect(
+      await Promise.all(['Rekening Utama', 'Tunai', 'Digital'].map(fixtures.balanceOf)),
+    ).toEqual(amounts.map(rupiah));
+  const fee = () => rupiah(2_500);
+  const moneyOut = async () => (await getPeriodTotals(context, december)).moneyOut;
+
+  beforeEach(async () => {
+    await fixtures.addWallet('Rekening Utama', 1_000_000, { type: 'bank' });
+    await fixtures.addWallet('Digital', 0, { type: 'digital' });
+  });
+
+  it('CAT-5: a new amount changes the two balances', async () => {
+    await openChange(/^Tarik tunai/, cashWithdrawal());
+    expect(screen.queryByRole('button', { name: /^Kategori/ })).toBeNull();
+    expect(await button('Biaya transfer, Tidak ada')).toBeOnTheScreen();
+    await expectBalances(950_000, 150_000, 0);
+    await enterAmount('6', '0', '000');
+    await saveChange();
+    await expectDetail('Rp 60.000', 'transfer');
+    await expectBalances(940_000, 160_000, 0);
+  });
+
+  it('CAT-5: a new destination changes the old and the new wallet', async () => {
+    await openChange(/^Tarik tunai/, cashWithdrawal());
+    await press('Ke, Tunai');
+    expect(screen.getByRole('radio', { name: /^Rekening Utama/ })).toBeDisabled();
+    await choose(/^Digital/);
+    await saveChange();
+    await expectDetail('Rp 50.000', 'transfer');
+    expect(await screen.findByLabelText('Ke, Digital')).toBeOnTheScreen();
+    await expectBalances(950_000, 100_000, 50_000);
+  });
+
+  it('CAT-5: a new source changes the old and the new wallet', async () => {
+    await openChange(/^Tarik tunai/, cashWithdrawal({ destinationWalletId: 'Digital' }));
+    await press('Dari, Rekening Utama');
+    expect(screen.getByRole('radio', { name: /^Digital/ })).toBeDisabled();
+    await choose(/^Tunai/);
+    await saveChange();
+    await expectDetail('Rp 50.000', 'transfer');
+    await expectBalances(1_000_000, 50_000, 50_000);
+  });
+
+  it('PRD 4.3: a new fee changes the source and the money out', async () => {
+    await openChange(/^Tarik tunai/, cashWithdrawal({ fee: fee() }));
+    await expectBalances(947_500, 150_000, 0);
+    await press('Biaya transfer, Rp 2.500');
+    expect(screen.getByText('Dicatat sebagai pengeluaran Biaya admin.')).toBeOnTheScreen();
+    for (let digit = 0; digit < 4; digit += 1) await pressLast('Hapus angka');
+    for (const key of ['5', '000']) await pressLast(key);
+    expect(
+      screen.getByText(text('Total berkurang Rp 55.000 dari Rekening Utama.')),
+    ).toBeOnTheScreen();
+    await pressLast('Simpan');
+    await saveChange();
+    await expectDetail('Rp 50.000', 'transfer');
+    expect(await screen.findByLabelText(text('Biaya transfer, Rp 5.000'))).toBeOnTheScreen();
+    await expectBalances(945_000, 150_000, 0);
+    expect(await moneyOut()).toEqual(rupiah(5_000));
+  });
+
+  it('PRD 4.3: "Hapus biaya" removes the fee and its row', async () => {
+    await openChange(/^Tarik tunai/, cashWithdrawal({ fee: fee() }));
+    await press('Biaya transfer, Rp 2.500');
+    await press('Hapus biaya');
+    expect(await button('Biaya transfer, Tidak ada')).toBeOnTheScreen();
+    await saveChange();
+    await expectDetail('Rp 50.000', 'transfer');
+    await expectBalances(950_000, 150_000, 0);
+    expect(await moneyOut()).toEqual(rupiah(0));
+    await testRouter.back();
+    await waitFor(() =>
+      expect(screen.queryByRole('button', { name: /^Biaya transfer/ })).toBeNull(),
+    );
+    expect(await button(/^Tarik tunai/)).toBeOnTheScreen();
+  });
+
+  it('PRD 4.4: asks about the two wallets, and the fee gets the new date', async () => {
+    await context.database.run('UPDATE wallets SET opening_date = ?', ['2026-12-21']);
+    await openChange(/^Tarik tunai/, cashWithdrawal({ fee: fee() }));
+    await press('Tanggal, 21 Des 2026');
+    await press(/20 Des/);
+    await press(/^Pakai /);
+    await saveChange();
+    await press('Majukan saldo awal ke 20 Des');
+    await expectDetail('Rp 50.000', 'transfer');
+    await expectBalances(947_500, 150_000, 0);
+    for (const id of ['Rekening Utama', 'Tunai']) {
+      expect(await fixtures.wallet(id)).toMatchObject({ openingDate: '2026-12-20' });
+    }
+    expect(await fixtures.wallet('Digital')).toMatchObject({ openingDate: '2026-12-21' });
+    const rows = await context.database.all<{ local_date: string }>(
+      'SELECT local_date FROM records',
+    );
+    expect(rows).toEqual([{ local_date: '2026-12-20' }, { local_date: '2026-12-20' }]);
+  });
+
+  it('uses the new wallet on the side that asks for it', async () => {
+    await openChange(/^Tarik tunai/, cashWithdrawal());
+    await press('Ke, Tunai');
+    await press(/^Tambah dompet/);
+    await fireEvent.press(await screen.findByText('Simpan dompet'));
+    expect(await button('Ke, Dompet kerja')).toBeOnTheScreen();
+    expect(await button('Dari, Rekening Utama')).toBeOnTheScreen();
+  });
+
+  it('decision 72: keeps an archived destination and makes it active again', async () => {
+    await fixtures.addWallet('Lama', 0);
+    await saveRecord(context, cashWithdrawal({ destinationWalletId: 'Lama' }));
+    await saveRecord(
+      context,
+      fixtures.expense({ walletId: 'Lama', amount: rupiah(50_000), name: 'Kado' }),
+    );
+    await archiveWallet(context, 'Lama');
+    await openChange(/^Tarik tunai/);
+    expect(await button('Ke, Lama')).toBeOnTheScreen();
+    await enterAmount('6', '0', '000');
+    await saveChange();
+    await expectDetail('Rp 60.000', 'transfer');
+    expect(await screen.findByText('Lama aktif lagi')).toBeOnTheScreen();
   });
 });
