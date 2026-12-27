@@ -1,4 +1,4 @@
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { SectionList, StyleSheet, View } from 'react-native';
 import { Button } from '@/components/Button';
@@ -10,6 +10,7 @@ import { nameContains } from '@/domain/records/names';
 import { useCategories } from '@/hooks/queries/useCategories';
 import { t } from '@/i18n';
 import { inset, margin } from '@/theme';
+import { CategoryChanged } from './CategoryChanged';
 import { categoryContent, CategoryFrame } from './CategoryPage';
 import { listNameOf, nameOf, rowOf } from './categoryRows';
 import { CategorySearch } from './CategorySearch';
@@ -18,10 +19,16 @@ const FIRST_ROWS = 20;
 
 export function CategoriesScreen() {
   const router = useRouter();
+  const { changed } = useLocalSearchParams<{ changed?: string }>();
   const [search, setSearch] = useState('');
   const { data: lists, error } = useCategories();
   if (error) throw error;
   if (!lists) return null;
+  const active = [...lists.expense, ...lists.income];
+  const category = active.find(({ id }) => id === changed);
+  if (category) {
+    return <CategoryChanged category={category} activeCount={lists[category.type].length} />;
+  }
   const text = search.trim();
   const isSearch = text !== '';
   const sections = isSearch ? resultsOf(lists, text) : groupsOf(lists);
