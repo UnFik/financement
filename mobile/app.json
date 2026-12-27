@@ -51,6 +51,7 @@
       "@react-native-community/datetimepicker"
     ],
     "experiments": {
+      "reactCompiler": true,
       "typedRoutes": true
     },
     "extra": {

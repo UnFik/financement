@@ -25,11 +25,13 @@ All paths are in `mobile/src`. Each track changes only its own folders, its own 
 
 | Track | Owns |
 |---|---|
-| Tech Lead Manager | `app/_layout.tsx`, `i18n/id/index.ts`, `data/database`, `data/migrations`, `theme`, `test` |
+| Tech Lead Manager | each `_layout.tsx` in `app`, `components/PageStack`, `components/PageError`, `i18n/id/index.ts`, `data/database`, `data/migrations`, `theme`, `test` |
 | A data | `data/wallets`, `data/records`, `data/categories`, `data/favorites`, `data/settings`, `data/types.ts`, `domain/records`, `domain/wallets`, `hooks/queries`, `hooks/useToday` |
 | B record entry | `features/record-entry`, `features/favorites`, `components/DatePicker`, `components/WalletPicker`, `components/CategoryPanel`, `components/TransferFee`, `components/SplitEditor`, `components/OpeningBalanceQuestion`, `i18n/id/recordEntry.ts`, `i18n/id/favorites.ts` |
 | C wallets, categories, start, settings | `features/wallets`, `features/categories`, `features/onboarding`, `features/settings`, `features/later-stage`, `components/WalletFields`, `i18n/id/wallets.ts`, `i18n/id/categories.ts`, `i18n/id/onboarding.ts`, `i18n/id/settings.ts`, `i18n/id/laterStage.ts` |
 | D list, detail, trash, Beranda | `features/record-history`, `features/trash`, `features/home`, `components/RecordRow`, `components/RecordDays`, `i18n/id/recordHistory.ts`, `i18n/id/trash.ts`, `i18n/id/home.ts` |
+
+The routes of the introduction are in `app/onboarding`. All other routes are in `app/(main)`.
 
 A feature cannot import a different feature. For this reason, the form parts that the entry form and "Ubah transaksi" use together are in `components`. They cannot read data. The screen gives them the data.
 
@@ -150,5 +152,5 @@ The foundation tests the rules for currencies, decimals, the rupiah format and r
 - [x] 8.5 Say each change on the page on iPhone and on Android. Test: iPhone gets one announcement for each change, and Android uses only the live region (AKSES-5)
 - [x] 8.6 Add the error page for a page that fails. Test: the page shows "Coba lagi" and not the text of the error (PRIV-1)
 - [x] 8.7 Keep the start image until the app knows the state of the introduction, and open the correct first page. Test: a new phone opens step 1, a completed introduction opens Beranda, and the introduction does not open again (UMUM-2)
-- [ ] 8.8 Set the React Compiler on. Test: all tests pass, and the app bundle builds
+- [x] 8.8 Set the React Compiler on. Test: all tests pass, and the app bundle builds
 - [x] 8.9 Show the delete button for each part of a split, and open the amount after the category of a new part. Test: one of two parts can go away, and "Simpan" is refused with one part (R-4.2)
