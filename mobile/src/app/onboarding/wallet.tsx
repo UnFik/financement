@@ -1,5 +1,1 @@
-import { TemporaryScreen } from '@/features/foundation/TemporaryScreen';
-
-export default function OnboardingWalletRoute() {
-  return <TemporaryScreen />;
-}
+export { FirstWalletScreen as default } from '@/features/onboarding/FirstWalletScreen';

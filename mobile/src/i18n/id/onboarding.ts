@@ -3,6 +3,7 @@ export const onboarding = {
   aboutData: 'Tentang data',
   dataWarning:
     'Tanpa akun, data bisa hilang bila HP rusak atau app dihapus. Buat akun kapan saja untuk cadangan.',
+  finish: 'Mulai mencatat',
   next: 'Lanjut',
   pictureBill: 'Tagihan',
   pictureBillDate: '25 Des',
@@ -17,5 +18,6 @@ export const onboarding = {
   progress: '%{step}/%{count}',
   progressName: 'Langkah %{step} dari %{count}',
   start: 'Mulai',
+  walletTitle: 'Dompet pertama',
   welcomeTitle: 'Catat uang, tahu sisanya.',
 } as const;
