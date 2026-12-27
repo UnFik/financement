@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import { AccessibilityInfo } from 'react-native';
 import { iconPaths } from './iconPaths';
 import { Notice, type NoticeKind } from './Notice';
 
@@ -32,5 +33,16 @@ describe('Notice', () => {
     expect(button).toHaveStyle({ minHeight: 48 });
     await fireEvent.press(button);
     expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    ['error', ['Belum tersimpan. Isianmu masih ada.']],
+    ['success', ['Belum tersimpan. Isianmu masih ada.']],
+    ['info', []],
+  ] as const)('AKSES-5: on iPhone, %s says %j', async (kind, said) => {
+    const announce = jest.spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions');
+    announce.mockReset();
+    await render(<Notice kind={kind} title="Belum tersimpan" text="Isianmu masih ada." />);
+    expect(announce.mock.calls.map(([text]) => text)).toEqual(said);
   });
 });

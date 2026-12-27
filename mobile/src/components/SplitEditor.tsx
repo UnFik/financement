@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { formatMoney, negateMoney, subtractMoney, zeroMoney, type Money } from '@/domain/money';
+import { useAnnouncement } from '@/hooks/useAnnouncement';
 import { t } from '@/i18n';
 import { gap, inset, margin, radius, touchTarget, useTheme, type ColorName } from '@/theme';
 import { AmountSheet } from './AmountSheet';
@@ -161,6 +162,8 @@ interface SummaryProps {
 
 function Summary({ amount, rest, parts, choiceOf }: SummaryProps) {
   const { colors } = useTheme();
+  const status = restText(rest);
+  useAnnouncement(status);
   const isComplete = rest.amount === 0;
   const statusColor = isComplete ? 'positive' : 'alert';
   const shares = parts.map((part, index) => ({
@@ -212,7 +215,7 @@ function Summary({ amount, rest, parts, choiceOf }: SummaryProps) {
           accessibilityLiveRegion="polite"
           style={styles.shrink}
         >
-          {restText(rest)}
+          {status}
         </AppText>
       </View>
     </Card>

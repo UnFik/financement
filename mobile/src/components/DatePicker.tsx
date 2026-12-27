@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { daysInMonth, localDate, partsOf, type LocalDate } from '@/domain/localDate';
+import { useAnnouncement } from '@/hooks/useAnnouncement';
 import { formatDate, t } from '@/i18n';
 import { dateNames } from '@/i18n/id';
 import { gap, inset, margin, touchTarget, useTheme } from '@/theme';
@@ -53,6 +54,8 @@ function Calendar({
   const chosen = earlier(draft, last);
   const previousMonth = moveMonth(month, -1);
   const nextMonth = moveMonth(month, 1);
+  const monthName = formatDate(partsOf(month), 'monthYear');
+  useAnnouncement(monthName, { interrupts: true });
 
   return (
     <>
@@ -72,7 +75,7 @@ function Calendar({
             onPress={() => setMonth(previousMonth)}
           />
           <AppText variant="titleItem" accessibilityLiveRegion="polite" style={styles.monthName}>
-            {formatDate(partsOf(month), 'monthYear')}
+            {monthName}
           </AppText>
           <View style={styles.side}>
             {nextMonth <= last && (

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { useAnnouncement } from '@/hooks/useAnnouncement';
 import { gap, inset, margin, useTheme } from '@/theme';
 import { AppText } from './AppText';
 import { Icon, type IconName } from './Icon';
@@ -28,6 +29,8 @@ export function FieldFrame({
   children,
 }: FieldFrameProps) {
   const { colors } = useTheme();
+  const errorLabel = error && `${label}: ${error}`;
+  useAnnouncement(errorLabel);
   const line = error ? colors.alert : isFocused ? colors.focus : colors.line;
   return (
     <View style={styles.field}>
@@ -42,7 +45,7 @@ export function FieldFrame({
           <View
             accessible
             accessibilityRole="alert"
-            accessibilityLabel={`${label}: ${error}`}
+            accessibilityLabel={errorLabel}
             accessibilityLiveRegion="polite"
             style={styles.error}
           >

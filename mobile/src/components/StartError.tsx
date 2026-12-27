@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useAnnouncement } from '@/hooks/useAnnouncement';
 import type { AppStart } from '@/hooks/useAppStart';
 import { t } from '@/i18n';
 import { gap, inset, useTheme } from '@/theme';
@@ -25,6 +26,7 @@ export function StartError({ code, isBusy, retry, startNew }: FailedStart) {
   const { colors } = useTheme();
   const [isAsking, setIsAsking] = useState(false);
   const message = messageOf(code);
+  useAnnouncement(t(message.text), { saysFirst: true });
 
   return (
     <SafeAreaView style={[styles.page, { backgroundColor: colors.canvas }]}>

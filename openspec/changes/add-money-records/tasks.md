@@ -147,7 +147,7 @@ The foundation tests the rules for currencies, decimals, the rupiah format and r
 - [x] 8.2 Add the migration 002 and store the recorded balance and the real balance of an adjustment in its record, not only in the history. Test: an old adjustment keeps its two balances after the migration, and an adjustment without history shows its balances (PRD 4.4)
 - [x] 8.3 Give each built-in category a fixed id. Test: two phones give the same ids, and all ids are different (CAT-7)
 - [x] 8.4 Start the work of each day in `AppFrame`, and add the names of the built-in categories to the texts. Test: the 13 categories are there after the first start, and each key has a name (CAT-6, CAT-7)
-- [ ] 8.5 Say each change on the page on iPhone and on Android. Test: iPhone gets one announcement for each change, and Android uses only the live region (AKSES-5)
+- [x] 8.5 Say each change on the page on iPhone and on Android. Test: iPhone gets one announcement for each change, and Android uses only the live region (AKSES-5)
 - [ ] 8.6 Add the error page for a page that fails. Test: the page shows "Coba lagi" and not the text of the error (PRIV-1)
 - [ ] 8.7 Keep the start image until the app knows the state of the introduction, and open the correct first page. Test: a new phone opens step 1, a completed introduction opens Beranda, and the introduction does not open again (UMUM-2)
 - [ ] 8.8 Set the React Compiler on. Test: all tests pass, and the app bundle builds

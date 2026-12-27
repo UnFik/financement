@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { formatMoney, pressKey, type KeypadKey, type Money } from '@/domain/money';
+import { useAnnouncement } from '@/hooks/useAnnouncement';
 import { gap, inset, radius, textStyles, touchTarget, useTheme } from '@/theme';
 import { AppText } from './AppText';
 import { Icon } from './Icon';
@@ -52,13 +53,15 @@ export function Keypad({ value, label, deleteLabel, children, footer, onChange }
 
 export function EntryAmount({ value, label }: Pick<KeypadProps, 'value' | 'label'>) {
   const amount = formatMoney(value);
+  const name = `${label}, ${amount}`;
+  useAnnouncement(name, { interrupts: true });
   return (
     <View style={styles.amountArea}>
       <AppText
         variant="amountEntry"
         numberOfLines={1}
         adjustsFontSizeToFit
-        accessibilityLabel={`${label}, ${amount}`}
+        accessibilityLabel={name}
         accessibilityLiveRegion="polite"
         style={[styles.amount, { fontSize: amountSize(amount) }]}
       >
