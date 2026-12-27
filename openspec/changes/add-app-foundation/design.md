@@ -83,6 +83,7 @@ Expo Go has no SQLCipher, and this laptop has no Android SDK. The owner permits 
 - The file `.easignore` is in the root of the repository, because EAS CLI reads it only there. It replaces all `.gitignore` files. For this reason it repeats their rules for secrets, keys and databases. It also keeps `.agents`, `.claude`, `docs` and `openspec` on the laptop.
 - Before the first upload, a person or an agent reads the list of files that EAS CLI would send.
 - EAS CLI is not a dependency of the app. The commands use `npx` with a fixed version.
+- `react-native-reanimated` and `react-native-worklets` have the fixed versions of the Expo SDK 58 list. Without them, npm selects newer versions that do not compile with this SDK. Examine the two versions at each SDK upgrade.
 - The token of the Expo account is in OpenBot only. It is not in a file of the repository, in a log or in a report.
 
 The proof of AMAN-1 uses a copy of the file. The copy does not start with the text `SQLite format 3`, and SQLite without the key cannot read a table. The hidden notice is not sufficient proof, because the app itself decides to hide it.
