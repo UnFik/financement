@@ -5,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '@/components/Button';
 import { ConfirmSheet } from '@/components/ConfirmSheet';
 import { EntryAmount, Keys } from '@/components/Keypad';
+import { OpeningBalanceQuestion } from '@/components/OpeningBalanceQuestion';
 import { TestNotice } from '@/components/TestNotice';
 import type { WalletOption } from '@/components/WalletPicker';
 import { useToday } from '@/hooks/useToday';
@@ -43,9 +44,7 @@ export function EntryPage({ start, wallets, categories }: EntryPageProps) {
   const category = options.find(({ id }) => id === form.categoryId);
 
   const errors = errorTextsOf(problems);
-  const { save, isSaving, hasFailed, closeFailure } = useSaveEntry(form, (found) =>
-    change({ change: 'problems', problems: found }),
-  );
+  const saving = useSaveEntry(form, (found) => change({ change: 'problems', problems: found }));
   const newWallet = knownWalletIds && wallets.find(({ id }) => !knownWalletIds.includes(id));
   if (newWallet) {
     setKnownWalletIds(null);
@@ -127,7 +126,7 @@ export function EntryPage({ start, wallets, categories }: EntryPageProps) {
               label={t('common.save')}
               onPress={() => {
                 Keyboard.dismiss();
-                save();
+                saving.save();
               }}
             />
           </View>
@@ -143,16 +142,30 @@ export function EntryPage({ start, wallets, categories }: EntryPageProps) {
         onAddWallet={addWallet}
         onClose={() => setPanel(null)}
       />
+      <OpeningBalanceQuestion
+        isOpen={saving.sheet === 'opening'}
+        wallets={saving.openings.map(({ walletId, openingDate }) => ({
+          name: wallets.find(({ id }) => id === walletId)?.name ?? '',
+          openingDate,
+        }))}
+        date={date}
+        isBusy={saving.isSaving}
+        onMove={saving.moveAndSave}
+        onChangeDate={() => {
+          saving.closeSheet();
+          open('date');
+        }}
+      />
       <ConfirmSheet
-        isOpen={hasFailed}
+        isOpen={saving.sheet === 'failure'}
         icon="warning"
         question={t('recordEntry.saveFailed')}
         effect={t('recordEntry.saveFailedText')}
         confirmLabel={t('common.retry')}
         cancelLabel={t('recordEntry.saveFailedBack')}
-        isBusy={isSaving}
-        onConfirm={save}
-        onCancel={closeFailure}
+        isBusy={saving.isSaving}
+        onConfirm={saving.saveAgain}
+        onCancel={saving.closeSheet}
       />
     </SafeAreaView>
   );

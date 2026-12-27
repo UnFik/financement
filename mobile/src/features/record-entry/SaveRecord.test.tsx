@@ -4,6 +4,7 @@ import { Text } from 'react-native';
 import { PageStack } from '@/components/PageStack';
 import { createRecordFixtures, type RecordFixtures } from '@/data/records/recordFixtures';
 import { hasRecords } from '@/data/records/recordTotals';
+import { parseLocalDate } from '@/domain/localDate';
 import { rupiah } from '@/domain/money';
 import { createTestData, type TestData } from '@/test/createTestData';
 import { createWrapper } from '@/test/renderWithData';
@@ -50,11 +51,14 @@ async function enterCoffee() {
 beforeEach(async () => {
   context = await createTestData();
   fixtures = await createRecordFixtures(context);
-  await fixtures.addWallet('Tunai', 100_000);
-  await openForm();
 });
 
 describe('save of a new record', () => {
+  beforeEach(async () => {
+    await fixtures.addWallet('Tunai', 100_000);
+    await openForm();
+  });
+
   it('CAT-1: an expense makes the balance of its wallet smaller', async () => {
     await enterCoffee();
     await press('Simpan');
@@ -149,5 +153,107 @@ describe('save of a new record', () => {
     await press('Coba lagi');
     await isSaved();
     expect(await countRecords()).toBe(1);
+  });
+});
+
+describe('a record from before the opening balance', () => {
+  const openingOf = async (id: string) => {
+    const wallet = await fixtures.wallet(id);
+    return [wallet?.openingBalance, wallet?.openingDate, wallet?.balance];
+  };
+
+  async function selectDay(from: string, day: RegExp) {
+    await press(from);
+    await press(day);
+    await press(/^Pakai/);
+  }
+
+  beforeEach(async () => {
+    await fixtures.addWallet('Uang harian', 100_000, { openingDate: parseLocalDate('2026-12-21') });
+    await openForm();
+    await typeAmount('2', '5', '5', '0', '0');
+    await fireEvent.changeText(nameInput(), 'Makan siang');
+    await press('Kategori, Pilih kategori');
+    await choose(/^Makan & Minum/);
+  });
+
+  it('PRD 4.4: moves the opening balance and keeps the balance', async () => {
+    await selectDay('Pribadi · Hari ini', /19 Des/);
+    await press('Simpan');
+    expect(
+      await screen.findByText(
+        'Saldo awal Uang harian dicatat 21 Des. Kalau dimajukan ke 19 Des, saldo sekarang tetap sama.',
+      ),
+    ).toBeOnTheScreen();
+    expect(await countRecords()).toBe(0);
+    await press('Majukan saldo awal ke 19 Des');
+    await isSaved();
+    expect(await openingOf('Uang harian')).toEqual([
+      rupiah(125_500),
+      '2026-12-19',
+      rupiah(100_000),
+    ]);
+  });
+
+  it('PRD 4.4: moves the opening balance for an income', async () => {
+    await press('Pengeluaran');
+    await choose('Pemasukan');
+    await press('Kategori, Pilih kategori');
+    await choose(/^Gaji/);
+    await selectDay('Pribadi · Hari ini', /19 Des/);
+    await press('Simpan');
+    await screen.findByText('Sebelum saldo awal');
+    await press('Majukan saldo awal ke 19 Des');
+    await isSaved();
+    expect(await openingOf('Uang harian')).toEqual([rupiah(74_500), '2026-12-19', rupiah(100_000)]);
+  });
+
+  it('PRD 4.4: opens the calendar and keeps the input', async () => {
+    await selectDay('Pribadi · Hari ini', /19 Des/);
+    await press('Simpan');
+    await screen.findByText('Sebelum saldo awal');
+    await press('Ganti tanggal catatan');
+    expect(screen.queryByText('Sebelum saldo awal')).toBeNull();
+    expect(screen.getByText('Desember 2026')).toBeOnTheScreen();
+    await press(/21 Des/);
+    await press(/^Pakai/);
+    expect(button('Pribadi · Hari ini')).toBeOnTheScreen();
+    expect(nameInput()).toHaveDisplayValue('Makan siang');
+    expect(await openingOf('Uang harian')).toEqual([
+      rupiah(100_000),
+      '2026-12-21',
+      rupiah(100_000),
+    ]);
+    await press('Simpan');
+    await isSaved();
+    expect(await fixtures.balanceOf('Uang harian')).toEqual(rupiah(74_500));
+  });
+
+  it('PRD 4.4: does not ask on the day of the opening balance', async () => {
+    await press('Simpan');
+    await isSaved();
+    expect(await fixtures.balanceOf('Uang harian')).toEqual(rupiah(74_500));
+  });
+
+  it('PRD 4.4: changes nothing when the move fails, and tries the move again', async () => {
+    await selectDay('Pribadi · Hari ini', /19 Des/);
+    await press('Simpan');
+    await screen.findByText('Sebelum saldo awal');
+    jest.spyOn(context.database, 'write').mockRejectedValueOnce(new Error('disk full'));
+    await press('Majukan saldo awal ke 19 Des');
+    await screen.findByText('Belum tersimpan');
+    expect(await countRecords()).toBe(0);
+    expect(await openingOf('Uang harian')).toEqual([
+      rupiah(100_000),
+      '2026-12-21',
+      rupiah(100_000),
+    ]);
+    await press('Coba lagi');
+    await isSaved();
+    expect(await openingOf('Uang harian')).toEqual([
+      rupiah(125_500),
+      '2026-12-19',
+      rupiah(100_000),
+    ]);
   });
 });
