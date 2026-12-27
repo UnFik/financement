@@ -66,7 +66,7 @@ export function RecordDays<Row extends RowRecord>({
   );
 }
 
-function DayHeading({ title, total }: { title: string; total: Money | null }) {
+export function DayHeading({ title, total }: { title: string; total: Money | null }) {
   const amount = total && formatMoney(total);
   return (
     <View
