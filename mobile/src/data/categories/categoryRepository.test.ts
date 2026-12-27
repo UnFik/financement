@@ -67,6 +67,19 @@ describe('categoryRepository', () => {
     expect(income.map(({ icon }) => icon)).toEqual(['salary', 'star', 'gift', 'other']);
   });
 
+  it('CAT-7: gives each built-in category the same id on each phone', async () => {
+    const otherPhone = await createTestData('2027-03-01T10:00:00+09:00');
+    otherPhone.newId();
+    await addBuiltInCategories(otherPhone);
+    const idsOf = async (phone: TestData) => {
+      const { expense, income } = await listCategories(phone);
+      return [...expense, ...income].map(({ id }) => id);
+    };
+    const ids = await idsOf(data);
+    expect(await idsOf(otherPhone)).toEqual(ids);
+    expect(new Set(ids).size).toBe(13);
+  });
+
   it('adds nothing at the second start, also for an archived category', async () => {
     await archiveCategory(data, await idOf('expense', 'Hiburan'));
     await Promise.all([addBuiltInCategories(data), addBuiltInCategories(data)]);

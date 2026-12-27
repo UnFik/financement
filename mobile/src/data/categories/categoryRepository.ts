@@ -48,10 +48,10 @@ export function addBuiltInCategories(context: DataContext): Promise<void> {
       "SELECT type || ' ' || built_in_key AS id FROM categories WHERE built_in_key IS NOT NULL",
     );
     const existing = new Set(rows.map(({ id }) => id));
-    for (const { type, key } of builtInCategories) {
+    for (const { id, type, key } of builtInCategories) {
       if (existing.has(`${type} ${key}`)) continue;
       await insertCategory(sql, context, {
-        id: context.newId(),
+        id,
         type,
         built_in_key: key,
         name: null,
