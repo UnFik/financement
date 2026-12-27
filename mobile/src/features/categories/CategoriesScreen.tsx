@@ -4,16 +4,16 @@ import { SectionList, StyleSheet, View } from 'react-native';
 import { Button } from '@/components/Button';
 import { EmptyState } from '@/components/EmptyState';
 import { ListRow } from '@/components/ListRow';
+import { SearchField } from '@/components/SearchField';
 import { SectionHeading } from '@/components/SectionHeading';
 import type { CategoryLists } from '@/data/categories/categoryRepository';
 import { nameContains } from '@/domain/records/names';
 import { useCategories } from '@/hooks/queries/useCategories';
 import { t } from '@/i18n';
-import { inset, margin } from '@/theme';
+import { gap, inset, margin } from '@/theme';
 import { CategoryChanged } from './CategoryChanged';
 import { categoryContent, CategoryFrame } from './CategoryPage';
 import { listNameOf, nameOf, rowOf } from './categoryRows';
-import { CategorySearch } from './CategorySearch';
 
 const FIRST_ROWS = 20;
 
@@ -59,7 +59,11 @@ export function CategoriesScreen() {
         stickySectionHeadersEnabled={false}
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={categoryContent.content}
-        ListHeaderComponent={<CategorySearch value={search} onChange={setSearch} />}
+        ListHeaderComponent={
+          <View style={styles.search}>
+            <SearchField label={t('categories.search')} value={search} onChange={setSearch} />
+          </View>
+        }
         renderSectionHeader={({ section }) => (
           <SectionHeading title={section.title} detail={section.detail} />
         )}
@@ -131,5 +135,6 @@ function resultsOf({ expense, income }: CategoryLists, text: string) {
 }
 
 const styles = StyleSheet.create({
+  search: { marginBottom: gap.stack },
   clear: { paddingHorizontal: margin.button, paddingTop: inset.row },
 });

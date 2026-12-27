@@ -63,7 +63,6 @@ export const categories = {
   results: 'Hasil',
   search: 'Cari kategori',
   searchClear: 'Hapus pencarian',
-  searchEmpty: 'Kosongkan',
   title: 'Kategori',
 } as const;
 

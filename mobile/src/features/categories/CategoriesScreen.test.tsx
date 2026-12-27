@@ -30,6 +30,12 @@ async function show() {
 }
 const button = (name: string) => screen.getByRole('button', { name });
 const search = (text: string) => fireEvent.changeText(screen.getByLabelText('Cari kategori'), text);
+async function clearSearch(place: 'in the field' | 'below the list') {
+  const buttons = screen.getAllByRole('button', { name: 'Hapus pencarian' });
+  const pressed = buttons.at(place === 'in the field' ? 0 : -1);
+  expect(buttons).toHaveLength(2);
+  if (pressed) await fireEvent.press(pressed);
+}
 
 describe('CategoriesScreen', () => {
   it('PRD 2.1: shows the categories of the two lists with their numbers', async () => {
@@ -59,7 +65,7 @@ describe('CategoriesScreen', () => {
     expect(screen.getByText('1 kategori')).toBeOnTheScreen();
     expect(button('Hiburan, Pengeluaran')).toBeOnTheScreen();
     expect(screen.queryByText('Gaji')).toBeNull();
-    await fireEvent.press(button('Hapus pencarian'));
+    await clearSearch('in the field');
     expect(screen.getByText('9 aktif')).toBeOnTheScreen();
     expect(screen.getByLabelText('Cari kategori')).toHaveDisplayValue('');
   });
@@ -69,7 +75,7 @@ describe('CategoriesScreen', () => {
     await search('Olahraga');
     expect(screen.getByText('Tidak ada hasil')).toBeOnTheScreen();
     expect(screen.getByText('Coba nama kategori lain.')).toBeOnTheScreen();
-    await fireEvent.press(button('Hapus pencarian'));
+    await clearSearch('below the list');
     expect(screen.getByText('9 aktif')).toBeOnTheScreen();
     await search('Olahraga ');
     await fireEvent.press(button('Tambah Olahraga'));
