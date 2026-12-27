@@ -88,19 +88,24 @@ describe('archive of a category', () => {
     });
   });
 
-  it('CAT-7: the last active category of a list stays active', async () => {
-    const { income } = await listCategories(context);
-    for (const { id } of income.slice(1)) await archiveCategory(context, id);
-    await show(`/categories/${income[0]?.id}`);
+  it.each([
+    [
+      'income',
+      'Gaji satu-satunya kategori pemasukan yang aktif. Aktifkan atau tambah kategori lain dulu.',
+    ],
+    [
+      'expense',
+      'Makan & Minum satu-satunya kategori pengeluaran yang aktif. Aktifkan atau tambah kategori lain dulu.',
+    ],
+  ] as const)('CAT-7: the last active category of type %s stays active', async (type, text) => {
+    const { [type]: categories } = await listCategories(context);
+    for (const { id } of categories.slice(1)) await archiveCategory(context, id);
+    await show(`/categories/${categories[0]?.id}`);
     await press('Arsipkan kategori');
     await press('Arsipkan');
-    expect(
-      await screen.findByText(
-        'Gaji satu-satunya kategori pemasukan yang aktif. Aktifkan atau tambah kategori lain dulu.',
-      ),
-    ).toBeOnTheScreen();
-    expect(screen.queryByText('Arsipkan Gaji?')).toBeNull();
-    expect((await listCategories(context)).income).toHaveLength(1);
+    expect(await screen.findByText(text)).toBeOnTheScreen();
+    expect(screen.queryByText(/^Arsipkan .*\?$/)).toBeNull();
+    expect((await listCategories(context))[type]).toHaveLength(1);
   });
 
   it('CAT-2: a failed write keeps the category and can be tried again', async () => {
