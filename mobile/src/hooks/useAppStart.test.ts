@@ -3,11 +3,16 @@ import { hideAsync } from 'expo-splash-screen';
 import { openData, startNewData, type OpenedData } from '@/data/openData';
 import { DomainError, type DomainErrorCode } from '@/domain/errors';
 import { createTestData } from '@/test/createTestData';
+import { introductionKey } from './queries/useIntroduction';
 import { useAppStart, type AppStart } from './useAppStart';
 
 let mockFonts: [boolean, Error | null] = [true, null];
 
 jest.mock('@/data/openData', () => ({ openData: jest.fn(), startNewData: jest.fn() }));
+jest.mock('./queryClient', () => {
+  const { createQueryClient } = jest.requireActual('./queryClient');
+  return { createQueryClient: () => createQueryClient(Infinity) };
+});
 jest.mock('expo-font', () => ({ useFonts: () => mockFonts }));
 jest.mock('expo-splash-screen', () => ({
   hideAsync: jest.fn(async () => undefined),
@@ -46,6 +51,28 @@ describe('useAppStart', () => {
     await rerender({});
     expect(open).toHaveBeenCalledTimes(1);
     expect(hideAsync).toHaveBeenCalledTimes(1);
+  });
+
+  it('UMUM-2: knows the state of the introduction before the first page', async () => {
+    open.mockResolvedValue(await createData());
+    const { result } = await renderHook(useAppStart);
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+    if (result.current.status !== 'ready') return;
+    expect(result.current.data.client.getQueryData(introductionKey)).toEqual({
+      isComplete: false,
+      showsDataWarning: false,
+    });
+  });
+
+  it('closes the data when the first read fails', async () => {
+    const data = await createData();
+    await data.context.database.write((sql) => sql.run('DROP TABLE settings'));
+    open.mockResolvedValue(data);
+    const { result } = await renderHook(useAppStart);
+    await waitFor(() =>
+      expect(result.current).toMatchObject({ status: 'failed', code: 'unknown' }),
+    );
+    await expect(data.context.database.all('SELECT 1')).rejects.toThrow('not open');
   });
 
   it('keeps the splash screen until the fonts are ready', async () => {

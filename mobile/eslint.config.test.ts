@@ -172,6 +172,6 @@ describe('data safety', () => {
     ['accepts a promise with await', 'await save();', []],
   ])('%s', async (_name, call, expected) => {
     const code = `async function save() {}\nexport async function run() {\n  ${call}\n}`;
-    expect(await brokenRules(typed, ['src/app/index.tsx', code])).toEqual(expected);
+    expect(await brokenRules(typed, ['src/app/(main)/index.tsx', code])).toEqual(expected);
   });
 });

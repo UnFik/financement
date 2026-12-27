@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { Text } from 'react-native';
 import { useCategories } from '@/hooks/queries/useCategories';
+import { createQueryClient } from '@/hooks/queryClient';
 import { useAppStart, type AppStart } from '@/hooks/useAppStart';
 import { createTestData } from '@/test/createTestData';
 import { builtInCategoryNames } from '@/i18n';
@@ -24,6 +25,14 @@ function show(start: AppStart) {
       <TestNotice isShort />
     </AppFrame>,
   );
+}
+
+async function createReady(isEncrypted = true): Promise<AppStart> {
+  const context = await createTestData();
+  return {
+    status: 'ready',
+    data: { context, isEncrypted, client: createQueryClient(Infinity) },
+  };
 }
 
 function CategoryNames() {
@@ -53,14 +62,14 @@ describe('AppFrame', () => {
   ])(
     'AMAN-1: with encryption %s, shows %d notices about the test version',
     async (isEncrypted, count) => {
-      await show({ status: 'ready', data: { context: await createTestData(), isEncrypted } });
+      await show(await createReady(isEncrypted));
       expect(screen.getByText('Isi app')).toBeOnTheScreen();
       expect(screen.queryAllByText(/^Versi uji\./)).toHaveLength(count);
     },
   );
 
   it('CAT-7: adds the built-in categories, and each one has a name', async () => {
-    await show({ status: 'ready', data: { context: await createTestData(), isEncrypted: true } });
+    await show(await createReady());
     await waitFor(() => expect(screen.getByText('Makan & Minum')).toBeOnTheScreen());
     expect(screen.getAllByText('Lainnya')).toHaveLength(2);
     expect(screen.getByText('Gaji')).toBeOnTheScreen();

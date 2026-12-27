@@ -6,7 +6,9 @@ import {
 import { useRead } from './useRead';
 import { useWrite } from './useWrite';
 
-export const useIntroduction = () => useRead(['introduction'], getIntroduction);
+export const introductionKey = ['introduction'];
+
+export const useIntroduction = () => useRead(introductionKey, getIntroduction);
 
 export const useCompleteIntroduction = () => useWrite(completeIntroduction);
 

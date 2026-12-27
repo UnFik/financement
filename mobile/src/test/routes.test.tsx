@@ -1,14 +1,27 @@
+import type { QueryClient } from '@tanstack/react-query';
+import { act, waitFor } from '@testing-library/react-native';
 import type { Href } from 'expo-router';
 import { renderRouter, screen, testRouter } from 'expo-router/testing-library';
+import { openData } from '@/data/openData';
+import { completeIntroduction } from '@/data/settings/introduction';
+import { rupiah } from '@/domain/money';
+import { createTestData, type TestData } from './createTestData';
 
-jest.mock('@/components/AppFrame', () => ({
-  AppFrame: ({ children }: { children: unknown }) => children,
-}));
+let mockClient: QueryClient;
 
-const routes = [
-  '/onboarding',
-  '/onboarding/privacy',
-  '/onboarding/wallet',
+jest.mock('@/data/openData', () => ({ openData: jest.fn(), startNewData: jest.fn() }));
+jest.mock('expo-font', () => ({ useFonts: () => [true, null] }));
+jest.mock('@/hooks/queryClient', () => {
+  const { createQueryClient } = jest.requireActual('@/hooks/queryClient');
+  return {
+    createQueryClient: () => {
+      mockClient = createQueryClient(Infinity);
+      return mockClient;
+    },
+  };
+});
+
+const mainRoutes = [
   '/records',
   '/records/new',
   '/records/one',
@@ -30,13 +43,68 @@ const routes = [
   '/later/budget',
 ] as const satisfies readonly Href[];
 
+const findPage = (path: string) => screen.findByRole('header', { name: path });
+const findHome = () => screen.findByText(/^Versi database/);
+
+const complete = (context: TestData) =>
+  completeIntroduction(context, {
+    id: context.newId(),
+    name: 'Dompet',
+    type: 'cash',
+    shownOpeningBalance: rupiah(100_000),
+    openingDate: '2026-12-21',
+  });
+
+async function start(context: TestData, initialUrl = '/') {
+  jest.mocked(openData).mockResolvedValue({ context, isEncrypted: true });
+  await renderRouter('./src/app', { initialUrl });
+}
+
+async function openAndGoBack(
+  paths: readonly (Href & string)[],
+  first: '/settings' | '/onboarding',
+) {
+  for (const path of paths) {
+    await testRouter.push(path);
+    expect(await findPage(path)).toBeOnTheScreen();
+    await testRouter.back(first);
+  }
+}
+
 describe('routes of stage 1', () => {
   it('opens each route and goes back', async () => {
-    await renderRouter('./src/app', { initialUrl: '/settings' });
-    for (const path of routes) {
-      await testRouter.push(path);
-      expect(screen.getByRole('header', { name: path })).toBeOnTheScreen();
-      await testRouter.back('/settings');
-    }
+    const context = await createTestData();
+    await complete(context);
+    await start(context, '/settings');
+    await findPage('/settings');
+    await openAndGoBack(mainRoutes, '/settings');
+  });
+
+  it('UMUM-2: a new phone opens the introduction and no other page', async () => {
+    await start(await createTestData());
+    await findPage('/onboarding');
+    await openAndGoBack(['/onboarding/privacy', '/onboarding/wallet'], '/onboarding');
+  });
+
+  it('UMUM-2: opens Beranda when the introduction is complete', async () => {
+    const context = await createTestData();
+    await complete(context);
+    await start(context);
+    expect(await findHome()).toBeOnTheScreen();
+    expect(testRouter.canGoBack()).toBe(false);
+  });
+
+  it('UMUM-2: goes to Beranda after the last step, and back does not open the introduction', async () => {
+    const context = await createTestData();
+    await start(context);
+    await findPage('/onboarding');
+    await testRouter.push('/onboarding/wallet');
+    await act(async () => {
+      await complete(context);
+      await mockClient.invalidateQueries();
+    });
+    expect(await findHome()).toBeOnTheScreen();
+    await waitFor(() => expect(screen).toHavePathname('/'));
+    expect(testRouter.canGoBack()).toBe(false);
   });
 });
