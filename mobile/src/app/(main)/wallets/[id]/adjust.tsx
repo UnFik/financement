@@ -1,5 +1,1 @@
-import { TemporaryScreen } from '@/features/foundation/TemporaryScreen';
-
-export default function AdjustWalletRoute() {
-  return <TemporaryScreen />;
-}
+export { AdjustBalanceScreen as default } from '@/features/wallets/AdjustBalanceScreen';
