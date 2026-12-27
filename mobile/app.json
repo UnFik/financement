@@ -2,6 +2,7 @@
   "expo": {
     "name": "Personal Finance",
     "slug": "personal-finance",
+    "owner": "unfik",
     "version": "1.0.0",
     "scheme": "personalfinance",
     "orientation": "portrait",
@@ -51,6 +52,11 @@
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "db320855-af53-4a4e-be04-22b793da7cbc"
+      }
     }
   }
 }
