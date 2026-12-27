@@ -37,6 +37,7 @@ export interface SplitEditorProps extends EditorProps {
 
 type Panel = { use: 'add' } | { use: 'change' | 'amount'; categoryId: string };
 
+const CONTENT_WIDTH = 480;
 const FEWEST_PARTS = 2;
 const PART_COLORS = ['rose', 'gold', 'iris', 'mint'] as const satisfies readonly ColorName[];
 
@@ -46,7 +47,7 @@ export function SplitEditor({ isOpen, ...editor }: SplitEditorProps) {
       visible={isOpen}
       statusBarTranslucent
       navigationBarTranslucent
-      animationType="slide"
+      animationType="fade"
       onRequestClose={editor.onClose}
     >
       <Editor {...editor} />
@@ -91,7 +92,7 @@ function Editor({ amount, parts: savedParts, categories, onSave, onClose }: Edit
 
   return (
     <SafeAreaView
-      edges={['top', 'bottom']}
+      edges={['top', 'bottom', 'left', 'right']}
       style={[styles.page, { backgroundColor: colors.canvas }]}
     >
       <PageHeader
@@ -349,9 +350,21 @@ function problemOf(parts: readonly SplitPart[], rest: Money) {
 
 const styles = StyleSheet.create({
   page: { flex: 1 },
-  content: { gap: gap.stack, paddingVertical: inset.row },
+  content: {
+    alignSelf: 'center',
+    width: '100%',
+    maxWidth: CONTENT_WIDTH,
+    gap: gap.stack,
+    paddingVertical: inset.row,
+  },
   button: { paddingHorizontal: margin.button },
-  footer: { gap: gap.stack, paddingVertical: gap.stack },
+  footer: {
+    alignSelf: 'center',
+    width: '100%',
+    maxWidth: CONTENT_WIDTH,
+    gap: gap.stack,
+    paddingVertical: gap.stack,
+  },
   bar: { flexDirection: 'row', gap: 3 },
   segment: { height: 14, borderRadius: 4 },
   legend: { flexDirection: 'row', flexWrap: 'wrap', columnGap: gap.stack, rowGap: gap.inline },

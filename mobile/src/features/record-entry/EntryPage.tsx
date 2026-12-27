@@ -8,6 +8,7 @@ import { EntryAmount, Keys } from '@/components/Keypad';
 import { OpeningBalanceQuestion } from '@/components/OpeningBalanceQuestion';
 import { TestNotice } from '@/components/TestNotice';
 import type { WalletOption } from '@/components/WalletPicker';
+import { amountProblem } from '@/domain/records/entryAmount';
 import type { EntryType } from '@/domain/records/recordType';
 import { useToday } from '@/hooks/useToday';
 import { t } from '@/i18n';
@@ -75,6 +76,12 @@ export function EntryPage({ start, wallets, categories, feeCategory }: EntryPage
     router.push({ pathname: '/wallets/new', params: { from: 'record' } });
   };
 
+  const openSplit = () => {
+    const problem = amountProblem(amount);
+    if (problem) change({ change: 'problems', problems: { ...problems, amount: problem } });
+    setPanel(problem ? null : 'split');
+  };
+
   return (
     <SafeAreaView
       edges={['top', 'left', 'right']}
@@ -133,6 +140,7 @@ export function EntryPage({ start, wallets, categories, feeCategory }: EntryPage
           ) : (
             <CategoryAndWallet
               category={category}
+              partCount={form.parts.length}
               wallet={wallet}
               categoryError={errors.category ?? errors.parts}
               walletError={errors.wallet}
@@ -171,6 +179,7 @@ export function EntryPage({ start, wallets, categories, feeCategory }: EntryPage
         categories={categories}
         onChange={change}
         onAddWallet={addWallet}
+        onSplit={openSplit}
         onClose={() => setPanel(null)}
       />
       <OpeningBalanceQuestion

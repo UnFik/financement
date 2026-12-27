@@ -57,6 +57,7 @@ export const recordEntry = {
   splitChange: 'Ganti kategori',
   splitChangeText: 'Nominal bagian ini tetap sama.',
   splitComplete: 'Semua sudah dibagi',
+  splitCount: '%{count} kategori',
   splitDelete: 'Hapus %{category}',
   splitEnterAmount: 'Isi nominal',
   splitOver: 'Lebih %{amount} dari belanja',

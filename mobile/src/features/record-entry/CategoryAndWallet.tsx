@@ -10,6 +10,7 @@ import { EntryChoice } from './EntryChoice';
 
 interface CategoryAndWalletProps {
   category?: CategoryOption;
+  partCount: number;
   wallet?: WalletOption;
   categoryError?: string;
   walletError?: string;
@@ -21,19 +22,31 @@ const TILE = 36;
 
 export function CategoryAndWallet({
   category,
+  partCount,
   wallet,
   categoryError,
   walletError,
   onOpenCategories,
   onOpenWallets,
 }: CategoryAndWalletProps) {
+  const isSplit = partCount > 0;
   return (
     <View style={styles.row}>
       <EntryChoice
         label={t('recordEntry.categoryExpense')}
-        value={category?.name ?? t('recordEntry.categoryExpenseTitle')}
+        value={
+          isSplit
+            ? t('recordEntry.splitCount', { count: partCount })
+            : (category?.name ?? t('recordEntry.categoryExpenseTitle'))
+        }
         error={categoryError}
-        picture={<CategoryPicture category={category} isWrong={Boolean(categoryError)} />}
+        picture={
+          isSplit ? (
+            <IconTile name="split" tone="orange" size={TILE} />
+          ) : (
+            <CategoryPicture category={category} isWrong={Boolean(categoryError)} />
+          )
+        }
         onPress={onOpenCategories}
       />
       <EntryChoice

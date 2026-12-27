@@ -1,13 +1,15 @@
 import { CategoryPanel, type CategoryOption } from '@/components/CategoryPanel';
 import { ConfirmSheet } from '@/components/ConfirmSheet';
 import { DatePicker } from '@/components/DatePicker';
+import { SplitEditor } from '@/components/SplitEditor';
 import { WalletPicker, type WalletOption } from '@/components/WalletPicker';
 import type { LocalDate } from '@/domain/localDate';
+import { zeroMoney } from '@/domain/money';
 import type { CategoryType } from '@/domain/records/recordType';
 import { t } from '@/i18n';
 import type { EntryForm, EntryFormAction } from './entryForm';
 
-export type EntryPanel = 'category' | 'wallet' | 'destination' | 'oneWallet' | 'date';
+export type EntryPanel = 'category' | 'wallet' | 'destination' | 'oneWallet' | 'split' | 'date';
 
 export type WalletSide = 'wallet' | 'destination';
 
@@ -21,6 +23,7 @@ interface EntryPanelsProps {
   categories: CategoryOptions;
   onChange: (action: EntryFormAction) => void;
   onAddWallet: (side: WalletSide) => void;
+  onSplit: () => void;
   onClose: () => void;
 }
 
@@ -32,6 +35,7 @@ export function EntryPanels({
   categories,
   onChange,
   onAddWallet,
+  onSplit,
   onClose,
 }: EntryPanelsProps) {
   const { type } = form;
@@ -51,12 +55,24 @@ export function EntryPanels({
   return (
     <>
       {type === 'expense' && (
-        <CategoryPanel
-          {...categoryPanel}
-          type="expense"
-          categories={categories.expense}
-          onSplit={onClose}
-        />
+        <>
+          <CategoryPanel
+            {...categoryPanel}
+            type="expense"
+            categories={categories.expense}
+            onSplit={onSplit}
+          />
+          <SplitEditor
+            isOpen={panel === 'split'}
+            amount={form.amount}
+            parts={
+              form.categoryId ? [{ categoryId: form.categoryId, amount: zeroMoney }] : form.parts
+            }
+            categories={categories.expense}
+            onSave={(parts) => save({ change: 'parts', parts })}
+            onClose={onClose}
+          />
+        </>
       )}
       {type === 'income' && (
         <CategoryPanel {...categoryPanel} type="income" categories={categories.income} />
