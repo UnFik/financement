@@ -5,6 +5,7 @@ export const dates = {
   shortWeekday: '%{shortWeekday}, %{day} %{shortMonth}',
   weekday: '%{weekday}, %{day} %{month}',
   weekdayYear: '%{weekday}, %{day} %{shortMonth} %{year}',
+  month: '%{month}',
   monthYear: '%{month} %{year}',
   range: '%{start} – %{end}',
   rangeInMonth: '%{startDay}–%{end}',
