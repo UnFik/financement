@@ -32,25 +32,20 @@ export function saveAdjustment(
       context,
       { walletIds, move: { walletIds, date, keeps: 'opening_balance' } },
       () =>
-        insertRecord(
-          sql,
-          context,
-          {
-            id,
-            type: 'adjustment',
-            name: null,
-            amount: realBalance.amount - balance.amount,
-            currency: balance.currency,
-            wallet_id: walletId,
-            destination_wallet_id: null,
-            category_id: null,
-            transfer_id: null,
-            local_date: date,
-          },
-          {
-            moreHistory: { recorded_balance: balance.amount, real_balance: realBalance.amount },
-          },
-        ),
+        insertRecord(sql, context, {
+          id,
+          type: 'adjustment',
+          name: null,
+          amount: realBalance.amount - balance.amount,
+          currency: balance.currency,
+          wallet_id: walletId,
+          destination_wallet_id: null,
+          category_id: null,
+          transfer_id: null,
+          local_date: date,
+          recorded_balance: balance.amount,
+          real_balance: realBalance.amount,
+        }),
     );
   });
 }

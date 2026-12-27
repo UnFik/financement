@@ -144,7 +144,7 @@ The foundation tests the rules for currencies, decimals, the rupiah format and r
 ## 8. Fixes from the practice review (Tech Lead Manager)
 
 - [x] 8.1 Run each migration with the foreign keys off, check the references before the end of the transaction, and set the foreign keys on again. Test: a migration that makes the table of the records again keeps the records, the parts and the fees, and a migration that breaks a reference is refused and changes nothing (CAT-9)
-- [ ] 8.2 Add the migration 002 and store the recorded balance and the real balance of an adjustment in its record, not only in the history. Test: an old adjustment keeps its two balances after the migration, and an adjustment without history shows its balances (PRD 4.4)
+- [x] 8.2 Add the migration 002 and store the recorded balance and the real balance of an adjustment in its record, not only in the history. Test: an old adjustment keeps its two balances after the migration, and an adjustment without history shows its balances (PRD 4.4)
 - [ ] 8.3 Give each built-in category a fixed id. Test: two phones give the same ids, and all ids are different (CAT-7)
 - [ ] 8.4 Start the work of each day in `AppFrame`, and add the names of the built-in categories to the texts. Test: the 13 categories are there after the first start, and each key has a name (CAT-6, CAT-7)
 - [ ] 8.5 Say each change on the page on iPhone and on Android. Test: iPhone gets one announcement for each change, and Android uses only the live region (AKSES-5)

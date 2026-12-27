@@ -50,6 +50,15 @@ describe('saveAdjustment', () => {
     });
   });
 
+  it('keeps the two balances without the history', async () => {
+    await adjust(1_440_000);
+    await data.database.run('DELETE FROM change_log');
+    expect(await getRecord(data, 'adjustment')).toMatchObject({
+      recordedBalance: rupiah(1_450_000),
+      realBalance: rupiah(1_440_000),
+    });
+  });
+
   it('makes no record for a difference of Rp 0', async () => {
     await adjust(1_450_000);
     expect(await getRecord(data, 'adjustment')).toBeNull();

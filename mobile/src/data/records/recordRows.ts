@@ -20,9 +20,13 @@ export interface NewRecordRow extends RecordValues {
   type: RecordType;
   currency: CurrencyCode;
   transfer_id: string | null;
+  recorded_balance?: number | null;
+  real_balance?: number | null;
 }
 
 export interface RecordRow extends NewRecordRow {
+  recorded_balance: number | null;
+  real_balance: number | null;
   time_zone: string;
   created_at: number;
   updated_at: number;
@@ -72,17 +76,18 @@ async function insertParts(sql: Sql, id: string, parts: readonly PartRow[]) {
 interface InsertOptions {
   readonly parts?: readonly PartRow[];
   readonly origin?: Pick<RecordRow, 'created_at' | 'time_zone'>;
-  readonly moreHistory?: object;
 }
 
 export async function insertRecord(
   sql: Sql,
   context: Pick<DataContext, 'now' | 'timeZone'>,
   newRow: NewRecordRow,
-  { parts = [], origin, moreHistory }: InsertOptions = {},
+  { parts = [], origin }: InsertOptions = {},
 ): Promise<void> {
   const now = context.now();
   const row: RecordRow = {
+    recorded_balance: null,
+    real_balance: null,
     ...newRow,
     time_zone: origin?.time_zone ?? context.timeZone(),
     created_at: origin?.created_at ?? now,
@@ -97,7 +102,7 @@ export async function insertRecord(
   );
   await insertParts(sql, row.id, parts);
   await removeDataWarning(sql);
-  const after = { ...toHistoryValue({ row, parts }), ...moreHistory };
+  const after = toHistoryValue({ row, parts });
   await saveHistory(sql, context, { entity: 'record', id: row.id, before: null, after });
 }
 
