@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { addMoney, formatMoney, zeroMoney, type Money } from '@/domain/money';
 import { t } from '@/i18n';
-import { gap, margin, radius, touchTarget, useTheme } from '@/theme';
+import { gap, radius, touchTarget, useTheme } from '@/theme';
 import { AmountSheet } from './AmountSheet';
 import { AppText } from './AppText';
 import { Icon } from './Icon';
@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     columnGap: gap.stack,
     borderRadius: radius.card,
-    paddingHorizontal: margin.row,
+    paddingHorizontal: gap.inline,
     paddingVertical: gap.inline,
   },
   texts: { flexGrow: 1, flexShrink: 1 },

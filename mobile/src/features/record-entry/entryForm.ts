@@ -32,25 +32,20 @@ export interface EntryFormStart {
   date: LocalDate;
   walletIds: WalletOfType;
   destinationWalletId: string | null;
+  type?: EntryType;
+  amount?: Money;
+  name?: string;
 }
 
-export function startEntryForm({
-  date,
-  walletIds,
-  destinationWalletId,
-}: EntryFormStart): EntryForm {
-  return {
-    type: 'expense',
-    amount: zeroMoney,
-    name: '',
-    date,
-    walletIds,
-    destinationWalletId,
-    fee: null,
-    categoryId: null,
-    parts: [],
-  };
-}
+export const startEntryForm = (start: EntryFormStart): EntryForm => ({
+  type: 'expense',
+  amount: zeroMoney,
+  name: '',
+  fee: null,
+  categoryId: null,
+  parts: [],
+  ...start,
+});
 
 export function changeEntryForm(form: EntryForm, action: EntryFormAction): EntryForm {
   switch (action.change) {

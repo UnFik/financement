@@ -1,11 +1,15 @@
 import { CategoryPanel, type CategoryOption } from '@/components/CategoryPanel';
+import { ConfirmSheet } from '@/components/ConfirmSheet';
 import { DatePicker } from '@/components/DatePicker';
 import { WalletPicker, type WalletOption } from '@/components/WalletPicker';
 import type { LocalDate } from '@/domain/localDate';
 import type { CategoryType } from '@/domain/records/recordType';
+import { t } from '@/i18n';
 import type { EntryForm, EntryFormAction } from './entryForm';
 
-export type EntryPanel = 'category' | 'wallet' | 'date';
+export type EntryPanel = 'category' | 'wallet' | 'destination' | 'oneWallet' | 'date';
+
+export type WalletSide = 'wallet' | 'destination';
 
 export type CategoryOptions = Readonly<Record<CategoryType, readonly CategoryOption[]>>;
 
@@ -16,7 +20,7 @@ interface EntryPanelsProps {
   wallets: readonly WalletOption[];
   categories: CategoryOptions;
   onChange: (action: EntryFormAction) => void;
-  onAddWallet: () => void;
+  onAddWallet: (side: WalletSide) => void;
   onClose: () => void;
 }
 
@@ -31,6 +35,8 @@ export function EntryPanels({
   onClose,
 }: EntryPanelsProps) {
   const { type } = form;
+  const sourceId = form.walletIds.transfer ?? undefined;
+  const destinationId = form.destinationWalletId ?? undefined;
   const save = (action: EntryFormAction) => {
     onClose();
     onChange(action);
@@ -62,9 +68,43 @@ export function EntryPanels({
           wallets={wallets}
           selectedId={form.walletIds[type] ?? undefined}
           onSelect={(walletId) => save({ change: 'wallet', walletId })}
-          onAdd={onAddWallet}
+          onAdd={() => onAddWallet('wallet')}
           onClose={onClose}
         />
+      )}
+      {type === 'transfer' && (
+        <>
+          <WalletPicker
+            isOpen={panel === 'wallet'}
+            use="source"
+            wallets={wallets}
+            selectedId={sourceId}
+            otherSideId={destinationId}
+            onSelect={(walletId) => save({ change: 'wallet', walletId })}
+            onAdd={() => onAddWallet('wallet')}
+            onClose={onClose}
+          />
+          <WalletPicker
+            isOpen={panel === 'destination'}
+            use="destination"
+            wallets={wallets}
+            selectedId={destinationId}
+            otherSideId={sourceId}
+            onSelect={(walletId) => save({ change: 'destination', walletId })}
+            onAdd={() => onAddWallet('destination')}
+            onClose={onClose}
+          />
+          <ConfirmSheet
+            isOpen={panel === 'oneWallet'}
+            icon="wallet"
+            question={t('recordEntry.oneWallet')}
+            effect={t('recordEntry.oneWalletText')}
+            confirmLabel={t('recordEntry.walletAdd')}
+            cancelLabel={t('common.cancel')}
+            onConfirm={() => onAddWallet(sourceId ? 'destination' : 'wallet')}
+            onCancel={onClose}
+          />
+        </>
       )}
       <DatePicker
         isOpen={panel === 'date'}

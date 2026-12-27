@@ -8,6 +8,7 @@ import { EntryAmount, Keys } from '@/components/Keypad';
 import { OpeningBalanceQuestion } from '@/components/OpeningBalanceQuestion';
 import { TestNotice } from '@/components/TestNotice';
 import type { WalletOption } from '@/components/WalletPicker';
+import type { EntryType } from '@/domain/records/recordType';
 import { useToday } from '@/hooks/useToday';
 import { t } from '@/i18n';
 import { gap, inset, radius, useTheme } from '@/theme';
@@ -16,8 +17,9 @@ import { errorTextsOf } from './entryErrors';
 import type { EntryFormStart } from './entryForm';
 import { EntryDate } from './EntryDate';
 import { EntryHeader } from './EntryHeader';
-import { EntryPanels, type CategoryOptions, type EntryPanel } from './EntryPanels';
+import { EntryPanels, type CategoryOptions, type EntryPanel, type WalletSide } from './EntryPanels';
 import { changeEntry, startEntry } from './entryState';
+import { FeeAndWallets } from './FeeAndWallets';
 import { FieldError } from './FieldError';
 import { NameField } from './NameField';
 import { useSaveEntry } from './useSaveEntry';
@@ -26,38 +28,50 @@ interface EntryPageProps {
   start: EntryFormStart;
   wallets: readonly WalletOption[];
   categories: CategoryOptions;
+  feeCategory: string;
+}
+
+interface WalletAddition {
+  readonly side: WalletSide;
+  readonly knownIds: readonly string[];
 }
 
 const CONTENT_WIDTH = 480;
 
-export function EntryPage({ start, wallets, categories }: EntryPageProps) {
+const panelAtStart = (
+  type: EntryType | undefined,
+  wallets: readonly WalletOption[],
+): EntryPanel | null => (type === 'transfer' && wallets.length < 2 ? 'oneWallet' : null);
+
+export function EntryPage({ start, wallets, categories, feeCategory }: EntryPageProps) {
   const { colors } = useTheme();
   const router = useRouter();
   const today = useToday();
   const [{ form, problems }, change] = useReducer(changeEntry, start, startEntry);
   const [isTyping, setIsTyping] = useState(false);
-  const [panel, setPanel] = useState<EntryPanel | null>(null);
-  const [knownWalletIds, setKnownWalletIds] = useState<readonly string[] | null>(null);
+  const [panel, setPanel] = useState(() => panelAtStart(start.type, wallets));
+  const [addition, setAddition] = useState<WalletAddition | null>(null);
   const { type, amount, name, date } = form;
   const wallet = wallets.find(({ id }) => id === form.walletIds[type]);
+  const destination = wallets.find(({ id }) => id === form.destinationWalletId);
   const options = type === 'transfer' ? [] : categories[type];
   const category = options.find(({ id }) => id === form.categoryId);
 
   const errors = errorTextsOf(problems);
   const saving = useSaveEntry(form, (found) => change({ change: 'problems', problems: found }));
-  const newWallet = knownWalletIds && wallets.find(({ id }) => !knownWalletIds.includes(id));
+  const newWallet = addition && wallets.find(({ id }) => !addition.knownIds.includes(id));
   if (newWallet) {
-    setKnownWalletIds(null);
-    change({ change: 'wallet', walletId: newWallet.id });
+    setAddition(null);
+    change({ change: addition.side, walletId: newWallet.id });
   }
 
   const open = (next: EntryPanel) => {
     Keyboard.dismiss();
     setPanel(next);
   };
-  const addWallet = () => {
+  const addWallet = (side: WalletSide) => {
     setPanel(null);
-    setKnownWalletIds(wallets.map(({ id }) => id));
+    setAddition({ side, knownIds: wallets.map(({ id }) => id) });
     router.push({ pathname: '/wallets/new', params: { from: 'record' } });
   };
 
@@ -69,7 +83,10 @@ export function EntryPage({ start, wallets, categories }: EntryPageProps) {
       <KeyboardAvoidingView behavior="padding" style={styles.page}>
         <EntryHeader
           type={type}
-          onSelectType={(next) => change({ change: 'type', type: next })}
+          onSelectType={(next) => {
+            change({ change: 'type', type: next });
+            setPanel(panelAtStart(next, wallets));
+          }}
           onClose={() => router.back()}
           onOpenCamera={() => router.push('/later/camera')}
           onOpenFavorites={() => router.push({ pathname: '/favorites/[type]', params: { type } })}
@@ -99,7 +116,21 @@ export function EntryPage({ start, wallets, categories }: EntryPageProps) {
             onChange={(next) => change({ change: 'name', name: next })}
             onFocusChange={setIsTyping}
           />
-          {type !== 'transfer' && (
+          {type === 'transfer' ? (
+            <FeeAndWallets
+              amount={amount}
+              fee={form.fee}
+              feeCategory={feeCategory}
+              source={wallet}
+              destination={destination}
+              feeError={errors.fee}
+              sourceError={errors.wallet}
+              destinationError={errors.destinationWallet}
+              onChangeFee={(fee) => change({ change: 'fee', fee })}
+              onOpenSources={() => open('wallet')}
+              onOpenDestinations={() => open('destination')}
+            />
+          ) : (
             <CategoryAndWallet
               category={category}
               wallet={wallet}

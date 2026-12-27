@@ -1,3 +1,4 @@
+import { useLocalSearchParams } from 'expo-router';
 import { categoryNameOf } from '@/data/categories/builtInCategories';
 import type { Category } from '@/data/types';
 import { useCategories } from '@/hooks/queries/useCategories';
@@ -5,8 +6,10 @@ import { useDefaultWallets, useWallets } from '@/hooks/queries/useWallets';
 import { useToday } from '@/hooks/useToday';
 import { builtInCategoryNames } from '@/i18n';
 import { EntryPage } from './EntryPage';
+import { moveBalanceStart } from './moveBalance';
 
 export function NewRecordScreen() {
+  const { moveBalanceOf } = useLocalSearchParams<{ moveBalanceOf?: string }>();
   const today = useToday();
   const wallets = useWallets();
   const defaultWallets = useDefaultWallets();
@@ -17,14 +20,17 @@ export function NewRecordScreen() {
   }
   if (!wallets.data || !defaultWallets.data || !categories.data) return null;
 
+  const { expense, income, archived } = categories.data;
+  const feeCategory = [...expense, ...archived].find(({ builtInKey }) => builtInKey === 'fee');
   return (
     <EntryPage
-      start={{ date: today, ...defaultWallets.data }}
+      start={moveBalanceStart({ date: today, ...defaultWallets.data }, wallets.data, moveBalanceOf)}
       wallets={wallets.data}
       categories={{
-        expense: categories.data.expense.map(optionOf),
-        income: categories.data.income.map(optionOf),
+        expense: expense.map(optionOf),
+        income: income.map(optionOf),
       }}
+      feeCategory={feeCategory ? optionOf(feeCategory).name : builtInCategoryNames.fee}
     />
   );
 }
