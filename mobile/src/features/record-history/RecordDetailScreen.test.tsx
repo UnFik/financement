@@ -2,6 +2,7 @@ import { fireEvent } from '@testing-library/react-native';
 import { renderRouter, screen, testRouter } from 'expo-router/testing-library';
 import { PageStack } from '@/components/PageStack';
 import { createRecordFixtures, type RecordFixtures } from '@/data/records/recordFixtures';
+import { saveAdjustment } from '@/data/records/adjustment';
 import { saveRecord } from '@/data/records/recordRepository';
 import type { EntryInput } from '@/data/types';
 import { rupiah } from '@/domain/money';
@@ -24,6 +25,7 @@ const pages = {
   'records/index': RecordsScreen,
   'records/[id]/index': RecordDetailScreen,
   'records/[id]/edit': () => null,
+  'wallets/[id]/adjust': () => null,
 };
 const press = async (name: string | RegExp) =>
   fireEvent.press(await screen.findByRole('button', { name }));
@@ -67,5 +69,94 @@ describe('the detail of an expense or an income', () => {
     expect(screen.queryByText('Ubah transaksi')).toBeNull();
     await press('Lihat transaksi');
     expect(screen).toHavePathname('/records');
+  });
+});
+
+describe('the detail of a transfer', () => {
+  const withFee = () =>
+    fixtures.transfer({
+      walletId: 'Rekening Utama',
+      destinationWalletId: 'Tunai',
+      fee: rupiah(2_500),
+    });
+
+  it('CAT-4: shows the two wallets and the fee', async () => {
+    await open(/^Tarik tunai/, withFee());
+    await screen.findByText('Transfer');
+    expectTexts(
+      'Rp 50.000',
+      'Tarik tunai',
+      'Total berkurang Rp 52.500 dari Rekening Utama. Hanya biayanya yang dihitung sebagai pengeluaran.',
+    );
+    for (const value of ['Dari, Rekening Utama', 'Ke, Tunai', 'Biaya transfer, Rp\u00a02.500']) {
+      expect(screen.getByLabelText(value)).toBeOnTheScreen();
+    }
+  });
+
+  it('CAT-4: a tap on the fee in the list opens the transfer', async () => {
+    await open(/^Biaya transfer/, withFee());
+    expect(screen).toHavePathname('/records/transfer');
+    expect(await screen.findByText('Tarik tunai')).toBeOnTheScreen();
+  });
+
+  it('CAT-4: the address of a fee opens its transfer', async () => {
+    await saveRecord(context, withFee());
+    const { id } = (await context.database.first<{ id: string }>(
+      'SELECT id FROM records WHERE transfer_id IS NOT NULL',
+    )) ?? { id: '' };
+    await openList();
+    await testRouter.push(`/records/${id}`);
+    expect(await screen.findByText('Tarik tunai')).toBeOnTheScreen();
+    expect(screen).toHavePathname('/records/transfer');
+  });
+
+  it('CAT-4: says that there is no fee', async () => {
+    await open(/^Tarik tunai/, { ...withFee(), fee: null });
+    expect(await screen.findByLabelText('Biaya transfer, Tidak ada')).toBeOnTheScreen();
+    expectTexts('Tidak dihitung sebagai pemasukan atau pengeluaran.');
+  });
+});
+
+describe('the detail of a split expense', () => {
+  it('R-4.1: shows each category with its amount', async () => {
+    const parts = [
+      { categoryId: fixtures.category('food'), amount: rupiah(70_000) },
+      { categoryId: fixtures.category('shopping'), amount: rupiah(30_000) },
+    ];
+    await open(
+      /^Belanja/,
+      fixtures.expense({ walletId: 'Tunai', name: 'Belanja', amount: rupiah(100_000), parts }),
+    );
+    await screen.findByText('Pengeluaran, dibagi 2 kategori');
+    expectTexts('−Rp 100.000');
+    expect(screen.getByLabelText('Makan & Minum, Rp\u00a070.000')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Belanja Harian, Rp\u00a030.000')).toBeOnTheScreen();
+  });
+});
+
+describe('the detail of an adjustment', () => {
+  const adjust = (walletId: string, whole: number) =>
+    saveAdjustment(context, { id: 'adjustment', walletId, shownRealBalance: rupiah(whole) });
+
+  it('PRD 4.4: shows the two balances and can only be repeated', async () => {
+    await adjust('Tunai', 1_440_000);
+    await open(/^Penyesuaian saldo/);
+    await screen.findByText('Saldo turun');
+    expectTexts('−Rp 10.000', 'Tidak dihitung sebagai pemasukan atau pengeluaran.');
+    expect(screen.getByLabelText('Saldo tercatat, Rp\u00a01.450.000')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Saldo sebenarnya, Rp\u00a01.440.000')).toBeOnTheScreen();
+    expect(screen.queryByText('Ubah transaksi')).toBeNull();
+    await press('Sesuaikan saldo lagi');
+    expect(screen).toHavePathname('/wallets/Tunai/adjust');
+  });
+
+  it('PRD 4.4: a higher debt of a credit card has the words for a debt', async () => {
+    await fixtures.addWallet('Kartu', 200_000, { type: 'credit_card' });
+    await adjust('Kartu', 250_000);
+    await open(/^Penyesuaian saldo/);
+    await screen.findByText('Utang naik');
+    expectTexts('−Rp 50.000');
+    expect(screen.getByLabelText('Saldo terutang tercatat, Rp\u00a0200.000')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Saldo terutang sebenarnya, Rp\u00a0250.000')).toBeOnTheScreen();
   });
 });

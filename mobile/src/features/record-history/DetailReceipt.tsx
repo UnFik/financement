@@ -56,7 +56,7 @@ export function DetailReceipt({ record, detail }: DetailReceiptProps) {
       <View style={styles.values}>
         {detail.values.map(({ label, value }, index) => (
           <View
-            key={label}
+            key={`${index} ${label}`}
             accessible
             accessibilityLabel={`${label}, ${value}`}
             style={[
