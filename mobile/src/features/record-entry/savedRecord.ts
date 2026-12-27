@@ -1,9 +1,9 @@
 import type { ReceiptValue } from '@/components/Receipt';
-import { categoryNameOf } from '@/data/categories/builtInCategories';
 import type { MoneyRecord } from '@/data/types';
 import { partsOf } from '@/domain/localDate';
 import { formatMoney, negateMoney } from '@/domain/money';
-import { builtInCategoryNames, formatDate, t } from '@/i18n';
+import { nameOfCategory } from '@/hooks/queries/categoryNames';
+import { formatDate, t } from '@/i18n';
 
 type SavedEntry = Extract<MoneyRecord, { name: string }>;
 
@@ -26,21 +26,13 @@ export function savedRecordView(record: SavedEntry): SavedRecordView {
       return {
         type: t('recordEntry.typeExpense'),
         amount: formatMoney(negateMoney(record.amount)),
-        values: [
-          date,
-          wallet,
-          categoryValue(categoryNameOf(record.category, builtInCategoryNames)),
-        ],
+        values: [date, wallet, categoryValue(nameOfCategory(record.category))],
       };
     case 'income':
       return {
         type: t('recordEntry.typeIncome'),
         amount: formatMoney(record.amount, 'always'),
-        values: [
-          date,
-          wallet,
-          categoryValue(categoryNameOf(record.category, builtInCategoryNames)),
-        ],
+        values: [date, wallet, categoryValue(nameOfCategory(record.category))],
       };
     case 'split':
       return {

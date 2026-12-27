@@ -1,12 +1,13 @@
+import { useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
 import { Keyboard, StyleSheet, View } from 'react-native';
+import { activatedParams } from '@/components/ActivatedWallets';
 import { Button } from '@/components/Button';
 import type { CategoryOption } from '@/components/CategoryPanel';
-import { ConfirmSheet } from '@/components/ConfirmSheet';
 import { errorTextsOf } from '@/components/entryErrors';
 import { EntryPanels, type EntryPanel } from '@/components/EntryPanels';
+import { EntrySaveSheets } from '@/components/EntrySaveSheets';
 import { Notice } from '@/components/Notice';
-import { OpeningBalanceQuestion } from '@/components/OpeningBalanceQuestion';
 import { WalletAmount } from '@/components/WalletAmount';
 import type { WalletOption } from '@/components/WalletPicker';
 import { amountProblem } from '@/domain/records/entryAmount';
@@ -17,6 +18,8 @@ import {
   type WalletSide,
 } from '@/domain/records/entryForm';
 import type { InputProblems } from '@/domain/records/inputError';
+import { useChangeRecord } from '@/hooks/queries/useRecords';
+import { useEntrySave } from '@/hooks/useEntrySave';
 import { useToday } from '@/hooks/useToday';
 import { useWalletAddition } from '@/hooks/useWalletAddition';
 import { t } from '@/i18n';
@@ -24,7 +27,6 @@ import { margin } from '@/theme';
 import { ChangeFields } from './ChangeFields';
 import { problemsAfter } from './changeForm';
 import { ChangePage, type PageScroll } from './ChangePage';
-import { useSaveChange } from './useSaveChange';
 
 interface ChangeRecordProps {
   id: string;
@@ -35,6 +37,7 @@ interface ChangeRecordProps {
 }
 
 export function ChangeRecord({ id, start, wallets, categories, feeCategory }: ChangeRecordProps) {
+  const router = useRouter();
   const today = useToday();
   const scroll = useRef<PageScroll>(null);
   const [form, setForm] = useState(start);
@@ -50,7 +53,17 @@ export function ChangeRecord({ id, start, wallets, categories, feeCategory }: Ch
     setProblems(found);
     if (found.amount) scroll.current?.scrollTo({ y: 0, animated: false });
   };
-  const saving = useSaveChange(id, form, showProblems);
+  const saving = useEntrySave({
+    id,
+    form,
+    mutation: useChangeRecord(),
+    onSaved: (activated) =>
+      router.dismissTo({
+        pathname: '/records/[id]',
+        params: { id, ...activatedParams(activated) },
+      }),
+    onProblems: showProblems,
+  });
 
   const startAddition = useWalletAddition(wallets, (side, walletId) =>
     change({ change: side, walletId }),
@@ -114,30 +127,11 @@ export function ChangeRecord({ id, start, wallets, categories, feeCategory }: Ch
         onSplit={openSplit}
         onClose={() => setPanel(null)}
       />
-      <OpeningBalanceQuestion
-        isOpen={saving.sheet === 'opening'}
-        wallets={saving.openings.map(({ walletId, openingDate }) => ({
-          name: wallets.find((wallet) => wallet.id === walletId)?.name ?? '',
-          openingDate,
-        }))}
+      <EntrySaveSheets
+        saving={saving}
+        wallets={wallets}
         date={form.date}
-        isBusy={saving.isSaving}
-        onMove={saving.moveAndSave}
-        onChangeDate={() => {
-          saving.closeSheet();
-          setPanel('date');
-        }}
-      />
-      <ConfirmSheet
-        isOpen={saving.sheet === 'failure'}
-        icon="warning"
-        question={t('recordEntry.saveFailed')}
-        effect={t('recordEntry.saveFailedText')}
-        confirmLabel={t('common.retry')}
-        cancelLabel={t('recordEntry.saveFailedBack')}
-        isBusy={saving.isSaving}
-        onConfirm={saving.saveAgain}
-        onCancel={saving.closeSheet}
+        onChangeDate={() => setPanel('date')}
       />
     </>
   );

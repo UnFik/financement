@@ -7,13 +7,16 @@ import type { CategoryOption } from '@/components/CategoryPanel';
 import { ConfirmSheet } from '@/components/ConfirmSheet';
 import { errorTextsOf } from '@/components/entryErrors';
 import { EntryPanels, type EntryPanel } from '@/components/EntryPanels';
+import { EntrySaveSheets } from '@/components/EntrySaveSheets';
 import { EntryAmount, Keys } from '@/components/Keypad';
-import { OpeningBalanceQuestion } from '@/components/OpeningBalanceQuestion';
 import { TestNotice } from '@/components/TestNotice';
 import type { WalletOption } from '@/components/WalletPicker';
 import { amountProblem } from '@/domain/records/entryAmount';
 import type { EntryFormStart, WalletSide } from '@/domain/records/entryForm';
 import type { CategoryType, EntryType } from '@/domain/records/recordType';
+import { useData } from '@/hooks/DataProvider';
+import { useSaveRecord } from '@/hooks/queries/useRecords';
+import { useEntrySave } from '@/hooks/useEntrySave';
 import { useToday } from '@/hooks/useToday';
 import { useWalletAddition } from '@/hooks/useWalletAddition';
 import { t } from '@/i18n';
@@ -26,7 +29,6 @@ import { changeEntry, startEntry } from './entryState';
 import { FeeAndWallets } from './FeeAndWallets';
 import { FieldError } from './FieldError';
 import { NameField } from './NameField';
-import { useSaveEntry } from './useSaveEntry';
 
 interface EntryPageProps {
   start: EntryFormStart;
@@ -62,18 +64,29 @@ export function EntryPage({
   const { colors } = useTheme();
   const router = useRouter();
   const today = useToday();
+  const { newId } = useData();
+  const [id] = useState(newId);
   const [{ form, problems }, change] = useReducer(changeEntry, start, startEntry);
   const [isTyping, setIsTyping] = useState(false);
   const [panel, setPanel] = useState(() => panelAtStart(start.type, wallets));
   const [usedPick, setUsedPick] = useState<string>();
   const { type, amount, name, date } = form;
-  const wallet = wallets.find(({ id }) => id === form.walletIds[type]);
-  const destination = wallets.find(({ id }) => id === form.destinationWalletId);
+  const wallet = wallets.find((option) => option.id === form.walletIds[type]);
+  const destination = wallets.find((option) => option.id === form.destinationWalletId);
   const options = type === 'transfer' ? [] : categories[type];
-  const category = options.find(({ id }) => id === form.categoryId);
+  const category = options.find((option) => option.id === form.categoryId);
 
   const errors = errorTextsOf(problems);
-  const saving = useSaveEntry(form, (found) => change({ change: 'problems', problems: found }));
+  const saving = useEntrySave({
+    id,
+    form,
+    mutation: useSaveRecord(),
+    onSaved: () => {
+      router.dismissTo('/');
+      router.push({ pathname: '/records/[id]/saved', params: { id } });
+    },
+    onProblems: (found) => change({ change: 'problems', problems: found }),
+  });
   const startAddition = useWalletAddition(wallets, (side, walletId) =>
     change({ change: side, walletId }),
   );
@@ -214,30 +227,11 @@ export function EntryPage({
         onConfirm={() => addWallet(form.walletIds.transfer ? 'destination' : 'wallet')}
         onCancel={() => setPanel(null)}
       />
-      <OpeningBalanceQuestion
-        isOpen={saving.sheet === 'opening'}
-        wallets={saving.openings.map(({ walletId, openingDate }) => ({
-          name: wallets.find(({ id }) => id === walletId)?.name ?? '',
-          openingDate,
-        }))}
+      <EntrySaveSheets
+        saving={saving}
+        wallets={wallets}
         date={date}
-        isBusy={saving.isSaving}
-        onMove={saving.moveAndSave}
-        onChangeDate={() => {
-          saving.closeSheet();
-          open('date');
-        }}
-      />
-      <ConfirmSheet
-        isOpen={saving.sheet === 'failure'}
-        icon="warning"
-        question={t('recordEntry.saveFailed')}
-        effect={t('recordEntry.saveFailedText')}
-        confirmLabel={t('common.retry')}
-        cancelLabel={t('recordEntry.saveFailedBack')}
-        isBusy={saving.isSaving}
-        onConfirm={saving.saveAgain}
-        onCancel={saving.closeSheet}
+        onChangeDate={() => open('date')}
       />
     </SafeAreaView>
   );

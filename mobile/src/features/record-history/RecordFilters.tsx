@@ -5,6 +5,7 @@ import { ChoiceSheet } from '@/components/ChoiceSheet';
 import { walletIcons } from '@/components/WalletPicker';
 import type { Category } from '@/data/types';
 import { partsOf, type LocalDate } from '@/domain/localDate';
+import { nameOfCategory } from '@/hooks/queries/categoryNames';
 import { useCategories } from '@/hooks/queries/useCategories';
 import { useWallets } from '@/hooks/queries/useWallets';
 import { formatDate, t } from '@/i18n';
@@ -13,7 +14,6 @@ import { gap } from '@/theme';
 import { balanceText } from '@/components/balanceText';
 import { FilterChip } from './FilterChip';
 import { MonthSheet } from './MonthSheet';
-import { nameOf } from './recordDetail';
 import type { Filters, MonthFilter } from './recordFilter';
 
 interface RecordFiltersProps {
@@ -51,7 +51,7 @@ export function RecordFilters({ filters, today, onChange }: RecordFiltersProps) 
     close();
   };
   const choicesOf = (list: readonly Category[], detail: string) =>
-    list.map((category) => categoryChoice({ ...category, name: nameOf(category) }, detail));
+    list.map((category) => categoryChoice({ ...category, name: nameOfCategory(category) }, detail));
   const chip = (name: FilterName, title: string, value: string, isActive: boolean) => (
     <FilterChip
       label={isActive || name === 'month' ? value : title}
@@ -73,7 +73,7 @@ export function RecordFilters({ filters, today, onChange }: RecordFiltersProps) 
       {chip(
         'category',
         t('recordHistory.category'),
-        selected ? nameOf(selected) : t('recordHistory.categoryAll'),
+        selected ? nameOfCategory(selected) : t('recordHistory.categoryAll'),
         selected !== undefined,
       )}
       {open === 'month' && (

@@ -1,13 +1,11 @@
 import { Redirect, useLocalSearchParams } from 'expo-router';
-import type { Category } from '@/data/types';
+import { categoryOption, feeCategoryName } from '@/hooks/queries/categoryNames';
 import { useCategories } from '@/hooks/queries/useCategories';
 import { useRecord } from '@/hooks/queries/useRecords';
 import { useArchivedWallets, useWallets } from '@/hooks/queries/useWallets';
-import { builtInCategoryNames } from '@/i18n';
 import { formOf, type ChangeableRecord } from './changeForm';
 import { ChangePage } from './ChangePage';
 import { ChangeRecord } from './ChangeRecord';
-import { nameOf } from './recordDetail';
 import { RecordMissing } from './RecordMissing';
 
 export function ChangeRecordScreen() {
@@ -43,8 +41,6 @@ function ChangeableForm({ record }: { record: ChangeableRecord }) {
   const start = formOf(record);
   const walletIds = [start.walletIds[start.type], start.destinationWalletId];
   const categoryIds = [start.categoryId, ...start.parts.map(({ categoryId }) => categoryId)];
-  const { expense, archived } = categories.data;
-  const feeCategory = [...expense, ...archived].find(({ builtInKey }) => builtInKey === 'fee');
   return (
     <ChangeRecord
       id={record.id}
@@ -56,14 +52,8 @@ function ChangeableForm({ record }: { record: ChangeableRecord }) {
       categories={[
         ...(start.type === 'transfer' ? [] : categories.data[start.type]),
         ...categories.data.archived.filter(({ id }) => categoryIds.includes(id)),
-      ].map(optionOf)}
-      feeCategory={feeCategory ? nameOf(feeCategory) : builtInCategoryNames.fee}
+      ].map(categoryOption)}
+      feeCategory={feeCategoryName(categories.data)}
     />
   );
 }
-
-const optionOf = (category: Category) => ({
-  id: category.id,
-  icon: category.icon,
-  name: nameOf(category),
-});

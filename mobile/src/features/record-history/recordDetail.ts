@@ -1,10 +1,10 @@
 import type { ReceiptValue } from '@/components/Receipt';
-import { categoryNameOf } from '@/data/categories/builtInCategories';
 import type { AdjustmentRecord, CategoryLabel, MoneyRecord, TransferRecord } from '@/data/types';
 import { partsOf } from '@/domain/localDate';
 import { addMoney, formatMoney, negateMoney } from '@/domain/money';
 import { isCreditCard, toShownBalance } from '@/domain/wallets/walletType';
-import { builtInCategoryNames, formatDate, t } from '@/i18n';
+import { nameOfCategory } from '@/hooks/queries/categoryNames';
+import { formatDate, t } from '@/i18n';
 
 export interface RecordDetail {
   readonly amount: string;
@@ -28,8 +28,6 @@ const creditCardTexts = {
   recorded: 'wallets.adjustRecordedOwed',
   real: 'wallets.adjustRealOwed',
 } as const;
-
-export const nameOf = (category: CategoryLabel) => categoryNameOf(category, builtInCategoryNames);
 
 export function recordDetail(record: OwnRecord): RecordDetail {
   const date = {
@@ -59,7 +57,7 @@ export function recordDetail(record: OwnRecord): RecordDetail {
           date,
           wallet,
           ...record.parts.map(({ category, amount }) => ({
-            label: nameOf(category),
+            label: nameOfCategory(category),
             value: formatMoney(amount),
           })),
         ],
@@ -73,7 +71,7 @@ export function recordDetail(record: OwnRecord): RecordDetail {
 
 const categoryValue = (category: CategoryLabel): ReceiptValue => ({
   label: t('recordHistory.category'),
-  value: nameOf(category),
+  value: nameOfCategory(category),
 });
 
 function transferDetail(

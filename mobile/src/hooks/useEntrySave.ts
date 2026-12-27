@@ -1,18 +1,27 @@
-import { useRouter } from 'expo-router';
+import type { UseMutationResult } from '@tanstack/react-query';
 import { useState } from 'react';
-import { activatedParams } from '@/components/ActivatedWallets';
+import type { EntryInput } from '@/data/types';
 import { toEntryInput, type EntryForm } from '@/domain/records/entryForm';
 import { InputError, type InputProblems } from '@/domain/records/inputError';
 import { OpeningDateError } from '@/domain/wallets/openingDateError';
-import { useChangeRecord } from '@/hooks/queries/useRecords';
 
-export function useSaveChange(
-  id: string,
-  form: EntryForm,
-  onProblems: (problems: InputProblems) => void,
-) {
-  const router = useRouter();
-  const { mutate, isPending } = useChangeRecord();
+interface EntrySaveOptions<Result> {
+  id: string;
+  form: EntryForm;
+  mutation: Pick<UseMutationResult<Result, Error, EntryInput>, 'mutate' | 'isPending'>;
+  onSaved: (result: Result) => void;
+  onProblems: (problems: InputProblems) => void;
+}
+
+export type EntrySave = ReturnType<typeof useEntrySave>;
+
+export function useEntrySave<Result>({
+  id,
+  form,
+  mutation: { mutate, isPending },
+  onSaved,
+  onProblems,
+}: EntrySaveOptions<Result>) {
   const [sheet, setSheet] = useState<'opening' | 'failure' | null>(null);
   const [openings, setOpenings] = useState<OpeningDateError['wallets']>([]);
   const [movesOpeningBalance, setMovesOpeningBalance] = useState(false);
@@ -20,11 +29,7 @@ export function useSaveChange(
   const send = (moves: boolean) => {
     setMovesOpeningBalance(moves);
     mutate(toEntryInput(form, id, moves), {
-      onSuccess: (wallets) =>
-        router.dismissTo({
-          pathname: '/records/[id]',
-          params: { id, ...activatedParams(wallets) },
-        }),
+      onSuccess: onSaved,
       onError: (error) => {
         if (error instanceof InputError) {
           setSheet(null);
