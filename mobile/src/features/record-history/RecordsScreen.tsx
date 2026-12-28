@@ -8,7 +8,7 @@ import { EmptyState } from '@/components/EmptyState';
 import { PageHeader } from '@/components/PageHeader';
 import { DayHeading, RecordDays } from '@/components/RecordDays';
 import { SearchField } from '@/components/SearchField';
-import { useRecords } from '@/hooks/queries/useRecords';
+import { useHasRecords, useRecords } from '@/hooks/queries/useRecords';
 import { useAnnouncement } from '@/hooks/useAnnouncement';
 import { useToday } from '@/hooks/useToday';
 import { t } from '@/i18n';
@@ -31,6 +31,7 @@ export function RecordsScreen() {
     toRecordFilter(filters, today),
     fixedNames(),
   );
+  const hasRecords = useHasRecords();
 
   const isFiltered = hasFilter(filters);
   const count = data ? countTransactions(data) : 0;
@@ -38,7 +39,8 @@ export function RecordsScreen() {
     count === 0 ? t('recordHistory.noResult') : t('recordHistory.resultCount', { count });
   useAnnouncement(isFiltered && !isPlaceholderData ? result : undefined);
 
-  if (error) throw error;
+  const failure = error ?? hasRecords.error;
+  if (failure) throw failure;
   const clear = { label: t('recordHistory.clearFilters'), onPress: () => setFilters(noFilters) };
   return (
     <SafeAreaView style={[styles.page, { backgroundColor: colors.canvas }]}>
@@ -80,11 +82,15 @@ export function RecordsScreen() {
                   text={t('recordHistory.noResultText')}
                   action={clear}
                 />
-              ) : (
+              ) : hasRecords.data === undefined ? undefined : (
                 <EmptyState
                   picture="records"
-                  title={t('recordHistory.emptyTitle')}
-                  text={t('recordHistory.emptyText')}
+                  {...(hasRecords.data
+                    ? { title: t('recordHistory.emptyMonth') }
+                    : {
+                        title: t('recordHistory.emptyTitle'),
+                        text: t('recordHistory.emptyText'),
+                      })}
                   action={{
                     label: t('recordHistory.addRecord'),
                     onPress: () => router.navigate('/records/new'),

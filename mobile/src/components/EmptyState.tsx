@@ -13,7 +13,7 @@ interface Step {
 interface EmptyStateProps {
   picture?: PictureName;
   title: string;
-  text: string;
+  text?: string;
   action: Step;
   secondAction?: Step;
 }
@@ -26,9 +26,11 @@ export function EmptyState({ picture, title, text, action, secondAction }: Empty
         <AppText variant="titleSection" accessibilityRole="header" style={styles.center}>
           {title}
         </AppText>
-        <AppText color="muted" style={styles.center}>
-          {text}
-        </AppText>
+        {text && (
+          <AppText color="muted" style={styles.center}>
+            {text}
+          </AppText>
+        )}
       </View>
       <View style={styles.buttons}>
         <Button {...action} />

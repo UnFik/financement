@@ -21,6 +21,7 @@ export const recordHistory = {
   deleteTransferFee:
     '%{amount} kembali dari %{destination} ke %{source}, dan biaya %{fee} ikut kembali.',
   detailTitle: 'Detail transaksi',
+  emptyMonth: 'Belum ada transaksi bulan ini.',
   emptyText: 'Catat pemasukan atau pengeluaran pertamamu.',
   emptyTitle: 'Belum ada transaksi',
   expense: 'Pengeluaran',

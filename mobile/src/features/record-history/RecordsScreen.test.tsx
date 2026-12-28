@@ -137,11 +137,28 @@ describe('the list of "Transaksi"', () => {
   it('UMUM-3: an empty month gives one next step', async () => {
     await save(expense('Buku', 40_000, { date: parseLocalDate('2026-11-30') }));
     await show();
-    expect(await screen.findByText('Belum ada transaksi')).toBeOnTheScreen();
-    expect(screen.getByText('Catat pemasukan atau pengeluaran pertamamu.')).toBeOnTheScreen();
+    expect(await screen.findByText('Belum ada transaksi bulan ini.')).toBeOnTheScreen();
+    expect(screen.queryByText(/pertamamu/)).toBeNull();
     expect(screen.queryByText('Buku')).toBeNull();
     await press('Catat transaksi');
     expect(screen).toHavePathname('/records/new');
+  });
+
+  it('UMUM-3, decision 98: a new user sees the text about the first record', async () => {
+    await show();
+    expect(await screen.findByText('Belum ada transaksi')).toBeOnTheScreen();
+    expect(screen.getByText('Catat pemasukan atau pengeluaran pertamamu.')).toBeOnTheScreen();
+    expect(screen.queryByText('Belum ada transaksi bulan ini.')).toBeNull();
+    await press('Catat transaksi');
+    expect(screen).toHavePathname('/records/new');
+  });
+
+  it('decision 87: the search, the filters and the trash stay on an empty page', async () => {
+    await show();
+    await screen.findByText('Belum ada transaksi');
+    expect(screen.getByLabelText('Cari nama transaksi')).toBeOnTheScreen();
+    for (const name of [/^Bulan, /, /^Dompet, /, /^Kategori, /, 'Tempat sampah'])
+      expect(screen.getByRole('button', { name })).toBeOnTheScreen();
   });
 });
 
