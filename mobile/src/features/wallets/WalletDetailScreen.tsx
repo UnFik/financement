@@ -83,7 +83,8 @@ function WalletDetail({ wallet }: { wallet: Wallet }) {
                   }
                 : {
                     label: t('recordHistory.addRecord'),
-                    onPress: () => router.navigate('/records/new'),
+                    onPress: () =>
+                      router.navigate({ pathname: '/records/new', params: { walletId: id } }),
                   }
             }
           />

@@ -5,10 +5,11 @@ import { useFavorites } from '@/hooks/queries/useFavorites';
 import { useDefaultWallets, useWallets } from '@/hooks/queries/useWallets';
 import { useToday } from '@/hooks/useToday';
 import { EntryPage } from './EntryPage';
-import { moveBalanceStart } from './moveBalance';
+import { formStart } from './formStart';
 
 export function NewRecordScreen() {
-  const { moveBalanceOf, favoriteId, pick } = useLocalSearchParams<{
+  const { walletId, moveBalanceOf, favoriteId, pick } = useLocalSearchParams<{
+    walletId?: string;
     moveBalanceOf?: string;
     favoriteId?: string;
     pick?: string;
@@ -35,7 +36,10 @@ export function NewRecordScreen() {
   );
   return (
     <EntryPage
-      start={moveBalanceStart({ date: today, ...defaultWallets.data }, wallets.data, moveBalanceOf)}
+      start={formStart({ date: today, ...defaultWallets.data }, wallets.data, {
+        walletId,
+        moveBalanceOf,
+      })}
       wallets={wallets.data}
       categories={{
         expense: expense.map(categoryOption),

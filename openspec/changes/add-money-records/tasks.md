@@ -162,7 +162,7 @@ The foundation tests the rules for currencies, decimals, the rupiah format and r
 - [x] 9.2 Check the limit of an opening balance and a day after the current day only when the user changes the value. Test: a wallet with a very large opening balance gets a new name, a record of "tomorrow" gets a new amount, and a new date after the current day is refused (TGL-1)
 - [x] 9.3 Open a page one time after two fast taps, and refuse `router.push` in the lint. Test: two taps on an entrance and one tap on the back button give the page before (UMUM-7)
 - [x] 9.4 Ask "Buang isian ini?" before a form with an input closes. Test: the close button and the back button of the phone ask, "Lanjut mengisi" keeps the input, "Buang" makes no record, an empty form and a save do not ask (AKSES-6)
-- [ ] 9.5 Select the wallet of the page in the entry form. Test: the three record types use this wallet, and a transfer has a different destination (PRD 2.1)
+- [x] 9.5 Select the wallet of the page in the entry form. Test: the three record types use this wallet, and a transfer has a different destination (PRD 2.1)
 - [ ] 9.6 Show the year of a date of a different year. Test: the headings, the trash, the form, the question about the opening balance and the calculation show 2026 in 2027 (TGL-1)
 - [ ] 9.7 Show "Belum ada transaksi bulan ini." when there are older records. Test: a new user still sees the first text (UMUM-3)
 - [ ] 9.8 Show "Lebih bayar tercatat" for an overpaid card. Test: "Sesuaikan saldo" and the detail show Rp 50.000 without a minus sign (CAT-10)
