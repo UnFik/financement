@@ -24,8 +24,8 @@ describe('WalletPicker', () => {
     await show({ use: 'expense' });
     expect(names()).toEqual([
       `Rekening Utama, Rekening bank · ${formatMoney(rupiah(24_800_000))}`,
-      `Dompet digital, Dompet digital · ${formatMoney(rupiah(-15_500))}`,
-      `Tunai, Tunai · ${formatMoney(rupiah(1_450_000))}`,
+      `Dompet digital, ${formatMoney(rupiah(-15_500))}`,
+      `Tunai, ${formatMoney(rupiah(1_450_000))}`,
       `Kartu pribadi, Kartu kredit · Terutang ${formatMoney(rupiah(500_000))}`,
     ]);
     expect(

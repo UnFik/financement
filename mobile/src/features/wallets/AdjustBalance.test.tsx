@@ -54,7 +54,7 @@ describe('Sesuaikan saldo', () => {
     expect(await adjustments()).toEqual([]);
     await save();
     await expectList();
-    expect(await button('Tunai, Tunai, Rp\u00a01.440.000')).toBeOnTheScreen();
+    expect(await button('Tunai, Rp\u00a01.440.000')).toBeOnTheScreen();
     expect(await adjustments()).toEqual([{ amount: -1_000_000, local_date: '2026-12-21' }]);
   });
 

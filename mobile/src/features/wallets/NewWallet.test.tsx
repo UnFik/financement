@@ -69,7 +69,7 @@ describe('Tambah dompet', () => {
     expect(screen.queryByText('Penyesuaian')).toBeNull();
     await press('Kembali');
     await waitFor(() => expect(screen).toHavePathname('/wallets'));
-    expect(await button('Tunai, Tunai, Rp\u00a0100.000')).toBeOnTheScreen();
+    expect(await button('Tunai, Rp\u00a0100.000')).toBeOnTheScreen();
   });
 
   it('goes back to the entry form that asked for a wallet', async () => {

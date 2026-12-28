@@ -133,13 +133,13 @@ The app SHALL show the balance of a credit card as "Terutang" with an amount wit
 - **AND** "Saldo pribadi" is Rp 550.000 less
 
 ### Requirement: The list shows each wallet
-The page "Dompet" SHALL show the number of wallets, and the type, the name and the balance of each active wallet (PRD 2.1). The list SHALL have the order in which the user made the wallets. When there are archived wallets, the page SHALL also show the row "Diarsipkan" with their number.
+The page "Dompet" SHALL show the number of wallets, and the type, the name and the balance of each active wallet (PRD 2.1). When the name of a wallet is the same as its type, the app SHALL show this text one time (owner decision 92). The list SHALL have the order in which the user made the wallets. When there are archived wallets, the page SHALL also show the row "Diarsipkan" with their number.
 
 #### Scenario: List of three wallets
 - **GIVEN** the user made "Rekening Utama", "Dompet digital" and "Tunai" in this order
 - **WHEN** the user opens "Dompet"
 - **THEN** the page shows "Dompetmu" and "3 dompet"
-- **AND** the rows are "Rekening bank, Rekening Utama, Rp 24.800.000", "Dompet digital, Dompet digital, Rp 2.150.000" and "Tunai, Tunai, Rp 1.450.000"
+- **AND** the rows are "Rekening bank, Rekening Utama, Rp 24.800.000", "Dompet digital, Rp 2.150.000" and "Tunai, Rp 1.450.000"
 
 ### Requirement: The app shows the share of each wallet
 The page "Dompet" SHALL show the share of each wallet, but not of a credit card, as a bar and as a whole percentage in text (UANG-7, AKSES-7). The sum of the percentages SHALL be 100%. The app SHALL give a rounding difference to the largest remainder, and at equal remainders to the first wallet of the list.

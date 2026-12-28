@@ -99,7 +99,7 @@ describe('Beranda without records', () => {
   it('PRD 5.1: after "Lewati" the warning opens the page of the account', async () => {
     await skipIntroduction(context, { id: 'cash', name: 'Tunai' });
     await show();
-    expect(await screen.findByLabelText('Tunai, Tunai, Rp\u00a00')).toBeOnTheScreen();
+    expect(await screen.findByLabelText('Tunai, Rp\u00a00')).toBeOnTheScreen();
     await press('button', warning);
     expect(screen).toHavePathname('/later/account');
     await testRouter.back();

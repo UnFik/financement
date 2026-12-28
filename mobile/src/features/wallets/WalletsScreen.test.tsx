@@ -67,8 +67,8 @@ describe('WalletsScreen', () => {
       'Kembali',
       'Kekayaan pribadi, Aset dikurangi utang',
       'Rekening bank, Rekening Utama, Rp\u00a024.800.000',
-      'Dompet digital, Dompet digital, Rp\u00a02.150.000',
-      'Tunai, Tunai, Rp\u00a01.450.000',
+      'Dompet digital, Rp\u00a02.150.000',
+      'Tunai, Rp\u00a01.450.000',
       'Tambah dompet',
       'Dompet bersama, Di luar saldo pribadi',
     ]);
@@ -152,7 +152,7 @@ describe('WalletsScreen', () => {
     await show(cash);
     await screen.findByText('Saldo pribadi');
     for (const [name, path] of [
-      ['Tunai, Tunai, Rp\u00a01.450.000', '/wallets/Tunai'],
+      ['Tunai, Rp\u00a01.450.000', '/wallets/Tunai'],
       ['Kekayaan pribadi, Aset dikurangi utang', '/later/wealth'],
       ['Dompet bersama, Di luar saldo pribadi', '/later/sharedWallets'],
     ] as const) {

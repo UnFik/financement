@@ -8,8 +8,8 @@ import { PageHeader } from '@/components/PageHeader';
 import { RecordRow } from '@/components/RecordRow';
 import { SectionHeading } from '@/components/SectionHeading';
 import { TestNotice } from '@/components/TestNotice';
+import { typeUnlessInName } from '@/components/walletDetail';
 import { walletIcons } from '@/components/WalletPicker';
-import { walletTypeText } from '@/components/walletTypeText';
 import { formatMoney } from '@/domain/money';
 import { periodOf } from '@/domain/period';
 import { personalBalance } from '@/domain/wallets/personalBalance';
@@ -84,7 +84,7 @@ export function HomeScreen() {
                       <ListRow
                         key={id}
                         title={name}
-                        detail={walletTypeText(type)}
+                        detail={typeUnlessInName({ name, type })}
                         amount={balanceText(type, balance)}
                         icon={walletIcons[type]}
                       />

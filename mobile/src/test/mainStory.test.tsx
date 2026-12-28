@@ -18,9 +18,7 @@ async function expectHome(balance: string, moneyIn: string, moneyOut: string) {
 
 async function expectWallets(cash: string, bank: string) {
   await testRouter.push('/wallets');
-  expect(
-    await screen.findByRole('button', { name: `Tunai, Tunai, ${money(cash)}` }),
-  ).toBeOnTheScreen();
+  expect(await screen.findByRole('button', { name: `Tunai, ${money(cash)}` })).toBeOnTheScreen();
   expect(
     screen.getByRole('button', { name: `Rekening bank, Rekening Utama, ${money(bank)}` }),
   ).toBeOnTheScreen();
@@ -59,7 +57,7 @@ async function expectLastNumbers() {
   ).toBeOnTheScreen();
   await goHome();
   await testRouter.push('/wallets');
-  await press(/^Tunai, Tunai/);
+  await press(/^Tunai, Rp/);
   await press(/Lihat hitungan$/);
   expect(await screen.findByLabelText(`Saldo awal, 19 Des, ${money('105.000')}`)).toBeOnTheScreen();
   await goHome();
@@ -163,7 +161,7 @@ it('main story: shows the correct numbers after each step', async () => {
   await expectWallets('30.000', '5.947.500');
 
   await testRouter.push('/wallets');
-  await press(/^Tunai, Tunai/);
+  await press(/^Tunai, Rp/);
   await press('Sesuaikan saldo');
   await press(`Saldo sebenarnya, ${money('30.000')}`);
   for (let digit = 0; digit < 5; digit += 1) await press('Hapus angka');

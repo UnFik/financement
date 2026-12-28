@@ -1,11 +1,10 @@
 import type { Money } from '@/domain/money';
 import type { WalletType } from '@/domain/wallets/walletType';
 import { t } from '@/i18n';
-import { balanceText } from './balanceText';
 import { ChoiceSheet, type Choice } from './ChoiceSheet';
 import type { IconName } from './Icon';
 import type { IconTone } from './IconTile';
-import { walletTypeText } from './walletTypeText';
+import { walletDetail } from './walletDetail';
 
 export interface WalletOption {
   id: string;
@@ -92,15 +91,12 @@ export function WalletPicker({
   );
 }
 
-function walletChoice({ id, name, type, balance }: WalletOption): Choice<string> {
-  const { icon, tone } = TYPES[type];
+function walletChoice(wallet: WalletOption): Choice<string> {
+  const { icon, tone } = TYPES[wallet.type];
   return {
-    value: id,
-    title: name,
-    detail: t('recordEntry.walletDetail', {
-      type: walletTypeText(type),
-      balance: balanceText(type, balance),
-    }),
+    value: wallet.id,
+    title: wallet.name,
+    detail: walletDetail(wallet),
     icon,
     tone,
   };

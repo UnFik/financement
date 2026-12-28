@@ -1,13 +1,12 @@
 import { useRouter } from 'expo-router';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/AppText';
-import { balanceText } from '@/components/balanceText';
 import { Button } from '@/components/Button';
 import { EmptyState } from '@/components/EmptyState';
 import { ListRow } from '@/components/ListRow';
 import { SaveFailed } from '@/components/SaveFailed';
+import { walletDetail } from '@/components/walletDetail';
 import { walletIcons } from '@/components/WalletPicker';
-import { walletTypeText } from '@/components/walletTypeText';
 import { useActivateWallet, useArchivedWallets } from '@/hooks/queries/useWallets';
 import { t } from '@/i18n';
 import { gap, margin } from '@/theme';
@@ -35,23 +34,16 @@ export function ArchivedWalletsScreen() {
             </AppText>
           ) : undefined
         }
-        renderItem={({ item: { id, name, type, balance } }) => (
+        renderItem={({ item }) => (
           <View>
-            <ListRow
-              title={name}
-              detail={t('recordEntry.walletDetail', {
-                type: walletTypeText(type),
-                balance: balanceText(type, balance),
-              })}
-              icon={walletIcons[type]}
-            />
+            <ListRow title={item.name} detail={walletDetail(item)} icon={walletIcons[item.type]} />
             <View style={styles.action}>
               <Button
-                label={t('wallets.activate', { name })}
+                label={t('wallets.activate', { name: item.name })}
                 variant="second"
-                isBusy={activation.isPending && activation.variables === id}
+                isBusy={activation.isPending && activation.variables === item.id}
                 isDisabled={activation.isPending}
-                onPress={() => activate(id)}
+                onPress={() => activate(item.id)}
               />
             </View>
           </View>

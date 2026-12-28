@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { balanceText } from '@/components/balanceText';
 import { Icon } from '@/components/Icon';
-import { walletTypeText } from '@/components/walletTypeText';
+import { typeUnlessInName } from '@/components/walletDetail';
 import type { Wallet } from '@/data/types';
 import { t } from '@/i18n';
 import { colors as schemes, gap, inset, margin, radius, useTheme } from '@/theme';
@@ -23,12 +23,13 @@ export function WalletCards({ wallets, onOpen, onAdd }: WalletCardsProps) {
   return (
     <View style={styles.cards}>
       {wallets.map(({ id, name, type, balance }) => {
-        const texts = [walletTypeText(type), name, balanceText(type, balance)] as const;
+        const typeText = typeUnlessInName({ name, type });
+        const shownBalance = balanceText(type, balance);
         return (
           <Cell key={id}>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={texts.join(', ')}
+              accessibilityLabel={[typeText, name, shownBalance].filter(Boolean).join(', ')}
               onPress={() => onOpen(id)}
               style={({ pressed }) => [
                 styles.card,
@@ -36,15 +37,17 @@ export function WalletCards({ wallets, onOpen, onAdd }: WalletCardsProps) {
                 pressed && styles.pressed,
               ]}
             >
-              <AppText variant="detailCaption" style={styles.onColor}>
-                {texts[0]}
-              </AppText>
-              <View>
+              {typeText && (
+                <AppText variant="detailCaption" style={styles.onColor}>
+                  {typeText}
+                </AppText>
+              )}
+              <View style={styles.name}>
                 <AppText variant="detailStrong" style={styles.onColor}>
-                  {texts[1]}
+                  {name}
                 </AppText>
                 <AppText variant="bodyLead" style={styles.onColor}>
-                  {texts[2]}
+                  {shownBalance}
                 </AppText>
               </View>
             </Pressable>
@@ -88,11 +91,11 @@ const styles = StyleSheet.create({
   card: {
     flexGrow: 1,
     minHeight: CARD_HEIGHT,
-    justifyContent: 'space-between',
     gap: gap.stack,
     borderRadius: radius.card,
     padding: inset.row,
   },
+  name: { marginTop: 'auto' },
   add: { borderWidth: 1.5, borderStyle: 'dashed' },
   onColor: { color: schemes.light.ink },
   pressed: { opacity: 0.8 },
