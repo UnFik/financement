@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/AppText';
+import { recordedBalance } from '@/components/balanceText';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { EmptyState } from '@/components/EmptyState';
@@ -20,14 +21,12 @@ import { WalletPage } from './WalletPage';
 
 const ORDINARY_TEXTS = {
   real: 'wallets.adjustReal',
-  recorded: 'wallets.adjustRecorded',
   up: 'wallets.adjustUp',
   down: 'wallets.adjustDown',
 } as const;
 
 const CARD_TEXTS = {
   real: 'wallets.adjustRealOwed',
-  recorded: 'wallets.adjustRecordedOwed',
   up: 'wallets.adjustUpOwed',
   down: 'wallets.adjustDownOwed',
 } as const;
@@ -67,7 +66,9 @@ function AdjustBalance({ wallet: { id: walletId, type, balance } }: { wallet: Wa
   const router = useRouter();
   const { newId } = useData();
   const [id] = useState(() => newId());
-  const [recorded] = useState(() => toShownBalance(type, balance));
+  const [first] = useState(balance);
+  const recorded = toShownBalance(type, first);
+  const recordedText = recordedBalance(type, first);
   const [real, setReal] = useState(recorded);
   const adjustment = useSaveAdjustment();
   const texts = isCreditCard(type) ? CARD_TEXTS : ORDINARY_TEXTS;
@@ -92,9 +93,9 @@ function AdjustBalance({ wallet: { id: walletId, type, balance } }: { wallet: Wa
       <Card>
         <View accessible style={styles.row}>
           <AppText variant="detailMuted" color="muted">
-            {t(texts.recorded)}
+            {recordedText.label}
           </AppText>
-          <AppText variant="detailValue">{formatMoney(recorded)}</AppText>
+          <AppText variant="detailValue">{recordedText.value}</AppText>
         </View>
         <Difference value={subtractMoney(real, recorded)} type={type} />
       </Card>

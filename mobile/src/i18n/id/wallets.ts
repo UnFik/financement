@@ -10,6 +10,7 @@ export const wallets = {
   adjustReal: 'Saldo sebenarnya',
   adjustRealOwed: 'Saldo terutang sebenarnya',
   adjustRecorded: 'Saldo tercatat',
+  adjustRecordedOverpaid: 'Lebih bayar tercatat',
   adjustRecordedOwed: 'Saldo terutang tercatat',
   adjustSame: 'Saldo tetap',
   adjustSave: 'Simpan penyesuaian',

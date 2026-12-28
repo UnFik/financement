@@ -1,4 +1,4 @@
-import { act, fireEvent, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, waitFor, within } from '@testing-library/react-native';
 import { renderRouter, screen, testRouter } from 'expo-router/testing-library';
 import { PageStack } from '@/components/PageStack';
 import { createRecordFixtures, type RecordFixtures } from '@/data/records/recordFixtures';
@@ -112,6 +112,14 @@ describe('Sesuaikan saldo', () => {
     await save();
     await expectList();
     expect(await fixtures.balanceOf('Kartu')).toEqual(rupiah(-550_000));
+  });
+
+  it('CAT-10, decision 99: an overpaid card shows the recorded amount without a minus', async () => {
+    await fixtures.addWallet('Kartu', -50_000, { type: 'credit_card' });
+    await open('Kartu');
+    const label = await screen.findByText('Lebih bayar tercatat');
+    expect(within(label.parent!).getByText('Rp\u00a050.000')).toBeOnTheScreen();
+    expect(screen.queryByText('Saldo terutang tercatat')).toBeNull();
   });
 
   it('CAT-2: a failed save keeps the amount', async () => {

@@ -164,6 +164,14 @@ describe('the detail of an adjustment', () => {
     expect(screen.getByLabelText('Saldo terutang tercatat, Rp\u00a0200.000')).toBeOnTheScreen();
     expect(screen.getByLabelText('Saldo terutang sebenarnya, Rp\u00a0250.000')).toBeOnTheScreen();
   });
+
+  it('CAT-10, decision 99: an overpaid card has the words for an overpayment', async () => {
+    await fixtures.addWallet('Kartu', -50_000, { type: 'credit_card' });
+    await adjust('Kartu', 20_000);
+    await open(/^Penyesuaian saldo/);
+    expect(await screen.findByLabelText('Lebih bayar tercatat, Rp\u00a050.000')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Saldo terutang sebenarnya, Rp\u00a020.000')).toBeOnTheScreen();
+  });
 });
 
 describe('the deletion of a record', () => {

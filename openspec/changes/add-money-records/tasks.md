@@ -165,4 +165,4 @@ The foundation tests the rules for currencies, decimals, the rupiah format and r
 - [x] 9.5 Select the wallet of the page in the entry form. Test: the three record types use this wallet, and a transfer has a different destination (PRD 2.1)
 - [x] 9.6 Show the year of a date of a different year. Test: the headings, the trash, the form, the question about the opening balance and the calculation show 2026 in 2027 (TGL-1)
 - [x] 9.7 Show "Belum ada transaksi bulan ini." when there are older records. Test: a new user still sees the first text (UMUM-3)
-- [ ] 9.8 Show "Lebih bayar tercatat" for an overpaid card. Test: "Sesuaikan saldo" and the detail show Rp 50.000 without a minus sign (CAT-10)
+- [x] 9.8 Show "Lebih bayar tercatat" for an overpaid card. Test: "Sesuaikan saldo" and the detail show Rp 50.000 without a minus sign (CAT-10)

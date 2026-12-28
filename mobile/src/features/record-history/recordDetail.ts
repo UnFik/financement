@@ -1,3 +1,4 @@
+import { recordedBalance } from '@/components/balanceText';
 import type { ReceiptValue } from '@/components/Receipt';
 import type { AdjustmentRecord, CategoryLabel, MoneyRecord, TransferRecord } from '@/data/types';
 import { partsOf } from '@/domain/localDate';
@@ -18,14 +19,12 @@ export type OwnRecord = Exclude<MoneyRecord, { kind: 'fee' }>;
 const ordinaryTexts = {
   up: 'wallets.adjustUp',
   down: 'wallets.adjustDown',
-  recorded: 'wallets.adjustRecorded',
   real: 'wallets.adjustReal',
 } as const;
 
 const creditCardTexts = {
   up: 'wallets.adjustDownOwed',
   down: 'wallets.adjustUpOwed',
-  recorded: 'wallets.adjustRecordedOwed',
   real: 'wallets.adjustRealOwed',
 } as const;
 
@@ -98,7 +97,7 @@ function transferDetail(
 }
 
 function adjustmentDetail(
-  { amount, wallet: { type }, recordedBalance, realBalance }: AdjustmentRecord,
+  { amount, wallet: { type }, recordedBalance: before, realBalance }: AdjustmentRecord,
   values: readonly ReceiptValue[],
 ): RecordDetail {
   const texts = isCreditCard(type) ? creditCardTexts : ordinaryTexts;
@@ -107,7 +106,7 @@ function adjustmentDetail(
     type: t(amount.amount > 0 ? texts.up : texts.down),
     values: [
       ...values,
-      { label: t(texts.recorded), value: formatMoney(toShownBalance(type, recordedBalance)) },
+      recordedBalance(type, before),
       { label: t(texts.real), value: formatMoney(toShownBalance(type, realBalance)) },
     ],
     note: t('recordHistory.notCounted'),
