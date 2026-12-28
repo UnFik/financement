@@ -2,7 +2,12 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { saveAdjustment } from '@/data/records/adjustment';
 import { listRecords, type FixedNames, type RecordFilter } from '@/data/records/recordList';
 import { changeRecord, getRecord, saveRecord } from '@/data/records/recordRepository';
-import { getPeriodTotals, getWalletTotals, hasRecords } from '@/data/records/recordTotals';
+import {
+  getOldestRecordDate,
+  getPeriodTotals,
+  getWalletTotals,
+  hasRecords,
+} from '@/data/records/recordTotals';
 import { deleteRecord, listDeletedRecords, restoreRecord } from '@/data/records/trash';
 import type { Period } from '@/domain/period';
 import { useData } from '@/hooks/DataProvider';
@@ -21,6 +26,8 @@ export function useRecords(filter: RecordFilter, fixedNames: FixedNames) {
 export const useRecord = (id: string) => useRead(['record', id], (data) => getRecord(data, id));
 
 export const useHasRecords = () => useRead(['hasRecords'], hasRecords);
+
+export const useOldestRecordDate = () => useRead(['oldestRecordDate'], getOldestRecordDate);
 
 export const usePeriodTotals = (period: Period) =>
   useRead(['periodTotals', period], (data) => getPeriodTotals(data, period));

@@ -1,9 +1,9 @@
 import { ChoiceSheet } from '@/components/ChoiceSheet';
 import { partsOf, type LocalDate } from '@/domain/localDate';
 import { periodOf } from '@/domain/period';
-import { useRecords } from '@/hooks/queries/useRecords';
+import { useOldestRecordDate } from '@/hooks/queries/useRecords';
 import { formatDate, t } from '@/i18n';
-import { fixedNames, monthsSince, START_DAY, type MonthFilter } from './recordFilter';
+import { monthsSince, START_DAY, type MonthFilter } from './recordFilter';
 
 interface MonthSheetProps {
   today: LocalDate;
@@ -19,12 +19,12 @@ function monthDetail(monthsAgo: number) {
 }
 
 export function MonthSheet({ today, selected, onSelect, onClose }: MonthSheetProps) {
-  const { data, error, isPlaceholderData } = useRecords({ period: null }, fixedNames());
+  const { data: oldestDate, error } = useOldestRecordDate();
   if (error) throw error;
-  if (!data || isPlaceholderData) return null;
+  if (oldestDate === undefined) return null;
 
   const current = periodOf(today, START_DAY).start;
-  const months = monthsSince(data.days.at(-1)?.date ?? today, today);
+  const months = monthsSince(oldestDate ?? today, today);
   return (
     <ChoiceSheet<MonthFilter>
       isOpen

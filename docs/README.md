@@ -25,5 +25,6 @@ The project status is in `PROJECT.md`, one folder higher. The method of work is 
 |---|---|
 | `architecture.md` | The folders, the layers, the data rules and the test method |
 | `android-test-build.md` | How to build an Android test app on a Windows laptop |
+| `audits` | The comparison of the code with the official documents, one file for each audit |
 | `../openspec/specs` | The behaviour that the app has now |
 | `../openspec/changes` | The behaviour that is in work |

@@ -1,6 +1,7 @@
 import type { DataContext } from '@/data/context';
 import { readWallet } from '@/data/wallets/walletRows';
 import { readMovement } from '@/data/wallets/walletTotals';
+import type { LocalDate } from '@/domain/localDate';
 import { money, type Money } from '@/domain/money';
 import type { Period } from '@/domain/period';
 
@@ -35,4 +36,11 @@ export async function getWalletTotals(
 
 export async function hasRecords({ database }: DataContext): Promise<boolean> {
   return (await database.first('SELECT 1 FROM records WHERE deleted_at IS NULL LIMIT 1')) !== null;
+}
+
+export async function getOldestRecordDate({ database }: DataContext): Promise<LocalDate | null> {
+  const row = await database.first<{ oldest: LocalDate | null }>(
+    'SELECT MIN(local_date) AS oldest FROM records WHERE deleted_at IS NULL',
+  );
+  return row?.oldest ?? null;
 }

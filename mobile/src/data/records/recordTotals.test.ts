@@ -8,7 +8,8 @@ import { personalBalance } from '@/domain/wallets/personalBalance';
 import { createTestData, type TestData } from '@/test/createTestData';
 import { listRecords } from './recordList';
 import { saveRecord } from './recordRepository';
-import { getPeriodTotals, getWalletTotals, hasRecords } from './recordTotals';
+import { getOldestRecordDate, getPeriodTotals, getWalletTotals, hasRecords } from './recordTotals';
+import { deleteRecord } from './trash';
 
 const today = parseLocalDate('2026-12-21');
 const december = periodOf(today, 1);
@@ -110,5 +111,15 @@ describe('recordTotals', () => {
     expect(await hasRecords(data)).toBe(false);
     await save('expense', 18_000, 'cash');
     expect(await hasRecords(data)).toBe(true);
+  });
+
+  it('PRD 2.1: the oldest date does not use a record in the trash', async () => {
+    expect(await getOldestRecordDate(data)).toBeNull();
+    await save('expense', 18_000, 'cash');
+    await save('expense', 5_000, 'cash', { date: december.start });
+    expect(await getOldestRecordDate(data)).toBe(december.start);
+    const { days } = await listRecords(data, {}, { fee: 'Biaya', adjustment: 'Penyesuaian' });
+    await deleteRecord(data, days.at(-1)?.records[0]?.record.id ?? '');
+    expect(await getOldestRecordDate(data)).toBe(today);
   });
 });
