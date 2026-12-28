@@ -1,5 +1,5 @@
 import { partsOf, type LocalDate } from '@/domain/localDate';
-import { formatDate, t } from '@/i18n';
+import { formatDay, t } from '@/i18n';
 import { ConfirmSheet } from './ConfirmSheet';
 
 export interface WalletOpening {
@@ -11,6 +11,7 @@ interface OpeningBalanceQuestionProps {
   isOpen: boolean;
   wallets: readonly WalletOpening[];
   date: LocalDate;
+  today: LocalDate;
   isBusy?: boolean;
   onMove: () => void;
   onChangeDate: () => void;
@@ -21,18 +22,19 @@ export function OpeningBalanceQuestion({
   isOpen,
   wallets,
   date,
+  today,
   isBusy,
   onMove,
   onChangeDate,
   onClose,
 }: OpeningBalanceQuestionProps) {
-  const day = dayOf(date);
+  const day = dayOf(date, today);
   return (
     <ConfirmSheet
       isOpen={isOpen}
       icon="calendar"
       question={t('recordEntry.openingTitle')}
-      effect={t('recordEntry.openingText', { wallets: openingsOf(wallets), date: day })}
+      effect={t('recordEntry.openingText', { wallets: openingsOf(wallets, today), date: day })}
       confirmLabel={t('recordEntry.openingMove', { date: day })}
       cancelLabel={t('recordEntry.openingChangeDate')}
       isBusy={isBusy}
@@ -43,16 +45,19 @@ export function OpeningBalanceQuestion({
   );
 }
 
-const dayOf = (date: LocalDate) => formatDate(partsOf(date), 'dayMonth');
+const dayOf = (date: LocalDate, today: LocalDate) =>
+  formatDay(partsOf(date), partsOf(today), 'dayMonth');
 
-function openingsOf(wallets: readonly WalletOpening[]): string {
+function openingsOf(wallets: readonly WalletOpening[], today: LocalDate): string {
   const days = new Map<LocalDate, string>();
   for (const { name, openingDate } of wallets) {
     const names = days.get(openingDate);
     days.set(openingDate, names ? join(names, name) : name);
   }
   return [...days]
-    .map(([date, names]) => t('recordEntry.openingWallet', { wallet: names, date: dayOf(date) }))
+    .map(([date, names]) =>
+      t('recordEntry.openingWallet', { wallet: names, date: dayOf(date, today) }),
+    )
     .reduce(join, '');
 }
 

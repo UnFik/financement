@@ -2,7 +2,7 @@ import type { ReactElement } from 'react';
 import { SectionList, StyleSheet, View } from 'react-native';
 import { partsOf, type LocalDate } from '@/domain/localDate';
 import { formatMoney, type Money } from '@/domain/money';
-import { formatDate, t } from '@/i18n';
+import { formatDay, t } from '@/i18n';
 import { contentWidth, gap, inset, margin } from '@/theme';
 import { AppText } from './AppText';
 import { RecordRow, type RecordRowProps, type RowRecord } from './RecordRow';
@@ -41,7 +41,9 @@ export function RecordDays<Row extends RowRecord>({
       renderSectionHeader={({ section: { date, total } }) => (
         <DayHeading
           title={
-            date === today ? t('recordHistory.today') : formatDate(partsOf(date), 'shortWeekday')
+            date === today
+              ? t('recordHistory.today')
+              : formatDay(partsOf(date), partsOf(today), 'shortWeekday')
           }
           total={total}
         />

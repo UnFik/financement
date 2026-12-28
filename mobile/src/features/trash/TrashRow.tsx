@@ -3,25 +3,26 @@ import { AppText } from '@/components/AppText';
 import { IconTile } from '@/components/IconTile';
 import { recordName, recordPicture } from '@/components/RecordRow';
 import type { DeletedRecord } from '@/data/records/trash';
-import { partsOf } from '@/domain/localDate';
+import { partsOf, type LocalDate } from '@/domain/localDate';
 import { formatMoney, negateMoney } from '@/domain/money';
-import { formatDate, t } from '@/i18n';
+import { formatDay, t } from '@/i18n';
 import { gap, inset, margin, radius, touchTarget, useTheme } from '@/theme';
 
 interface TrashRowProps {
   deleted: DeletedRecord;
+  today: LocalDate;
   isDisabled: boolean;
   onRestore: () => void;
 }
 
 const LARGE_TEXT = 1.3;
 
-export function TrashRow({ deleted, isDisabled, onRestore }: TrashRowProps) {
+export function TrashRow({ deleted, today, isDisabled, onRestore }: TrashRowProps) {
   const { colors } = useTheme();
   const { fontScale } = useWindowDimensions();
   const { icon, tone } = recordPicture(deleted.record);
   const name = recordName(deleted.record);
-  const detail = detailOf(deleted);
+  const detail = detailOf(deleted, today);
   const daysLeft = t('trash.daysLeft', { count: deleted.daysLeft });
   const isStacked = fontScale >= LARGE_TEXT;
   return (
@@ -59,7 +60,7 @@ export function TrashRow({ deleted, isDisabled, onRestore }: TrashRowProps) {
   );
 }
 
-function detailOf({ record, deletedDate }: DeletedRecord): string {
+function detailOf({ record, deletedDate }: DeletedRecord, today: LocalDate): string {
   const isExpense = record.kind === 'expense' || record.kind === 'split';
   const amount = formatMoney(
     isExpense ? negateMoney(record.amount) : record.amount,
@@ -69,7 +70,10 @@ function detailOf({ record, deletedDate }: DeletedRecord): string {
   if (record.kind === 'transfer' && record.fee) {
     return t('trash.withFee', { amount, fee: formatMoney(record.fee) });
   }
-  return t('trash.withDate', { amount, date: formatDate(partsOf(deletedDate), 'dayMonth') });
+  return t('trash.withDate', {
+    amount,
+    date: formatDay(partsOf(deletedDate), partsOf(today), 'dayMonth'),
+  });
 }
 
 const styles = StyleSheet.create({

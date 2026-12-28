@@ -38,7 +38,7 @@ function Balance({ wallet: { id, type } }: { wallet: Wallet }) {
   const hasAdjustment = days.some((day) =>
     day.records.some(({ record }) => record.kind === 'adjustment'),
   );
-  const { rows, partLeft } = balanceRows(type, calculation.data, hasAdjustment);
+  const { rows, partLeft } = balanceRows(type, calculation.data, hasAdjustment, today);
   const { current, amount } = balanceTexts({ type, balance: calculation.data.balance });
 
   return (

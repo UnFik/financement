@@ -1,9 +1,9 @@
 import type { WalletType } from '@/data/types';
 import type { WalletCalculation } from '@/data/wallets/walletTotals';
-import { partsOf } from '@/domain/localDate';
+import { partsOf, type LocalDate } from '@/domain/localDate';
 import { formatMoney, negateMoney, type Money } from '@/domain/money';
 import { isCreditCard, toShownBalance } from '@/domain/wallets/walletType';
-import { formatDate, t } from '@/i18n';
+import { formatDay, t } from '@/i18n';
 
 interface BalanceRow {
   readonly label: string;
@@ -19,9 +19,10 @@ export function balanceRows(
   type: WalletType,
   { openingBalance, openingDate, moneyIn, moneyOut, adjustments, balance }: WalletCalculation,
   hasAdjustment: boolean,
+  today: LocalDate,
 ): BalanceRows {
   const isCard = isCreditCard(type);
-  const date = formatDate(partsOf(openingDate), 'dayMonth');
+  const date = formatDay(partsOf(openingDate), partsOf(today), 'dayMonth');
   const opening = toShownBalance(type, openingBalance);
   const movements = isCard
     ? [

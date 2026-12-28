@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { partsOf, type LocalDate } from '@/domain/localDate';
-import { formatDate, t } from '@/i18n';
+import { formatDay, t } from '@/i18n';
 import { gap, radius, touchTarget, useTheme } from '@/theme';
 
 interface EntryDateProps {
@@ -13,7 +13,9 @@ interface EntryDateProps {
 export function EntryDate({ date, today, onPress }: EntryDateProps) {
   const { colors } = useTheme();
   const day =
-    date === today ? t('recordEntry.scopeToday') : formatDate(partsOf(date), 'shortWeekday');
+    date === today
+      ? t('recordEntry.scopeToday')
+      : formatDay(partsOf(date), partsOf(today), 'shortWeekday');
   const text = t('recordEntry.scope', { date: day });
   return (
     <Pressable

@@ -5,7 +5,7 @@ import type { Money } from '@/domain/money';
 import { InputError, type InputProblems } from '@/domain/records/inputError';
 import { isSameName } from '@/domain/records/names';
 import { isCreditCard, type WalletType } from '@/domain/wallets/walletType';
-import { formatDate, t } from '@/i18n';
+import { formatDate, formatDay, t } from '@/i18n';
 import { gap, margin, useTheme } from '@/theme';
 import { AppText } from './AppText';
 import { Chip } from './Chip';
@@ -121,7 +121,7 @@ export function WalletFields({
             tone="orange"
             value={formatDate(partsOf(openingDate), 'dayMonthYear')}
             placeholder={t('wallets.openingDate')}
-            error={dateError(problems.date, latestDate)}
+            error={dateError(problems.date, latestDate, today)}
             onPress={() => setOpenSheet('date')}
           />
         </Linked>
@@ -205,9 +205,11 @@ function nameError(
   }
 }
 
-function dateError(problem: InputProblems['date'], latestDate: LocalDate | null) {
+function dateError(problem: InputProblems['date'], latestDate: LocalDate | null, today: LocalDate) {
   if (latestDate) {
-    return t('wallets.dateAfterFirstRecord', { date: formatDate(partsOf(latestDate), 'dayMonth') });
+    return t('wallets.dateAfterFirstRecord', {
+      date: formatDay(partsOf(latestDate), partsOf(today), 'dayMonth'),
+    });
   }
   return problem && t('wallets.dateAfterToday');
 }

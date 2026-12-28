@@ -8,10 +8,17 @@ interface EntrySaveSheetsProps {
   saving: EntrySave;
   wallets: readonly { readonly id: string; readonly name: string }[];
   date: LocalDate;
+  today: LocalDate;
   onChangeDate: () => void;
 }
 
-export function EntrySaveSheets({ saving, wallets, date, onChangeDate }: EntrySaveSheetsProps) {
+export function EntrySaveSheets({
+  saving,
+  wallets,
+  date,
+  today,
+  onChangeDate,
+}: EntrySaveSheetsProps) {
   const { sheet, openings, isSaving, moveAndSave, saveAgain, closeSheet } = saving;
   return (
     <>
@@ -22,6 +29,7 @@ export function EntrySaveSheets({ saving, wallets, date, onChangeDate }: EntrySa
           openingDate,
         }))}
         date={date}
+        today={today}
         isBusy={isSaving}
         onMove={moveAndSave}
         onChangeDate={() => {

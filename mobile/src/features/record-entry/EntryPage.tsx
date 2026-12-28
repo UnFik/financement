@@ -237,6 +237,7 @@ export function EntryPage({
         saving={saving}
         wallets={wallets}
         date={date}
+        today={today}
         onChangeDate={() => open('date')}
       />
       <LeaveQuestion question={leaving} />

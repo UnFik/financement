@@ -42,6 +42,24 @@ describe('RecordDays', () => {
     ]);
   });
 
+  it('TGL-1, decision 97: only a day of a different year has the year', async () => {
+    const [newYear, december] = [parseLocalDate('2027-01-01'), parseLocalDate('2026-12-31')];
+    await render(
+      <RecordDays
+        days={[newYear, december].map((date) => ({
+          date,
+          total: null,
+          records: [row(date, date, 1_000)],
+        }))}
+        today={parseLocalDate('2027-01-02')}
+        onOpen={jest.fn()}
+      />,
+    );
+    expect(
+      screen.getAllByRole('header').map(({ props }) => props.accessibilityLabel as string),
+    ).toEqual(['Jum, 1 Jan', 'Kam, 31 Des 2026']);
+  });
+
   it('PRD 2.1: opens a record, and shows the detail that the page gives', async () => {
     const onOpen = jest.fn();
     await render(

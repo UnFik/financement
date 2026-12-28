@@ -17,15 +17,22 @@ interface FormProps {
   values?: Partial<WalletValues>;
   problems?: InputProblems;
   latestDate?: LocalDate;
+  currentDay?: LocalDate;
   typeLook?: 'chips' | 'choices' | 'change';
 }
 
-function Form({ values, problems, latestDate, typeLook = 'choices' }: FormProps) {
+function Form({
+  values,
+  problems,
+  latestDate,
+  currentDay = today,
+  typeLook = 'choices',
+}: FormProps) {
   const [form, setForm] = useState({ ...start, ...values });
   return (
     <WalletFields
       values={form}
-      today={today}
+      today={currentDay}
       otherNames={['BCA', 'Tunai']}
       error={problems ? new InputError(problems, latestDate) : null}
       typeLook={typeLook}
@@ -123,6 +130,20 @@ describe('WalletFields', () => {
       screen.getByText('Paling akhir 19 Des, tanggal catatan pertama dompet ini.'),
     ).toBeOnTheScreen();
     expect(button('Tanggal saldo, 21 Des 2026')).toBeOnTheScreen();
+  });
+
+  it('TGL-1, decision 97: the latest day has the year when it is a different year', async () => {
+    await render(
+      <Form
+        problems={{ date: 'after_first_record' }}
+        latestDate="2026-12-19"
+        currentDay="2027-01-02"
+        typeLook="change"
+      />,
+    );
+    expect(
+      screen.getByText('Paling akhir 19 Des 2026, tanggal catatan pertama dompet ini.'),
+    ).toBeOnTheScreen();
   });
 
   it('does not permit a change of an ordinary wallet to a credit card', async () => {

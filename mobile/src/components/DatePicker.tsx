@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { daysInMonth, localDate, partsOf, type LocalDate } from '@/domain/localDate';
 import { useAnnouncement } from '@/hooks/useAnnouncement';
-import { formatDate, t } from '@/i18n';
+import { formatDate, formatDay, t } from '@/i18n';
 import { dateNames } from '@/i18n/id';
 import { gap, inset, margin, touchTarget, useTheme } from '@/theme';
 import { AppText } from './AppText';
@@ -122,7 +122,9 @@ function Calendar({
       </View>
       <View style={styles.footer}>
         <Button
-          label={t('recordEntry.dateUse', { date: formatDate(partsOf(chosen), 'dayLongMonth') })}
+          label={t('recordEntry.dateUse', {
+            date: formatDay(partsOf(chosen), partsOf(today), 'dayLongMonth'),
+          })}
           onPress={() => onSelect(chosen)}
         />
       </View>

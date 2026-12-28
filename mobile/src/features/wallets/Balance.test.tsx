@@ -51,6 +51,13 @@ describe('Hitungan saldo', () => {
     await waitFor(() => expect(screen).toHavePathname('/records/coffee'));
   });
 
+  it('TGL-1, decision 97: the opening balance of a different year has the year', async () => {
+    await fixtures.addWallet('Tunai', 100_000, { openingDate: today });
+    context.setNow('2027-01-02T12:00:00+07:00');
+    await open('Tunai');
+    expect(await row('Saldo awal, 21 Des 2026, Rp\u00a0100.000')).toBeOnTheScreen();
+  });
+
   it('decision 75: shows an adjustment in its own row', async () => {
     await fixtures.addWallet('Tunai', 100_000, { openingDate: today });
     await saveRecord(context, fixtures.expense({ walletId: 'Tunai', amount: rupiah(25_500) }));

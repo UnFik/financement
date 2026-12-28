@@ -1,4 +1,4 @@
-import { formatDate, formatDateRange, type DateFormat } from './formatDate';
+import { formatDate, formatDateRange, formatDay, type DateFormat } from './formatDate';
 
 const monday = { year: 2026, month: 12, day: 21, weekday: 1 };
 const saturday = { year: 2026, month: 12, day: 19, weekday: 6 };
@@ -8,7 +8,9 @@ describe('formatDate', () => {
     ['dayMonth', '21 Des'],
     ['dayMonthYear', '21 Des 2026'],
     ['dayLongMonth', '21 Desember'],
+    ['dayLongMonthYear', '21 Desember 2026'],
     ['shortWeekday', 'Sen, 21 Des'],
+    ['shortWeekdayYear', 'Sen, 21 Des 2026'],
     ['weekday', 'Senin, 21 Desember'],
     ['weekdayYear', 'Senin, 21 Des 2026'],
     ['monthYear', 'Desember 2026'],
@@ -31,6 +33,17 @@ describe('formatDate', () => {
 
   it('gives an error for a month that does not exist', () => {
     expect(() => formatDate({ ...monday, month: 13 }, 'dayMonth')).toThrow(RangeError);
+  });
+});
+
+describe('formatDay', () => {
+  it.each([
+    ['dayMonth', '21 Des', '21 Des 2026'],
+    ['dayLongMonth', '21 Desember', '21 Desember 2026'],
+    ['shortWeekday', 'Sen, 21 Des', 'Sen, 21 Des 2026'],
+  ] as const)('decision 97: %s has a year only in a different year', (format, near, far) => {
+    expect(formatDay(monday, saturday, format)).toBe(near);
+    expect(formatDay(monday, { ...saturday, year: 2027 }, format)).toBe(far);
   });
 });
 

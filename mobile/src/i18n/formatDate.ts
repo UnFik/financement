@@ -27,6 +27,14 @@ export function formatDate({ year, month, day, weekday }: DateParts, format: Dat
   });
 }
 
+export function formatDay(
+  date: DateParts,
+  today: DateParts,
+  format: 'dayMonth' | 'dayLongMonth' | 'shortWeekday',
+) {
+  return formatDate(date, date.year === today.year ? format : `${format}Year`);
+}
+
 export function formatDateRange(
   start: DateParts,
   end: DateParts,

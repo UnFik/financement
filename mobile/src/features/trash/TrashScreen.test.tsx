@@ -48,6 +48,17 @@ const transfer = () =>
   });
 
 describe('Tempat sampah', () => {
+  it('TGL-1, decision 97: a deletion of a different year has the year', async () => {
+    setDay('2026-12-31');
+    await saveAndDelete(coffee({ id: 'parking', name: 'Parkir' }));
+    setDay('2027-01-01');
+    await saveAndDelete(coffee());
+    setDay('2027-01-02');
+    await open();
+    expect(await screen.findByLabelText(/^Kopi, .* · 1 Jan, /)).toBeVisible();
+    expect(screen.getByLabelText(/^Parkir, .* · 31 Des 2026, /)).toBeVisible();
+  });
+
   it('CAT-6: shows the newest deletion first with the days that are left', async () => {
     const date = parseLocalDate('2026-12-10');
     for (const [day, id, name] of [

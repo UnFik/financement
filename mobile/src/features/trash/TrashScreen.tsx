@@ -7,6 +7,7 @@ import { EmptyState } from '@/components/EmptyState';
 import { PageHeader } from '@/components/PageHeader';
 import { SaveFailed } from '@/components/SaveFailed';
 import { useDeletedRecords, useRestoreRecord } from '@/hooks/queries/useRecords';
+import { useToday } from '@/hooks/useToday';
 import { t } from '@/i18n';
 import { contentWidth, gap, inset, margin, useTheme } from '@/theme';
 import { TrashRow } from './TrashRow';
@@ -16,7 +17,7 @@ export function TrashScreen() {
   const router = useRouter();
   const { data: records, error } = useDeletedRecords();
   const { mutate, reset, isPending, variables, error: restoreError } = useRestoreRecord();
-
+  const today = useToday();
   if (error) throw error;
   const restore = (id: string) =>
     mutate(id, {
@@ -36,6 +37,7 @@ export function TrashScreen() {
           renderItem={({ item }) => (
             <TrashRow
               deleted={item}
+              today={today}
               isDisabled={isPending}
               onRestore={() => restore(item.record.id)}
             />

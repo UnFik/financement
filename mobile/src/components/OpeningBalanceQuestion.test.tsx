@@ -11,12 +11,15 @@ const wallet = (name: string, date: string): WalletOpening => ({
   openingDate: parseLocalDate(date),
 });
 
-const ask = (...wallets: WalletOpening[]) =>
+const ask = (...wallets: WalletOpening[]) => askOn('2026-12-21', wallets);
+
+const askOn = (today: string, wallets: WalletOpening[]) =>
   render(
     <OpeningBalanceQuestion
       isOpen
       wallets={wallets}
       date={parseLocalDate('2026-12-19')}
+      today={parseLocalDate(today)}
       onMove={onMove}
       onChangeDate={onChangeDate}
       onClose={onClose}
@@ -47,6 +50,18 @@ describe('OpeningBalanceQuestion', () => {
     expect(onMove).toHaveBeenCalledTimes(1);
     await fireEvent.press(screen.getByRole('button', { name: 'Ganti tanggal catatan' }));
     expect(onChangeDate).toHaveBeenCalledTimes(1);
+  });
+
+  it('TGL-1, decision 97: shows the year of a date of a different year', async () => {
+    await askOn('2027-01-02', [wallet('Rekening', '2026-12-21'), wallet('Tunai', '2027-01-01')]);
+    expect(
+      screen.getByText(
+        'Saldo awal Rekening dicatat 21 Des 2026 dan Tunai dicatat 1 Jan. Kalau dimajukan ke 19 Des 2026, saldo sekarang tetap sama.',
+      ),
+    ).toBeOnTheScreen();
+    expect(
+      screen.getByRole('button', { name: 'Majukan saldo awal ke 19 Des 2026' }),
+    ).toBeOnTheScreen();
   });
 
   it('asks about two wallets with the same date in one text', async () => {

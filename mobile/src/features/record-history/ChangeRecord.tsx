@@ -127,6 +127,7 @@ export function ChangeRecord({ id, start, wallets, categories, feeCategory }: Ch
         saving={saving}
         wallets={wallets}
         date={form.date}
+        today={today}
         onChangeDate={() => setPanel('date')}
       />
       <LeaveQuestion question={leaving} />
