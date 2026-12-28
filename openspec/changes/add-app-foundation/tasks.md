@@ -59,10 +59,10 @@ The numbers are the screens in the prototype and in the design file. Each part h
 
 ## 9. Phone tests (a person with a phone)
 
-- [ ] 9.1 Phone test: start the app in Expo Go on Android. The fonts, the temporary screen and the notice about sample data are correct
+- [ ] 9.1 Phone test: start the app in Expo Go on Android. The fonts, the introduction and the notice about sample data are correct
 - [ ] 9.2 Phone test: make a development build with SQLCipher. The notice does not show, and a copy of the database file is not readable without the key (AMAN-1)
 - [ ] 9.3 Phone test: start a production build. The splash screen changes to the first screen without a white flash in light and in dark
-- [ ] 9.4 Phone test: set the text size of the phone to 200%. All text on the temporary screen stays complete (AKSES-3)
+- [ ] 9.4 Phone test: set the text size of the phone to 200%. All text of the introduction stays complete (AKSES-3)
 
 ## 10. Development build (Mobile Developer: the app config, `eas.json` and `.easignore`)
 

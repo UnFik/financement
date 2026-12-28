@@ -76,7 +76,7 @@ The rule `import/no-restricted-paths` can check folders, but it needs one entry 
 
 ### 9. A development build on the build service of Expo
 
-Expo Go has no SQLCipher, and this laptop has no Android SDK. The owner permits the build service of Expo for test builds (owner decision 82). The decision covers the free plan and Android. It does not cover a payment, an Apple account or a store.
+Expo Go has no SQLCipher, and at the time of this decision this laptop had no Android SDK. Since 28 December 2026 this laptop makes the release variant for the phone test (owner decision 91, `docs/android-test-build.md`). The owner permits the build service of Expo for test builds (owner decision 82). The decision covers the free plan and Android. It does not cover a payment, an Apple account or a store.
 
 - The profile `development` makes a debug APK with `expo-dev-client`. A debug APK lets `adb` copy the database file from the phone. A release APK does not.
 - The Android package is `com.example.personalfinance`. It is temporary. The final name is a different app for Android, with its own empty data. Google Play does not accept `com.example`, so this name cannot go to the store by mistake.
