@@ -56,7 +56,7 @@ function ArchivedWallet({ name }: { name: string }) {
         text={t('wallets.adjustArchivedText')}
         action={{
           label: t('wallets.archivedOpen'),
-          onPress: () => router.push('/wallets/archived'),
+          onPress: () => router.navigate('/wallets/archived'),
         }}
       />
     </WalletPage>

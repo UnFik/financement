@@ -137,6 +137,19 @@ describe('effects', () => {
   });
 });
 
+describe('navigation', () => {
+  const push =
+    "import { router } from 'expo-router';\nexport const open = () => router.push('/trash');";
+
+  it.each(['src/features/trash/Button.tsx', 'src/hooks/useTrash.ts'])(
+    'UMUM-7: rejects router.push in %s and accepts router.navigate',
+    async (file) => {
+      expect(await brokenRules(untyped, [file, push])).toEqual(['no-restricted-syntax']);
+      expect(await brokenRules(untyped, [file, push.replace('push', 'navigate')])).toEqual([]);
+    },
+  );
+});
+
 describe('comments', () => {
   const component = 'src/components/Card.tsx';
 

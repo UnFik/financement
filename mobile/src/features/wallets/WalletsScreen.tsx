@@ -17,7 +17,7 @@ export function WalletsScreen() {
   }
   if (!active.data || !archived.data) return null;
   const wallets = active.data;
-  const add = () => router.push('/wallets/new');
+  const add = () => router.navigate('/wallets/new');
 
   return (
     <WalletPage title={t('wallets.title')}>
@@ -37,7 +37,7 @@ export function WalletsScreen() {
             icon="salary"
             tone="mint"
             hasArrow
-            onPress={() => router.push('/later/wealth')}
+            onPress={() => router.navigate('/later/wealth')}
           />
           <SectionHeading
             title={t('wallets.listTitle')}
@@ -45,7 +45,7 @@ export function WalletsScreen() {
           />
           <WalletCards
             wallets={wallets}
-            onOpen={(id) => router.push({ pathname: '/wallets/[id]', params: { id } })}
+            onOpen={(id) => router.navigate({ pathname: '/wallets/[id]', params: { id } })}
             onAdd={add}
           />
           <ListRow
@@ -53,7 +53,7 @@ export function WalletsScreen() {
             detail={t('wallets.sharedWalletsText')}
             icon="profile"
             hasArrow
-            onPress={() => router.push('/later/sharedWallets')}
+            onPress={() => router.navigate('/later/sharedWallets')}
           />
         </>
       )}
@@ -63,7 +63,7 @@ export function WalletsScreen() {
           detail={t('wallets.archivedCount', { count: archived.data.length })}
           icon="archive"
           hasArrow
-          onPress={() => router.push('/wallets/archived')}
+          onPress={() => router.navigate('/wallets/archived')}
         />
       )}
     </WalletPage>

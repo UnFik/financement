@@ -43,7 +43,7 @@ export function CategoriesScreen() {
   const isSearch = text !== '';
   const sections = isSearch ? resultsOf(lists, text) : groupsOf(lists);
   const clear = () => setSearch('');
-  const add = (name?: string) => router.push({ pathname: '/categories/new', params: { name } });
+  const add = (name?: string) => router.navigate({ pathname: '/categories/new', params: { name } });
 
   return (
     <CategoryFrame
@@ -71,7 +71,9 @@ export function CategoriesScreen() {
           <ListRow
             {...rowOf(item, isSearch ? listNameOf(item) : t('categories.active'))}
             hasArrow
-            onPress={() => router.push({ pathname: '/categories/[id]', params: { id: item.id } })}
+            onPress={() =>
+              router.navigate({ pathname: '/categories/[id]', params: { id: item.id } })
+            }
           />
         )}
         ListEmptyComponent={
@@ -95,7 +97,7 @@ export function CategoriesScreen() {
               detail={t('categories.count', { count: lists.archived.length })}
               icon="archive"
               hasArrow
-              onPress={() => router.push('/categories/archived')}
+              onPress={() => router.navigate('/categories/archived')}
             />
           )
         }

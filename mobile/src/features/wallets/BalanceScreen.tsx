@@ -47,7 +47,9 @@ function Balance({ wallet: { id, type } }: { wallet: Wallet }) {
         days={days}
         today={today}
         detailOf={categoryDetail}
-        onOpen={(recordId) => router.push({ pathname: '/records/[id]', params: { id: recordId } })}
+        onOpen={(recordId) =>
+          router.navigate({ pathname: '/records/[id]', params: { id: recordId } })
+        }
         header={
           <View style={styles.header}>
             <Card title={current}>

@@ -81,7 +81,7 @@ export function EntryPage({
     mutation: useSaveRecord(),
     onSaved: () => {
       router.dismissTo('/');
-      router.push({ pathname: '/records/[id]/saved', params: { id } });
+      router.navigate({ pathname: '/records/[id]/saved', params: { id } });
     },
     onProblems: (found) => change({ change: 'problems', problems: found }),
   });
@@ -121,8 +121,10 @@ export function EntryPage({
             setPanel(panelAtStart(next, wallets));
           }}
           onClose={() => router.back()}
-          onOpenCamera={() => router.push('/later/camera')}
-          onOpenFavorites={() => router.push({ pathname: '/favorites/[type]', params: { type } })}
+          onOpenCamera={() => router.navigate('/later/camera')}
+          onOpenFavorites={() =>
+            router.navigate({ pathname: '/favorites/[type]', params: { type } })
+          }
         />
         <ScrollView
           style={styles.entry}

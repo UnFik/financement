@@ -24,7 +24,7 @@ function EntryForm() {
   return (
     <>
       <Text>Formulir</Text>
-      <Button label="Dompet baru" onPress={() => router.push('/wallets/new?from=record')} />
+      <Button label="Dompet baru" onPress={() => router.navigate('/wallets/new?from=record')} />
     </>
   );
 }

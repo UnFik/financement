@@ -16,12 +16,12 @@ export function WelcomeScreen() {
         <>
           <Button
             label={t('onboarding.start')}
-            onPress={() => router.push('/onboarding/privacy')}
+            onPress={() => router.navigate('/onboarding/privacy')}
           />
           <Button
             label={t('onboarding.account')}
             variant="text"
-            onPress={() => router.push('/onboarding/later/account')}
+            onPress={() => router.navigate('/onboarding/later/account')}
           />
         </>
       }

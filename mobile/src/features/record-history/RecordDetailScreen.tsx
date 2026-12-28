@@ -72,7 +72,7 @@ export function RecordDetailScreen() {
                 <Button
                   label={t('recordHistory.adjustAgain')}
                   onPress={() =>
-                    router.push({
+                    router.navigate({
                       pathname: '/wallets/[id]/adjust',
                       params: { id: record.wallet.id },
                     })
@@ -81,7 +81,9 @@ export function RecordDetailScreen() {
               ) : (
                 <Button
                   label={t('recordHistory.change')}
-                  onPress={() => router.push({ pathname: '/records/[id]/edit', params: { id } })}
+                  onPress={() =>
+                    router.navigate({ pathname: '/records/[id]/edit', params: { id } })
+                  }
                 />
               )}
             </View>

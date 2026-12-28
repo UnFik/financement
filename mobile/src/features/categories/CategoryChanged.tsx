@@ -42,7 +42,9 @@ export function CategoryChanged({ category, activeCount, isNew, onShowAll }: Cat
         <ListRow
           {...rowOf(category, t('categories.active'))}
           hasArrow
-          onPress={() => router.push({ pathname: '/categories/[id]', params: { id: category.id } })}
+          onPress={() =>
+            router.navigate({ pathname: '/categories/[id]', params: { id: category.id } })
+          }
         />
       </View>
     </CategoryPage>

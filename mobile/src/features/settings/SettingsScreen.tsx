@@ -34,7 +34,7 @@ export function SettingsScreen() {
       icon={icon}
       tone={tone}
       hasArrow
-      onPress={() => router.push(`/later/${part}`)}
+      onPress={() => router.navigate(`/later/${part}`)}
     />
   );
 
@@ -51,7 +51,7 @@ export function SettingsScreen() {
             detail={t('settings.accountText')}
             icon="profile"
             hasArrow
-            onPress={() => router.push('/later/account')}
+            onPress={() => router.navigate('/later/account')}
           />
         </View>
         <TestNotice />
@@ -68,7 +68,7 @@ export function SettingsScreen() {
             }
             icon="category"
             hasArrow
-            onPress={() => router.push('/categories')}
+            onPress={() => router.navigate('/categories')}
           />
           {later('recurring', 'clock', 'orange')}
           {later('import', 'income', 'mint')}

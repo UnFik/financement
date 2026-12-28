@@ -23,11 +23,11 @@ export function WalletNotEmpty({ wallet, isOpen, onClose }: WalletNotEmptyProps)
   const canMove = balance.amount > 0;
   const adjust = () => {
     onClose();
-    router.push({ pathname: '/wallets/[id]/adjust', params: { id } });
+    router.navigate({ pathname: '/wallets/[id]/adjust', params: { id } });
   };
   const move = () => {
     onClose();
-    router.push({ pathname: '/records/new', params: { moveBalanceOf: id } });
+    router.navigate({ pathname: '/records/new', params: { moveBalanceOf: id } });
   };
 
   return (

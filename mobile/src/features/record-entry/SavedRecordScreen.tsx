@@ -44,7 +44,7 @@ export function SavedRecordScreen() {
               {...savedRecordView(entry)}
               open={{
                 hint: t('recordEntry.savedOpen'),
-                onPress: () => router.push({ pathname: '/records/[id]', params: { id } }),
+                onPress: () => router.navigate({ pathname: '/records/[id]', params: { id } }),
               }}
             />
             <View style={styles.footer}>

@@ -48,7 +48,7 @@ export function HomeScreen() {
     wallets.error ?? hasRecords.error ?? introduction.error ?? totals.error ?? records.error;
   if (error) throw error;
 
-  const openRecords = () => router.push('/records');
+  const openRecords = () => router.navigate('/records');
   const isReady = wallets.data && introduction.data && totals.data && records.data;
   const day = records.data?.days.find(({ date }) => date === today);
   const isEmpty = hasRecords.data === false;
@@ -62,7 +62,7 @@ export function HomeScreen() {
         action={{
           icon: 'profile',
           label: t('home.settings'),
-          onPress: () => router.push('/settings'),
+          onPress: () => router.navigate('/settings'),
         }}
       />
       <View style={styles.page}>
@@ -76,7 +76,7 @@ export function HomeScreen() {
                 <MonthSummary
                   balance={personalBalance(wallets.data)}
                   totals={isEmpty ? undefined : totals.data}
-                  onPress={() => router.push('/wallets')}
+                  onPress={() => router.navigate('/wallets')}
                 />
                 {isEmpty && (
                   <View style={[styles.wallets, { backgroundColor: colors.surface }]}>
@@ -93,7 +93,7 @@ export function HomeScreen() {
                 )}
                 {isEmpty && <NoRecords title={t('home.emptyTitle')} text={t('home.emptyText')} />}
                 {introduction.data.showsDataWarning && (
-                  <DataWarning onPress={() => router.push('/later/account')} />
+                  <DataWarning onPress={() => router.navigate('/later/account')} />
                 )}
                 <TestNotice />
                 {!isEmpty && (
@@ -129,9 +129,9 @@ export function HomeScreen() {
           reports: t('home.reports'),
         }}
         onSelect={(page) => {
-          if (page !== 'home') router.push(menuPages[page]);
+          if (page !== 'home') router.navigate(menuPages[page]);
         }}
-        onAdd={() => router.push('/records/new')}
+        onAdd={() => router.navigate('/records/new')}
       />
     </SafeAreaView>
   );

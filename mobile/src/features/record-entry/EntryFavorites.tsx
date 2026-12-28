@@ -51,7 +51,7 @@ export function EntryFavorites({
         onSelect(favorite.name);
         saveUse(favorite.id);
       }}
-      onAdd={() => router.push({ pathname: '/favorites/[type]', params: { type, add: '1' } })}
+      onAdd={() => router.navigate({ pathname: '/favorites/[type]', params: { type, add: '1' } })}
     />
   );
 }

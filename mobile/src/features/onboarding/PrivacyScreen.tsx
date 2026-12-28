@@ -15,11 +15,14 @@ export function PrivacyScreen() {
       picture={<PrivacyPicture />}
       footer={
         <>
-          <Button label={t('onboarding.next')} onPress={() => router.push('/onboarding/wallet')} />
+          <Button
+            label={t('onboarding.next')}
+            onPress={() => router.navigate('/onboarding/wallet')}
+          />
           <Button
             label={t('onboarding.aboutData')}
             variant="text"
-            onPress={() => router.push('/onboarding/later/dataInfo')}
+            onPress={() => router.navigate('/onboarding/later/dataInfo')}
           />
         </>
       }

@@ -48,7 +48,9 @@ function WalletDetail({ wallet }: { wallet: Wallet }) {
         days={records.data.days}
         today={today}
         detailOf={categoryDetail}
-        onOpen={(recordId) => router.push({ pathname: '/records/[id]', params: { id: recordId } })}
+        onOpen={(recordId) =>
+          router.navigate({ pathname: '/records/[id]', params: { id: recordId } })
+        }
         header={
           <View style={styles.header}>
             <WalletBalanceCard
@@ -58,12 +60,12 @@ function WalletDetail({ wallet }: { wallet: Wallet }) {
                   ? undefined
                   : t('wallets.shareOf', { share: shareText(share, balance) })
               }
-              onPress={() => router.push({ pathname: '/wallets/[id]/balance', params })}
+              onPress={() => router.navigate({ pathname: '/wallets/[id]/balance', params })}
             />
             {!isArchived && (
               <WalletActions
-                onAdjust={() => router.push({ pathname: '/wallets/[id]/adjust', params })}
-                onChange={() => router.push({ pathname: '/wallets/[id]/edit', params })}
+                onAdjust={() => router.navigate({ pathname: '/wallets/[id]/adjust', params })}
+                onChange={() => router.navigate({ pathname: '/wallets/[id]/edit', params })}
               />
             )}
             <WalletMonth today={today} {...totals.data} />
@@ -77,11 +79,11 @@ function WalletDetail({ wallet }: { wallet: Wallet }) {
               isArchived
                 ? {
                     label: t('wallets.archivedOpen'),
-                    onPress: () => router.push('/wallets/archived'),
+                    onPress: () => router.navigate('/wallets/archived'),
                   }
                 : {
                     label: t('recordHistory.addRecord'),
-                    onPress: () => router.push('/records/new'),
+                    onPress: () => router.navigate('/records/new'),
                   }
             }
           />

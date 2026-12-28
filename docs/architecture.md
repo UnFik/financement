@@ -77,6 +77,7 @@ All source code is in `mobile/src`.
 - For a text that changes on the page, use `useAnnouncement` in `hooks`. Android reads a live region and iPhone does not, thus the hook makes an announcement on iPhone only.
 - A panel with `Modal` uses `usePanelTurn` in `hooks`. On iPhone a new panel cannot open while the panel before it closes, thus the new panel waits for `onDismiss`, or for one second when the event does not come. In Jest, `src/test/modal.ts` sends this event.
 - `app/_layout.tsx` selects the first page. The routes in `app/(main)` open only when the introduction is complete, and the routes in `app/onboarding` open only before that. Do not go from one group to the other in a screen: write the data, and the layout changes the page. The name `(main)` is not in the address.
+- Open a page with `router.navigate`, not with `router.push`. Then two fast taps open the page one time (UMUM-7). The lint rejects `router.push`.
 - Each layout has the error page for its routes. Do not show the text of an error.
 - The React Compiler is on. Do not add `useMemo`, `useCallback` or `memo`, unless a measurement shows that they are necessary.
 

@@ -20,6 +20,6 @@ export function useWalletAddition(
   }
   return (side: WalletSide) => {
     setAddition({ side, knownIds: wallets.map(({ id }) => id) });
-    router.push({ pathname: '/wallets/new', params: { from: 'record' } });
+    router.navigate({ pathname: '/wallets/new', params: { from: 'record' } });
   };
 }

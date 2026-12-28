@@ -48,7 +48,7 @@ export function RecordsScreen() {
         action={{
           icon: 'trash',
           label: t('recordHistory.trash'),
-          onPress: () => router.push('/trash'),
+          onPress: () => router.navigate('/trash'),
         }}
       />
       <KeyboardAvoidingView behavior="padding" style={styles.page}>
@@ -87,7 +87,7 @@ export function RecordsScreen() {
                   text={t('recordHistory.emptyText')}
                   action={{
                     label: t('recordHistory.addRecord'),
-                    onPress: () => router.push('/records/new'),
+                    onPress: () => router.navigate('/records/new'),
                   }}
                 />
               )
@@ -99,7 +99,7 @@ export function RecordsScreen() {
                 </View>
               ) : undefined
             }
-            onOpen={(id) => router.push({ pathname: '/records/[id]', params: { id } })}
+            onOpen={(id) => router.navigate({ pathname: '/records/[id]', params: { id } })}
           />
         )}
       </KeyboardAvoidingView>
