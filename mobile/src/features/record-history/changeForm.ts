@@ -1,6 +1,5 @@
 import type { MoneyRecord } from '@/data/types';
-import { startEntryForm, type EntryForm, type EntryFormAction } from '@/domain/records/entryForm';
-import type { InputProblems } from '@/domain/records/inputError';
+import { startEntryForm, type EntryForm } from '@/domain/records/entryForm';
 import type { EntryType } from '@/domain/records/recordType';
 
 export type ChangeableRecord = Extract<MoneyRecord, { kind: EntryType | 'split' }>;
@@ -27,12 +26,4 @@ export function formOf(record: ChangeableRecord): EntryForm {
         parts: record.parts.map((part) => ({ categoryId: part.category.id, amount: part.amount })),
       };
   }
-}
-
-export function problemsAfter(
-  problems: InputProblems,
-  change: EntryFormAction['change'],
-): InputProblems {
-  const clearsParts = change === 'amount' || change === 'category';
-  return { ...problems, [change]: undefined, ...(clearsParts && { parts: undefined }) };
 }

@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { useRef, useState } from 'react';
+import { useReducer, useRef, useState } from 'react';
 import { Keyboard, StyleSheet, View } from 'react-native';
 import { activatedParams } from '@/components/ActivatedWallets';
 import { Button } from '@/components/Button';
@@ -11,12 +11,8 @@ import { Notice } from '@/components/Notice';
 import { WalletAmount } from '@/components/WalletAmount';
 import type { WalletOption } from '@/components/WalletPicker';
 import { amountProblem } from '@/domain/records/entryAmount';
-import {
-  changeEntryForm,
-  type EntryForm,
-  type EntryFormAction,
-  type WalletSide,
-} from '@/domain/records/entryForm';
+import type { EntryForm, WalletSide } from '@/domain/records/entryForm';
+import { changeEntry } from '@/domain/records/entryState';
 import type { InputProblems } from '@/domain/records/inputError';
 import { useChangeRecord } from '@/hooks/queries/useRecords';
 import { useEntrySave } from '@/hooks/useEntrySave';
@@ -25,7 +21,6 @@ import { useWalletAddition } from '@/hooks/useWalletAddition';
 import { t } from '@/i18n';
 import { margin } from '@/theme';
 import { ChangeFields } from './ChangeFields';
-import { problemsAfter } from './changeForm';
 import { ChangePage, type PageScroll } from './ChangePage';
 
 interface ChangeRecordProps {
@@ -40,17 +35,12 @@ export function ChangeRecord({ id, start, wallets, categories, feeCategory }: Ch
   const router = useRouter();
   const today = useToday();
   const scroll = useRef<PageScroll>(null);
-  const [form, setForm] = useState(start);
-  const [problems, setProblems] = useState<InputProblems>({});
+  const [{ form, problems }, change] = useReducer(changeEntry, { form: start, problems: {} });
   const [panel, setPanel] = useState<EntryPanel | null>(null);
   const errors = errorTextsOf(problems, form.type);
 
-  const change = (action: EntryFormAction) => {
-    setForm((current) => changeEntryForm(current, action));
-    setProblems((current) => problemsAfter(current, action.change));
-  };
   const showProblems = (found: InputProblems) => {
-    setProblems(found);
+    change({ change: 'problems', problems: found });
     if (found.amount) scroll.current?.scrollTo({ y: 0, animated: false });
   };
   const saving = useEntrySave({

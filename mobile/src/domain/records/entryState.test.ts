@@ -47,6 +47,20 @@ describe('problems of the form', () => {
     expect(correct.form.parts).toEqual(parts);
   });
 
+  it('removes the problems of the wallets when one of them changes', () => {
+    const problems = { destinationWallet: 'same_wallet', amount: 'not_positive' } as const;
+    const refused = after({ change: 'problems', problems });
+    for (const action of [
+      { change: 'wallet', walletId: 'card' },
+      { change: 'destination', walletId: 'card' },
+      { change: 'swap' },
+    ] as const) {
+      const { problems: left } = changeEntry(refused, action);
+      expect(left.destinationWallet).toBeUndefined();
+      expect(left.amount).toBe('not_positive');
+    }
+  });
+
   it('removes the problem of the category when the type changes', () => {
     const problems = { category: 'missing', name: 'empty' } as const;
     const { problems: left } = after(

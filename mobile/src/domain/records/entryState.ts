@@ -1,13 +1,13 @@
-import { amountProblem, partsProblem } from '@/domain/records/entryAmount';
+import { amountProblem, partsProblem } from './entryAmount';
 import {
   changeEntryForm,
   startEntryForm,
   type EntryForm,
   type EntryFormAction,
   type EntryFormStart,
-} from '@/domain/records/entryForm';
-import type { InputProblems } from '@/domain/records/inputError';
-import { nameProblem } from '@/domain/records/names';
+} from './entryForm';
+import type { InputProblems } from './inputError';
+import { nameProblem } from './names';
 
 export interface EntryState {
   readonly form: EntryForm;
