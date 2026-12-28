@@ -3,6 +3,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { AppText } from '@/components/AppText';
 import { Icon } from '@/components/Icon';
 import type { EntryType } from '@/domain/records/recordType';
+import { usePanelTurn } from '@/hooks/usePanelTurn';
 import { t } from '@/i18n';
 import { colors as schemes, elevation, gap, inset, radius, touchTarget, useTheme } from '@/theme';
 import { entryTypeLooks, entryTypes } from './entryTypes';
@@ -19,9 +20,10 @@ const MENU_WIDTH = 280;
 
 export function TypeMenu({ isOpen, top, type: current, onSelect, onClose }: TypeMenuProps) {
   const { colors } = useTheme();
+  const turn = usePanelTurn(isOpen);
   return (
     <Modal
-      visible={isOpen}
+      {...turn}
       transparent
       statusBarTranslucent
       navigationBarTranslucent

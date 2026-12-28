@@ -75,6 +75,7 @@ All source code is in `mobile/src`.
 - Do not give a fixed height to a box that contains text. The text must stay complete at 200% (AKSES-3).
 - Use `FlatList` or `SectionList` for a list of records.
 - For a text that changes on the page, use `useAnnouncement` in `hooks`. Android reads a live region and iPhone does not, thus the hook makes an announcement on iPhone only.
+- A panel with `Modal` uses `usePanelTurn` in `hooks`. On iPhone a new panel cannot open while the panel before it closes, thus the new panel waits for `onDismiss`, or for one second when the event does not come. In Jest, `src/test/modal.ts` sends this event.
 - `app/_layout.tsx` selects the first page. The routes in `app/(main)` open only when the introduction is complete, and the routes in `app/onboarding` open only before that. Do not go from one group to the other in a screen: write the data, and the layout changes the page. The name `(main)` is not in the address.
 - Each layout has the error page for its routes. Do not show the text of an error.
 - The React Compiler is on. Do not add `useMemo`, `useCallback` or `memo`, unless a measurement shows that they are necessary.

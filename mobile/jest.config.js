@@ -6,6 +6,7 @@ const [babelJest, options] = preset.transform[scripts];
 module.exports = {
   preset: 'jest-expo',
   maxWorkers: '50%',
+  setupFiles: ['<rootDir>/src/test/modal.ts'],
   testTimeout: 20_000,
   transform: {
     [scripts]: [

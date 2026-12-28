@@ -3,6 +3,7 @@ import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { formatMoney, negateMoney, subtractMoney, zeroMoney, type Money } from '@/domain/money';
 import { useAnnouncement } from '@/hooks/useAnnouncement';
+import { usePanelTurn } from '@/hooks/usePanelTurn';
 import { t } from '@/i18n';
 import { gap, inset, margin, radius, touchTarget, useTheme, type ColorName } from '@/theme';
 import { AmountEntry } from './AmountSheet';
@@ -42,9 +43,10 @@ const FEWEST_PARTS = 2;
 const PART_COLORS = ['rose', 'gold', 'iris', 'mint'] as const satisfies readonly ColorName[];
 
 export function SplitEditor({ isOpen, ...editor }: SplitEditorProps) {
+  const turn = usePanelTurn(isOpen);
   return (
     <Modal
-      visible={isOpen}
+      {...turn}
       statusBarTranslucent
       navigationBarTranslucent
       animationType="fade"

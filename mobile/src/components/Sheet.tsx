@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { usePanelTurn } from '@/hooks/usePanelTurn';
 import { colors as schemes, elevation, gap, inset, radius, useTheme } from '@/theme';
 
 interface SheetProps {
@@ -13,16 +14,17 @@ interface SheetProps {
 
 export function Sheet({ isOpen, onRequestClose, outside, contentKey, children }: SheetProps) {
   const { colors } = useTheme();
+  const turn = usePanelTurn(isOpen);
   return (
     <Modal
-      visible={isOpen}
+      {...turn}
       transparent
       statusBarTranslucent
       navigationBarTranslucent
       animationType="fade"
       onRequestClose={onRequestClose}
     >
-      <View style={styles.page}>
+      <KeyboardAvoidingView behavior="padding" style={styles.page}>
         <View style={[StyleSheet.absoluteFill, styles.scrim]} />
         {outside && (
           <Pressable
@@ -34,12 +36,16 @@ export function Sheet({ isOpen, onRequestClose, outside, contentKey, children }:
         )}
         <View style={[styles.sheet, { backgroundColor: colors.surface }]}>
           <View style={[styles.handle, { backgroundColor: colors.key }]} />
-          <ScrollView key={contentKey} contentContainerStyle={styles.content}>
+          <ScrollView
+            key={contentKey}
+            contentContainerStyle={styles.content}
+            keyboardShouldPersistTaps="handled"
+          >
             {children}
             <SafeAreaView edges={['bottom']} />
           </ScrollView>
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }
