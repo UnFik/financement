@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| Status | **Disetujui owner** pada 23 Desember 2026 (draf 3), dengan rincian tambahan disetujui 24 Desember 2026. Enkripsi end-to-end ditambahkan 27 Desember 2026 (keputusan 77 sampai 81, dan 83). Yang masih menunggu: P-1 sampai P-3, dan AMAN-9 |
+| Status | **Disetujui owner** pada 23 Desember 2026 (draf 3), dengan rincian tambahan disetujui 24 Desember 2026. Enkripsi end-to-end ditambahkan 27 Desember 2026 (keputusan 77 sampai 81, dan 83). Diselaraskan dengan keputusan 102 sampai 139 pada 29 Desember 2026. Yang masih menunggu: AMAN-9 dan penerbit versi iPhone |
 | Tanggal | 21 Desember 2026 |
 | Penyusun | System Analysist, jawaban owner di draf 3 dimasukkan Tech Lead Manager |
-| Nama produk | Belum ditentukan |
+| Nama produk | Financement |
 | Teknologi | Disetujui owner pada 24 Desember 2026. Rinciannya di `USULAN-TEKNOLOGI.md` dan sengaja tidak dibahas di sini |
 
 **Cara membaca label**
@@ -31,7 +31,7 @@ Semua angka uang di dokumen ini adalah contoh karangan.
 - Perangkat: "Android dan iPhone saja". Aplikasi web tidak masuk versi pertama. **[Owner]**
 - Data: "offline first tapi ada fitur sync ke server". Artinya, aplikasi tetap berfungsi tanpa internet dan bisa menyamakan data lewat server. **[Owner]**
 - Catatan yang disinkronkan memakai enkripsi end-to-end sejak tahap 2: dikunci di HP pengguna, dan server tidak bisa membacanya. Rinciannya di SINK-14 sampai SINK-21. **[Owner]**
-- Aplikasi bisa dipakai tanpa akun. Akun diperlukan hanya untuk sinkronisasi, cadangan, dompet bersama **[Asumsi]**, dan foto struk lewat server aplikasi **[Owner]**.
+- Aplikasi bisa dipakai tanpa akun. Akun diperlukan hanya untuk sinkronisasi, cadangan, dompet bersama, dan foto struk lewat server aplikasi. **[Owner]**
 - Dari hasil riset, empat fitur masuk versi pertama: transaksi berulang, awal bulan ikut gajian, transaksi favorit, dan bagi ke beberapa kategori (bagian 7). **[Owner]**
 - Foto struk dibaca AI lewat jalur yang dipilih pengguna di Preferensi: server aplikasi, yang memerlukan akun, atau kunci API miliknya sendiri. Rinciannya di 2.11. **[Owner]**
 - Versi pertama untuk Indonesia, dengan Bahasa Indonesia dan rupiah. Pilihan bahasa lain (i18n) menyusul. **[Owner]**
@@ -48,7 +48,7 @@ Ini dugaan awal, belum diuji lewat wawancara pengguna. **[Asumsi]**
 4. Utang dan tabungan dicatat terpisah, sehingga kemajuan keuangan tidak terlihat.
 5. Keluarga sulit melihat belanja bersama tanpa ikut membuka keuangan pribadi masing-masing.
 
-### 1.3 Pengguna sasaran [Asumsi]
+### 1.3 Pengguna sasaran
 
 - **Utama:** orang dewasa di Indonesia yang mengatur uangnya sendiri, punya lebih dari satu tempat menyimpan uang, dan tidak paham istilah akuntansi.
 - **Kedua:** orang yang sedang melunasi cicilan atau menabung untuk tujuan tertentu.
@@ -130,7 +130,7 @@ Rincian teknis: untuk dompet, kategori, dan favorit, nama dianggap sama bila han
 | CAT-8 | Menekan tombol simpan dua kali dengan cepat hanya membuat satu transaksi. |
 | CAT-9 | Tanpa internet, pengguna tetap bisa mencatat, mengubah, dan menghapus. Bila sinkronisasi aktif, catatan tidak hilang dan tidak ganda saat tersambung lagi. |
 | CAT-10 | Belanja dengan kartu kredit dihitung sebagai pengeluaran sekali, saat belanja. Membayar tagihan kartunya dicatat sebagai transfer, bukan pengeluaran kedua. |
-| CAT-11 | Nama transaksi wajib diisi dengan teks bebas. Nama kosong atau hanya spasi ditolak dengan aturan pesan CAT-2. **[Owner]** Berlaku untuk pengeluaran, pemasukan, dan transfer yang dicatat manual. **[Asumsi]** |
+| CAT-11 | Nama transaksi wajib diisi dengan teks bebas. Nama kosong atau hanya spasi ditolak dengan aturan pesan CAT-2. **[Owner]** Berlaku untuk pengeluaran, pemasukan, dan transfer yang dicatat manual. **[Owner]** |
 | CAT-12 | Mengetuk judul di atas layar catat membuka pilihan Pengeluaran, Pemasukan, dan Transfer, masing-masing dengan ikon. Ikon ganti ada di kanan judul. **[Owner]** Mengganti jenis tidak menghapus nominal, nama, dan tanggal. **[Usulan]** |
 | CAT-13 | Pengeluaran dan pemasukan tidak bisa disimpan tanpa kategori. Pesannya mengikuti CAT-2. **[Usulan]** Kategori bawaan pengeluaran: Makan & Minum, Belanja Harian, Transportasi, Hiburan, Rumah, Kesehatan, Pendidikan, Biaya admin, dan Lainnya. Kategori bawaan pemasukan: Gaji, Bonus, Hadiah, dan Lainnya. Pengguna bisa menambah dan mengganti nama. **[Owner]** Setelah kategori diganti nama, catatan lama ikut memakai nama baru. **[Owner]** |
 
@@ -156,10 +156,10 @@ Rincian teknis: untuk dompet, kategori, dan favorit, nama dianggap sama bila han
 | ANG-5 | Transfer antardompet tidak mengurangi anggaran. |
 | ANG-6 | Memindahkan transaksi ke bulan atau kategori lain memperbarui kedua anggaran terkait. |
 | ANG-7 | Mengubah batas bulan ini tidak mengubah batas bulan yang sudah lewat. |
-| ANG-8 | Pengembalian dana untuk suatu pengeluaran mengurangi angka terpakai di kategori yang sama, dan tidak dihitung sebagai pendapatan. |
+| ANG-8 | Pengembalian dana untuk suatu pengeluaran mengurangi angka terpakai di kategori yang sama, dan tidak dihitung sebagai pendapatan. Dicatat dari detail pengeluaran lewat "Catat pengembalian dana", dengan jumlah dan tanggal. Jumlah semua pengembalian tidak melebihi belanja aslinya. **[Owner]** |
 | ANG-9 | Menambah batas untuk pos yang sudah punya batas di periode yang sama membuka "Ubah batas" beserta pemakaiannya. Tidak pernah ada dua batas untuk satu pos dalam satu periode. **[Owner]** |
-| ANG-10 | Bila satu kategori melebihi batas, tombol di halaman Anggaran bisa memindahkan batas dari kategori lain untuk periode ini saja. Ada konfirmasi, kategori sumbernya bisa diganti, dan saldo dompet serta transaksi tidak berubah. Contoh: Makan & Minum lebih Rp180.000, jadi batasnya naik dari Rp2.500.000 menjadi Rp2.680.000 dan batas Hiburan turun dari Rp1.000.000 menjadi Rp820.000. **[Owner]** Kategori sumber hanya bisa dipilih bila sisanya cukup, dan "Salin dari bulan lalu" memakai batas sebelum dipindah. **[Asumsi]** |
-| ANG-11 | Bila pemakaian melewati 80% hanya karena batasnya dipindahkan atau diturunkan pengguna, peringatan 80% tidak dikirim. Kategorinya tetap tampil di "Perlu ditindak", dan peringatan 100% tetap berlaku. Contoh: batas Transportasi turun dari Rp1.200.000 menjadi Rp1.020.000, jadi pemakaiannya naik dari 72% menjadi 84%. **[Owner]** Transaksi berikutnya di kategori itu juga tidak memunculkan peringatan 80% lagi di periode yang sama. **[Asumsi]** |
+| ANG-10 | Bila satu kategori melebihi batas, tombol di halaman Anggaran bisa memindahkan batas dari kategori lain untuk periode ini saja. Ada konfirmasi, kategori sumbernya bisa diganti, dan saldo dompet serta transaksi tidak berubah. Contoh: Makan & Minum lebih Rp180.000, jadi batasnya naik dari Rp2.500.000 menjadi Rp2.680.000 dan batas Hiburan turun dari Rp1.000.000 menjadi Rp820.000. **[Owner]** Kategori sumber hanya bisa dipilih bila sisanya cukup, dan "Salin dari bulan lalu" memakai batas sebelum dipindah. **[Owner]** |
+| ANG-11 | Bila pemakaian melewati 80% hanya karena batasnya dipindahkan atau diturunkan pengguna, peringatan 80% tidak dikirim. Kategorinya tetap tampil di "Perlu ditindak", dan peringatan 100% tetap berlaku. Contoh: batas Transportasi turun dari Rp1.200.000 menjadi Rp1.020.000, jadi pemakaiannya naik dari 72% menjadi 84%. **[Owner]** Transaksi berikutnya di kategori itu juga tidak memunculkan peringatan 80% lagi di periode yang sama. **[Owner]** |
 
 Aturan awal: sisa anggaran **tidak** otomatis pindah ke bulan berikutnya. **[Usulan]**
 
@@ -198,9 +198,9 @@ Tagihan adalah pos anggaran yang punya jadwal. Membuat tagihan sekaligus membuat
 | TAG-16 | Menghentikan tagihan tidak menghapus pos dan riwayatnya. Tagihan itu tidak lagi menambah batas di periode berikutnya. **[Owner]** |
 | TAG-17 | Pembayaran tagihan dihitung di pos pada periode jatuh temponya, bukan periode saat dibayar. Contoh: dengan awal tanggal 25, cicilan jatuh tempo 31 Desember yang dibayar 21 Desember masuk periode 25 Desember sampai 24 Januari. Laporan dan saldo dompet tetap mengikuti tanggal dibayar (R-2.1), jadi angka pos dan laporan bisa berbeda. **[Owner]** |
 | TAG-18 | Untuk tagihan yang nominalnya berubah, batas pos memakai nominal terakhir dengan tanda "Perkiraan". Contoh: Listrik bulan lalu Rp485.000 membuat batas sementara Rp485.000. Batas disesuaikan saat nominal bulan ini diisi. Tagihan baru yang belum punya nominal terakhir menyediakan kolom perkiraan yang boleh dilewati. Bila diisi, angkanya menjadi batas pos dengan tanda "Perkiraan". Bila dilewati, pos dibuat tanpa batas sampai nominal pertama diisi. **[Owner]** |
-| TAG-19 | Baris Jadwal di Tambah tagihan membuka pilihan Sekali, Bulanan, dan Tahunan. **[Owner]** Tagihan tahunan tanggal 29 Februari jatuh pada 28 Februari di tahun biasa, sejalan dengan TAG-1. **[Asumsi]** |
-| TAG-20 | Pos baru dari tagihan sekali bayar diarsipkan otomatis setelah periodenya lewat dan tagihannya lunas. Pos itu tidak muncul lagi di anggaran dan pilihan kategori, tetapi riwayat dan laporan tetap menampilkan namanya (CAT-7), dan pengguna bisa mengaktifkannya lagi di Kategori. Pos yang diaktifkan lagi menjadi kategori biasa dan tidak diarsipkan otomatis lagi. Contoh: pos Servis motor. **[Owner]** Pos lama yang dipilih pengguna, atau pos yang sudah dipakai untuk catatan lain, tidak ikut diarsipkan. **[Asumsi]** |
-| TAG-21 | Setiap tagihan, termasuk sekali bayar, punya satu pengingat dengan lima pilihan: tanpa pengingat, hari jatuh tempo, 1 hari, 3 hari, atau 7 hari sebelumnya. Bawaannya 3 hari. **[Owner]** Untuk tagihan sekali bayar, pilihan yang waktunya sudah lewat tidak bisa dipilih, dan bawaannya menjadi pilihan terdekat yang masih bisa dikirim. Contoh: jatuh tempo 2 hari lagi memakai 1 hari sebelumnya. **[Asumsi]** |
+| TAG-19 | Baris Jadwal di Tambah tagihan membuka pilihan Sekali, Bulanan, dan Tahunan. **[Owner]** Tagihan tahunan tanggal 29 Februari jatuh pada 28 Februari di tahun biasa, sejalan dengan TAG-1. **[Owner]** |
+| TAG-20 | Pos baru dari tagihan sekali bayar diarsipkan otomatis setelah periodenya lewat dan tagihannya lunas. Pos itu tidak muncul lagi di anggaran dan pilihan kategori, tetapi riwayat dan laporan tetap menampilkan namanya (CAT-7), dan pengguna bisa mengaktifkannya lagi di Kategori. Pos yang diaktifkan lagi menjadi kategori biasa dan tidak diarsipkan otomatis lagi. Contoh: pos Servis motor. **[Owner]** Pos lama yang dipilih pengguna, atau pos yang sudah dipakai untuk catatan lain, tidak ikut diarsipkan. **[Owner]** |
+| TAG-21 | Setiap tagihan, termasuk sekali bayar, punya satu pengingat dengan lima pilihan: tanpa pengingat, hari jatuh tempo, 1 hari, 3 hari, atau 7 hari sebelumnya. Bawaannya 3 hari. **[Owner]** Untuk tagihan sekali bayar, pilihan yang waktunya sudah lewat tidak bisa dipilih, dan bawaannya menjadi pilihan terdekat yang masih bisa dikirim. Contoh: jatuh tempo 2 hari lagi memakai 1 hari sebelumnya. **[Owner]** |
 
 Pengingat memakai kata "sekitar", bukan menjanjikan menit yang tepat. Di Android 14, izin alarm tepat waktu [tidak lagi diberikan otomatis](https://developer.android.com/about/versions/14/changes/schedule-exact-alarms) ke kebanyakan aplikasi yang baru dipasang. Mulai Android 13, notifikasi juga [memerlukan izin pengguna](https://developer.android.com/develop/ui/compose/notifications/notification-permission). Di iPhone, notifikasi juga [memerlukan izin pengguna](https://developer.apple.com/documentation/usernotifications/asking-permission-to-use-notifications). Ketepatan waktu pengingat di iPhone **belum dicek**. Pengingat perlu diuji di HP asli.
 
@@ -241,6 +241,7 @@ Bila pengguna hanya mencatat cicilan tanpa sisa utangnya, seluruh pembayaran dih
 | UMUM-5 | Bila dua perangkat mengubah catatan yang sama, tidak ada perubahan yang hilang diam-diam. Rinciannya ada di SINK-5 dan SINK-6. |
 | UMUM-6 | Versi pertama berbahasa Indonesia. Semua teks, tanggal, dan angka disiapkan sejak tahap 1 agar bahasa lain bisa ditambahkan tanpa mengubah catatan pengguna. **[Owner]** |
 | UMUM-7 | Setiap fitur punya tombol masuk yang terlihat. Pengaturan dibuka dari ikon profil di kanan atas Beranda. Kategori, Transaksi rutin, dan Impor transaksi ada di Pengaturan, kelompok Pencatatan. Dompet dibuka dari kartu Saldo pribadi di Beranda. Kekayaan dan Dompet bersama dibuka dari halaman Dompet. Keluar akun ada di halaman yang terbuka dari kartu akun di Pengaturan, dan Keluar dari dompet ada di bagian bawah halaman Anggota. **[Owner]** |
+| UMUM-8 | "Laporkan masalah" di Pengaturan menyiapkan teks berisi versi aplikasi, jenis HP, dan kode masalah. Teks itu tidak memuat nominal, nama dompet, atau nama catatan, dan pengguna mengirimnya sendiri. **[Owner]** |
 
 ### 2.6 Akun, cadangan, dan sinkronisasi
 
@@ -263,7 +264,7 @@ Bila pengguna hanya mencatat cicilan tanpa sisa utangnya, seluruh pembayaran dih
 | SINK-5 | Catatan Rp20.000 diubah offline menjadi Rp25.000 di HP A dan Rp30.000 di HP B. Kedua versi disimpan, dan pengguna diminta memilih. Sebelum dipilih, semua HP yang sudah tersambung memakai versi yang lebih dulu diterima server dan menandai catatan itu. |
 | SINK-6 | Bila satu HP menghapus catatan dan HP lain mengubahnya secara offline, catatan tidak hilang diam-diam. Pengguna memilih hapus atau pertahankan. |
 | SINK-7 | Masuk akun di HP yang sudah berisi catatan lain menampilkan jumlah catatan di HP dan di akun. Pengguna memilih gabungkan atau batal, dan tidak ada data yang dihapus sebelum pilihan dibuat. |
-| SINK-8 | Aplikasi menampilkan waktu sinkronisasi terakhir dan jumlah perubahan yang belum terkirim. |
+| SINK-8 | Aplikasi menampilkan waktu sinkronisasi terakhir dan jumlah perubahan yang belum terkirim. Ada tombol "Sinkronkan sekarang". **[Owner]** |
 | SINK-9 | Keluar dari akun saat ada perubahan yang belum terkirim menampilkan peringatan dan jumlahnya. Pengguna memilih menyimpan atau menghapus data pribadi di HP itu. |
 | SINK-10 | Pengguna bisa berhenti sinkronisasi dan menghapus salinan data pribadinya di server, sementara catatan pribadi di HP tetap ada. |
 | SINK-11 | Akun memakai email dan kata sandi. Pengguna yang lupa kata sandi bisa mengatur ulang lewat email. **[Owner]** Halaman permintaannya menampilkan jawaban yang sama, baik email itu terdaftar maupun tidak. Tautannya hanya bisa dipakai sekali dan berlaku 1 jam. **[Owner]** |
@@ -277,6 +278,7 @@ Bila pengguna hanya mencatat cicilan tanpa sisa utangnya, seluruh pembayaran dih
 | SINK-19 | Dari HP yang masih bisa membuka catatan, pengguna bisa membuat kode pemulihan baru setelah melewati kunci aplikasi atau kata sandi. Kode lama langsung tidak berlaku. **[Owner]** |
 | SINK-20 | Bila data dari server rusak atau diubah pihak lain, HP menolaknya dan memberi tahu pengguna. Catatan di HP tidak berubah, dan catatan lain tetap tersinkron. **[Owner]** |
 | SINK-21 | Bila ada perubahan catatan yang hilang di server, HP mencoba memperbaikinya sendiri dulu dengan mengirim ulang. Bila tetap hilang, aplikasi memberi tahu pengguna bahwa sebagian perubahan dari HP lain belum diterima, dan menyebut HP asalnya. Catatan di HP tidak berubah. **[Owner]** |
+| SINK-22 | Sinkronisasi, dompet bersama, dan foto struk lewat server baru aktif setelah pengguna membuka tautan bukti di emailnya. Membuat akun dan memakai catatan di HP tidak menunggu langkah ini. **[Owner]** |
 
 ### 2.7 Impor transaksi dari berkas
 
@@ -400,13 +402,13 @@ Contoh memakai Budi (pemilik) dan Sari (pencatat), keduanya nama karangan.
 | KEL-9 | Saat mencabut akses, Budi diberi tahu bahwa salinan lama di HP Sari baru terhapus ketika HP itu tersambung. Pesan juga menyebut bahwa hasil ekspor atau tangkapan layar tidak bisa ditarik kembali. |
 | KEL-10 | Bila Sari keluar atau aksesnya dicabut, catatan lamanya tetap ada dan saldo bersama tidak berubah. Namanya diberi tanda "sudah keluar". |
 | KEL-11 | Bila Sari menghapus akun, catatannya di dompet bersama tetap ada dengan label "Mantan anggota", tanpa nama, email, atau foto profil. Sebelum menghapus akun, Sari diberi tahu dan bisa menghapus catatannya sendiri. |
-| KEL-12 | Pemilik yang keluar diminta memilih pengganti yang menyetujui, atau menutup dompet. Penggantinya boleh anggota mana pun, termasuk Pembaca, dan baru menjadi pemilik setelah menerima perannya. Bila pemilik menghapus akun tanpa pengganti, penghapusan akunnya tetap berjalan. Dompet yang ditutup menjadi hanya baca selama 30 hari, lalu dihapus permanen. Semua anggota diberi tahu tanggal hapusnya, dan selama pemiliknya masih ada, ia bisa membatalkan penutupan. **[Owner]** Setelah pengganti menerima peran, pemilik lama keluar dari dompet dan diberi tahu. **[Asumsi]** |
+| KEL-12 | Pemilik yang keluar diminta memilih pengganti yang menyetujui, atau menutup dompet. Penggantinya boleh anggota mana pun, termasuk Pembaca, dan baru menjadi pemilik setelah menerima perannya. Bila pemilik menghapus akun tanpa pengganti, penghapusan akunnya tetap berjalan. Dompet yang ditutup menjadi hanya baca selama 30 hari, lalu dihapus permanen. Semua anggota diberi tahu tanggal hapusnya, dan selama pemiliknya masih ada, ia bisa membatalkan penutupan. **[Owner]** Setelah pengganti menerima peran, pemilik lama keluar dari dompet dan diberi tahu. **[Owner]** |
 | KEL-13 | Secara bawaan, notifikasi dompet bersama tidak menampilkan nominal, dan setiap anggota bisa mematikannya. |
 | KEL-14 | Dengan dompet pribadi Rp5.000.000 dan dompet bersama Rp1.000.000, total kekayaan pribadi adalah Rp5.000.000. Dompet bersama tampil terpisah, dan transaksinya tidak masuk anggaran pribadi. |
 | KEL-15 | Setoran atau penarikan bersama tampil di baris terpisah pada laporan pribadi, bukan sebagai uang masuk atau keluar. Hanya pelakunya yang bisa mengubah atau menghapusnya. |
 | KEL-16 | Setiap anggota bisa mengekspor dompet bersama yang masih bisa ia lihat. Ekspornya tidak memuat data pribadi anggota lain di luar dompet itu. |
 | KEL-17 | Perubahan peran dari pencatat menjadi pembaca berlaku langsung di server. Perubahan offline yang belum terkirim ditolak dan ditawarkan seperti KEL-8. |
-| KEL-18 | Satu dompet bersama berisi paling banyak 6 orang, termasuk pemilik. **[Owner]** Undangan yang masih aktif ikut dihitung, dan saat penuh tombol undang menjelaskan alasannya. **[Asumsi]** |
+| KEL-18 | Satu dompet bersama berisi paling banyak 6 orang, termasuk pemilik. **[Owner]** Undangan yang masih aktif ikut dihitung, dan saat penuh tombol undang menjelaskan alasannya. **[Owner]** |
 | KEL-19 | Isi dompet bersama memakai enkripsi end-to-end. Hanya anggotanya yang bisa membaca, sedangkan server dan pengelolanya tidak. **[Owner]** Server tetap menolak permintaan yang tidak sesuai peran (KEL-5, KEL-8, KEL-17). |
 | KEL-20 | Setelah anggota keluar atau aksesnya dicabut, kunci dompet diganti. Perubahan sesudahnya tidak bisa ia buka, walau ia masih menyimpan kunci lama. Salinan yang sudah ia lihat tidak bisa ditarik (KEL-9). **[Owner]** |
 | KEL-21 | Dua anggota bisa mencocokkan kode keamanan di HP masing-masing untuk memastikan tidak ada yang menyamar. Aplikasi memberi tahu bila kode seorang anggota berubah. **[Owner]** |
@@ -451,7 +453,7 @@ flowchart LR
 | Tahap | Bagian terkecil yang berguna | Selesai bila | Alasan urutan |
 |---|---|---|---|
 | 1. Catat uang | Dompet, uang masuk dan keluar, transfer, koreksi, kategori bawaan, favorit, bagi kategori | CAT-1 sampai CAT-13, R-3.1, R-3.2, R-3.3, dan R-4.2 lulus di satu HP. Saldo pada R-4.1 benar | Semua fitur memakai catatan ini |
-| 2. Akun dan sinkronisasi | Akun opsional, cadangan, dua HP dengan data sama | SINK-1 sampai SINK-21 lulus untuk fitur yang sudah ada, dan CAT-9 diuji ulang | Risiko data hilang atau ganda diuji lebih awal |
+| 2. Akun dan sinkronisasi | Akun opsional, cadangan, dua HP dengan data sama | SINK-1 sampai SINK-22 lulus untuk fitur yang sudah ada, dan CAT-9 diuji ulang | Risiko data hilang atau ganda diuji lebih awal |
 | 3. Anggaran | Satu batas per kategori, sisa, peringatan di aplikasi, awal bulan ikut gajian | ANG-1 sampai ANG-11, R-2.1, R-2.2, R-2.3, dan R-4.1 lulus untuk anggaran | Langsung memakai data tahap 1 |
 | 4. Tagihan | Tagihan sekali, bulanan, dan tahunan, daftar jatuh tempo, tanda bayar, pengingat, transaksi berulang | TAG-1 sampai TAG-21, R-1.1, dan R-1.2 lulus, termasuk uji HP | Pembayaran memakai catatan tahap 1 |
 | 5. Kekayaan | Target tabungan, utang manual, nilai investasi manual, total kekayaan | KAY-1 sampai KAY-8 lulus | Perlu data dompet dan cicilan |
@@ -464,9 +466,25 @@ flowchart LR
 - Kebutuhan sinkronisasi dan hak akses dirancang sejak tahap 1, agar catatan tidak perlu dibangun ulang nanti.
 - Setiap tahap setelah tahap 2 menguji ulang kriteria SINK untuk data barunya.
 - Keamanan, privasi, aksesibilitas, ekspor, dan hapus data **dirancang sejak tahap 1**. Tahap 10 memeriksanya secara menyeluruh, bukan baru membuatnya.
-- UMUM-1 sampai UMUM-7 diperiksa ulang di setiap tahap yang terkait.
+- UMUM-1 sampai UMUM-8 diperiksa ulang di setiap tahap yang terkait.
 - Setiap tahap bisa dicoba terbatas memakai data contoh. Rilis publik menunggu semua tahap selesai.
-- Urutan rilis: Android lebih dulu, lalu iPhone. Keduanya tetap dikembangkan dan diuji sejak awal. **[Usulan, lihat P-2]**
+- Urutan rilis: Android lebih dulu, lalu iPhone. iPhone menyusul setelah MVP. **[Owner]**
+
+### 3.1 MVP
+
+MVP adalah tahap 1 sampai 9 di Android, untuk owner dan beberapa orang dekat. Berkas aplikasinya dibagikan langsung. Pembayaran dan tahap 10 tidak termasuk. **[Owner]**
+
+- **Pengerjaan:** tim berjalan terus tahap demi tahap, dan QA menguji setiap tahap. Owner memeriksa sekali saat MVP selesai. Kolom "Selesai bila" pada tahap 2 sampai 9 dibuktikan dengan server lokal, dan foto struk dengan layanan AI tiruan.
+- **Data:** hanya data contoh sampai semua syarat di bawah terpenuhi.
+
+**Syarat sebelum dibagikan dengan uang sungguhan**
+
+- [ ] AMAN-3, AMAN-7, DATA-1 sampai DATA-3, DATA-5, DATA-6, DATA-8, dan jalur aplikasi di DATA-4 lulus.
+- [ ] Penjelasan data untuk pemakai dan penilaian dampak UU PDP selesai (5.2).
+- [ ] Bagian bertanda "uji HP" lulus di HP Android asli.
+- [ ] Untuk fitur server: server yang bisa dijangkau pemakai sudah dipilih owner, dan AMAN-1, AMAN-2, serta AMAN-6 lulus di server itu.
+- [ ] Untuk foto struk lewat server: SumoPod lulus uji dengan struk contoh.
+- [ ] Owner sudah memeriksa dan menerima MVP.
 
 ---
 
@@ -516,7 +534,7 @@ Bila tagihan resmi dari pemberi cicilan berbeda dengan hitungan aplikasi, penggu
 |---|---|
 | TGL-1 | Transaksi menyimpan tanggal setempat saat dicatat dan zona waktunya. Pindah zona waktu tidak memindahkan transaksi ke hari atau bulan lain. Tanggal setelah hari ini tidak bisa dipilih. **[Owner]** |
 | TGL-2 | Jatuh tempo adalah tanggal saja, tanpa jam. Tanggalnya sama di WIB, WITA, dan WIT. |
-| TGL-3 | Jam pengingat mengikuti waktu setempat perangkat. |
+| TGL-3 | Pengingat tagihan muncul sekitar pukul 09.00 waktu setempat perangkat. **[Owner]** |
 | TGL-4 | Tagihan disebut terlambat mulai hari setelah jatuh tempo, menurut tanggal setempat. |
 | TGL-5 | Pengguna bisa memilih tanggal awal bulan untuk anggaran dan laporan pribadi. Bawaannya tanggal 1. Kata "bulan" di anggaran dan laporan pribadi berarti periode ini. Bila tanggalnya tidak ada di suatu bulan, periode mulai pada hari terakhir bulan itu. Laporan dompet bersama memakai bulan kalender, karena tanggal gajian anggotanya bisa berbeda. |
 | TGL-6 | Aplikasi tidak menggeser jatuh tempo karena akhir pekan atau hari libur. |
@@ -529,7 +547,7 @@ Bila tagihan resmi dari pemberi cicilan berbeda dengan hitungan aplikasi, penggu
 
 ### 5.1 Akun
 
-- Aplikasi bisa dipakai tanpa akun. Akun diperlukan hanya untuk sinkronisasi, cadangan, dompet bersama **[Asumsi]**, dan foto struk lewat server aplikasi **[Owner]**.
+- Aplikasi bisa dipakai tanpa akun. Akun diperlukan hanya untuk sinkronisasi, cadangan, dompet bersama, dan foto struk lewat server aplikasi. **[Owner]**
 - Setiap anggota keluarga memakai akunnya sendiri. Akun dan kata sandi tidak dibagi.
 - Pengguna tanpa akun harus diberi tahu bahwa data bisa hilang bila HP rusak atau aplikasi dihapus.
 - Apple meminta aplikasi bisa dipakai tanpa login bila tidak punya fitur penting berbasis akun. [Pedoman Apple 5.1.1(v)](https://developer.apple.com/app-store/review/guidelines/)
@@ -570,8 +588,8 @@ UU PDP mewajibkan langkah teknis dan tingkat keamanan yang sesuai dengan risiko 
 |---|---|
 | AMAN-1 | Data dienkripsi (diacak agar tidak terbaca pihak lain) saat dikirim dan saat disimpan. Untuk catatan yang disinkronkan, SINK-14 berlaku. Bila data di HP tidak bisa dibuka, aplikasi menawarkan "Coba lagi" atau mulai baru. Mulai baru meminta konfirmasi dan menjelaskan bahwa data lama tidak bisa dibuka. Berkas lama tidak dihapus otomatis. **[Owner]** |
 | AMAN-2 | Pengguna A tidak bisa membaca atau mengubah data pengguna B, kecuali dompet bersama sesuai perannya. Ini diuji di setiap jenis data, langsung ke server. |
-| AMAN-3 | Tersedia kunci aplikasi dengan PIN atau biometrik perangkat. |
-| AMAN-4 | Percobaan login berulang dibatasi, dan pengguna bisa keluar dari semua perangkat. |
+| AMAN-3 | Tersedia kunci aplikasi dengan PIN atau biometrik perangkat. Aplikasi terkunci lagi setelah 1 menit ditinggalkan. Pengguna yang lupa PIN membuktikan diri dengan kunci layar HP, lalu membuat PIN baru. **[Owner]** |
+| AMAN-4 | Setelah 5 kali salah kata sandi, percobaan berikutnya menunggu 15 menit. **[Owner]** Pengguna bisa keluar dari semua perangkat. |
 | AMAN-5 | Aplikasi tidak pernah meminta PIN bank, OTP, kata sandi bank, atau nomor kartu lengkap. |
 | AMAN-6 | Cadangan data diuji dengan pemulihan sungguhan, bukan hanya dibuat. |
 | AMAN-7 | Ada prosedur kebocoran data. UU PDP meminta pemberitahuan tertulis paling lambat 3 x 24 jam kepada pemilik data dan lembaga terkait. [Pasal 46](https://peraturan.bpk.go.id/Download/224884/UU%20Nomor%2027%20Tahun%202022.pdf) |
@@ -591,7 +609,7 @@ UU PDP mewajibkan langkah teknis dan tingkat keamanan yang sesuai dengan risiko 
 | DATA-1 | Pengguna bisa mengekspor semua datanya ke format umum tanpa menghubungi tim. |
 | DATA-2 | Jumlah catatan dan total nominal per dompet di hasil ekspor sama dengan di aplikasi. |
 | DATA-3 | Pengguna diberi peringatan bahwa berkas ekspor berisi data keuangan sensitif. |
-| DATA-4 | Penghapusan akun bisa dimulai dari aplikasi dan dari satu halaman web sederhana, memerlukan konfirmasi ulang, dan menjelaskan apa yang dihapus. |
+| DATA-4 | Penghapusan akun bisa dimulai dari aplikasi dan dari satu halaman web sederhana, memerlukan konfirmasi ulang, dan menjelaskan apa yang dihapus. Jalur di aplikasi masuk MVP, dan halaman web dibuat sebelum tahap 10. **[Owner]** |
 | DATA-5 | Setelah selesai, akun tidak bisa dibuka dan datanya terhapus dari sistem aktif. Bila ada data di cadangan atau data yang wajib disimpan, jenis, alasan, dan lamanya diberitahukan. |
 | DATA-6 | Pengguna tanpa akun bisa menghapus semua data di perangkatnya. |
 | DATA-7 | Halaman web bisa menerima permintaan hapus akun tanpa memasang ulang aplikasi, memastikan pemohon adalah pemilik akun, dan tidak menampilkan data keuangan. |
@@ -739,9 +757,9 @@ Usulan target adalah [WCAG 2.2](https://www.w3.org/TR/WCAG22/) tingkat AA. Kewaj
 
 | Kode | Topik | Status | Rekomendasi | Perlu diputuskan |
 |---|---|---|---|---|
-| P-1 | Penerbit | [Usulan] | Badan hukum, terutama untuk iPhone. Pedoman Apple menimbulkan risiko penolakan bagi perorangan. | Sebelum pengajuan ke toko |
-| P-2 | Urutan rilis | [Usulan] | Android lebih dulu, lalu iPhone. Risiko penolakan Apple tidak ikut menahan Android. | Sebelum tahap 10 |
-| P-3 | Model biaya | [Usulan] | Mulai gratis tanpa iklan. Putuskan fitur berbayar setelah ada masukan pengguna. | Sebelum rilis publik |
+| P-1 | Penerbit | [Owner] Diubah | Android memakai akun perorangan dulu. Badan hukum diputuskan lagi untuk iPhone. | Sebelum pengajuan iPhone |
+| P-2 | Urutan rilis | [Owner] Diambil | Android lebih dulu, lalu iPhone. | Sudah diputuskan |
+| P-3 | Model biaya | [Owner] Diubah | Catatan di HP gratis. Sinkronisasi, cadangan, dompet bersama, dan foto struk lewat server berbayar. Selama masa uji semuanya gratis. | Harganya sebelum pembayaran dibuat |
 | P-4 | Pasar dan mata uang | [Owner] Diambil | Indonesia, Bahasa Indonesia, dan rupiah. Pilihan bahasa lain (i18n) menyusul. | Sudah diputuskan |
 | P-5 | Usia minimum | [Owner] Tidak diambil | Tidak ada baris usia dan tidak ada persetujuan tambahan di aplikasi. | Sudah diputuskan |
 | P-6 | Simpan foto struk | [Owner] Diubah | Dihapus, kecuali pengguna menyalakan penyimpanan di Preferensi. | Sudah diputuskan |
@@ -754,4 +772,4 @@ Usulan target adalah [WCAG 2.2](https://www.w3.org/TR/WCAG22/) tingkat AA. Kewaj
 2. Usulan teknologi dan biaya disetujui owner pada 24 Desember 2026. Penyedia AI di jalur server adalah SumoPod dengan model DeepSeek, dan batasnya 50 foto per akun per bulan.
 3. Repo dibuat di laptop ini, lalu tahap 1 (Catat uang) dimulai dengan data contoh.
 4. Enkripsi end-to-end diputuskan owner pada 27 Desember 2026. Spesifikasinya ditulis sebelum kode tahap 2 dimulai.
-5. Owner memutuskan P-1 sampai P-3 sebelum waktunya masing-masing.
+5. P-1 sampai P-3 dijawab owner pada 29 Desember 2026. Pekerjaan berikutnya adalah tahap 2 sampai 9 menuju MVP (3.1).

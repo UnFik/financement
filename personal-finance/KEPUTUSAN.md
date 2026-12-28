@@ -165,10 +165,65 @@ Owner menyetujui saran di `RISET-PRAKTIK-BACKEND.md`, `RISET-PRAKTIK-MOBILE-DATA
 | 100 | Tanda di detail penyesuaian kartu kredit | Detail transaksi menulis "Rp 50.000, Utang naik" atau "Utang turun" tanpa tanda. Daftar Transaksi tetap memakai tanda. | PRD 4.4 |
 | 101 | Salinan proyek di GitHub | Kode, desain, dan dokumen diunggah ke `github.com/UnFik/financement`. Repo tetap publik (jawaban owner, 29 Desember 2026), dengan rilis uji 0.1.0. Mengganti larangan unggah di nomor 91 dan 93 untuk repo ini saja. | 3 |
 
+## 29 Desember 2026: sesi grill, pertanyaan yang masih terbuka
+
+Diganti sebagian oleh sesi berikutnya: nomor 102 oleh 123 dan 124, nomor 103 oleh 126, waktu di nomor 113 oleh 130. Nomor 105 diperjelas oleh 125.
+
+| No. | Topik | Keputusan owner | PRD |
+|---|---|---|---|
+| 102 | Urutan sesudah tahap 1 | Owner menguji tahap 1 di HP, sementara tim menulis spesifikasi tahap 2. Kode tahap 2 menunggu owner menerima tahap 1. | 3 |
+| 103 | Kunci aplikasi, ekspor, dan hapus semua data di HP | Dikerjakan tepat sebelum tahap 10. | AMAN-3, DATA-1, DATA-2, DATA-3, DATA-6 |
+| 104 | Nama produk | **Financement**. Mengganti nama kerja "Personal Finance". | Judul PRD |
+| 105 | Akun Rumahweb dan AWS | Ditunda. Belum ada akun atau biaya, jadi tahap 2 hanya bisa selesai sampai uji lokal. | 3 |
+| 106 | Penerbit | Android memakai akun perorangan dulu. Badan hukum diputuskan lagi saat versi iPhone akan diajukan. | P-1 |
+| 107 | Urutan rilis | Android lebih dulu, lalu iPhone. | P-2 |
+| 108 | Model biaya | Catatan di HP gratis. Semua fitur server berbayar: sinkronisasi, cadangan, dompet bersama, dan foto struk lewat server. | P-3 |
+| 109 | Pemeriksaan enkripsi dari luar tim | Tim mencari kisaran biaya sebelum tahap 10, lalu owner memutuskan. Belum ada yang dibeli. | AMAN-9 |
+| 110 | Tahap pembayaran | Dibuat setelah tahap 9 dan diuji sebelum tahap 10. Selama masa uji semua fitur gratis. | 3 |
+| 111 | Langganan berakhir | Sinkronisasi berhenti dan catatan di HP tetap ada. Salinan terkunci di server disimpan 90 hari, pengguna diberi tahu, lalu salinan itu dihapus. | Belum ada kode |
+| 112 | Nama paket aplikasi | `com.unfik.financement`. | Belum ada kode |
+| 113 | Pemeriksaan SumoPod | Menjelang tahap 8. Tim menyiapkan pesannya, owner mengirim, lalu hasilnya diuji dengan struk contoh. Bila gagal, owner diberi pilihan pengganti. | STRUK-9 |
+| 114 | Batas biaya foto struk | Batas total Rp30.000 per bulan hanya berlaku selama masa uji. Setelah rilis, batasnya 50 foto per akun per bulan, dan batas total dihitung ulang dari pemasukan. | STRUK-14, AI-2 |
+| 115 | Harga paket berbayar | Tim meriset harga aplikasi serupa dan biaya server per pengguna. Owner memilih angkanya sebelum pembayaran dibuat. | P-3 |
+| 116 | Ikon aplikasi | Tim desain mengusulkan tiga ikon, lalu owner memilih satu. | Belum ada kode |
+| 117 | Asumsi anggaran | Disetujui apa adanya. | ANG-10, ANG-11 |
+| 118 | Asumsi tagihan | Disetujui apa adanya. | TAG-19, TAG-20, TAG-21 |
+| 119 | Asumsi dompet bersama | Disetujui apa adanya, termasuk akun wajib untuk setiap anggota. | KEL-12, KEL-18, 5.1 |
+| 120 | Asumsi dasar produk | Disetujui apa adanya: nama wajib untuk tiga jenis catatan, sasaran pengguna, dan masalah pengguna yang belum diuji lewat wawancara. | CAT-11, 1.2, 1.3 |
+
+## 29 Desember 2026: sesi grill sampai MVP
+
+MVP berarti tahap 1 sampai 9, ditambah pengaman sebelum dibagikan (nomor 126).
+
+| No. | Topik | Keputusan owner | PRD |
+|---|---|---|---|
+| 121 | Isi MVP | "Semua fitur + server". Pembayaran (nomor 110) dan rilis publik (tahap 10) tidak termasuk. | 3 |
+| 122 | Pemakai MVP | Owner dan beberapa orang dekat. Berkas aplikasi dibagikan langsung, tanpa toko. | 3 |
+| 123 | Uji | Kode baru berjalan bersamaan dengan uji tahap 1. QA yang menguji, bukan owner. Mengganti nomor 102. | 3 |
+| 124 | Pemeriksaan owner | Sekali, saat MVP selesai. Perubahan OpenSpec baru diarsipkan setelah pemeriksaan itu. | 3 |
+| 125 | Server | Lokal dulu, dan biaya tidak perlu dipikirkan sekarang. Rumahweb, AWS, dan domain dibahas lagi saat MVP siap dibagikan. | 3 |
+| 126 | Data pemakai MVP | Uang sungguhan, setelah pengaman selesai: kunci aplikasi, ekspor, hapus semua data, penjelasan data, dan penilaian dampak UU PDP. Sampai saat itu hanya data contoh. Mengganti nomor 103. | 3, AMAN-3, DATA-1 sampai DATA-6 |
+| 127 | Jenis HP MVP | Android saja. iPhone menyusul setelah MVP. | 3, P-2 |
+| 128 | Cara kerja sampai MVP | Tim berjalan terus tahap demi tahap. Satu commit per tugas dengan akun git owner, lalu hasil setiap tahap di-push ke GitHub. Tim berhenti hanya bila ada keputusan yang belum terjawab, dan melapor setiap tahap. | - |
+| 129 | Layar yang belum digambar | Tim desain memutuskan dengan komponen dan gaya yang sudah disetujui. Owner melihatnya di pemeriksaan akhir. | - |
+| 130 | Foto struk di MVP | Dibuat dan diuji dengan layanan AI tiruan. Sebelum dibagikan, owner menyediakan akun SumoPod dan struk contoh untuk uji sungguhan. | STRUK-9, 3 |
+| 131 | Mencatat pengembalian dana | Dari detail pengeluaran lewat "Catat pengembalian dana", dengan jumlah dan tanggal. Kategorinya sama, dan jumlahnya tidak melebihi belanja asli. | ANG-8 |
+| 132 | Lupa PIN aplikasi | Buka dengan kunci layar HP, lalu buat PIN baru. | AMAN-3 |
+| 133 | Bukti email | Akun bisa dibuat, tetapi sinkronisasi, dompet bersama, dan foto struk lewat server baru aktif setelah tautan di email dibuka. | SINK-22 |
+| 134 | Laporkan masalah | Tombol di Pengaturan menyiapkan teks berisi versi aplikasi, jenis HP, dan kode masalah, tanpa nominal atau nama catatan. Pengguna mengirimnya sendiri. | UMUM-8 |
+| 135 | Sinkronkan sekarang | Ada tombolnya. | SINK-8 |
+| 136 | Salah kata sandi | Setelah 5 kali salah, tunggu 15 menit. | AMAN-4 |
+| 137 | Jam pengingat tagihan | Pukul 09.00 waktu setempat HP. | TGL-3 |
+| 138 | Kunci otomatis | Aplikasi terkunci lagi setelah 1 menit ditinggalkan. | AMAN-3 |
+| 139 | Hapus akun | Dari aplikasi masuk MVP. Halaman web hapus akun dibuat sebelum tahap 10. | DATA-4, DATA-7 |
+
 ## Masih terbuka
 
-- AMAN-9, pemeriksaan enkripsi oleh ahli keamanan dari luar tim: ditawarkan pada 27 Desember 2026 dan tidak dipilih owner, jadi tetap usulan. Biayanya belum diketahui dan belum masuk anggaran. Dibahas lagi sebelum tahap 10.
-- P-1 penerbit: sebelum pengajuan ke toko.
-- P-2 urutan rilis: sebelum tahap 10.
-- P-3 model biaya: sebelum rilis publik.
-- SumoPod (nomor 52) dipastikan sebelum tahap 8: modelnya menerima gambar, tempat foto diproses diketahui, dan hasil bacanya cukup tepat. Bila salah satunya gagal, owner diberi pilihan pengganti.
+Tidak ada yang menahan pembuatan kode sampai MVP di server lokal.
+
+- AMAN-9: owner memutuskan sebelum tahap 10, setelah kisaran biayanya ada (nomor 109).
+- Badan hukum untuk versi iPhone: sebelum pengajuan ke App Store (nomor 106).
+- Akun Rumahweb dan AWS serta domain: sebelum fitur server dibagikan ke orang dekat (nomor 125).
+- Harga paket berbayar: sebelum pembayaran dibuat (nomor 115).
+- Ikon aplikasi: setelah tiga usulan siap (nomor 116).
+- SumoPod (nomor 52 dan 113) dipastikan sebelum MVP dibagikan (nomor 130): modelnya menerima gambar, tempat foto diproses diketahui, dan hasil bacanya cukup tepat.
