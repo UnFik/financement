@@ -158,7 +158,7 @@ The foundation tests the rules for currencies, decimals, the rupiah format and r
 
 ## 9. Fixes from the QA review and the owner decisions 94 to 99 (Tech Lead Manager)
 
-- [ ] 9.1 Open the list after the archive of a wallet or a category, also when the database is slow. Test: with 5 ms for each database command, each save opens its next page (PRD 2.1, CAT-7)
+- [x] 9.1 Open the list after the archive of a wallet or a category, also when the database is slow. Test: with 5 ms for each database command, each save opens its next page (PRD 2.1, CAT-7)
 - [ ] 9.2 Check the limit of an opening balance and a day after the current day only when the user changes the value. Test: a wallet with a very large opening balance gets a new name, a record of "tomorrow" gets a new amount, and a new date after the current day is refused (TGL-1)
 - [ ] 9.3 Open a page one time after two fast taps, and refuse `router.push` in the lint. Test: two taps on an entrance and one tap on the back button give the page before (UMUM-7)
 - [ ] 9.4 Ask "Buang isian ini?" before a form with an input closes. Test: the close button and the back button of the phone ask, "Lanjut mengisi" keeps the input, "Buang" makes no record, an empty form and a save do not ask (AKSES-6)

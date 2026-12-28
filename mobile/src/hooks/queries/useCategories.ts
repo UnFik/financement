@@ -19,6 +19,7 @@ export const useAddCategory = (builtInNames: BuiltInNames) =>
 export const useChangeCategory = (builtInNames: BuiltInNames) =>
   useWrite((data, input: CategoryChange) => changeCategory(data, input, builtInNames));
 
-export const useArchiveCategory = () => useWrite(archiveCategory);
+export const useArchiveCategory = (onArchived?: () => void) =>
+  useWrite(archiveCategory, onArchived);
 
 export const useActivateCategory = () => useWrite(activateCategory);

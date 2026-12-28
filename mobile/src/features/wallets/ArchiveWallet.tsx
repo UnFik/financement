@@ -11,11 +11,10 @@ import { WalletNotEmpty } from './WalletNotEmpty';
 export function ArchiveWallet({ wallet }: { wallet: Wallet }) {
   const router = useRouter();
   const [isAsking, setIsAsking] = useState(false);
-  const { mutate, reset, error, isPending } = useArchiveWallet();
+  const { mutate, reset, error, isPending } = useArchiveWallet(() => router.dismissTo('/wallets'));
   const isEmpty = wallet.balance.amount === 0;
   const close = () => setIsAsking(false);
-  const archive = () =>
-    mutate(wallet.id, { onSuccess: () => router.dismissTo('/wallets'), onError: close });
+  const archive = () => mutate(wallet.id, { onError: close });
 
   return (
     <>

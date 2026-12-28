@@ -4,7 +4,8 @@ import { useData } from '@/hooks/DataProvider';
 
 export function useWrite<Input, Result>(
   write: (context: DataContext, input: Input) => Promise<Result>,
+  onSuccess?: () => void,
 ) {
   const context = useData();
-  return useMutation({ mutationFn: (input: Input) => write(context, input) });
+  return useMutation({ mutationFn: (input: Input) => write(context, input), onSuccess });
 }

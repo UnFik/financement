@@ -31,6 +31,6 @@ export const useChangeWallet = () => useWrite(changeWallet);
 
 export const useArchivedWallets = () => useRead(['archivedWallets'], listArchivedWallets);
 
-export const useArchiveWallet = () => useWrite(archiveWallet);
+export const useArchiveWallet = (onArchived?: () => void) => useWrite(archiveWallet, onArchived);
 
 export const useActivateWallet = () => useWrite(activateWallet);

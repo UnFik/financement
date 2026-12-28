@@ -15,14 +15,12 @@ const LAST_TEXTS = { expense: 'categories.lastExpense', income: 'categories.last
 export function ArchiveCategory({ category }: { category: Category }) {
   const router = useRouter();
   const [isAsking, setIsAsking] = useState(false);
-  const { mutate, reset, error, isPending } = useArchiveCategory();
+  const { mutate, reset, error, isPending } = useArchiveCategory(() =>
+    router.dismissTo('/categories'),
+  );
   const name = nameOf(category);
   const isLast = hasErrorCode(error, 'last_active_category');
-  const archive = () =>
-    mutate(category.id, {
-      onSuccess: () => router.dismissTo('/categories'),
-      onError: () => setIsAsking(false),
-    });
+  const archive = () => mutate(category.id, { onError: () => setIsAsking(false) });
 
   return (
     <>
