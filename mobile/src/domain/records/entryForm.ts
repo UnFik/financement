@@ -1,6 +1,7 @@
 import type { LocalDate } from '@/domain/localDate';
 import { zeroMoney, type Money } from '@/domain/money';
 import type { EntryPart } from './entryAmount';
+import { cleanName } from './names';
 import type { EntryType } from './recordType';
 
 export type WalletOfType = Readonly<Record<EntryType, string | null>>;
@@ -78,6 +79,34 @@ export function changeEntryForm(form: EntryForm, action: EntryFormAction): Entry
     case 'parts':
       return { ...form, categoryId: null, parts: action.parts };
   }
+}
+
+const isSameAmount = (first: Money | null, second: Money | null) =>
+  first?.amount === second?.amount;
+
+const isSameWallets = (first: WalletOfType, second: WalletOfType) =>
+  first.expense === second.expense &&
+  first.income === second.income &&
+  first.transfer === second.transfer;
+
+const isSameParts = (first: readonly EntryPart[], second: readonly EntryPart[]) =>
+  first.length === second.length &&
+  first.every(
+    ({ categoryId, amount }, index) =>
+      categoryId === second[index]?.categoryId && isSameAmount(amount, second[index].amount),
+  );
+
+export function hasEntryInput(form: EntryForm, start: EntryForm): boolean {
+  const isSame =
+    isSameAmount(form.amount, start.amount) &&
+    cleanName(form.name) === cleanName(start.name) &&
+    form.date === start.date &&
+    isSameWallets(form.walletIds, start.walletIds) &&
+    form.destinationWalletId === start.destinationWalletId &&
+    isSameAmount(form.fee, start.fee) &&
+    form.categoryId === start.categoryId &&
+    isSameParts(form.parts, start.parts);
+  return !isSame;
 }
 
 export function toEntryInput(form: EntryForm, id: string, movesOpeningBalance: boolean) {

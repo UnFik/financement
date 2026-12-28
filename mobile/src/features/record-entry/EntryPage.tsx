@@ -9,15 +9,17 @@ import { errorTextsOf } from '@/components/entryErrors';
 import { EntryPanels, type EntryPanel } from '@/components/EntryPanels';
 import { EntrySaveSheets } from '@/components/EntrySaveSheets';
 import { EntryAmount, Keys } from '@/components/Keypad';
+import { LeaveQuestion } from '@/components/LeaveQuestion';
 import { TestNotice } from '@/components/TestNotice';
 import type { WalletOption } from '@/components/WalletPicker';
 import { changeEntry, startEntry } from '@/domain/records/entryState';
 import { amountProblem } from '@/domain/records/entryAmount';
-import type { EntryFormStart, WalletSide } from '@/domain/records/entryForm';
+import { hasEntryInput, type EntryFormStart, type WalletSide } from '@/domain/records/entryForm';
 import type { CategoryType, EntryType } from '@/domain/records/recordType';
 import { useData } from '@/hooks/DataProvider';
 import { useSaveRecord } from '@/hooks/queries/useRecords';
 import { useEntrySave } from '@/hooks/useEntrySave';
+import { useLeaveQuestion } from '@/hooks/useLeaveQuestion';
 import { useToday } from '@/hooks/useToday';
 import { useWalletAddition } from '@/hooks/useWalletAddition';
 import { t } from '@/i18n';
@@ -65,6 +67,8 @@ export function EntryPage({
   const { newId } = useData();
   const [id] = useState(newId);
   const [{ form, problems }, change] = useReducer(changeEntry, start, startEntry);
+  const [firstForm] = useState(form);
+  const leaving = useLeaveQuestion(hasEntryInput(form, firstForm));
   const [isTyping, setIsTyping] = useState(false);
   const [panel, setPanel] = useState(() => panelAtStart(start.type, wallets));
   const [usedPick, setUsedPick] = useState<string>();
@@ -80,6 +84,7 @@ export function EntryPage({
     form,
     mutation: useSaveRecord(),
     onSaved: () => {
+      leaving.allowLeave();
       router.dismissTo('/');
       router.navigate({ pathname: '/records/[id]/saved', params: { id } });
     },
@@ -234,6 +239,7 @@ export function EntryPage({
         date={date}
         onChangeDate={() => open('date')}
       />
+      <LeaveQuestion question={leaving} />
     </SafeAreaView>
   );
 }

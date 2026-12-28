@@ -7,15 +7,17 @@ import type { CategoryOption } from '@/components/CategoryPanel';
 import { errorTextsOf } from '@/components/entryErrors';
 import { EntryPanels, type EntryPanel } from '@/components/EntryPanels';
 import { EntrySaveSheets } from '@/components/EntrySaveSheets';
+import { LeaveQuestion } from '@/components/LeaveQuestion';
 import { Notice } from '@/components/Notice';
 import { WalletAmount } from '@/components/WalletAmount';
 import type { WalletOption } from '@/components/WalletPicker';
 import { amountProblem } from '@/domain/records/entryAmount';
-import type { EntryForm, WalletSide } from '@/domain/records/entryForm';
+import { hasEntryInput, type EntryForm, type WalletSide } from '@/domain/records/entryForm';
 import { changeEntry } from '@/domain/records/entryState';
 import type { InputProblems } from '@/domain/records/inputError';
 import { useChangeRecord } from '@/hooks/queries/useRecords';
 import { useEntrySave } from '@/hooks/useEntrySave';
+import { useLeaveQuestion } from '@/hooks/useLeaveQuestion';
 import { useToday } from '@/hooks/useToday';
 import { useWalletAddition } from '@/hooks/useWalletAddition';
 import { t } from '@/i18n';
@@ -36,6 +38,8 @@ export function ChangeRecord({ id, start, wallets, categories, feeCategory }: Ch
   const today = useToday();
   const scroll = useRef<PageScroll>(null);
   const [{ form, problems }, change] = useReducer(changeEntry, { form: start, problems: {} });
+  const [firstForm] = useState(form);
+  const leaving = useLeaveQuestion(hasEntryInput(form, firstForm));
   const [panel, setPanel] = useState<EntryPanel | null>(null);
   const errors = errorTextsOf(problems, form.type);
 
@@ -47,11 +51,13 @@ export function ChangeRecord({ id, start, wallets, categories, feeCategory }: Ch
     id,
     form,
     mutation: useChangeRecord(),
-    onSaved: (activated) =>
+    onSaved: (activated) => {
+      leaving.allowLeave();
       router.dismissTo({
         pathname: '/records/[id]',
         params: { id, ...activatedParams(activated) },
-      }),
+      });
+    },
     onProblems: showProblems,
   });
 
@@ -123,6 +129,7 @@ export function ChangeRecord({ id, start, wallets, categories, feeCategory }: Ch
         date={form.date}
         onChangeDate={() => setPanel('date')}
       />
+      <LeaveQuestion question={leaving} />
     </>
   );
 }

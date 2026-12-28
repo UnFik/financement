@@ -204,6 +204,7 @@ describe('the change of an expense or an income', () => {
     await openChange(/^Kopi/, coffee());
     await enterAmount('2', '0', '000');
     await press('Kembali');
+    await press('Buang');
     await expectDetail('−Rp 18.000');
     expect(await fixtures.balanceOf('Tunai')).toEqual(rupiah(82_000));
   });

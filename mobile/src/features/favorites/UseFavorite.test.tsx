@@ -55,7 +55,9 @@ describe('the page "Favorit" and the form', () => {
     await expectForm('Pulsa');
     const { expense } = await listFavorites(context);
     expect(expense.map(({ name }) => name)).toEqual(['Pulsa', 'Kopi']);
-    await testRouter.back('/');
+    await testRouter.back();
+    await press('Buang');
+    await waitFor(() => expect(screen).toHavePathname('/'));
   });
 
   it('R-3.1: the same favorite fills the name again after a change', async () => {

@@ -162,6 +162,7 @@ describe('favorites on the form', () => {
     expect(await savedNames('expense')).toEqual(['Parkir', 'Kopi', 'Bensin']);
     expect(shownNames(names)).toEqual(['Kopi', 'Bensin', 'Parkir', 'Tambah']);
     await press('Tutup');
+    await press('Buang');
     await waitFor(() => expect(screen).toHavePathname('/'));
     await openForm();
     expect(shownNames(names)).toEqual(['Parkir', 'Kopi', 'Bensin', 'Tambah']);

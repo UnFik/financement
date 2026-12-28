@@ -1,5 +1,11 @@
 import { rupiah, zeroMoney } from '@/domain/money';
-import { changeEntryForm, startEntryForm, toEntryInput, type EntryFormAction } from './entryForm';
+import {
+  changeEntryForm,
+  hasEntryInput,
+  startEntryForm,
+  toEntryInput,
+  type EntryFormAction,
+} from './entryForm';
 
 const start = startEntryForm({
   date: '2026-12-21',
@@ -113,6 +119,43 @@ it('decision 90: changes the direction of a transfer and keeps the other input',
     destinationWalletId: 'bank',
   });
   expect(changeEntryForm(swapped, { change: 'swap' })).toEqual(transfer);
+});
+
+describe('decision 94: an input of the form', () => {
+  const transfer = { change: 'type', type: 'transfer' } as const;
+
+  it.each<[string, EntryFormAction[]]>([
+    ['an amount', [{ change: 'amount', amount: rupiah(1) }]],
+    ['a name', [{ change: 'name', name: 'Kopi' }]],
+    ['a date', [{ change: 'date', date: '2026-12-20' }]],
+    ['a wallet', [{ change: 'wallet', walletId: 'bank' }]],
+    ['a category', [{ change: 'category', categoryId: 'food' }]],
+    ['the parts of a split', [{ change: 'parts', parts }]],
+    ['a destination', [transfer, { change: 'destination', walletId: 'digital' }]],
+    ['a fee', [transfer, { change: 'fee', fee: rupiah(2_500) }]],
+    ['a changed direction', [transfer, { change: 'swap' }]],
+  ])('sees %s', (_name, actions) => {
+    expect(hasEntryInput(change(...actions), start)).toBe(true);
+  });
+
+  it.each<[string, EntryFormAction[]]>([
+    ['nothing', []],
+    ['a different type', [transfer]],
+    ['spaces as the name', [{ change: 'name', name: '  ' }]],
+    ['a deleted amount', [filled[0]!, { change: 'amount', amount: zeroMoney }]],
+  ])('does not see %s', (_name, actions) => {
+    expect(hasEntryInput(change(...actions), start)).toBe(false);
+  });
+
+  it('compares the parts one by one', () => {
+    const split = change({ change: 'parts', parts });
+    const copy = parts.map((part) => ({ ...part }));
+    expect(hasEntryInput({ ...split, parts: copy }, split)).toBe(false);
+    expect(hasEntryInput({ ...split, parts: copy.reverse() }, split)).toBe(true);
+    expect(
+      hasEntryInput({ ...split, parts: [parts[0]!, { ...parts[1]!, amount: rupiah(1) }] }, split),
+    ).toBe(true);
+  });
 });
 
 describe('input for the save', () => {

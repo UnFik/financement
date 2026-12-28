@@ -151,6 +151,7 @@ describe('new record form', () => {
     await typeAmount('5', '000');
     await fireEvent.changeText(nameInput(), 'Kopi');
     await press('Tutup');
+    await press('Buang');
     await waitFor(() => expect(screen).toHavePathname('/'));
     expect(await hasRecords(context)).toBe(false);
   });
