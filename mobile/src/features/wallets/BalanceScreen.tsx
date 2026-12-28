@@ -51,7 +51,12 @@ function Balance({ wallet: { id, type } }: { wallet: Wallet }) {
         header={
           <View style={styles.header}>
             <Card title={current}>
-              <AppText variant="amountTotal" numberOfLines={1} adjustsFontSizeToFit>
+              <AppText
+                variant="amountTotal"
+                accessibilityLabel={`${current}, ${amount}`}
+                numberOfLines={1}
+                adjustsFontSizeToFit
+              >
                 {amount}
               </AppText>
               <AmountBar part={partLeft} color={walletColors[type]} height={14} />

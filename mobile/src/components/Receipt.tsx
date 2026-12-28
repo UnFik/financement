@@ -30,7 +30,11 @@ export function Receipt({ record, amount, type, values, open }: ReceiptProps) {
   const canvas = { backgroundColor: colors.canvas };
   const content = (
     <>
-      <View style={styles.summary}>
+      <View
+        accessible={!open}
+        accessibilityLabel={open ? undefined : [amount, recordName(record), type].join(', ')}
+        style={styles.summary}
+      >
         <View style={[styles.circle, canvas]}>
           <IconTile name={icon} tone={tone} />
         </View>

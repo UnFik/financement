@@ -17,15 +17,22 @@ const SMALLEST_PART = 4;
 
 export function PersonalBalance({ wallets }: { wallets: readonly Wallet[] }) {
   const { colors } = useTheme();
+  const title = t('wallets.personalBalance');
+  const amount = formatMoney(personalBalance(wallets));
   const shares = walletShares(wallets);
   const parts = wallets.flatMap((wallet) => {
     const share = shares.get(wallet.id);
     return share === undefined ? [] : [{ ...wallet, share }];
   });
   return (
-    <Card title={t('wallets.personalBalance')}>
-      <AppText variant="amountTotal" numberOfLines={1} adjustsFontSizeToFit>
-        {formatMoney(personalBalance(wallets))}
+    <Card title={title}>
+      <AppText
+        variant="amountTotal"
+        accessibilityLabel={`${title}, ${amount}`}
+        numberOfLines={1}
+        adjustsFontSizeToFit
+      >
+        {amount}
       </AppText>
       {parts.length > 0 && (
         <>
