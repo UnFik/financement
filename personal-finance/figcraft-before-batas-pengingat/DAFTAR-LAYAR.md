@@ -1,0 +1,112 @@
+# Daftar layar per fitur (dari PRD draf 3)
+
+Disusun System Analysist, 21 Desember 2026. Sumber: `PRD.md`. Kode dalam kurung adalah kriteria terima yang harus terlihat di layar.
+PRD disetujui owner pada 23 Desember 2026. Data contoh saja. Status [ADA] = sudah ada di page 01 Hening (terkunci).
+
+## 0. Fondasi dan umum
+- Sambutan dan buat dompet pertama + saldo awal (UMUM-2)
+- Beranda: total saldo pribadi, masuk/keluar bulan ini, anggaran perlu perhatian, jatuh tempo terdekat (UMUM-1); kartu saldo membuka Dompet; ikon profil di kanan atas membuka Pengaturan (UMUM-7)
+- Halaman kosong untuk setiap daftar: satu langkah berikutnya, tanpa data palsu (UMUM-3)
+- Kunci app: PIN dan biometrik (AMAN-3)
+- Pengaturan: awal periode / tanggal gajian (R-2, TGL-5), notifikasi, Kategori, Transaksi rutin, Impor transaksi (UMUM-7), Fitur AI, Simpan foto struk, keamanan, tentang data
+- Simpan foto struk: bawaan mati, berlaku untuk struk berikutnya (STRUK-16)
+- Fitur AI: server aplikasi, kunci API sendiri, atau belum dipilih (AI-1, AI-2)
+- Kunci API sendiri: isi alamat, model, dan kunci; memeriksa sambungan; sambungan gagal (AI-3, AI-4)
+- Kunci tersimpan: tersamar, ganti, hapus dengan konfirmasi (AI-3, AI-5)
+- Server terpilih dengan kunci tersimpan: kunci tetap terlihat, bisa dipakai lagi atau dihapus (AI-8)
+- Akun: buat akun, masuk, persetujuan kirim data ke server, keluar dari semua perangkat (AMAN-4)
+- Lupa kata sandi: minta tautan, periksa email (berlaku 1 jam, sekali pakai), kata sandi baru, berhasil, tautan tidak berlaku (SINK-11)
+- Syarat kata sandi: minimal 8 karakter, dan ditolak karena mudah ditebak, di Buat akun dan Kata sandi baru (SINK-12)
+- HP lain setelah ganti kata sandi: diminta masuk lagi, catatan tetap ada, perubahan yang belum terkirim menunggu (SINK-13)
+- Status sinkronisasi: waktu terakhir, perubahan belum terkirim (SINK-8); baris Hentikan sinkronisasi dan Keluar akun (UMUM-7)
+- Konflik: pilih versi (SINK-5), hapus atau pertahankan (SINK-6)
+- Masuk di HP berisi data: gabungkan atau batal (SINK-7)
+- Keluar akun dengan perubahan belum terkirim, semua terkirim, dan konfirmasi hapus data HP (SINK-9); hentikan sinkronisasi (SINK-10)
+- Ekspor data + peringatan data sensitif (DATA-1, DATA-3)
+- Hapus akun / hapus data di HP, dengan konfirmasi ulang; kunci API ikut terhapus dari HP (DATA-4, DATA-6, AI-5)
+
+## 1. Catat uang
+- Catat transaksi: keluar, masuk, transfer, biaya transfer [ADA: keluar] (CAT-2, CAT-3, CAT-4, CAT-8, CAT-11, CAT-13)
+- Ikon kamera di Pengeluaran membuka Izin foto struk (STRUK-17)
+- Panel Pilih kategori: belum terpilih, sudah terpilih, dan Bagi ke beberapa kategori (CAT-7, R-4.1)
+- Panel kategori pemasukan: belum terpilih, terisi, dan ganti (CAT-7, CAT-13)
+- Pilihan jenis catatan dari judul: Pengeluaran, Pemasukan, Transfer (CAT-12)
+- Bagi ke beberapa kategori + sisa yang belum dibagi (R-4.1, R-4.2)
+- Pilih, tambah, dan kelola favorit, isinya hanya nama (R-3.1, R-3.2, R-3.3)
+- Transaksi berulang: daftar "menunggu konfirmasi" dan atur jadwal (R-1.1, R-1.2)
+- Daftar transaksi: cari dan saring
+- Detail transaksi: ubah, hapus (CAT-5); tanpa baris catatan
+- Tempat sampah dan pulihkan, dengan sisa hari dari 30 hari (CAT-6)
+- Dompet: daftar (gaya 05 Lapis), detail, tambah/ubah, penyesuaian saldo (CAT-1, 4.4); baris Dompet bersama di luar saldo pribadi (KEL-14); baris Kekayaan pribadi (UMUM-7); varian dari Catat transaksi, dari Pemasukan, dan setelah keluar dari dompet bersama
+- Kategori: kelola dan arsip (CAT-7); daftar diarsipkan dan aktifkan lagi menjadi kategori biasa (TAG-20)
+
+## 2. Anggaran
+- Anggaran bulanan [ADA] (ANG-1, ANG-4)
+- Tambah batas dan ubah batas per kategori, salin dari bulan lalu (ANG-7); pos yang sudah punya batas membuka Ubah batas (ANG-9)
+- Bagian Dari tagihan: belum dibayar terpakai Rp 0 dengan jatuh tempo, sudah dibayar terpakai (TAG-12)
+- Detail pos dari tagihan, termasuk cicilan: angka pos dan angka laporan (TAG-12, TAG-13)
+- Detail kategori anggaran: transaksi yang memakai anggaran
+- Peringatan 80% dan 100% (ANG-2, ANG-3)
+
+## 3. Tagihan dan pengingat
+- Daftar tagihan [ADA] (TAG-4)
+- Tambah/ubah tagihan: nominal tetap atau berubah, pengulangan, cicilan N kali, waktu pengingat, pos anggaran (TAG-1, TAG-7, TAG-10, TAG-14)
+- Panel Jadwal: Sekali, Bulanan, Tahunan (TAG-19); contoh tahunan masuk anggaran penuh di periode jatuh tempo (TAG-14)
+- Panel Nominal: tetap dengan papan angka, atau berubah dan diisi saat membayar (TAG-6, TAG-18)
+- Panel Jatuh tempo: tanggal 1 sampai 31, tanggal dan bulan, atau satu tanggal di kalender (TAG-1, TAG-19)
+- Panel Pengingat dari formulir tagihan (TAG-9)
+- Sekali bayar: pos diarsipkan otomatis setelah periodenya lewat dan lunas (TAG-20)
+- Cicilan motor: penuh, dibayar sebagian, bayar sisa, cicilan ke-4 lunas (TAG-7, TAG-8)
+- Pilih pos anggaran: pos baru, pos yang ada, atau kartu kredit tanpa pos (TAG-11, TAG-15)
+- Masuk pos yang sudah punya batas: tambah batas atau tetap, dari Tambah maupun Ubah tagihan (TAG-11)
+- Hentikan tagihan: pos dan riwayat tetap ada (TAG-16)
+- Detail tagihan (Listrik, Internet, Cicilan motor) dengan tombol Ubah tagihan: riwayat bayar, bayar sebagian, sisa cicilan (TAG-4, TAG-7, TAG-8)
+- Sudah dibayar: pilih dompet, pos sudah terisi, batalkan tanda bayar (TAG-2, TAG-3, TAG-10)
+- Cakupan ubah: periode ini saja atau seterusnya (TAG-6)
+- Izin notifikasi ditolak + penjelasan (TAG-5); contoh notifikasi tanpa nominal (TAG-9)
+
+## 4. Kekayaan
+- Total kekayaan + rincian, bisa dibuka sampai catatan asal; dompet bersama terpisah (KAY-1, KEL-14)
+- Target tabungan: daftar, detail, sisihkan uang (KAY-2, KAY-3)
+- Utang dan piutang: daftar, detail, bayar cicilan pokok + bunga (KAY-4, KAY-5, KAY-8)
+- Investasi: daftar, perbarui nilai, tanda nilai lama (KAY-6, KAY-7)
+
+## 5. Laporan
+- Laporan bulan: masuk, keluar, selisih, rentang periode tertulis (LAP-1, LAP-4)
+- Per kategori + perbandingan bulan lalu, label "baru" (LAP-3); cicilan hanya bunga (TAG-13)
+- Tren 6 bulan, "belum ada catatan" (LAP-5)
+- Transaksi asal dari angka yang ditekan (LAP-6)
+- Versi teks/angka untuk setiap grafik (AKSES-7)
+
+## 6. Impor berkas
+- Pilih berkas dan dompet tujuan
+- Petakan kolom, tanya format tanggal/angka yang meragukan (IMP-3)
+- Pratinjau: siap, bermasalah, mungkin ganda (IMP-1, IMP-4, IMP-5)
+- Tawaran pasangkan transfer; peringatan tanggal sebelum saldo awal (IMP-10, IMP-9)
+- Hasil impor dan batalkan impor (IMP-6, IMP-7)
+
+## 7. Foto struk
+- Perlu akun atau kunci API: buat akun, masuk, pakai kunci sendiri, isi manual (STRUK-15); setelah masuk kembali ke izin foto struk; lupa kata sandi dari foto struk (SINK-11)
+- Pilih jalur AI saat punya akun tetapi belum memilih: server aplikasi atau kunci API sendiri; isi kunci, memeriksa, dan gagal dari pilihan ini (AI-9)
+- Izin jalur server: tujuan, siapa yang membaca, lama simpan (STRUK-9, STRUK-13)
+- Izin jalur kunci sendiri: alamat penyedia, dikirim langsung, lama simpan ikut penyedia (STRUK-9, AI-6)
+- Ambil foto atau pilih satu gambar (STRUK-10)
+- Sedang membaca
+- Draf hasil dengan tanda bagian meragukan; simpan foto mengikuti Pengaturan (STRUK-1, STRUK-3, STRUK-4, STRUK-6, STRUK-16)
+- Gagal, tanpa internet, isi manual (STRUK-5, STRUK-12)
+- Kunci ditolak, saldo penyedia habis, model tidak bisa membaca gambar (AI-7)
+- Batas pemakaian per akun di jalur server (STRUK-14)
+
+## 8. Dompet bersama
+- Penjelasan perlu akun (KEL-1)
+- Buat dompet bersama
+- Undang anggota dan pilih peran (KEL-2)
+- Terima undangan: pratinjau data yang dibagikan (KEL-2, PRIV-5)
+- Dompet bersama: saldo, transaksi dengan nama pembuat, laporan sendiri (KEL-3, KEL-6, LAP-8)
+- Anggota dilihat Pencatat: daftar, arti peran, dan keluar, tanpa undang atau atur peran (PRD 2.10)
+- Anggota, dompet, dan laporan dilihat Pemilik: undang, ubah peran, cabut akses + pesan batas (KEL-2, KEL-9, KEL-17)
+- Keluar dari dompet, tombolnya di bagian bawah Anggota / pemilik memilih pengganti (KEL-10, KEL-12)
+- Setoran dari dompet pribadi, oleh Pemilik dan oleh Pencatat (KEL-4)
+
+## Status layar wajib di design system
+Kosong, memuat, galat, tanpa internet, belum tersinkron, terlambat, melebihi batas, hanya baca (peran Pembaca), dan nonaktif.

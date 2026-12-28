@@ -1,0 +1,160 @@
+# Daftar layar per fitur (dari PRD draf 3)
+
+Disusun System Analysist, 21 Desember 2026. Sumber: `PRD.md`. Kode dalam kurung adalah kriteria terima yang harus terlihat di layar.
+PRD disetujui owner pada 23 Desember 2026. Data contoh saja. Status [ADA] = sudah ada di page 01 Hening (terkunci).
+
+## 0. Fondasi dan umum
+- Sambutan dan buat dompet pertama + saldo awal (UMUM-2)
+- Beranda tahap 1: tanpa anggaran dan tagihan; berisi catatan, belum ada catatan hari ini, dan kosong (UMUM-1, UMUM-3)
+- Beranda: total saldo pribadi, masuk/keluar bulan ini, anggaran perlu perhatian, jatuh tempo terdekat (UMUM-1); kartu saldo membuka Dompet; ikon profil di kanan atas membuka Pengaturan (UMUM-7)
+- Halaman kosong untuk setiap daftar: satu langkah berikutnya, tanpa data palsu (UMUM-3)
+- Kunci app: PIN dan biometrik (AMAN-3)
+- Hanya versi uji: pemberitahuan data belum dienkripsi di Beranda, Pengaturan, dan Catat; halaman "Bagian ini dibuat di tahap berikutnya" untuk tab dan baris milik tahap lain
+- Data belum bisa dibuka: coba lagi, atau mulai baru dengan konfirmasi (AMAN-1)
+- Halaman belum bisa dibuka: satu halaman gagal, catatan tetap ada, Coba lagi (AMAN-1)
+- Pengaturan: awal periode / tanggal gajian (R-2, TGL-5), notifikasi, Kategori, Transaksi rutin, Impor transaksi (UMUM-7), Fitur AI, Simpan foto struk, keamanan, tentang data
+- Simpan foto struk: bawaan mati, berlaku untuk struk berikutnya (STRUK-16)
+- Fitur AI: server aplikasi, kunci API sendiri, atau belum dipilih (AI-1, AI-2)
+- Kunci API sendiri: isi alamat, model, dan kunci; memeriksa sambungan; sambungan gagal (AI-3, AI-4)
+- Kunci tersimpan: tersamar, ganti, hapus dengan konfirmasi (AI-3, AI-5)
+- Server terpilih dengan kunci tersimpan: kunci tetap terlihat, bisa dipakai lagi atau dihapus (AI-8)
+- Akun: buat akun, masuk, persetujuan kirim data ke server, keluar dari semua perangkat (AMAN-4)
+- Lupa kata sandi: minta tautan, periksa email (berlaku 1 jam, sekali pakai), kata sandi baru, berhasil, tautan tidak berlaku (SINK-11)
+- Syarat kata sandi: minimal 15 karakter, saran memakai kalimat, tanpa simbol wajib, dan ditolak karena mudah ditebak, di Buat akun dan Kata sandi baru (SINK-12)
+- HP lain setelah ganti kata sandi: diminta masuk lagi, catatan tetap ada, perubahan yang belum terkirim menunggu (SINK-13)
+- Status sinkronisasi: waktu terakhir, perubahan belum terkirim (SINK-8); baris Hentikan sinkronisasi dan Keluar akun (UMUM-7)
+- Konflik: pilih versi (SINK-5), hapus atau pertahankan (SINK-6)
+- Masuk di HP berisi data: gabungkan atau batal (SINK-7)
+- Keluar akun dengan perubahan belum terkirim, semua terkirim, dan konfirmasi hapus data HP (SINK-9); hentikan sinkronisasi (SINK-10)
+- **Belum digambar, untuk tahap 2.** Izin kirim data menyebut bahwa catatan dikunci di HP dan apa yang tetap terlihat server (SINK-14, PRIV-7)
+- **Belum digambar, untuk tahap 2.** Kode pemulihan: tampilkan dan simpan, ketik ulang sebagian, salah ketik, buat kode baru (SINK-15, SINK-19)
+- **Belum digambar, untuk tahap 2.** HP baru: catatan masih terkunci, tampilkan QR, pindai QR dari HP lama, ketik kode pemulihan, kode salah (SINK-16)
+- **Belum digambar, untuk tahap 2.** Atur ulang kata sandi menjelaskan bahwa hanya akun yang pulih (SINK-17); semua HP dan kode hilang, coba lagi atau mulai baru (SINK-18); data dari server ditolak (SINK-20); perubahan dari HP lain hilang di server (SINK-21)
+- Ekspor data + peringatan data sensitif (DATA-1, DATA-3)
+- Hapus akun / hapus data di HP, dengan konfirmasi ulang; kunci API ikut terhapus dari HP (DATA-4, DATA-6, AI-5)
+
+## 1. Catat uang
+- Catat transaksi: keluar, masuk, transfer, biaya transfer [ADA: keluar] (CAT-2, CAT-3, CAT-4, CAT-8, CAT-11, CAT-13)
+- Ikon kamera di Pengeluaran membuka Izin foto struk (STRUK-17)
+- Panel Pilih kategori: belum terpilih, sudah terpilih, dan Bagi ke beberapa kategori (CAT-7, R-4.1)
+- Panel kategori pemasukan: belum terpilih, terisi, dan ganti (CAT-7, CAT-13)
+- Panel Pilih dompet: pengeluaran, pemasukan, transfer Dari dan Ke, dan Ubah transaksi; Tambah dompet kembali ke formulir; dompet di sisi lain transfer tidak bisa dipilih; transfer dengan satu dompet (CAT-1, CAT-3)
+- Panel Tanggal: hari ini, tanggal lain, dan bulan lain, tanpa tanggal setelah hari ini (CAT-5)
+- Tanggal sebelum saldo awal: majukan saldo awal atau ganti tanggal (4.4, IMP-9)
+- Biaya transfer: isi, ubah, dan hapus, dengan Total berkurang (CAT-4)
+- Gagal disimpan: isian tetap ada dan Coba lagi (CAT-8, UMUM-5)
+- Pilihan jenis catatan dari judul: Pengeluaran, Pemasukan, Transfer (CAT-12)
+- Bagi ke beberapa kategori + sisa yang belum dibagi: tambah, ganti kategori, ubah nominal, dan hapus bagian; berlebih; nominal berubah setelah dibagi (R-4.1, R-4.2)
+- Pilih, tambah, dan kelola favorit, isinya hanya nama, dengan konfirmasi hapus (R-3.1, R-3.2, R-3.3)
+- Transaksi berulang: daftar "menunggu konfirmasi" dan atur jadwal (R-1.1, R-1.2)
+- Daftar transaksi: cari dan saring; panel bulan, dompet, dan kategori, satu pilihan ditambah Semua
+- Detail transaksi: ubah, hapus (CAT-5); tanpa baris catatan; pengeluaran, pemasukan, transfer dengan biaya, yang dibagi, dan penyesuaian saldo, masing-masing dengan teks hapus (CAT-4, CAT-6)
+- Ubah transaksi: pengeluaran, pemasukan, transfer dengan biaya, dan yang dibagi; pilih dompet, tanggal, kategori, dan biaya (CAT-5)
+- Tempat sampah dan pulihkan, dengan sisa hari dari 30 hari (CAT-6)
+- Dompet: daftar (gaya 05 Lapis), detail, tambah/ubah, penyesuaian saldo (CAT-1, 4.4); baris Dompet bersama di luar saldo pribadi (KEL-14); baris Kekayaan pribadi (UMUM-7); varian dari Catat transaksi, dari Pemasukan, dan setelah keluar dari dompet bersama
+- Dompet tahap 1: arsipkan saat Rp 0, masih punya saldo, daftar diarsipkan, kartu kredit dengan Terutang, dan halaman dompet tanpa catatan (CAT-1, KAY-1)
+- Kategori: 13 bawaan, cari, tambah, ganti nama, pilih ikon, nama kosong, nama sudah dipakai, tidak ada hasil, diarsipkan kosong (CAT-7)
+- Kategori: kelola dan arsip (CAT-7); daftar diarsipkan dan aktifkan lagi menjadi kategori biasa (TAG-20)
+
+## 2. Anggaran
+- Anggaran bulanan [ADA] (ANG-1, ANG-4)
+- Tambah batas dan ubah batas per kategori, salin dari bulan lalu (ANG-7); pos yang sudah punya batas membuka Ubah batas (ANG-9)
+- Bagian Dari tagihan: belum dibayar terpakai Rp 0 dengan jatuh tempo, sudah dibayar terpakai (TAG-12)
+- Detail pos dari tagihan, termasuk cicilan: angka pos dan angka laporan (TAG-12, TAG-13)
+- Detail kategori anggaran: transaksi yang memakai anggaran
+- Peringatan 80% dan 100% (ANG-2, ANG-3); 80% tidak dikirim bila hanya batasnya yang berubah (ANG-11)
+- Pindah batas: pilih kategori sumber, batas sebelum dan sesudah beserta persentase barunya, Batal, dan keadaan Anggaran, detail kategori, Ubah batas, serta Beranda sesudahnya untuk setiap kategori sumber (ANG-10, ANG-11)
+
+## 3. Tagihan dan pengingat
+- Daftar tagihan [ADA] (TAG-4)
+- Tambah/ubah tagihan: nominal tetap atau berubah, pengulangan, cicilan N kali, waktu pengingat, pos anggaran (TAG-1, TAG-7, TAG-10, TAG-14)
+- Panel Jadwal: Sekali, Bulanan, Tahunan (TAG-19); contoh tahunan masuk anggaran penuh di periode jatuh tempo (TAG-14)
+- Panel Nominal: tetap dengan papan angka, atau berubah dan diisi saat membayar (TAG-6, TAG-18)
+- Perkiraan untuk tagihan baru yang nominalnya berubah, bulanan dan tahunan: diisi (pos bertanda Perkiraan) atau dilewati (pos belum ada batas) (TAG-18)
+- Panel Jatuh tempo: tanggal 1 sampai 31, tanggal dan bulan, atau satu tanggal di kalender (TAG-1, TAG-19)
+- Panel Pengingat dari formulir tagihan: tanpa pengingat, hari jatuh tempo, 1, 3, atau 7 hari sebelumnya (TAG-9, TAG-21)
+- Sekali bayar: pos diarsipkan otomatis setelah periodenya lewat dan lunas (TAG-20); baris Pengingat, pilihan yang tanggalnya sudah lewat tidak bisa dipilih (TAG-21)
+- Cicilan motor: penuh, dibayar sebagian, bayar sisa, cicilan ke-4 lunas (TAG-7, TAG-8)
+- Pilih pos anggaran: pos baru, pos yang ada, atau kartu kredit tanpa pos (TAG-11, TAG-15)
+- Masuk pos yang sudah punya batas: tambah batas atau tetap, dari Tambah maupun Ubah tagihan (TAG-11)
+- Hentikan tagihan: pos dan riwayat tetap ada (TAG-16)
+- Detail tagihan (Listrik, Internet, Cicilan motor) dengan tombol Ubah tagihan: riwayat bayar, bayar sebagian, sisa cicilan (TAG-4, TAG-7, TAG-8)
+- Sudah dibayar: pilih dompet, pos sudah terisi, batalkan tanda bayar (TAG-2, TAG-3, TAG-10)
+- Cakupan ubah: periode ini saja atau seterusnya (TAG-6)
+- Izin notifikasi ditolak + penjelasan (TAG-5); contoh notifikasi tanpa nominal (TAG-9)
+
+## 4. Kekayaan
+- Total kekayaan + rincian, bisa dibuka sampai catatan asal; dompet bersama terpisah (KAY-1, KEL-14)
+- Target tabungan: daftar, detail, sisihkan uang (KAY-2, KAY-3)
+- Utang dan piutang: daftar, detail, bayar cicilan pokok + bunga (KAY-4, KAY-5, KAY-8)
+- Investasi: daftar, perbarui nilai, tanda nilai lama (KAY-6, KAY-7)
+
+## 5. Laporan
+- Laporan bulan: masuk, keluar, selisih, rentang periode tertulis (LAP-1, LAP-4)
+- Per kategori + perbandingan bulan lalu, label "baru" (LAP-3); cicilan hanya bunga (TAG-13)
+- Tren 6 bulan, "belum ada catatan" (LAP-5)
+- Transaksi asal dari angka yang ditekan (LAP-6)
+- Versi teks/angka untuk setiap grafik (AKSES-7)
+
+## 6. Impor berkas
+- Pilih berkas dan dompet tujuan
+- Petakan kolom, tanya format tanggal/angka yang meragukan (IMP-3)
+- Pratinjau: siap, bermasalah, mungkin ganda (IMP-1, IMP-4, IMP-5)
+- Tawaran pasangkan transfer; peringatan tanggal sebelum saldo awal (IMP-10, IMP-9)
+- Hasil impor dan batalkan impor (IMP-6, IMP-7)
+
+## 7. Foto struk
+- Perlu akun atau kunci API: buat akun, masuk, pakai kunci sendiri, isi manual (STRUK-15); setelah masuk kembali ke izin foto struk; lupa kata sandi dari foto struk (SINK-11); mengetik dan kata sandi ditolak dari foto struk (SINK-12)
+- Pilih jalur AI saat punya akun tetapi belum memilih: server aplikasi atau kunci API sendiri; isi kunci, memeriksa, dan gagal dari pilihan ini (AI-9)
+- Izin jalur server: tujuan, siapa yang membaca (SumoPod, model DeepSeek), bisa di luar Indonesia, lama simpan (STRUK-9, STRUK-13)
+- Izin jalur kunci sendiri: alamat penyedia, dikirim langsung, lama simpan ikut penyedia (STRUK-9, AI-6)
+- Ambil foto atau pilih satu gambar (STRUK-10)
+- Sedang membaca
+- Draf hasil dengan tanda bagian meragukan; simpan foto mengikuti Pengaturan (STRUK-1, STRUK-3, STRUK-4, STRUK-6, STRUK-16)
+- Gagal, tanpa internet, isi manual (STRUK-5, STRUK-12)
+- Kunci ditolak, saldo penyedia habis, model tidak bisa membaca gambar (AI-7)
+- Batas pemakaian di jalur server: 50 foto per akun per bulan, dan batas semua akun (STRUK-14)
+
+## 8. Dompet bersama
+- Penjelasan perlu akun (KEL-1)
+- Buat dompet bersama
+- Undang anggota dan pilih peran, berlaku 7 hari (KEL-2)
+- Terima undangan: pratinjau data yang dibagikan (KEL-2, PRIV-5)
+- Dompet bersama: saldo, transaksi dengan nama pembuat, laporan sendiri (KEL-3, KEL-6, LAP-8)
+- Anggota dilihat Pencatat: daftar, arti peran, dan keluar, tanpa undang atau atur peran (PRD 2.10)
+- Anggota, dompet, dan laporan dilihat Pemilik: undang, ubah peran, cabut akses + pesan batas (KEL-2, KEL-9, KEL-17)
+- Keluar dari dompet, tombolnya di bagian bawah Anggota / pemilik memilih pengganti, Pencatat atau Pembaca, yang harus menyetujui (KEL-10, KEL-12)
+- Sesudah pengganti menerima peran: Belanja Rumah dan Anggota dengan dua orang, saldo tetap, catatan pemilik lama bertanda sudah keluar (KEL-10, KEL-12)
+- Tutup dompet: konfirmasi, hanya bisa dilihat selama 30 hari dengan tanggal hapus, batalkan penutupan (Pemilik), ekspor (Pemilik dan anggota) (KEL-12)
+- Anggota penuh, 6 dari 6 orang: tombol undang tidak bisa dipakai beserta alasannya (KEL-18)
+- Setoran dari dompet pribadi, oleh Pemilik dan oleh Pencatat (KEL-4)
+- **Belum digambar, untuk tahap 9.** Cocokkan kode keamanan antaranggota, dan pemberitahuan saat kodenya berubah (KEL-21)
+
+## Status layar wajib di design system
+Kosong, memuat, galat, tanpa internet, belum tersinkron, terlambat, melebihi batas, hanya baca (peran Pembaca), dan nonaktif.
+
+## Tambahan 28 Desember 2026: celah tahap 1
+Kode dan nomor layar di `figcraft/fitur-1-3.figcraft`. Rincian pintu masuk dan keluar ada di `figcraft/tahap-1/LAYAR-TAHAP-1.md`.
+- Bagi kategori, mulai dan hapus (R-4.1, R-4.2): 05J 60996, 05K 61044, 05L 61092, 05M 61140, 05N 61380, 05O 61428
+- Bagi kategori, Simpan ditolak (R-4.2): 06D 61188, 06E 61236, 06F 61284, 06G 61332
+- Catatan tersimpan, pemasukan dan transfer (CAT-8): 24H 61845, 24I 61902
+- Favorit pemasukan (R-3.3): 07B 61978, 07C 62028, 08B 62090, 08C 62154
+- Favorit transfer (R-3.3): 07D 62213, 07E 62263, 08D 62325, 08E 62389, 07F 62448
+- Nama favorit ditolak: sudah ada, kosong, terlalu panjang (R-3.3): 07G 62478, 07H 62540, 07I 62602
+- Ubah dompet, tanggal saldo dan batas paling akhir (4.4): 17C 62870, 20D 62912, 20E 62951, 20F 62990, 20G 63029, 20H 63068, 20I 63107, 20J 63146
+- Hitungan saldo, baris Penyesuaian hanya bila ada (4.4): 19A 63185, 17D 63216, 19B 63280, 19C 63311
+- Nama dompet ditolak: kosong, sudah ada, terlalu panjang (CAT-1): 18O 63342, 18P 63391, 18Q 63440
+- Kartu kredit: ubah, lebih bayar, sesuaikan, pindahkan (CAT-1, 4.4): 20K 64001, 16I 64199, 21B 64251, 03T 64636
+- Arsip ditolak: saldo di bawah nol, terutang, lebih bayar, kategori terakhir (CAT-1, CAT-7): 20L 64040, 20M 64093, 20N 64146, 22AF 64276, 21C 64611
+- Saldo awal dua dompet dimajukan (CAT-3, IMP-9): 03S 64306, 24J 64539
+- Dompet arsip aktif lagi setelah memulihkan catatan (CAT-6): 15B 64398
+- Halaman yang gagal dibuka, Coba lagi (AMAN-1): 29B 64780
+- Tidak dibuat: 16A 28433 dan 16C 28565. Pintu masuknya sudah diganti panel Pilih dompet. Menunggu tinjauan sebelum dihapus.
+
+## Tambahan 28 Desember 2026: selaras keputusan 87 sampai 90
+- Transfer, tombol Tukar Dari dan Ke: sudah ditukar, dan teks besar (CAT-3): 03U 66551, 03V 66643
+- Ubah transfer, Dari dan Ke ditukar (CAT-3, CAT-5): 13AP 66777
+- Ubah yang dibagi: pilih kategori dulu, kembali ke satu kategori, detail hasilnya (R-4.1, CAT-5): 13AQ 66227, 13AR 66287, 12E 66347
+- Catatan tersimpan, transfer tanpa biaya (CAT-8, CAT-4): 24K 66877
+- Favorit pemasukan kosong (R-3.3): 07J 66933
+- Kartu kredit: halaman dan hitungan, tanpa dan dengan penyesuaian (CAT-1, 4.4): 17E 66994, 19D 67058, 17F 67121, 19E 67185

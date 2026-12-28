@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galeri 10 Desain App Personal Finance</title>
+  <style>
+    :root {
+      --bg: #F4F5F7;
+      --surface: #FFFFFF;
+      --ink: #111827;
+      --muted: #4B5563;
+      --line: #E5E7EB;
+      --accent: #0F6B54;
+      --accent-soft: #E6F4F0;
+      --dark-pill: #111827;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 28px 24px 56px;
+    }
+    header {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    .title-block h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      letter-spacing: -0.02em;
+    }
+    .title-block p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 680px;
+    }
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .qlink {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #F9FAFB;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .qlink.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .qlink:hover { filter: brightness(0.96); text-decoration: none; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn.active {
+      background: var(--dark-pill);
+      border-color: var(--dark-pill);
+      color: #FFFFFF;
+    }
+    .compare-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
+      display: none;
+    }
+    .compare-box.open { display: block; }
+    .compare-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .compare-controls label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .compare-controls select {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid #D1D5DB;
+      background: #FFFFFF;
+      font-size: 13px;
+      color: var(--ink);
+      min-width: 240px;
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .compare-col {
+      background: #F9FAFB;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .compare-col h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .compare-col img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      cursor: zoom-in;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(17, 24, 39, 0.08);
+    }
+    .thumb-wrap {
+      background: #E5E7EB;
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+      height: 360px;
+      cursor: zoom-in;
+      position: relative;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .card-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .card-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.25;
+    }
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid var(--line);
+      background: #F9FAFB;
+      color: #374151;
+    }
+    .badge.gelap { background: #111827; color: #F9FAFB; border-color: #111827; }
+    .badge.hibrida { background: #0F2922; color: #F9FAFB; border-color: #0F2922; }
+    .desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .swatches {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+    }
+    .wcag {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 600;
+      color: #065F46;
+      background: #ECFDF5;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .actions {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .act-btn {
+      flex: 1;
+      min-width: 100px;
+      text-align: center;
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: #F9FAFB;
+      color: var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .act-btn.main {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+    .act-btn:hover { filter: brightness(0.95); text-decoration: none; }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 12, 16, 0.92);
+      display: none;
+      flex-direction: column;
+      z-index: 100;
+      padding: 16px;
+    }
+    .lightbox.open { display: flex; }
+    .lb-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #F9FAFB;
+      padding: 0 8px 12px;
+      gap: 12px;
+    }
+    .lb-title { font-size: 16px; font-weight: 700; }
+    .lb-controls { display: flex; gap: 8px; align-items: center; }
+    .lb-btn {
+      background: #1F2937;
+      color: #FFFFFF;
+      border: 1px solid #374151;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .lb-btn:hover { background: #374151; text-decoration: none; }
+    .lb-stage {
+      flex: 1;
+      overflow: auto;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-bottom: 16px;
+    }
+    .lb-stage img {
+      max-width: 100%;
+      width: 1120px;
+      height: auto;
+      border-radius: 8px;
+      background: #FFFFFF;
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    @media (max-width: 900px) {
+      .compare-grid { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-block">
+        <h1>Galeri 10 Desain App Personal Finance</h1>
+        <p>60 layar contoh (10 konsep × 6 halaman ponsel: Beranda &amp; Dompet, Catat Cepat &amp; Foto Struk, Anggaran Bulanan, Kalender Tagihan, Laporan &amp; Aliran Uang, Kekayaan &amp; Keluarga). Data contoh fiktif, Bahasa Indonesia, kontras WCAG AA.</p>
+      </div>
+      <div class="quick-links">
+        <a class="qlink primary" href="10-desain-personal-finance.pdf" target="_blank">Buka PDF 10 Halaman</a>
+        <a class="qlink" href="BRIEF.md" target="_blank">Brief Terpadu</a>
+        <a class="qlink" href="batch-1/notes-batch-1.md" target="_blank">Catatan 01–05</a>
+        <a class="qlink" href="batch-2/notes-batch-2.md" target="_blank">Catatan 06–10</a>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="filters" id="filters">
+        <button class="btn active" data-filter="all">Semua (10)</button>
+        <button class="btn" data-filter="Terang">Terang (7)</button>
+        <button class="btn" data-filter="Gelap">Gelap (2)</button>
+        <button class="btn" data-filter="Hibrida">Hibrida (1)</button>
+      </div>
+      <button class="btn" id="toggleCompare">Bandingkan 2 Desain Berdampingan</button>
+    </div>
+
+    <section class="compare-box" id="compareBox">
+      <div class="compare-controls">
+        <label for="selA">Bandingkan A:</label>
+        <select id="selA"></select>
+        <label for="selB">vs Bandingkan B:</label>
+        <select id="selB"></select>
+      </div>
+      <div class="compare-grid">
+        <div class="compare-col">
+          <h3><span id="titleA"></span><a id="linkA" target="_blank">Buka HTML</a></h3>
+          <img id="imgA" alt="Desain A">
+        </div>
+        <div class="compare-col">
+          <h3><span id="titleB"></span><a id="linkB" target="_blank">Buka HTML</a></h3>
+          <img id="imgB" alt="Desain B">
+        </div>
+      </div>
+    </section>
+
+    <main class="grid" id="grid"></main>
+
+    <footer>
+      Eksplorasi Arah Visual App Personal Finance · PRD Draf 3 · Seluruh angka adalah data contoh fiktif · 21 Desember 2026
+    </footer>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lb-top">
+      <div class="lb-title" id="lbTitle"></div>
+      <div class="lb-controls">
+        <button class="lb-btn" id="lbPrev">&larr; Sebelumnya</button>
+        <button class="lb-btn" id="lbNext">Berikutnya &rarr;</button>
+        <a class="lb-btn" id="lbHtml" target="_blank">Buka HTML</a>
+        <a class="lb-btn" id="lbPng" target="_blank">PNG Penuh</a>
+        <button class="lb-btn" id="lbClose">Tutup (Esc)</button>
+      </div>
+    </div>
+    <div class="lb-stage">
+      <img id="lbImg" alt="Pratinjau lembar desain">
+    </div>
+  </div>
+
+  <script>
+    const DESIGNS = [
+      {
+        num: "01",
+        name: "Tenang Nusantara",
+        mode: "Terang",
+        desc: "Kanvas editorial gading terbuka tanpa kotak berlapis, judul Fraunces, dek dompet horizontal berwarna, dan navigasi kapsul melayang.",
+        swatches: ["#FAF8F4", "#FFFFFF", "#18201D", "#0F6B54", "#C95D3A"],
+        wcag: "6,18:1 – 15,67:1",
+        png: "batch-1/sheets/01-tenang-nusantara.png",
+        html: "batch-1/design-01.html"
+      },
+      {
+        num: "02",
+        name: "Obsidiana Bersih",
+        mode: "Gelap",
+        desc: "Mode gelap arang OLED tanpa garis kotak kasar, ikon gradien lembut, modal sheet Catat Cepat, dan angka tabular JetBrains Mono.",
+        swatches: ["#0C0E12", "#151921", "#4EA8DE", "#38D39F", "#F4A261"],
+        wcag: "6,87:1 – 17,63:1",
+        png: "batch-1/sheets/02-obsidiana-bersih.png",
+        html: "batch-1/design-02.html"
+      },
+      {
+        num: "03",
+        name: "Ilustrasi Ceria",
+        mode: "Terang",
+        desc: "Header melengkung warna Biru Royal dan Koral dengan kartu arus kas menumpuk, dompet pastel ceria, dan keypad taktil ramah.",
+        swatches: ["#F7F9FC", "#FFFFFF", "#2451F2", "#FF6B5B", "#F5B700"],
+        wcag: "5,15:1 – 16,82:1",
+        png: "batch-1/sheets/03-ilustrasi-ceria.png",
+        html: "batch-1/design-03.html"
+      },
+      {
+        num: "04",
+        name: "Bento Terstruktur",
+        mode: "Terang",
+        desc: "Grid modular Bento 2 kolom asimetris, strip warna atas tiap dompet, kapsul sisa anggaran rata kanan, dan blok KPI rapi.",
+        swatches: ["#F1F5F9", "#FFFFFF", "#0F172A", "#0284C7", "#6D28D9"],
+        wcag: "4,86:1 – 16,30:1",
+        png: "batch-1/sheets/04-bento-terstruktur.png",
+        html: "batch-1/design-04.html"
+      },
+      {
+        num: "05",
+        name: "Kertas Saku",
+        mode: "Terang",
+        desc: "Buku kas minimalis ala Kakeibo terbuka tanpa bayangan berat, garis tipis dan ganda, Instrument Serif, dan stempel merah bata.",
+        swatches: ["#F8F8F5", "#E2E1D9", "#141413", "#264673", "#B83B2A"],
+        wcag: "6,43:1 – 17,32:1",
+        png: "batch-1/sheets/05-kertas-saku.png",
+        html: "batch-1/design-05.html"
+      },
+      {
+        num: "06",
+        name: "Mint & Gelap Kontras",
+        mode: "Hibrida",
+        desc: "Header pinus penuh dengan kartu saldo mengambang, kartu struk kertas bergerigi, bar anggaran ekstra tebal 26px, dan linimasa tagihan.",
+        swatches: ["#0F2922", "#F3F6F5", "#0E9F6E", "#D97706", "#C81E1E"],
+        wcag: "4,89:1 – 17,74:1",
+        png: "batch-2/sheets/06-mint-gelap-kontras.png",
+        html: "batch-2/design-06.html"
+      },
+      {
+        num: "07",
+        name: "Nordik Lembut",
+        mode: "Terang",
+        desc: "Kanvas slate bernapas lega, kartu dompet bertumpuk, baris anggaran terbuka berkapsul Sisa di kanan, dan kalender terbuka tanpa grid kaku.",
+        swatches: ["#F1F5F9", "#335C67", "#4F772D", "#7B2CBF", "#C85A17"],
+        wcag: "6,92:1 – 14,63:1",
+        png: "batch-2/sheets/07-nordik-lembut.png",
+        html: "batch-2/design-07.html"
+      },
+      {
+        num: "08",
+        name: "Midnight Indigo",
+        mode: "Gelap",
+        desc: "Hero aurora biru malam, dompet asimetris 2+1, pemindai struk bergaya viewfinder, laporan kurva bercahaya, dan 2 kartu Aset vs Utang.",
+        swatches: ["#0B1020", "#131B31", "#818CF8", "#2DD4BF", "#FB7185"],
+        wcag: "6,35:1 – 17,28:1",
+        png: "batch-2/sheets/08-midnight-indigo.png",
+        html: "batch-2/design-08.html"
+      },
+      {
+        num: "09",
+        name: "Garis Tegas Neo-Swiss",
+        mode: "Terang",
+        desc: "Editorial Swiss bergaris tegas 1,5px tanpa kartu membulat, angka besar, keypad rata tanpa celah, dan garis ganda pemisah Dompet Bersama.",
+        swatches: ["#FFFFFF", "#F4F4F5", "#18181B", "#1D4ED8", "#C2410C"],
+        wcag: "5,18:1 – 17,72:1",
+        png: "batch-2/sheets/09-garis-tegas-neoswiss.png",
+        html: "batch-2/design-09.html"
+      },
+      {
+        num: "10",
+        name: "Hangat Bumi & Keluarga",
+        mode: "Terang",
+        desc: "Hero zaitun berilustrasi organik, pemisahan Pribadi vs Keluarga (biru denim) paling tegas sejak Beranda, dan kartu profil 3 anggota keluarga.",
+        swatches: ["#FBF7F2", "#3D5A45", "#B8522E", "#3B5B78", "#2A2520"],
+        wcag: "6,29:1 – 14,23:1",
+        png: "batch-2/sheets/10-hangat-bumi-keluarga.png",
+        html: "batch-2/design-10.html"
+      }
+    ];
+
+    const grid = document.getElementById("grid");
+    const filters = document.getElementById("filters");
+    const compareBox = document.getElementById("compareBox");
+    const toggleCompare = document.getElementById("toggleCompare");
+    const selA = document.getElementById("selA");
+    const selB = document.getElementById("selB");
+    const lightbox = document.getElementById("lightbox");
+    let currentIdx = 0;
+
+    function badgeClass(mode) {
+      if (mode === "Gelap") return "badge gelap";
+      if (mode === "Hibrida") return "badge hibrida";
+      return "badge";
+    }
+
+    function renderGrid(filterMode) {
+      grid.innerHTML = "";
+      DESIGNS.forEach((d, idx) => {
+        if (filterMode !== "all" && d.mode !== filterMode) return;
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="thumb-wrap" data-idx="${idx}" title="Klik untuk memperbesar">
+            <img src="${d.png}" alt="${d.num} ${d.name}" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="card-head">
+              <div>
+                <span class="card-num">Desain ${d.num}</span>
+                <h2 class="card-title">${d.name}</h2>
+              </div>
+              <span class="${badgeClass(d.mode)}">${d.mode}</span>
+            </div>
+            <p class="desc">${d.desc}</p>
+            <div class="swatches">
+              ${d.swatches.map(hex => `<span class="swatch" style="background:${hex}" title="${hex}"></span>`).join("")}
+              <span class="wcag">WCAG ${d.wcag}</span>
+            </div>
+            <div class="actions">
+              <button class="act-btn main" data-zoom="${idx}">Perbesar Gambar</button>
+              <a class="act-btn" href="${d.html}" target="_blank">Buka HTML</a>
+              <a class="act-btn" href="${d.png}" target="_blank">Buka PNG</a>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function initCompare() {
+      DESIGNS.forEach((d, i) => {
+        const optA = new Option(`${d.num} · ${d.name} (${d.mode})`, String(i));
+        const optB = new Option(`${d.num} · ${d.name} (${d.mode})`, String(i));
+        selA.add(optA);
+        selB.add(optB);
+      });
+      selA.value = "0";
+      selB.value = "9";
+      updateCompare();
+    }
+
+    function updateCompare() {
+      const a = DESIGNS[Number(selA.value)];
+      const b = DESIGNS[Number(selB.value)];
+      document.getElementById("titleA").textContent = `${a.num} · ${a.name} (${a.mode})`;
+      document.getElementById("linkA").href = a.html;
+      const imgA = document.getElementById("imgA");
+      imgA.src = a.png;
+      imgA.onclick = () => openLightbox(Number(selA.value));
+
+      document.getElementById("titleB").textContent = `${b.num} · ${b.name} (${b.mode})`;
+      document.getElementById("linkB").href = b.html;
+      const imgB = document.getElementById("imgB");
+      imgB.src = b.png;
+      imgB.onclick = () => openLightbox(Number(selB.value));
+    }
+
+    function openLightbox(idx) {
+      currentIdx = (idx + DESIGNS.length) % DESIGNS.length;
+      const d = DESIGNS[currentIdx];
+      document.getElementById("lbTitle").textContent = `Desain ${d.num} · ${d.name} (${d.mode})`;
+      document.getElementById("lbImg").src = d.png;
+      document.getElementById("lbHtml").href = d.html;
+      document.getElementById("lbPng").href = d.png;
+      lightbox.classList.add("open");
+    }
+
+    filters.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-filter]");
+      if (!btn) return;
+      filters.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderGrid(btn.dataset.filter);
+    });
+
+    toggleCompare.addEventListener("click", () => {
+      const open = compareBox.classList.toggle("open");
+      toggleCompare.classList.toggle("active", open);
+    });
+
+    selA.addEventListener("change", updateCompare);
+    selB.addEventListener("change", updateCompare);
+
+    grid.addEventListener("click", (e) => {
+      const t = e.target.closest("[data-idx],[data-zoom]");
+      if (!t) return;
+      openLightbox(Number(t.dataset.idx ?? t.dataset.zoom));
+    });
+
+    document.getElementById("lbPrev").onclick = () => openLightbox(currentIdx - 1);
+    document.getElementById("lbNext").onclick = () => openLightbox(currentIdx + 1);
+    document.getElementById("lbClose").onclick = () => lightbox.classList.remove("open");
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.classList.remove("open"); });
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") lightbox.classList.remove("open");
+      if (e.key === "ArrowLeft") openLightbox(currentIdx - 1);
+      if (e.key === "ArrowRight") openLightbox(currentIdx + 1);
+    });
+
+    initCompare();
+    renderGrid("all");
+  </script>
+</body>
+</html>

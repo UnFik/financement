@@ -1,0 +1,353 @@
+﻿Page,Feature,Flow,Step,Frame and criteria,Direct instances,Locked
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.01   Mulai,1,00A / Splash terang   ·   placeholder logo,1,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.01   Mulai,2,00B / Splash gelap   ·   placeholder logo,1,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.01   Mulai,3,01 / Selamat datang   ·   UMUM-2,9,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.01   Mulai,4,01A / Datamu disimpan di HP ini   ·   UMUM-2 PRIV-2,9,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.01   Mulai,5,02 / Dompet pertama   ·   UMUM-2 CAT-1,12,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.01   Mulai,6,02A / Beranda kosong   ·   UMUM-3,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.01   Mulai,7,02B / Beranda kosong setelah Lewati   ·   UMUM-3,10,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.01   Mulai,8,03 / Beranda   ·   UMUM-1,14,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.01   Mulai,9,03A / Beranda digulir   ·   UMUM-1,15,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.02   Akses dan keamanan,1,04 / Buka aplikasi   ·   AMAN-3,5,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.02   Akses dan keamanan,2,07 / Keamanan   ·   AMAN-3 AMAN-4,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.03   Preferensi,1,05 / Pengaturan   ·   R-2 AMAN-3 AI-1 STRUK-16 UMUM-7,13,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.03   Preferensi,2,06 / Awal periode   ·   TGL-5 R-2.1–3,6,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.03   Preferensi,3,24 / Notifikasi   ·   TAG-5 KEL-13,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.03   Preferensi,4,"05A / Pengaturan, kunci sendiri   ·   AI-1 STRUK-16 UMUM-7",13,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.03   Preferensi,5,05B / Pengaturan digulir   ·   R-2 AMAN-3 UMUM-7,13,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.03   Preferensi,6,"05C / Pengaturan digulir, kunci sendiri   ·   AI-1 UMUM-7",13,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.03   Preferensi,7,"05D / Pengaturan, AI belum dipilih   ·   AI-5 UMUM-7",13,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.03   Preferensi,8,"05E / Pengaturan digulir, AI belum dipilih   ·   AI-5 UMUM-7",13,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.04   Akun dan akses masuk,1,08 / Buat akun   ·   AMAN-4 SINK-12,11,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.04   Akun dan akses masuk,2,09 / Masuk   ·   AMAN-4 SINK-11,11,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.04   Akun dan akses masuk,3,"09A / Masuk, sedang mengetik   ·   AMAN-4 SINK-11",8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.04   Akun dan akses masuk,4,09B / Email atau kata sandi salah   ·   AMAN-4 SINK-11,11,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.04   Akun dan akses masuk,5,25 / Login dibatasi   ·   AMAN-4,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.04   Akun dan akses masuk,6,"08A / Buat akun, sedang mengetik   ·   AMAN-4 SINK-12",8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.04   Akun dan akses masuk,7,08B / Kata sandi mudah ditebak   ·   SINK-12,10,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.05   Sinkronisasi,1,10 / Kirim data?   ·   SINK-2,10,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.05   Sinkronisasi,2,11 / Sinkronisasi   ·   SINK-8 UMUM-7,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.05   Sinkronisasi,3,"11A / Sedang mengirim   ·   SINK-4, SINK-8",8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.05   Sinkronisasi,4,"11B / Ada yang perlu dipilih   ·   SINK-5, SINK-6",10,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.05   Sinkronisasi,5,11C / Semua tersinkron   ·   SINK-8 UMUM-7,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.05   Sinkronisasi,6,12 / Pilih versi   ·   SINK-5,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.05   Sinkronisasi,7,13 / Catatan dihapus   ·   SINK-6,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.05   Sinkronisasi,8,14 / Gabungkan data?   ·   SINK-7,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.06   Keluar dan hentikan sinkronisasi,1,15 / Keluar akun   ·   SINK-9,9,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.06   Keluar dan hentikan sinkronisasi,2,16 / Hentikan sinkronisasi   ·   SINK-10,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.06   Keluar dan hentikan sinkronisasi,3,"15A / Keluar akun, semua terkirim   ·   SINK-9",9,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.06   Keluar dan hentikan sinkronisasi,4,15B / Keluar dan hapus data HP   ·   SINK-9,6,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.06   Keluar dan hentikan sinkronisasi,5,"15C / Keluar dan hapus data HP, semua terkirim   ·   SINK-9",6,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.07   Informasi dan ekspor,1,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.07   Informasi dan ekspor,2,18 / Ekspor data   ·   DATA-1 DATA-3,7,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.08   Hapus akun dan data,1,19 / Hapus akun   ·   DATA-4,6,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.08   Hapus akun dan data,2,20 / Konfirmasi ulang   ·   DATA-4,5,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.08   Hapus akun dan data,3,21 / Data di HP   ·   DATA-6 AI-5,6,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.08   Hapus akun dan data,4,22 / Hapus data lokal   ·   DATA-6 AI-5,5,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.08   Hapus akun dan data,5,23 / Semua perangkat   ·   AMAN-4,12,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.09   Fitur AI,1,26 / Fitur AI   ·   AI-1 AI-2,7,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.09   Fitur AI,2,"26A / Fitur AI, kunci sendiri   ·   AI-3 AI-5",10,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.09   Fitur AI,3,26B / Hapus kunci API   ·   AI-5,14,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.09   Fitur AI,4,"26C / Fitur AI, belum dipilih   ·   AI-1 AI-7",7,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.09   Fitur AI,5,"26D / Fitur AI, server dengan kunci tersimpan   ·   AI-5 AI-8",9,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.09   Fitur AI,6,26E / Hapus kunci yang tidak dipakai   ·   AI-5 AI-8,13,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.10   Kunci API sendiri,1,27 / Kunci API sendiri   ·   AI-3 AI-4,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.10   Kunci API sendiri,2,27A / Memeriksa sambungan   ·   AI-4,9,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.10   Kunci API sendiri,3,27B / Sambungan gagal   ·   AI-4 AI-7,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.10   Kunci API sendiri,4,"27C / Kunci API sendiri, dari belum dipilih   ·   AI-3 AI-4",8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.10   Kunci API sendiri,5,"27D / Memeriksa sambungan, dari belum dipilih   ·   AI-3 AI-4",9,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.10   Kunci API sendiri,6,"27E / Sambungan gagal, dari belum dipilih   ·   AI-3 AI-4",8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.10   Kunci API sendiri,7,27F / Ganti kunci API   ·   AI-3 AI-4,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.10   Kunci API sendiri,8,27G / Memeriksa kunci baru   ·   AI-3 AI-4,9,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.10   Kunci API sendiri,9,27H / Kunci baru gagal   ·   AI-3 AI-4,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.11   Lupa kata sandi,1,09C / Lupa kata sandi   ·   SINK-11,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.11   Lupa kata sandi,2,09D / Periksa email   ·   SINK-11,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.11   Lupa kata sandi,3,09E / Kata sandi baru   ·   SINK-11 SINK-12,9,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.11   Lupa kata sandi,4,09F / Kata sandi berhasil diganti   ·   SINK-11 SINK-13,6,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.11   Lupa kata sandi,5,09G / Tautan tidak berlaku   ·   SINK-11,7,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.11   Lupa kata sandi,6,"09H / Lupa kata sandi, sedang mengetik   ·   SINK-11",6,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.11   Lupa kata sandi,7,"09I / Kata sandi baru, sedang mengetik   ·   SINK-12",7,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.11   Lupa kata sandi,8,"09J / Kata sandi baru, mudah ditebak   ·   SINK-12",9,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.11   Lupa kata sandi,9,"09K / HP lain, masuk lagi   ·   SINK-13",9,False
+Alur fitur 0–8,F1   /   Catat uang,1.01   Catat transaksi,1,01 / Catat transaksi   ·   CAT-2 CAT-8 CAT-12,7,True
+Alur fitur 0–8,F1   /   Catat uang,1.01   Catat transaksi,2,01A / Nominal terisi   ·   CAT-2,7,False
+Alur fitur 0–8,F1   /   Catat uang,1.01   Catat transaksi,3,01B / Favorit dipilih   ·   R-3.1 R-3.3,7,False
+Alur fitur 0–8,F1   /   Catat uang,1.01   Catat transaksi,4,01C / Siap disimpan   ·   CAT-8 CAT-11 CAT-13,7,False
+Alur fitur 0–8,F1   /   Catat uang,1.01   Catat transaksi,5,01D / Ketik nama   ·   CAT-11,8,False
+Alur fitur 0–8,F1   /   Catat uang,1.01   Catat transaksi,6,01E / Pilih jenis catatan   ·   CAT-12,8,False
+Alur fitur 0–8,F1   /   Catat uang,1.01   Catat transaksi,7,04 / Isian belum lengkap   ·   CAT-2 CAT-11 CAT-13,7,False
+Alur fitur 0–8,F1   /   Catat uang,1.01   Catat transaksi,8,02 / Pemasukan   ·   CAT-2 CAT-12,7,False
+Alur fitur 0–8,F1   /   Catat uang,1.01   Catat transaksi,9,02A / Pilih jenis dari Pemasukan   ·   CAT-12,8,False
+Alur fitur 0–8,F1   /   Catat uang,1.01   Catat transaksi,10,02B / Pemasukan siap disimpan   ·   CAT-8 CAT-11 CAT-13,7,False
+Alur fitur 0–8,F1   /   Catat uang,1.01   Catat transaksi,11,02C / Pemasukan belum lengkap   ·   CAT-2 CAT-11 CAT-13,7,False
+Alur fitur 0–8,F1   /   Catat uang,1.01   Catat transaksi,12,03 / Transfer   ·   CAT-3 CAT-12,8,False
+Alur fitur 0–8,F1   /   Catat uang,1.01   Catat transaksi,13,03A / Pilih jenis dari Transfer   ·   CAT-12,9,False
+Alur fitur 0–8,F1   /   Catat uang,1.01   Catat transaksi,14,03B / Transfer siap disimpan   ·   CAT-3 CAT-4 CAT-8 CAT-11,8,False
+Alur fitur 0–8,F1   /   Catat uang,1.01   Catat transaksi,15,03C / Transfer belum lengkap   ·   CAT-2 CAT-11,8,False
+Alur fitur 0–8,F1   /   Catat uang,1.01   Catat transaksi,16,24 / Catatan tersimpan   ·   CAT-8,5,False
+Alur fitur 0–8,F1   /   Catat uang,1.02   Bagi kategori,1,05 / Bagi kategori   ·   R-4.1 R-4.2,6,False
+Alur fitur 0–8,F1   /   Catat uang,1.02   Bagi kategori,2,06 / Pembagian sesuai   ·   R-4.1,6,False
+Alur fitur 0–8,F1   /   Catat uang,1.03   Favorit,1,07 / Favorit   ·   R-3.1,9,False
+Alur fitur 0–8,F1   /   Catat uang,1.03   Favorit,2,07A / Tambah favorit   ·   R-3.3,12,False
+Alur fitur 0–8,F1   /   Catat uang,1.03   Favorit,3,08 / Ubah favorit   ·   R-3.2,13,False
+Alur fitur 0–8,F1   /   Catat uang,1.03   Favorit,4,04 / Favorit   ·   UMUM-3,4,False
+Alur fitur 0–8,F1   /   Catat uang,1.04   Transaksi rutin,1,09 / Transaksi rutin   ·   R-1.1 R-1.2,11,False
+Alur fitur 0–8,F1   /   Catat uang,1.04   Transaksi rutin,2,10 / Jadwal rutin   ·   R-1.1,9,False
+Alur fitur 0–8,F1   /   Catat uang,1.04   Transaksi rutin,3,05 / Jadwal   ·   UMUM-3,4,False
+Alur fitur 0–8,F1   /   Catat uang,1.05   Riwayat dan pencarian,1,11 / Transaksi   ·   CAT-5,18,False
+Alur fitur 0–8,F1   /   Catat uang,1.05   Riwayat dan pencarian,2,11A / Cari dan saring   ·   CAT-5,13,False
+Alur fitur 0–8,F1   /   Catat uang,1.05   Riwayat dan pencarian,3,12 / Detail transaksi   ·   CAT-5,5,False
+Alur fitur 0–8,F1   /   Catat uang,1.05   Riwayat dan pencarian,4,02 / Transaksi   ·   UMUM-3,4,False
+Alur fitur 0–8,F1   /   Catat uang,1.05   Riwayat dan pencarian,5,03 / Pencarian   ·   UMUM-3,8,False
+Alur fitur 0–8,F1   /   Catat uang,1.06   Ubah dan hapus,1,13 / Ubah transaksi   ·   CAT-5,8,False
+Alur fitur 0–8,F1   /   Catat uang,1.06   Ubah dan hapus,2,14 / Hapus transaksi   ·   CAT-5,7,False
+Alur fitur 0–8,F1   /   Catat uang,1.06   Ubah dan hapus,3,15 / Tempat sampah   ·   CAT-6,6,False
+Alur fitur 0–8,F1   /   Catat uang,1.06   Ubah dan hapus,4,06 / Tempat sampah   ·   UMUM-3,4,False
+Alur fitur 0–8,F1   /   Catat uang,1.07   Daftar dompet,1,16 / Dompet   ·   CAT-1 UMUM-7,11,False
+Alur fitur 0–8,F1   /   Catat uang,1.07   Daftar dompet,2,17 / Tunai   ·   CAT-1 4.4,13,False
+Alur fitur 0–8,F1   /   Catat uang,1.07   Daftar dompet,3,01 / Dompet   ·   UMUM-3,5,False
+Alur fitur 0–8,F1   /   Catat uang,1.07   Daftar dompet,4,"16A / Dompet, dari Catat transaksi   ·   CAT-1 UMUM-7",11,False
+Alur fitur 0–8,F1   /   Catat uang,1.07   Daftar dompet,5,"16B / Dompet, setelah keluar dari Belanja Rumah   ·   CAT-1 UMUM-7",11,False
+Alur fitur 0–8,F1   /   Catat uang,1.07   Daftar dompet,6,"16C / Dompet, dari Pemasukan   ·   CAT-1 UMUM-7",11,False
+Alur fitur 0–8,F1   /   Catat uang,1.08   Tambah dan kelola dompet,1,18 / Tambah dompet   ·   CAT-1,7,False
+Alur fitur 0–8,F1   /   Catat uang,1.08   Tambah dan kelola dompet,2,19 / Saldo awal tunai   ·   CAT-1,5,False
+Alur fitur 0–8,F1   /   Catat uang,1.08   Tambah dan kelola dompet,3,20 / Ubah dompet   ·   CAT-1,6,False
+Alur fitur 0–8,F1   /   Catat uang,1.08   Tambah dan kelola dompet,4,21 / Sesuaikan saldo   ·   4.4,5,False
+Alur fitur 0–8,F1   /   Catat uang,1.09   Kategori,1,22 / Kategori   ·   CAT-7 TAG-20,14,False
+Alur fitur 0–8,F1   /   Catat uang,1.09   Kategori,2,23 / Arsipkan kategori   ·   CAT-7,17,False
+Alur fitur 0–8,F1   /   Catat uang,1.09   Kategori,3,18 / Kategori   ·   UMUM-3,5,False
+Alur fitur 0–8,F1   /   Catat uang,1.09   Kategori,4,22A / Kategori diarsipkan   ·   CAT-7 TAG-20,5,False
+Alur fitur 0–8,F1   /   Catat uang,1.09   Kategori,5,22B / Servis motor aktif lagi   ·   CAT-7 TAG-20,7,False
+Alur fitur 0–8,F1   /   Catat uang,1.09   Kategori,6,"22C / Kategori, Servis motor aktif lagi   ·   CAT-7 TAG-20",14,False
+Alur fitur 0–8,F1   /   Catat uang,1.09   Kategori,7,"23A / Arsipkan kategori, Servis motor aktif lagi   ·   CAT-7 TAG-20",17,False
+Alur fitur 0–8,F1   /   Catat uang,1.10   Pilih kategori,1,01F / Pilih kategori   ·   CAT-7 CAT-13 R-4.1,17,False
+Alur fitur 0–8,F1   /   Catat uang,1.10   Pilih kategori,2,"01G / Kategori terisi, nominal kosong   ·   CAT-7 CAT-13 R-4.1",7,False
+Alur fitur 0–8,F1   /   Catat uang,1.10   Pilih kategori,3,"01H / Ganti kategori, nominal kosong   ·   CAT-7 CAT-13 R-4.1",17,False
+Alur fitur 0–8,F1   /   Catat uang,1.10   Pilih kategori,4,"01I / Pilih kategori, nominal terisi   ·   CAT-7 CAT-13 R-4.1",17,False
+Alur fitur 0–8,F1   /   Catat uang,1.10   Pilih kategori,5,"01J / Kategori terisi, belum ada nama   ·   CAT-7 CAT-13 R-4.1",7,False
+Alur fitur 0–8,F1   /   Catat uang,1.10   Pilih kategori,6,"01K / Ganti kategori, belum ada nama   ·   CAT-7 CAT-13 R-4.1",17,False
+Alur fitur 0–8,F1   /   Catat uang,1.10   Pilih kategori,7,"01L / Pilih kategori, favorit dipilih   ·   CAT-7 CAT-13 R-4.1",17,False
+Alur fitur 0–8,F1   /   Catat uang,1.10   Pilih kategori,8,"01M / Ganti kategori, siap disimpan   ·   CAT-7 CAT-13 R-4.1",17,False
+Alur fitur 0–8,F1   /   Catat uang,1.10   Pilih kategori,9,"01N / Ganti kategori, ketik nama   ·   CAT-7 CAT-13 R-4.1",18,False
+Alur fitur 0–8,F1   /   Catat uang,1.10   Pilih kategori,10,"04A / Pilih kategori, isian belum lengkap   ·   CAT-7 CAT-13 R-4.1",17,False
+Alur fitur 0–8,F1   /   Catat uang,1.11   Kategori pemasukan,1,02D / Pilih kategori pemasukan   ·   CAT-7 CAT-13,10,False
+Alur fitur 0–8,F1   /   Catat uang,1.11   Kategori pemasukan,2,02E / Kategori pemasukan terisi   ·   CAT-7 CAT-13,7,False
+Alur fitur 0–8,F1   /   Catat uang,1.11   Kategori pemasukan,3,"02F / Ganti kategori pemasukan, nominal kosong   ·   CAT-7 CAT-13",10,False
+Alur fitur 0–8,F1   /   Catat uang,1.11   Kategori pemasukan,4,02G / Ganti kategori pemasukan   ·   CAT-7 CAT-13,10,False
+Alur fitur 0–8,F1   /   Catat uang,1.11   Kategori pemasukan,5,"02H / Pilih kategori pemasukan, belum lengkap   ·   CAT-7 CAT-13",10,False
+Alur fitur 0–8,F2   /   Anggaran,2.01   Atur dan salin batas,1,01 / Anggaran   ·   ANG-1 ANG-4,9,True
+Alur fitur 0–8,F2   /   Anggaran,2.01   Atur dan salin batas,2,02 / Ubah batas   ·   ANG-1 ANG-9,8,False
+Alur fitur 0–8,F2   /   Anggaran,2.01   Atur dan salin batas,3,03 / Makan & Minum   ·   ANG-1 ANG-4,9,False
+Alur fitur 0–8,F2   /   Anggaran,2.01   Atur dan salin batas,4,06 / Salin batas   ·   ANG-7,11,False
+Alur fitur 0–8,F2   /   Anggaran,2.01   Atur dan salin batas,5,01B / Tambah batas   ·   ANG-1 ANG-9,8,False
+Alur fitur 0–8,F2   /   Anggaran,2.02   Peringatan batas,1,04 / Batas 80%   ·   ANG-2,8,False
+Alur fitur 0–8,F2   /   Anggaran,2.02   Peringatan batas,2,05 / Batas 100%   ·   ANG-2 ANG-3,8,False
+Alur fitur 0–8,F2   /   Anggaran,2.03   Kondisi kosong,1,07 / Anggaran   ·   UMUM-3,5,False
+Alur fitur 0–8,F2   /   Anggaran,2.04   Pos dari tagihan,1,01A / Anggaran digulir   ·   ANG-1 TAG-12,9,False
+Alur fitur 0–8,F2   /   Anggaran,2.04   Pos dari tagihan,2,"08 / Pos Listrik, belum dibayar   ·   TAG-10 TAG-12",7,False
+Alur fitur 0–8,F2   /   Anggaran,2.04   Pos dari tagihan,3,"09 / Pos Listrik, sudah dibayar   ·   TAG-12",7,False
+Alur fitur 0–8,F2   /   Anggaran,2.04   Pos dari tagihan,4,10 / Pos cicilan motor   ·   TAG-13 KAY-4,7,False
+Alur fitur 0–8,F2   /   Anggaran,2.05   Pindah batas,1,01C / Pindah batas dari Hiburan   ·   ANG-10,19,False
+Alur fitur 0–8,F2   /   Anggaran,2.05   Pindah batas,2,01D / Pindah batas dari Transportasi   ·   ANG-10,19,False
+Alur fitur 0–8,F2   /   Anggaran,2.05   Pindah batas,3,01E / Pindah batas dari Belanja Harian   ·   ANG-10,19,False
+Alur fitur 0–8,F2   /   Anggaran,2.05   Pindah batas,4,"01F / Pindah batas dari Hiburan, digulir   ·   ANG-10",19,False
+Alur fitur 0–8,F2   /   Anggaran,2.05   Pindah batas,5,"01G / Pindah batas dari Transportasi, digulir   ·   ANG-10",19,False
+Alur fitur 0–8,F2   /   Anggaran,2.05   Pindah batas,6,"01H / Pindah batas dari Belanja Harian, digulir   ·   ANG-10",19,False
+Alur fitur 0–8,F2   /   Anggaran,2.06   Sesudah batas dipindah,1,"01I / Anggaran, batas dipindah dari Hiburan   ·   ANG-10",9,False
+Alur fitur 0–8,F2   /   Anggaran,2.06   Sesudah batas dipindah,2,"01J / Anggaran, batas dipindah dari Transportasi   ·   ANG-10",9,False
+Alur fitur 0–8,F2   /   Anggaran,2.06   Sesudah batas dipindah,3,"01K / Anggaran, batas dipindah dari Belanja Harian   ·   ANG-10",9,False
+Alur fitur 0–8,F2   /   Anggaran,2.06   Sesudah batas dipindah,4,"01L / Anggaran, batas dipindah dari Hiburan, digulir   ·   ANG-10",9,False
+Alur fitur 0–8,F2   /   Anggaran,2.06   Sesudah batas dipindah,5,"01M / Anggaran, batas dipindah dari Transportasi, digulir   ·   ANG-10",9,False
+Alur fitur 0–8,F2   /   Anggaran,2.06   Sesudah batas dipindah,6,"01N / Anggaran, batas dipindah dari Belanja Harian, digulir   ·   ANG-10",9,False
+Alur fitur 0–8,F2   /   Anggaran,2.06   Sesudah batas dipindah,7,"03A / Makan & Minum, batas dipindah   ·   ANG-10",9,False
+Alur fitur 0–8,F2   /   Anggaran,2.06   Sesudah batas dipindah,8,"02B / Ubah batas, sesudah dipindah   ·   ANG-1 ANG-10",8,False
+Alur fitur 0–8,F2   /   Anggaran,2.06   Sesudah batas dipindah,9,"03D / Beranda, batas dipindah   ·   ANG-10",14,False
+Alur fitur 0–8,F3   /   Tagihan,3.01   Kelola tagihan,1,01 / Tagihan   ·   TAG-4 TAG-9,8,True
+Alur fitur 0–8,F3   /   Tagihan,3.01   Kelola tagihan,2,02 / Tambah tagihan   ·   TAG-1 TAG-7 TAG-10,9,False
+Alur fitur 0–8,F3   /   Tagihan,3.01   Kelola tagihan,3,03 / Ubah tagihan   ·   TAG-1 TAG-6 TAG-11 TAG-16,9,False
+Alur fitur 0–8,F3   /   Tagihan,3.01   Kelola tagihan,4,04 / Sekali bayar   ·   TAG-10 TAG-14 TAG-19 TAG-20 TAG-21,9,False
+Alur fitur 0–8,F3   /   Tagihan,3.02   Pembayaran,1,05 / Cicilan motor   ·   TAG-7 TAG-8,9,False
+Alur fitur 0–8,F3   /   Tagihan,3.02   Pembayaran,2,06 / Bayar sebagian   ·   TAG-8 TAG-13,7,False
+Alur fitur 0–8,F3   /   Tagihan,3.02   Pembayaran,3,07 / Sudah dibayar   ·   TAG-2 TAG-10,9,False
+Alur fitur 0–8,F3   /   Tagihan,3.02   Pembayaran,4,08 / Batalkan tanda bayar   ·   TAG-3,7,False
+Alur fitur 0–8,F3   /   Tagihan,3.02   Pembayaran,5,07A / Bayar Internet   ·   TAG-2 TAG-10 TAG-17,9,False
+Alur fitur 0–8,F3   /   Tagihan,3.02   Pembayaran,6,"05A / Cicilan motor, dibayar sebagian   ·   TAG-8",10,False
+Alur fitur 0–8,F3   /   Tagihan,3.02   Pembayaran,7,06A / Bayar sisa cicilan   ·   TAG-8,7,False
+Alur fitur 0–8,F3   /   Tagihan,3.02   Pembayaran,8,"05B / Cicilan motor, cicilan ke-4 lunas   ·   TAG-7",10,False
+Alur fitur 0–8,F3   /   Tagihan,3.03   Jadwal dan pengingat,1,09 / Ubah jadwal   ·   TAG-6,11,False
+Alur fitur 0–8,F3   /   Tagihan,3.03   Jadwal dan pengingat,2,11 / Pengingat   ·   TAG-9 TAG-21,5,False
+Alur fitur 0–8,F3   /   Tagihan,3.03   Jadwal dan pengingat,3,10 / Izin ditolak   ·   TAG-5,8,False
+Alur fitur 0–8,F3   /   Tagihan,3.03   Jadwal dan pengingat,4,12 / Listrik   ·   TAG-4,7,False
+Alur fitur 0–8,F3   /   Tagihan,3.03   Jadwal dan pengingat,5,12A / Internet   ·   TAG-4,6,False
+Alur fitur 0–8,F3   /   Tagihan,3.04   Kondisi kosong,1,08 / Tagihan   ·   UMUM-3,5,False
+Alur fitur 0–8,F3   /   Tagihan,3.04   Kondisi kosong,2,09 / Riwayat   ·   UMUM-3,4,False
+Alur fitur 0–8,F3   /   Tagihan,3.05   Pos anggaran tagihan,1,02A / Pilih pos anggaran   ·   TAG-10 TAG-11,15,False
+Alur fitur 0–8,F3   /   Tagihan,3.05   Pos anggaran tagihan,2,"02B / Kartu kredit, tanpa pos   ·   TAG-15",9,False
+Alur fitur 0–8,F3   /   Tagihan,3.05   Pos anggaran tagihan,3,03A / Pindah pos anggaran   ·   TAG-11,15,False
+Alur fitur 0–8,F3   /   Tagihan,3.05   Pos anggaran tagihan,4,03B / Masuk pos Rumah   ·   TAG-11,14,False
+Alur fitur 0–8,F3   /   Tagihan,3.05   Pos anggaran tagihan,5,03C / Hentikan tagihan   ·   TAG-16,13,False
+Alur fitur 0–8,F3   /   Tagihan,3.06   Masuk pos yang sudah ada,1,02C / Masuk pos Transportasi   ·   TAG-11,14,False
+Alur fitur 0–8,F3   /   Tagihan,3.06   Masuk pos yang sudah ada,2,02D / Masuk pos Rumah   ·   TAG-11,14,False
+Alur fitur 0–8,F3   /   Tagihan,3.06   Masuk pos yang sudah ada,3,03D / Masuk pos Transportasi   ·   TAG-11,14,False
+Alur fitur 0–8,F3   /   Tagihan,3.06   Masuk pos yang sudah ada,4,"03E / Kartu kredit, tanpa pos   ·   TAG-15",10,False
+Alur fitur 0–8,F3   /   Tagihan,3.07   Jadwal tagihan,1,02E / Pilih jadwal   ·   TAG-19,14,False
+Alur fitur 0–8,F3   /   Tagihan,3.07   Jadwal tagihan,2,"02F / Tambah tagihan, tahunan   ·   TAG-14 TAG-19",9,False
+Alur fitur 0–8,F3   /   Tagihan,3.07   Jadwal tagihan,3,"02G / Pilih pos, tagihan tahunan   ·   TAG-10 TAG-14",13,False
+Alur fitur 0–8,F3   /   Tagihan,3.07   Jadwal tagihan,4,"02H / Masuk pos Transportasi, tahunan   ·   TAG-11 TAG-14",14,False
+Alur fitur 0–8,F3   /   Tagihan,3.07   Jadwal tagihan,5,02I / Ganti jadwal tahunan   ·   TAG-19,14,False
+Alur fitur 0–8,F3   /   Tagihan,3.07   Jadwal tagihan,6,"02J / Pilih jadwal, kartu kredit   ·   TAG-15 TAG-19",14,False
+Alur fitur 0–8,F3   /   Tagihan,3.07   Jadwal tagihan,7,03F / Ganti jadwal tagihan   ·   TAG-6 TAG-19,14,False
+Alur fitur 0–8,F3   /   Tagihan,3.07   Jadwal tagihan,8,"03G / Ganti jadwal, kartu kredit   ·   TAG-15 TAG-19",15,False
+Alur fitur 0–8,F3   /   Tagihan,3.07   Jadwal tagihan,9,"04A / Pilih jadwal, dari sekali bayar   ·   TAG-19",14,False
+Alur fitur 0–8,F3   /   Tagihan,3.07   Jadwal tagihan,10,"04B / Pilih pos, sekali bayar   ·   TAG-10 TAG-20",13,False
+Alur fitur 0–8,F3   /   Tagihan,3.07   Jadwal tagihan,11,"04C / Masuk pos Transportasi, sekali bayar   ·   TAG-11 TAG-20",14,False
+Alur fitur 0–8,F3   /   Tagihan,3.08   Nominal tagihan baru,1,02K / Nominal tetap   ·   TAG-6,15,False
+Alur fitur 0–8,F3   /   Tagihan,3.08   Nominal tagihan baru,2,02L / Nominal berubah   ·   TAG-6 TAG-18,16,False
+Alur fitur 0–8,F3   /   Tagihan,3.08   Nominal tagihan baru,3,"02M / Tambah tagihan, tanpa perkiraan   ·   TAG-6 TAG-18",9,False
+Alur fitur 0–8,F3   /   Tagihan,3.08   Nominal tagihan baru,4,"02N / Nominal tetap, tahunan   ·   TAG-6",15,False
+Alur fitur 0–8,F3   /   Tagihan,3.08   Nominal tagihan baru,5,"02O / Nominal berubah, tahunan   ·   TAG-6 TAG-18",16,False
+Alur fitur 0–8,F3   /   Tagihan,3.08   Nominal tagihan baru,6,"02P / Tambah tagihan, tahunan, tanpa perkiraan   ·   TAG-6 TAG-18",9,False
+Alur fitur 0–8,F3   /   Tagihan,3.08   Nominal tagihan baru,7,"02Q / Nominal tetap, kartu kredit   ·   TAG-6",15,False
+Alur fitur 0–8,F3   /   Tagihan,3.08   Nominal tagihan baru,8,"02R / Nominal berubah, kartu kredit   ·   TAG-6 TAG-18",14,False
+Alur fitur 0–8,F3   /   Tagihan,3.08   Nominal tagihan baru,9,"02S / Tambah tagihan, kartu kredit, nominal tetap   ·   TAG-6",9,False
+Alur fitur 0–8,F3   /   Tagihan,3.08   Nominal tagihan baru,10,"04D / Nominal, sekali bayar   ·   TAG-19",13,False
+Alur fitur 0–8,F3   /   Tagihan,"3.09   Nominal, ubah tagihan",1,"03H / Nominal tetap, ubah tagihan   ·   TAG-6",15,False
+Alur fitur 0–8,F3   /   Tagihan,"3.09   Nominal, ubah tagihan",2,"03I / Nominal berubah, ubah tagihan   ·   TAG-6 TAG-18",15,False
+Alur fitur 0–8,F3   /   Tagihan,"3.09   Nominal, ubah tagihan",3,"03J / Ubah tagihan, nominal tetap   ·   TAG-6",9,False
+Alur fitur 0–8,F3   /   Tagihan,"3.09   Nominal, ubah tagihan",4,"03K / Nominal tetap, ubah kartu kredit   ·   TAG-6",16,False
+Alur fitur 0–8,F3   /   Tagihan,"3.09   Nominal, ubah tagihan",5,"03L / Nominal berubah, ubah kartu kredit   ·   TAG-6 TAG-18",15,False
+Alur fitur 0–8,F3   /   Tagihan,"3.09   Nominal, ubah tagihan",6,"03M / Ubah tagihan, kartu kredit, nominal tetap   ·   TAG-6",10,False
+Alur fitur 0–8,F3   /   Tagihan,3.10   Tanggal jatuh tempo,1,02T / Pilih tanggal   ·   TAG-1 TAG-19,14,False
+Alur fitur 0–8,F3   /   Tagihan,3.10   Tanggal jatuh tempo,2,"02U / Pilih tanggal, tahunan   ·   TAG-19",14,False
+Alur fitur 0–8,F3   /   Tagihan,3.10   Tanggal jatuh tempo,3,"02Z / Pilih tanggal, kartu kredit   ·   TAG-1 TAG-19",14,False
+Alur fitur 0–8,F3   /   Tagihan,3.10   Tanggal jatuh tempo,4,"03N / Pilih tanggal, ubah tagihan   ·   TAG-1 TAG-19",14,False
+Alur fitur 0–8,F3   /   Tagihan,3.10   Tanggal jatuh tempo,5,"03O / Pilih tanggal, ubah kartu kredit   ·   TAG-1 TAG-19",15,False
+Alur fitur 0–8,F3   /   Tagihan,3.10   Tanggal jatuh tempo,6,"04E / Pilih tanggal, sekali bayar   ·   TAG-19",13,False
+Alur fitur 0–8,F3   /   Tagihan,3.11   Pengingat tagihan,1,02V / Pilih pengingat   ·   TAG-9 TAG-21,16,False
+Alur fitur 0–8,F3   /   Tagihan,3.11   Pengingat tagihan,2,"02W / Tambah tagihan, pengingat 1 hari   ·   TAG-9",9,False
+Alur fitur 0–8,F3   /   Tagihan,3.11   Pengingat tagihan,3,"02X / Pilih pengingat, tahunan   ·   TAG-9 TAG-21",16,False
+Alur fitur 0–8,F3   /   Tagihan,3.11   Pengingat tagihan,4,"02Y / Tambah tagihan, tahunan, pengingat 1 hari   ·   TAG-9",9,False
+Alur fitur 0–8,F3   /   Tagihan,3.11   Pengingat tagihan,5,"02AA / Pilih pengingat, kartu kredit   ·   TAG-9 TAG-21",16,False
+Alur fitur 0–8,F3   /   Tagihan,3.11   Pengingat tagihan,6,"02AB / Tambah tagihan, kartu kredit, pengingat 1 hari   ·   TAG-9",9,False
+Alur fitur 0–8,F3   /   Tagihan,3.11   Pengingat tagihan,7,"03P / Pilih pengingat, ubah tagihan   ·   TAG-9 TAG-21",16,False
+Alur fitur 0–8,F3   /   Tagihan,3.11   Pengingat tagihan,8,"03Q / Ubah tagihan, pengingat 3 hari   ·   TAG-9",9,False
+Alur fitur 0–8,F3   /   Tagihan,3.11   Pengingat tagihan,9,"03R / Pilih pengingat, ubah kartu kredit   ·   TAG-9 TAG-21",17,False
+Alur fitur 0–8,F3   /   Tagihan,3.11   Pengingat tagihan,10,"03S / Ubah tagihan, kartu kredit, pengingat 3 hari   ·   TAG-9",10,False
+Alur fitur 0–8,F3   /   Tagihan,3.12   Perkiraan tagihan baru,1,02AC / Isi perkiraan   ·   TAG-18,13,False
+Alur fitur 0–8,F3   /   Tagihan,3.12   Perkiraan tagihan baru,2,"02AD / Nominal berubah, perkiraan terisi   ·   TAG-18",16,False
+Alur fitur 0–8,F3   /   Tagihan,3.12   Perkiraan tagihan baru,3,"02AE / Tambah tagihan, dengan perkiraan   ·   TAG-18",9,False
+Alur fitur 0–8,F3   /   Tagihan,3.12   Perkiraan tagihan baru,4,"02AF / Pos Cicilan motor, perkiraan   ·   TAG-18",7,False
+Alur fitur 0–8,F3   /   Tagihan,3.12   Perkiraan tagihan baru,5,"02AG / Pos Cicilan motor, belum ada batas   ·   TAG-18",7,False
+Alur fitur 0–8,F3   /   Tagihan,3.12   Perkiraan tagihan baru,6,"02AH / Isi perkiraan, tahunan   ·   TAG-18",13,False
+Alur fitur 0–8,F3   /   Tagihan,3.12   Perkiraan tagihan baru,7,"02AI / Nominal berubah, perkiraan terisi, tahunan   ·   TAG-18",16,False
+Alur fitur 0–8,F3   /   Tagihan,3.12   Perkiraan tagihan baru,8,"02AJ / Tambah tagihan, tahunan, dengan perkiraan   ·   TAG-18",9,False
+Alur fitur 0–8,F3   /   Tagihan,3.12   Perkiraan tagihan baru,9,"02AK / Pos Pajak kendaraan, perkiraan   ·   TAG-18",7,False
+Alur fitur 0–8,F3   /   Tagihan,3.12   Perkiraan tagihan baru,10,"02AL / Pos Pajak kendaraan, belum ada batas   ·   TAG-18",7,False
+Alur fitur 0–8,F3   /   Tagihan,3.13   Pilihan pengingat,1,"02AM / Tambah tagihan, tanpa pengingat   ·   TAG-21",9,False
+Alur fitur 0–8,F3   /   Tagihan,3.13   Pilihan pengingat,2,"02AN / Tambah tagihan, pengingat hari jatuh tempo   ·   TAG-21",9,False
+Alur fitur 0–8,F3   /   Tagihan,3.13   Pilihan pengingat,3,"02AO / Tambah tagihan, pengingat 7 hari   ·   TAG-21",9,False
+Alur fitur 0–8,F3   /   Tagihan,3.13   Pilihan pengingat,4,"04F / Pilih pengingat, sekali bayar   ·   TAG-21",16,False
+Alur fitur 0–8,F3   /   Tagihan,3.13   Pilihan pengingat,5,"04G / Sekali bayar, pengingat hari jatuh tempo   ·   TAG-21",9,False
+Alur fitur 0–8,F4   /   Kekayaan,4.01   Ringkasan dan saldo,1,01 / Kekayaan pribadi   ·   KAY-1 KEL-14,9,False
+Alur fitur 0–8,F4   /   Kekayaan,4.01   Ringkasan dan saldo,2,13 / Saldo dompet   ·   KAY-1,9,False
+Alur fitur 0–8,F4   /   Kekayaan,4.02   Target tabungan,1,02 / Target tabungan   ·   KAY-2,6,False
+Alur fitur 0–8,F4   /   Kekayaan,4.02   Target tabungan,2,03 / Buat target   ·   KAY-2,6,False
+Alur fitur 0–8,F4   /   Kekayaan,4.02   Target tabungan,3,04 / Laptop   ·   KAY-2,8,False
+Alur fitur 0–8,F4   /   Kekayaan,4.02   Target tabungan,4,05 / Sisihkan uang   ·   KAY-3,6,False
+Alur fitur 0–8,F4   /   Kekayaan,4.02   Target tabungan,5,10 / Tabungan   ·   UMUM-3,4,False
+Alur fitur 0–8,F4   /   Kekayaan,4.03   Utang dan piutang,1,06 / Utang dan piutang   ·   KAY-5,9,False
+Alur fitur 0–8,F4   /   Kekayaan,4.03   Utang dan piutang,2,07 / Utang motor   ·   KAY-4,10,False
+Alur fitur 0–8,F4   /   Kekayaan,4.03   Utang dan piutang,3,08 / Piutang Dina   ·   KAY-1,3,False
+Alur fitur 0–8,F4   /   Kekayaan,4.03   Utang dan piutang,4,11 / Utang   ·   UMUM-3,4,False
+Alur fitur 0–8,F4   /   Kekayaan,4.03   Utang dan piutang,5,12 / Piutang   ·   UMUM-3,4,False
+Alur fitur 0–8,F4   /   Kekayaan,4.04   Pembayaran utang,1,09 / Bayar cicilan   ·   KAY-4,7,False
+Alur fitur 0–8,F4   /   Kekayaan,4.04   Pembayaran utang,2,10 / Lebih bayar   ·   KAY-8,9,False
+Alur fitur 0–8,F4   /   Kekayaan,4.05   Investasi,1,11 / Investasi   ·   KAY-6 KAY-7,8,False
+Alur fitur 0–8,F4   /   Kekayaan,4.05   Investasi,2,12 / Nilai emas   ·   KAY-6,7,False
+Alur fitur 0–8,F4   /   Kekayaan,4.05   Investasi,3,13 / Investasi   ·   UMUM-3,4,False
+Alur fitur 0–8,F5   /   Laporan,5.01   Rincian pengeluaran,1,01 / Laporan   ·   LAP-1 LAP-4 R-2,7,False
+Alur fitur 0–8,F5   /   Laporan,5.01   Rincian pengeluaran,2,02 / Pengeluaran   ·   LAP-1 LAP-3 LAP-4,10,False
+Alur fitur 0–8,F5   /   Laporan,5.01   Rincian pengeluaran,3,03 / Makan & Minum   ·   LAP-3 LAP-6,9,False
+Alur fitur 0–8,F5   /   Laporan,5.02   Tren dan periode,1,04 / Tren 6 bulan   ·   LAP-5 AKSES-7,4,False
+Alur fitur 0–8,F5   /   Laporan,5.02   Tren dan periode,2,05 / Sumber pemasukan   ·   LAP-6,7,False
+Alur fitur 0–8,F5   /   Laporan,5.02   Tren dan periode,3,06 / Laporan bulan kalender   ·   LAP-1 LAP-3 LAP-4,7,False
+Alur fitur 0–8,F5   /   Laporan,5.03   Kondisi kosong,1,14 / Laporan   ·   UMUM-3,5,False
+Alur fitur 0–8,F5   /   Laporan,5.03   Kondisi kosong,2,19 / Pengeluaran   ·   UMUM-3,4,False
+Alur fitur 0–8,F6   /   Impor,6.01   Siapkan berkas,1,01 / Impor transaksi   ·   IMP-1,6,False
+Alur fitur 0–8,F6   /   Impor,6.01   Siapkan berkas,2,02 / Pasangkan kolom   ·   IMP-3,8,False
+Alur fitur 0–8,F6   /   Impor,6.01   Siapkan berkas,3,03 / Pastikan format   ·   IMP-3,6,False
+Alur fitur 0–8,F6   /   Impor,6.01   Siapkan berkas,4,04 / Pratinjau impor   ·   IMP-1,9,False
+Alur fitur 0–8,F6   /   Impor,6.02   Periksa transaksi,1,05 / Mungkin ganda   ·   IMP-4 IMP-5,7,False
+Alur fitur 0–8,F6   /   Impor,6.02   Periksa transaksi,2,06 / Pasangkan transfer   ·   IMP-10,6,False
+Alur fitur 0–8,F6   /   Impor,6.02   Periksa transaksi,3,07 / Sebelum saldo awal   ·   IMP-9,8,False
+Alur fitur 0–8,F6   /   Impor,6.03   Hasil dan pembatalan,1,08 / Hasil impor   ·   IMP-6,8,False
+Alur fitur 0–8,F6   /   Impor,6.03   Hasil dan pembatalan,2,09 / Batalkan impor   ·   IMP-7,7,False
+Alur fitur 0–8,F6   /   Impor,6.03   Hasil dan pembatalan,3,17 / Impor   ·   UMUM-3,4,False
+Alur fitur 0–8,F7   /   Foto struk,7.01   Ambil dan periksa foto,1,01 / Izin foto struk   ·   STRUK-9 STRUK-13,6,False
+Alur fitur 0–8,F7   /   Foto struk,7.01   Ambil dan periksa foto,2,02 / Foto struk   ·   STRUK-10,6,False
+Alur fitur 0–8,F7   /   Foto struk,7.01   Ambil dan periksa foto,3,03 / Membaca struk   ·   STRUK-1,4,False
+Alur fitur 0–8,F7   /   Foto struk,7.01   Ambil dan periksa foto,4,04 / Periksa draf   ·   STRUK-1 STRUK-4 STRUK-6 STRUK-16,9,False
+Alur fitur 0–8,F7   /   Foto struk,7.01   Ambil dan periksa foto,5,"01A / Izin foto, kunci sendiri   ·   AI-6 STRUK-9",6,False
+Alur fitur 0–8,F7   /   Foto struk,7.02   Kendala pembacaan,1,05 / Total tidak terbaca   ·   STRUK-3,8,False
+Alur fitur 0–8,F7   /   Foto struk,7.02   Kendala pembacaan,2,06 / Gagal dibaca   ·   STRUK-5,6,False
+Alur fitur 0–8,F7   /   Foto struk,7.02   Kendala pembacaan,3,06A / Kunci ditolak   ·   AI-7,6,False
+Alur fitur 0–8,F7   /   Foto struk,7.02   Kendala pembacaan,4,06B / Saldo penyedia habis   ·   AI-7,6,False
+Alur fitur 0–8,F7   /   Foto struk,7.02   Kendala pembacaan,5,06C / Model tanpa gambar   ·   AI-7,6,False
+Alur fitur 0–8,F7   /   Foto struk,7.03   Akses dan batas penggunaan,1,07 / Kamera ditolak   ·   STRUK-5,5,False
+Alur fitur 0–8,F7   /   Foto struk,7.03   Akses dan batas penggunaan,2,08 / Tanpa internet   ·   STRUK-12,4,False
+Alur fitur 0–8,F7   /   Foto struk,7.03   Akses dan batas penggunaan,3,09 / Batas pemakaian   ·   STRUK-14,5,False
+Alur fitur 0–8,F7   /   Foto struk,7.03   Akses dan batas penggunaan,4,10 / Perlu akun   ·   STRUK-15,8,False
+Alur fitur 0–8,F7   /   Foto struk,7.03   Akses dan batas penggunaan,5,10A / Buat akun untuk foto struk   ·   STRUK-15 AMAN-4 SINK-12,11,False
+Alur fitur 0–8,F7   /   Foto struk,7.03   Akses dan batas penggunaan,6,10B / Masuk untuk foto struk   ·   STRUK-15 AMAN-4 SINK-11,11,False
+Alur fitur 0–8,F7   /   Foto struk,7.03   Akses dan batas penggunaan,7,"10C / Kunci API sendiri, dari foto struk   ·   STRUK-15 AI-3 AI-4",8,False
+Alur fitur 0–8,F7   /   Foto struk,7.03   Akses dan batas penggunaan,8,"10D / Memeriksa sambungan, dari foto struk   ·   STRUK-15 AI-3 AI-4",9,False
+Alur fitur 0–8,F7   /   Foto struk,7.03   Akses dan batas penggunaan,9,"10E / Sambungan gagal, dari foto struk   ·   STRUK-15 AI-3 AI-4",8,False
+Alur fitur 0–8,F7   /   Foto struk,7.04   Pilih jalur AI,1,"10F / Catat transaksi, jalur AI belum dipilih   ·   AI-9",7,False
+Alur fitur 0–8,F7   /   Foto struk,7.04   Pilih jalur AI,2,10G / Pilih jalur AI   ·   AI-9,13,False
+Alur fitur 0–8,F7   /   Foto struk,7.04   Pilih jalur AI,3,"10M / Kunci API sendiri, dari pilihan jalur AI   ·   AI-9 AI-3 AI-4",8,False
+Alur fitur 0–8,F7   /   Foto struk,7.04   Pilih jalur AI,4,"10N / Memeriksa sambungan, dari pilihan jalur AI   ·   AI-9 AI-3 AI-4",9,False
+Alur fitur 0–8,F7   /   Foto struk,7.04   Pilih jalur AI,5,"10O / Sambungan gagal, dari pilihan jalur AI   ·   AI-9 AI-3 AI-4",8,False
+Alur fitur 0–8,F7   /   Foto struk,7.05   Lupa kata sandi dari foto struk,1,"10H / Lupa kata sandi, dari foto struk   ·   SINK-11 STRUK-15",8,False
+Alur fitur 0–8,F7   /   Foto struk,7.05   Lupa kata sandi dari foto struk,2,"10I / Periksa email, dari foto struk   ·   SINK-11 STRUK-15",8,False
+Alur fitur 0–8,F7   /   Foto struk,7.05   Lupa kata sandi dari foto struk,3,"10J / Kata sandi baru, dari foto struk   ·   SINK-11 STRUK-15 SINK-12",9,False
+Alur fitur 0–8,F7   /   Foto struk,7.05   Lupa kata sandi dari foto struk,4,"10K / Kata sandi berhasil diganti, dari foto struk   ·   SINK-11 STRUK-15 SINK-13",6,False
+Alur fitur 0–8,F7   /   Foto struk,7.05   Lupa kata sandi dari foto struk,5,"10L / Tautan tidak berlaku, dari foto struk   ·   SINK-11 STRUK-15",7,False
+Alur fitur 0–8,F7   /   Foto struk,7.05   Lupa kata sandi dari foto struk,6,"10P / Lupa kata sandi, sedang mengetik, dari foto struk   ·   SINK-11 STRUK-15",6,False
+Alur fitur 0–8,F7   /   Foto struk,7.05   Lupa kata sandi dari foto struk,7,"10Q / Kata sandi baru, sedang mengetik, dari foto struk   ·   SINK-12 STRUK-15",7,False
+Alur fitur 0–8,F7   /   Foto struk,7.05   Lupa kata sandi dari foto struk,8,"10R / Buat akun, sedang mengetik, dari foto struk   ·   AMAN-4 SINK-12 STRUK-15",8,False
+Alur fitur 0–8,F7   /   Foto struk,7.05   Lupa kata sandi dari foto struk,9,"10S / Kata sandi mudah ditebak, dari foto struk   ·   SINK-12 STRUK-15",10,False
+Alur fitur 0–8,F7   /   Foto struk,7.05   Lupa kata sandi dari foto struk,10,"10T / Kata sandi baru, mudah ditebak, dari foto struk   ·   SINK-12 STRUK-15",9,False
+Alur fitur 0–8,F8   /   Dompet bersama,8.01   Buat dan undang,1,01 / Dompet bersama   ·   KEL-1,5,False
+Alur fitur 0–8,F8   /   Dompet bersama,8.01   Buat dan undang,2,02 / Buat dompet bersama   ·   KEL-3,6,False
+Alur fitur 0–8,F8   /   Dompet bersama,8.01   Buat dan undang,3,03 / Undang anggota   ·   KEL-2,9,False
+Alur fitur 0–8,F8   /   Dompet bersama,8.01   Buat dan undang,4,04 / Undangan aktif   ·   KEL-2,6,False
+Alur fitur 0–8,F8   /   Dompet bersama,8.01   Buat dan undang,5,05 / Terima undangan   ·   KEL-2 PRIV-5,6,False
+Alur fitur 0–8,F8   /   Dompet bersama,8.02   Ringkasan bersama,1,06 / Belanja Rumah   ·   KEL-3 KEL-6,10,False
+Alur fitur 0–8,F8   /   Dompet bersama,8.02   Ringkasan bersama,2,07 / Laporan bersama   ·   LAP-8,7,False
+Alur fitur 0–8,F8   /   Dompet bersama,8.02   Ringkasan bersama,3,"06A / Belanja Rumah, dilihat Pemilik   ·   KEL-3",10,False
+Alur fitur 0–8,F8   /   Dompet bersama,8.02   Ringkasan bersama,4,"07A / Laporan bersama, dilihat Pemilik   ·   LAP-8",7,False
+Alur fitur 0–8,F8   /   Dompet bersama,8.03   Kelola anggota,1,08 / Anggota   ·   KEL-9 KEL-10 UMUM-7,8,False
+Alur fitur 0–8,F8   /   Dompet bersama,8.03   Kelola anggota,2,09 / Peran Sari   ·   KEL-17,9,False
+Alur fitur 0–8,F8   /   Dompet bersama,8.03   Kelola anggota,3,10 / Cabut akses   ·   KEL-9,10,False
+Alur fitur 0–8,F8   /   Dompet bersama,8.03   Kelola anggota,4,"08A / Anggota, dilihat Pemilik   ·   KEL-2 KEL-12 KEL-17",9,False
+Alur fitur 0–8,F8   /   Dompet bersama,8.04   Pembatasan akses,1,11 / Hanya baca   ·   KEL-5 KEL-17,8,False
+Alur fitur 0–8,F8   /   Dompet bersama,8.04   Pembatasan akses,2,12 / Catatan ditolak   ·   KEL-8 KEL-17,8,False
+Alur fitur 0–8,F8   /   Dompet bersama,8.05   Keluar dan alihkan kepemilikan,1,13 / Keluar dari dompet   ·   KEL-10,12,False
+Alur fitur 0–8,F8   /   Dompet bersama,8.05   Keluar dan alihkan kepemilikan,2,14 / Pengganti pemilik   ·   KEL-12,10,False
+Alur fitur 0–8,F8   /   Dompet bersama,8.05   Keluar dan alihkan kepemilikan,3,15 / Terima peran   ·   KEL-12,12,False
+Alur fitur 0–8,F8   /   Dompet bersama,8.06   Setoran pribadi,1,16 / Setor dari pribadi   ·   KEL-4,8,False
+Alur fitur 0–8,F8   /   Dompet bersama,8.06   Setoran pribadi,2,17 / Setoran diterima   ·   KEL-4,6,False
+Alur fitur 0–8,F8   /   Dompet bersama,8.06   Setoran pribadi,3,"16A / Setor dari pribadi, dari Sari   ·   KEL-4",8,False
+Alur fitur 0–8,F8   /   Dompet bersama,8.06   Setoran pribadi,4,"17A / Setoran diterima, dari Sari   ·   KEL-4",6,False
+Alur fitur 0–8,F8   /   Dompet bersama,8.07   Perubahan,1,18 / Pilih perubahan   ·   KEL-7,7,False
+Alur fitur 0–8,F8   /   Dompet bersama,8.07   Perubahan,2,20 / Perubahan   ·   UMUM-3,4,False
+Alur fitur 0–8,F8   /   Dompet bersama,8.08   Kondisi kosong,1,15 / Dompet bersama   ·   UMUM-3,4,False
+Alur fitur 0–8,F8   /   Dompet bersama,8.08   Kondisi kosong,2,16 / Anggota   ·   UMUM-3,4,False
+Alur fitur 0–8,F8   /   Dompet bersama,8.09   Tutup dompet,1,14A / Tutup dompet?   ·   KEL-12,14,False
+Alur fitur 0–8,F8   /   Dompet bersama,8.09   Tutup dompet,2,"14B / Dompet ditutup, dilihat Pemilik   ·   KEL-12",10,False
+Alur fitur 0–8,F8   /   Dompet bersama,8.09   Tutup dompet,3,"14C / Dompet ditutup, dilihat anggota   ·   KEL-12",9,False
+Alur fitur 0–8,F8   /   Dompet bersama,8.09   Tutup dompet,4,"14D / Ekspor dompet bersama, dilihat Pemilik   ·   KEL-12 KEL-16",7,False
+Alur fitur 0–8,F8   /   Dompet bersama,8.09   Tutup dompet,5,"14E / Ekspor dompet bersama, dilihat anggota   ·   KEL-12 KEL-16",7,False
+Alur fitur 0–8,F8   /   Dompet bersama,8.10   Anggota penuh dan peran Ayu,1,08B / Anggota penuh   ·   KEL-18,12,False
+Alur fitur 0–8,F8   /   Dompet bersama,8.10   Anggota penuh dan peran Ayu,2,09A / Peran Ayu   ·   KEL-17,9,False
+Alur fitur 0–8,F8   /   Dompet bersama,8.10   Anggota penuh dan peran Ayu,3,10A / Cabut akses Ayu   ·   KEL-9,10,False

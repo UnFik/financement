@@ -1,0 +1,1004 @@
+﻿Flow,From,Trigger,Layer,To,Target flow
+0.01   Mulai,00A / Splash terang   ·   placeholder logo,Auto,00A / Splash terang   ·   placeholder logo,01 / Selamat datang   ·   UMUM-2,0.01   Mulai
+0.01   Mulai,00A / Splash terang   ·   placeholder logo,Control,00A / Splash terang   ·   placeholder logo,01 / Selamat datang   ·   UMUM-2,0.01   Mulai
+0.01   Mulai,00A / Splash terang   ·   placeholder logo,Right,00A / Splash terang   ·   placeholder logo,01 / Selamat datang   ·   UMUM-2,0.01   Mulai
+0.01   Mulai,00A / Splash terang   ·   placeholder logo,Left,00A / Splash terang   ·   placeholder logo,00B / Splash gelap   ·   placeholder logo,0.01   Mulai
+0.01   Mulai,00B / Splash gelap   ·   placeholder logo,Control,00B / Splash gelap   ·   placeholder logo,01 / Selamat datang   ·   UMUM-2,0.01   Mulai
+0.01   Mulai,00B / Splash gelap   ·   placeholder logo,Right,00B / Splash gelap   ·   placeholder logo,01 / Selamat datang   ·   UMUM-2,0.01   Mulai
+0.01   Mulai,00B / Splash gelap   ·   placeholder logo,Left,00B / Splash gelap   ·   placeholder logo,00A / Splash terang   ·   placeholder logo,0.01   Mulai
+0.01   Mulai,01 / Selamat datang   ·   UMUM-2,Right,01 / Selamat datang   ·   UMUM-2,01A / Datamu disimpan di HP ini   ·   UMUM-2 PRIV-2,0.01   Mulai
+0.01   Mulai,01 / Selamat datang   ·   UMUM-2,Left,01 / Selamat datang   ·   UMUM-2,00B / Splash gelap   ·   placeholder logo,0.01   Mulai
+0.01   Mulai,01 / Selamat datang   ·   UMUM-2,Status,Hening/Status/Entry,00B / Splash gelap   ·   placeholder logo,0.01   Mulai
+0.01   Mulai,01 / Selamat datang   ·   UMUM-2,Control,Action/Button,01A / Datamu disimpan di HP ini   ·   UMUM-2 PRIV-2,0.01   Mulai
+0.01   Mulai,01 / Selamat datang   ·   UMUM-2,Control,Action/Button,09 / Masuk   ·   AMAN-4,0.04   Akun dan akses masuk
+0.01   Mulai,01 / Selamat datang   ·   UMUM-2,Title,Progress,01A / Datamu disimpan di HP ini   ·   UMUM-2 PRIV-2,0.01   Mulai
+0.01   Mulai,01 / Selamat datang   ·   UMUM-2,Control,Skip,02B / Beranda kosong setelah Lewati   ·   UMUM-3,0.01   Mulai
+0.01   Mulai,01A / Datamu disimpan di HP ini   ·   UMUM-2 PRIV-2,Right,01A / Datamu disimpan di HP ini   ·   UMUM-2 PRIV-2,02 / Dompet pertama   ·   UMUM-2 CAT-1,0.01   Mulai
+0.01   Mulai,01A / Datamu disimpan di HP ini   ·   UMUM-2 PRIV-2,Left,01A / Datamu disimpan di HP ini   ·   UMUM-2 PRIV-2,01 / Selamat datang   ·   UMUM-2,0.01   Mulai
+0.01   Mulai,01A / Datamu disimpan di HP ini   ·   UMUM-2 PRIV-2,Status,Hening/Status/Entry,01 / Selamat datang   ·   UMUM-2,0.01   Mulai
+0.01   Mulai,01A / Datamu disimpan di HP ini   ·   UMUM-2 PRIV-2,Back,Back,01 / Selamat datang   ·   UMUM-2,0.01   Mulai
+0.01   Mulai,01A / Datamu disimpan di HP ini   ·   UMUM-2 PRIV-2,Title,Progress,02 / Dompet pertama   ·   UMUM-2 CAT-1,0.01   Mulai
+0.01   Mulai,01A / Datamu disimpan di HP ini   ·   UMUM-2 PRIV-2,Control,Skip,02B / Beranda kosong setelah Lewati   ·   UMUM-3,0.01   Mulai
+0.01   Mulai,01A / Datamu disimpan di HP ini   ·   UMUM-2 PRIV-2,Control,Action/Button,02 / Dompet pertama   ·   UMUM-2 CAT-1,0.01   Mulai
+0.01   Mulai,01A / Datamu disimpan di HP ini   ·   UMUM-2 PRIV-2,Control,Action/Button,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,0.07   Informasi dan ekspor
+0.01   Mulai,02 / Dompet pertama   ·   UMUM-2 CAT-1,Right,02 / Dompet pertama   ·   UMUM-2 CAT-1,02A / Beranda kosong   ·   UMUM-3,0.01   Mulai
+0.01   Mulai,02 / Dompet pertama   ·   UMUM-2 CAT-1,Left,02 / Dompet pertama   ·   UMUM-2 CAT-1,01A / Datamu disimpan di HP ini   ·   UMUM-2 PRIV-2,0.01   Mulai
+0.01   Mulai,02 / Dompet pertama   ·   UMUM-2 CAT-1,Status,Hening/Status/Entry,01A / Datamu disimpan di HP ini   ·   UMUM-2 PRIV-2,0.01   Mulai
+0.01   Mulai,02 / Dompet pertama   ·   UMUM-2 CAT-1,Control,Action/Button,02A / Beranda kosong   ·   UMUM-3,0.01   Mulai
+0.01   Mulai,02 / Dompet pertama   ·   UMUM-2 CAT-1,Back,Back,01A / Datamu disimpan di HP ini   ·   UMUM-2 PRIV-2,0.01   Mulai
+0.01   Mulai,02 / Dompet pertama   ·   UMUM-2 CAT-1,Title,Progress,02A / Beranda kosong   ·   UMUM-3,0.01   Mulai
+0.01   Mulai,02 / Dompet pertama   ·   UMUM-2 CAT-1,Control,Skip,02B / Beranda kosong setelah Lewati   ·   UMUM-3,0.01   Mulai
+0.01   Mulai,02A / Beranda kosong   ·   UMUM-3,Right,02A / Beranda kosong   ·   UMUM-3,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.01   Mulai,02A / Beranda kosong   ·   UMUM-3,Left,02A / Beranda kosong   ·   UMUM-3,02 / Dompet pertama   ·   UMUM-2 CAT-1,0.01   Mulai
+0.01   Mulai,02A / Beranda kosong   ·   UMUM-3,Status,Hening/Status/Entry,02 / Dompet pertama   ·   UMUM-2 CAT-1,0.01   Mulai
+0.01   Mulai,02A / Beranda kosong   ·   UMUM-3,Title,Pengaturan,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.01   Mulai,02A / Beranda kosong   ·   UMUM-3,Control,List/Row,16 / Dompet   ·   CAT-1,1.07   Daftar dompet
+0.01   Mulai,02A / Beranda kosong   ·   UMUM-3,Tab,Anggaran,01 / Anggaran   ·   ANG-1 ANG-4,2.01   Atur dan salin batas
+0.01   Mulai,02A / Beranda kosong   ·   UMUM-3,Tab,Tambah,01 / Catat transaksi   ·   CAT-2 CAT-8,1.01   Catat transaksi
+0.01   Mulai,02A / Beranda kosong   ·   UMUM-3,Tab,Tagihan,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+0.01   Mulai,02A / Beranda kosong   ·   UMUM-3,Tab,Laporan,01 / Laporan   ·   LAP-1 LAP-4,5.01   Rincian pengeluaran
+0.01   Mulai,02B / Beranda kosong setelah Lewati   ·   UMUM-3,Right,02B / Beranda kosong setelah Lewati   ·   UMUM-3,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.01   Mulai,02B / Beranda kosong setelah Lewati   ·   UMUM-3,Left,02B / Beranda kosong setelah Lewati   ·   UMUM-3,02 / Dompet pertama   ·   UMUM-2 CAT-1,0.01   Mulai
+0.01   Mulai,02B / Beranda kosong setelah Lewati   ·   UMUM-3,Status,Hening/Status/Entry,02 / Dompet pertama   ·   UMUM-2 CAT-1,0.01   Mulai
+0.01   Mulai,02B / Beranda kosong setelah Lewati   ·   UMUM-3,Title,Pengaturan,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.01   Mulai,02B / Beranda kosong setelah Lewati   ·   UMUM-3,Control,List/Row,16 / Dompet   ·   CAT-1,1.07   Daftar dompet
+0.01   Mulai,02B / Beranda kosong setelah Lewati   ·   UMUM-3,Control,Feedback/Notice,08 / Buat akun   ·   AMAN-4,0.04   Akun dan akses masuk
+0.01   Mulai,02B / Beranda kosong setelah Lewati   ·   UMUM-3,Tab,Anggaran,01 / Anggaran   ·   ANG-1 ANG-4,2.01   Atur dan salin batas
+0.01   Mulai,02B / Beranda kosong setelah Lewati   ·   UMUM-3,Tab,Tambah,01 / Catat transaksi   ·   CAT-2 CAT-8,1.01   Catat transaksi
+0.01   Mulai,02B / Beranda kosong setelah Lewati   ·   UMUM-3,Tab,Tagihan,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+0.01   Mulai,02B / Beranda kosong setelah Lewati   ·   UMUM-3,Tab,Laporan,01 / Laporan   ·   LAP-1 LAP-4,5.01   Rincian pengeluaran
+0.01   Mulai,03 / Beranda   ·   UMUM-1,Right,03 / Beranda   ·   UMUM-1,04 / Buka aplikasi   ·   AMAN-3,0.02   Akses dan keamanan
+0.01   Mulai,03 / Beranda   ·   UMUM-1,Left,03 / Beranda   ·   UMUM-1,02A / Beranda kosong   ·   UMUM-3,0.01   Mulai
+0.01   Mulai,03 / Beranda   ·   UMUM-1,Down,03 / Beranda   ·   UMUM-1,03A / Beranda digulir   ·   UMUM-1,0.01   Mulai
+0.01   Mulai,03 / Beranda   ·   UMUM-1,Status,Hening/Status/Entry,02A / Beranda kosong   ·   UMUM-3,0.01   Mulai
+0.01   Mulai,03 / Beranda   ·   UMUM-1,Title,Pengaturan,04 / Buka aplikasi   ·   AMAN-3,0.02   Akses dan keamanan
+0.01   Mulai,03 / Beranda   ·   UMUM-1,Tab,Anggaran,01 / Anggaran   ·   ANG-1 ANG-4,2.01   Atur dan salin batas
+0.01   Mulai,03 / Beranda   ·   UMUM-1,Tab,Tambah,01 / Catat transaksi   ·   CAT-2 CAT-8,1.01   Catat transaksi
+0.01   Mulai,03 / Beranda   ·   UMUM-1,Tab,Tagihan,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+0.01   Mulai,03 / Beranda   ·   UMUM-1,Tab,Laporan,01 / Laporan   ·   LAP-1 LAP-4,5.01   Rincian pengeluaran
+0.01   Mulai,03 / Beranda   ·   UMUM-1,Control,Beranda/Total,01 / Kekayaan pribadi   ·   KAY-1 KEL-14,4.01   Ringkasan dan saldo
+0.01   Mulai,03 / Beranda   ·   UMUM-1,Control,Masuk,05 / Sumber pemasukan   ·   LAP-6,5.02   Tren dan periode
+0.01   Mulai,03 / Beranda   ·   UMUM-1,Control,Keluar,02 / Pengeluaran   ·   LAP-1 LAP-3 LAP-4,5.01   Rincian pengeluaran
+0.01   Mulai,03 / Beranda   ·   UMUM-1,Control,Link,01 / Laporan   ·   LAP-1 LAP-4,5.01   Rincian pengeluaran
+0.01   Mulai,03 / Beranda   ·   UMUM-1,Control,Beranda/Categories,02 / Pengeluaran   ·   LAP-1 LAP-3 LAP-4,5.01   Rincian pengeluaran
+0.01   Mulai,03 / Beranda   ·   UMUM-1,Control,Beranda/Section,03A / Beranda digulir   ·   UMUM-1,0.01   Mulai
+0.01   Mulai,03A / Beranda digulir   ·   UMUM-1,Up,03A / Beranda digulir   ·   UMUM-1,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.01   Mulai,03A / Beranda digulir   ·   UMUM-1,Right,03A / Beranda digulir   ·   UMUM-1,04 / Buka aplikasi   ·   AMAN-3,0.02   Akses dan keamanan
+0.01   Mulai,03A / Beranda digulir   ·   UMUM-1,Left,03A / Beranda digulir   ·   UMUM-1,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.01   Mulai,03A / Beranda digulir   ·   UMUM-1,Status,Hening/Status/Entry,02A / Beranda kosong   ·   UMUM-3,0.01   Mulai
+0.01   Mulai,03A / Beranda digulir   ·   UMUM-1,Title,Pengaturan,04 / Buka aplikasi   ·   AMAN-3,0.02   Akses dan keamanan
+0.01   Mulai,03A / Beranda digulir   ·   UMUM-1,Control,Link,01 / Laporan   ·   LAP-1 LAP-4,5.01   Rincian pengeluaran
+0.01   Mulai,03A / Beranda digulir   ·   UMUM-1,Control,Beranda/Categories,02 / Pengeluaran   ·   LAP-1 LAP-3 LAP-4,5.01   Rincian pengeluaran
+0.01   Mulai,03A / Beranda digulir   ·   UMUM-1,Control,Beranda/Alert,03 / Makan & Minum   ·   ANG-1 ANG-4,2.01   Atur dan salin batas
+0.01   Mulai,03A / Beranda digulir   ·   UMUM-1,Control,Beranda/Alert,12 / Listrik   ·   TAG-4,3.03   Jadwal dan pengingat
+0.01   Mulai,03A / Beranda digulir   ·   UMUM-1,Control,Link,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+0.01   Mulai,03A / Beranda digulir   ·   UMUM-1,Control,List/Row,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+0.01   Mulai,03A / Beranda digulir   ·   UMUM-1,Tab,Beranda,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.01   Mulai,03A / Beranda digulir   ·   UMUM-1,Tab,Anggaran,01 / Anggaran   ·   ANG-1 ANG-4,2.01   Atur dan salin batas
+0.01   Mulai,03A / Beranda digulir   ·   UMUM-1,Tab,Tambah,01 / Catat transaksi   ·   CAT-2 CAT-8,1.01   Catat transaksi
+0.01   Mulai,03A / Beranda digulir   ·   UMUM-1,Tab,Tagihan,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+0.01   Mulai,03A / Beranda digulir   ·   UMUM-1,Tab,Laporan,01 / Laporan   ·   LAP-1 LAP-4,5.01   Rincian pengeluaran
+0.02   Akses dan keamanan,04 / Buka aplikasi   ·   AMAN-3,Title,Pengaturan,07 / Keamanan   ·   AMAN-3 AMAN-4,0.02   Akses dan keamanan
+0.02   Akses dan keamanan,04 / Buka aplikasi   ·   AMAN-3,Status,Hening/Status/Entry,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.02   Akses dan keamanan,04 / Buka aplikasi   ·   AMAN-3,Right,04 / Buka aplikasi   ·   AMAN-3,07 / Keamanan   ·   AMAN-3 AMAN-4,0.02   Akses dan keamanan
+0.02   Akses dan keamanan,04 / Buka aplikasi   ·   AMAN-3,Left,04 / Buka aplikasi   ·   AMAN-3,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.02   Akses dan keamanan,04 / Buka aplikasi   ·   AMAN-3,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.02   Akses dan keamanan,04 / Buka aplikasi   ·   AMAN-3,Control,Action/Button,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.02   Akses dan keamanan,07 / Keamanan   ·   AMAN-3 AMAN-4,Title,Pengaturan,05 / Pengaturan   ·   R-2 AMAN-3,0.03   Preferensi
+0.02   Akses dan keamanan,07 / Keamanan   ·   AMAN-3 AMAN-4,Status,Hening/Status/Entry,04 / Buka aplikasi   ·   AMAN-3,0.02   Akses dan keamanan
+0.02   Akses dan keamanan,07 / Keamanan   ·   AMAN-3 AMAN-4,Right,07 / Keamanan   ·   AMAN-3 AMAN-4,05 / Pengaturan   ·   R-2 AMAN-3,0.03   Preferensi
+0.02   Akses dan keamanan,07 / Keamanan   ·   AMAN-3 AMAN-4,Left,07 / Keamanan   ·   AMAN-3 AMAN-4,04 / Buka aplikasi   ·   AMAN-3,0.02   Akses dan keamanan
+0.02   Akses dan keamanan,07 / Keamanan   ·   AMAN-3 AMAN-4,Back,Back,04 / Buka aplikasi   ·   AMAN-3,0.02   Akses dan keamanan
+0.02   Akses dan keamanan,07 / Keamanan   ·   AMAN-3 AMAN-4,Control,Action/Button,23 / Semua perangkat   ·   AMAN-4,0.08   Hapus akun dan data
+0.03   Preferensi,05 / Pengaturan   ·   R-2 AMAN-3,Title,Pengaturan,06 / Awal periode   ·   TGL-5 R-2.1–3,0.03   Preferensi
+0.03   Preferensi,05 / Pengaturan   ·   R-2 AMAN-3,Status,Hening/Status/Entry,07 / Keamanan   ·   AMAN-3 AMAN-4,0.02   Akses dan keamanan
+0.03   Preferensi,05 / Pengaturan   ·   R-2 AMAN-3,Right,05 / Pengaturan   ·   R-2 AMAN-3,06 / Awal periode   ·   TGL-5 R-2.1–3,0.03   Preferensi
+0.03   Preferensi,05 / Pengaturan   ·   R-2 AMAN-3,Left,05 / Pengaturan   ·   R-2 AMAN-3,07 / Keamanan   ·   AMAN-3 AMAN-4,0.02   Akses dan keamanan
+0.03   Preferensi,05 / Pengaturan   ·   R-2 AMAN-3,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.03   Preferensi,05 / Pengaturan   ·   R-2 AMAN-3,Control,Form/Field,06 / Awal periode   ·   TGL-5 R-2.1–3,0.03   Preferensi
+0.03   Preferensi,05 / Pengaturan   ·   R-2 AMAN-3,Control,Form/Field,24 / Notifikasi   ·   TAG-5 KEL-13,0.03   Preferensi
+0.03   Preferensi,05 / Pengaturan   ·   R-2 AMAN-3,Control,Form/Field,07 / Keamanan   ·   AMAN-3 AMAN-4,0.02   Akses dan keamanan
+0.03   Preferensi,05 / Pengaturan   ·   R-2 AMAN-3,Control,Form/Field,11 / Sinkronisasi   ·   SINK-8,0.05   Sinkronisasi
+0.03   Preferensi,05 / Pengaturan   ·   R-2 AMAN-3,Control,Form/Field,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,0.07   Informasi dan ekspor
+0.03   Preferensi,06 / Awal periode   ·   TGL-5 R-2.1–3,Title,Pengaturan,24 / Notifikasi   ·   TAG-5 KEL-13,0.03   Preferensi
+0.03   Preferensi,06 / Awal periode   ·   TGL-5 R-2.1–3,Status,Hening/Status/Entry,05 / Pengaturan   ·   R-2 AMAN-3,0.03   Preferensi
+0.03   Preferensi,06 / Awal periode   ·   TGL-5 R-2.1–3,Right,06 / Awal periode   ·   TGL-5 R-2.1–3,24 / Notifikasi   ·   TAG-5 KEL-13,0.03   Preferensi
+0.03   Preferensi,06 / Awal periode   ·   TGL-5 R-2.1–3,Left,06 / Awal periode   ·   TGL-5 R-2.1–3,05 / Pengaturan   ·   R-2 AMAN-3,0.03   Preferensi
+0.03   Preferensi,06 / Awal periode   ·   TGL-5 R-2.1–3,Back,Back,05 / Pengaturan   ·   R-2 AMAN-3,0.03   Preferensi
+0.03   Preferensi,06 / Awal periode   ·   TGL-5 R-2.1–3,Control,Action/Button,05 / Pengaturan   ·   R-2 AMAN-3,0.03   Preferensi
+0.03   Preferensi,24 / Notifikasi   ·   TAG-5 KEL-13,Title,Pengaturan,08 / Buat akun   ·   AMAN-4,0.04   Akun dan akses masuk
+0.03   Preferensi,24 / Notifikasi   ·   TAG-5 KEL-13,Status,Hening/Status/Entry,06 / Awal periode   ·   TGL-5 R-2.1–3,0.03   Preferensi
+0.03   Preferensi,24 / Notifikasi   ·   TAG-5 KEL-13,Right,24 / Notifikasi   ·   TAG-5 KEL-13,08 / Buat akun   ·   AMAN-4,0.04   Akun dan akses masuk
+0.03   Preferensi,24 / Notifikasi   ·   TAG-5 KEL-13,Left,24 / Notifikasi   ·   TAG-5 KEL-13,06 / Awal periode   ·   TGL-5 R-2.1–3,0.03   Preferensi
+0.03   Preferensi,24 / Notifikasi   ·   TAG-5 KEL-13,Back,Back,06 / Awal periode   ·   TGL-5 R-2.1–3,0.03   Preferensi
+0.03   Preferensi,24 / Notifikasi   ·   TAG-5 KEL-13,Control,Action/Button,05 / Pengaturan   ·   R-2 AMAN-3,0.03   Preferensi
+0.04   Akun dan akses masuk,08 / Buat akun   ·   AMAN-4,Title,Pengaturan,09 / Masuk   ·   AMAN-4,0.04   Akun dan akses masuk
+0.04   Akun dan akses masuk,08 / Buat akun   ·   AMAN-4,Status,Hening/Status/Entry,24 / Notifikasi   ·   TAG-5 KEL-13,0.03   Preferensi
+0.04   Akun dan akses masuk,08 / Buat akun   ·   AMAN-4,Right,08 / Buat akun   ·   AMAN-4,09 / Masuk   ·   AMAN-4,0.04   Akun dan akses masuk
+0.04   Akun dan akses masuk,08 / Buat akun   ·   AMAN-4,Left,08 / Buat akun   ·   AMAN-4,24 / Notifikasi   ·   TAG-5 KEL-13,0.03   Preferensi
+0.04   Akun dan akses masuk,08 / Buat akun   ·   AMAN-4,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.04   Akun dan akses masuk,08 / Buat akun   ·   AMAN-4,Control,Action/Button,10 / Kirim data?   ·   SINK-2,0.05   Sinkronisasi
+0.04   Akun dan akses masuk,08 / Buat akun   ·   AMAN-4,Control,Action/Button,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.04   Akun dan akses masuk,09 / Masuk   ·   AMAN-4,Title,Pengaturan,25 / Login dibatasi   ·   AMAN-4,0.04   Akun dan akses masuk
+0.04   Akun dan akses masuk,09 / Masuk   ·   AMAN-4,Status,Hening/Status/Entry,08 / Buat akun   ·   AMAN-4,0.04   Akun dan akses masuk
+0.04   Akun dan akses masuk,09 / Masuk   ·   AMAN-4,Right,09 / Masuk   ·   AMAN-4,25 / Login dibatasi   ·   AMAN-4,0.04   Akun dan akses masuk
+0.04   Akun dan akses masuk,09 / Masuk   ·   AMAN-4,Left,09 / Masuk   ·   AMAN-4,08 / Buat akun   ·   AMAN-4,0.04   Akun dan akses masuk
+0.04   Akun dan akses masuk,09 / Masuk   ·   AMAN-4,Back,Back,08 / Buat akun   ·   AMAN-4,0.04   Akun dan akses masuk
+0.04   Akun dan akses masuk,09 / Masuk   ·   AMAN-4,Control,Action/Button,10 / Kirim data?   ·   SINK-2,0.05   Sinkronisasi
+0.04   Akun dan akses masuk,09 / Masuk   ·   AMAN-4,Control,Action/Button,08 / Buat akun   ·   AMAN-4,0.04   Akun dan akses masuk
+0.04   Akun dan akses masuk,25 / Login dibatasi   ·   AMAN-4,Title,Pengaturan,10 / Kirim data?   ·   SINK-2,0.05   Sinkronisasi
+0.04   Akun dan akses masuk,25 / Login dibatasi   ·   AMAN-4,Status,Hening/Status/Entry,09 / Masuk   ·   AMAN-4,0.04   Akun dan akses masuk
+0.04   Akun dan akses masuk,25 / Login dibatasi   ·   AMAN-4,Right,25 / Login dibatasi   ·   AMAN-4,10 / Kirim data?   ·   SINK-2,0.05   Sinkronisasi
+0.04   Akun dan akses masuk,25 / Login dibatasi   ·   AMAN-4,Left,25 / Login dibatasi   ·   AMAN-4,09 / Masuk   ·   AMAN-4,0.04   Akun dan akses masuk
+0.04   Akun dan akses masuk,25 / Login dibatasi   ·   AMAN-4,Back,Back,09 / Masuk   ·   AMAN-4,0.04   Akun dan akses masuk
+0.04   Akun dan akses masuk,25 / Login dibatasi   ·   AMAN-4,Control,Action/Button,09 / Masuk   ·   AMAN-4,0.04   Akun dan akses masuk
+0.05   Sinkronisasi,10 / Kirim data?   ·   SINK-2,Title,Pengaturan,11 / Sinkronisasi   ·   SINK-8,0.05   Sinkronisasi
+0.05   Sinkronisasi,10 / Kirim data?   ·   SINK-2,Status,Hening/Status/Entry,25 / Login dibatasi   ·   AMAN-4,0.04   Akun dan akses masuk
+0.05   Sinkronisasi,10 / Kirim data?   ·   SINK-2,Right,10 / Kirim data?   ·   SINK-2,11 / Sinkronisasi   ·   SINK-8,0.05   Sinkronisasi
+0.05   Sinkronisasi,10 / Kirim data?   ·   SINK-2,Left,10 / Kirim data?   ·   SINK-2,25 / Login dibatasi   ·   AMAN-4,0.04   Akun dan akses masuk
+0.05   Sinkronisasi,10 / Kirim data?   ·   SINK-2,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.05   Sinkronisasi,10 / Kirim data?   ·   SINK-2,Control,Action/Button,11 / Sinkronisasi   ·   SINK-8,0.05   Sinkronisasi
+0.05   Sinkronisasi,10 / Kirim data?   ·   SINK-2,Control,Action/Button,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.05   Sinkronisasi,11 / Sinkronisasi   ·   SINK-8,Title,Pengaturan,12 / Pilih versi   ·   SINK-5,0.05   Sinkronisasi
+0.05   Sinkronisasi,11 / Sinkronisasi   ·   SINK-8,Status,Hening/Status/Entry,10 / Kirim data?   ·   SINK-2,0.05   Sinkronisasi
+0.05   Sinkronisasi,11 / Sinkronisasi   ·   SINK-8,Right,11 / Sinkronisasi   ·   SINK-8,12 / Pilih versi   ·   SINK-5,0.05   Sinkronisasi
+0.05   Sinkronisasi,11 / Sinkronisasi   ·   SINK-8,Left,11 / Sinkronisasi   ·   SINK-8,10 / Kirim data?   ·   SINK-2,0.05   Sinkronisasi
+0.05   Sinkronisasi,11 / Sinkronisasi   ·   SINK-8,Back,Back,10 / Kirim data?   ·   SINK-2,0.05   Sinkronisasi
+0.05   Sinkronisasi,11 / Sinkronisasi   ·   SINK-8,Control,Action/Button,16 / Hentikan sinkronisasi   ·   SINK-10,0.06   Keluar dan hentikan sinkronisasi
+0.05   Sinkronisasi,12 / Pilih versi   ·   SINK-5,Title,Pengaturan,13 / Catatan dihapus   ·   SINK-6,0.05   Sinkronisasi
+0.05   Sinkronisasi,12 / Pilih versi   ·   SINK-5,Status,Hening/Status/Entry,11 / Sinkronisasi   ·   SINK-8,0.05   Sinkronisasi
+0.05   Sinkronisasi,12 / Pilih versi   ·   SINK-5,Right,12 / Pilih versi   ·   SINK-5,13 / Catatan dihapus   ·   SINK-6,0.05   Sinkronisasi
+0.05   Sinkronisasi,12 / Pilih versi   ·   SINK-5,Left,12 / Pilih versi   ·   SINK-5,11 / Sinkronisasi   ·   SINK-8,0.05   Sinkronisasi
+0.05   Sinkronisasi,12 / Pilih versi   ·   SINK-5,Back,Back,11 / Sinkronisasi   ·   SINK-8,0.05   Sinkronisasi
+0.05   Sinkronisasi,12 / Pilih versi   ·   SINK-5,Control,Action/Button,11 / Sinkronisasi   ·   SINK-8,0.05   Sinkronisasi
+0.05   Sinkronisasi,12 / Pilih versi   ·   SINK-5,Control,Action/Button,11 / Sinkronisasi   ·   SINK-8,0.05   Sinkronisasi
+0.05   Sinkronisasi,13 / Catatan dihapus   ·   SINK-6,Title,Pengaturan,14 / Gabungkan data?   ·   SINK-7,0.05   Sinkronisasi
+0.05   Sinkronisasi,13 / Catatan dihapus   ·   SINK-6,Status,Hening/Status/Entry,12 / Pilih versi   ·   SINK-5,0.05   Sinkronisasi
+0.05   Sinkronisasi,13 / Catatan dihapus   ·   SINK-6,Right,13 / Catatan dihapus   ·   SINK-6,14 / Gabungkan data?   ·   SINK-7,0.05   Sinkronisasi
+0.05   Sinkronisasi,13 / Catatan dihapus   ·   SINK-6,Left,13 / Catatan dihapus   ·   SINK-6,12 / Pilih versi   ·   SINK-5,0.05   Sinkronisasi
+0.05   Sinkronisasi,13 / Catatan dihapus   ·   SINK-6,Back,Back,12 / Pilih versi   ·   SINK-5,0.05   Sinkronisasi
+0.05   Sinkronisasi,13 / Catatan dihapus   ·   SINK-6,Control,Action/Button,11 / Sinkronisasi   ·   SINK-8,0.05   Sinkronisasi
+0.05   Sinkronisasi,13 / Catatan dihapus   ·   SINK-6,Control,Action/Button,11 / Sinkronisasi   ·   SINK-8,0.05   Sinkronisasi
+0.05   Sinkronisasi,14 / Gabungkan data?   ·   SINK-7,Title,Pengaturan,15 / Keluar akun   ·   SINK-9,0.06   Keluar dan hentikan sinkronisasi
+0.05   Sinkronisasi,14 / Gabungkan data?   ·   SINK-7,Status,Hening/Status/Entry,13 / Catatan dihapus   ·   SINK-6,0.05   Sinkronisasi
+0.05   Sinkronisasi,14 / Gabungkan data?   ·   SINK-7,Right,14 / Gabungkan data?   ·   SINK-7,15 / Keluar akun   ·   SINK-9,0.06   Keluar dan hentikan sinkronisasi
+0.05   Sinkronisasi,14 / Gabungkan data?   ·   SINK-7,Left,14 / Gabungkan data?   ·   SINK-7,13 / Catatan dihapus   ·   SINK-6,0.05   Sinkronisasi
+0.05   Sinkronisasi,14 / Gabungkan data?   ·   SINK-7,Back,Back,13 / Catatan dihapus   ·   SINK-6,0.05   Sinkronisasi
+0.05   Sinkronisasi,14 / Gabungkan data?   ·   SINK-7,Control,Action/Button,11 / Sinkronisasi   ·   SINK-8,0.05   Sinkronisasi
+0.05   Sinkronisasi,14 / Gabungkan data?   ·   SINK-7,Control,Action/Button,05 / Pengaturan   ·   R-2 AMAN-3,0.03   Preferensi
+0.06   Keluar dan hentikan sinkronisasi,15 / Keluar akun   ·   SINK-9,Title,Pengaturan,16 / Hentikan sinkronisasi   ·   SINK-10,0.06   Keluar dan hentikan sinkronisasi
+0.06   Keluar dan hentikan sinkronisasi,15 / Keluar akun   ·   SINK-9,Status,Hening/Status/Entry,14 / Gabungkan data?   ·   SINK-7,0.05   Sinkronisasi
+0.06   Keluar dan hentikan sinkronisasi,15 / Keluar akun   ·   SINK-9,Right,15 / Keluar akun   ·   SINK-9,16 / Hentikan sinkronisasi   ·   SINK-10,0.06   Keluar dan hentikan sinkronisasi
+0.06   Keluar dan hentikan sinkronisasi,15 / Keluar akun   ·   SINK-9,Left,15 / Keluar akun   ·   SINK-9,14 / Gabungkan data?   ·   SINK-7,0.05   Sinkronisasi
+0.06   Keluar dan hentikan sinkronisasi,15 / Keluar akun   ·   SINK-9,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.06   Keluar dan hentikan sinkronisasi,15 / Keluar akun   ·   SINK-9,Control,Action/Button,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.06   Keluar dan hentikan sinkronisasi,15 / Keluar akun   ·   SINK-9,Control,Action/Button,21 / Data di HP   ·   DATA-6,0.08   Hapus akun dan data
+0.06   Keluar dan hentikan sinkronisasi,15 / Keluar akun   ·   SINK-9,Control,Action/Button,05 / Pengaturan   ·   R-2 AMAN-3,0.03   Preferensi
+0.06   Keluar dan hentikan sinkronisasi,16 / Hentikan sinkronisasi   ·   SINK-10,Title,Pengaturan,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,0.07   Informasi dan ekspor
+0.06   Keluar dan hentikan sinkronisasi,16 / Hentikan sinkronisasi   ·   SINK-10,Status,Hening/Status/Entry,15 / Keluar akun   ·   SINK-9,0.06   Keluar dan hentikan sinkronisasi
+0.06   Keluar dan hentikan sinkronisasi,16 / Hentikan sinkronisasi   ·   SINK-10,Right,16 / Hentikan sinkronisasi   ·   SINK-10,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,0.07   Informasi dan ekspor
+0.06   Keluar dan hentikan sinkronisasi,16 / Hentikan sinkronisasi   ·   SINK-10,Left,16 / Hentikan sinkronisasi   ·   SINK-10,15 / Keluar akun   ·   SINK-9,0.06   Keluar dan hentikan sinkronisasi
+0.06   Keluar dan hentikan sinkronisasi,16 / Hentikan sinkronisasi   ·   SINK-10,Back,Back,15 / Keluar akun   ·   SINK-9,0.06   Keluar dan hentikan sinkronisasi
+0.06   Keluar dan hentikan sinkronisasi,16 / Hentikan sinkronisasi   ·   SINK-10,Control,Action/Button,05 / Pengaturan   ·   R-2 AMAN-3,0.03   Preferensi
+0.06   Keluar dan hentikan sinkronisasi,16 / Hentikan sinkronisasi   ·   SINK-10,Control,Action/Button,11 / Sinkronisasi   ·   SINK-8,0.05   Sinkronisasi
+0.07   Informasi dan ekspor,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,Title,Pengaturan,18 / Ekspor data   ·   DATA-1 DATA-3,0.07   Informasi dan ekspor
+0.07   Informasi dan ekspor,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,Status,Hening/Status/Entry,16 / Hentikan sinkronisasi   ·   SINK-10,0.06   Keluar dan hentikan sinkronisasi
+0.07   Informasi dan ekspor,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,Right,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,18 / Ekspor data   ·   DATA-1 DATA-3,0.07   Informasi dan ekspor
+0.07   Informasi dan ekspor,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,Left,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,16 / Hentikan sinkronisasi   ·   SINK-10,0.06   Keluar dan hentikan sinkronisasi
+0.07   Informasi dan ekspor,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,Back,Back,(layar sebelumnya),
+0.07   Informasi dan ekspor,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,Control,Form/Field,18 / Ekspor data   ·   DATA-1 DATA-3,0.07   Informasi dan ekspor
+0.07   Informasi dan ekspor,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,Control,Form/Field,22 / Hapus data lokal   ·   DATA-6,0.08   Hapus akun dan data
+0.07   Informasi dan ekspor,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,Control,Form/Field,19 / Hapus akun   ·   DATA-4,0.08   Hapus akun dan data
+0.07   Informasi dan ekspor,18 / Ekspor data   ·   DATA-1 DATA-3,Title,Pengaturan,19 / Hapus akun   ·   DATA-4,0.08   Hapus akun dan data
+0.07   Informasi dan ekspor,18 / Ekspor data   ·   DATA-1 DATA-3,Status,Hening/Status/Entry,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,0.07   Informasi dan ekspor
+0.07   Informasi dan ekspor,18 / Ekspor data   ·   DATA-1 DATA-3,Right,18 / Ekspor data   ·   DATA-1 DATA-3,19 / Hapus akun   ·   DATA-4,0.08   Hapus akun dan data
+0.07   Informasi dan ekspor,18 / Ekspor data   ·   DATA-1 DATA-3,Left,18 / Ekspor data   ·   DATA-1 DATA-3,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,0.07   Informasi dan ekspor
+0.07   Informasi dan ekspor,18 / Ekspor data   ·   DATA-1 DATA-3,Back,Back,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,0.07   Informasi dan ekspor
+0.07   Informasi dan ekspor,18 / Ekspor data   ·   DATA-1 DATA-3,Control,Action/Button,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,0.07   Informasi dan ekspor
+0.08   Hapus akun dan data,19 / Hapus akun   ·   DATA-4,Title,Pengaturan,20 / Konfirmasi ulang   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19 / Hapus akun   ·   DATA-4,Status,Hening/Status/Entry,18 / Ekspor data   ·   DATA-1 DATA-3,0.07   Informasi dan ekspor
+0.08   Hapus akun dan data,19 / Hapus akun   ·   DATA-4,Right,19 / Hapus akun   ·   DATA-4,20 / Konfirmasi ulang   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19 / Hapus akun   ·   DATA-4,Left,19 / Hapus akun   ·   DATA-4,18 / Ekspor data   ·   DATA-1 DATA-3,0.07   Informasi dan ekspor
+0.08   Hapus akun dan data,19 / Hapus akun   ·   DATA-4,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.08   Hapus akun dan data,19 / Hapus akun   ·   DATA-4,Control,Action/Button,20 / Konfirmasi ulang   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19 / Hapus akun   ·   DATA-4,Control,Action/Button,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,0.07   Informasi dan ekspor
+0.08   Hapus akun dan data,20 / Konfirmasi ulang   ·   DATA-4,Title,Pengaturan,21 / Data di HP   ·   DATA-6,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,20 / Konfirmasi ulang   ·   DATA-4,Status,Hening/Status/Entry,19 / Hapus akun   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,20 / Konfirmasi ulang   ·   DATA-4,Right,20 / Konfirmasi ulang   ·   DATA-4,21 / Data di HP   ·   DATA-6,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,20 / Konfirmasi ulang   ·   DATA-4,Left,20 / Konfirmasi ulang   ·   DATA-4,19 / Hapus akun   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,20 / Konfirmasi ulang   ·   DATA-4,Back,Back,19 / Hapus akun   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,20 / Konfirmasi ulang   ·   DATA-4,Control,Action/Button,21 / Data di HP   ·   DATA-6,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,20 / Konfirmasi ulang   ·   DATA-4,Control,Action/Button,19 / Hapus akun   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,21 / Data di HP   ·   DATA-6,Title,Pengaturan,22 / Hapus data lokal   ·   DATA-6,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,21 / Data di HP   ·   DATA-6,Status,Hening/Status/Entry,20 / Konfirmasi ulang   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,21 / Data di HP   ·   DATA-6,Right,21 / Data di HP   ·   DATA-6,22 / Hapus data lokal   ·   DATA-6,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,21 / Data di HP   ·   DATA-6,Left,21 / Data di HP   ·   DATA-6,20 / Konfirmasi ulang   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,21 / Data di HP   ·   DATA-6,Back,Back,20 / Konfirmasi ulang   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,21 / Data di HP   ·   DATA-6,Control,Action/Button,01 / Selamat datang   ·   UMUM-2,0.01   Mulai
+0.08   Hapus akun dan data,21 / Data di HP   ·   DATA-6,Control,Action/Button,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,0.07   Informasi dan ekspor
+0.08   Hapus akun dan data,22 / Hapus data lokal   ·   DATA-6,Title,Pengaturan,23 / Semua perangkat   ·   AMAN-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,22 / Hapus data lokal   ·   DATA-6,Status,Hening/Status/Entry,21 / Data di HP   ·   DATA-6,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,22 / Hapus data lokal   ·   DATA-6,Right,22 / Hapus data lokal   ·   DATA-6,23 / Semua perangkat   ·   AMAN-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,22 / Hapus data lokal   ·   DATA-6,Left,22 / Hapus data lokal   ·   DATA-6,21 / Data di HP   ·   DATA-6,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,22 / Hapus data lokal   ·   DATA-6,Back,Back,21 / Data di HP   ·   DATA-6,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,22 / Hapus data lokal   ·   DATA-6,Control,Action/Button,01 / Selamat datang   ·   UMUM-2,0.01   Mulai
+0.08   Hapus akun dan data,22 / Hapus data lokal   ·   DATA-6,Control,Action/Button,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,0.07   Informasi dan ekspor
+0.08   Hapus akun dan data,23 / Semua perangkat   ·   AMAN-4,Title,Pengaturan,01 / Catat transaksi   ·   CAT-2 CAT-8,1.01   Catat transaksi
+0.08   Hapus akun dan data,23 / Semua perangkat   ·   AMAN-4,Status,Hening/Status/Entry,22 / Hapus data lokal   ·   DATA-6,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,23 / Semua perangkat   ·   AMAN-4,Right,23 / Semua perangkat   ·   AMAN-4,01 / Catat transaksi   ·   CAT-2 CAT-8,1.01   Catat transaksi
+0.08   Hapus akun dan data,23 / Semua perangkat   ·   AMAN-4,Left,23 / Semua perangkat   ·   AMAN-4,22 / Hapus data lokal   ·   DATA-6,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,23 / Semua perangkat   ·   AMAN-4,Back,Back,22 / Hapus data lokal   ·   DATA-6,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,23 / Semua perangkat   ·   AMAN-4,Control,Action/Button,09 / Masuk   ·   AMAN-4,0.04   Akun dan akses masuk
+0.08   Hapus akun dan data,23 / Semua perangkat   ·   AMAN-4,Control,Action/Button,07 / Keamanan   ·   AMAN-3 AMAN-4,0.02   Akses dan keamanan
+1.01   Catat transaksi,01 / Catat transaksi   ·   CAT-2 CAT-8,Title,Judul,02 / Pemasukan   ·   CAT-2 CAT-8,1.01   Catat transaksi
+1.01   Catat transaksi,01 / Catat transaksi   ·   CAT-2 CAT-8,Status,Hening/Status/Entry,23 / Semua perangkat   ·   AMAN-4,0.08   Hapus akun dan data
+1.01   Catat transaksi,01 / Catat transaksi   ·   CAT-2 CAT-8,Right,01 / Catat transaksi   ·   CAT-2 CAT-8,02 / Pemasukan   ·   CAT-2 CAT-8,1.01   Catat transaksi
+1.01   Catat transaksi,01 / Catat transaksi   ·   CAT-2 CAT-8,Left,01 / Catat transaksi   ·   CAT-2 CAT-8,23 / Semua perangkat   ·   AMAN-4,0.08   Hapus akun dan data
+1.01   Catat transaksi,01 / Catat transaksi   ·   CAT-2 CAT-8,Back,Target/Left,03 / Beranda   ·   UMUM-1,0.01   Mulai
+1.01   Catat transaksi,01 / Catat transaksi   ·   CAT-2 CAT-8,Control,Target/Right,07 / Favorit   ·   R-3.1,1.03   Favorit
+1.01   Catat transaksi,01 / Catat transaksi   ·   CAT-2 CAT-8,Control,Hening/Favorites,07 / Favorit   ·   R-3.1,1.03   Favorit
+1.01   Catat transaksi,01 / Catat transaksi   ·   CAT-2 CAT-8,Control,Hening/Pay from,16 / Dompet   ·   CAT-1,1.07   Daftar dompet
+1.01   Catat transaksi,01 / Catat transaksi   ·   CAT-2 CAT-8,Control,Tombol Simpan,24 / Catatan tersimpan   ·   CAT-8,1.01   Catat transaksi
+1.01   Catat transaksi,02 / Pemasukan   ·   CAT-2 CAT-8,Title,Pengaturan,03 / Transfer   ·   CAT-3 CAT-4,1.01   Catat transaksi
+1.01   Catat transaksi,02 / Pemasukan   ·   CAT-2 CAT-8,Status,Hening/Status/Entry,01 / Catat transaksi   ·   CAT-2 CAT-8,1.01   Catat transaksi
+1.01   Catat transaksi,02 / Pemasukan   ·   CAT-2 CAT-8,Right,02 / Pemasukan   ·   CAT-2 CAT-8,03 / Transfer   ·   CAT-3 CAT-4,1.01   Catat transaksi
+1.01   Catat transaksi,02 / Pemasukan   ·   CAT-2 CAT-8,Left,02 / Pemasukan   ·   CAT-2 CAT-8,01 / Catat transaksi   ·   CAT-2 CAT-8,1.01   Catat transaksi
+1.01   Catat transaksi,02 / Pemasukan   ·   CAT-2 CAT-8,Back,Back,01 / Catat transaksi   ·   CAT-2 CAT-8,1.01   Catat transaksi
+1.01   Catat transaksi,02 / Pemasukan   ·   CAT-2 CAT-8,Control,Keluar,01 / Catat transaksi   ·   CAT-2 CAT-8,1.01   Catat transaksi
+1.01   Catat transaksi,02 / Pemasukan   ·   CAT-2 CAT-8,Control,Transfer,03 / Transfer   ·   CAT-3 CAT-4,1.01   Catat transaksi
+1.01   Catat transaksi,02 / Pemasukan   ·   CAT-2 CAT-8,Control,Action/Button,03 / Beranda   ·   UMUM-1,0.01   Mulai
+1.01   Catat transaksi,03 / Transfer   ·   CAT-3 CAT-4,Title,Pengaturan,04 / Pengeluaran   ·   CAT-2,1.01   Catat transaksi
+1.01   Catat transaksi,03 / Transfer   ·   CAT-3 CAT-4,Status,Hening/Status/Entry,02 / Pemasukan   ·   CAT-2 CAT-8,1.01   Catat transaksi
+1.01   Catat transaksi,03 / Transfer   ·   CAT-3 CAT-4,Right,03 / Transfer   ·   CAT-3 CAT-4,04 / Pengeluaran   ·   CAT-2,1.01   Catat transaksi
+1.01   Catat transaksi,03 / Transfer   ·   CAT-3 CAT-4,Left,03 / Transfer   ·   CAT-3 CAT-4,02 / Pemasukan   ·   CAT-2 CAT-8,1.01   Catat transaksi
+1.01   Catat transaksi,03 / Transfer   ·   CAT-3 CAT-4,Back,Back,02 / Pemasukan   ·   CAT-2 CAT-8,1.01   Catat transaksi
+1.01   Catat transaksi,03 / Transfer   ·   CAT-3 CAT-4,Control,Keluar,01 / Catat transaksi   ·   CAT-2 CAT-8,1.01   Catat transaksi
+1.01   Catat transaksi,03 / Transfer   ·   CAT-3 CAT-4,Control,Masuk,02 / Pemasukan   ·   CAT-2 CAT-8,1.01   Catat transaksi
+1.01   Catat transaksi,03 / Transfer   ·   CAT-3 CAT-4,Control,Action/Button,03 / Beranda   ·   UMUM-1,0.01   Mulai
+1.01   Catat transaksi,04 / Pengeluaran   ·   CAT-2,Title,Pengaturan,24 / Catatan tersimpan   ·   CAT-8,1.01   Catat transaksi
+1.01   Catat transaksi,04 / Pengeluaran   ·   CAT-2,Status,Hening/Status/Entry,03 / Transfer   ·   CAT-3 CAT-4,1.01   Catat transaksi
+1.01   Catat transaksi,04 / Pengeluaran   ·   CAT-2,Right,04 / Pengeluaran   ·   CAT-2,24 / Catatan tersimpan   ·   CAT-8,1.01   Catat transaksi
+1.01   Catat transaksi,04 / Pengeluaran   ·   CAT-2,Left,04 / Pengeluaran   ·   CAT-2,03 / Transfer   ·   CAT-3 CAT-4,1.01   Catat transaksi
+1.01   Catat transaksi,04 / Pengeluaran   ·   CAT-2,Back,Back,03 / Transfer   ·   CAT-3 CAT-4,1.01   Catat transaksi
+1.01   Catat transaksi,04 / Pengeluaran   ·   CAT-2,Control,Masuk,02 / Pemasukan   ·   CAT-2 CAT-8,1.01   Catat transaksi
+1.01   Catat transaksi,04 / Pengeluaran   ·   CAT-2,Control,Transfer,03 / Transfer   ·   CAT-3 CAT-4,1.01   Catat transaksi
+1.01   Catat transaksi,04 / Pengeluaran   ·   CAT-2,Control,Form/Field,01 / Catat transaksi   ·   CAT-2 CAT-8,1.01   Catat transaksi
+1.01   Catat transaksi,24 / Catatan tersimpan   ·   CAT-8,Title,Pengaturan,05 / Bagi kategori   ·   R-4.1 R-4.2,1.02   Bagi kategori
+1.01   Catat transaksi,24 / Catatan tersimpan   ·   CAT-8,Status,Hening/Status/Entry,04 / Pengeluaran   ·   CAT-2,1.01   Catat transaksi
+1.01   Catat transaksi,24 / Catatan tersimpan   ·   CAT-8,Right,24 / Catatan tersimpan   ·   CAT-8,05 / Bagi kategori   ·   R-4.1 R-4.2,1.02   Bagi kategori
+1.01   Catat transaksi,24 / Catatan tersimpan   ·   CAT-8,Left,24 / Catatan tersimpan   ·   CAT-8,04 / Pengeluaran   ·   CAT-2,1.01   Catat transaksi
+1.01   Catat transaksi,24 / Catatan tersimpan   ·   CAT-8,Back,Back,04 / Pengeluaran   ·   CAT-2,1.01   Catat transaksi
+1.01   Catat transaksi,24 / Catatan tersimpan   ·   CAT-8,Control,List/Row,12 / Detail transaksi   ·   CAT-5,1.05   Riwayat dan pencarian
+1.01   Catat transaksi,24 / Catatan tersimpan   ·   CAT-8,Control,Action/Button,03 / Beranda   ·   UMUM-1,0.01   Mulai
+1.02   Bagi kategori,05 / Bagi kategori   ·   R-4.1 R-4.2,Title,Pengaturan,06 / Pembagian sesuai   ·   R-4.1,1.02   Bagi kategori
+1.02   Bagi kategori,05 / Bagi kategori   ·   R-4.1 R-4.2,Status,Hening/Status/Entry,24 / Catatan tersimpan   ·   CAT-8,1.01   Catat transaksi
+1.02   Bagi kategori,05 / Bagi kategori   ·   R-4.1 R-4.2,Right,05 / Bagi kategori   ·   R-4.1 R-4.2,06 / Pembagian sesuai   ·   R-4.1,1.02   Bagi kategori
+1.02   Bagi kategori,05 / Bagi kategori   ·   R-4.1 R-4.2,Left,05 / Bagi kategori   ·   R-4.1 R-4.2,24 / Catatan tersimpan   ·   CAT-8,1.01   Catat transaksi
+1.02   Bagi kategori,05 / Bagi kategori   ·   R-4.1 R-4.2,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+1.02   Bagi kategori,05 / Bagi kategori   ·   R-4.1 R-4.2,Control,Action/Button,06 / Pembagian sesuai   ·   R-4.1,1.02   Bagi kategori
+1.02   Bagi kategori,06 / Pembagian sesuai   ·   R-4.1,Title,Pengaturan,07 / Favorit   ·   R-3.1,1.03   Favorit
+1.02   Bagi kategori,06 / Pembagian sesuai   ·   R-4.1,Status,Hening/Status/Entry,05 / Bagi kategori   ·   R-4.1 R-4.2,1.02   Bagi kategori
+1.02   Bagi kategori,06 / Pembagian sesuai   ·   R-4.1,Right,06 / Pembagian sesuai   ·   R-4.1,07 / Favorit   ·   R-3.1,1.03   Favorit
+1.02   Bagi kategori,06 / Pembagian sesuai   ·   R-4.1,Left,06 / Pembagian sesuai   ·   R-4.1,05 / Bagi kategori   ·   R-4.1 R-4.2,1.02   Bagi kategori
+1.02   Bagi kategori,06 / Pembagian sesuai   ·   R-4.1,Back,Back,05 / Bagi kategori   ·   R-4.1 R-4.2,1.02   Bagi kategori
+1.02   Bagi kategori,06 / Pembagian sesuai   ·   R-4.1,Control,Action/Button,11 / Transaksi   ·   CAT-5,1.05   Riwayat dan pencarian
+1.03   Favorit,07 / Favorit   ·   R-3.1,Title,Pengaturan,08 / Ubah favorit   ·   R-3.2,1.03   Favorit
+1.03   Favorit,07 / Favorit   ·   R-3.1,Status,Hening/Status/Entry,06 / Pembagian sesuai   ·   R-4.1,1.02   Bagi kategori
+1.03   Favorit,07 / Favorit   ·   R-3.1,Right,07 / Favorit   ·   R-3.1,08 / Ubah favorit   ·   R-3.2,1.03   Favorit
+1.03   Favorit,07 / Favorit   ·   R-3.1,Left,07 / Favorit   ·   R-3.1,06 / Pembagian sesuai   ·   R-4.1,1.02   Bagi kategori
+1.03   Favorit,07 / Favorit   ·   R-3.1,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+1.03   Favorit,07 / Favorit   ·   R-3.1,Control,List/Row,01 / Catat transaksi   ·   CAT-2 CAT-8,1.01   Catat transaksi
+1.03   Favorit,07 / Favorit   ·   R-3.1,Control,Action/Button,01 / Catat transaksi   ·   CAT-2 CAT-8,1.01   Catat transaksi
+1.03   Favorit,07 / Favorit   ·   R-3.1,Control,Action/Button,08 / Ubah favorit   ·   R-3.2,1.03   Favorit
+1.03   Favorit,08 / Ubah favorit   ·   R-3.2,Title,Pengaturan,04 / Favorit   ·   UMUM-3,1.03   Favorit
+1.03   Favorit,08 / Ubah favorit   ·   R-3.2,Status,Hening/Status/Entry,07 / Favorit   ·   R-3.1,1.03   Favorit
+1.03   Favorit,08 / Ubah favorit   ·   R-3.2,Right,08 / Ubah favorit   ·   R-3.2,04 / Favorit   ·   UMUM-3,1.03   Favorit
+1.03   Favorit,08 / Ubah favorit   ·   R-3.2,Left,08 / Ubah favorit   ·   R-3.2,07 / Favorit   ·   R-3.1,1.03   Favorit
+1.03   Favorit,08 / Ubah favorit   ·   R-3.2,Back,Back,07 / Favorit   ·   R-3.1,1.03   Favorit
+1.03   Favorit,08 / Ubah favorit   ·   R-3.2,Control,Action/Button,07 / Favorit   ·   R-3.1,1.03   Favorit
+1.03   Favorit,08 / Ubah favorit   ·   R-3.2,Control,Action/Button,04 / Favorit   ·   UMUM-3,1.03   Favorit
+1.03   Favorit,04 / Favorit   ·   UMUM-3,Title,Pengaturan,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.03   Favorit,04 / Favorit   ·   UMUM-3,Status,Hening/Status/Entry,08 / Ubah favorit   ·   R-3.2,1.03   Favorit
+1.03   Favorit,04 / Favorit   ·   UMUM-3,Right,04 / Favorit   ·   UMUM-3,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.03   Favorit,04 / Favorit   ·   UMUM-3,Left,04 / Favorit   ·   UMUM-3,08 / Ubah favorit   ·   R-3.2,1.03   Favorit
+1.03   Favorit,04 / Favorit   ·   UMUM-3,Back,Back,08 / Ubah favorit   ·   R-3.2,1.03   Favorit
+1.03   Favorit,04 / Favorit   ·   UMUM-3,Control,Action/Button,11 / Transaksi   ·   CAT-5,1.05   Riwayat dan pencarian
+1.04   Transaksi rutin,09 / Transaksi rutin   ·   R-1.1 R-1.2,Title,Pengaturan,10 / Jadwal rutin   ·   R-1.1,1.04   Transaksi rutin
+1.04   Transaksi rutin,09 / Transaksi rutin   ·   R-1.1 R-1.2,Status,Hening/Status/Entry,04 / Favorit   ·   UMUM-3,1.03   Favorit
+1.04   Transaksi rutin,09 / Transaksi rutin   ·   R-1.1 R-1.2,Right,09 / Transaksi rutin   ·   R-1.1 R-1.2,10 / Jadwal rutin   ·   R-1.1,1.04   Transaksi rutin
+1.04   Transaksi rutin,09 / Transaksi rutin   ·   R-1.1 R-1.2,Left,09 / Transaksi rutin   ·   R-1.1 R-1.2,04 / Favorit   ·   UMUM-3,1.03   Favorit
+1.04   Transaksi rutin,09 / Transaksi rutin   ·   R-1.1 R-1.2,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+1.04   Transaksi rutin,09 / Transaksi rutin   ·   R-1.1 R-1.2,Control,Action/Button,10 / Jadwal rutin   ·   R-1.1,1.04   Transaksi rutin
+1.04   Transaksi rutin,10 / Jadwal rutin   ·   R-1.1,Title,Pengaturan,05 / Jadwal   ·   UMUM-3,1.04   Transaksi rutin
+1.04   Transaksi rutin,10 / Jadwal rutin   ·   R-1.1,Status,Hening/Status/Entry,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.04   Transaksi rutin,10 / Jadwal rutin   ·   R-1.1,Right,10 / Jadwal rutin   ·   R-1.1,05 / Jadwal   ·   UMUM-3,1.04   Transaksi rutin
+1.04   Transaksi rutin,10 / Jadwal rutin   ·   R-1.1,Left,10 / Jadwal rutin   ·   R-1.1,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.04   Transaksi rutin,10 / Jadwal rutin   ·   R-1.1,Back,Back,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.04   Transaksi rutin,10 / Jadwal rutin   ·   R-1.1,Control,Action/Button,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.04   Transaksi rutin,05 / Jadwal   ·   UMUM-3,Title,Pengaturan,11 / Transaksi   ·   CAT-5,1.05   Riwayat dan pencarian
+1.04   Transaksi rutin,05 / Jadwal   ·   UMUM-3,Status,Hening/Status/Entry,10 / Jadwal rutin   ·   R-1.1,1.04   Transaksi rutin
+1.04   Transaksi rutin,05 / Jadwal   ·   UMUM-3,Right,05 / Jadwal   ·   UMUM-3,11 / Transaksi   ·   CAT-5,1.05   Riwayat dan pencarian
+1.04   Transaksi rutin,05 / Jadwal   ·   UMUM-3,Left,05 / Jadwal   ·   UMUM-3,10 / Jadwal rutin   ·   R-1.1,1.04   Transaksi rutin
+1.04   Transaksi rutin,05 / Jadwal   ·   UMUM-3,Back,Back,10 / Jadwal rutin   ·   R-1.1,1.04   Transaksi rutin
+1.04   Transaksi rutin,05 / Jadwal   ·   UMUM-3,Control,Action/Button,10 / Jadwal rutin   ·   R-1.1,1.04   Transaksi rutin
+1.05   Riwayat dan pencarian,11 / Transaksi   ·   CAT-5,Title,Pengaturan,12 / Detail transaksi   ·   CAT-5,1.05   Riwayat dan pencarian
+1.05   Riwayat dan pencarian,11 / Transaksi   ·   CAT-5,Status,Hening/Status/Entry,05 / Jadwal   ·   UMUM-3,1.04   Transaksi rutin
+1.05   Riwayat dan pencarian,11 / Transaksi   ·   CAT-5,Right,11 / Transaksi   ·   CAT-5,12 / Detail transaksi   ·   CAT-5,1.05   Riwayat dan pencarian
+1.05   Riwayat dan pencarian,11 / Transaksi   ·   CAT-5,Left,11 / Transaksi   ·   CAT-5,05 / Jadwal   ·   UMUM-3,1.04   Transaksi rutin
+1.05   Riwayat dan pencarian,11 / Transaksi   ·   CAT-5,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+1.05   Riwayat dan pencarian,11 / Transaksi   ·   CAT-5,Control,List/Row,12 / Detail transaksi   ·   CAT-5,1.05   Riwayat dan pencarian
+1.05   Riwayat dan pencarian,11 / Transaksi   ·   CAT-5,Control,List/Row,12 / Detail transaksi   ·   CAT-5,1.05   Riwayat dan pencarian
+1.05   Riwayat dan pencarian,11 / Transaksi   ·   CAT-5,Control,Action/Button,15 / Tempat sampah   ·   CAT-6,1.06   Ubah dan hapus
+1.05   Riwayat dan pencarian,12 / Detail transaksi   ·   CAT-5,Title,Pengaturan,02 / Transaksi   ·   UMUM-3,1.05   Riwayat dan pencarian
+1.05   Riwayat dan pencarian,12 / Detail transaksi   ·   CAT-5,Status,Hening/Status/Entry,11 / Transaksi   ·   CAT-5,1.05   Riwayat dan pencarian
+1.05   Riwayat dan pencarian,12 / Detail transaksi   ·   CAT-5,Right,12 / Detail transaksi   ·   CAT-5,02 / Transaksi   ·   UMUM-3,1.05   Riwayat dan pencarian
+1.05   Riwayat dan pencarian,12 / Detail transaksi   ·   CAT-5,Left,12 / Detail transaksi   ·   CAT-5,11 / Transaksi   ·   CAT-5,1.05   Riwayat dan pencarian
+1.05   Riwayat dan pencarian,12 / Detail transaksi   ·   CAT-5,Back,Back,11 / Transaksi   ·   CAT-5,1.05   Riwayat dan pencarian
+1.05   Riwayat dan pencarian,12 / Detail transaksi   ·   CAT-5,Control,Action/Button,13 / Ubah transaksi   ·   CAT-5,1.06   Ubah dan hapus
+1.05   Riwayat dan pencarian,12 / Detail transaksi   ·   CAT-5,Control,Action/Button,14 / Hapus transaksi   ·   CAT-5,1.06   Ubah dan hapus
+1.05   Riwayat dan pencarian,02 / Transaksi   ·   UMUM-3,Title,Pengaturan,03 / Pencarian   ·   UMUM-3,1.05   Riwayat dan pencarian
+1.05   Riwayat dan pencarian,02 / Transaksi   ·   UMUM-3,Status,Hening/Status/Entry,12 / Detail transaksi   ·   CAT-5,1.05   Riwayat dan pencarian
+1.05   Riwayat dan pencarian,02 / Transaksi   ·   UMUM-3,Right,02 / Transaksi   ·   UMUM-3,03 / Pencarian   ·   UMUM-3,1.05   Riwayat dan pencarian
+1.05   Riwayat dan pencarian,02 / Transaksi   ·   UMUM-3,Left,02 / Transaksi   ·   UMUM-3,12 / Detail transaksi   ·   CAT-5,1.05   Riwayat dan pencarian
+1.05   Riwayat dan pencarian,02 / Transaksi   ·   UMUM-3,Back,Back,12 / Detail transaksi   ·   CAT-5,1.05   Riwayat dan pencarian
+1.05   Riwayat dan pencarian,02 / Transaksi   ·   UMUM-3,Control,Action/Button,01 / Catat transaksi   ·   CAT-2 CAT-8,1.01   Catat transaksi
+1.05   Riwayat dan pencarian,03 / Pencarian   ·   UMUM-3,Title,Pengaturan,13 / Ubah transaksi   ·   CAT-5,1.06   Ubah dan hapus
+1.05   Riwayat dan pencarian,03 / Pencarian   ·   UMUM-3,Status,Hening/Status/Entry,02 / Transaksi   ·   UMUM-3,1.05   Riwayat dan pencarian
+1.05   Riwayat dan pencarian,03 / Pencarian   ·   UMUM-3,Right,03 / Pencarian   ·   UMUM-3,13 / Ubah transaksi   ·   CAT-5,1.06   Ubah dan hapus
+1.05   Riwayat dan pencarian,03 / Pencarian   ·   UMUM-3,Left,03 / Pencarian   ·   UMUM-3,02 / Transaksi   ·   UMUM-3,1.05   Riwayat dan pencarian
+1.05   Riwayat dan pencarian,03 / Pencarian   ·   UMUM-3,Back,Back,02 / Transaksi   ·   UMUM-3,1.05   Riwayat dan pencarian
+1.05   Riwayat dan pencarian,03 / Pencarian   ·   UMUM-3,Control,Action/Button,11 / Transaksi   ·   CAT-5,1.05   Riwayat dan pencarian
+1.06   Ubah dan hapus,13 / Ubah transaksi   ·   CAT-5,Title,Pengaturan,14 / Hapus transaksi   ·   CAT-5,1.06   Ubah dan hapus
+1.06   Ubah dan hapus,13 / Ubah transaksi   ·   CAT-5,Status,Hening/Status/Entry,03 / Pencarian   ·   UMUM-3,1.05   Riwayat dan pencarian
+1.06   Ubah dan hapus,13 / Ubah transaksi   ·   CAT-5,Right,13 / Ubah transaksi   ·   CAT-5,14 / Hapus transaksi   ·   CAT-5,1.06   Ubah dan hapus
+1.06   Ubah dan hapus,13 / Ubah transaksi   ·   CAT-5,Left,13 / Ubah transaksi   ·   CAT-5,03 / Pencarian   ·   UMUM-3,1.05   Riwayat dan pencarian
+1.06   Ubah dan hapus,13 / Ubah transaksi   ·   CAT-5,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+1.06   Ubah dan hapus,13 / Ubah transaksi   ·   CAT-5,Control,Action/Button,12 / Detail transaksi   ·   CAT-5,1.05   Riwayat dan pencarian
+1.06   Ubah dan hapus,14 / Hapus transaksi   ·   CAT-5,Title,Pengaturan,15 / Tempat sampah   ·   CAT-6,1.06   Ubah dan hapus
+1.06   Ubah dan hapus,14 / Hapus transaksi   ·   CAT-5,Status,Hening/Status/Entry,13 / Ubah transaksi   ·   CAT-5,1.06   Ubah dan hapus
+1.06   Ubah dan hapus,14 / Hapus transaksi   ·   CAT-5,Right,14 / Hapus transaksi   ·   CAT-5,15 / Tempat sampah   ·   CAT-6,1.06   Ubah dan hapus
+1.06   Ubah dan hapus,14 / Hapus transaksi   ·   CAT-5,Left,14 / Hapus transaksi   ·   CAT-5,13 / Ubah transaksi   ·   CAT-5,1.06   Ubah dan hapus
+1.06   Ubah dan hapus,14 / Hapus transaksi   ·   CAT-5,Back,Back,13 / Ubah transaksi   ·   CAT-5,1.06   Ubah dan hapus
+1.06   Ubah dan hapus,14 / Hapus transaksi   ·   CAT-5,Control,Action/Button,15 / Tempat sampah   ·   CAT-6,1.06   Ubah dan hapus
+1.06   Ubah dan hapus,14 / Hapus transaksi   ·   CAT-5,Control,Action/Button,12 / Detail transaksi   ·   CAT-5,1.05   Riwayat dan pencarian
+1.06   Ubah dan hapus,15 / Tempat sampah   ·   CAT-6,Title,Pengaturan,06 / Tempat sampah   ·   UMUM-3,1.06   Ubah dan hapus
+1.06   Ubah dan hapus,15 / Tempat sampah   ·   CAT-6,Status,Hening/Status/Entry,14 / Hapus transaksi   ·   CAT-5,1.06   Ubah dan hapus
+1.06   Ubah dan hapus,15 / Tempat sampah   ·   CAT-6,Right,15 / Tempat sampah   ·   CAT-6,06 / Tempat sampah   ·   UMUM-3,1.06   Ubah dan hapus
+1.06   Ubah dan hapus,15 / Tempat sampah   ·   CAT-6,Left,15 / Tempat sampah   ·   CAT-6,14 / Hapus transaksi   ·   CAT-5,1.06   Ubah dan hapus
+1.06   Ubah dan hapus,15 / Tempat sampah   ·   CAT-6,Back,Back,14 / Hapus transaksi   ·   CAT-5,1.06   Ubah dan hapus
+1.06   Ubah dan hapus,15 / Tempat sampah   ·   CAT-6,Control,Action/Button,11 / Transaksi   ·   CAT-5,1.05   Riwayat dan pencarian
+1.06   Ubah dan hapus,06 / Tempat sampah   ·   UMUM-3,Title,Pengaturan,16 / Dompet   ·   CAT-1,1.07   Daftar dompet
+1.06   Ubah dan hapus,06 / Tempat sampah   ·   UMUM-3,Status,Hening/Status/Entry,15 / Tempat sampah   ·   CAT-6,1.06   Ubah dan hapus
+1.06   Ubah dan hapus,06 / Tempat sampah   ·   UMUM-3,Right,06 / Tempat sampah   ·   UMUM-3,16 / Dompet   ·   CAT-1,1.07   Daftar dompet
+1.06   Ubah dan hapus,06 / Tempat sampah   ·   UMUM-3,Left,06 / Tempat sampah   ·   UMUM-3,15 / Tempat sampah   ·   CAT-6,1.06   Ubah dan hapus
+1.06   Ubah dan hapus,06 / Tempat sampah   ·   UMUM-3,Back,Back,15 / Tempat sampah   ·   CAT-6,1.06   Ubah dan hapus
+1.06   Ubah dan hapus,06 / Tempat sampah   ·   UMUM-3,Control,Action/Button,11 / Transaksi   ·   CAT-5,1.05   Riwayat dan pencarian
+1.07   Daftar dompet,16 / Dompet   ·   CAT-1,Title,Pengaturan,17 / Tunai   ·   CAT-1 4.4,1.07   Daftar dompet
+1.07   Daftar dompet,16 / Dompet   ·   CAT-1,Status,Hening/Status/Entry,06 / Tempat sampah   ·   UMUM-3,1.06   Ubah dan hapus
+1.07   Daftar dompet,16 / Dompet   ·   CAT-1,Right,16 / Dompet   ·   CAT-1,17 / Tunai   ·   CAT-1 4.4,1.07   Daftar dompet
+1.07   Daftar dompet,16 / Dompet   ·   CAT-1,Left,16 / Dompet   ·   CAT-1,06 / Tempat sampah   ·   UMUM-3,1.06   Ubah dan hapus
+1.07   Daftar dompet,16 / Dompet   ·   CAT-1,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+1.07   Daftar dompet,16 / Dompet   ·   CAT-1,Control,List/Row,17 / Tunai   ·   CAT-1 4.4,1.07   Daftar dompet
+1.07   Daftar dompet,16 / Dompet   ·   CAT-1,Control,Action/Button,18 / Tambah dompet   ·   CAT-1,1.08   Tambah dan kelola dompet
+1.07   Daftar dompet,17 / Tunai   ·   CAT-1 4.4,Title,Pengaturan,01 / Dompet   ·   UMUM-3,1.07   Daftar dompet
+1.07   Daftar dompet,17 / Tunai   ·   CAT-1 4.4,Status,Hening/Status/Entry,16 / Dompet   ·   CAT-1,1.07   Daftar dompet
+1.07   Daftar dompet,17 / Tunai   ·   CAT-1 4.4,Right,17 / Tunai   ·   CAT-1 4.4,01 / Dompet   ·   UMUM-3,1.07   Daftar dompet
+1.07   Daftar dompet,17 / Tunai   ·   CAT-1 4.4,Left,17 / Tunai   ·   CAT-1 4.4,16 / Dompet   ·   CAT-1,1.07   Daftar dompet
+1.07   Daftar dompet,17 / Tunai   ·   CAT-1 4.4,Back,Back,16 / Dompet   ·   CAT-1,1.07   Daftar dompet
+1.07   Daftar dompet,17 / Tunai   ·   CAT-1 4.4,Control,Action/Button,21 / Sesuaikan saldo   ·   4.4,1.08   Tambah dan kelola dompet
+1.07   Daftar dompet,17 / Tunai   ·   CAT-1 4.4,Control,Action/Button,20 / Ubah dompet   ·   CAT-1,1.08   Tambah dan kelola dompet
+1.07   Daftar dompet,01 / Dompet   ·   UMUM-3,Title,Pengaturan,18 / Tambah dompet   ·   CAT-1,1.08   Tambah dan kelola dompet
+1.07   Daftar dompet,01 / Dompet   ·   UMUM-3,Status,Hening/Status/Entry,17 / Tunai   ·   CAT-1 4.4,1.07   Daftar dompet
+1.07   Daftar dompet,01 / Dompet   ·   UMUM-3,Right,01 / Dompet   ·   UMUM-3,18 / Tambah dompet   ·   CAT-1,1.08   Tambah dan kelola dompet
+1.07   Daftar dompet,01 / Dompet   ·   UMUM-3,Left,01 / Dompet   ·   UMUM-3,17 / Tunai   ·   CAT-1 4.4,1.07   Daftar dompet
+1.07   Daftar dompet,01 / Dompet   ·   UMUM-3,Back,Back,17 / Tunai   ·   CAT-1 4.4,1.07   Daftar dompet
+1.07   Daftar dompet,01 / Dompet   ·   UMUM-3,Control,Action/Button,18 / Tambah dompet   ·   CAT-1,1.08   Tambah dan kelola dompet
+1.08   Tambah dan kelola dompet,18 / Tambah dompet   ·   CAT-1,Title,Pengaturan,19 / Saldo awal tunai   ·   CAT-1,1.08   Tambah dan kelola dompet
+1.08   Tambah dan kelola dompet,18 / Tambah dompet   ·   CAT-1,Status,Hening/Status/Entry,01 / Dompet   ·   UMUM-3,1.07   Daftar dompet
+1.08   Tambah dan kelola dompet,18 / Tambah dompet   ·   CAT-1,Right,18 / Tambah dompet   ·   CAT-1,19 / Saldo awal tunai   ·   CAT-1,1.08   Tambah dan kelola dompet
+1.08   Tambah dan kelola dompet,18 / Tambah dompet   ·   CAT-1,Left,18 / Tambah dompet   ·   CAT-1,01 / Dompet   ·   UMUM-3,1.07   Daftar dompet
+1.08   Tambah dan kelola dompet,18 / Tambah dompet   ·   CAT-1,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+1.08   Tambah dan kelola dompet,18 / Tambah dompet   ·   CAT-1,Control,Action/Button,19 / Saldo awal tunai   ·   CAT-1,1.08   Tambah dan kelola dompet
+1.08   Tambah dan kelola dompet,19 / Saldo awal tunai   ·   CAT-1,Title,Pengaturan,20 / Ubah dompet   ·   CAT-1,1.08   Tambah dan kelola dompet
+1.08   Tambah dan kelola dompet,19 / Saldo awal tunai   ·   CAT-1,Status,Hening/Status/Entry,18 / Tambah dompet   ·   CAT-1,1.08   Tambah dan kelola dompet
+1.08   Tambah dan kelola dompet,19 / Saldo awal tunai   ·   CAT-1,Right,19 / Saldo awal tunai   ·   CAT-1,20 / Ubah dompet   ·   CAT-1,1.08   Tambah dan kelola dompet
+1.08   Tambah dan kelola dompet,19 / Saldo awal tunai   ·   CAT-1,Left,19 / Saldo awal tunai   ·   CAT-1,18 / Tambah dompet   ·   CAT-1,1.08   Tambah dan kelola dompet
+1.08   Tambah dan kelola dompet,19 / Saldo awal tunai   ·   CAT-1,Back,Back,18 / Tambah dompet   ·   CAT-1,1.08   Tambah dan kelola dompet
+1.08   Tambah dan kelola dompet,19 / Saldo awal tunai   ·   CAT-1,Control,Card/Summary,17 / Tunai   ·   CAT-1 4.4,1.07   Daftar dompet
+1.08   Tambah dan kelola dompet,20 / Ubah dompet   ·   CAT-1,Title,Pengaturan,21 / Sesuaikan saldo   ·   4.4,1.08   Tambah dan kelola dompet
+1.08   Tambah dan kelola dompet,20 / Ubah dompet   ·   CAT-1,Status,Hening/Status/Entry,19 / Saldo awal tunai   ·   CAT-1,1.08   Tambah dan kelola dompet
+1.08   Tambah dan kelola dompet,20 / Ubah dompet   ·   CAT-1,Right,20 / Ubah dompet   ·   CAT-1,21 / Sesuaikan saldo   ·   4.4,1.08   Tambah dan kelola dompet
+1.08   Tambah dan kelola dompet,20 / Ubah dompet   ·   CAT-1,Left,20 / Ubah dompet   ·   CAT-1,19 / Saldo awal tunai   ·   CAT-1,1.08   Tambah dan kelola dompet
+1.08   Tambah dan kelola dompet,20 / Ubah dompet   ·   CAT-1,Back,Back,19 / Saldo awal tunai   ·   CAT-1,1.08   Tambah dan kelola dompet
+1.08   Tambah dan kelola dompet,20 / Ubah dompet   ·   CAT-1,Control,Action/Button,17 / Tunai   ·   CAT-1 4.4,1.07   Daftar dompet
+1.08   Tambah dan kelola dompet,21 / Sesuaikan saldo   ·   4.4,Title,Pengaturan,22 / Kategori   ·   CAT-7,1.09   Kategori
+1.08   Tambah dan kelola dompet,21 / Sesuaikan saldo   ·   4.4,Status,Hening/Status/Entry,20 / Ubah dompet   ·   CAT-1,1.08   Tambah dan kelola dompet
+1.08   Tambah dan kelola dompet,21 / Sesuaikan saldo   ·   4.4,Right,21 / Sesuaikan saldo   ·   4.4,22 / Kategori   ·   CAT-7,1.09   Kategori
+1.08   Tambah dan kelola dompet,21 / Sesuaikan saldo   ·   4.4,Left,21 / Sesuaikan saldo   ·   4.4,20 / Ubah dompet   ·   CAT-1,1.08   Tambah dan kelola dompet
+1.08   Tambah dan kelola dompet,21 / Sesuaikan saldo   ·   4.4,Back,Back,20 / Ubah dompet   ·   CAT-1,1.08   Tambah dan kelola dompet
+1.08   Tambah dan kelola dompet,21 / Sesuaikan saldo   ·   4.4,Control,Action/Button,17 / Tunai   ·   CAT-1 4.4,1.07   Daftar dompet
+1.09   Kategori,22 / Kategori   ·   CAT-7,Title,Pengaturan,23 / Arsipkan kategori   ·   CAT-7,1.09   Kategori
+1.09   Kategori,22 / Kategori   ·   CAT-7,Status,Hening/Status/Entry,21 / Sesuaikan saldo   ·   4.4,1.08   Tambah dan kelola dompet
+1.09   Kategori,22 / Kategori   ·   CAT-7,Right,22 / Kategori   ·   CAT-7,23 / Arsipkan kategori   ·   CAT-7,1.09   Kategori
+1.09   Kategori,22 / Kategori   ·   CAT-7,Left,22 / Kategori   ·   CAT-7,21 / Sesuaikan saldo   ·   4.4,1.08   Tambah dan kelola dompet
+1.09   Kategori,22 / Kategori   ·   CAT-7,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+1.09   Kategori,22 / Kategori   ·   CAT-7,Control,Action/Button,23 / Arsipkan kategori   ·   CAT-7,1.09   Kategori
+1.09   Kategori,23 / Arsipkan kategori   ·   CAT-7,Title,Pengaturan,18 / Kategori   ·   UMUM-3,1.09   Kategori
+1.09   Kategori,23 / Arsipkan kategori   ·   CAT-7,Status,Hening/Status/Entry,22 / Kategori   ·   CAT-7,1.09   Kategori
+1.09   Kategori,23 / Arsipkan kategori   ·   CAT-7,Right,23 / Arsipkan kategori   ·   CAT-7,18 / Kategori   ·   UMUM-3,1.09   Kategori
+1.09   Kategori,23 / Arsipkan kategori   ·   CAT-7,Left,23 / Arsipkan kategori   ·   CAT-7,22 / Kategori   ·   CAT-7,1.09   Kategori
+1.09   Kategori,23 / Arsipkan kategori   ·   CAT-7,Back,Back,22 / Kategori   ·   CAT-7,1.09   Kategori
+1.09   Kategori,23 / Arsipkan kategori   ·   CAT-7,Control,Action/Button,22 / Kategori   ·   CAT-7,1.09   Kategori
+1.09   Kategori,23 / Arsipkan kategori   ·   CAT-7,Control,Action/Button,22 / Kategori   ·   CAT-7,1.09   Kategori
+1.09   Kategori,18 / Kategori   ·   UMUM-3,Title,Pengaturan,01 / Anggaran   ·   ANG-1 ANG-4,2.01   Atur dan salin batas
+1.09   Kategori,18 / Kategori   ·   UMUM-3,Status,Hening/Status/Entry,23 / Arsipkan kategori   ·   CAT-7,1.09   Kategori
+1.09   Kategori,18 / Kategori   ·   UMUM-3,Right,18 / Kategori   ·   UMUM-3,01 / Anggaran   ·   ANG-1 ANG-4,2.01   Atur dan salin batas
+1.09   Kategori,18 / Kategori   ·   UMUM-3,Left,18 / Kategori   ·   UMUM-3,23 / Arsipkan kategori   ·   CAT-7,1.09   Kategori
+1.09   Kategori,18 / Kategori   ·   UMUM-3,Back,Back,23 / Arsipkan kategori   ·   CAT-7,1.09   Kategori
+1.09   Kategori,18 / Kategori   ·   UMUM-3,Control,Action/Button,22 / Kategori   ·   CAT-7,1.09   Kategori
+2.01   Atur dan salin batas,01 / Anggaran   ·   ANG-1 ANG-4,Title,Judul,02 / Batas bulanan   ·   ANG-1 ANG-7,2.01   Atur dan salin batas
+2.01   Atur dan salin batas,01 / Anggaran   ·   ANG-1 ANG-4,Status,Hening/Status/Budget,18 / Kategori   ·   UMUM-3,1.09   Kategori
+2.01   Atur dan salin batas,01 / Anggaran   ·   ANG-1 ANG-4,Right,01 / Anggaran   ·   ANG-1 ANG-4,02 / Batas bulanan   ·   ANG-1 ANG-7,2.01   Atur dan salin batas
+2.01   Atur dan salin batas,01 / Anggaran   ·   ANG-1 ANG-4,Left,01 / Anggaran   ·   ANG-1 ANG-4,18 / Kategori   ·   UMUM-3,1.09   Kategori
+2.01   Atur dan salin batas,01 / Anggaran   ·   ANG-1 ANG-4,Tab,Target/Home,03 / Beranda   ·   UMUM-1,0.01   Mulai
+2.01   Atur dan salin batas,01 / Anggaran   ·   ANG-1 ANG-4,Tab,Target/Bills,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+2.01   Atur dan salin batas,01 / Anggaran   ·   ANG-1 ANG-4,Tab,Target/Report,01 / Laporan   ·   LAP-1 LAP-4,5.01   Rincian pengeluaran
+2.01   Atur dan salin batas,01 / Anggaran   ·   ANG-1 ANG-4,Tab,Target/Add,01 / Catat transaksi   ·   CAT-2 CAT-8,1.01   Catat transaksi
+2.01   Atur dan salin batas,01 / Anggaran   ·   ANG-1 ANG-4,Control,Target/Right,02 / Batas bulanan   ·   ANG-1 ANG-7,2.01   Atur dan salin batas
+2.01   Atur dan salin batas,01 / Anggaran   ·   ANG-1 ANG-4,Control,Kartu Makan & Minum melebihi,03 / Makan & Minum   ·   ANG-1 ANG-4,2.01   Atur dan salin batas
+2.01   Atur dan salin batas,01 / Anggaran   ·   ANG-1 ANG-4,Control,Kartu Belanja Harian,04 / Batas 80%   ·   ANG-2,2.02   Peringatan batas
+2.01   Atur dan salin batas,02 / Batas bulanan   ·   ANG-1 ANG-7,Title,Pengaturan,03 / Makan & Minum   ·   ANG-1 ANG-4,2.01   Atur dan salin batas
+2.01   Atur dan salin batas,02 / Batas bulanan   ·   ANG-1 ANG-7,Status,Hening/Status/Entry,01 / Anggaran   ·   ANG-1 ANG-4,2.01   Atur dan salin batas
+2.01   Atur dan salin batas,02 / Batas bulanan   ·   ANG-1 ANG-7,Right,02 / Batas bulanan   ·   ANG-1 ANG-7,03 / Makan & Minum   ·   ANG-1 ANG-4,2.01   Atur dan salin batas
+2.01   Atur dan salin batas,02 / Batas bulanan   ·   ANG-1 ANG-7,Left,02 / Batas bulanan   ·   ANG-1 ANG-7,01 / Anggaran   ·   ANG-1 ANG-4,2.01   Atur dan salin batas
+2.01   Atur dan salin batas,02 / Batas bulanan   ·   ANG-1 ANG-7,Back,Back,01 / Anggaran   ·   ANG-1 ANG-4,2.01   Atur dan salin batas
+2.01   Atur dan salin batas,02 / Batas bulanan   ·   ANG-1 ANG-7,Control,Action/Button,01 / Anggaran   ·   ANG-1 ANG-4,2.01   Atur dan salin batas
+2.01   Atur dan salin batas,02 / Batas bulanan   ·   ANG-1 ANG-7,Control,Action/Button,06 / Salin batas   ·   ANG-7,2.01   Atur dan salin batas
+2.01   Atur dan salin batas,03 / Makan & Minum   ·   ANG-1 ANG-4,Title,Pengaturan,06 / Salin batas   ·   ANG-7,2.01   Atur dan salin batas
+2.01   Atur dan salin batas,03 / Makan & Minum   ·   ANG-1 ANG-4,Status,Hening/Status/Entry,02 / Batas bulanan   ·   ANG-1 ANG-7,2.01   Atur dan salin batas
+2.01   Atur dan salin batas,03 / Makan & Minum   ·   ANG-1 ANG-4,Right,03 / Makan & Minum   ·   ANG-1 ANG-4,06 / Salin batas   ·   ANG-7,2.01   Atur dan salin batas
+2.01   Atur dan salin batas,03 / Makan & Minum   ·   ANG-1 ANG-4,Left,03 / Makan & Minum   ·   ANG-1 ANG-4,02 / Batas bulanan   ·   ANG-1 ANG-7,2.01   Atur dan salin batas
+2.01   Atur dan salin batas,03 / Makan & Minum   ·   ANG-1 ANG-4,Back,Back,02 / Batas bulanan   ·   ANG-1 ANG-7,2.01   Atur dan salin batas
+2.01   Atur dan salin batas,03 / Makan & Minum   ·   ANG-1 ANG-4,Control,Action/Button,02 / Batas bulanan   ·   ANG-1 ANG-7,2.01   Atur dan salin batas
+2.01   Atur dan salin batas,06 / Salin batas   ·   ANG-7,Title,Pengaturan,04 / Batas 80%   ·   ANG-2,2.02   Peringatan batas
+2.01   Atur dan salin batas,06 / Salin batas   ·   ANG-7,Status,Hening/Status/Entry,03 / Makan & Minum   ·   ANG-1 ANG-4,2.01   Atur dan salin batas
+2.01   Atur dan salin batas,06 / Salin batas   ·   ANG-7,Right,06 / Salin batas   ·   ANG-7,04 / Batas 80%   ·   ANG-2,2.02   Peringatan batas
+2.01   Atur dan salin batas,06 / Salin batas   ·   ANG-7,Left,06 / Salin batas   ·   ANG-7,03 / Makan & Minum   ·   ANG-1 ANG-4,2.01   Atur dan salin batas
+2.01   Atur dan salin batas,06 / Salin batas   ·   ANG-7,Back,Back,03 / Makan & Minum   ·   ANG-1 ANG-4,2.01   Atur dan salin batas
+2.01   Atur dan salin batas,06 / Salin batas   ·   ANG-7,Control,Action/Button,01 / Anggaran   ·   ANG-1 ANG-4,2.01   Atur dan salin batas
+2.01   Atur dan salin batas,06 / Salin batas   ·   ANG-7,Control,Action/Button,02 / Batas bulanan   ·   ANG-1 ANG-7,2.01   Atur dan salin batas
+2.02   Peringatan batas,04 / Batas 80%   ·   ANG-2,Title,Pengaturan,05 / Batas 100%   ·   ANG-2 ANG-3,2.02   Peringatan batas
+2.02   Peringatan batas,04 / Batas 80%   ·   ANG-2,Status,Hening/Status/Entry,06 / Salin batas   ·   ANG-7,2.01   Atur dan salin batas
+2.02   Peringatan batas,04 / Batas 80%   ·   ANG-2,Right,04 / Batas 80%   ·   ANG-2,05 / Batas 100%   ·   ANG-2 ANG-3,2.02   Peringatan batas
+2.02   Peringatan batas,04 / Batas 80%   ·   ANG-2,Left,04 / Batas 80%   ·   ANG-2,06 / Salin batas   ·   ANG-7,2.01   Atur dan salin batas
+2.02   Peringatan batas,04 / Batas 80%   ·   ANG-2,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+2.02   Peringatan batas,04 / Batas 80%   ·   ANG-2,Control,Action/Button,11 / Transaksi   ·   CAT-5,1.05   Riwayat dan pencarian
+2.02   Peringatan batas,05 / Batas 100%   ·   ANG-2 ANG-3,Title,Pengaturan,07 / Anggaran   ·   UMUM-3,2.03   Kondisi kosong
+2.02   Peringatan batas,05 / Batas 100%   ·   ANG-2 ANG-3,Status,Hening/Status/Entry,04 / Batas 80%   ·   ANG-2,2.02   Peringatan batas
+2.02   Peringatan batas,05 / Batas 100%   ·   ANG-2 ANG-3,Right,05 / Batas 100%   ·   ANG-2 ANG-3,07 / Anggaran   ·   UMUM-3,2.03   Kondisi kosong
+2.02   Peringatan batas,05 / Batas 100%   ·   ANG-2 ANG-3,Left,05 / Batas 100%   ·   ANG-2 ANG-3,04 / Batas 80%   ·   ANG-2,2.02   Peringatan batas
+2.02   Peringatan batas,05 / Batas 100%   ·   ANG-2 ANG-3,Back,Back,04 / Batas 80%   ·   ANG-2,2.02   Peringatan batas
+2.02   Peringatan batas,05 / Batas 100%   ·   ANG-2 ANG-3,Control,Action/Button,11 / Transaksi   ·   CAT-5,1.05   Riwayat dan pencarian
+2.03   Kondisi kosong,07 / Anggaran   ·   UMUM-3,Title,Pengaturan,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+2.03   Kondisi kosong,07 / Anggaran   ·   UMUM-3,Status,Hening/Status/Entry,05 / Batas 100%   ·   ANG-2 ANG-3,2.02   Peringatan batas
+2.03   Kondisi kosong,07 / Anggaran   ·   UMUM-3,Right,07 / Anggaran   ·   UMUM-3,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+2.03   Kondisi kosong,07 / Anggaran   ·   UMUM-3,Left,07 / Anggaran   ·   UMUM-3,05 / Batas 100%   ·   ANG-2 ANG-3,2.02   Peringatan batas
+2.03   Kondisi kosong,07 / Anggaran   ·   UMUM-3,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+2.03   Kondisi kosong,07 / Anggaran   ·   UMUM-3,Control,Action/Button,02 / Batas bulanan   ·   ANG-1 ANG-7,2.01   Atur dan salin batas
+3.01   Kelola tagihan,01 / Tagihan   ·   TAG-4 TAG-9,Title,Judul,02 / Tambah tagihan   ·   TAG-1 TAG-7,3.01   Kelola tagihan
+3.01   Kelola tagihan,01 / Tagihan   ·   TAG-4 TAG-9,Status,Hening/Status/Bills,07 / Anggaran   ·   UMUM-3,2.03   Kondisi kosong
+3.01   Kelola tagihan,01 / Tagihan   ·   TAG-4 TAG-9,Right,01 / Tagihan   ·   TAG-4 TAG-9,02 / Tambah tagihan   ·   TAG-1 TAG-7,3.01   Kelola tagihan
+3.01   Kelola tagihan,01 / Tagihan   ·   TAG-4 TAG-9,Left,01 / Tagihan   ·   TAG-4 TAG-9,07 / Anggaran   ·   UMUM-3,2.03   Kondisi kosong
+3.01   Kelola tagihan,01 / Tagihan   ·   TAG-4 TAG-9,Tab,Target/Home,03 / Beranda   ·   UMUM-1,0.01   Mulai
+3.01   Kelola tagihan,01 / Tagihan   ·   TAG-4 TAG-9,Tab,Target/Budget,01 / Anggaran   ·   ANG-1 ANG-4,2.01   Atur dan salin batas
+3.01   Kelola tagihan,01 / Tagihan   ·   TAG-4 TAG-9,Tab,Target/Report,01 / Laporan   ·   LAP-1 LAP-4,5.01   Rincian pengeluaran
+3.01   Kelola tagihan,01 / Tagihan   ·   TAG-4 TAG-9,Tab,Target/Add,01 / Catat transaksi   ·   CAT-2 CAT-8,1.01   Catat transaksi
+3.01   Kelola tagihan,01 / Tagihan   ·   TAG-4 TAG-9,Control,Target/Right,02 / Tambah tagihan   ·   TAG-1 TAG-7,3.01   Kelola tagihan
+3.01   Kelola tagihan,01 / Tagihan   ·   TAG-4 TAG-9,Control,Hening/Overdue,12 / Listrik   ·   TAG-4,3.03   Jadwal dan pengingat
+3.01   Kelola tagihan,01 / Tagihan   ·   TAG-4 TAG-9,Control,Tagihan Cicilan motor,05 / Cicilan motor   ·   TAG-7 TAG-8,3.02   Pembayaran
+3.01   Kelola tagihan,01 / Tagihan   ·   TAG-4 TAG-9,Control,Hening/Reminder,11 / Pengingat   ·   TAG-9,3.03   Jadwal dan pengingat
+3.01   Kelola tagihan,02 / Tambah tagihan   ·   TAG-1 TAG-7,Title,Pengaturan,03 / Ubah tagihan   ·   TAG-1 TAG-6,3.01   Kelola tagihan
+3.01   Kelola tagihan,02 / Tambah tagihan   ·   TAG-1 TAG-7,Status,Hening/Status/Entry,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.01   Kelola tagihan,02 / Tambah tagihan   ·   TAG-1 TAG-7,Right,02 / Tambah tagihan   ·   TAG-1 TAG-7,03 / Ubah tagihan   ·   TAG-1 TAG-6,3.01   Kelola tagihan
+3.01   Kelola tagihan,02 / Tambah tagihan   ·   TAG-1 TAG-7,Left,02 / Tambah tagihan   ·   TAG-1 TAG-7,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.01   Kelola tagihan,02 / Tambah tagihan   ·   TAG-1 TAG-7,Back,Back,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.01   Kelola tagihan,02 / Tambah tagihan   ·   TAG-1 TAG-7,Control,Action/Button,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.01   Kelola tagihan,03 / Ubah tagihan   ·   TAG-1 TAG-6,Title,Pengaturan,04 / Sekali bayar   ·   TAG-1,3.01   Kelola tagihan
+3.01   Kelola tagihan,03 / Ubah tagihan   ·   TAG-1 TAG-6,Status,Hening/Status/Entry,02 / Tambah tagihan   ·   TAG-1 TAG-7,3.01   Kelola tagihan
+3.01   Kelola tagihan,03 / Ubah tagihan   ·   TAG-1 TAG-6,Right,03 / Ubah tagihan   ·   TAG-1 TAG-6,04 / Sekali bayar   ·   TAG-1,3.01   Kelola tagihan
+3.01   Kelola tagihan,03 / Ubah tagihan   ·   TAG-1 TAG-6,Left,03 / Ubah tagihan   ·   TAG-1 TAG-6,02 / Tambah tagihan   ·   TAG-1 TAG-7,3.01   Kelola tagihan
+3.01   Kelola tagihan,03 / Ubah tagihan   ·   TAG-1 TAG-6,Back,Back,02 / Tambah tagihan   ·   TAG-1 TAG-7,3.01   Kelola tagihan
+3.01   Kelola tagihan,03 / Ubah tagihan   ·   TAG-1 TAG-6,Control,Action/Button,04 / Sekali bayar   ·   TAG-1,3.01   Kelola tagihan
+3.01   Kelola tagihan,04 / Sekali bayar   ·   TAG-1,Title,Pengaturan,05 / Cicilan motor   ·   TAG-7 TAG-8,3.02   Pembayaran
+3.01   Kelola tagihan,04 / Sekali bayar   ·   TAG-1,Status,Hening/Status/Entry,03 / Ubah tagihan   ·   TAG-1 TAG-6,3.01   Kelola tagihan
+3.01   Kelola tagihan,04 / Sekali bayar   ·   TAG-1,Right,04 / Sekali bayar   ·   TAG-1,05 / Cicilan motor   ·   TAG-7 TAG-8,3.02   Pembayaran
+3.01   Kelola tagihan,04 / Sekali bayar   ·   TAG-1,Left,04 / Sekali bayar   ·   TAG-1,03 / Ubah tagihan   ·   TAG-1 TAG-6,3.01   Kelola tagihan
+3.01   Kelola tagihan,04 / Sekali bayar   ·   TAG-1,Back,Back,03 / Ubah tagihan   ·   TAG-1 TAG-6,3.01   Kelola tagihan
+3.01   Kelola tagihan,04 / Sekali bayar   ·   TAG-1,Control,Action/Button,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.02   Pembayaran,05 / Cicilan motor   ·   TAG-7 TAG-8,Title,Pengaturan,06 / Bayar sebagian   ·   TAG-8,3.02   Pembayaran
+3.02   Pembayaran,05 / Cicilan motor   ·   TAG-7 TAG-8,Status,Hening/Status/Entry,04 / Sekali bayar   ·   TAG-1,3.01   Kelola tagihan
+3.02   Pembayaran,05 / Cicilan motor   ·   TAG-7 TAG-8,Right,05 / Cicilan motor   ·   TAG-7 TAG-8,06 / Bayar sebagian   ·   TAG-8,3.02   Pembayaran
+3.02   Pembayaran,05 / Cicilan motor   ·   TAG-7 TAG-8,Left,05 / Cicilan motor   ·   TAG-7 TAG-8,04 / Sekali bayar   ·   TAG-1,3.01   Kelola tagihan
+3.02   Pembayaran,05 / Cicilan motor   ·   TAG-7 TAG-8,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+3.02   Pembayaran,05 / Cicilan motor   ·   TAG-7 TAG-8,Control,Action/Button,06 / Bayar sebagian   ·   TAG-8,3.02   Pembayaran
+3.02   Pembayaran,06 / Bayar sebagian   ·   TAG-8,Title,Pengaturan,07 / Sudah dibayar   ·   TAG-2,3.02   Pembayaran
+3.02   Pembayaran,06 / Bayar sebagian   ·   TAG-8,Status,Hening/Status/Entry,05 / Cicilan motor   ·   TAG-7 TAG-8,3.02   Pembayaran
+3.02   Pembayaran,06 / Bayar sebagian   ·   TAG-8,Right,06 / Bayar sebagian   ·   TAG-8,07 / Sudah dibayar   ·   TAG-2,3.02   Pembayaran
+3.02   Pembayaran,06 / Bayar sebagian   ·   TAG-8,Left,06 / Bayar sebagian   ·   TAG-8,05 / Cicilan motor   ·   TAG-7 TAG-8,3.02   Pembayaran
+3.02   Pembayaran,06 / Bayar sebagian   ·   TAG-8,Back,Back,05 / Cicilan motor   ·   TAG-7 TAG-8,3.02   Pembayaran
+3.02   Pembayaran,06 / Bayar sebagian   ·   TAG-8,Control,Action/Button,05 / Cicilan motor   ·   TAG-7 TAG-8,3.02   Pembayaran
+3.02   Pembayaran,07 / Sudah dibayar   ·   TAG-2,Title,Pengaturan,08 / Batalkan tanda bayar   ·   TAG-3,3.02   Pembayaran
+3.02   Pembayaran,07 / Sudah dibayar   ·   TAG-2,Status,Hening/Status/Entry,06 / Bayar sebagian   ·   TAG-8,3.02   Pembayaran
+3.02   Pembayaran,07 / Sudah dibayar   ·   TAG-2,Right,07 / Sudah dibayar   ·   TAG-2,08 / Batalkan tanda bayar   ·   TAG-3,3.02   Pembayaran
+3.02   Pembayaran,07 / Sudah dibayar   ·   TAG-2,Left,07 / Sudah dibayar   ·   TAG-2,06 / Bayar sebagian   ·   TAG-8,3.02   Pembayaran
+3.02   Pembayaran,07 / Sudah dibayar   ·   TAG-2,Back,Back,06 / Bayar sebagian   ·   TAG-8,3.02   Pembayaran
+3.02   Pembayaran,07 / Sudah dibayar   ·   TAG-2,Control,Action/Button,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.02   Pembayaran,08 / Batalkan tanda bayar   ·   TAG-3,Title,Pengaturan,09 / Ubah jadwal   ·   TAG-6,3.03   Jadwal dan pengingat
+3.02   Pembayaran,08 / Batalkan tanda bayar   ·   TAG-3,Status,Hening/Status/Entry,07 / Sudah dibayar   ·   TAG-2,3.02   Pembayaran
+3.02   Pembayaran,08 / Batalkan tanda bayar   ·   TAG-3,Right,08 / Batalkan tanda bayar   ·   TAG-3,09 / Ubah jadwal   ·   TAG-6,3.03   Jadwal dan pengingat
+3.02   Pembayaran,08 / Batalkan tanda bayar   ·   TAG-3,Left,08 / Batalkan tanda bayar   ·   TAG-3,07 / Sudah dibayar   ·   TAG-2,3.02   Pembayaran
+3.02   Pembayaran,08 / Batalkan tanda bayar   ·   TAG-3,Back,Back,07 / Sudah dibayar   ·   TAG-2,3.02   Pembayaran
+3.02   Pembayaran,08 / Batalkan tanda bayar   ·   TAG-3,Control,Action/Button,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.02   Pembayaran,08 / Batalkan tanda bayar   ·   TAG-3,Control,Action/Button,07 / Sudah dibayar   ·   TAG-2,3.02   Pembayaran
+3.03   Jadwal dan pengingat,09 / Ubah jadwal   ·   TAG-6,Title,Pengaturan,11 / Pengingat   ·   TAG-9,3.03   Jadwal dan pengingat
+3.03   Jadwal dan pengingat,09 / Ubah jadwal   ·   TAG-6,Status,Hening/Status/Entry,08 / Batalkan tanda bayar   ·   TAG-3,3.02   Pembayaran
+3.03   Jadwal dan pengingat,09 / Ubah jadwal   ·   TAG-6,Right,09 / Ubah jadwal   ·   TAG-6,11 / Pengingat   ·   TAG-9,3.03   Jadwal dan pengingat
+3.03   Jadwal dan pengingat,09 / Ubah jadwal   ·   TAG-6,Left,09 / Ubah jadwal   ·   TAG-6,08 / Batalkan tanda bayar   ·   TAG-3,3.02   Pembayaran
+3.03   Jadwal dan pengingat,09 / Ubah jadwal   ·   TAG-6,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+3.03   Jadwal dan pengingat,09 / Ubah jadwal   ·   TAG-6,Control,Action/Button,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.03   Jadwal dan pengingat,09 / Ubah jadwal   ·   TAG-6,Control,Action/Button,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.03   Jadwal dan pengingat,11 / Pengingat   ·   TAG-9,Title,Pengaturan,10 / Izin ditolak   ·   TAG-5,3.03   Jadwal dan pengingat
+3.03   Jadwal dan pengingat,11 / Pengingat   ·   TAG-9,Status,Hening/Status/Entry,09 / Ubah jadwal   ·   TAG-6,3.03   Jadwal dan pengingat
+3.03   Jadwal dan pengingat,11 / Pengingat   ·   TAG-9,Right,11 / Pengingat   ·   TAG-9,10 / Izin ditolak   ·   TAG-5,3.03   Jadwal dan pengingat
+3.03   Jadwal dan pengingat,11 / Pengingat   ·   TAG-9,Left,11 / Pengingat   ·   TAG-9,09 / Ubah jadwal   ·   TAG-6,3.03   Jadwal dan pengingat
+3.03   Jadwal dan pengingat,11 / Pengingat   ·   TAG-9,Back,Back,09 / Ubah jadwal   ·   TAG-6,3.03   Jadwal dan pengingat
+3.03   Jadwal dan pengingat,11 / Pengingat   ·   TAG-9,Control,Panel/Reminder,10 / Izin ditolak   ·   TAG-5,3.03   Jadwal dan pengingat
+3.03   Jadwal dan pengingat,10 / Izin ditolak   ·   TAG-5,Title,Pengaturan,12 / Listrik   ·   TAG-4,3.03   Jadwal dan pengingat
+3.03   Jadwal dan pengingat,10 / Izin ditolak   ·   TAG-5,Status,Hening/Status/Entry,11 / Pengingat   ·   TAG-9,3.03   Jadwal dan pengingat
+3.03   Jadwal dan pengingat,10 / Izin ditolak   ·   TAG-5,Right,10 / Izin ditolak   ·   TAG-5,12 / Listrik   ·   TAG-4,3.03   Jadwal dan pengingat
+3.03   Jadwal dan pengingat,10 / Izin ditolak   ·   TAG-5,Left,10 / Izin ditolak   ·   TAG-5,11 / Pengingat   ·   TAG-9,3.03   Jadwal dan pengingat
+3.03   Jadwal dan pengingat,10 / Izin ditolak   ·   TAG-5,Tab,Beranda,03 / Beranda   ·   UMUM-1,0.01   Mulai
+3.03   Jadwal dan pengingat,10 / Izin ditolak   ·   TAG-5,Tab,Anggaran,01 / Anggaran   ·   ANG-1 ANG-4,2.01   Atur dan salin batas
+3.03   Jadwal dan pengingat,10 / Izin ditolak   ·   TAG-5,Tab,Tambah,01 / Catat transaksi   ·   CAT-2 CAT-8,1.01   Catat transaksi
+3.03   Jadwal dan pengingat,10 / Izin ditolak   ·   TAG-5,Tab,Tagihan,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.03   Jadwal dan pengingat,10 / Izin ditolak   ·   TAG-5,Tab,Laporan,01 / Laporan   ·   LAP-1 LAP-4,5.01   Rincian pengeluaran
+3.03   Jadwal dan pengingat,10 / Izin ditolak   ·   TAG-5,Control,Card/Due,12 / Listrik   ·   TAG-4,3.03   Jadwal dan pengingat
+3.03   Jadwal dan pengingat,10 / Izin ditolak   ·   TAG-5,Control,List/Row,05 / Cicilan motor   ·   TAG-7 TAG-8,3.02   Pembayaran
+3.03   Jadwal dan pengingat,12 / Listrik   ·   TAG-4,Title,Pengaturan,08 / Tagihan   ·   UMUM-3,3.04   Kondisi kosong
+3.03   Jadwal dan pengingat,12 / Listrik   ·   TAG-4,Status,Hening/Status/Entry,10 / Izin ditolak   ·   TAG-5,3.03   Jadwal dan pengingat
+3.03   Jadwal dan pengingat,12 / Listrik   ·   TAG-4,Right,12 / Listrik   ·   TAG-4,08 / Tagihan   ·   UMUM-3,3.04   Kondisi kosong
+3.03   Jadwal dan pengingat,12 / Listrik   ·   TAG-4,Left,12 / Listrik   ·   TAG-4,10 / Izin ditolak   ·   TAG-5,3.03   Jadwal dan pengingat
+3.03   Jadwal dan pengingat,12 / Listrik   ·   TAG-4,Back,Back,10 / Izin ditolak   ·   TAG-5,3.03   Jadwal dan pengingat
+3.03   Jadwal dan pengingat,12 / Listrik   ·   TAG-4,Control,Action/Button,07 / Sudah dibayar   ·   TAG-2,3.02   Pembayaran
+3.03   Jadwal dan pengingat,12 / Listrik   ·   TAG-4,Control,Action/Button,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.04   Kondisi kosong,08 / Tagihan   ·   UMUM-3,Title,Pengaturan,09 / Riwayat   ·   UMUM-3,3.04   Kondisi kosong
+3.04   Kondisi kosong,08 / Tagihan   ·   UMUM-3,Status,Hening/Status/Entry,12 / Listrik   ·   TAG-4,3.03   Jadwal dan pengingat
+3.04   Kondisi kosong,08 / Tagihan   ·   UMUM-3,Right,08 / Tagihan   ·   UMUM-3,09 / Riwayat   ·   UMUM-3,3.04   Kondisi kosong
+3.04   Kondisi kosong,08 / Tagihan   ·   UMUM-3,Left,08 / Tagihan   ·   UMUM-3,12 / Listrik   ·   TAG-4,3.03   Jadwal dan pengingat
+3.04   Kondisi kosong,08 / Tagihan   ·   UMUM-3,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+3.04   Kondisi kosong,08 / Tagihan   ·   UMUM-3,Control,Action/Button,02 / Tambah tagihan   ·   TAG-1 TAG-7,3.01   Kelola tagihan
+3.04   Kondisi kosong,09 / Riwayat   ·   UMUM-3,Title,Pengaturan,01 / Kekayaan pribadi   ·   KAY-1 KEL-14,4.01   Ringkasan dan saldo
+3.04   Kondisi kosong,09 / Riwayat   ·   UMUM-3,Status,Hening/Status/Entry,08 / Tagihan   ·   UMUM-3,3.04   Kondisi kosong
+3.04   Kondisi kosong,09 / Riwayat   ·   UMUM-3,Right,09 / Riwayat   ·   UMUM-3,01 / Kekayaan pribadi   ·   KAY-1 KEL-14,4.01   Ringkasan dan saldo
+3.04   Kondisi kosong,09 / Riwayat   ·   UMUM-3,Left,09 / Riwayat   ·   UMUM-3,08 / Tagihan   ·   UMUM-3,3.04   Kondisi kosong
+3.04   Kondisi kosong,09 / Riwayat   ·   UMUM-3,Back,Back,08 / Tagihan   ·   UMUM-3,3.04   Kondisi kosong
+3.04   Kondisi kosong,09 / Riwayat   ·   UMUM-3,Control,Action/Button,06 / Bayar sebagian   ·   TAG-8,3.02   Pembayaran
+4.01   Ringkasan dan saldo,01 / Kekayaan pribadi   ·   KAY-1 KEL-14,Title,Pengaturan,13 / Saldo dompet   ·   KAY-1,4.01   Ringkasan dan saldo
+4.01   Ringkasan dan saldo,01 / Kekayaan pribadi   ·   KAY-1 KEL-14,Status,Hening/Status/Entry,09 / Riwayat   ·   UMUM-3,3.04   Kondisi kosong
+4.01   Ringkasan dan saldo,01 / Kekayaan pribadi   ·   KAY-1 KEL-14,Right,01 / Kekayaan pribadi   ·   KAY-1 KEL-14,13 / Saldo dompet   ·   KAY-1,4.01   Ringkasan dan saldo
+4.01   Ringkasan dan saldo,01 / Kekayaan pribadi   ·   KAY-1 KEL-14,Left,01 / Kekayaan pribadi   ·   KAY-1 KEL-14,09 / Riwayat   ·   UMUM-3,3.04   Kondisi kosong
+4.01   Ringkasan dan saldo,01 / Kekayaan pribadi   ·   KAY-1 KEL-14,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+4.01   Ringkasan dan saldo,01 / Kekayaan pribadi   ·   KAY-1 KEL-14,Control,List/Row,13 / Saldo dompet   ·   KAY-1,4.01   Ringkasan dan saldo
+4.01   Ringkasan dan saldo,01 / Kekayaan pribadi   ·   KAY-1 KEL-14,Control,List/Row,06 / Utang dan piutang   ·   KAY-5,4.03   Utang dan piutang
+4.01   Ringkasan dan saldo,01 / Kekayaan pribadi   ·   KAY-1 KEL-14,Control,List/Row,11 / Investasi   ·   KAY-6 KAY-7,4.05   Investasi
+4.01   Ringkasan dan saldo,01 / Kekayaan pribadi   ·   KAY-1 KEL-14,Control,List/Row,06 / Utang dan piutang   ·   KAY-5,4.03   Utang dan piutang
+4.01   Ringkasan dan saldo,01 / Kekayaan pribadi   ·   KAY-1 KEL-14,Control,Action/Button,02 / Target tabungan   ·   KAY-2,4.02   Target tabungan
+4.01   Ringkasan dan saldo,13 / Saldo dompet   ·   KAY-1,Title,Pengaturan,02 / Target tabungan   ·   KAY-2,4.02   Target tabungan
+4.01   Ringkasan dan saldo,13 / Saldo dompet   ·   KAY-1,Status,Hening/Status/Entry,01 / Kekayaan pribadi   ·   KAY-1 KEL-14,4.01   Ringkasan dan saldo
+4.01   Ringkasan dan saldo,13 / Saldo dompet   ·   KAY-1,Right,13 / Saldo dompet   ·   KAY-1,02 / Target tabungan   ·   KAY-2,4.02   Target tabungan
+4.01   Ringkasan dan saldo,13 / Saldo dompet   ·   KAY-1,Left,13 / Saldo dompet   ·   KAY-1,01 / Kekayaan pribadi   ·   KAY-1 KEL-14,4.01   Ringkasan dan saldo
+4.01   Ringkasan dan saldo,13 / Saldo dompet   ·   KAY-1,Back,Back,01 / Kekayaan pribadi   ·   KAY-1 KEL-14,4.01   Ringkasan dan saldo
+4.01   Ringkasan dan saldo,13 / Saldo dompet   ·   KAY-1,Control,List/Row,17 / Tunai   ·   CAT-1 4.4,1.07   Daftar dompet
+4.02   Target tabungan,02 / Target tabungan   ·   KAY-2,Title,Pengaturan,03 / Buat target   ·   KAY-2,4.02   Target tabungan
+4.02   Target tabungan,02 / Target tabungan   ·   KAY-2,Status,Hening/Status/Entry,13 / Saldo dompet   ·   KAY-1,4.01   Ringkasan dan saldo
+4.02   Target tabungan,02 / Target tabungan   ·   KAY-2,Right,02 / Target tabungan   ·   KAY-2,03 / Buat target   ·   KAY-2,4.02   Target tabungan
+4.02   Target tabungan,02 / Target tabungan   ·   KAY-2,Left,02 / Target tabungan   ·   KAY-2,13 / Saldo dompet   ·   KAY-1,4.01   Ringkasan dan saldo
+4.02   Target tabungan,02 / Target tabungan   ·   KAY-2,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+4.02   Target tabungan,02 / Target tabungan   ·   KAY-2,Control,List/Row,04 / Laptop   ·   KAY-2,4.02   Target tabungan
+4.02   Target tabungan,02 / Target tabungan   ·   KAY-2,Control,Action/Button,03 / Buat target   ·   KAY-2,4.02   Target tabungan
+4.02   Target tabungan,03 / Buat target   ·   KAY-2,Title,Pengaturan,04 / Laptop   ·   KAY-2,4.02   Target tabungan
+4.02   Target tabungan,03 / Buat target   ·   KAY-2,Status,Hening/Status/Entry,02 / Target tabungan   ·   KAY-2,4.02   Target tabungan
+4.02   Target tabungan,03 / Buat target   ·   KAY-2,Right,03 / Buat target   ·   KAY-2,04 / Laptop   ·   KAY-2,4.02   Target tabungan
+4.02   Target tabungan,03 / Buat target   ·   KAY-2,Left,03 / Buat target   ·   KAY-2,02 / Target tabungan   ·   KAY-2,4.02   Target tabungan
+4.02   Target tabungan,03 / Buat target   ·   KAY-2,Back,Back,02 / Target tabungan   ·   KAY-2,4.02   Target tabungan
+4.02   Target tabungan,03 / Buat target   ·   KAY-2,Control,Action/Button,04 / Laptop   ·   KAY-2,4.02   Target tabungan
+4.02   Target tabungan,04 / Laptop   ·   KAY-2,Title,Pengaturan,05 / Sisihkan uang   ·   KAY-3,4.02   Target tabungan
+4.02   Target tabungan,04 / Laptop   ·   KAY-2,Status,Hening/Status/Entry,03 / Buat target   ·   KAY-2,4.02   Target tabungan
+4.02   Target tabungan,04 / Laptop   ·   KAY-2,Right,04 / Laptop   ·   KAY-2,05 / Sisihkan uang   ·   KAY-3,4.02   Target tabungan
+4.02   Target tabungan,04 / Laptop   ·   KAY-2,Left,04 / Laptop   ·   KAY-2,03 / Buat target   ·   KAY-2,4.02   Target tabungan
+4.02   Target tabungan,04 / Laptop   ·   KAY-2,Back,Back,03 / Buat target   ·   KAY-2,4.02   Target tabungan
+4.02   Target tabungan,04 / Laptop   ·   KAY-2,Control,Action/Button,05 / Sisihkan uang   ·   KAY-3,4.02   Target tabungan
+4.02   Target tabungan,05 / Sisihkan uang   ·   KAY-3,Title,Pengaturan,10 / Tabungan   ·   UMUM-3,4.02   Target tabungan
+4.02   Target tabungan,05 / Sisihkan uang   ·   KAY-3,Status,Hening/Status/Entry,04 / Laptop   ·   KAY-2,4.02   Target tabungan
+4.02   Target tabungan,05 / Sisihkan uang   ·   KAY-3,Right,05 / Sisihkan uang   ·   KAY-3,10 / Tabungan   ·   UMUM-3,4.02   Target tabungan
+4.02   Target tabungan,05 / Sisihkan uang   ·   KAY-3,Left,05 / Sisihkan uang   ·   KAY-3,04 / Laptop   ·   KAY-2,4.02   Target tabungan
+4.02   Target tabungan,05 / Sisihkan uang   ·   KAY-3,Back,Back,04 / Laptop   ·   KAY-2,4.02   Target tabungan
+4.02   Target tabungan,10 / Tabungan   ·   UMUM-3,Title,Pengaturan,06 / Utang dan piutang   ·   KAY-5,4.03   Utang dan piutang
+4.02   Target tabungan,10 / Tabungan   ·   UMUM-3,Status,Hening/Status/Entry,05 / Sisihkan uang   ·   KAY-3,4.02   Target tabungan
+4.02   Target tabungan,10 / Tabungan   ·   UMUM-3,Right,10 / Tabungan   ·   UMUM-3,06 / Utang dan piutang   ·   KAY-5,4.03   Utang dan piutang
+4.02   Target tabungan,10 / Tabungan   ·   UMUM-3,Left,10 / Tabungan   ·   UMUM-3,05 / Sisihkan uang   ·   KAY-3,4.02   Target tabungan
+4.02   Target tabungan,10 / Tabungan   ·   UMUM-3,Back,Back,05 / Sisihkan uang   ·   KAY-3,4.02   Target tabungan
+4.02   Target tabungan,10 / Tabungan   ·   UMUM-3,Control,Action/Button,03 / Buat target   ·   KAY-2,4.02   Target tabungan
+4.03   Utang dan piutang,06 / Utang dan piutang   ·   KAY-5,Title,Pengaturan,07 / Utang motor   ·   KAY-4,4.03   Utang dan piutang
+4.03   Utang dan piutang,06 / Utang dan piutang   ·   KAY-5,Status,Hening/Status/Entry,10 / Tabungan   ·   UMUM-3,4.02   Target tabungan
+4.03   Utang dan piutang,06 / Utang dan piutang   ·   KAY-5,Right,06 / Utang dan piutang   ·   KAY-5,07 / Utang motor   ·   KAY-4,4.03   Utang dan piutang
+4.03   Utang dan piutang,06 / Utang dan piutang   ·   KAY-5,Left,06 / Utang dan piutang   ·   KAY-5,10 / Tabungan   ·   UMUM-3,4.02   Target tabungan
+4.03   Utang dan piutang,06 / Utang dan piutang   ·   KAY-5,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+4.03   Utang dan piutang,06 / Utang dan piutang   ·   KAY-5,Control,List/Row,07 / Utang motor   ·   KAY-4,4.03   Utang dan piutang
+4.03   Utang dan piutang,06 / Utang dan piutang   ·   KAY-5,Control,List/Row,08 / Piutang Dina   ·   KAY-1,4.03   Utang dan piutang
+4.03   Utang dan piutang,07 / Utang motor   ·   KAY-4,Title,Pengaturan,08 / Piutang Dina   ·   KAY-1,4.03   Utang dan piutang
+4.03   Utang dan piutang,07 / Utang motor   ·   KAY-4,Status,Hening/Status/Entry,06 / Utang dan piutang   ·   KAY-5,4.03   Utang dan piutang
+4.03   Utang dan piutang,07 / Utang motor   ·   KAY-4,Right,07 / Utang motor   ·   KAY-4,08 / Piutang Dina   ·   KAY-1,4.03   Utang dan piutang
+4.03   Utang dan piutang,07 / Utang motor   ·   KAY-4,Left,07 / Utang motor   ·   KAY-4,06 / Utang dan piutang   ·   KAY-5,4.03   Utang dan piutang
+4.03   Utang dan piutang,07 / Utang motor   ·   KAY-4,Back,Back,06 / Utang dan piutang   ·   KAY-5,4.03   Utang dan piutang
+4.03   Utang dan piutang,07 / Utang motor   ·   KAY-4,Control,Action/Button,09 / Bayar cicilan   ·   KAY-4,4.04   Pembayaran utang
+4.03   Utang dan piutang,08 / Piutang Dina   ·   KAY-1,Title,Pengaturan,11 / Utang   ·   UMUM-3,4.03   Utang dan piutang
+4.03   Utang dan piutang,08 / Piutang Dina   ·   KAY-1,Status,Hening/Status/Entry,07 / Utang motor   ·   KAY-4,4.03   Utang dan piutang
+4.03   Utang dan piutang,08 / Piutang Dina   ·   KAY-1,Right,08 / Piutang Dina   ·   KAY-1,11 / Utang   ·   UMUM-3,4.03   Utang dan piutang
+4.03   Utang dan piutang,08 / Piutang Dina   ·   KAY-1,Left,08 / Piutang Dina   ·   KAY-1,07 / Utang motor   ·   KAY-4,4.03   Utang dan piutang
+4.03   Utang dan piutang,08 / Piutang Dina   ·   KAY-1,Back,Back,07 / Utang motor   ·   KAY-4,4.03   Utang dan piutang
+4.03   Utang dan piutang,11 / Utang   ·   UMUM-3,Title,Pengaturan,12 / Piutang   ·   UMUM-3,4.03   Utang dan piutang
+4.03   Utang dan piutang,11 / Utang   ·   UMUM-3,Status,Hening/Status/Entry,08 / Piutang Dina   ·   KAY-1,4.03   Utang dan piutang
+4.03   Utang dan piutang,11 / Utang   ·   UMUM-3,Right,11 / Utang   ·   UMUM-3,12 / Piutang   ·   UMUM-3,4.03   Utang dan piutang
+4.03   Utang dan piutang,11 / Utang   ·   UMUM-3,Left,11 / Utang   ·   UMUM-3,08 / Piutang Dina   ·   KAY-1,4.03   Utang dan piutang
+4.03   Utang dan piutang,11 / Utang   ·   UMUM-3,Back,Back,08 / Piutang Dina   ·   KAY-1,4.03   Utang dan piutang
+4.03   Utang dan piutang,12 / Piutang   ·   UMUM-3,Title,Pengaturan,09 / Bayar cicilan   ·   KAY-4,4.04   Pembayaran utang
+4.03   Utang dan piutang,12 / Piutang   ·   UMUM-3,Status,Hening/Status/Entry,11 / Utang   ·   UMUM-3,4.03   Utang dan piutang
+4.03   Utang dan piutang,12 / Piutang   ·   UMUM-3,Right,12 / Piutang   ·   UMUM-3,09 / Bayar cicilan   ·   KAY-4,4.04   Pembayaran utang
+4.03   Utang dan piutang,12 / Piutang   ·   UMUM-3,Left,12 / Piutang   ·   UMUM-3,11 / Utang   ·   UMUM-3,4.03   Utang dan piutang
+4.03   Utang dan piutang,12 / Piutang   ·   UMUM-3,Back,Back,11 / Utang   ·   UMUM-3,4.03   Utang dan piutang
+4.04   Pembayaran utang,09 / Bayar cicilan   ·   KAY-4,Title,Pengaturan,10 / Lebih bayar   ·   KAY-8,4.04   Pembayaran utang
+4.04   Pembayaran utang,09 / Bayar cicilan   ·   KAY-4,Status,Hening/Status/Entry,12 / Piutang   ·   UMUM-3,4.03   Utang dan piutang
+4.04   Pembayaran utang,09 / Bayar cicilan   ·   KAY-4,Right,09 / Bayar cicilan   ·   KAY-4,10 / Lebih bayar   ·   KAY-8,4.04   Pembayaran utang
+4.04   Pembayaran utang,09 / Bayar cicilan   ·   KAY-4,Left,09 / Bayar cicilan   ·   KAY-4,12 / Piutang   ·   UMUM-3,4.03   Utang dan piutang
+4.04   Pembayaran utang,09 / Bayar cicilan   ·   KAY-4,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+4.04   Pembayaran utang,09 / Bayar cicilan   ·   KAY-4,Control,Action/Button,07 / Utang motor   ·   KAY-4,4.03   Utang dan piutang
+4.04   Pembayaran utang,10 / Lebih bayar   ·   KAY-8,Title,Pengaturan,11 / Investasi   ·   KAY-6 KAY-7,4.05   Investasi
+4.04   Pembayaran utang,10 / Lebih bayar   ·   KAY-8,Status,Hening/Status/Entry,09 / Bayar cicilan   ·   KAY-4,4.04   Pembayaran utang
+4.04   Pembayaran utang,10 / Lebih bayar   ·   KAY-8,Right,10 / Lebih bayar   ·   KAY-8,11 / Investasi   ·   KAY-6 KAY-7,4.05   Investasi
+4.04   Pembayaran utang,10 / Lebih bayar   ·   KAY-8,Left,10 / Lebih bayar   ·   KAY-8,09 / Bayar cicilan   ·   KAY-4,4.04   Pembayaran utang
+4.04   Pembayaran utang,10 / Lebih bayar   ·   KAY-8,Back,Back,09 / Bayar cicilan   ·   KAY-4,4.04   Pembayaran utang
+4.04   Pembayaran utang,10 / Lebih bayar   ·   KAY-8,Control,Action/Button,09 / Bayar cicilan   ·   KAY-4,4.04   Pembayaran utang
+4.04   Pembayaran utang,10 / Lebih bayar   ·   KAY-8,Control,Action/Button,07 / Utang motor   ·   KAY-4,4.03   Utang dan piutang
+4.05   Investasi,11 / Investasi   ·   KAY-6 KAY-7,Title,Pengaturan,12 / Nilai emas   ·   KAY-6,4.05   Investasi
+4.05   Investasi,11 / Investasi   ·   KAY-6 KAY-7,Status,Hening/Status/Entry,10 / Lebih bayar   ·   KAY-8,4.04   Pembayaran utang
+4.05   Investasi,11 / Investasi   ·   KAY-6 KAY-7,Right,11 / Investasi   ·   KAY-6 KAY-7,12 / Nilai emas   ·   KAY-6,4.05   Investasi
+4.05   Investasi,11 / Investasi   ·   KAY-6 KAY-7,Left,11 / Investasi   ·   KAY-6 KAY-7,10 / Lebih bayar   ·   KAY-8,4.04   Pembayaran utang
+4.05   Investasi,11 / Investasi   ·   KAY-6 KAY-7,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+4.05   Investasi,11 / Investasi   ·   KAY-6 KAY-7,Control,List/Row,12 / Nilai emas   ·   KAY-6,4.05   Investasi
+4.05   Investasi,11 / Investasi   ·   KAY-6 KAY-7,Control,Action/Button,12 / Nilai emas   ·   KAY-6,4.05   Investasi
+4.05   Investasi,12 / Nilai emas   ·   KAY-6,Title,Pengaturan,13 / Investasi   ·   UMUM-3,4.05   Investasi
+4.05   Investasi,12 / Nilai emas   ·   KAY-6,Status,Hening/Status/Entry,11 / Investasi   ·   KAY-6 KAY-7,4.05   Investasi
+4.05   Investasi,12 / Nilai emas   ·   KAY-6,Right,12 / Nilai emas   ·   KAY-6,13 / Investasi   ·   UMUM-3,4.05   Investasi
+4.05   Investasi,12 / Nilai emas   ·   KAY-6,Left,12 / Nilai emas   ·   KAY-6,11 / Investasi   ·   KAY-6 KAY-7,4.05   Investasi
+4.05   Investasi,12 / Nilai emas   ·   KAY-6,Back,Back,11 / Investasi   ·   KAY-6 KAY-7,4.05   Investasi
+4.05   Investasi,12 / Nilai emas   ·   KAY-6,Control,Action/Button,11 / Investasi   ·   KAY-6 KAY-7,4.05   Investasi
+4.05   Investasi,13 / Investasi   ·   UMUM-3,Title,Pengaturan,01 / Laporan   ·   LAP-1 LAP-4,5.01   Rincian pengeluaran
+4.05   Investasi,13 / Investasi   ·   UMUM-3,Status,Hening/Status/Entry,12 / Nilai emas   ·   KAY-6,4.05   Investasi
+4.05   Investasi,13 / Investasi   ·   UMUM-3,Right,13 / Investasi   ·   UMUM-3,01 / Laporan   ·   LAP-1 LAP-4,5.01   Rincian pengeluaran
+4.05   Investasi,13 / Investasi   ·   UMUM-3,Left,13 / Investasi   ·   UMUM-3,12 / Nilai emas   ·   KAY-6,4.05   Investasi
+4.05   Investasi,13 / Investasi   ·   UMUM-3,Back,Back,12 / Nilai emas   ·   KAY-6,4.05   Investasi
+4.05   Investasi,13 / Investasi   ·   UMUM-3,Control,Action/Button,12 / Nilai emas   ·   KAY-6,4.05   Investasi
+5.01   Rincian pengeluaran,01 / Laporan   ·   LAP-1 LAP-4,Title,Pengaturan,02 / Pengeluaran   ·   LAP-1 LAP-3 LAP-4,5.01   Rincian pengeluaran
+5.01   Rincian pengeluaran,01 / Laporan   ·   LAP-1 LAP-4,Status,Hening/Status/Entry,13 / Investasi   ·   UMUM-3,4.05   Investasi
+5.01   Rincian pengeluaran,01 / Laporan   ·   LAP-1 LAP-4,Right,01 / Laporan   ·   LAP-1 LAP-4,02 / Pengeluaran   ·   LAP-1 LAP-3 LAP-4,5.01   Rincian pengeluaran
+5.01   Rincian pengeluaran,01 / Laporan   ·   LAP-1 LAP-4,Left,01 / Laporan   ·   LAP-1 LAP-4,13 / Investasi   ·   UMUM-3,4.05   Investasi
+5.01   Rincian pengeluaran,01 / Laporan   ·   LAP-1 LAP-4,Tab,Beranda,03 / Beranda   ·   UMUM-1,0.01   Mulai
+5.01   Rincian pengeluaran,01 / Laporan   ·   LAP-1 LAP-4,Tab,Anggaran,01 / Anggaran   ·   ANG-1 ANG-4,2.01   Atur dan salin batas
+5.01   Rincian pengeluaran,01 / Laporan   ·   LAP-1 LAP-4,Tab,Tambah,01 / Catat transaksi   ·   CAT-2 CAT-8,1.01   Catat transaksi
+5.01   Rincian pengeluaran,01 / Laporan   ·   LAP-1 LAP-4,Tab,Tagihan,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+5.01   Rincian pengeluaran,01 / Laporan   ·   LAP-1 LAP-4,Control,Form/Field,06 / Laporan gajian   ·   LAP-4 R-2,5.02   Tren dan periode
+5.01   Rincian pengeluaran,01 / Laporan   ·   LAP-1 LAP-4,Control,List/Row,05 / Sumber pemasukan   ·   LAP-6,5.02   Tren dan periode
+5.01   Rincian pengeluaran,01 / Laporan   ·   LAP-1 LAP-4,Control,List/Row,02 / Pengeluaran   ·   LAP-1 LAP-3 LAP-4,5.01   Rincian pengeluaran
+5.01   Rincian pengeluaran,01 / Laporan   ·   LAP-1 LAP-4,Control,Data/Chart,04 / Tren 6 bulan   ·   LAP-5 AKSES-7,5.02   Tren dan periode
+5.01   Rincian pengeluaran,02 / Pengeluaran   ·   LAP-1 LAP-3 LAP-4,Title,Pengaturan,03 / Makan & Minum   ·   LAP-3 LAP-6,5.01   Rincian pengeluaran
+5.01   Rincian pengeluaran,02 / Pengeluaran   ·   LAP-1 LAP-3 LAP-4,Status,Hening/Status/Entry,01 / Laporan   ·   LAP-1 LAP-4,5.01   Rincian pengeluaran
+5.01   Rincian pengeluaran,02 / Pengeluaran   ·   LAP-1 LAP-3 LAP-4,Right,02 / Pengeluaran   ·   LAP-1 LAP-3 LAP-4,03 / Makan & Minum   ·   LAP-3 LAP-6,5.01   Rincian pengeluaran
+5.01   Rincian pengeluaran,02 / Pengeluaran   ·   LAP-1 LAP-3 LAP-4,Left,02 / Pengeluaran   ·   LAP-1 LAP-3 LAP-4,01 / Laporan   ·   LAP-1 LAP-4,5.01   Rincian pengeluaran
+5.01   Rincian pengeluaran,02 / Pengeluaran   ·   LAP-1 LAP-3 LAP-4,Back,Back,01 / Laporan   ·   LAP-1 LAP-4,5.01   Rincian pengeluaran
+5.01   Rincian pengeluaran,02 / Pengeluaran   ·   LAP-1 LAP-3 LAP-4,Control,List/Row,03 / Makan & Minum   ·   LAP-3 LAP-6,5.01   Rincian pengeluaran
+5.01   Rincian pengeluaran,02 / Pengeluaran   ·   LAP-1 LAP-3 LAP-4,Control,Action/Button,11 / Transaksi   ·   CAT-5,1.05   Riwayat dan pencarian
+5.01   Rincian pengeluaran,03 / Makan & Minum   ·   LAP-3 LAP-6,Title,Pengaturan,04 / Tren 6 bulan   ·   LAP-5 AKSES-7,5.02   Tren dan periode
+5.01   Rincian pengeluaran,03 / Makan & Minum   ·   LAP-3 LAP-6,Status,Hening/Status/Entry,02 / Pengeluaran   ·   LAP-1 LAP-3 LAP-4,5.01   Rincian pengeluaran
+5.01   Rincian pengeluaran,03 / Makan & Minum   ·   LAP-3 LAP-6,Right,03 / Makan & Minum   ·   LAP-3 LAP-6,04 / Tren 6 bulan   ·   LAP-5 AKSES-7,5.02   Tren dan periode
+5.01   Rincian pengeluaran,03 / Makan & Minum   ·   LAP-3 LAP-6,Left,03 / Makan & Minum   ·   LAP-3 LAP-6,02 / Pengeluaran   ·   LAP-1 LAP-3 LAP-4,5.01   Rincian pengeluaran
+5.01   Rincian pengeluaran,03 / Makan & Minum   ·   LAP-3 LAP-6,Back,Back,02 / Pengeluaran   ·   LAP-1 LAP-3 LAP-4,5.01   Rincian pengeluaran
+5.02   Tren dan periode,04 / Tren 6 bulan   ·   LAP-5 AKSES-7,Title,Pengaturan,05 / Sumber pemasukan   ·   LAP-6,5.02   Tren dan periode
+5.02   Tren dan periode,04 / Tren 6 bulan   ·   LAP-5 AKSES-7,Status,Hening/Status/Entry,03 / Makan & Minum   ·   LAP-3 LAP-6,5.01   Rincian pengeluaran
+5.02   Tren dan periode,04 / Tren 6 bulan   ·   LAP-5 AKSES-7,Right,04 / Tren 6 bulan   ·   LAP-5 AKSES-7,05 / Sumber pemasukan   ·   LAP-6,5.02   Tren dan periode
+5.02   Tren dan periode,04 / Tren 6 bulan   ·   LAP-5 AKSES-7,Left,04 / Tren 6 bulan   ·   LAP-5 AKSES-7,03 / Makan & Minum   ·   LAP-3 LAP-6,5.01   Rincian pengeluaran
+5.02   Tren dan periode,04 / Tren 6 bulan   ·   LAP-5 AKSES-7,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+5.02   Tren dan periode,04 / Tren 6 bulan   ·   LAP-5 AKSES-7,Control,List/Row,02 / Pengeluaran   ·   LAP-1 LAP-3 LAP-4,5.01   Rincian pengeluaran
+5.02   Tren dan periode,05 / Sumber pemasukan   ·   LAP-6,Title,Pengaturan,06 / Laporan gajian   ·   LAP-4 R-2,5.02   Tren dan periode
+5.02   Tren dan periode,05 / Sumber pemasukan   ·   LAP-6,Status,Hening/Status/Entry,04 / Tren 6 bulan   ·   LAP-5 AKSES-7,5.02   Tren dan periode
+5.02   Tren dan periode,05 / Sumber pemasukan   ·   LAP-6,Right,05 / Sumber pemasukan   ·   LAP-6,06 / Laporan gajian   ·   LAP-4 R-2,5.02   Tren dan periode
+5.02   Tren dan periode,05 / Sumber pemasukan   ·   LAP-6,Left,05 / Sumber pemasukan   ·   LAP-6,04 / Tren 6 bulan   ·   LAP-5 AKSES-7,5.02   Tren dan periode
+5.02   Tren dan periode,05 / Sumber pemasukan   ·   LAP-6,Back,Back,04 / Tren 6 bulan   ·   LAP-5 AKSES-7,5.02   Tren dan periode
+5.02   Tren dan periode,05 / Sumber pemasukan   ·   LAP-6,Control,Action/Button,11 / Transaksi   ·   CAT-5,1.05   Riwayat dan pencarian
+5.02   Tren dan periode,06 / Laporan gajian   ·   LAP-4 R-2,Title,Pengaturan,14 / Laporan   ·   UMUM-3,5.03   Kondisi kosong
+5.02   Tren dan periode,06 / Laporan gajian   ·   LAP-4 R-2,Status,Hening/Status/Entry,05 / Sumber pemasukan   ·   LAP-6,5.02   Tren dan periode
+5.02   Tren dan periode,06 / Laporan gajian   ·   LAP-4 R-2,Right,06 / Laporan gajian   ·   LAP-4 R-2,14 / Laporan   ·   UMUM-3,5.03   Kondisi kosong
+5.02   Tren dan periode,06 / Laporan gajian   ·   LAP-4 R-2,Left,06 / Laporan gajian   ·   LAP-4 R-2,05 / Sumber pemasukan   ·   LAP-6,5.02   Tren dan periode
+5.02   Tren dan periode,06 / Laporan gajian   ·   LAP-4 R-2,Back,Back,05 / Sumber pemasukan   ·   LAP-6,5.02   Tren dan periode
+5.03   Kondisi kosong,14 / Laporan   ·   UMUM-3,Title,Pengaturan,19 / Pengeluaran   ·   UMUM-3,5.03   Kondisi kosong
+5.03   Kondisi kosong,14 / Laporan   ·   UMUM-3,Status,Hening/Status/Entry,06 / Laporan gajian   ·   LAP-4 R-2,5.02   Tren dan periode
+5.03   Kondisi kosong,14 / Laporan   ·   UMUM-3,Right,14 / Laporan   ·   UMUM-3,19 / Pengeluaran   ·   UMUM-3,5.03   Kondisi kosong
+5.03   Kondisi kosong,14 / Laporan   ·   UMUM-3,Left,14 / Laporan   ·   UMUM-3,06 / Laporan gajian   ·   LAP-4 R-2,5.02   Tren dan periode
+5.03   Kondisi kosong,14 / Laporan   ·   UMUM-3,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+5.03   Kondisi kosong,14 / Laporan   ·   UMUM-3,Control,Action/Button,01 / Laporan   ·   LAP-1 LAP-4,5.01   Rincian pengeluaran
+5.03   Kondisi kosong,19 / Pengeluaran   ·   UMUM-3,Title,Pengaturan,01 / Impor transaksi   ·   IMP-1,6.01   Siapkan berkas
+5.03   Kondisi kosong,19 / Pengeluaran   ·   UMUM-3,Status,Hening/Status/Entry,14 / Laporan   ·   UMUM-3,5.03   Kondisi kosong
+5.03   Kondisi kosong,19 / Pengeluaran   ·   UMUM-3,Right,19 / Pengeluaran   ·   UMUM-3,01 / Impor transaksi   ·   IMP-1,6.01   Siapkan berkas
+5.03   Kondisi kosong,19 / Pengeluaran   ·   UMUM-3,Left,19 / Pengeluaran   ·   UMUM-3,14 / Laporan   ·   UMUM-3,5.03   Kondisi kosong
+5.03   Kondisi kosong,19 / Pengeluaran   ·   UMUM-3,Back,Back,14 / Laporan   ·   UMUM-3,5.03   Kondisi kosong
+5.03   Kondisi kosong,19 / Pengeluaran   ·   UMUM-3,Control,Action/Button,01 / Catat transaksi   ·   CAT-2 CAT-8,1.01   Catat transaksi
+6.01   Siapkan berkas,01 / Impor transaksi   ·   IMP-1,Title,Pengaturan,02 / Pasangkan kolom   ·   IMP-3,6.01   Siapkan berkas
+6.01   Siapkan berkas,01 / Impor transaksi   ·   IMP-1,Status,Hening/Status/Entry,19 / Pengeluaran   ·   UMUM-3,5.03   Kondisi kosong
+6.01   Siapkan berkas,01 / Impor transaksi   ·   IMP-1,Right,01 / Impor transaksi   ·   IMP-1,02 / Pasangkan kolom   ·   IMP-3,6.01   Siapkan berkas
+6.01   Siapkan berkas,01 / Impor transaksi   ·   IMP-1,Left,01 / Impor transaksi   ·   IMP-1,19 / Pengeluaran   ·   UMUM-3,5.03   Kondisi kosong
+6.01   Siapkan berkas,01 / Impor transaksi   ·   IMP-1,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+6.01   Siapkan berkas,01 / Impor transaksi   ·   IMP-1,Control,Action/Button,02 / Pasangkan kolom   ·   IMP-3,6.01   Siapkan berkas
+6.01   Siapkan berkas,02 / Pasangkan kolom   ·   IMP-3,Title,Pengaturan,03 / Pastikan format   ·   IMP-3,6.01   Siapkan berkas
+6.01   Siapkan berkas,02 / Pasangkan kolom   ·   IMP-3,Status,Hening/Status/Entry,01 / Impor transaksi   ·   IMP-1,6.01   Siapkan berkas
+6.01   Siapkan berkas,02 / Pasangkan kolom   ·   IMP-3,Right,02 / Pasangkan kolom   ·   IMP-3,03 / Pastikan format   ·   IMP-3,6.01   Siapkan berkas
+6.01   Siapkan berkas,02 / Pasangkan kolom   ·   IMP-3,Left,02 / Pasangkan kolom   ·   IMP-3,01 / Impor transaksi   ·   IMP-1,6.01   Siapkan berkas
+6.01   Siapkan berkas,02 / Pasangkan kolom   ·   IMP-3,Back,Back,01 / Impor transaksi   ·   IMP-1,6.01   Siapkan berkas
+6.01   Siapkan berkas,02 / Pasangkan kolom   ·   IMP-3,Control,Action/Button,03 / Pastikan format   ·   IMP-3,6.01   Siapkan berkas
+6.01   Siapkan berkas,03 / Pastikan format   ·   IMP-3,Title,Pengaturan,04 / Pratinjau impor   ·   IMP-1,6.01   Siapkan berkas
+6.01   Siapkan berkas,03 / Pastikan format   ·   IMP-3,Status,Hening/Status/Entry,02 / Pasangkan kolom   ·   IMP-3,6.01   Siapkan berkas
+6.01   Siapkan berkas,03 / Pastikan format   ·   IMP-3,Right,03 / Pastikan format   ·   IMP-3,04 / Pratinjau impor   ·   IMP-1,6.01   Siapkan berkas
+6.01   Siapkan berkas,03 / Pastikan format   ·   IMP-3,Left,03 / Pastikan format   ·   IMP-3,02 / Pasangkan kolom   ·   IMP-3,6.01   Siapkan berkas
+6.01   Siapkan berkas,03 / Pastikan format   ·   IMP-3,Back,Back,02 / Pasangkan kolom   ·   IMP-3,6.01   Siapkan berkas
+6.01   Siapkan berkas,03 / Pastikan format   ·   IMP-3,Control,Action/Button,04 / Pratinjau impor   ·   IMP-1,6.01   Siapkan berkas
+6.01   Siapkan berkas,04 / Pratinjau impor   ·   IMP-1,Title,Pengaturan,05 / Mungkin ganda   ·   IMP-4 IMP-5,6.02   Periksa transaksi
+6.01   Siapkan berkas,04 / Pratinjau impor   ·   IMP-1,Status,Hening/Status/Entry,03 / Pastikan format   ·   IMP-3,6.01   Siapkan berkas
+6.01   Siapkan berkas,04 / Pratinjau impor   ·   IMP-1,Right,04 / Pratinjau impor   ·   IMP-1,05 / Mungkin ganda   ·   IMP-4 IMP-5,6.02   Periksa transaksi
+6.01   Siapkan berkas,04 / Pratinjau impor   ·   IMP-1,Left,04 / Pratinjau impor   ·   IMP-1,03 / Pastikan format   ·   IMP-3,6.01   Siapkan berkas
+6.01   Siapkan berkas,04 / Pratinjau impor   ·   IMP-1,Back,Back,03 / Pastikan format   ·   IMP-3,6.01   Siapkan berkas
+6.01   Siapkan berkas,04 / Pratinjau impor   ·   IMP-1,Control,Action/Button,08 / Hasil impor   ·   IMP-6,6.03   Hasil dan pembatalan
+6.01   Siapkan berkas,04 / Pratinjau impor   ·   IMP-1,Control,Action/Button,03 / Pastikan format   ·   IMP-3,6.01   Siapkan berkas
+6.02   Periksa transaksi,05 / Mungkin ganda   ·   IMP-4 IMP-5,Title,Pengaturan,06 / Pasangkan transfer   ·   IMP-10,6.02   Periksa transaksi
+6.02   Periksa transaksi,05 / Mungkin ganda   ·   IMP-4 IMP-5,Status,Hening/Status/Entry,04 / Pratinjau impor   ·   IMP-1,6.01   Siapkan berkas
+6.02   Periksa transaksi,05 / Mungkin ganda   ·   IMP-4 IMP-5,Right,05 / Mungkin ganda   ·   IMP-4 IMP-5,06 / Pasangkan transfer   ·   IMP-10,6.02   Periksa transaksi
+6.02   Periksa transaksi,05 / Mungkin ganda   ·   IMP-4 IMP-5,Left,05 / Mungkin ganda   ·   IMP-4 IMP-5,04 / Pratinjau impor   ·   IMP-1,6.01   Siapkan berkas
+6.02   Periksa transaksi,05 / Mungkin ganda   ·   IMP-4 IMP-5,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+6.02   Periksa transaksi,05 / Mungkin ganda   ·   IMP-4 IMP-5,Control,Action/Button,08 / Hasil impor   ·   IMP-6,6.03   Hasil dan pembatalan
+6.02   Periksa transaksi,06 / Pasangkan transfer   ·   IMP-10,Title,Pengaturan,07 / Sebelum saldo awal   ·   IMP-9,6.02   Periksa transaksi
+6.02   Periksa transaksi,06 / Pasangkan transfer   ·   IMP-10,Status,Hening/Status/Entry,05 / Mungkin ganda   ·   IMP-4 IMP-5,6.02   Periksa transaksi
+6.02   Periksa transaksi,06 / Pasangkan transfer   ·   IMP-10,Right,06 / Pasangkan transfer   ·   IMP-10,07 / Sebelum saldo awal   ·   IMP-9,6.02   Periksa transaksi
+6.02   Periksa transaksi,06 / Pasangkan transfer   ·   IMP-10,Left,06 / Pasangkan transfer   ·   IMP-10,05 / Mungkin ganda   ·   IMP-4 IMP-5,6.02   Periksa transaksi
+6.02   Periksa transaksi,06 / Pasangkan transfer   ·   IMP-10,Back,Back,05 / Mungkin ganda   ·   IMP-4 IMP-5,6.02   Periksa transaksi
+6.02   Periksa transaksi,06 / Pasangkan transfer   ·   IMP-10,Control,Action/Button,04 / Pratinjau impor   ·   IMP-1,6.01   Siapkan berkas
+6.02   Periksa transaksi,06 / Pasangkan transfer   ·   IMP-10,Control,Action/Button,04 / Pratinjau impor   ·   IMP-1,6.01   Siapkan berkas
+6.02   Periksa transaksi,07 / Sebelum saldo awal   ·   IMP-9,Title,Pengaturan,08 / Hasil impor   ·   IMP-6,6.03   Hasil dan pembatalan
+6.02   Periksa transaksi,07 / Sebelum saldo awal   ·   IMP-9,Status,Hening/Status/Entry,06 / Pasangkan transfer   ·   IMP-10,6.02   Periksa transaksi
+6.02   Periksa transaksi,07 / Sebelum saldo awal   ·   IMP-9,Right,07 / Sebelum saldo awal   ·   IMP-9,08 / Hasil impor   ·   IMP-6,6.03   Hasil dan pembatalan
+6.02   Periksa transaksi,07 / Sebelum saldo awal   ·   IMP-9,Left,07 / Sebelum saldo awal   ·   IMP-9,06 / Pasangkan transfer   ·   IMP-10,6.02   Periksa transaksi
+6.02   Periksa transaksi,07 / Sebelum saldo awal   ·   IMP-9,Back,Back,06 / Pasangkan transfer   ·   IMP-10,6.02   Periksa transaksi
+6.02   Periksa transaksi,07 / Sebelum saldo awal   ·   IMP-9,Control,Action/Button,04 / Pratinjau impor   ·   IMP-1,6.01   Siapkan berkas
+6.02   Periksa transaksi,07 / Sebelum saldo awal   ·   IMP-9,Control,Action/Button,04 / Pratinjau impor   ·   IMP-1,6.01   Siapkan berkas
+6.03   Hasil dan pembatalan,08 / Hasil impor   ·   IMP-6,Title,Pengaturan,09 / Batalkan impor   ·   IMP-7,6.03   Hasil dan pembatalan
+6.03   Hasil dan pembatalan,08 / Hasil impor   ·   IMP-6,Status,Hening/Status/Entry,07 / Sebelum saldo awal   ·   IMP-9,6.02   Periksa transaksi
+6.03   Hasil dan pembatalan,08 / Hasil impor   ·   IMP-6,Right,08 / Hasil impor   ·   IMP-6,09 / Batalkan impor   ·   IMP-7,6.03   Hasil dan pembatalan
+6.03   Hasil dan pembatalan,08 / Hasil impor   ·   IMP-6,Left,08 / Hasil impor   ·   IMP-6,07 / Sebelum saldo awal   ·   IMP-9,6.02   Periksa transaksi
+6.03   Hasil dan pembatalan,08 / Hasil impor   ·   IMP-6,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+6.03   Hasil dan pembatalan,08 / Hasil impor   ·   IMP-6,Control,Action/Button,11 / Transaksi   ·   CAT-5,1.05   Riwayat dan pencarian
+6.03   Hasil dan pembatalan,08 / Hasil impor   ·   IMP-6,Control,Action/Button,09 / Batalkan impor   ·   IMP-7,6.03   Hasil dan pembatalan
+6.03   Hasil dan pembatalan,09 / Batalkan impor   ·   IMP-7,Title,Pengaturan,17 / Impor   ·   UMUM-3,6.03   Hasil dan pembatalan
+6.03   Hasil dan pembatalan,09 / Batalkan impor   ·   IMP-7,Status,Hening/Status/Entry,08 / Hasil impor   ·   IMP-6,6.03   Hasil dan pembatalan
+6.03   Hasil dan pembatalan,09 / Batalkan impor   ·   IMP-7,Right,09 / Batalkan impor   ·   IMP-7,17 / Impor   ·   UMUM-3,6.03   Hasil dan pembatalan
+6.03   Hasil dan pembatalan,09 / Batalkan impor   ·   IMP-7,Left,09 / Batalkan impor   ·   IMP-7,08 / Hasil impor   ·   IMP-6,6.03   Hasil dan pembatalan
+6.03   Hasil dan pembatalan,09 / Batalkan impor   ·   IMP-7,Back,Back,08 / Hasil impor   ·   IMP-6,6.03   Hasil dan pembatalan
+6.03   Hasil dan pembatalan,09 / Batalkan impor   ·   IMP-7,Control,Action/Button,17 / Impor   ·   UMUM-3,6.03   Hasil dan pembatalan
+6.03   Hasil dan pembatalan,09 / Batalkan impor   ·   IMP-7,Control,Action/Button,08 / Hasil impor   ·   IMP-6,6.03   Hasil dan pembatalan
+6.03   Hasil dan pembatalan,17 / Impor   ·   UMUM-3,Title,Pengaturan,01 / Izin foto struk   ·   STRUK-9 STRUK-13,7.01   Ambil dan periksa foto
+6.03   Hasil dan pembatalan,17 / Impor   ·   UMUM-3,Status,Hening/Status/Entry,09 / Batalkan impor   ·   IMP-7,6.03   Hasil dan pembatalan
+6.03   Hasil dan pembatalan,17 / Impor   ·   UMUM-3,Right,17 / Impor   ·   UMUM-3,01 / Izin foto struk   ·   STRUK-9 STRUK-13,7.01   Ambil dan periksa foto
+6.03   Hasil dan pembatalan,17 / Impor   ·   UMUM-3,Left,17 / Impor   ·   UMUM-3,09 / Batalkan impor   ·   IMP-7,6.03   Hasil dan pembatalan
+6.03   Hasil dan pembatalan,17 / Impor   ·   UMUM-3,Back,Back,09 / Batalkan impor   ·   IMP-7,6.03   Hasil dan pembatalan
+6.03   Hasil dan pembatalan,17 / Impor   ·   UMUM-3,Control,Action/Button,02 / Pasangkan kolom   ·   IMP-3,6.01   Siapkan berkas
+7.01   Ambil dan periksa foto,01 / Izin foto struk   ·   STRUK-9 STRUK-13,Title,Pengaturan,02 / Foto struk   ·   STRUK-10,7.01   Ambil dan periksa foto
+7.01   Ambil dan periksa foto,01 / Izin foto struk   ·   STRUK-9 STRUK-13,Status,Hening/Status/Entry,17 / Impor   ·   UMUM-3,6.03   Hasil dan pembatalan
+7.01   Ambil dan periksa foto,01 / Izin foto struk   ·   STRUK-9 STRUK-13,Right,01 / Izin foto struk   ·   STRUK-9 STRUK-13,02 / Foto struk   ·   STRUK-10,7.01   Ambil dan periksa foto
+7.01   Ambil dan periksa foto,01 / Izin foto struk   ·   STRUK-9 STRUK-13,Left,01 / Izin foto struk   ·   STRUK-9 STRUK-13,17 / Impor   ·   UMUM-3,6.03   Hasil dan pembatalan
+7.01   Ambil dan periksa foto,01 / Izin foto struk   ·   STRUK-9 STRUK-13,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+7.01   Ambil dan periksa foto,01 / Izin foto struk   ·   STRUK-9 STRUK-13,Control,Action/Button,02 / Foto struk   ·   STRUK-10,7.01   Ambil dan periksa foto
+7.01   Ambil dan periksa foto,01 / Izin foto struk   ·   STRUK-9 STRUK-13,Control,Action/Button,01 / Catat transaksi   ·   CAT-2 CAT-8,1.01   Catat transaksi
+7.01   Ambil dan periksa foto,02 / Foto struk   ·   STRUK-10,Title,Pengaturan,03 / Membaca struk   ·   STRUK-1,7.01   Ambil dan periksa foto
+7.01   Ambil dan periksa foto,02 / Foto struk   ·   STRUK-10,Status,Hening/Status/Entry,01 / Izin foto struk   ·   STRUK-9 STRUK-13,7.01   Ambil dan periksa foto
+7.01   Ambil dan periksa foto,02 / Foto struk   ·   STRUK-10,Right,02 / Foto struk   ·   STRUK-10,03 / Membaca struk   ·   STRUK-1,7.01   Ambil dan periksa foto
+7.01   Ambil dan periksa foto,02 / Foto struk   ·   STRUK-10,Left,02 / Foto struk   ·   STRUK-10,01 / Izin foto struk   ·   STRUK-9 STRUK-13,7.01   Ambil dan periksa foto
+7.01   Ambil dan periksa foto,02 / Foto struk   ·   STRUK-10,Back,Back,01 / Izin foto struk   ·   STRUK-9 STRUK-13,7.01   Ambil dan periksa foto
+7.01   Ambil dan periksa foto,02 / Foto struk   ·   STRUK-10,Control,Action/Button,03 / Membaca struk   ·   STRUK-1,7.01   Ambil dan periksa foto
+7.01   Ambil dan periksa foto,02 / Foto struk   ·   STRUK-10,Control,Action/Button,03 / Membaca struk   ·   STRUK-1,7.01   Ambil dan periksa foto
+7.01   Ambil dan periksa foto,02 / Foto struk   ·   STRUK-10,Control,Action/Button,01 / Catat transaksi   ·   CAT-2 CAT-8,1.01   Catat transaksi
+7.01   Ambil dan periksa foto,03 / Membaca struk   ·   STRUK-1,Title,Pengaturan,04 / Periksa draf   ·   STRUK-1 STRUK-4 STRUK-6,7.01   Ambil dan periksa foto
+7.01   Ambil dan periksa foto,03 / Membaca struk   ·   STRUK-1,Status,Hening/Status/Entry,02 / Foto struk   ·   STRUK-10,7.01   Ambil dan periksa foto
+7.01   Ambil dan periksa foto,03 / Membaca struk   ·   STRUK-1,Right,03 / Membaca struk   ·   STRUK-1,04 / Periksa draf   ·   STRUK-1 STRUK-4 STRUK-6,7.01   Ambil dan periksa foto
+7.01   Ambil dan periksa foto,03 / Membaca struk   ·   STRUK-1,Left,03 / Membaca struk   ·   STRUK-1,02 / Foto struk   ·   STRUK-10,7.01   Ambil dan periksa foto
+7.01   Ambil dan periksa foto,03 / Membaca struk   ·   STRUK-1,Back,Back,02 / Foto struk   ·   STRUK-10,7.01   Ambil dan periksa foto
+7.01   Ambil dan periksa foto,03 / Membaca struk   ·   STRUK-1,Control,Loading/Skeleton,04 / Periksa draf   ·   STRUK-1 STRUK-4 STRUK-6,7.01   Ambil dan periksa foto
+7.01   Ambil dan periksa foto,03 / Membaca struk   ·   STRUK-1,Control,Content/Text,04 / Periksa draf   ·   STRUK-1 STRUK-4 STRUK-6,7.01   Ambil dan periksa foto
+7.01   Ambil dan periksa foto,04 / Periksa draf   ·   STRUK-1 STRUK-4 STRUK-6,Title,Pengaturan,05 / Total tidak terbaca   ·   STRUK-3,7.02   Kendala pembacaan
+7.01   Ambil dan periksa foto,04 / Periksa draf   ·   STRUK-1 STRUK-4 STRUK-6,Status,Hening/Status/Entry,03 / Membaca struk   ·   STRUK-1,7.01   Ambil dan periksa foto
+7.01   Ambil dan periksa foto,04 / Periksa draf   ·   STRUK-1 STRUK-4 STRUK-6,Right,04 / Periksa draf   ·   STRUK-1 STRUK-4 STRUK-6,05 / Total tidak terbaca   ·   STRUK-3,7.02   Kendala pembacaan
+7.01   Ambil dan periksa foto,04 / Periksa draf   ·   STRUK-1 STRUK-4 STRUK-6,Left,04 / Periksa draf   ·   STRUK-1 STRUK-4 STRUK-6,03 / Membaca struk   ·   STRUK-1,7.01   Ambil dan periksa foto
+7.01   Ambil dan periksa foto,04 / Periksa draf   ·   STRUK-1 STRUK-4 STRUK-6,Back,Back,03 / Membaca struk   ·   STRUK-1,7.01   Ambil dan periksa foto
+7.01   Ambil dan periksa foto,04 / Periksa draf   ·   STRUK-1 STRUK-4 STRUK-6,Control,Action/Button,11 / Transaksi   ·   CAT-5,1.05   Riwayat dan pencarian
+7.02   Kendala pembacaan,05 / Total tidak terbaca   ·   STRUK-3,Title,Pengaturan,06 / Gagal dibaca   ·   STRUK-5,7.02   Kendala pembacaan
+7.02   Kendala pembacaan,05 / Total tidak terbaca   ·   STRUK-3,Status,Hening/Status/Entry,04 / Periksa draf   ·   STRUK-1 STRUK-4 STRUK-6,7.01   Ambil dan periksa foto
+7.02   Kendala pembacaan,05 / Total tidak terbaca   ·   STRUK-3,Right,05 / Total tidak terbaca   ·   STRUK-3,06 / Gagal dibaca   ·   STRUK-5,7.02   Kendala pembacaan
+7.02   Kendala pembacaan,05 / Total tidak terbaca   ·   STRUK-3,Left,05 / Total tidak terbaca   ·   STRUK-3,04 / Periksa draf   ·   STRUK-1 STRUK-4 STRUK-6,7.01   Ambil dan periksa foto
+7.02   Kendala pembacaan,05 / Total tidak terbaca   ·   STRUK-3,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+7.02   Kendala pembacaan,05 / Total tidak terbaca   ·   STRUK-3,Control,Action/Button,01 / Catat transaksi   ·   CAT-2 CAT-8,1.01   Catat transaksi
+7.02   Kendala pembacaan,06 / Gagal dibaca   ·   STRUK-5,Title,Pengaturan,07 / Kamera ditolak   ·   STRUK-5,7.03   Akses dan batas penggunaan
+7.02   Kendala pembacaan,06 / Gagal dibaca   ·   STRUK-5,Status,Hening/Status/Entry,05 / Total tidak terbaca   ·   STRUK-3,7.02   Kendala pembacaan
+7.02   Kendala pembacaan,06 / Gagal dibaca   ·   STRUK-5,Right,06 / Gagal dibaca   ·   STRUK-5,07 / Kamera ditolak   ·   STRUK-5,7.03   Akses dan batas penggunaan
+7.02   Kendala pembacaan,06 / Gagal dibaca   ·   STRUK-5,Left,06 / Gagal dibaca   ·   STRUK-5,05 / Total tidak terbaca   ·   STRUK-3,7.02   Kendala pembacaan
+7.02   Kendala pembacaan,06 / Gagal dibaca   ·   STRUK-5,Back,Back,05 / Total tidak terbaca   ·   STRUK-3,7.02   Kendala pembacaan
+7.02   Kendala pembacaan,06 / Gagal dibaca   ·   STRUK-5,Control,Action/Button,01 / Catat transaksi   ·   CAT-2 CAT-8,1.01   Catat transaksi
+7.02   Kendala pembacaan,06 / Gagal dibaca   ·   STRUK-5,Control,Action/Button,02 / Foto struk   ·   STRUK-10,7.01   Ambil dan periksa foto
+7.03   Akses dan batas penggunaan,07 / Kamera ditolak   ·   STRUK-5,Title,Pengaturan,08 / Tanpa internet   ·   STRUK-12,7.03   Akses dan batas penggunaan
+7.03   Akses dan batas penggunaan,07 / Kamera ditolak   ·   STRUK-5,Status,Hening/Status/Entry,06 / Gagal dibaca   ·   STRUK-5,7.02   Kendala pembacaan
+7.03   Akses dan batas penggunaan,07 / Kamera ditolak   ·   STRUK-5,Right,07 / Kamera ditolak   ·   STRUK-5,08 / Tanpa internet   ·   STRUK-12,7.03   Akses dan batas penggunaan
+7.03   Akses dan batas penggunaan,07 / Kamera ditolak   ·   STRUK-5,Left,07 / Kamera ditolak   ·   STRUK-5,06 / Gagal dibaca   ·   STRUK-5,7.02   Kendala pembacaan
+7.03   Akses dan batas penggunaan,07 / Kamera ditolak   ·   STRUK-5,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+7.03   Akses dan batas penggunaan,07 / Kamera ditolak   ·   STRUK-5,Control,Action/Button,03 / Membaca struk   ·   STRUK-1,7.01   Ambil dan periksa foto
+7.03   Akses dan batas penggunaan,07 / Kamera ditolak   ·   STRUK-5,Control,Action/Button,01 / Catat transaksi   ·   CAT-2 CAT-8,1.01   Catat transaksi
+7.03   Akses dan batas penggunaan,08 / Tanpa internet   ·   STRUK-12,Title,Pengaturan,09 / Batas pemakaian   ·   STRUK-14,7.03   Akses dan batas penggunaan
+7.03   Akses dan batas penggunaan,08 / Tanpa internet   ·   STRUK-12,Status,Hening/Status/Entry,07 / Kamera ditolak   ·   STRUK-5,7.03   Akses dan batas penggunaan
+7.03   Akses dan batas penggunaan,08 / Tanpa internet   ·   STRUK-12,Right,08 / Tanpa internet   ·   STRUK-12,09 / Batas pemakaian   ·   STRUK-14,7.03   Akses dan batas penggunaan
+7.03   Akses dan batas penggunaan,08 / Tanpa internet   ·   STRUK-12,Left,08 / Tanpa internet   ·   STRUK-12,07 / Kamera ditolak   ·   STRUK-5,7.03   Akses dan batas penggunaan
+7.03   Akses dan batas penggunaan,08 / Tanpa internet   ·   STRUK-12,Back,Back,07 / Kamera ditolak   ·   STRUK-5,7.03   Akses dan batas penggunaan
+7.03   Akses dan batas penggunaan,08 / Tanpa internet   ·   STRUK-12,Control,Action/Button,01 / Catat transaksi   ·   CAT-2 CAT-8,1.01   Catat transaksi
+7.03   Akses dan batas penggunaan,09 / Batas pemakaian   ·   STRUK-14,Title,Pengaturan,01 / Dompet bersama   ·   KEL-1,8.01   Buat dan undang
+7.03   Akses dan batas penggunaan,09 / Batas pemakaian   ·   STRUK-14,Status,Hening/Status/Entry,08 / Tanpa internet   ·   STRUK-12,7.03   Akses dan batas penggunaan
+7.03   Akses dan batas penggunaan,09 / Batas pemakaian   ·   STRUK-14,Right,09 / Batas pemakaian   ·   STRUK-14,01 / Dompet bersama   ·   KEL-1,8.01   Buat dan undang
+7.03   Akses dan batas penggunaan,09 / Batas pemakaian   ·   STRUK-14,Left,09 / Batas pemakaian   ·   STRUK-14,08 / Tanpa internet   ·   STRUK-12,7.03   Akses dan batas penggunaan
+7.03   Akses dan batas penggunaan,09 / Batas pemakaian   ·   STRUK-14,Back,Back,08 / Tanpa internet   ·   STRUK-12,7.03   Akses dan batas penggunaan
+7.03   Akses dan batas penggunaan,09 / Batas pemakaian   ·   STRUK-14,Control,Action/Button,01 / Catat transaksi   ·   CAT-2 CAT-8,1.01   Catat transaksi
+8.01   Buat dan undang,01 / Dompet bersama   ·   KEL-1,Title,Pengaturan,02 / Buat dompet bersama   ·   KEL-3,8.01   Buat dan undang
+8.01   Buat dan undang,01 / Dompet bersama   ·   KEL-1,Status,Hening/Status/Entry,09 / Batas pemakaian   ·   STRUK-14,7.03   Akses dan batas penggunaan
+8.01   Buat dan undang,01 / Dompet bersama   ·   KEL-1,Right,01 / Dompet bersama   ·   KEL-1,02 / Buat dompet bersama   ·   KEL-3,8.01   Buat dan undang
+8.01   Buat dan undang,01 / Dompet bersama   ·   KEL-1,Left,01 / Dompet bersama   ·   KEL-1,09 / Batas pemakaian   ·   STRUK-14,7.03   Akses dan batas penggunaan
+8.01   Buat dan undang,01 / Dompet bersama   ·   KEL-1,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+8.01   Buat dan undang,01 / Dompet bersama   ·   KEL-1,Control,Action/Button,09 / Masuk   ·   AMAN-4,0.04   Akun dan akses masuk
+8.01   Buat dan undang,01 / Dompet bersama   ·   KEL-1,Control,Action/Button,03 / Beranda   ·   UMUM-1,0.01   Mulai
+8.01   Buat dan undang,02 / Buat dompet bersama   ·   KEL-3,Title,Pengaturan,03 / Undang anggota   ·   KEL-2,8.01   Buat dan undang
+8.01   Buat dan undang,02 / Buat dompet bersama   ·   KEL-3,Status,Hening/Status/Entry,01 / Dompet bersama   ·   KEL-1,8.01   Buat dan undang
+8.01   Buat dan undang,02 / Buat dompet bersama   ·   KEL-3,Right,02 / Buat dompet bersama   ·   KEL-3,03 / Undang anggota   ·   KEL-2,8.01   Buat dan undang
+8.01   Buat dan undang,02 / Buat dompet bersama   ·   KEL-3,Left,02 / Buat dompet bersama   ·   KEL-3,01 / Dompet bersama   ·   KEL-1,8.01   Buat dan undang
+8.01   Buat dan undang,02 / Buat dompet bersama   ·   KEL-3,Back,Back,01 / Dompet bersama   ·   KEL-1,8.01   Buat dan undang
+8.01   Buat dan undang,02 / Buat dompet bersama   ·   KEL-3,Control,Action/Button,03 / Undang anggota   ·   KEL-2,8.01   Buat dan undang
+8.01   Buat dan undang,03 / Undang anggota   ·   KEL-2,Title,Pengaturan,04 / Undangan aktif   ·   KEL-2,8.01   Buat dan undang
+8.01   Buat dan undang,03 / Undang anggota   ·   KEL-2,Status,Hening/Status/Entry,02 / Buat dompet bersama   ·   KEL-3,8.01   Buat dan undang
+8.01   Buat dan undang,03 / Undang anggota   ·   KEL-2,Right,03 / Undang anggota   ·   KEL-2,04 / Undangan aktif   ·   KEL-2,8.01   Buat dan undang
+8.01   Buat dan undang,03 / Undang anggota   ·   KEL-2,Left,03 / Undang anggota   ·   KEL-2,02 / Buat dompet bersama   ·   KEL-3,8.01   Buat dan undang
+8.01   Buat dan undang,03 / Undang anggota   ·   KEL-2,Back,Back,02 / Buat dompet bersama   ·   KEL-3,8.01   Buat dan undang
+8.01   Buat dan undang,03 / Undang anggota   ·   KEL-2,Control,Action/Button,04 / Undangan aktif   ·   KEL-2,8.01   Buat dan undang
+8.01   Buat dan undang,04 / Undangan aktif   ·   KEL-2,Title,Pengaturan,05 / Terima undangan   ·   KEL-2 PRIV-5,8.01   Buat dan undang
+8.01   Buat dan undang,04 / Undangan aktif   ·   KEL-2,Status,Hening/Status/Entry,03 / Undang anggota   ·   KEL-2,8.01   Buat dan undang
+8.01   Buat dan undang,04 / Undangan aktif   ·   KEL-2,Right,04 / Undangan aktif   ·   KEL-2,05 / Terima undangan   ·   KEL-2 PRIV-5,8.01   Buat dan undang
+8.01   Buat dan undang,04 / Undangan aktif   ·   KEL-2,Left,04 / Undangan aktif   ·   KEL-2,03 / Undang anggota   ·   KEL-2,8.01   Buat dan undang
+8.01   Buat dan undang,04 / Undangan aktif   ·   KEL-2,Back,Back,03 / Undang anggota   ·   KEL-2,8.01   Buat dan undang
+8.01   Buat dan undang,04 / Undangan aktif   ·   KEL-2,Control,Action/Button,03 / Undang anggota   ·   KEL-2,8.01   Buat dan undang
+8.01   Buat dan undang,05 / Terima undangan   ·   KEL-2 PRIV-5,Title,Pengaturan,06 / Belanja Rumah   ·   KEL-3 KEL-6,8.02   Ringkasan bersama
+8.01   Buat dan undang,05 / Terima undangan   ·   KEL-2 PRIV-5,Status,Hening/Status/Entry,04 / Undangan aktif   ·   KEL-2,8.01   Buat dan undang
+8.01   Buat dan undang,05 / Terima undangan   ·   KEL-2 PRIV-5,Right,05 / Terima undangan   ·   KEL-2 PRIV-5,06 / Belanja Rumah   ·   KEL-3 KEL-6,8.02   Ringkasan bersama
+8.01   Buat dan undang,05 / Terima undangan   ·   KEL-2 PRIV-5,Left,05 / Terima undangan   ·   KEL-2 PRIV-5,04 / Undangan aktif   ·   KEL-2,8.01   Buat dan undang
+8.01   Buat dan undang,05 / Terima undangan   ·   KEL-2 PRIV-5,Back,Back,04 / Undangan aktif   ·   KEL-2,8.01   Buat dan undang
+8.01   Buat dan undang,05 / Terima undangan   ·   KEL-2 PRIV-5,Control,Action/Button,06 / Belanja Rumah   ·   KEL-3 KEL-6,8.02   Ringkasan bersama
+8.01   Buat dan undang,05 / Terima undangan   ·   KEL-2 PRIV-5,Control,Action/Button,03 / Beranda   ·   UMUM-1,0.01   Mulai
+8.02   Ringkasan bersama,06 / Belanja Rumah   ·   KEL-3 KEL-6,Title,Pengaturan,07 / Laporan bersama   ·   LAP-8,8.02   Ringkasan bersama
+8.02   Ringkasan bersama,06 / Belanja Rumah   ·   KEL-3 KEL-6,Status,Hening/Status/Entry,05 / Terima undangan   ·   KEL-2 PRIV-5,8.01   Buat dan undang
+8.02   Ringkasan bersama,06 / Belanja Rumah   ·   KEL-3 KEL-6,Right,06 / Belanja Rumah   ·   KEL-3 KEL-6,07 / Laporan bersama   ·   LAP-8,8.02   Ringkasan bersama
+8.02   Ringkasan bersama,06 / Belanja Rumah   ·   KEL-3 KEL-6,Left,06 / Belanja Rumah   ·   KEL-3 KEL-6,05 / Terima undangan   ·   KEL-2 PRIV-5,8.01   Buat dan undang
+8.02   Ringkasan bersama,06 / Belanja Rumah   ·   KEL-3 KEL-6,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+8.02   Ringkasan bersama,06 / Belanja Rumah   ·   KEL-3 KEL-6,Control,Action/Button,16 / Setor dari pribadi   ·   KEL-4,8.06   Setoran pribadi
+8.02   Ringkasan bersama,06 / Belanja Rumah   ·   KEL-3 KEL-6,Control,Action/Button,07 / Laporan bersama   ·   LAP-8,8.02   Ringkasan bersama
+8.02   Ringkasan bersama,07 / Laporan bersama   ·   LAP-8,Title,Pengaturan,08 / Anggota   ·   KEL-9,8.03   Kelola anggota
+8.02   Ringkasan bersama,07 / Laporan bersama   ·   LAP-8,Status,Hening/Status/Entry,06 / Belanja Rumah   ·   KEL-3 KEL-6,8.02   Ringkasan bersama
+8.02   Ringkasan bersama,07 / Laporan bersama   ·   LAP-8,Right,07 / Laporan bersama   ·   LAP-8,08 / Anggota   ·   KEL-9,8.03   Kelola anggota
+8.02   Ringkasan bersama,07 / Laporan bersama   ·   LAP-8,Left,07 / Laporan bersama   ·   LAP-8,06 / Belanja Rumah   ·   KEL-3 KEL-6,8.02   Ringkasan bersama
+8.02   Ringkasan bersama,07 / Laporan bersama   ·   LAP-8,Back,Back,06 / Belanja Rumah   ·   KEL-3 KEL-6,8.02   Ringkasan bersama
+8.03   Kelola anggota,08 / Anggota   ·   KEL-9,Title,Pengaturan,09 / Peran Sari   ·   KEL-17,8.03   Kelola anggota
+8.03   Kelola anggota,08 / Anggota   ·   KEL-9,Status,Hening/Status/Entry,07 / Laporan bersama   ·   LAP-8,8.02   Ringkasan bersama
+8.03   Kelola anggota,08 / Anggota   ·   KEL-9,Right,08 / Anggota   ·   KEL-9,09 / Peran Sari   ·   KEL-17,8.03   Kelola anggota
+8.03   Kelola anggota,08 / Anggota   ·   KEL-9,Left,08 / Anggota   ·   KEL-9,07 / Laporan bersama   ·   LAP-8,8.02   Ringkasan bersama
+8.03   Kelola anggota,08 / Anggota   ·   KEL-9,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+8.03   Kelola anggota,08 / Anggota   ·   KEL-9,Control,Family/Member,09 / Peran Sari   ·   KEL-17,8.03   Kelola anggota
+8.03   Kelola anggota,08 / Anggota   ·   KEL-9,Control,Action/Button,03 / Undang anggota   ·   KEL-2,8.01   Buat dan undang
+8.03   Kelola anggota,09 / Peran Sari   ·   KEL-17,Title,Pengaturan,10 / Cabut akses   ·   KEL-9,8.03   Kelola anggota
+8.03   Kelola anggota,09 / Peran Sari   ·   KEL-17,Status,Hening/Status/Entry,08 / Anggota   ·   KEL-9,8.03   Kelola anggota
+8.03   Kelola anggota,09 / Peran Sari   ·   KEL-17,Right,09 / Peran Sari   ·   KEL-17,10 / Cabut akses   ·   KEL-9,8.03   Kelola anggota
+8.03   Kelola anggota,09 / Peran Sari   ·   KEL-17,Left,09 / Peran Sari   ·   KEL-17,08 / Anggota   ·   KEL-9,8.03   Kelola anggota
+8.03   Kelola anggota,09 / Peran Sari   ·   KEL-17,Back,Back,08 / Anggota   ·   KEL-9,8.03   Kelola anggota
+8.03   Kelola anggota,09 / Peran Sari   ·   KEL-17,Control,Action/Button,08 / Anggota   ·   KEL-9,8.03   Kelola anggota
+8.03   Kelola anggota,09 / Peran Sari   ·   KEL-17,Control,Action/Button,10 / Cabut akses   ·   KEL-9,8.03   Kelola anggota
+8.03   Kelola anggota,10 / Cabut akses   ·   KEL-9,Title,Pengaturan,11 / Hanya baca   ·   KEL-5 KEL-17,8.04   Pembatasan akses
+8.03   Kelola anggota,10 / Cabut akses   ·   KEL-9,Status,Hening/Status/Entry,09 / Peran Sari   ·   KEL-17,8.03   Kelola anggota
+8.03   Kelola anggota,10 / Cabut akses   ·   KEL-9,Right,10 / Cabut akses   ·   KEL-9,11 / Hanya baca   ·   KEL-5 KEL-17,8.04   Pembatasan akses
+8.03   Kelola anggota,10 / Cabut akses   ·   KEL-9,Left,10 / Cabut akses   ·   KEL-9,09 / Peran Sari   ·   KEL-17,8.03   Kelola anggota
+8.03   Kelola anggota,10 / Cabut akses   ·   KEL-9,Back,Back,09 / Peran Sari   ·   KEL-17,8.03   Kelola anggota
+8.03   Kelola anggota,10 / Cabut akses   ·   KEL-9,Control,Action/Button,08 / Anggota   ·   KEL-9,8.03   Kelola anggota
+8.03   Kelola anggota,10 / Cabut akses   ·   KEL-9,Control,Action/Button,09 / Peran Sari   ·   KEL-17,8.03   Kelola anggota
+8.04   Pembatasan akses,11 / Hanya baca   ·   KEL-5 KEL-17,Title,Pengaturan,12 / Catatan ditolak   ·   KEL-8 KEL-17,8.04   Pembatasan akses
+8.04   Pembatasan akses,11 / Hanya baca   ·   KEL-5 KEL-17,Status,Hening/Status/Entry,10 / Cabut akses   ·   KEL-9,8.03   Kelola anggota
+8.04   Pembatasan akses,11 / Hanya baca   ·   KEL-5 KEL-17,Right,11 / Hanya baca   ·   KEL-5 KEL-17,12 / Catatan ditolak   ·   KEL-8 KEL-17,8.04   Pembatasan akses
+8.04   Pembatasan akses,11 / Hanya baca   ·   KEL-5 KEL-17,Left,11 / Hanya baca   ·   KEL-5 KEL-17,10 / Cabut akses   ·   KEL-9,8.03   Kelola anggota
+8.04   Pembatasan akses,11 / Hanya baca   ·   KEL-5 KEL-17,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+8.04   Pembatasan akses,11 / Hanya baca   ·   KEL-5 KEL-17,Control,Action/Button,07 / Laporan bersama   ·   LAP-8,8.02   Ringkasan bersama
+8.04   Pembatasan akses,12 / Catatan ditolak   ·   KEL-8 KEL-17,Title,Pengaturan,13 / Keluar dari dompet   ·   KEL-10,8.05   Keluar dan alihkan kepemilikan
+8.04   Pembatasan akses,12 / Catatan ditolak   ·   KEL-8 KEL-17,Status,Hening/Status/Entry,11 / Hanya baca   ·   KEL-5 KEL-17,8.04   Pembatasan akses
+8.04   Pembatasan akses,12 / Catatan ditolak   ·   KEL-8 KEL-17,Right,12 / Catatan ditolak   ·   KEL-8 KEL-17,13 / Keluar dari dompet   ·   KEL-10,8.05   Keluar dan alihkan kepemilikan
+8.04   Pembatasan akses,12 / Catatan ditolak   ·   KEL-8 KEL-17,Left,12 / Catatan ditolak   ·   KEL-8 KEL-17,11 / Hanya baca   ·   KEL-5 KEL-17,8.04   Pembatasan akses
+8.04   Pembatasan akses,12 / Catatan ditolak   ·   KEL-8 KEL-17,Back,Back,11 / Hanya baca   ·   KEL-5 KEL-17,8.04   Pembatasan akses
+8.04   Pembatasan akses,12 / Catatan ditolak   ·   KEL-8 KEL-17,Control,Action/Button,11 / Transaksi   ·   CAT-5,1.05   Riwayat dan pencarian
+8.04   Pembatasan akses,12 / Catatan ditolak   ·   KEL-8 KEL-17,Control,Action/Button,03 / Beranda   ·   UMUM-1,0.01   Mulai
+8.05   Keluar dan alihkan kepemilikan,13 / Keluar dari dompet   ·   KEL-10,Title,Pengaturan,14 / Pengganti pemilik   ·   KEL-12,8.05   Keluar dan alihkan kepemilikan
+8.05   Keluar dan alihkan kepemilikan,13 / Keluar dari dompet   ·   KEL-10,Status,Hening/Status/Entry,12 / Catatan ditolak   ·   KEL-8 KEL-17,8.04   Pembatasan akses
+8.05   Keluar dan alihkan kepemilikan,13 / Keluar dari dompet   ·   KEL-10,Right,13 / Keluar dari dompet   ·   KEL-10,14 / Pengganti pemilik   ·   KEL-12,8.05   Keluar dan alihkan kepemilikan
+8.05   Keluar dan alihkan kepemilikan,13 / Keluar dari dompet   ·   KEL-10,Left,13 / Keluar dari dompet   ·   KEL-10,12 / Catatan ditolak   ·   KEL-8 KEL-17,8.04   Pembatasan akses
+8.05   Keluar dan alihkan kepemilikan,13 / Keluar dari dompet   ·   KEL-10,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+8.05   Keluar dan alihkan kepemilikan,13 / Keluar dari dompet   ·   KEL-10,Control,Action/Button,14 / Pengganti pemilik   ·   KEL-12,8.05   Keluar dan alihkan kepemilikan
+8.05   Keluar dan alihkan kepemilikan,13 / Keluar dari dompet   ·   KEL-10,Control,Action/Button,06 / Belanja Rumah   ·   KEL-3 KEL-6,8.02   Ringkasan bersama
+8.05   Keluar dan alihkan kepemilikan,14 / Pengganti pemilik   ·   KEL-12,Title,Pengaturan,15 / Terima peran   ·   KEL-12,8.05   Keluar dan alihkan kepemilikan
+8.05   Keluar dan alihkan kepemilikan,14 / Pengganti pemilik   ·   KEL-12,Status,Hening/Status/Entry,13 / Keluar dari dompet   ·   KEL-10,8.05   Keluar dan alihkan kepemilikan
+8.05   Keluar dan alihkan kepemilikan,14 / Pengganti pemilik   ·   KEL-12,Right,14 / Pengganti pemilik   ·   KEL-12,15 / Terima peran   ·   KEL-12,8.05   Keluar dan alihkan kepemilikan
+8.05   Keluar dan alihkan kepemilikan,14 / Pengganti pemilik   ·   KEL-12,Left,14 / Pengganti pemilik   ·   KEL-12,13 / Keluar dari dompet   ·   KEL-10,8.05   Keluar dan alihkan kepemilikan
+8.05   Keluar dan alihkan kepemilikan,14 / Pengganti pemilik   ·   KEL-12,Back,Back,13 / Keluar dari dompet   ·   KEL-10,8.05   Keluar dan alihkan kepemilikan
+8.05   Keluar dan alihkan kepemilikan,14 / Pengganti pemilik   ·   KEL-12,Control,Action/Button,15 / Terima peran   ·   KEL-12,8.05   Keluar dan alihkan kepemilikan
+8.05   Keluar dan alihkan kepemilikan,15 / Terima peran   ·   KEL-12,Title,Pengaturan,16 / Setor dari pribadi   ·   KEL-4,8.06   Setoran pribadi
+8.05   Keluar dan alihkan kepemilikan,15 / Terima peran   ·   KEL-12,Status,Hening/Status/Entry,14 / Pengganti pemilik   ·   KEL-12,8.05   Keluar dan alihkan kepemilikan
+8.05   Keluar dan alihkan kepemilikan,15 / Terima peran   ·   KEL-12,Right,15 / Terima peran   ·   KEL-12,16 / Setor dari pribadi   ·   KEL-4,8.06   Setoran pribadi
+8.05   Keluar dan alihkan kepemilikan,15 / Terima peran   ·   KEL-12,Left,15 / Terima peran   ·   KEL-12,14 / Pengganti pemilik   ·   KEL-12,8.05   Keluar dan alihkan kepemilikan
+8.05   Keluar dan alihkan kepemilikan,15 / Terima peran   ·   KEL-12,Back,Back,14 / Pengganti pemilik   ·   KEL-12,8.05   Keluar dan alihkan kepemilikan
+8.05   Keluar dan alihkan kepemilikan,15 / Terima peran   ·   KEL-12,Control,Action/Button,06 / Belanja Rumah   ·   KEL-3 KEL-6,8.02   Ringkasan bersama
+8.05   Keluar dan alihkan kepemilikan,15 / Terima peran   ·   KEL-12,Control,Action/Button,14 / Pengganti pemilik   ·   KEL-12,8.05   Keluar dan alihkan kepemilikan
+8.06   Setoran pribadi,16 / Setor dari pribadi   ·   KEL-4,Title,Pengaturan,17 / Setoran diterima   ·   KEL-4,8.06   Setoran pribadi
+8.06   Setoran pribadi,16 / Setor dari pribadi   ·   KEL-4,Status,Hening/Status/Entry,15 / Terima peran   ·   KEL-12,8.05   Keluar dan alihkan kepemilikan
+8.06   Setoran pribadi,16 / Setor dari pribadi   ·   KEL-4,Right,16 / Setor dari pribadi   ·   KEL-4,17 / Setoran diterima   ·   KEL-4,8.06   Setoran pribadi
+8.06   Setoran pribadi,16 / Setor dari pribadi   ·   KEL-4,Left,16 / Setor dari pribadi   ·   KEL-4,15 / Terima peran   ·   KEL-12,8.05   Keluar dan alihkan kepemilikan
+8.06   Setoran pribadi,16 / Setor dari pribadi   ·   KEL-4,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+8.06   Setoran pribadi,16 / Setor dari pribadi   ·   KEL-4,Control,Action/Button,17 / Setoran diterima   ·   KEL-4,8.06   Setoran pribadi
+8.06   Setoran pribadi,17 / Setoran diterima   ·   KEL-4,Title,Pengaturan,18 / Pilih perubahan   ·   KEL-7,8.07   Perubahan
+8.06   Setoran pribadi,17 / Setoran diterima   ·   KEL-4,Status,Hening/Status/Entry,16 / Setor dari pribadi   ·   KEL-4,8.06   Setoran pribadi
+8.06   Setoran pribadi,17 / Setoran diterima   ·   KEL-4,Right,17 / Setoran diterima   ·   KEL-4,18 / Pilih perubahan   ·   KEL-7,8.07   Perubahan
+8.06   Setoran pribadi,17 / Setoran diterima   ·   KEL-4,Left,17 / Setoran diterima   ·   KEL-4,16 / Setor dari pribadi   ·   KEL-4,8.06   Setoran pribadi
+8.06   Setoran pribadi,17 / Setoran diterima   ·   KEL-4,Back,Back,16 / Setor dari pribadi   ·   KEL-4,8.06   Setoran pribadi
+8.06   Setoran pribadi,17 / Setoran diterima   ·   KEL-4,Control,Card/Summary,06 / Belanja Rumah   ·   KEL-3 KEL-6,8.02   Ringkasan bersama
+8.07   Perubahan,18 / Pilih perubahan   ·   KEL-7,Title,Pengaturan,20 / Perubahan   ·   UMUM-3,8.07   Perubahan
+8.07   Perubahan,18 / Pilih perubahan   ·   KEL-7,Status,Hening/Status/Entry,17 / Setoran diterima   ·   KEL-4,8.06   Setoran pribadi
+8.07   Perubahan,18 / Pilih perubahan   ·   KEL-7,Right,18 / Pilih perubahan   ·   KEL-7,20 / Perubahan   ·   UMUM-3,8.07   Perubahan
+8.07   Perubahan,18 / Pilih perubahan   ·   KEL-7,Left,18 / Pilih perubahan   ·   KEL-7,17 / Setoran diterima   ·   KEL-4,8.06   Setoran pribadi
+8.07   Perubahan,18 / Pilih perubahan   ·   KEL-7,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+8.07   Perubahan,18 / Pilih perubahan   ·   KEL-7,Control,Action/Button,20 / Perubahan   ·   UMUM-3,8.07   Perubahan
+8.07   Perubahan,18 / Pilih perubahan   ·   KEL-7,Control,Action/Button,20 / Perubahan   ·   UMUM-3,8.07   Perubahan
+8.07   Perubahan,20 / Perubahan   ·   UMUM-3,Title,Pengaturan,15 / Dompet bersama   ·   UMUM-3,8.08   Kondisi kosong
+8.07   Perubahan,20 / Perubahan   ·   UMUM-3,Status,Hening/Status/Entry,18 / Pilih perubahan   ·   KEL-7,8.07   Perubahan
+8.07   Perubahan,20 / Perubahan   ·   UMUM-3,Right,20 / Perubahan   ·   UMUM-3,15 / Dompet bersama   ·   UMUM-3,8.08   Kondisi kosong
+8.07   Perubahan,20 / Perubahan   ·   UMUM-3,Left,20 / Perubahan   ·   UMUM-3,18 / Pilih perubahan   ·   KEL-7,8.07   Perubahan
+8.07   Perubahan,20 / Perubahan   ·   UMUM-3,Back,Back,18 / Pilih perubahan   ·   KEL-7,8.07   Perubahan
+8.07   Perubahan,20 / Perubahan   ·   UMUM-3,Control,Action/Button,06 / Belanja Rumah   ·   KEL-3 KEL-6,8.02   Ringkasan bersama
+8.08   Kondisi kosong,15 / Dompet bersama   ·   UMUM-3,Title,Pengaturan,16 / Anggota   ·   UMUM-3,8.08   Kondisi kosong
+8.08   Kondisi kosong,15 / Dompet bersama   ·   UMUM-3,Status,Hening/Status/Entry,20 / Perubahan   ·   UMUM-3,8.07   Perubahan
+8.08   Kondisi kosong,15 / Dompet bersama   ·   UMUM-3,Right,15 / Dompet bersama   ·   UMUM-3,16 / Anggota   ·   UMUM-3,8.08   Kondisi kosong
+8.08   Kondisi kosong,15 / Dompet bersama   ·   UMUM-3,Left,15 / Dompet bersama   ·   UMUM-3,20 / Perubahan   ·   UMUM-3,8.07   Perubahan
+8.08   Kondisi kosong,15 / Dompet bersama   ·   UMUM-3,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+8.08   Kondisi kosong,15 / Dompet bersama   ·   UMUM-3,Control,Action/Button,02 / Buat dompet bersama   ·   KEL-3,8.01   Buat dan undang
+8.08   Kondisi kosong,16 / Anggota   ·   UMUM-3,Title,Pengaturan,03 / Beranda   ·   UMUM-1,0.01   Mulai
+8.08   Kondisi kosong,16 / Anggota   ·   UMUM-3,Status,Hening/Status/Entry,15 / Dompet bersama   ·   UMUM-3,8.08   Kondisi kosong
+8.08   Kondisi kosong,16 / Anggota   ·   UMUM-3,Right,16 / Anggota   ·   UMUM-3,03 / Beranda   ·   UMUM-1,0.01   Mulai
+8.08   Kondisi kosong,16 / Anggota   ·   UMUM-3,Left,16 / Anggota   ·   UMUM-3,15 / Dompet bersama   ·   UMUM-3,8.08   Kondisi kosong
+8.08   Kondisi kosong,16 / Anggota   ·   UMUM-3,Back,Back,15 / Dompet bersama   ·   UMUM-3,8.08   Kondisi kosong
+8.08   Kondisi kosong,16 / Anggota   ·   UMUM-3,Control,Action/Button,03 / Undang anggota   ·   KEL-2,8.01   Buat dan undang

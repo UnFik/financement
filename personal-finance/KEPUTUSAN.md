@@ -1,0 +1,173 @@
+# Keputusan owner
+
+Catatan jawaban owner dari sesi grill interaktif. Aturan sesi ada di `../CARA-KERJA.md`. Keputusan sebelum 23 Desember 2026 ada di `PRD.md` dan `design.md`.
+
+## 23 Desember 2026: tagihan dan anggaran
+
+| No. | Topik | Keputusan owner | PRD |
+|---|---|---|---|
+| 1 | Hubungan tagihan dan anggaran | Membuat tagihan sekaligus membuat pos (kategori) yang masuk anggaran. Bedanya hanya tagihan punya jadwal. | 2.3, TAG-10 |
+| 2 | Tagihan sejenis | Bawaannya pos baru, tetapi bisa digabung ke pos yang ada. | TAG-11 |
+| 3 | Gabung ke pos yang sudah punya batas | Tanya saat menggabung: tambah batas atau tetap. | TAG-11 |
+| 4 | Tagihan belum dibayar | Terpakai 0, dengan tanda belum dibayar dan jatuh temponya. | TAG-12 |
+| 5 | Cicilan | Masuk pos secara penuh, pokok dan bunga. Laporan pengeluaran tetap hanya bunga. | TAG-13 |
+| 6 | Tagihan tidak bulanan | Penuh di periode jatuh tempo. | TAG-14 |
+| 7 | Batas untuk pos yang sudah punya batas | Arahkan ke Ubah batas. | ANG-9 |
+| 8 | Tagihan kartu kredit | Tidak membuat pos, karena belanjanya sudah dihitung. Jadwal dan pengingat tetap ada. | TAG-15 |
+| 9 | Tagihan dihentikan | Pos dan riwayat tetap. Tidak menambah batas mulai periode berikutnya. | TAG-16 |
+| 10 | Desain dan prototype | Lanjut diubah mengikuti aturan ini. | - |
+| 11 | Dibayar di periode yang berbeda dari jatuh temponya | Pembayaran masuk pos di periode jatuh tempo, bukan periode saat dibayar. | TAG-17 |
+| 12 | Nominal yang berubah tiap bulan | Batas pos memakai nominal terakhir dengan tanda Perkiraan, lalu disesuaikan saat nominal diisi. | TAG-18 |
+| 13 | Menandai tagihan kartu kredit | Lewat pilihan "Kartu kredit, tanpa pos" di Pos anggaran. Tidak ada kolom tambahan. | TAG-15 |
+| 14 | Tagihan dibayar di periode lain, di Laporan | Masuk Laporan di periode saat dibayar, sesuai saldo dompet. Pos tetap di periode jatuh tempo. | TAG-17 |
+
+## 23 Desember 2026: usulan PRD draf 3
+
+| No. | Topik | Keputusan owner | PRD |
+|---|---|---|---|
+| 15 | Pasar versi pertama | Indonesia dulu, dengan Bahasa Indonesia dan rupiah. Pilihan bahasa lain (i18n) menyusul. | P-4, UMUM-6 |
+| 16 | Foto struk setelah dibaca | Dihapus, tetapi bisa disimpan. Pengaturannya ada di Preferensi. | P-6, STRUK-16 |
+| 17 | Akun untuk foto struk | Wajib punya akun. Diperjelas di nomor 20: hanya untuk jalur server. | P-7, STRUK-15 |
+| 18 | Jalur fitur AI | Dua pilihan di Preferensi untuk seluruh fitur AI: server aplikasi, atau kunci API sendiri dari penyedia yang cocok dengan format OpenAI. | AI-1 |
+| 19 | PRD draf 3 | Disetujui. P-1 sampai P-3 boleh diputuskan nanti. | Status |
+
+## 24 Desember 2026: fitur AI
+
+| No. | Topik | Keputusan owner | PRD |
+|---|---|---|---|
+| 20 | Akun dan batas pemakaian AI | Jalur server wajib akun dan dibatasi per akun. Kunci sendiri tanpa akun dan tanpa batas dari aplikasi. | AI-2 |
+| 21 | Tempat menyimpan kunci API | Hanya di HP itu. Tidak ke server dan tidak ikut ekspor. Foto dikirim langsung ke penyedia AI. | AI-3 |
+| 22 | Desain dan prototype fitur AI | Diubah sekarang. | - |
+| 23 | Kunci lama saat pindah ke server | Tetap tersimpan di HP itu, tidak dipakai. | AI-8 |
+| 24 | Rincian kunci API sendiri | Disetujui: periksa sambungan sebelum simpan, kunci tersamar dan bisa dihapus, izin terpisah per jalur, penjelasan saat kunci gagal, dan tidak pindah ke server otomatis. | AI-4 sampai AI-7 |
+| 25 | Rincian foto struk dan bahasa | Disetujui: akun tidak otomatis menyalakan sinkronisasi, Simpan foto struk berlaku untuk struk berikutnya, dan teks disiapkan untuk bahasa lain. | STRUK-15, STRUK-16, UMUM-6 |
+
+## 24 Desember 2026: pintu masuk dan catat transaksi
+
+| No. | Topik | Keputusan owner | PRD |
+|---|---|---|---|
+| 26 | Pintu masuk foto struk | Ikon kamera di layar Catat transaksi. | STRUK-17 |
+| 27 | Pintu masuk Pengaturan | Ikon profil di kanan atas Beranda. Menu bawah tetap. | UMUM-7 |
+| 28 | Pintu masuk fitur lain | Dompet bersama di halaman Dompet. Kategori, Transaksi rutin, dan Impor transaksi di Pengaturan, kelompok Pencatatan. | UMUM-7 |
+| 29 | Pilih kategori dan Bagi kategori | Panel pilihan kategori ditambahkan, dengan baris "Bagi ke beberapa kategori". | R-4.1 |
+| 30 | Baris Catatan di detail transaksi | Dihapus. Nama transaksi sudah cukup. | - |
+| 31 | Lama simpan Tempat sampah | 30 hari, lalu terhapus permanen. Sisa hari ditampilkan. | CAT-6 |
+| 32 | Pilihan jadwal tagihan | Sekali, bulanan, dan tahunan. | TAG-19 |
+| 33 | Pintu masuk Dompet dan Kekayaan | Kartu Saldo pribadi di Beranda membuka Dompet. Kekayaan dibuka dari satu baris di halaman Dompet. | UMUM-7 |
+| 34 | Ikon kamera saat jalur AI belum dipilih | Tanya di situ, lalu lanjut ke izin foto. Pilihannya disimpan. | AI-9 |
+| 35 | Pos dari tagihan sekali bayar | Diarsipkan otomatis setelah periodenya lewat dan lunas. Riwayat tetap, dan bisa diaktifkan lagi. | TAG-20 |
+| 36 | Tombol keluar | Keluar akun di halaman dari kartu akun di Pengaturan. Keluar dari dompet di bagian bawah halaman Anggota. | UMUM-7 |
+| 37 | Cara masuk akun | Email dan kata sandi, ditambah lupa kata sandi lewat email. | SINK-11 |
+| 38 | Tautan lupa kata sandi | Sekali pakai dan berlaku 1 jam. Halaman permintaannya selalu memberi jawaban yang sama. | SINK-11 |
+| 39 | Syarat kata sandi | Diganti nomor 84. Sebelumnya: minimal 8 karakter. Kata sandi yang mudah ditebak ditolak, dan simbol atau huruf besar tidak wajib. | SINK-12 |
+| 40 | HP lain setelah kata sandi diatur ulang | Semua HP lain dikeluarkan. Catatan di HP itu tetap ada, dan perubahan yang belum terkirim menunggu sampai masuk lagi. | SINK-13 |
+| 41 | Pos sekali bayar yang diaktifkan lagi | Tetap aktif seperti kategori biasa, sampai pengguna mengarsipkannya sendiri. | TAG-20 |
+
+## 24 Desember 2026: anggaran, pengingat, dan dompet bersama
+
+| No. | Topik | Keputusan owner | PRD |
+|---|---|---|---|
+| 42 | Batas awal tagihan baru yang nominalnya berubah | Pengguna mengisi perkiraan dan boleh melewatinya. Bila dilewati, pos tanpa batas sampai nominal pertama diisi. | TAG-18 |
+| 43 | Pilihan pengingat tagihan | Tanpa pengingat, hari jatuh tempo, 1 hari, 3 hari, dan 7 hari sebelumnya. Pilih satu, bawaannya 3 hari. | TAG-21 |
+| 44 | Tombol tutup kelebihan di Anggaran | Memindahkan batas dari kategori lain, hanya untuk periode ini, dengan konfirmasi. Kategori sumbernya bisa diganti. | ANG-10 |
+| 45 | Masa berlaku undangan dompet bersama | 7 hari. | KEL-2 |
+| 46 | Menutup dompet bersama | Hanya baca selama 30 hari, lalu dihapus permanen. Anggota diberi tahu, dan pemilik bisa membatalkan. | KEL-12 |
+| 47 | Jumlah anggota dompet bersama | Paling banyak 6 orang, termasuk pemilik. | KEL-18 |
+| 48 | Peringatan 80% saat hanya batasnya yang berubah | Tidak dikirim. Kategorinya tetap tampil di "Perlu ditindak", dan peringatan 100% tetap berlaku. | ANG-11 |
+| 49 | Pengganti pemilik dompet bersama | Semua anggota boleh dipilih, termasuk Pembaca. Berlaku setelah ia menerima perannya. | KEL-12 |
+
+## 24 Desember 2026: biaya masa uji
+
+| No. | Topik | Keputusan owner | PRD |
+|---|---|---|---|
+| 50 | Batas biaya server, email, dan AI selama masa uji | Paling banyak Rp200.000 per bulan. Menjadi patokan usulan teknologi. | P-8 |
+
+## 24 Desember 2026: teknologi dan AI
+
+| No. | Topik | Keputusan owner | PRD |
+|---|---|---|---|
+| 51 | Teknologi, tempat server, dan biaya | Disetujui sesuai `USULAN-TEKNOLOGI.md`: aplikasi dengan Expo dan React Native, server Go dengan SQLite di Rumahweb, serta cadangan dan email di AWS Jakarta. Tahap 1 Rp0, lalu sekitar Rp141.600 per bulan mulai tahap 2. Folder kode dibuat di laptop ini, dan tahap 1 dimulai dengan data contoh. Harga dicek lagi sebelum membeli. | 8.3 |
+| 52 | Penyedia AI di jalur server | SumoPod dengan model DeepSeek. | STRUK-9 |
+| 53 | Batas foto struk di jalur server | 50 foto per akun per bulan. Biaya semua akun berhenti di Rp30.000 per bulan. Kunci sendiri tetap tanpa batas. | STRUK-14, AI-2 |
+
+## 24 Desember 2026: tahap 1, Catat uang
+
+| No. | Topik | Keputusan owner | PRD |
+|---|---|---|---|
+| 54 | Lewati di layar perkenalan | Langsung membuat dompet Tunai berisi Rp 0. Saldo awalnya bisa diisi kapan saja dari halaman Dompet. | 2.1 |
+| 55 | Daftar favorit | Terpisah untuk pengeluaran, pemasukan, dan transfer. | R-3.1, R-3.3 |
+| 56 | Kategori bawaan | 13 kategori. Pengeluaran: Makan & Minum, Belanja Harian, Transportasi, Hiburan, Rumah, Kesehatan, Pendidikan, Biaya admin, dan Lainnya. Pemasukan: Gaji, Bonus, Hadiah, dan Lainnya. Pengguna bisa menambah dan mengganti nama. Biaya transfer masuk Biaya admin. | CAT-4, CAT-13 |
+| 57 | Tanggal catatan | Tanggal setelah hari ini tidak bisa dipilih. Rencana ke depan dicatat lewat Tagihan di tahap 4. | 2.1, TGL-1 |
+| 58 | Arsip dompet | Bisa diarsipkan hanya saat saldonya Rp 0. Dompet hilang dari daftar dan pilihan saat mencatat, catatan lamanya tetap ada, dan bisa diaktifkan lagi. Bila masih ada saldo, aplikasi meminta memindahkan atau menyesuaikannya dulu. | 2.1 |
+| 59 | Kartu kredit dan Saldo pribadi | Tidak mengurangi Saldo pribadi. Kartu tampil di halaman Dompet dengan tulisan Terutang, misalnya "Terutang Rp 500.000". | UMUM-1, KAY-1 |
+| 60 | Catatan sebelum tanggal saldo awal | Aplikasi memberi dua pilihan: ganti tanggal, atau majukan saldo awal ke tanggal catatan itu sehingga saldo sekarang tetap sama. | 4.4, IMP-9 |
+| 61 | Biaya transfer mengikuti transfernya | Menghapus atau memulihkan transfer berlaku juga untuk biayanya. Mengetuk baris biaya membuka transfernya, dan biaya diubah dari sana. | 4.3, CAT-4 |
+| 62 | Data di HP tidak bisa dibuka | Aplikasi menawarkan "Coba lagi" atau mulai baru. Mulai baru meminta konfirmasi dan menjelaskan bahwa data lama tidak bisa dibuka. Berkas lama tidak dihapus otomatis. | AMAN-1 |
+| 63 | Ganti nama kategori | Catatan lama ikut memakai nama baru. | CAT-13 |
+| 64 | Jumlah harian di Transaksi | Hanya pengeluaran yang dihitung. Pemasukan tampil di barisnya dengan tanda +. | 2.1 |
+| 65 | Halaman setelah menyimpan | Pengeluaran, pemasukan, dan transfer memakai halaman hasil yang sama, dengan isi sesuai jenisnya. | 2.1 |
+| 66 | Dompet yang terpilih saat mulai mencatat | Dompet terakhir untuk jenis catatan itu. Bila belum ada catatan, dompet pertama di daftar. | 2.1 |
+| 67 | Urutan favorit | Yang terakhir dipakai di depan. Nama yang sama ditolak di daftar yang sama. | R-3.1, R-3.3 |
+| 68 | Bagi kategori | Nominal diisi dulu, lalu dibagi ke minimal dua kategori berbeda sampai jumlahnya pas. Saringan per kategori hanya menghitung bagian kategori itu. | R-4.1, R-4.2 |
+| 69 | Aturan dompet | Nama yang sama ditolak. Dompet biasa tidak bisa diubah menjadi Kartu kredit atau sebaliknya. Tanggal saldo awal diubah di Ubah dompet. Mengetuk saldo membuka rincian hitungannya. | 2.1, 4.4 |
+| 70 | Aturan kategori | Nama yang sama ditolak di jenis yang sama, termasuk yang diarsipkan. Ikon dipilih dari kumpulan yang tersedia. Kategori aktif terakhir di satu jenis tidak bisa diarsipkan. Biaya admin boleh diganti nama atau diarsipkan, dan biaya transfer tetap masuk ke sana. | CAT-4, CAT-7 |
+| 71 | Aturan mengisi catatan | Nama paling panjang 50 huruf. Rupiah bulat tanpa sen. Simpan di Bagi kategori kembali ke isian, lalu catatan disimpan dari sana. Jenis catatan tidak bisa diganti setelah tersimpan. | 2.1, CAT-2, R-4.2 |
+| 72 | Dompet arsip berubah saldo | Bila mengubah, menghapus, atau memulihkan catatan lama membuat saldo dompet yang diarsipkan tidak lagi Rp0, perubahan tetap disimpan, dompetnya aktif lagi, dan pengguna diberi tahu. | 2.1, CAT-5, CAT-6 |
+| 73 | Batas tanggal saldo awal | Di Ubah dompet, tanggal saldo awal sesudah catatan pertama dompet itu ditolak. Aplikasi menyebut tanggal catatan pertama sebagai batas paling akhir. | 2.1, 4.4 |
+| 74 | Penyesuaian saldo tersimpan | Tidak bisa diubah. Pengguna membuat penyesuaian baru atau menghapus yang lama. | 4.4 |
+| 75 | Penyesuaian di hitungan saldo | Halaman hitungan saldo memakai baris "Penyesuaian" tersendiri. Baris itu muncul hanya bila dompetnya punya penyesuaian. | 4.4 |
+| 76 | Isi awal Bagi kategori | Kategori yang sudah dipilih di isian menjadi bagian pertama dengan nominal kosong. Bila belum ada kategori, halamannya mulai kosong. | R-4.1 |
+
+## 27 Desember 2026: enkripsi end-to-end
+
+| No. | Topik | Keputusan owner | PRD |
+|---|---|---|---|
+| 77 | Enkripsi end-to-end | Dipakai untuk semua catatan yang disinkronkan sejak tahap 2, lalu dompet bersama di tahap 9. Catatan dikunci di HP, dan pengelola server tidak bisa membacanya. HP baru dibuka lewat QR dari HP lama atau kode pemulihan. Bila semua HP dan kode pemulihan hilang, datanya hilang permanen. Foto struk lewat server tidak termasuk, karena AI harus membacanya. Ini mengganti bagian nomor 51 yang menyebut pengelola server masih bisa membuka data. Teknologi dan biaya lainnya tetap. | SINK-14 sampai SINK-17, KEL-19, KEL-20, PRIV-7 |
+| 78 | Menyimpan kode pemulihan | Wajib. Pengguna mengetik ulang sebagian kode sebelum catatan pertama dikirim, dan langkah ini tidak bisa dilewati. | SINK-15 |
+| 79 | Kode baru dan mulai baru | Kode pemulihan baru bisa dibuat dari HP yang masih bisa membuka catatan, dan kode lama langsung tidak berlaku. Bila semua HP dan kode hilang, pengguna bisa mulai baru di akun yang sama setelah konfirmasi. | SINK-18, SINK-19 |
+| 80 | Data dari server yang rusak atau diubah | HP menolaknya dan memberi tahu pengguna. Catatan di HP tidak berubah. | SINK-20 |
+| 81 | Kode keamanan di dompet bersama | Dua anggota bisa mencocokkan kode, dan aplikasi memberi tahu bila kodenya berubah. Dibuat di tahap 9. | KEL-21 |
+
+## 27 Desember 2026: layanan build Expo
+
+| No. | Topik | Keputusan owner | PRD |
+|---|---|---|---|
+| 82 | Layanan build Expo (EAS Build) | Boleh dipakai untuk merakit aplikasi uji. Owner sudah diberi tahu bahwa layanan ini perlu akun Expo dan kode dikirim ke server Expo. Aplikasi disimpan di akun pribadi `unfik`, bukan `unfiks-team`. Alat build di laptop hanya diberi izin untuk akun itu. Yang dibahas adalah paket gratis. Langganan berbayar, akun Apple Developer, dan pengiriman ke toko belum disetujui. | AMAN-1 |
+
+## 27 Desember 2026: perubahan yang hilang di server
+
+| No. | Topik | Keputusan owner | PRD |
+|---|---|---|---|
+| 83 | Perubahan catatan yang hilang di server | HP mencoba memperbaikinya sendiri dulu dengan mengirim ulang. Bila tetap hilang, aplikasi memberi tahu pengguna bahwa sebagian perubahan dari HP lain belum diterima, dan HP mana asalnya. Catatan di HP tidak berubah. | SINK-21 |
+
+## 28 Desember 2026: hasil riset praktik terbaik
+
+Owner menyetujui saran di `RISET-PRAKTIK-BACKEND.md`, `RISET-PRAKTIK-MOBILE-DATA.md`, dan `RISET-PRAKTIK-MOBILE-UI.md`.
+
+| No. | Topik | Keputusan owner | PRD |
+|---|---|---|---|
+| 84 | Panjang kata sandi akun | Minimal 15 karakter, dan pengguna disarankan memakai kalimat. Simbol dan huruf besar tidak wajib. Kata sandi yang mudah ditebak tetap ditolak. Ini mengganti nomor 39. | SINK-12 |
+| 85 | Hapus bagian di Bagi kategori | Tombol hapus selalu ada, juga saat tinggal dua bagian. Simpan tetap ditolak sampai ada minimal dua kategori. | R-4.1, R-4.2 |
+| 86 | Lanjut ke layar tahap 1 | Perbaikan dari riset dikerjakan dulu. Sesudah lulus tes, tim membuat layar catat uang, dompet dan perkenalan, serta transaksi dan Beranda. Hanya data contoh, tanpa biaya dan tanpa unggahan. Penahanan 24 Desember 2026 dicabut. | 3 |
+| 87 | Beda desain dan spesifikasi di layar tahap 1 | Ikut spesifikasi. Catatan di Beranda memakai tanda + atau −. Saat Transaksi kosong, pencarian, filter, dan tempat sampah tetap ada. Gambar desain yang disesuaikan. | UMUM-1, AKSES-1 |
+| 88 | Mengubah belanja yang sudah dibagi | Mengetuk Kategori membuka pilihan kategori dulu. Dari sana pengguna bisa kembali ke satu kategori atau membuka Bagi kategori. | R-4.1 |
+| 89 | Saldo di bawah Rp 0 | Di tahap 1, saldo awal dan saldo sebenarnya tidak bisa diisi di bawah Rp 0. Saldo tetap bisa minus karena catatan. | 4.4, CAT-1 |
+| 90 | Membalik arah transfer | Ada tombol tukar di antara Dari dan Ke, di catat baru dan di Ubah transaksi. Satu dompet tetap tidak bisa dipakai di dua sisi. | CAT-3, CAT-5 |
+| 91 | Berkas aplikasi untuk uji di HP | Dibuat di laptop ini, tanpa unggahan dan tanpa biaya. Alat Android boleh diunduh. Hanya data contoh. | 3 |
+| 92 | Nama dompet sama dengan jenisnya | Ditulis sekali, bukan "Tunai" dua kali. Jenisnya tetap terlihat di Ubah dompet. | 2.1 |
+| 93 | Salinan kode dan desain di luar laptop | Ke flashdisk atau hard disk milik owner. Tidak diunggah. Dibuat dan diperiksa saat alatnya tersambung. | 3 |
+| 94 | Menutup catatan yang sudah diisi | Aplikasi bertanya "Buang isian ini?" bila ada isian atau perubahan, juga di Ubah transaksi dan lewat tombol kembali HP. Formulir yang masih kosong langsung tertutup. | AKSES-6 |
+| 95 | Catatan bertanggal sesudah hari ini | Bisa terjadi saat zona waktu HP mundur. Catatan tetap boleh diubah. Tanggal hanya diperiksa bila tanggalnya diganti. Berlaku juga untuk tanggal saldo dompet. | TGL-1 |
+| 96 | Catat transaksi dari halaman dompet | Dompet yang sedang dibuka langsung terpilih, untuk semua jenis catatan. | 2.1 |
+| 97 | Tanggal lama | Tahun ditulis bila bukan tahun ini. | TGL-1 |
+| 98 | Bulan baru yang masih kosong | Bila sudah pernah ada catatan, Transaksi menulis "Belum ada transaksi bulan ini." Pengguna baru tetap melihat "Catat pemasukan atau pengeluaran pertamamu." | UMUM-3 |
+| 99 | Kartu kredit lebih bayar di Sesuaikan saldo | Ditulis "Lebih bayar tercatat Rp 50.000", bukan utang dengan tanda minus. | CAT-10 |
+| 100 | Tanda di detail penyesuaian kartu kredit | Detail transaksi menulis "Rp 50.000, Utang naik" atau "Utang turun" tanpa tanda. Daftar Transaksi tetap memakai tanda. | PRD 4.4 |
+
+## Masih terbuka
+
+- AMAN-9, pemeriksaan enkripsi oleh ahli keamanan dari luar tim: ditawarkan pada 27 Desember 2026 dan tidak dipilih owner, jadi tetap usulan. Biayanya belum diketahui dan belum masuk anggaran. Dibahas lagi sebelum tahap 10.
+- P-1 penerbit: sebelum pengajuan ke toko.
+- P-2 urutan rilis: sebelum tahap 10.
+- P-3 model biaya: sebelum rilis publik.
+- SumoPod (nomor 52) dipastikan sebelum tahap 8: modelnya menerima gambar, tempat foto diproses diketahui, dan hasil bacanya cukup tepat. Bila salah satunya gagal, owner diberi pilihan pengganti.

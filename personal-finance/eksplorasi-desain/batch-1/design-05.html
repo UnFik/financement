@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=1440, initial-scale=1"/>
+<title>Desain 05 — Kertas Saku (Japanese Minimal Craft · Kakeibo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    width: 1440px; height: 2120px; overflow: hidden;
+    background: #E8E7E0;
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    color: #141413;
+    -webkit-font-smoothing: antialiased;
+  }
+  .serif { font-family: 'Instrument Serif', Georgia, serif; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* Sheet Header (156px) */
+  .sheet-hdr {
+    height: 156px; background: #F8F8F5; border-bottom: 1px solid #D4D3CA;
+    padding: 24px 48px 18px 48px; display: flex; justify-content: space-between; align-items: center; gap: 28px;
+  }
+  .sh-top { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .sh-num {
+    width: 36px; height: 32px; border-radius: 6px; border: 1.5px solid #141413; color: #141413;
+    font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .sh-name { font-family: 'Instrument Serif', Georgia, serif; font-size: 36px; font-weight: 400; color: #141413; line-height: 1; }
+  .sh-mode { font-size: 11.5px; font-weight: 600; padding: 4px 11px; border-radius: 6px; background: #E9EFF6; color: #1F3B63; }
+  .sh-desc { font-size: 13.5px; color: #52514B; line-height: 1.4; max-width: 790px; }
+  .sh-meta { font-size: 12px; color: #52514B; margin-top: 6px; }
+  .sh-meta b { color: #141413; }
+  .sw-row { display: flex; gap: 10px; }
+  .sw { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .sw-dot { width: 34px; height: 34px; border-radius: 6px; border: 1px solid #C8C7BE; }
+  .sw-hex { font-family: Consolas, monospace; font-size: 10.5px; color: #52514B; }
+
+  /* Grid 3 x 2 */
+  .sheet-grid {
+    padding: 20px 48px 16px 48px; height: 1916px;
+    display: grid; grid-template-columns: repeat(3, 412px); column-gap: 54px; row-gap: 28px; align-content: center;
+  }
+  .phone-wrap { display: flex; flex-direction: column; align-items: center; }
+  .phone-lbl { font-size: 13.5px; font-weight: 700; color: #262624; margin-bottom: 8px; }
+  .phone-bezel {
+    width: 412px; height: 866px; background: #232320; border-radius: 42px; padding: 11px;
+    box-shadow: 0 14px 28px rgba(20,20,19,0.14);
+  }
+  .phone-screen {
+    width: 390px; height: 844px; background: #F8F8F5; border-radius: 32px; overflow: hidden;
+    display: flex; flex-direction: column; position: relative;
+  }
+  .sheet-ftr {
+    height: 48px; padding: 0 48px; background: #F8F8F5; border-top: 1px solid #D4D3CA;
+    display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: #52514B;
+  }
+
+  .sbar { height: 34px; padding: 9px 20px 2px 20px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+  .sbar-t { font-size: 11.5px; font-weight: 600; color: #141413; font-variant-numeric: tabular-nums; }
+  .sbar-island { width: 80px; height: 16px; border-radius: 10px; background: #141413; }
+
+  /* Open Kakeibo Paper Ledger — NO heavy stacked boxes! */
+  .sc { flex: 1; padding: 8px 18px 8px 18px; display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+  .row-sb { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .rule { height: 1px; background: #D8D7CE; width: 100%; }
+  .rule-dbl { height: 3px; border-top: 1px solid #141413; border-bottom: 1px solid #141413; width: 100%; }
+  .k-title { font-family: 'Instrument Serif', Georgia, serif; font-size: 26px; font-weight: 400; color: #141413; line-height: 1.05; }
+  .k-sub { font-size: 10px; color: #55544E; letter-spacing: 0.2px; }
+  .stamp {
+    display: inline-block; font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 4px;
+    border: 1.2px solid #9C2F20; color: #9C2F20; background: #FBECE9;
+  }
+  .stamp.ok { border-color: #234E3A; color: #234E3A; background: #E8F2EC; }
+  .stamp.ind { border-color: #1F3B63; color: #1F3B63; background: #E9EFF6; }
+  .stamp.sh { border-color: #493B66; color: #493B66; background: #F0EDF7; }
+
+  .ledger-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid #E2E1D9; }
+  .ledger-row:last-child { border-bottom: none; }
+
+  /* Minimalist Hairline Bottom Nav */
+  .bnav {
+    height: 54px; padding: 0 10px; background: #F8F8F5; border-top: 1px solid #D4D3CA;
+    display: flex; align-items: center; justify-content: space-around; flex-shrink: 0;
+  }
+  .bn-i { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 9.5px; font-weight: 500; color: #6B6A63; width: 56px; }
+  .bn-i.act { color: #1F3B63; font-weight: 700; }
+  .bn-fab { width: 38px; height: 38px; border-radius: 10px; border: 1.5px solid #1F3B63; background: #264673; display: flex; align-items: center; justify-content: center; }
+
+  /* Kakeibo Envelope Bar */
+  .k-bar { position: relative; height: 11px; background: #E6E5DD; border-radius: 3px; margin: 5px 0 4px 0; }
+  .k-fill { height: 100%; border-radius: 3px; }
+  .k-fill.over { background: repeating-linear-gradient(-45deg, #B83B2A, #B83B2A 4px, #7A1F14 4px, #7A1F14 8px); }
+  .k-fill.near { background: #9A5B13; }
+  .k-fill.ok { background: #2E6049; }
+  .k-tick { position: absolute; top: -4px; bottom: -4px; left: 90%; width: 1.8px; background: #141413; }
+
+  /* Kakeibo Hairline Keypad */
+  .k-kp { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #D4D3CA; border-left: 1px solid #D4D3CA; margin-top: auto; }
+  .kk { height: 42px; border-right: 1px solid #D4D3CA; border-bottom: 1px solid #D4D3CA; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: #141413; }
+  .kk.op { background: #F2F1EC; color: #1F3B63; }
+  .kk.go { background: #264673; color: #FFFFFF; font-size: 12px; font-weight: 700; }
+
+  /* Wall-Calendar Style Grid */
+  .cal-g { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+  .cdh { font-size: 8.5px; font-weight: 600; color: #55544E; padding-bottom: 4px; border-bottom: 1px solid #D8D7CE; }
+  .cc { height: 28px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 500; color: #141413; font-variant-numeric: tabular-nums; }
+  .cc.today { border: 1.5px solid #1F3B63; background: #264673; color: #FFFFFF; border-radius: 50%; font-weight: 700; }
+  .cc.late { border: 1.2px solid #9C2F20; color: #9C2F20; background: #FBECE9; border-radius: 5px; font-weight: 700; }
+  .cc.paid { color: #234E3A; background: #E8F2EC; border-radius: 5px; }
+</style>
+</head>
+<body>
+  <header class="sheet-hdr">
+    <div>
+      <div class="sh-top">
+        <span class="sh-num">05</span>
+        <span class="sh-name">Kertas Saku</span>
+        <span class="sh-mode">Terang · Kakeibo Minimal</span>
+      </div>
+      <div class="sh-desc">Buku catatan keuangan Kakeibo Jepang modern: halaman kertas terbuka tanpa bayangan atau kotak berat, garis tinta tipis, stempel status merah bata, tipografi Instrument Serif yang tenang, dan ruang napas lega.</div>
+      <div class="sh-meta"><b>Tipografi:</b> Instrument Serif / Georgia + Inter &nbsp;·&nbsp; <b>Rujukan utama:</b> Kakeibo Craft, Monarch, Cashew, Spendee &nbsp;·&nbsp; <b>6 layar:</b> 390×844 px</div>
+    </div>
+    <div class="sw-row">
+      <div class="sw"><span class="sw-dot" style="background:#F8F8F5"></span><span class="sw-hex">#F8F8F5</span></div>
+      <div class="sw"><span class="sw-dot" style="background:#E2E1D9"></span><span class="sw-hex">#E2E1D9</span></div>
+      <div class="sw"><span class="sw-dot" style="background:#141413"></span><span class="sw-hex">#141413</span></div>
+      <div class="sw"><span class="sw-dot" style="background:#264673"></span><span class="sw-hex">#264673</span></div>
+      <div class="sw"><span class="sw-dot" style="background:#B83B2A"></span><span class="sw-hex">#B83B2A</span></div>
+    </div>
+  </header>
+
+  <main class="sheet-grid">
+    <!-- ==================== LAYAR 1 ==================== -->
+    <div class="phone-wrap">
+      <div class="phone-lbl">1. Beranda &amp; Dompet</div>
+      <div class="phone-bezel"><div class="phone-screen">
+        <div class="sbar">
+          <span class="sbar-t">09:41</span><div class="sbar-island"></div>
+          <svg width="18" height="10" viewBox="0 0 20 10" fill="none"><rect x=".8" y="1" width="16" height="8" rx="2" stroke="#141413" stroke-width="1.3"/><rect x="2.6" y="2.8" width="11.5" height="4.4" rx="1" fill="#141413"/></svg>
+        </div>
+        <div class="sc">
+          <div class="row-sb">
+            <span style="font-size:11.5px;font-weight:700;border-bottom:1px solid #141413;padding-bottom:2px;">Ruang Pribadi ▾</span>
+            <span style="font-size:10px;color:#234E3A;font-weight:600;">Tersinkron · 2 mnt lalu</span>
+          </div>
+
+          <div style="padding:4px 0 2px 0;">
+            <div class="row-sb"><span class="k-sub">SALDO PRIBADI · 25 NOV – 24 DES 2026</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#141413" stroke-width="1.6"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.6"/></svg></div>
+            <div class="serif num" style="font-size:38px;line-height:1.08;color:#141413;margin:3px 0;">Rp 28.400.000</div>
+          </div>
+
+          <div class="rule-dbl"></div>
+
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);padding:4px 0;text-align:left;">
+            <div><div class="k-sub">Masuk</div><div class="num" style="font-size:12px;font-weight:700;color:#234E3A;margin-top:2px;">Rp 14.250.000</div></div>
+            <div style="border-left:1px solid #D8D7CE;padding-left:9px;"><div class="k-sub">Keluar</div><div class="num" style="font-size:12px;font-weight:700;color:#9C2F20;margin-top:2px;">Rp 9.400.000</div></div>
+            <div style="border-left:1px solid #D8D7CE;padding-left:9px;"><div class="k-sub">Tersimpan</div><div class="num" style="font-size:12px;font-weight:700;color:#1F3B63;margin-top:2px;">+Rp 4.850.000</div></div>
+          </div>
+
+          <div class="rule"></div>
+
+          <div>
+            <div class="row-sb" style="margin-bottom:3px;"><span style="font-size:10.5px;font-weight:700;letter-spacing:0.4px;">DAFTAR DOMPET PRIBADI</span><span class="k-sub">3 tempat</span></div>
+            <div class="ledger-row"><div><div style="font-size:12.5px;font-weight:600;">Rekening Utama</div><div class="k-sub">Rp 8,5 jt Dana Darurat disisihkan di dalam</div></div><div class="num" style="font-size:13px;font-weight:700;">Rp 24.800.000</div></div>
+            <div class="ledger-row"><div style="font-size:12.5px;font-weight:600;">Dompet Digital</div><div class="num" style="font-size:13px;font-weight:700;">Rp 2.150.000</div></div>
+            <div class="ledger-row"><div style="font-size:12.5px;font-weight:600;">Tunai</div><div class="num" style="font-size:13px;font-weight:700;">Rp 1.450.000</div></div>
+          </div>
+
+          <div style="background:#F0EDF7;border:1px solid #B5A9CE;border-radius:10px;padding:9px 11px;display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div style="font-size:12px;font-weight:700;">Belanja Rumah <span class="stamp sh" style="margin-left:5px;">Bersama</span></div>
+              <div class="k-sub" style="color:#493B66;">Terpisah dari saldo pribadi · 3 anggota</div>
+            </div>
+            <div class="num" style="font-size:13.5px;font-weight:700;color:#493B66;">Rp 4.850.000</div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:11px;border:1px solid #D8D7CE;background:#FFFFFF;border-radius:10px;padding:10px 11px;">
+            <svg width="50" height="44" viewBox="0 0 50 44" fill="none" style="flex-shrink:0">
+              <rect x="4" y="6" width="30" height="32" rx="3" fill="#F8F8F5" stroke="#141413" stroke-width="1.4"/>
+              <path d="M4 14h30M12 3v6M26 3v6M10 21h10M10 27h16M10 33h12" stroke="#141413" stroke-width="1.3" stroke-linecap="round"/>
+              <circle cx="38" cy="30" r="9" fill="#FFFFFF" stroke="#264673" stroke-width="1.5"/>
+              <path d="M38 25.5V30l3 1.8" stroke="#B83B2A" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <div>
+              <div class="k-sub" style="font-weight:700;color:#1F3B63;">TAGIHAN 7 HARI KE DEPAN</div>
+              <div class="num" style="font-size:14px;font-weight:700;margin:2px 0;">3 tagihan · Rp 1.895.000</div>
+              <div style="font-size:10px;color:#9C2F20;font-weight:600;">! Listrik Rumah terlambat 2 hari (19 Des)</div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-top:1px solid #D8D7CE;">
+            <span style="font-size:11px;"><span class="stamp" style="margin-right:6px;">! Melebihi</span>Makan &amp; Minum · 107%</span>
+            <span style="font-size:11px;font-weight:700;color:#9C2F20;text-decoration:underline;">Tutup</span>
+          </div>
+        </div>
+        <div class="bnav">
+          <div class="bn-i act"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F3B63" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>Beranda</div>
+          <div class="bn-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6A63" stroke-width="1.6"><path d="M21.2 15.9A10 10 0 1 1 8.1 2.8"/><path d="M22 12A10 10 0 0 0 12 2v10h10Z"/></svg>Anggaran</div>
+          <div class="bn-fab"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg></div>
+          <div class="bn-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6A63" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Tagihan</div>
+          <div class="bn-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6A63" stroke-width="1.6"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Kekayaan</div>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- ==================== LAYAR 2 ==================== -->
+    <div class="phone-wrap">
+      <div class="phone-lbl">2. Catat Cepat &amp; Foto Struk</div>
+      <div class="phone-bezel"><div class="phone-screen">
+        <div class="sbar">
+          <span class="sbar-t">09:41</span><div class="sbar-island"></div>
+          <svg width="18" height="10" viewBox="0 0 20 10" fill="none"><rect x=".8" y="1" width="16" height="8" rx="2" stroke="#141413" stroke-width="1.3"/><rect x="2.6" y="2.8" width="11.5" height="4.4" rx="1" fill="#141413"/></svg>
+        </div>
+        <div class="sc">
+          <div class="row-sb"><span class="k-title">Catat Transaksi</span><span class="k-sub" style="border:1px solid #D4D3CA;padding:3px 8px;border-radius:6px;background:#FFFFFF;">Rekening Utama</span></div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;border:1px solid #141413;border-radius:8px;overflow:hidden;">
+            <div style="text-align:center;padding:7px;font-size:11px;font-weight:600;color:#55544E;background:#F8F8F5;">Catat Manual</div>
+            <div style="text-align:center;padding:7px;font-size:11px;font-weight:700;color:#FFFFFF;background:#264673;">Foto Struk</div>
+          </div>
+
+          <div style="background:#FFFFFF;border:1px solid #D4D3CA;border-radius:8px;padding:11px 12px;">
+            <div class="row-sb" style="margin-bottom:5px;">
+              <span style="font-size:9.5px;font-weight:700;color:#7D490D;background:#FBF3E4;padding:2px 7px;border-radius:4px;">? Periksa dulu sebelum simpan</span>
+              <span class="k-sub">21 Des 2026</span>
+            </div>
+            <div class="row-sb" style="padding-bottom:7px;border-bottom:1px dashed #D4D3CA;">
+              <div class="serif" style="font-size:21px;">Pasar Segar Mart</div>
+              <div class="serif num" style="font-size:26px;color:#1F3B63;">Rp 100.000</div>
+            </div>
+            <div style="font-size:9.8px;color:#234E3A;font-weight:600;margin-top:6px;">✓ Struk dibaca di server &amp; dihapus otomatis</div>
+          </div>
+
+          <div style="display:flex;gap:6px;">
+            <div style="flex:1;border:1px solid #D4D3CA;background:#FFFFFF;border-radius:7px;padding:5px;text-align:center;font-size:10px;font-weight:600;">Kopi · 18 rb</div>
+            <div style="flex:1;border:1px solid #D4D3CA;background:#FFFFFF;border-radius:7px;padding:5px;text-align:center;font-size:10px;font-weight:600;">Bensin · 50 rb</div>
+            <div style="flex:1;border:1px solid #D4D3CA;background:#FFFFFF;border-radius:7px;padding:5px;text-align:center;font-size:10px;font-weight:600;">Makan · 35 rb</div>
+          </div>
+
+          <div>
+            <div class="row-sb" style="margin-bottom:4px;"><span style="font-size:10.5px;font-weight:700;letter-spacing:0.3px;">BAGI KE BEBERAPA KATEGORI</span><span class="stamp ok">✓ Sisa Rp 0</span></div>
+            <div class="ledger-row" style="padding:6px 0;"><span style="font-size:12px;">Makan &amp; Minum</span><b class="num" style="font-size:12px;">Rp 70.000</b></div>
+            <div class="ledger-row" style="padding:6px 0;"><span style="font-size:12px;">Belanja Harian</span><b class="num" style="font-size:12px;">Rp 30.000</b></div>
+          </div>
+
+          <div style="display:flex;gap:6px;">
+            <span style="flex:1;text-align:center;padding:5px;border-radius:6px;font-size:10px;font-weight:700;background:#141413;color:#FFFFFF;">Hari ini</span>
+            <span style="flex:1;text-align:center;padding:5px;border-radius:6px;font-size:10px;font-weight:600;border:1px solid #D4D3CA;background:#FFFFFF;color:#55544E;">Pilih Tanggal</span>
+            <span style="flex:1;text-align:center;padding:5px;border-radius:6px;font-size:10px;font-weight:600;border:1px solid #D4D3CA;background:#FFFFFF;color:#55544E;">Berulang</span>
+          </div>
+
+          <div class="k-kp">
+            <div class="kk">1</div><div class="kk">2</div><div class="kk">3</div><div class="kk op">÷</div>
+            <div class="kk">4</div><div class="kk">5</div><div class="kk">6</div><div class="kk op">×</div>
+            <div class="kk">7</div><div class="kk">8</div><div class="kk">9</div><div class="kk op">−</div>
+            <div class="kk">000</div><div class="kk">0</div><div class="kk op">⌫</div><div class="kk go">Simpan</div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- ==================== LAYAR 3 ==================== -->
+    <div class="phone-wrap">
+      <div class="phone-lbl">3. Anggaran Bulanan</div>
+      <div class="phone-bezel"><div class="phone-screen">
+        <div class="sbar">
+          <span class="sbar-t">09:41</span><div class="sbar-island"></div>
+          <svg width="18" height="10" viewBox="0 0 20 10" fill="none"><rect x=".8" y="1" width="16" height="8" rx="2" stroke="#141413" stroke-width="1.3"/><rect x="2.6" y="2.8" width="11.5" height="4.4" rx="1" fill="#141413"/></svg>
+        </div>
+        <div class="sc">
+          <div class="row-sb"><span class="k-title">Anggaran Bulanan</span><span class="k-sub">25 Nov – 24 Des</span></div>
+          <div class="k-sub" style="border-bottom:1px solid #D8D7CE;padding-bottom:6px;">Penanda vertikal = <b style="color:#141413;">Hari ini (21 Des · 90%)</b> · 4 hari tersisa</div>
+
+          <div style="border-bottom:1px solid #D8D7CE;padding-bottom:9px;">
+            <div class="row-sb"><span style="font-size:13px;font-weight:700;">Makan &amp; Minum</span><span class="stamp num">! Melebihi Rp 180.000 · 107%</span></div>
+            <div class="k-bar"><div class="k-fill over" style="width:100%"></div><div class="k-tick"></div></div>
+            <div class="row-sb" style="font-size:10.5px;color:#55544E;"><span class="num">Rp 2.680.000 / 2.500.000</span><span style="font-weight:700;color:#9C2F20;border:1px solid #9C2F20;padding:2px 8px;border-radius:5px;background:#FFFFFF;">Tutup dari Hiburan</span></div>
+          </div>
+
+          <div style="border-bottom:1px solid #D8D7CE;padding-bottom:9px;">
+            <div class="row-sb"><span style="font-size:13px;font-weight:700;">Belanja Harian</span><span class="stamp ind num" style="border-color:#7D490D;color:#7D490D;background:#FBF3E4;">! Sisa Rp 252.000 · 86%</span></div>
+            <div class="k-bar"><div class="k-fill near" style="width:86%"></div><div class="k-tick"></div></div>
+            <div class="row-sb" style="font-size:10.5px;color:#55544E;"><span class="num">Rp 1.548.000 / 1.800.000</span><b class="num" style="color:#141413;">Rp 63.000/hari</b></div>
+          </div>
+
+          <div style="border-bottom:1px solid #D8D7CE;padding-bottom:9px;">
+            <div class="row-sb"><span style="font-size:13px;font-weight:700;">Transportasi</span><span class="stamp ok num">✓ Sisa Rp 340.000 · 72%</span></div>
+            <div class="k-bar"><div class="k-fill ok" style="width:72%"></div><div class="k-tick"></div></div>
+            <div class="row-sb" style="font-size:10.5px;color:#55544E;"><span class="num">Rp 860.000 / 1.200.000</span><b class="num" style="color:#141413;">Rp 85.000/hari</b></div>
+          </div>
+
+          <div style="border-bottom:1px solid #D8D7CE;padding-bottom:9px;">
+            <div class="row-sb"><span style="font-size:13px;font-weight:700;">Hiburan</span><span class="stamp ok num">✓ Sisa Rp 580.000 · 42%</span></div>
+            <div class="k-bar"><div class="k-fill ok" style="width:42%"></div><div class="k-tick"></div></div>
+            <div class="row-sb" style="font-size:10.5px;color:#55544E;"><span class="num">Rp 420.000 / 1.000.000</span><b class="num" style="color:#141413;">Rp 145.000/hari</b></div>
+          </div>
+
+          <div style="background:#FFFFFF;border:1px solid #D8D7CE;border-radius:8px;padding:10px 11px;margin-top:auto;">
+            <div style="font-size:10px;font-weight:700;letter-spacing:0.3px;margin-bottom:4px;">RIWAYAT 4 PERIODE · MAKAN &amp; MINUM</div>
+            <div class="row-sb num" style="font-size:10.5px;padding-bottom:6px;border-bottom:1px dashed #D8D7CE;margin-bottom:6px;"><span>Sep <b>2,35</b></span><span>Okt <b>2,42</b></span><span>Nov <b>2,48</b></span><span style="color:#9C2F20;">Des <b>2,68 jt</b></span></div>
+            <div style="font-size:10.5px;color:#3E3E3A;line-height:1.4;">Makan &amp; Minum melewati batas Rp 180.000. Sisa Rp 580.000 di Hiburan cukup untuk menutupnya.</div>
+          </div>
+        </div>
+        <div class="bnav">
+          <div class="bn-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6A63" stroke-width="1.6"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>Beranda</div>
+          <div class="bn-i act"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F3B63" stroke-width="2"><path d="M21.2 15.9A10 10 0 1 1 8.1 2.8"/><path d="M22 12A10 10 0 0 0 12 2v10h10Z"/></svg>Anggaran</div>
+          <div class="bn-fab"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg></div>
+          <div class="bn-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6A63" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Tagihan</div>
+          <div class="bn-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6A63" stroke-width="1.6"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Kekayaan</div>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- ==================== LAYAR 4 ==================== -->
+    <div class="phone-wrap">
+      <div class="phone-lbl">4. Kalender Tagihan &amp; Langganan</div>
+      <div class="phone-bezel"><div class="phone-screen">
+        <div class="sbar">
+          <span class="sbar-t">09:41</span><div class="sbar-island"></div>
+          <svg width="18" height="10" viewBox="0 0 20 10" fill="none"><rect x=".8" y="1" width="16" height="8" rx="2" stroke="#141413" stroke-width="1.3"/><rect x="2.6" y="2.8" width="11.5" height="4.4" rx="1" fill="#141413"/></svg>
+        </div>
+        <div class="sc">
+          <div class="row-sb"><span class="k-title">Desember 2026</span><span class="k-sub">7 hari: <b class="num" style="color:#141413;">3 tagihan · Rp 1.895.000</b></span></div>
+          <div class="k-sub" style="margin-top:-6px;">! Terlambat · ● Jatuh tempo · ✓ Lunas · + Gaji · Tanpa nominal di layar kunci</div>
+
+          <div class="cal-g" style="padding-bottom:6px;border-bottom:1px solid #D8D7CE;">
+            <div class="cdh">Sen</div><div class="cdh">Sel</div><div class="cdh">Rab</div><div class="cdh">Kam</div><div class="cdh">Jum</div><div class="cdh">Sab</div><div class="cdh">Min</div>
+            <div class="cc"></div><div class="cc">1</div><div class="cc">2</div><div class="cc">3</div><div class="cc">4</div><div class="cc">5</div><div class="cc">6</div>
+            <div class="cc">7</div><div class="cc">8</div><div class="cc">9</div><div class="cc">10</div><div class="cc">11</div><div class="cc paid">12<span style="font-size:7px;">✓</span></div><div class="cc">13</div>
+            <div class="cc">14</div><div class="cc">15</div><div class="cc">16</div><div class="cc">17</div><div class="cc">18</div><div class="cc late">19<span style="font-size:7px;">!</span></div><div class="cc">20</div>
+            <div class="cc today">21</div><div class="cc">22</div><div class="cc">23<span style="font-size:7px;color:#1F3B63;">●</span></div><div class="cc">24</div><div class="cc">25<span style="font-size:7px;color:#234E3A;">●+</span></div><div class="cc">26</div><div class="cc">27</div>
+            <div class="cc">28</div><div class="cc">29</div><div class="cc">30</div><div class="cc">31</div><div class="cc"></div><div class="cc"></div><div class="cc"></div>
+          </div>
+
+          <div>
+            <div class="ledger-row"><div><div style="font-size:12px;font-weight:700;">Listrik Rumah · 19 Des</div><span class="stamp">! Terlambat 2 hari</span></div><div style="text-align:right;"><div class="num" style="font-size:12px;font-weight:700;">Rp 485.000</div><span style="font-size:8.5px;font-weight:700;background:#264673;color:#FFFFFF;padding:2px 7px;border-radius:4px;">Sudah dibayar</span></div></div>
+            <div class="ledger-row"><div><div style="font-size:12px;font-weight:700;">Internet Rumah · 23 Des</div><div class="k-sub">2 hari lagi</div></div><div style="text-align:right;"><div class="num" style="font-size:12px;font-weight:700;">Rp 360.000</div><span style="font-size:8.5px;font-weight:700;border:1px solid #1F3B63;color:#1F3B63;padding:1px 7px;border-radius:4px;">Sudah dibayar</span></div></div>
+            <div class="ledger-row"><div><div style="font-size:12px;font-weight:700;">Cicilan Motor (7/12) · 25 Des</div><div class="k-sub">4 hari lagi</div></div><div class="num" style="font-size:12px;font-weight:700;">Rp 1.050.000</div></div>
+            <div class="ledger-row"><div><div style="font-size:12px;font-weight:700;">Langganan Musik · 12 Des</div><span class="stamp ok">✓ Lunas</span></div><div class="num" style="font-size:12px;font-weight:700;">Rp 55.000</div></div>
+            <div class="ledger-row"><div><div style="font-size:12px;font-weight:700;">Gaji Bulanan (Berulang) · 25 Des</div><div class="k-sub" style="color:#1F3B63;">Menunggu konfirmasi</div></div><div class="num" style="font-size:12px;font-weight:700;color:#234E3A;">+Rp 12.500.000</div></div>
+          </div>
+        </div>
+        <div class="bnav">
+          <div class="bn-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6A63" stroke-width="1.6"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>Beranda</div>
+          <div class="bn-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6A63" stroke-width="1.6"><path d="M21.2 15.9A10 10 0 1 1 8.1 2.8"/><path d="M22 12A10 10 0 0 0 12 2v10h10Z"/></svg>Anggaran</div>
+          <div class="bn-fab"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg></div>
+          <div class="bn-i act"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F3B63" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Tagihan</div>
+          <div class="bn-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6A63" stroke-width="1.6"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Kekayaan</div>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- ==================== LAYAR 5 ==================== -->
+    <div class="phone-wrap">
+      <div class="phone-lbl">5. Laporan &amp; Aliran Uang</div>
+      <div class="phone-bezel"><div class="phone-screen">
+        <div class="sbar">
+          <span class="sbar-t">09:41</span><div class="sbar-island"></div>
+          <svg width="18" height="10" viewBox="0 0 20 10" fill="none"><rect x=".8" y="1" width="16" height="8" rx="2" stroke="#141413" stroke-width="1.3"/><rect x="2.6" y="2.8" width="11.5" height="4.4" rx="1" fill="#141413"/></svg>
+        </div>
+        <div class="sc">
+          <div>
+            <div class="k-title" style="font-size:28px;">Ke mana uang saya pergi?</div>
+            <div class="k-sub" style="margin-top:2px;">25 Nov – 21 Des vs 25 Okt – 21 Nov · Selisih +8,7%</div>
+          </div>
+
+          <div class="rule"></div>
+
+          <div>
+            <div class="row-sb" style="margin-bottom:4px;"><span style="font-size:10.5px;font-weight:700;letter-spacing:0.3px;">ALIRAN UANG</span><span class="num" style="font-size:10.5px;font-weight:700;color:#234E3A;">Tersimpan +Rp 4.850.000</span></div>
+            <svg width="100%" height="172" viewBox="0 0 330 172" fill="none">
+              <rect x="2" y="16" width="7" height="114" rx="2" fill="#264673"/>
+              <rect x="2" y="136" width="7" height="22" rx="2" fill="#2E6049"/>
+              <rect x="116" y="18" width="7" height="138" rx="2" fill="#264673"/>
+              <rect x="234" y="10" width="7" height="52" rx="2" fill="#B83B2A"/>
+              <rect x="234" y="68" width="7" height="24" rx="2" fill="#5B4B7A"/>
+              <rect x="234" y="98" width="7" height="19" rx="2" fill="#9A5B13"/>
+              <rect x="234" y="123" width="7" height="43" rx="2" fill="#2E6049"/>
+              <path d="M9 16 C62 16, 62 18, 116 18 L116 132 C62 132, 62 130, 9 130 Z" fill="#264673" fill-opacity=".15"/>
+              <path d="M9 136 C62 136, 62 134, 116 134 L116 156 C62 156, 62 158, 9 158 Z" fill="#2E6049" fill-opacity=".18"/>
+              <path d="M123 18 C178 18, 178 10, 234 10 L234 62 C178 62, 178 70, 123 70 Z" fill="#B83B2A" fill-opacity=".18"/>
+              <path d="M123 70 C178 70, 178 68, 234 68 L234 92 C178 92, 178 94, 123 94 Z" fill="#5B4B7A" fill-opacity=".18"/>
+              <path d="M123 94 C178 94, 178 98, 234 98 L234 117 C178 117, 178 113, 123 113 Z" fill="#9A5B13" fill-opacity=".2"/>
+              <path d="M123 113 C178 113, 178 123, 234 123 L234 166 C178 166, 178 156, 123 156 Z" fill="#2E6049" fill-opacity=".18"/>
+              <text x="14" y="68" font-size="9.5" font-weight="700" fill="#141413">Gaji</text><text x="14" y="80" font-size="9" fill="#55544E">Rp 12,5 jt</text>
+              <text x="14" y="146" font-size="9" font-weight="700" fill="#141413">Tambahan</text><text x="14" y="157" font-size="8.8" fill="#55544E">Rp 1,75 jt</text>
+              <text x="120" y="11" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1F3B63">Masuk Rp 14,25 jt</text>
+              <text x="246" y="30" font-size="9.5" font-weight="700" fill="#141413">Kebutuhan</text><text x="246" y="42" font-size="9" font-weight="700" fill="#9C2F20">Rp 5,40 jt</text>
+              <text x="246" y="78" font-size="9.5" font-weight="700" fill="#141413">Tagihan</text><text x="246" y="89" font-size="9" fill="#493B66">Rp 2,15 jt</text>
+              <text x="246" y="106" font-size="9.5" font-weight="700" fill="#141413">Gaya Hidup</text><text x="246" y="117" font-size="9" fill="#55544E">Rp 1,85 jt</text>
+              <text x="246" y="140" font-size="9.5" font-weight="700" fill="#234E3A">Tersimpan</text><text x="246" y="152" font-size="9.5" font-weight="700" fill="#234E3A">+Rp 4,85 jt</text>
+            </svg>
+          </div>
+
+          <div class="rule"></div>
+
+          <div>
+            <div class="row-sb" style="margin-bottom:3px;"><span style="font-size:10.5px;font-weight:700;letter-spacing:0.3px;">TREN PENGELUARAN 6 BULAN</span><span class="num" style="font-size:10px;font-weight:700;color:#9C2F20;">+Rp 750 rb vs rata-rata</span></div>
+            <svg width="100%" height="118" viewBox="0 0 330 118" fill="none">
+              <rect x="166" y="1" width="160" height="15" rx="3" fill="#E9EFF6"/>
+              <text x="246" y="11.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1F3B63">--- Rata-rata 3 bln: Rp 8,65 jt</text>
+              <rect x="38" y="46" width="24" height="52" rx="2" fill="#C9C8BF"/><text x="50" y="42" text-anchor="middle" font-size="8.2" fill="#55544E">8,20</text><text x="50" y="112" text-anchor="middle" font-size="8.8" fill="#55544E">Jul</text>
+              <rect x="86" y="41" width="24" height="57" rx="2" fill="#C9C8BF"/><text x="98" y="37" text-anchor="middle" font-size="8.2" fill="#55544E">8,95</text><text x="98" y="112" text-anchor="middle" font-size="8.8" fill="#55544E">Agu</text>
+              <rect x="134" y="45" width="24" height="53" rx="2" fill="#899CB5"/><text x="146" y="41" text-anchor="middle" font-size="8.2" fill="#55544E">8,40</text><text x="146" y="112" text-anchor="middle" font-size="8.8" fill="#55544E">Sep</text>
+              <rect x="182" y="43" width="24" height="55" rx="2" fill="#899CB5"/><text x="194" y="39" text-anchor="middle" font-size="8.2" fill="#55544E">8,60</text><text x="194" y="112" text-anchor="middle" font-size="8.8" fill="#55544E">Okt</text>
+              <rect x="230" y="41" width="24" height="57" rx="2" fill="#899CB5"/><text x="242" y="37" text-anchor="middle" font-size="8.2" fill="#55544E">8,95</text><text x="242" y="112" text-anchor="middle" font-size="8.8" fill="#55544E">Nov</text>
+              <rect x="278" y="38" width="24" height="60" rx="2" fill="#B83B2A"/><text x="290" y="34" text-anchor="middle" font-size="8.2" font-weight="700" fill="#9C2F20">9,40</text><text x="290" y="112" text-anchor="middle" font-size="8.8" font-weight="700" fill="#141413">Des</text>
+              <line x1="28" y1="43" x2="326" y2="43" stroke="#264673" stroke-width="1.4" stroke-dasharray="3 3"/>
+            </svg>
+          </div>
+
+          <div style="border-left:3px solid #264673;background:#FFFFFF;padding:9px 11px;font-size:10.5px;line-height:1.45;color:#2E2E2B;">
+            Pengeluaran periode ini <b>Rp 9.400.000</b>, lebih tinggi Rp 750.000 (+8,7%) dari rata-rata 3 bulan lalu (Rp 8.650.000), dengan tabungan bersih <b>Rp 4.850.000</b>.
+          </div>
+        </div>
+        <div class="bnav">
+          <div class="bn-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6A63" stroke-width="1.6"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>Beranda</div>
+          <div class="bn-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6A63" stroke-width="1.6"><path d="M21.2 15.9A10 10 0 1 1 8.1 2.8"/><path d="M22 12A10 10 0 0 0 12 2v10h10Z"/></svg>Anggaran</div>
+          <div class="bn-fab"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg></div>
+          <div class="bn-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6A63" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Tagihan</div>
+          <div class="bn-i act"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F3B63" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Kekayaan</div>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- ==================== LAYAR 6 ==================== -->
+    <div class="phone-wrap">
+      <div class="phone-lbl">6. Kekayaan &amp; Dompet Bersama</div>
+      <div class="phone-bezel"><div class="phone-screen">
+        <div class="sbar">
+          <span class="sbar-t">09:41</span><div class="sbar-island"></div>
+          <svg width="18" height="10" viewBox="0 0 20 10" fill="none"><rect x=".8" y="1" width="16" height="8" rx="2" stroke="#141413" stroke-width="1.3"/><rect x="2.6" y="2.8" width="11.5" height="4.4" rx="1" fill="#141413"/></svg>
+        </div>
+        <div class="sc">
+          <div class="row-sb"><span class="k-title">Kekayaan &amp; Keluarga</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#141413" stroke-width="1.6"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.6"/></svg></div>
+
+          <div>
+            <div class="row-sb" style="align-items:baseline;">
+              <div>
+                <div class="k-sub">TOTAL KEKAYAAN BERSIH PRIBADI</div>
+                <div class="serif num" style="font-size:34px;line-height:1.1;margin-top:2px;">Rp 148.750.000</div>
+              </div>
+              <span class="stamp ok num">+6,4% · 6 bln</span>
+            </div>
+            <svg width="100%" height="78" viewBox="0 0 326 78" fill="none">
+              <polyline points="14,52 74,45 134,38 194,30 254,21 312,12" stroke="#264673" stroke-width="2" fill="none"/>
+              <circle cx="312" cy="12" r="3.5" fill="#264673"/>
+              <text x="14" y="45" font-size="8.2" fill="#55544E">139,8 jt</text><text x="312" y="8" text-anchor="end" font-size="8.2" font-weight="700" fill="#1F3B63">148,75 jt</text>
+              <text x="14" y="72" font-size="8.2" fill="#55544E">Jul</text><text x="74" y="72" text-anchor="middle" font-size="8.2" fill="#55544E">Agu</text><text x="134" y="72" text-anchor="middle" font-size="8.2" fill="#55544E">Sep</text><text x="194" y="72" text-anchor="middle" font-size="8.2" fill="#55544E">Okt</text><text x="254" y="72" text-anchor="middle" font-size="8.2" fill="#55544E">Nov</text><text x="312" y="72" text-anchor="end" font-size="8.2" font-weight="700" fill="#141413">Des</text>
+            </svg>
+          </div>
+
+          <div class="rule-dbl"></div>
+
+          <div>
+            <div class="ledger-row"><div><div style="font-size:12px;font-weight:600;">Dompet Pribadi</div><div class="k-sub">Rp 8,5 jt Dana Darurat, tidak dihitung ganda</div></div><div class="num" style="font-size:12.5px;font-weight:700;color:#234E3A;">+Rp 28.400.000</div></div>
+            <div class="ledger-row"><div><div style="font-size:12px;font-weight:600;">Investasi (diisi manual)</div><div class="k-sub">Diperbarui 15 Des 2026</div></div><div class="num" style="font-size:12.5px;font-weight:700;color:#234E3A;">+Rp 132.000.000</div></div>
+            <div class="ledger-row"><div><div style="font-size:12px;font-weight:600;">Utang &amp; Kartu Kredit</div><div class="k-sub">Cicilan Motor Rp 9 jt · Kartu Kredit Rp 2,65 jt</div></div><div class="num" style="font-size:12.5px;font-weight:700;color:#9C2F20;">-Rp 11.650.000</div></div>
+          </div>
+
+          <div style="text-align:center;font-size:8.8px;font-weight:700;color:#493B66;letter-spacing:0.4px;padding-top:2px;">DOMPET BERSAMA · TIDAK MASUK KEKAYAAN PRIBADI</div>
+
+          <div style="background:#F0EDF7;border:1px solid #B5A9CE;border-radius:10px;padding:11px 12px;">
+            <div class="row-sb" style="margin-bottom:8px;">
+              <div>
+                <div style="font-size:12px;font-weight:700;">Belanja Rumah <span class="stamp sh" style="margin-left:4px;">Milik Bersama</span></div>
+                <div class="serif num" style="font-size:24px;color:#493B66;line-height:1.1;margin-top:2px;">Rp 4.850.000</div>
+              </div>
+              <span style="font-size:10px;font-weight:700;border:1.2px solid #493B66;color:#493B66;background:#FFFFFF;padding:5px 9px;border-radius:6px;">+ Undang</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:6px;">
+              <div style="background:#FFFFFF;border:1px solid #D9D2E8;padding:5px 7px;border-radius:6px;font-size:10px;"><b style="display:block;">Budi</b><span style="font-size:8.8px;color:#493B66;">Pemilik</span></div>
+              <div style="background:#FFFFFF;border:1px solid #D9D2E8;padding:5px 7px;border-radius:6px;font-size:10px;"><b style="display:block;">Sari</b><span style="font-size:8.8px;color:#1F3B63;">Pencatat</span></div>
+              <div style="background:#FFFFFF;border:1px solid #D9D2E8;padding:5px 7px;border-radius:6px;font-size:10px;"><b style="display:block;">Ibu</b><span style="font-size:8.8px;color:#234E3A;">Pembaca</span></div>
+            </div>
+            <div style="font-size:9.8px;color:#493B66;">Dompet pribadi masing-masing anggota tetap tersembunyi.</div>
+          </div>
+        </div>
+        <div class="bnav">
+          <div class="bn-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6A63" stroke-width="1.6"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>Beranda</div>
+          <div class="bn-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6A63" stroke-width="1.6"><path d="M21.2 15.9A10 10 0 1 1 8.1 2.8"/><path d="M22 12A10 10 0 0 0 12 2v10h10Z"/></svg>Anggaran</div>
+          <div class="bn-fab"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg></div>
+          <div class="bn-i"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6A63" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Tagihan</div>
+          <div class="bn-i act"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F3B63" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Kekayaan</div>
+        </div>
+      </div></div>
+    </div>
+  </main>
+
+  <footer class="sheet-ftr">
+    <span>Eksplorasi Desain Personal Finance · PRD Draf 3 · Data Contoh Fiktif · 21 Des 2026</span>
+    <span>Batch 1 · Desain 05/10 · Kertas Saku</span>
+  </footer>
+</body>
+</html>

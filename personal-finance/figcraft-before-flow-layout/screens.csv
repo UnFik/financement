@@ -1,0 +1,143 @@
+﻿Page,Frame and criteria,Direct instances,Locked
+F0 - Umum,01 / Selamat datang   ·   UMUM-2,5,False
+F0 - Umum,02 / Dompet pertama   ·   UMUM-2 CAT-1,7,False
+F0 - Umum,03 / Beranda   ·   UMUM-1,8,False
+F0 - Umum,04 / Buka aplikasi   ·   AMAN-3,5,False
+F0 - Umum,05 / Pengaturan   ·   R-2 AMAN-3,7,False
+F0 - Umum,06 / Awal periode   ·   TGL-5 R-2.1–3,7,False
+F0 - Umum,07 / Keamanan   ·   AMAN-3 AMAN-4,6,False
+F0 - Umum,08 / Buat akun   ·   AMAN-4,7,False
+F0 - Umum,09 / Masuk   ·   AMAN-4,6,False
+F0 - Umum,10 / Kirim data?   ·   SINK-2,5,False
+F0 - Umum,11 / Sinkronisasi   ·   SINK-8,7,False
+F0 - Umum,12 / Pilih versi   ·   SINK-5,7,False
+F0 - Umum,13 / Catatan dihapus   ·   SINK-6,6,False
+F0 - Umum,14 / Gabungkan data?   ·   SINK-7,7,False
+F0 - Umum,15 / Keluar akun   ·   SINK-9,7,False
+F0 - Umum,16 / Hentikan sinkronisasi   ·   SINK-10,5,False
+F0 - Umum,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,5,False
+F0 - Umum,18 / Ekspor data   ·   DATA-1 DATA-3,6,False
+F0 - Umum,19 / Hapus akun   ·   DATA-4,5,False
+F0 - Umum,20 / Konfirmasi ulang   ·   DATA-4,5,False
+F0 - Umum,21 / Data di HP   ·   DATA-6,5,False
+F0 - Umum,22 / Hapus data lokal   ·   DATA-6,5,False
+F0 - Umum,23 / Semua perangkat   ·   AMAN-4,5,False
+F0 - Umum,24 / Notifikasi   ·   TAG-5 KEL-13,6,False
+F0 - Umum,25 / Login dibatasi   ·   AMAN-4,4,False
+F1 - Catat,01 / Catat transaksi   ·   CAT-2 CAT-8,6,True
+F1 - Catat,02 / Pemasukan   ·   CAT-2 CAT-8,8,False
+F1 - Catat,03 / Transfer   ·   CAT-3 CAT-4,9,False
+F1 - Catat,04 / Pengeluaran   ·   CAT-2,7,False
+F1 - Catat,05 / Bagi kategori   ·   R-4.1 R-4.2,7,False
+F1 - Catat,06 / Pembagian sesuai   ·   R-4.1,7,False
+F1 - Catat,07 / Favorit   ·   R-3.1,6,False
+F1 - Catat,08 / Ubah favorit   ·   R-3.2,9,False
+F1 - Catat,09 / Transaksi rutin   ·   R-1.1 R-1.2,8,False
+F1 - Catat,10 / Jadwal rutin   ·   R-1.1,8,False
+F1 - Catat,11 / Transaksi   ·   CAT-5,7,False
+F1 - Catat,12 / Detail transaksi   ·   CAT-5,6,False
+F1 - Catat,13 / Ubah transaksi   ·   CAT-5,8,False
+F1 - Catat,14 / Hapus transaksi   ·   CAT-5,5,False
+F1 - Catat,15 / Tempat sampah   ·   CAT-6,5,False
+F1 - Catat,16 / Dompet   ·   CAT-1,7,False
+F1 - Catat,17 / Tunai   ·   CAT-1 4.4,6,False
+F1 - Catat,18 / Tambah dompet   ·   CAT-1,7,False
+F1 - Catat,19 / Saldo awal tunai   ·   CAT-1,5,False
+F1 - Catat,20 / Ubah dompet   ·   CAT-1,6,False
+F1 - Catat,21 / Sesuaikan saldo   ·   4.4,6,False
+F1 - Catat,22 / Kategori   ·   CAT-7,5,False
+F1 - Catat,23 / Arsipkan kategori   ·   CAT-7,5,False
+F1 - Catat,24 / Catatan tersimpan   ·   CAT-8,5,False
+F2 - Anggaran,01 / Anggaran   ·   ANG-1 ANG-4,8,True
+F2 - Anggaran,02 / Batas bulanan   ·   ANG-1 ANG-7,8,False
+F2 - Anggaran,03 / Makan & Minum   ·   ANG-1 ANG-4,7,False
+F2 - Anggaran,04 / Batas 80%   ·   ANG-2,6,False
+F2 - Anggaran,05 / Batas 100%   ·   ANG-2 ANG-3,5,False
+F2 - Anggaran,06 / Salin batas   ·   ANG-7,7,False
+F3 - Tagihan,01 / Tagihan   ·   TAG-4 TAG-9,8,True
+F3 - Tagihan,02 / Tambah tagihan   ·   TAG-1 TAG-7,9,False
+F3 - Tagihan,03 / Ubah tagihan   ·   TAG-1 TAG-6,7,False
+F3 - Tagihan,04 / Sekali bayar   ·   TAG-1,7,False
+F3 - Tagihan,05 / Cicilan motor   ·   TAG-7 TAG-8,9,False
+F3 - Tagihan,06 / Bayar sebagian   ·   TAG-8,7,False
+F3 - Tagihan,07 / Sudah dibayar   ·   TAG-2,6,False
+F3 - Tagihan,08 / Batalkan tanda bayar   ·   TAG-3,5,False
+F3 - Tagihan,09 / Ubah jadwal   ·   TAG-6,5,False
+F3 - Tagihan,10 / Izin ditolak   ·   TAG-5,8,False
+F3 - Tagihan,11 / Pengingat   ·   TAG-9,6,False
+F3 - Tagihan,12 / Listrik   ·   TAG-4,6,False
+F4 - Kekayaan,01 / Kekayaan pribadi   ·   KAY-1 KEL-14,9,False
+F4 - Kekayaan,02 / Target tabungan   ·   KAY-2,5,False
+F4 - Kekayaan,03 / Buat target   ·   KAY-2,5,False
+F4 - Kekayaan,04 / Laptop   ·   KAY-2,6,False
+F4 - Kekayaan,05 / Sisihkan uang   ·   KAY-3,6,False
+F4 - Kekayaan,06 / Utang dan piutang   ·   KAY-5,8,False
+F4 - Kekayaan,07 / Utang motor   ·   KAY-4,7,False
+F4 - Kekayaan,08 / Piutang Dina   ·   KAY-1,5,False
+F4 - Kekayaan,09 / Bayar cicilan   ·   KAY-4,8,False
+F4 - Kekayaan,10 / Lebih bayar   ·   KAY-8,5,False
+F4 - Kekayaan,11 / Investasi   ·   KAY-6 KAY-7,8,False
+F4 - Kekayaan,12 / Nilai emas   ·   KAY-6,5,False
+F4 - Kekayaan,13 / Saldo dompet   ·   KAY-1,7,False
+F5 - Laporan,01 / Laporan   ·   LAP-1 LAP-4,9,False
+F5 - Laporan,02 / Pengeluaran   ·   LAP-1 LAP-3 LAP-4,9,False
+F5 - Laporan,03 / Makan & Minum   ·   LAP-3 LAP-6,7,False
+F5 - Laporan,04 / Tren 6 bulan   ·   LAP-5 AKSES-7,9,False
+F5 - Laporan,05 / Sumber pemasukan   ·   LAP-6,5,False
+F5 - Laporan,06 / Laporan gajian   ·   LAP-4 R-2,5,False
+F6 - Impor,01 / Impor transaksi   ·   IMP-1,5,False
+F6 - Impor,02 / Pasangkan kolom   ·   IMP-3,7,False
+F6 - Impor,03 / Pastikan format   ·   IMP-3,7,False
+F6 - Impor,04 / Pratinjau impor   ·   IMP-1,8,False
+F6 - Impor,05 / Mungkin ganda   ·   IMP-4 IMP-5,7,False
+F6 - Impor,06 / Pasangkan transfer   ·   IMP-10,7,False
+F6 - Impor,07 / Sebelum saldo awal   ·   IMP-9,8,False
+F6 - Impor,08 / Hasil impor   ·   IMP-6,5,False
+F6 - Impor,09 / Batalkan impor   ·   IMP-7,6,False
+F7 - Struk,01 / Izin foto struk   ·   STRUK-9 STRUK-13,7,False
+F7 - Struk,02 / Foto struk   ·   STRUK-10,6,False
+F7 - Struk,03 / Membaca struk   ·   STRUK-1,7,False
+F7 - Struk,04 / Periksa draf   ·   STRUK-1 STRUK-4 STRUK-6,9,False
+F7 - Struk,05 / Total tidak terbaca   ·   STRUK-3,7,False
+F7 - Struk,06 / Gagal dibaca   ·   STRUK-5,6,False
+F7 - Struk,07 / Kamera ditolak   ·   STRUK-5,5,False
+F7 - Struk,08 / Tanpa internet   ·   STRUK-12,5,False
+F7 - Struk,09 / Batas pemakaian   ·   STRUK-14,4,False
+F8 - Bersama,01 / Dompet bersama   ·   KEL-1,5,False
+F8 - Bersama,02 / Buat dompet bersama   ·   KEL-3,6,False
+F8 - Bersama,03 / Undang anggota   ·   KEL-2,7,False
+F8 - Bersama,04 / Undangan aktif   ·   KEL-2,4,False
+F8 - Bersama,05 / Terima undangan   ·   KEL-2 PRIV-5,7,False
+F8 - Bersama,06 / Belanja Rumah   ·   KEL-3 KEL-6,9,False
+F8 - Bersama,07 / Laporan bersama   ·   LAP-8,6,False
+F8 - Bersama,08 / Anggota   ·   KEL-9,6,False
+F8 - Bersama,09 / Peran Sari   ·   KEL-17,7,False
+F8 - Bersama,10 / Cabut akses   ·   KEL-9,5,False
+F8 - Bersama,11 / Hanya baca   ·   KEL-5 KEL-17,7,False
+F8 - Bersama,12 / Catatan ditolak   ·   KEL-8 KEL-17,7,False
+F8 - Bersama,13 / Keluar dari dompet   ·   KEL-10,5,False
+F8 - Bersama,14 / Pengganti pemilik   ·   KEL-12,6,False
+F8 - Bersama,15 / Terima peran   ·   KEL-12,5,False
+F8 - Bersama,16 / Setor dari pribadi   ·   KEL-4,7,False
+F8 - Bersama,17 / Setoran diterima   ·   KEL-4,4,False
+F8 - Bersama,18 / Pilih perubahan   ·   KEL-7,7,False
+F9 - Kosong,01 / Dompet   ·   UMUM-3,4,False
+F9 - Kosong,02 / Transaksi   ·   UMUM-3,4,False
+F9 - Kosong,03 / Pencarian   ·   UMUM-3,4,False
+F9 - Kosong,04 / Favorit   ·   UMUM-3,4,False
+F9 - Kosong,05 / Jadwal   ·   UMUM-3,4,False
+F9 - Kosong,06 / Tempat sampah   ·   UMUM-3,4,False
+F9 - Kosong,07 / Anggaran   ·   UMUM-3,4,False
+F9 - Kosong,08 / Tagihan   ·   UMUM-3,4,False
+F9 - Kosong,09 / Riwayat   ·   UMUM-3,4,False
+F9 - Kosong,10 / Tabungan   ·   UMUM-3,4,False
+F9 - Kosong,11 / Utang   ·   UMUM-3,4,False
+F9 - Kosong,12 / Piutang   ·   UMUM-3,4,False
+F9 - Kosong,13 / Investasi   ·   UMUM-3,4,False
+F9 - Kosong,14 / Laporan   ·   UMUM-3,4,False
+F9 - Kosong,15 / Dompet bersama   ·   UMUM-3,4,False
+F9 - Kosong,16 / Anggota   ·   UMUM-3,4,False
+F9 - Kosong,17 / Impor   ·   UMUM-3,4,False
+F9 - Kosong,18 / Kategori   ·   UMUM-3,4,False
+F9 - Kosong,19 / Pengeluaran   ·   UMUM-3,4,False
+F9 - Kosong,20 / Perubahan   ·   UMUM-3,4,False

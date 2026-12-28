@@ -1,0 +1,462 @@
+@font-face {
+  font-family: "Manrope";
+  src: url("fonts/Manrope.ttf") format("truetype");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#e4e3e8, #0b0b10);
+  --text: light-dark(#19191c, #f9f9fc);
+  --soft: light-dark(#4d4a57, #c4c2d0);
+  --card: light-dark(#ffffff, #1d1d28);
+  --v1: #006b58;
+  --v2: #14141c;
+  --v3: #19191c;
+  --v13: #5943ca;
+  --v18: #944700;
+  --v20: #ad2448;
+  --v24: #d4fa75;
+  --v38: light-dark(#19191c, #f9f9fc);
+  --v39: light-dark(#ffffff, #14141c);
+  --v40: light-dark(#605d69, #c4c2d0);
+  --v41: light-dark(#f6f6f7, #24242f);
+  --v42: light-dark(#e8e8eb, #323240);
+  --v43: light-dark(#f5f5f7, #1d1d28);
+  --v44: light-dark(#ececef, #404052);
+  --v45: light-dark(#e5e5ea, #464654);
+  --v46: light-dark(#ad2448, #ff97ae);
+  --v47: light-dark(#fff4dd, #392d23);
+  --v48: light-dark(#944700, #ffd496);
+  --v49: light-dark(#19191c, #d4fa75);
+  --v50: light-dark(#ffffff, #14141c);
+  --v52: light-dark(#5943ca, #c3b6ff);
+  --v53: light-dark(#006b58, #74e7cc);
+  --v54: light-dark(#ede9ff, #322e49);
+  --v55: light-dark(#827e8d, #9391a4);
+  --v56: #f87898;
+  --v57: #4ed6b6;
+  --v58: #ffbc5d;
+  --v59: #aa91ff;
+}
+
+:root:has(#mode-light:checked) {
+  color-scheme: light;
+}
+
+:root:has(#mode-dark:checked) {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  min-height: 100vh;
+  font-family: "Manrope", system-ui, sans-serif;
+  background: var(--page);
+  color: var(--text);
+}
+
+.guide {
+  position: sticky;
+  top: 0;
+  flex: 0 0 300px;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 20px;
+  background: var(--card);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.guide h1 {
+  font-size: 20px;
+}
+
+.guide h3 {
+  margin: 10px 0 2px;
+  font-size: 12px;
+  color: var(--soft);
+}
+
+.guide fieldset {
+  margin: 12px 0;
+  border: 0;
+}
+
+.guide legend {
+  font-weight: 700;
+}
+
+.guide label {
+  margin-right: 8px;
+  white-space: nowrap;
+}
+
+.guide details {
+  margin-top: 12px;
+}
+
+.guide summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.guide em {
+  color: var(--soft);
+  font-style: normal;
+  font-weight: 500;
+}
+
+.guide ul {
+  list-style: none;
+}
+
+.guide li a {
+  display: block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.guide a,
+.pager a,
+.extra {
+  color: inherit;
+}
+
+:root:has([name="s7747"]:target) .guide a[href="#s7747"],
+:root:has([name="s7752"]:target) .guide a[href="#s7752"],
+:root:has([name="s2229"]:target) .guide a[href="#s2229"],
+:root:has([name="s7785"]:target) .guide a[href="#s7785"],
+:root:has([name="s2249"]:target) .guide a[href="#s2249"],
+:root:has([name="s7845"]:target) .guide a[href="#s7845"],
+:root:has([name="s7891"]:target) .guide a[href="#s7891"],
+:root:has([name="s2276"]:target) .guide a[href="#s2276"],
+:root:has([name="s10534"]:target) .guide a[href="#s10534"],
+:root:has([name="s2336"]:target) .guide a[href="#s2336"],
+:root:has([name="s2440"]:target) .guide a[href="#s2440"],
+:root:has([name="s2380"]:target) .guide a[href="#s2380"],
+:root:has([name="s2411"]:target) .guide a[href="#s2411"],
+:root:has([name="s2822"]:target) .guide a[href="#s2822"],
+:root:has([name="s2463"]:target) .guide a[href="#s2463"],
+:root:has([name="s2486"]:target) .guide a[href="#s2486"],
+:root:has([name="s14343"]:target) .guide a[href="#s14343"],
+:root:has([name="s14440"]:target) .guide a[href="#s14440"],
+:root:has([name="s2846"]:target) .guide a[href="#s2846"],
+:root:has([name="s2507"]:target) .guide a[href="#s2507"],
+:root:has([name="s2527"]:target) .guide a[href="#s2527"],
+:root:has([name="s15093"]:target) .guide a[href="#s15093"],
+:root:has([name="s15154"]:target) .guide a[href="#s15154"],
+:root:has([name="s15236"]:target) .guide a[href="#s15236"],
+:root:has([name="s2555"]:target) .guide a[href="#s2555"],
+:root:has([name="s2587"]:target) .guide a[href="#s2587"],
+:root:has([name="s2614"]:target) .guide a[href="#s2614"],
+:root:has([name="s2637"]:target) .guide a[href="#s2637"],
+:root:has([name="s2659"]:target) .guide a[href="#s2659"],
+:root:has([name="s2679"]:target) .guide a[href="#s2679"],
+:root:has([name="s2702"]:target) .guide a[href="#s2702"],
+:root:has([name="s2726"]:target) .guide a[href="#s2726"],
+:root:has([name="s2746"]:target) .guide a[href="#s2746"],
+:root:has([name="s2764"]:target) .guide a[href="#s2764"],
+:root:has([name="s2784"]:target) .guide a[href="#s2784"],
+:root:has([name="s2802"]:target) .guide a[href="#s2802"],
+:root:has([name="s2863"]:target) .guide a[href="#s2863"],
+:root:has([name="s11346"]:target) .guide a[href="#s11346"],
+:root:has([name="s11442"]:target) .guide a[href="#s11442"],
+:root:has([name="s11538"]:target) .guide a[href="#s11538"],
+:root:has([name="s11634"]:target) .guide a[href="#s11634"],
+:root:has([name="s11760"]:target) .guide a[href="#s11760"],
+:root:has([name="s3003"]:target) .guide a[href="#s3003"],
+:root:has([name="s2932"]:target) .guide a[href="#s2932"],
+:root:has([name="s11943"]:target) .guide a[href="#s11943"],
+:root:has([name="s13399"]:target) .guide a[href="#s13399"],
+:root:has([name="s13490"]:target) .guide a[href="#s13490"],
+:root:has([name="s2967"]:target) .guide a[href="#s2967"],
+:root:has([name="s12097"]:target) .guide a[href="#s12097"],
+:root:has([name="s13785"]:target) .guide a[href="#s13785"],
+:root:has([name="s13877"]:target) .guide a[href="#s13877"],
+:root:has([name="s3553"]:target) .guide a[href="#s3553"],
+:root:has([name="s3034"]:target) .guide a[href="#s3034"],
+:root:has([name="s3059"]:target) .guide a[href="#s3059"],
+:root:has([name="s3084"]:target) .guide a[href="#s3084"],
+:root:has([name="s12325"]:target) .guide a[href="#s12325"],
+:root:has([name="s3113"]:target) .guide a[href="#s3113"],
+:root:has([name="s5773"]:target) .guide a[href="#s5773"],
+:root:has([name="s3144"]:target) .guide a[href="#s3144"],
+:root:has([name="s3177"]:target) .guide a[href="#s3177"],
+:root:has([name="s5791"]:target) .guide a[href="#s5791"],
+:root:has([name="s3208"]:target) .guide a[href="#s3208"],
+:root:has([name="s15949"]:target) .guide a[href="#s15949"],
+:root:has([name="s3242"]:target) .guide a[href="#s3242"],
+:root:has([name="s5737"]:target) .guide a[href="#s5737"],
+:root:has([name="s5755"]:target) .guide a[href="#s5755"],
+:root:has([name="s3267"]:target) .guide a[href="#s3267"],
+:root:has([name="s3298"]:target) .guide a[href="#s3298"],
+:root:has([name="s3318"]:target) .guide a[href="#s3318"],
+:root:has([name="s5809"]:target) .guide a[href="#s5809"],
+:root:has([name="s3340"]:target) .guide a[href="#s3340"],
+:root:has([name="s3381"]:target) .guide a[href="#s3381"],
+:root:has([name="s5719"]:target) .guide a[href="#s5719"],
+:root:has([name="s3406"]:target) .guide a[href="#s3406"],
+:root:has([name="s3433"]:target) .guide a[href="#s3433"],
+:root:has([name="s3457"]:target) .guide a[href="#s3457"],
+:root:has([name="s3480"]:target) .guide a[href="#s3480"],
+:root:has([name="s3506"]:target) .guide a[href="#s3506"],
+:root:has([name="s3533"]:target) .guide a[href="#s3533"],
+:root:has([name="s6025"]:target) .guide a[href="#s6025"],
+:root:has([name="s3577"]:target) .guide a[href="#s3577"],
+:root:has([name="s3664"]:target) .guide a[href="#s3664"],
+:root:has([name="s3692"]:target) .guide a[href="#s3692"],
+:root:has([name="s3774"]:target) .guide a[href="#s3774"],
+:root:has([name="s21996"]:target) .guide a[href="#s21996"],
+:root:has([name="s3730"]:target) .guide a[href="#s3730"],
+:root:has([name="s3750"]:target) .guide a[href="#s3750"],
+:root:has([name="s5827"]:target) .guide a[href="#s5827"],
+:root:has([name="s21885"]:target) .guide a[href="#s21885"],
+:root:has([name="s22046"]:target) .guide a[href="#s22046"],
+:root:has([name="s22081"]:target) .guide a[href="#s22081"],
+:root:has([name="s22116"]:target) .guide a[href="#s22116"],
+:root:has([name="s3806"]:target) .guide a[href="#s3806"],
+:root:has([name="s3864"]:target) .guide a[href="#s3864"],
+:root:has([name="s3897"]:target) .guide a[href="#s3897"],
+:root:has([name="s3925"]:target) .guide a[href="#s3925"],
+:root:has([name="s3952"]:target) .guide a[href="#s3952"],
+:root:has([name="s3989"]:target) .guide a[href="#s3989"],
+:root:has([name="s4015"]:target) .guide a[href="#s4015"],
+:root:has([name="s4037"]:target) .guide a[href="#s4037"],
+:root:has([name="s22758"]:target) .guide a[href="#s22758"],
+:root:has([name="s4057"]:target) .guide a[href="#s4057"],
+:root:has([name="s4128"]:target) .guide a[href="#s4128"],
+:root:has([name="s4079"]:target) .guide a[href="#s4079"],
+:root:has([name="s4150"]:target) .guide a[href="#s4150"],
+:root:has([name="s22723"]:target) .guide a[href="#s22723"],
+:root:has([name="s5845"]:target) .guide a[href="#s5845"],
+:root:has([name="s5863"]:target) .guide a[href="#s5863"],
+:root:has([name="s22151"]:target) .guide a[href="#s22151"],
+:root:has([name="s22219"]:target) .guide a[href="#s22219"],
+:root:has([name="s22287"]:target) .guide a[href="#s22287"],
+:root:has([name="s22350"]:target) .guide a[href="#s22350"],
+:root:has([name="s22413"]:target) .guide a[href="#s22413"],
+:root:has([name="s22832"]:target) .guide a[href="#s22832"],
+:root:has([name="s22917"]:target) .guide a[href="#s22917"],
+:root:has([name="s23002"]:target) .guide a[href="#s23002"],
+:root:has([name="s23082"]:target) .guide a[href="#s23082"],
+:root:has([name="s4171"]:target) .guide a[href="#s4171"],
+:root:has([name="s4512"]:target) .guide a[href="#s4512"],
+:root:has([name="s4217"]:target) .guide a[href="#s4217"],
+:root:has([name="s4240"]:target) .guide a[href="#s4240"],
+:root:has([name="s4259"]:target) .guide a[href="#s4259"],
+:root:has([name="s4284"]:target) .guide a[href="#s4284"],
+:root:has([name="s5881"]:target) .guide a[href="#s5881"],
+:root:has([name="s4307"]:target) .guide a[href="#s4307"],
+:root:has([name="s4350"]:target) .guide a[href="#s4350"],
+:root:has([name="s4382"]:target) .guide a[href="#s4382"],
+:root:has([name="s5899"]:target) .guide a[href="#s5899"],
+:root:has([name="s5917"]:target) .guide a[href="#s5917"],
+:root:has([name="s4410"]:target) .guide a[href="#s4410"],
+:root:has([name="s4438"]:target) .guide a[href="#s4438"],
+:root:has([name="s4458"]:target) .guide a[href="#s4458"],
+:root:has([name="s4492"]:target) .guide a[href="#s4492"],
+:root:has([name="s5935"]:target) .guide a[href="#s5935"],
+:root:has([name="s4550"]:target) .guide a[href="#s4550"],
+:root:has([name="s4612"]:target) .guide a[href="#s4612"],
+:root:has([name="s4658"]:target) .guide a[href="#s4658"],
+:root:has([name="s4695"]:target) .guide a[href="#s4695"],
+:root:has([name="s4755"]:target) .guide a[href="#s4755"],
+:root:has([name="s4778"]:target) .guide a[href="#s4778"],
+:root:has([name="s5953"]:target) .guide a[href="#s5953"],
+:root:has([name="s6043"]:target) .guide a[href="#s6043"],
+:root:has([name="s4802"]:target) .guide a[href="#s4802"],
+:root:has([name="s4824"]:target) .guide a[href="#s4824"],
+:root:has([name="s4853"]:target) .guide a[href="#s4853"],
+:root:has([name="s4878"]:target) .guide a[href="#s4878"],
+:root:has([name="s4912"]:target) .guide a[href="#s4912"],
+:root:has([name="s4938"]:target) .guide a[href="#s4938"],
+:root:has([name="s4969"]:target) .guide a[href="#s4969"],
+:root:has([name="s5003"]:target) .guide a[href="#s5003"],
+:root:has([name="s5023"]:target) .guide a[href="#s5023"],
+:root:has([name="s6007"]:target) .guide a[href="#s6007"],
+:root:has([name="s5051"]:target) .guide a[href="#s5051"],
+:root:has([name="s5072"]:target) .guide a[href="#s5072"],
+:root:has([name="s5094"]:target) .guide a[href="#s5094"],
+:root:has([name="s5124"]:target) .guide a[href="#s5124"],
+:root:has([name="s5155"]:target) .guide a[href="#s5155"],
+:root:has([name="s5179"]:target) .guide a[href="#s5179"],
+:root:has([name="s5200"]:target) .guide a[href="#s5200"],
+:root:has([name="s5218"]:target) .guide a[href="#s5218"],
+:root:has([name="s5236"]:target) .guide a[href="#s5236"],
+:root:has([name="s5253"]:target) .guide a[href="#s5253"],
+:root:has([name="s5273"]:target) .guide a[href="#s5273"],
+:root:has([name="s5294"]:target) .guide a[href="#s5294"],
+:root:has([name="s5324"]:target) .guide a[href="#s5324"],
+:root:has([name="s5340"]:target) .guide a[href="#s5340"],
+:root:has([name="s5362"]:target) .guide a[href="#s5362"],
+:root:has([name="s5407"]:target) .guide a[href="#s5407"],
+:root:has([name="s5439"]:target) .guide a[href="#s5439"],
+:root:has([name="s5467"]:target) .guide a[href="#s5467"],
+:root:has([name="s5493"]:target) .guide a[href="#s5493"],
+:root:has([name="s5513"]:target) .guide a[href="#s5513"],
+:root:has([name="s5546"]:target) .guide a[href="#s5546"],
+:root:has([name="s5578"]:target) .guide a[href="#s5578"],
+:root:has([name="s5598"]:target) .guide a[href="#s5598"],
+:root:has([name="s5619"]:target) .guide a[href="#s5619"],
+:root:has([name="s5639"]:target) .guide a[href="#s5639"],
+:root:has([name="s5665"]:target) .guide a[href="#s5665"],
+:root:has([name="s5686"]:target) .guide a[href="#s5686"],
+:root:has([name="s6061"]:target) .guide a[href="#s6061"],
+:root:has([name="s5971"]:target) .guide a[href="#s5971"],
+:root:has([name="s5989"]:target) .guide a[href="#s5989"] {
+  background: var(--page);
+  font-weight: 700;
+}
+
+.stage {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px;
+}
+
+.screen {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  scroll-margin-top: 100vh;
+}
+
+.anchor {
+  position: absolute;
+  top: 0;
+}
+
+.anchor:target + .screen,
+.stage:not(:has(:target)) .screen:first-of-type {
+  display: flex;
+}
+
+.phone {
+  position: relative;
+  flex: none;
+  width: 400px;
+  height: 870px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+  color: var(--text);
+}
+
+.phone div,
+.phone svg {
+  position: absolute;
+  pointer-events: none;
+}
+
+.phone svg {
+  overflow: visible;
+}
+
+.phone .t {
+  white-space: pre;
+}
+
+.phone .wrap {
+  white-space: pre-wrap;
+}
+
+.phone .block {
+  pointer-events: auto;
+}
+
+.phone .hit {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: auto;
+}
+
+.phone .hit:focus-visible {
+  outline: 3px solid #5943ca;
+  outline-offset: -3px;
+  z-index: 5;
+}
+
+.pager {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  width: 400px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pager a[rel="next"] {
+  justify-self: end;
+}
+
+.caption {
+  max-width: 400px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.caption small {
+  display: block;
+  color: var(--soft);
+  font-weight: 500;
+}
+
+.extra {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-height: 1010px) {
+  .phone {
+    zoom: 0.86;
+  }
+}
+
+@media (max-height: 880px) {
+  .phone {
+    zoom: 0.74;
+  }
+}
+
+@media (max-height: 760px) {
+  .phone {
+    zoom: 0.64;
+  }
+}
+
+@media (max-width: 760px) {
+  body {
+    flex-direction: column-reverse;
+  }
+
+  .guide {
+    position: static;
+    flex: none;
+    height: auto;
+  }
+
+  .stage {
+    padding: 8px;
+  }
+
+  .phone {
+    zoom: 0.86;
+  }
+
+  .pager {
+    width: 100%;
+  }
+}

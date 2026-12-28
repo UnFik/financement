@@ -1,0 +1,201 @@
+# Personal Finance | Hening
+
+**Approved visual baseline · 21 December 2026**  
+Use page **01 Hening** in the [FigCraft file](figcraft/fitur-1-3.figcraft). The three frames on this page are locked. The [preview](figcraft/fitur-1-3.png) shows the same frames at 2×. Use the frame values below at 1×.
+
+![Catat transaksi, Anggaran, and Tagihan](figcraft/fitur-1-3.png)
+
+| Frame | ID | Use this pattern for |
+| --- | --- | --- |
+| 01 / Catat transaksi | 2 | Focused entry, amount, choices, keypad, and save action |
+| 02 / Anggaran | 43 | Period selection, summary, category cards, and progress |
+| 03 / Tagihan | 69 | Items that need attention, dated lists, and reminders |
+
+The 15 frames on **Manrope / 01-05** are comparisons. Use Hening for Home and shared components. Use Pendar for dark color direction only. Keep the Hening components in dark mode. Reserve the stacked cards from Lapis for Wallet. Keep them off Home.
+
+This decision covers visual design. The [PRD](PRD.md) defines product behavior. The examples use fictional data. An action in a mockup does not authorize a new feature. Resolve any difference between the PRD and OpenSpec before implementation.
+
+## Build a new screen
+
+1. Choose the closest frame above. Insert only the necessary instances from Design System into a new frame in the same file. Leave the three source frames locked.
+2. Put the main amount first in the reading order after its label and context. Show the next action close to its subject. Use short Indonesian labels. Put details in the relevant view.
+3. Use a white canvas, dark text, and one primary action per task. Use pastel colors for category identity. Use open rows for ordinary lists. Reserve cards for related values or an item that needs attention.
+4. Reuse the original vector icons. Keep the same symbol and color for each category. Avoid system emoji, extra borders, gradients, and nested cards.
+5. Compare the result at 1× with the source and run the checks below.
+
+## Component library
+
+Use **Design System** in the same file. The library has 36 sets with 143 variants and 22 Hening source blocks. Use only instances as direct children of product frames. Keep criteria in the frame name. See the [screen index](figcraft/screens.csv), [library preview](figcraft/system.png) and [page exports and audits](figcraft/hening-previews.zip).
+
+- Use a Primitives value through a Semantic alias. Set Semantic to Light or Dark on the parent. Use Color/Canvas for the background, Color/Ink for text and Color/OnPrimary on Color/Primary. The Dark palette follows Pendar.
+- Use the 20 Manrope styles. Use Gap/Inline 8, Gap/Stack 12, Inset/Row 16 and Inset/Page 24. Tile, card, choice and sheet radii are 14, 22, 24 and 32. Depth/Flat is 0 and Depth/Overlay is 8.
+- Start with Shell/Header and Shell/Navigation. Use Action/Button for primary, secondary and ghost actions. Use Action/Icon with an accessible name. Select Type and State. Use Action/Continue for Compact or Large. Keep the focus outline visible. Place error messages next to Form/Field.
+- Set text properties on each instance. Use Show to control visibility and Symbol to swap the nested icon where available. Keep auto layout on rows and controls. Use Choice/Pill for shortcuts and Choice/Segment for exclusive choices.
+- Use List/Row for transactions and bills. Use Card/Budget with Safe, Near or Over. Keep the icon, label, amount and percentage. Over also has a striped bar. Use Card/Due and Panel/Reminder for due dates. Keep amounts out of locked notifications.
+- Use Feedback/Banner for connection status, Feedback/Message for empty or error views, Loading/Skeleton while data loads and Feedback/Toast after a short action. Use Dialog/Confirm before destructive actions. Family/Member must show the role in text. Keep shared money out of personal totals.
+- Use Onboarding/Header (Step=1, 2 or 3) for the back control, step bars, step number and **Lewati**. Step 1 hides the back control. Pair it with Onboarding/Title (Title/Onboarding, 28 / 700) and Onboarding/Point. Use Feedback/Notice for a warning that stays on the page. Use Onboarding/Hint once above the add button.
+- Brand/Mark is a placeholder until the owner decides the name and logo. Note/Decision marks an open question. Remove both before release.
+- Use Beranda/Glance, Beranda/Week, Beranda/Agenda section, Beranda/Late row, Beranda/Budget row (Over or Near) and Beranda/Bottom inset on Beranda only. Beranda/Total, Beranda/Flow, Beranda/Section, Beranda/Categories and Beranda/Alert belong to the replaced "Arus uang" layout. No screen uses them now.
+- Use the Catat components on the entry and favorite screens only: Catat/Header (Type), Catat/Amount, Catat/Name, Catat/Favorites, Catat/Pay from, Catat/Transfer fee, Catat/Type menu (Current) and Catat/Favorite row. Do not use Choice/Segment on the entry screens. Catat/Phone keyboard only illustrates the keyboard of the phone. Do not build it. The earlier Hening entry header, amount, favorites and wallet blocks have no use in product screens now.
+- Reserve Hening source blocks for exact reference layouts. Keep the 15 comparison frames outside the product inventory. F9 contains empty states for F0 through F8.
+
+### Static checks on 22 December 2026
+
+All 160 feature and state frames have direct instances only. The accessibility audit of the whole file found no issues in Light or Dark. The recommended audit found 165 medium and 1,299 low issues after the return to the title menu on Catat transaksi, compared with 153 and 1,281 before it. They concern fixed values, spacing, radii and weights. The change to Catat transaksi affects row 1.01 and the component board only. Exports of the other sections are pixel-identical in Light. The **01 Hening** and **Manrope / 01-05** pages named above were already absent before this change.
+
+| Pair | Light | Dark |
+| --- | ---: | ---: |
+| Ink on Canvas | 17.54 | 17.43 |
+| Muted on Surface | 5.95 | 8.75 |
+| Alert on Surface | 6.23 | 7.52 |
+| Late on Warm | 6.09 | 9.60 |
+| OnPrimary on Primary | 17.54 | 15.46 |
+| Border on Surface | 3.66 | 4.99 |
+| Border on Tint | 3.33 | 4.21 |
+| Positive on Track | 5.16 | 6.20 |
+| Late on Track | 5.29 | 6.67 |
+| Alert on Track | 5.36 | 4.54 |
+| Focus on Track | 5.43 | 5.06 |
+| Ink on Track | 13.97 | 8.82 |
+
+Ratios use relative luminance for solid colors. New controls target 48 or more. The original period arrows have 44 × 44 targets. Verify real hit areas and reading order on a phone.
+
+### Product questions
+
+- The locked budget screen offers to cover excess from another category. Does this action change both limits for the current period? Keep it out of implementation until specified.
+- The account examples use email and password. Which sign-in method will the product support?
+
+### Sources
+
+- [Figma variants](https://help.figma.com/hc/en-us/articles/360056440594-Create-and-use-variants)
+- [Figma component properties](https://help.figma.com/hc/en-us/articles/5579474826519-Explore-component-properties)
+- [Figma variable modes](https://help.figma.com/hc/en-us/articles/15343816063383-Modes-for-variables)
+- [Figma auto layout](https://help.figma.com/hc/en-us/articles/5731482952599-Using-auto-layout)
+- [Apple accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility)
+- [Android Material touch targets](https://developer.android.com/develop/ui/compose/accessibility/api-defaults)
+- [Atomic Design composition](https://atomicdesign.bradfrost.com/chapter-2/)
+- [WCAG non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
+- [WCAG text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+
+## Layout
+
+All dimensions are design units on a 400 × 870 frame. The 36-unit outer radius and the status and home indicators show the device. Use native safe areas in the app. Do not draw the device chrome twice.
+
+| Element | Reference measurements |
+| --- | --- |
+| Header | Center the title at x = 200. Put the two action icons near x = 32 and 367. |
+| Content | Use 24 side margins for rows, 18 for cards, and 20 for the full-width primary button. |
+| Primary button | Dark pill with white text. Radius equals half the height. Use 360 × 60 for Save, 360 × 58 for budget coverage, and 332 × 56 inside an overdue card. |
+| Category icon | Rounded square, about 36–37 on cards and entry selectors, 44 in list rows. |
+| Bottom navigation | Divider at y = 771. Use Beranda, Anggaran, a central add button, Tagihan, and Laporan in that order. The add button is 56 × 56 with radius 18. Tabs are 80 × 64. The active item uses a filled icon and dark ink. The others use an outline icon and muted ink. |
+| Focused entry | Replace bottom navigation with the keypad and Save. Keep a close control at the top left. |
+
+Keep these margins and proportions when space permits. Derive widths from the available space. Let rows grow and allow scrolling. If two cards cannot fit their labels and amounts, switch to one column. Keep the full amount visible.
+
+## Type and content
+
+Use **Manrope** on all screens. Check for missing fonts before measuring. Use automatic line height as in the source frames. Enable tabular digits for aligned amounts where supported.
+
+| Use | Size / weight |
+| --- | --- |
+| Entry amount · summary amount | 53 / 600 · 40 / 600 |
+| Screen title · entry title | 19 / 700 · 18 / 600 |
+| Section heading · entry description | 21 / 700 · 20 / 500 |
+| Summary label · bill name | 17 / 500 · 17 / 600 or 700 for overdue |
+| Category, choice, and wallet labels | 16 / 600 |
+| Percentage · remaining or excess amount | 15 / 700 · 15 / 600 |
+| Supporting details · navigation | 14 / 500 · 12 / 600 |
+| Keypad digit · triple zero | 26 / 600 · 20 / 600 |
+| Save · budget action · paid action | 19 / 700 · 16 / 600 · 17 / 600 |
+
+Use Indonesian sentence case. Keep the currency prefix and amount together, as in **Rp 18.000**. Use periods for thousands and a comma for fractions. Preserve cents when present. Use **25 Nov – 24 Des** for a period and **Terlambat 2 hari · 19 Des** for an overdue item. Derive the date and amount from the selected period.
+
+## Color roles
+
+| Role | Value | Use |
+| --- | --- | --- |
+| Canvas / inverse text | #FFFFFF | Page and text on dark buttons |
+| Ink | #19191C | Main text, selected choice, primary action, total progress |
+| Muted ink | #605D69 | Supporting text, dates, inactive navigation |
+| Surface | #F6F6F7 | Cards, reminders, inactive choices |
+| Keypad panel / key | #F5F5F7 / #E8E8EB | Soft separation without outlines |
+| Total track / category track | #ECECEF / #E5E5EA | Progress backgrounds |
+| Excess text / stripe | #AD2448 / #FFB4BC | Warning and diagonal pattern |
+| Overdue surface / text | #FFF4DD / #944700 | Overdue item and its status |
+
+| Category | Icon | Icon background | Progress fill |
+| --- | --- | --- | --- |
+| Makan & Minum | Bowl | #FFE1E8 | #F87898 |
+| Belanja Harian | Bag | #FFEBCA | #FFBC5D |
+| Transportasi | Train | #CCF5ED | #4ED6B6 |
+| Hiburan | Music notes | #E8E0FF | #AA91FF |
+
+## Screen rules
+
+### Catat transaksi
+
+This layout replaces the entry frame in the baseline image above. The owner asked for it on 22 December 2026. See the [preview](catat-transaksi-baru.png) and CAT-11 to CAT-13, R-3.1 and R-3.3 in the [PRD](PRD.md).
+
+- **Type:** the centered title is a button with the type icon on the left and the switch icon on the right. It opens a menu with Pengeluaran, Pemasukan and Transfer. The entry screen opens on **Pengeluaran**. This replaces the tabs, at the request of the owner. Changing the type keeps the amount, name and date. The prototype shows each type from Rp 0.
+- **Type menu:** use a 1 px Color/Line border, radius 22 and a soft shadow (y 12, blur 32, 16%). Do not use Color/Border. The menu is 280 × 160 with rows of 48. It starts 8 below the title and ends above the favorites. Mark the current type with a fill and a check.
+- **Same layout:** all three types use the same header, amount, name, favorites, bottom row and keypad. Do not use form cards.
+- **Scope and date:** show them above the amount.
+- **Name:** required free text below the amount. Show **Tulis nama** while it is empty. The edit icon shows that the user can type. Show the line below the name only while the field has focus, in Color/Focus. An error shows a message and no line.
+- **Favorites:** a favorite fills the name only. It never changes the amount, category or wallet. Show two rows at most. Transfer shows one row, because the fee uses the space of the second row. **Tambah** is always the last button. Keep a long name on one line and shorten it. Use the dark fill only when the name matches the favorite exactly.
+- **Category and wallet:** keep them on the row below the favorites. The user selects the category. It is required for expense and income. Transfer shows **Dari** and **Ke** in the same position, and no category.
+- **Transfer fee:** optional. Show the fee and the total that leaves the source wallet. Only the fee counts as an expense (CAT-4). Use a plain row without a fill.
+- **Save:** keep **Simpan** active. If a value is missing, keep the input and show the message next to the field.
+- **Space:** at large text sizes, scroll the content above the keypad. Keep the keypad and **Simpan** in place. Reduce the text size of an amount above Rp 9.999.999 so that it stays on one line.
+- **Open:** the date, income category, transfer wallets and fee have no picker or input screen yet. The favorite lists for each type are sample data. The owner has not confirmed separate lists. The favorite list screen shows the expense list only.
+
+Start the keypad panel at y = 479 with top radii of 32. Use three columns and four rows. Keys are 114 × 56 with radius 24, horizontal gap 10 and vertical gap 7. The last row is **000**, **0**, and backspace. Place **Simpan** below the keys.
+
+### Anggaran
+
+Center the period between arrows. Align the remaining amount to the left. Use a 350 × 14 total bar with the percentage on the left and limit on the right below it.
+
+Use two columns of 177 × 143 cards with radius 22. The gaps are 10 across and 11 down. Put the icon and percentage first, then the category, amount, and 147 × 9 bar. For excess spending, cap the bar at full width. Show the actual percentage, an exclamation mark, **Lebih Rp 180.000**, and diagonal stripes together. Keep the **Sisa** label for positive balances. See ANG-4. The coverage button is a visual example. Confirm its behavior against the approved scope.
+
+### Tagihan
+
+Show the unpaid total, then the overdue item above **Akan jatuh tempo**. Use a 364 × 154 warm card with radius 22. Include the name, amount, delay, date, and **Sudah dibayar**. This action records one period at most once. It does not send money (TAG-2).
+
+Use 76-high rows with the amount on the right and date and recurrence below the name. Use a 364 × 102 reminder panel with radius 22. State the approximate timing and **Tanpa nominal di layar terkunci**. Omit amounts from lock-screen notifications by default (TAG-9).
+
+### Splash and onboarding
+
+Follow [the content research](RISET-SPLASH-ONBOARDING.md). Row **0.01 Mulai** shows the order. See the [preview](figcraft/onboarding.png).
+
+- Splash: the Beranda canvas color and a centered 104-unit mark. No text. Export the [light](figcraft/splash/splash-icon-light.png) and [dark](figcraft/splash/splash-icon-dark.png) icons at 1024 × 1024 with a transparent background. For expo-splash-screen, plan on `imageWidth` 200, `backgroundColor` #FFFFFF and dark `backgroundColor` #14141C. The 1,000 ms delay exists only in the prototype. The app should hide the splash when it is ready.
+- Steps: 01 Selamat datang, 01A Datamu disimpan di HP ini, 02 Dompet pertama. Every step shows **Lewati** and its number of 3. Do not ask for notifications, camera, PIN, budget or an account here.
+- After step 3 show the empty Beranda with one hint near the add button. After **Lewati**, also show the same Feedback/Notice as step 2 and link it to 08 Buat akun. A user who skips step 1 has not seen this required warning. Keep it clear of the hint.
+- Open: the name and logo, and whether **Lewati** creates Tunai with Rp 0.
+
+## Beranda
+
+Option D "Agenda" is installed on 22 December 2026. The owner chose it from [the second set of five options](beranda-lima-usulan-d2.png). It replaces "Arus uang", which was option D of the other set and was installed by mistake. Frame 03 shows the first view and 03A the scrolled view. They are one screen in the app: only the content scrolls, while the header and bottom navigation stay in place. See the [preview](beranda-agenda-terpasang.png) and the [research](RISET-BERANDA-D2.md).
+
+- Order: personal balance with money in and out, seven days ahead, items that need action, records of today, upcoming bills.
+- Put overdue bills first in **Perlu ditindak**, then budgets over the limit, then budgets near the limit. The count is the number of rows. State the status in text.
+- The dot in the week row marks a due date. Read it aloud as "Jumat 25, 1 jatuh tempo".
+- Let every block grow with its text, so a long name or amount pushes the next block down.
+- Links: balance to Kekayaan, week and upcoming bills to Tagihan, overdue bill to its bill, over-budget item to its category, near-limit item to Anggaran, today to Transaksi, installment to its bill.
+- Open in the PRD: the week row, the records of today, and a destination for the **Perlu ditindak** heading. In the prototype that heading only scrolls the page.
+- The empty Beranda (02A, 02B) keeps its own layout.
+
+## Bottom navigation
+
+Icon option D "Garis ke isi" with the count badge from option J is installed on every screen with bottom navigation. Page **Ikon menu bawah** keeps the comparison of options A to J. See [all 8 screens](ikon-menu/menu-d-badge-8-layar.png).
+
+- The badge on Tagihan counts overdue bills. Hide it at 0. Show **9+** above 9. This rule is a design assumption until the PRD defines it.
+- Set `Badge` and `Count` on Shell/Navigation. Read it aloud as "Tagihan, 1 terlambat". Never rely on color alone.
+- Known fault from before this change: in Dark, the header icons, period arrows and reminder bell on Anggaran and Tagihan, and the Wi-Fi icon on all 8 screens, are almost invisible.
+
+## Review before handoff
+
+- Compare the header, first amount, icons, card spacing, primary button, and navigation with the locked frame. Verify Manrope, editable text, and vector icons.
+- Check normal text at 4.5:1 or higher. Measured pairs include ink on white 17.54:1, muted ink on white 6.43:1, muted ink on surface 5.95:1, excess text on surface 6.23:1, and overdue text on its card 6.09:1.
+- Pastel bars against the category track measure only 1.33:1 to 2.06:1. Keep them supplementary. Always provide the amount, percentage, and status in text. Check essential graphics and control states at 3:1 or higher.
+- Test 200% text size, long amounts and names, empty data, zero balance, overspending, and overdue bills. Check focus order, named icon controls, selected states, and screen reader output. Aim for touch areas of at least 44 × 44, including small icons.
+- Verify notification privacy and duplicate-payment protection on a device. Static frames cannot establish these behaviors or full accessibility compliance.
+- For an approved change to the baseline, unlock only the affected frame. Update its measurements here, export the preview, verify it, and lock the frame again. Keep comparison frames separate.
