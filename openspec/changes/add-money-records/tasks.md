@@ -129,7 +129,7 @@ The foundation tests the rules for currencies, decimals, the rupiah format and r
 
 ## 6. Checks of all parts together (Tech Lead Manager)
 
-- [ ] 6.1 Add a test that goes through the full story: introduction, wallet, expense, transfer with a fee, split, change, deletion, restore, adjustment, a move of the opening balance and the archive of a wallet. Test: the balances and month totals after each step are the numbers in `KRITERIA-TERIMA.md` (CAT-1 to CAT-8, R-4.1, R-4.2)
+- [x] 6.1 Add a test that goes through the full story: introduction, wallet, expense, transfer with a fee, split, change, deletion, restore, adjustment, a move of the opening balance and the archive of a wallet. Test: the balances and month totals after each step are the numbers in `KRITERIA-TERIMA.md` (CAT-1 to CAT-8, R-4.1, R-4.2)
 - [ ] 6.2 Add a test that makes each write fail. Test: no balance changes, the input stays, and the errors have no name and no amount (CAT-2, PRIV-1)
 - [ ] 6.3 Add a test for the texts and the roles of all screens. Test: each button has a name, and each amount has a sign or a word (AKSES-1, AKSES-5)
 

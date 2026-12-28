@@ -9,8 +9,10 @@ export interface TestData extends DataContext {
   setTimeZone(timeZone: string): void;
 }
 
-export async function createTestData(isoTime = '2026-12-21T09:00:00+07:00'): Promise<TestData> {
-  const driver = createNodeDriver();
+export async function createTestData(
+  isoTime = '2026-12-21T09:00:00+07:00',
+  driver = createNodeDriver(),
+): Promise<TestData> {
   await runMigrations(driver, migrations);
   let now = Date.parse(isoTime);
   let timeZone = 'Asia/Jakarta';
