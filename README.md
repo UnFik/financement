@@ -9,6 +9,16 @@ An app for Android and iPhone that records money in and money out. The data stay
 | `docs` | The location of the product documents, and the architecture |
 | `server` | The sync server. Stage 2 adds this folder |
 
+## Get the product documents and the design
+
+The product documents, the design files and the Android test app are in the branch `shared-files`. This branch has no common history with `main`.
+
+```sh
+git worktree add ../financement-shared shared-files
+```
+
+The folder `personal-finance` in that branch is a copy of the shared folder that `docs/README.md` gives.
+
 ## Start the app
 
 ```sh
