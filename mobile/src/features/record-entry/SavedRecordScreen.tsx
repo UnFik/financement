@@ -9,10 +9,8 @@ import { Receipt } from '@/components/Receipt';
 import { formatMoney } from '@/domain/money';
 import { useRecord } from '@/hooks/queries/useRecords';
 import { t } from '@/i18n';
-import { inset, margin, radius, useTheme } from '@/theme';
+import { contentWidth, inset, margin, radius, useTheme } from '@/theme';
 import { savedRecordView } from './savedRecord';
-
-const CONTENT_WIDTH = 480;
 
 export function SavedRecordScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -72,7 +70,7 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     alignSelf: 'center',
     width: '100%',
-    maxWidth: CONTENT_WIDTH,
+    maxWidth: contentWidth,
     gap: margin.button,
     paddingHorizontal: margin.button,
     paddingVertical: inset.row,

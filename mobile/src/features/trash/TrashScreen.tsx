@@ -8,10 +8,8 @@ import { PageHeader } from '@/components/PageHeader';
 import { SaveFailed } from '@/components/SaveFailed';
 import { useDeletedRecords, useRestoreRecord } from '@/hooks/queries/useRecords';
 import { t } from '@/i18n';
-import { gap, inset, margin, useTheme } from '@/theme';
+import { contentWidth, gap, inset, margin, useTheme } from '@/theme';
 import { TrashRow } from './TrashRow';
-
-const CONTENT_WIDTH = 600;
 
 export function TrashScreen() {
   const { colors } = useTheme();
@@ -80,7 +78,7 @@ const styles = StyleSheet.create({
   content: {
     flexGrow: 1,
     width: '100%',
-    maxWidth: CONTENT_WIDTH,
+    maxWidth: contentWidth,
     alignSelf: 'center',
     paddingBottom: inset.page,
   },

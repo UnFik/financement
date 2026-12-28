@@ -5,7 +5,16 @@ import { formatMoney, negateMoney, subtractMoney, zeroMoney, type Money } from '
 import { useAnnouncement } from '@/hooks/useAnnouncement';
 import { usePanelTurn } from '@/hooks/usePanelTurn';
 import { t } from '@/i18n';
-import { gap, inset, margin, radius, touchTarget, useTheme, type ColorName } from '@/theme';
+import {
+  contentWidth,
+  gap,
+  inset,
+  margin,
+  radius,
+  touchTarget,
+  useTheme,
+  type ColorName,
+} from '@/theme';
 import { AmountEntry } from './AmountSheet';
 import { AppText } from './AppText';
 import { Button } from './Button';
@@ -38,7 +47,6 @@ export interface SplitEditorProps extends EditorProps {
 
 type Panel = { use: 'add' } | { use: 'change' | 'amount'; categoryId: string };
 
-const CONTENT_WIDTH = 480;
 const FEWEST_PARTS = 2;
 const PART_COLORS = ['rose', 'gold', 'iris', 'mint'] as const satisfies readonly ColorName[];
 
@@ -355,7 +363,7 @@ const styles = StyleSheet.create({
   content: {
     alignSelf: 'center',
     width: '100%',
-    maxWidth: CONTENT_WIDTH,
+    maxWidth: contentWidth,
     gap: gap.stack,
     paddingVertical: inset.row,
   },
@@ -363,7 +371,7 @@ const styles = StyleSheet.create({
   footer: {
     alignSelf: 'center',
     width: '100%',
-    maxWidth: CONTENT_WIDTH,
+    maxWidth: contentWidth,
     gap: gap.stack,
     paddingVertical: gap.stack,
   },

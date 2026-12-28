@@ -20,7 +20,7 @@ import { useEntrySave } from '@/hooks/useEntrySave';
 import { useToday } from '@/hooks/useToday';
 import { useWalletAddition } from '@/hooks/useWalletAddition';
 import { t } from '@/i18n';
-import { gap, inset, radius, useTheme } from '@/theme';
+import { contentWidth, gap, inset, radius, useTheme } from '@/theme';
 import { CategoryAndWallet } from './CategoryAndWallet';
 import { EntryDate } from './EntryDate';
 import { EntryFavorites, type FavoriteLists } from './EntryFavorites';
@@ -45,8 +45,6 @@ interface PickedFavorite {
 }
 
 type PagePanel = EntryPanel | 'oneWallet';
-
-const CONTENT_WIDTH = 480;
 
 const panelAtStart = (
   type: EntryType | undefined,
@@ -155,7 +153,7 @@ export function EntryPage({
             type={type}
             name={name}
             favorites={favorites}
-            pageWidth={CONTENT_WIDTH}
+            pageWidth={contentWidth}
             onSelect={(next) => change({ change: 'name', name: next })}
           />
           {type === 'transfer' ? (
@@ -244,7 +242,7 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     alignSelf: 'center',
     width: '100%',
-    maxWidth: CONTENT_WIDTH,
+    maxWidth: contentWidth,
     justifyContent: 'center',
     gap: gap.inline,
     paddingHorizontal: inset.row,
@@ -256,5 +254,5 @@ const styles = StyleSheet.create({
     borderTopRightRadius: radius.sheet,
     padding: inset.row,
   },
-  keys: { alignSelf: 'center', width: '100%', maxWidth: CONTENT_WIDTH, gap: gap.stack },
+  keys: { alignSelf: 'center', width: '100%', maxWidth: contentWidth, gap: gap.stack },
 });

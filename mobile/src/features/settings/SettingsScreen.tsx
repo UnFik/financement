@@ -10,9 +10,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { TestNotice } from '@/components/TestNotice';
 import { useCategories } from '@/hooks/queries/useCategories';
 import { t } from '@/i18n';
-import { gap, inset, margin, radius, useTheme } from '@/theme';
-
-const CONTENT_WIDTH = 600;
+import { contentWidth, gap, inset, margin, radius, useTheme } from '@/theme';
 
 type LaterRow =
   | 'aiFeatures'
@@ -103,7 +101,7 @@ const styles = StyleSheet.create({
   page: { flex: 1 },
   content: {
     width: '100%',
-    maxWidth: CONTENT_WIDTH,
+    maxWidth: contentWidth,
     alignSelf: 'center',
     gap: gap.stack,
     paddingVertical: inset.row,

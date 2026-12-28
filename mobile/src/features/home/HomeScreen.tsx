@@ -18,14 +18,13 @@ import { useHasRecords, usePeriodTotals, useRecords } from '@/hooks/queries/useR
 import { useWallets } from '@/hooks/queries/useWallets';
 import { useToday } from '@/hooks/useToday';
 import { t } from '@/i18n';
-import { gap, inset, margin, radius, useTheme } from '@/theme';
+import { contentWidth, gap, inset, margin, radius, useTheme } from '@/theme';
 import { DataWarning } from './DataWarning';
 import { FirstRecordHint } from './FirstRecordHint';
 import { MonthSummary } from './MonthSummary';
 import { NoRecords } from './NoRecords';
 import { fixedNames } from './homeTexts';
 
-const CONTENT_WIDTH = 600;
 const MONTH_START = 1;
 
 const menuPages = {
@@ -143,7 +142,7 @@ const styles = StyleSheet.create({
   content: {
     flexGrow: 1,
     width: '100%',
-    maxWidth: CONTENT_WIDTH,
+    maxWidth: contentWidth,
     alignSelf: 'center',
     paddingBottom: inset.page,
   },

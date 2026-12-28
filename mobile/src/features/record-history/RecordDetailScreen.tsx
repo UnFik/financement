@@ -11,12 +11,10 @@ import { Receipt } from '@/components/Receipt';
 import { SaveFailed } from '@/components/SaveFailed';
 import { useDeleteRecord, useRecord } from '@/hooks/queries/useRecords';
 import { t } from '@/i18n';
-import { inset, margin, useTheme } from '@/theme';
+import { contentWidth, inset, margin, useTheme } from '@/theme';
 import { deleteQuestion } from './deleteQuestion';
 import { recordDetail } from './recordDetail';
 import { RecordMissing } from './RecordMissing';
-
-const CONTENT_WIDTH = 480;
 
 export function RecordDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -116,7 +114,7 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     alignSelf: 'center',
     width: '100%',
-    maxWidth: CONTENT_WIDTH,
+    maxWidth: contentWidth,
     gap: margin.button,
     paddingHorizontal: margin.button,
     paddingVertical: inset.row,

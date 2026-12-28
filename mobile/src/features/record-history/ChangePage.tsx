@@ -4,7 +4,7 @@ import { KeyboardAvoidingView, ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PageHeader } from '@/components/PageHeader';
 import { t } from '@/i18n';
-import { inset, useTheme } from '@/theme';
+import { contentWidth, inset, useTheme } from '@/theme';
 
 export type PageScroll = ComponentRef<typeof ScrollView>;
 
@@ -12,8 +12,6 @@ interface ChangePageProps {
   scrollRef?: Ref<PageScroll>;
   children: ReactNode;
 }
-
-const CONTENT_WIDTH = 600;
 
 export function ChangePage({ scrollRef, children }: ChangePageProps) {
   const { colors } = useTheme();
@@ -43,7 +41,7 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     alignSelf: 'center',
     width: '100%',
-    maxWidth: CONTENT_WIDTH,
+    maxWidth: contentWidth,
     gap: inset.row,
     paddingVertical: inset.row,
   },

@@ -3,7 +3,7 @@ import { SectionList, StyleSheet, View } from 'react-native';
 import { partsOf, type LocalDate } from '@/domain/localDate';
 import { formatMoney, type Money } from '@/domain/money';
 import { formatDate, t } from '@/i18n';
-import { gap, inset, margin } from '@/theme';
+import { contentWidth, gap, inset, margin } from '@/theme';
 import { AppText } from './AppText';
 import { RecordRow, type RecordRowProps, type RowRecord } from './RecordRow';
 
@@ -24,8 +24,6 @@ interface RecordDaysProps<Row extends RowRecord> {
   detailOf?: (record: Row) => string;
   onOpen: (id: string) => void;
 }
-
-const CONTENT_WIDTH = 600;
 
 export function RecordDays<Row extends RowRecord>({
   days,
@@ -91,7 +89,7 @@ const styles = StyleSheet.create({
   content: {
     flexGrow: 1,
     width: '100%',
-    maxWidth: CONTENT_WIDTH,
+    maxWidth: contentWidth,
     alignSelf: 'center',
     paddingBottom: inset.page,
   },

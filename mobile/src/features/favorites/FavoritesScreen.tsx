@@ -12,11 +12,9 @@ import type { EntryType } from '@/domain/records/recordType';
 import { useData } from '@/hooks/DataProvider';
 import { useFavorites, useSelectFavorite } from '@/hooks/queries/useFavorites';
 import { t } from '@/i18n';
-import { inset, margin, useTheme } from '@/theme';
+import { contentWidth, inset, margin, useTheme } from '@/theme';
 import { FavoritePanels } from './FavoritePanels';
 import { useFavoritePanel } from './useFavoritePanel';
-
-const CONTENT_WIDTH = 600;
 
 const typeOf = (type?: string): EntryType =>
   type === 'income' || type === 'transfer' ? type : 'expense';
@@ -94,7 +92,7 @@ export function FavoritesScreen() {
   );
 }
 
-const width = { width: '100%', maxWidth: CONTENT_WIDTH, alignSelf: 'center' } as const;
+const width = { width: '100%', maxWidth: contentWidth, alignSelf: 'center' } as const;
 
 const styles = StyleSheet.create({
   page: { flex: 1 },

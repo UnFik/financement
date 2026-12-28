@@ -5,11 +5,9 @@ import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { PageHeader } from '@/components/PageHeader';
 import { t } from '@/i18n';
-import { gap, inset, margin, useTheme } from '@/theme';
+import { contentWidth, gap, inset, margin, useTheme } from '@/theme';
 import { isLaterPart, laterParts } from './laterParts';
 import { LaterPicture } from './LaterPicture';
-
-const CONTENT_WIDTH = 600;
 
 export function LaterScreen() {
   const { colors } = useTheme();
@@ -46,7 +44,7 @@ const styles = StyleSheet.create({
   page: { flex: 1 },
   content: {
     width: '100%',
-    maxWidth: CONTENT_WIDTH,
+    maxWidth: contentWidth,
     alignSelf: 'center',
     alignItems: 'center',
     gap: inset.page,

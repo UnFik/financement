@@ -4,7 +4,7 @@ import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PageHeader } from '@/components/PageHeader';
 import { t } from '@/i18n';
-import { gap, inset, margin, useTheme } from '@/theme';
+import { contentWidth, gap, inset, margin, useTheme } from '@/theme';
 
 interface WalletFrameProps {
   title: string;
@@ -14,8 +14,6 @@ interface WalletFrameProps {
 interface WalletPageProps extends WalletFrameProps {
   footer?: ReactNode;
 }
-
-const CONTENT_WIDTH = 600;
 
 export function WalletFrame({ title, children }: WalletFrameProps) {
   const { colors } = useTheme();
@@ -48,7 +46,7 @@ export const walletContent = StyleSheet.create({
   content: {
     flexGrow: 1,
     width: '100%',
-    maxWidth: CONTENT_WIDTH,
+    maxWidth: contentWidth,
     alignSelf: 'center',
     paddingVertical: inset.row,
   },

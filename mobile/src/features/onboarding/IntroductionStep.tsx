@@ -8,7 +8,7 @@ import { IconButton } from '@/components/IconButton';
 import { useData } from '@/hooks/DataProvider';
 import { useSkipIntroduction } from '@/hooks/queries/useIntroduction';
 import { t } from '@/i18n';
-import { gap, inset, margin, touchTarget, useTheme } from '@/theme';
+import { contentWidth, gap, inset, margin, touchTarget, useTheme } from '@/theme';
 
 interface IntroductionStepProps {
   step: 1 | 2 | 3;
@@ -19,7 +19,6 @@ interface IntroductionStepProps {
 }
 
 const STEPS = [1, 2, 3] as const;
-const CONTENT_WIDTH = 480;
 const PICTURE_RADIUS = 36;
 
 export function IntroductionStep({
@@ -137,7 +136,7 @@ const styles = StyleSheet.create({
   content: {
     flexGrow: 1,
     width: '100%',
-    maxWidth: CONTENT_WIDTH,
+    maxWidth: contentWidth,
     alignSelf: 'center',
     gap: inset.row,
     paddingVertical: inset.page,
