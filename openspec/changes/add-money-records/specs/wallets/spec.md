@@ -360,6 +360,12 @@ The app SHALL let a user enter the real balance of a wallet on "Sesuaikan saldo"
 - **THEN** the page shows "Lebih bayar tercatat" Rp 50.000 without a minus sign (owner decision 99)
 - **AND** after an adjustment, "Detail transaksi" shows the same words
 
+#### Scenario: The detail of an adjustment of a card
+- **GIVEN** an adjustment made the debt of "Kartu pribadi" Rp 50.000 higher
+- **WHEN** the user opens the detail of this adjustment
+- **THEN** the detail shows "Rp 50.000" without a sign and "Utang naik" (owner decision 100)
+- **AND** the row on "Transaksi" shows −Rp 50.000
+
 ### Requirement: An adjustment is not income and not an expense
 The app SHALL NOT count an adjustment in "Masuk", in "Keluar" or in the total of a day (PRD 4.4). This rule SHALL apply to all screens.
 

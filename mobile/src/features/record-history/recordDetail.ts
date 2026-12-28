@@ -100,9 +100,10 @@ function adjustmentDetail(
   { amount, wallet: { type }, recordedBalance: before, realBalance }: AdjustmentRecord,
   values: readonly ReceiptValue[],
 ): RecordDetail {
-  const texts = isCreditCard(type) ? creditCardTexts : ordinaryTexts;
+  const isCard = isCreditCard(type);
+  const texts = isCard ? creditCardTexts : ordinaryTexts;
   return {
-    amount: formatMoney(amount, 'always'),
+    amount: formatMoney(amount, isCard ? 'never' : 'always'),
     type: t(amount.amount > 0 ? texts.up : texts.down),
     values: [
       ...values,

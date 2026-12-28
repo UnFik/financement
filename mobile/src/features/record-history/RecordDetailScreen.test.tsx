@@ -158,11 +158,19 @@ describe('the detail of an adjustment', () => {
   it('PRD 4.4: a higher debt of a credit card has the words for a debt', async () => {
     await fixtures.addWallet('Kartu', 200_000, { type: 'credit_card' });
     await adjust('Kartu', 250_000);
-    await open(/^Penyesuaian saldo/);
+    await open(/^Penyesuaian saldo.*−Rp\s50\.000/);
     await screen.findByText('Utang naik');
-    expectTexts('−Rp 50.000');
+    expectTexts('Rp 50.000');
     expect(screen.getByLabelText('Saldo terutang tercatat, Rp\u00a0200.000')).toBeOnTheScreen();
     expect(screen.getByLabelText('Saldo terutang sebenarnya, Rp\u00a0250.000')).toBeOnTheScreen();
+  });
+
+  it('PRD 4.4, decision 100: a lower debt has no sign in the detail', async () => {
+    await fixtures.addWallet('Kartu', 200_000, { type: 'credit_card' });
+    await adjust('Kartu', 170_000);
+    await open(/^Penyesuaian saldo/);
+    await screen.findByText('Utang turun');
+    expectTexts('Rp 30.000');
   });
 
   it('CAT-10, decision 99: an overpaid card has the words for an overpayment', async () => {

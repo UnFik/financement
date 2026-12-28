@@ -156,7 +156,7 @@ The foundation tests the rules for currencies, decimals, the rupiah format and r
 - [x] 8.8 Set the React Compiler on. Test: all tests pass, and the app bundle builds
 - [x] 8.9 Show the delete button for each part of a split, and open the amount after the category of a new part. Test: one of two parts can go away, and "Simpan" is refused with one part (R-4.2)
 
-## 9. Fixes from the QA review and the owner decisions 94 to 99 (Tech Lead Manager)
+## 9. Fixes from the QA review and the owner decisions 94 to 100 (Tech Lead Manager)
 
 - [x] 9.1 Open the list after the archive of a wallet or a category, also when the database is slow. Test: with 5 ms for each database command, each save opens its next page (PRD 2.1, CAT-7)
 - [x] 9.2 Check the limit of an opening balance and a day after the current day only when the user changes the value. Test: a wallet with a very large opening balance gets a new name, a record of "tomorrow" gets a new amount, and a new date after the current day is refused (TGL-1)
@@ -166,3 +166,4 @@ The foundation tests the rules for currencies, decimals, the rupiah format and r
 - [x] 9.6 Show the year of a date of a different year. Test: the headings, the trash, the form, the question about the opening balance and the calculation show 2026 in 2027 (TGL-1)
 - [x] 9.7 Show "Belum ada transaksi bulan ini." when there are older records. Test: a new user still sees the first text (UMUM-3)
 - [x] 9.8 Show "Lebih bayar tercatat" for an overpaid card. Test: "Sesuaikan saldo" and the detail show Rp 50.000 without a minus sign (CAT-10)
+- [x] 9.9 Show the amount of an adjustment of a card without a sign in the detail. Test: a higher and a lower debt show the amount and the words, and the row keeps its sign (PRD 4.4)
