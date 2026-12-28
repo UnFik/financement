@@ -87,6 +87,7 @@ Make sure that:
 - the output does not contain `application-debuggable`
 - the APK contains `assets/index.android.bundle`, `lib/arm64-v8a/libexpo-sqlite.so` and `lib/arm64-v8a/libcrypto.so`
 - `libexpo-sqlite.so` contains the texts `cipher_version` and `sqlcipher_export`
+- `aapt2.exe dump permissions <apk>` shows only `android.permission.INTERNET` and the receiver permission of the app itself. `blockedPermissions` in `mobile/app.json` removes the permissions that the Expo template and the libraries add. When a later stage needs one of them, remove it from that list
 
 These checks show that SQLCipher is in the APK. They do not show that the database on a phone is encrypted.
 
