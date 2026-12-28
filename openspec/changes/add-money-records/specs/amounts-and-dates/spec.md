@@ -67,7 +67,7 @@ The app SHALL store the local date and the time zone of each record (TGL-1). A c
 - **THEN** the date of the record is 1 January 2027
 
 ### Requirement: No date is after the current day
-The app SHALL NOT accept a date after the current day for a record or for the balance date of a wallet (TGL-1). The current day SHALL be the local day of the phone at the time of the save. A plan for a later day is part of "Tagihan" in stage 4.
+The app SHALL NOT accept a date after the current day for a record or for the balance date of a wallet (TGL-1). The current day SHALL be the local day of the phone at the time of the save. When the user changes a record or a wallet and keeps its date, the app SHALL NOT check the date again (owner decision 95). A plan for a later day is part of "Tagihan" in stage 4.
 
 #### Scenario: The current day and the next day
 - **GIVEN** the current day is 21 December 2026
@@ -83,6 +83,8 @@ The app SHALL NOT accept a date after the current day for a record or for the ba
 - **GIVEN** the user saved a record in Jayapura on 1 January 2027, and the phone is now in Jakarta, where it is 31 December 2026
 - **WHEN** the user opens the app
 - **THEN** the record stays on 1 January 2027, and the app removes nothing
+- **AND** the user can change the name and the amount of the record while its date stays the same
+- **AND** when the user changes the date, the latest possible day is 31 December 2026
 
 ### Requirement: The same data gives the same numbers on each phone
 The app SHALL give the same balances, totals and shares on Android and on iPhone when the data is the same (UMUM-4).

@@ -6,6 +6,14 @@ Lets a user find, check and correct each record. All balances and totals follow 
 
 ## ADDED Requirements
 
+### Requirement: A date of a different year shows its year
+Each date of a record, of a deletion and of an opening balance SHALL show the year when it is not the current year (owner decision 97). A date of the current year SHALL NOT need the year.
+
+#### Scenario: Records of two years
+- **GIVEN** the current day is 2 January 2027, and the records are from 1 January 2027 and from 31 December 2026
+- **WHEN** the user selects "Semua bulan" on "Transaksi"
+- **THEN** the headings are "Jum, 1 Jan" and "Kam, 31 Des 2026"
+
 ### Requirement: "Transaksi" shows the records by day
 The page "Transaksi" SHALL show the records in groups by day (PRD 2.1). The newest day SHALL come first, and the newest record of a day SHALL come first. Each row SHALL show the name, the wallet and the amount. An expense SHALL have a minus sign and an income a plus sign. A transfer SHALL have no sign and SHALL show its two wallets (CAT-3). A split expense SHALL show the number of its categories. An adjustment SHALL have the name "Penyesuaian saldo" and the sign of its effect on the balance.
 
@@ -96,13 +104,19 @@ The button "Hapus filter" SHALL clear the search, the wallet and the category, a
 - **THEN** the page shows all records of December 2026, and the search field is empty
 
 ### Requirement: An empty list explains one next step
-The page SHALL explain an empty list and give one next step (UMUM-3). The text for the current month without records SHALL be different from the text for a search or a filter without a result.
+The page SHALL explain an empty list and give one next step (UMUM-3). The text for the current month without records SHALL be different from the text for a search or a filter without a result. When the app has records in a different month, the page SHALL say that only this month is empty (owner decision 98).
 
-#### Scenario: The current month has no records
-- **GIVEN** the current month has no records, and the search, the wallet and the category are not set
+#### Scenario: The app has no records
+- **GIVEN** the app has no records, and the search, the wallet and the category are not set
 - **WHEN** the user opens "Transaksi"
 - **THEN** the page shows "Belum ada transaksi", "Catat pemasukan atau pengeluaran pertamamu." and the button "Catat transaksi"
 - **AND** the button opens the entry form, and the user can still select a different month
+
+#### Scenario: A new month has no records
+- **GIVEN** December 2026 has records, and the current day is 1 January 2027
+- **WHEN** the user opens "Transaksi"
+- **THEN** the page shows "Belum ada transaksi bulan ini." and the button "Catat transaksi"
+- **AND** the page does not show "Catat pemasukan atau pengeluaran pertamamu."
 
 #### Scenario: The search has no result
 - **GIVEN** December has no record "Parkir" from "Dompet digital"
@@ -186,12 +200,12 @@ A tap on a row SHALL open "Detail transaksi" with the amount, the name, the type
 - **AND** the app tells the user about the wallet
 
 ### Requirement: A change has the same checks as a new record
-"Ubah transaksi" SHALL refuse an amount that is empty, zero or not a number, an empty name, a name of more than 50 characters and an empty category (CAT-2, CAT-11, CAT-13). The app SHALL show the message next to the field and SHALL keep the other fields. The rules for a day after the current day and for a date before the balance date SHALL be the same as for a new record (TGL-1, PRD 4.4).
+"Ubah transaksi" SHALL refuse an amount that is empty, zero or not a number, an empty name, a name of more than 50 characters and an empty category (CAT-2, CAT-11, CAT-13). The app SHALL show the message next to the field and SHALL keep the other fields. The rules for a day after the current day and for a date before the balance date SHALL be the same as for a new record (TGL-1, PRD 4.4). The app SHALL check for a day after the current day only when the user changes the date (owner decision 95).
 
 #### Scenario: The amount is not a number
 - **GIVEN** the user opened "Ubah transaksi" for "Kopi" of Rp 18.000
-- **WHEN** the user pastes "abc" in "Nominal" and taps "Simpan perubahan"
-- **THEN** the app shows "Isi nominal di atas nol" next to "Nominal", and the record stays Rp 18.000
+- **WHEN** a test sends "abc" as the amount, because the keypad has only digits
+- **THEN** the app refuses the amount, and the record stays Rp 18.000
 
 #### Scenario: The name is empty
 - **GIVEN** the user opened "Ubah transaksi" for "Kopi" and changed the amount to Rp 20.000
@@ -205,7 +219,7 @@ A tap on a row SHALL open "Detail transaksi" with the amount, the name, the type
 
 #### Scenario: Leave without a save
 - **GIVEN** the user changed the amount to Rp 20.000 on "Ubah transaksi"
-- **WHEN** the user goes back without a save
+- **WHEN** the user goes back without a save and taps "Buang" in the question "Buang isian ini?"
 - **THEN** "Detail transaksi" shows −Rp 18.000, and all balances stay the same
 
 ### Requirement: The app keeps the history of each change

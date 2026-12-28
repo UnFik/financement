@@ -129,7 +129,7 @@ The app SHALL show the balance of a credit card as "Terutang" with an amount wit
 #### Scenario: The user pays more than the owed amount
 - **GIVEN** "Kartu pribadi" has an owed amount of Rp 500.000
 - **WHEN** the user saves a transfer of Rp 550.000 from "Rekening Utama" to "Kartu pribadi"
-- **THEN** the app saves the transfer, and the card shows that Rp 50.000 is too much (text in work)
+- **THEN** the app saves the transfer, and the card shows "Lebih bayar Rp 50.000"
 - **AND** "Saldo pribadi" is Rp 550.000 less
 
 ### Requirement: The list shows each wallet
@@ -184,9 +184,10 @@ The page of a wallet SHALL show its balance, its share of "Saldo pribadi" and it
 - **WHEN** the user opens a wallet that has no records
 - **THEN** "Masuk" and "Keluar" are Rp 0
 - **AND** the page shows "Belum ada catatan" and "Catatan dompet ini muncul di sini."
+- **AND** "Catat transaksi" opens the entry form with this wallet (owner decision 96)
 
 ### Requirement: A user can change a wallet
-The app SHALL let a user change the opening balance, the balance date, the name and the type of a wallet on "Ubah dompet" (CAT-5, PRD 4.4). The records SHALL stay the same. All screens SHALL show the new values immediately. The field for the balance date is not in the design (screen in work).
+The app SHALL let a user change the opening balance, the balance date, the name and the type of a wallet on "Ubah dompet" (CAT-5, PRD 4.4). The records SHALL stay the same. All screens SHALL show the new values immediately. The app SHALL check the limit of the opening balance only when the user changes it, and SHALL show the error below the opening balance. The field for the balance date is not in the design (screen in work).
 
 #### Scenario: Change the opening balance
 - **GIVEN** a wallet with an opening balance of Rp 1.500.000 and a balance of Rp 1.450.000
@@ -197,6 +198,11 @@ The app SHALL let a user change the opening balance, the balance date, the name 
 - **GIVEN** the wallet "Tunai" has a record "Kopi"
 - **WHEN** the user changes the name to "Uang harian" and taps "Simpan"
 - **THEN** the record "Kopi" shows the wallet "Uang harian"
+
+#### Scenario: Change the name of a wallet with a very large opening balance
+- **GIVEN** a move of the opening balance made an opening balance of Rp 1.000.000.000.999, which is more than the user can enter
+- **WHEN** the user changes only the name and taps "Simpan"
+- **THEN** the app saves the new name, and the opening balance stays the same
 
 #### Scenario: Change the balance date
 - **GIVEN** the current day is 21 December 2026, and a wallet without records has an opening balance of Rp 100.000 on 21 December 2026
@@ -347,6 +353,12 @@ The app SHALL let a user enter the real balance of a wallet on "Sesuaikan saldo"
 - **GIVEN** the recorded balance of "Tunai" is Rp 1.450.000
 - **WHEN** the user enters Rp 1.450.000 and taps "Simpan penyesuaian"
 - **THEN** the app makes no record, and the balance stays the same
+
+#### Scenario: The card is overpaid
+- **GIVEN** the user paid Rp 50.000 more than the owed amount of "Kartu pribadi"
+- **WHEN** the user opens "Sesuaikan saldo"
+- **THEN** the page shows "Lebih bayar tercatat" Rp 50.000 without a minus sign (owner decision 99)
+- **AND** after an adjustment, "Detail transaksi" shows the same words
 
 ### Requirement: An adjustment is not income and not an expense
 The app SHALL NOT count an adjustment in "Masuk", in "Keluar" or in the total of a day (PRD 4.4). This rule SHALL apply to all screens.

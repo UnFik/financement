@@ -76,6 +76,13 @@ In stage 1, "Pengaturan" SHALL show the state of a row only when the app has thi
 - **THEN** "Kategori" shows "13 aktif", and "Awal bulan" shows "Tahap berikutnya"
 - **AND** the page does not show an email address, "Sinkronisasi aktif", "2 menunggu konfirmasi", "Tanggal 25" or "Diizinkan"
 
+### Requirement: Two fast taps open one page
+The app SHALL open a page one time when the user taps its entrance two times quickly (UMUM-7).
+
+#### Scenario: Tap the add button two times
+- **WHEN** the user taps the add button on Beranda two times quickly and then taps the close button one time
+- **THEN** the app shows Beranda
+
 ### Requirement: The back button returns to the page before
 The back button of a page and the back button of the phone SHALL return to the page that opened the current page (UMUM-7).
 

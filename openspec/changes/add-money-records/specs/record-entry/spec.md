@@ -29,10 +29,33 @@ The app SHALL open the entry form from the add button of the bottom menu. The fo
 - **WHEN** the user opens the form
 - **THEN** the wallet is "Rekening Utama"
 
-#### Scenario: Leave the form
+### Requirement: The page of a wallet gives its wallet to the form
+When the user opens the form from the page of a wallet, the app SHALL select that wallet for each record type (owner decision 96).
+
+#### Scenario: Open the form from a wallet
+- **GIVEN** the last expense is from "Rekening Utama", and "Dompet digital" has no records
+- **WHEN** the user opens "Dompet digital" and taps "Catat transaksi"
+- **THEN** the wallet is "Dompet digital" for "Pengeluaran", for "Pemasukan" and for "Dari" of "Transfer"
+- **AND** "Ke" of "Transfer" is a different wallet
+
+### Requirement: The app asks before it loses an input
+The app SHALL ask "Buang isian ini?" before it closes an entry form that has an input, or "Ubah transaksi" with a change (owner decision 94, AKSES-6). The question SHALL come for the close button, the back button of the page and the back button of the phone. A form without an input or a change SHALL close immediately. A different record type alone is not an input. The question SHALL NOT come when the user opens a different page from the form or saves the record.
+
+#### Scenario: Close a form with an input
 - **GIVEN** the form has the amount Rp 18.000 and the name "Kopi"
 - **WHEN** the user taps the close button or the back button of the phone
-- **THEN** the app makes no record, and all balances stay the same
+- **THEN** the app asks "Buang isian ini?" with "Catatan ini belum disimpan.", "Buang" and "Lanjut mengisi"
+- **AND** after a tap on "Lanjut mengisi" the form still has Rp 18.000 and "Kopi"
+
+#### Scenario: Discard the input
+- **GIVEN** the app asks "Buang isian ini?"
+- **WHEN** the user taps "Buang"
+- **THEN** the form closes, the app makes no record, and all balances stay the same
+
+#### Scenario: Close an empty form
+- **GIVEN** the user opened the form and only looked at "Pemasukan"
+- **WHEN** the user taps the close button
+- **THEN** the form closes without a question
 
 ### Requirement: Recording needs no other part of the app
 The app SHALL let a user save a record without a budget, a bill, an investment or an account (UMUM-2).

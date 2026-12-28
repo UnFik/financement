@@ -155,3 +155,14 @@ The foundation tests the rules for currencies, decimals, the rupiah format and r
 - [x] 8.7 Keep the start image until the app knows the state of the introduction, and open the correct first page. Test: a new phone opens step 1, a completed introduction opens Beranda, and the introduction does not open again (UMUM-2)
 - [x] 8.8 Set the React Compiler on. Test: all tests pass, and the app bundle builds
 - [x] 8.9 Show the delete button for each part of a split, and open the amount after the category of a new part. Test: one of two parts can go away, and "Simpan" is refused with one part (R-4.2)
+
+## 9. Fixes from the QA review and the owner decisions 94 to 99 (Tech Lead Manager)
+
+- [ ] 9.1 Open the list after the archive of a wallet or a category, also when the database is slow. Test: with 5 ms for each database command, each save opens its next page (PRD 2.1, CAT-7)
+- [ ] 9.2 Check the limit of an opening balance and a day after the current day only when the user changes the value. Test: a wallet with a very large opening balance gets a new name, a record of "tomorrow" gets a new amount, and a new date after the current day is refused (TGL-1)
+- [ ] 9.3 Open a page one time after two fast taps, and refuse `router.push` in the lint. Test: two taps on an entrance and one tap on the back button give the page before (UMUM-7)
+- [ ] 9.4 Ask "Buang isian ini?" before a form with an input closes. Test: the close button and the back button of the phone ask, "Lanjut mengisi" keeps the input, "Buang" makes no record, an empty form and a save do not ask (AKSES-6)
+- [ ] 9.5 Select the wallet of the page in the entry form. Test: the three record types use this wallet, and a transfer has a different destination (PRD 2.1)
+- [ ] 9.6 Show the year of a date of a different year. Test: the headings, the trash, the form, the question about the opening balance and the calculation show 2026 in 2027 (TGL-1)
+- [ ] 9.7 Show "Belum ada transaksi bulan ini." when there are older records. Test: a new user still sees the first text (UMUM-3)
+- [ ] 9.8 Show "Lebih bayar tercatat" for an overpaid card. Test: "Sesuaikan saldo" and the detail show Rp 50.000 without a minus sign (CAT-10)

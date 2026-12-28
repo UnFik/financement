@@ -25,7 +25,7 @@ The form "Transfer" SHALL show "Dari" and "Ke" for the two wallets, and "Biaya t
 #### Scenario: Nothing is filled in
 - **GIVEN** the form "Transfer" is new
 - **WHEN** the user taps "Simpan"
-- **THEN** the form shows "Isi nominal di atas nol" and "Isi nama dulu, misalnya Kopi" at the same time
+- **THEN** the form shows "Isi nominal di atas nol" and "Isi nama dulu, misalnya Tarik tunai" at the same time
 - **AND** the app makes no transfer, and the two wallets stay in the form
 
 ### Requirement: The fee is a separate expense
