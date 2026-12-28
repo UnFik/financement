@@ -65,6 +65,7 @@ export function ChangeFields({
           icon="wallet"
           value={nameOfWallet(form.walletIds[type])}
           placeholder={t('recordEntry.walletTitle')}
+          error={errors.wallet}
           onPress={() => onOpen('wallet')}
         />
       </LinkedField>
@@ -84,6 +85,7 @@ export function ChangeFields({
               icon="wallet"
               value={nameOfWallet(form.destinationWalletId)}
               placeholder={t('recordEntry.walletTitle')}
+              error={errors.destinationWallet}
               onPress={() => onOpen('destination')}
             />
           </LinkedField>
@@ -110,7 +112,7 @@ export function ChangeFields({
                 : categories.find(({ id }) => id === form.categoryId)?.name
             }
             placeholder={t('recordEntry.categoryExpenseTitle')}
-            error={errors.parts}
+            error={errors.category ?? errors.parts}
             onPress={() => onOpen('category')}
           />
         </LinkedField>
