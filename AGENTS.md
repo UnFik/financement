@@ -15,7 +15,8 @@ These rules apply to each person and each agent that changes this repository.
 2. Get the review of the Tech Lead Manager before you write code.
 3. Build only the behaviour that the specs give.
 4. Set a task to done in `tasks.md` only after its test passes.
-5. Archive a change only after the owner accepts the stage.
+5. Continue with the next stage when QA accepts a stage. The owner examines the work one time, when the MVP is complete (decisions 123 and 124).
+6. Archive a change only after the owner accepts the MVP.
 
 ## Code
 
@@ -51,4 +52,5 @@ Run `npm run check` in `mobile` before each commit. It runs the type check, the 
 - The author and the committer are always the git account of the owner.
 - Do not add `Co-authored-by` or a different sign that an agent or an AI made the commit.
 - Make one small commit for each task. Use `git add` only for your own paths.
-- Do not push. Do not change branches, the history or the files of a different person without permission.
+- Only the Tech Lead Manager pushes, after a stage passes its checks (decision 128). The repository is public. Examine the commits for secrets and personal data before each push. Do not force a push.
+- Do not change branches, the history or the files of a different person without permission.
