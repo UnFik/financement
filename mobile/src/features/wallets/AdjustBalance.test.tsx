@@ -103,6 +103,14 @@ describe('Sesuaikan saldo', () => {
     expect(await adjustments()).toHaveLength(1);
   });
 
+  it('decision 89: the keypad has no key for an amount below Rp 0', async () => {
+    await fixtures.addWallet('Tunai', 5_000);
+    await open('Tunai');
+    await press('Saldo sebenarnya, Rp\u00a05.000');
+    await screen.findByRole('button', { name: '000' });
+    expect(screen.queryByRole('button', { name: /^[-−+±,]$|minus/i })).toBeNull();
+  });
+
   it('CAT-10: a card uses the owed amount', async () => {
     await fixtures.addWallet('Kartu', 500_000, { type: 'credit_card' });
     await open('Kartu');

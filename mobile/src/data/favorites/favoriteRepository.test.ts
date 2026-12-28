@@ -1,6 +1,6 @@
 import { listHistory } from '@/data/records/history';
 import { createRecordFixtures } from '@/data/records/recordFixtures';
-import { getRecord, saveRecord } from '@/data/records/recordRepository';
+import { changeRecord, getRecord, saveRecord } from '@/data/records/recordRepository';
 import type { EntryType } from '@/data/types';
 import { createTestData, type TestData } from '@/test/createTestData';
 import {
@@ -88,6 +88,16 @@ describe('favoriteRepository', () => {
       { valueBefore: { name: 'Kopi' }, valueAfter: { name: 'Kopi pagi' } },
       { valueAfter: null },
     ]);
+  });
+
+  it('R-3.1: a new name of a record does not change the favorite', async () => {
+    const fixtures = await createRecordFixtures(data);
+    await fixtures.addWallet('cash', 100_000);
+    await add('Kopi');
+    await saveRecord(data, fixtures.expense());
+    await changeRecord(data, fixtures.expense({ name: 'Kopi susu' }));
+    expect(await getRecord(data, 'coffee')).toMatchObject({ name: 'Kopi susu' });
+    expect(await namesOf()).toEqual(['Kopi']);
   });
 
   it('CAT-8: two saves with one id make one favorite, and an unknown favorite is refused', async () => {

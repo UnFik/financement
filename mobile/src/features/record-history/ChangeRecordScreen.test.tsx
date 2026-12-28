@@ -164,10 +164,16 @@ describe('the change of an expense or an income', () => {
     expect(await button(/^Kopi/)).toBeOnTheScreen();
   });
 
-  it('decision 71: the page has no control for the type', async () => {
-    await openChange(/^Kopi/, coffee());
-    expect(screen.queryByRole('button', { name: /Pengeluaran|Ganti jenis/ })).toBeNull();
-    expect(screen.queryByRole('radio', { name: /Pemasukan/ })).toBeNull();
+  it.each([
+    ['an expense', /^Kopi/, coffee],
+    ['an income', /^Gaji/, () => fixtures.income({ walletId: 'Tunai' })],
+    ['a transfer', /^Tarik tunai/, () => fixtures.transfer({ destinationWalletId: 'Tunai' })],
+  ])('decision 71: the page of %s has no control for the type', async (_name, row, entry) => {
+    await fixtures.addWallet('bank', 1_000_000);
+    await openChange(row, entry());
+    const types = /^(Pengeluaran|Pemasukan|Transfer)$|Ganti jenis/;
+    expect(screen.queryByRole('button', { name: types })).toBeNull();
+    expect(screen.queryByRole('radio', { name: types })).toBeNull();
   });
 
   it('CAT-2: refuses an amount of zero and keeps the record', async () => {

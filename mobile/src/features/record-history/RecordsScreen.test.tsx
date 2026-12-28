@@ -249,6 +249,17 @@ describe('the filters of "Transaksi"', () => {
     expect(screen.queryByText('1 transaksi')).toBeNull();
   });
 
+  it('PRD 2.1: a filter stays after a return from the detail', async () => {
+    await save(expense('Buku', 40_000, { date: november }), expense('Kopi', 18_000));
+    await show();
+    await choose('Bulan', /^November 2026/);
+    await press(/^Buku/);
+    expect(screen).toHavePathname('/records/Buku');
+    await testRouter.back('/records');
+    expect(await chip('Bulan, November')).toBeSelected();
+    expect(rows()).toEqual(['Buku, Tunai, −Rp 40.000']);
+  });
+
   it('PRD 2.1: offers three months or more', async () => {
     await save(expense('Kopi', 18_000));
     await show();

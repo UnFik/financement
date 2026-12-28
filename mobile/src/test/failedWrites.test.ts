@@ -211,6 +211,17 @@ describe('PRIV-1: an error has no name and no amount', () => {
   const refused: Record<string, Write> = {
     'an equal wallet name': () =>
       createWallet(data, { ...savings, name: 'cash', shownOpeningBalance: rupiah(secretAmount) }),
+    'a second wallet with a secret name': async () => {
+      await createWallet(data, { ...savings, name: secretName });
+      await createWallet(data, { ...savings, id: 'second', name: secretName });
+    },
+    'a record of a wallet with a secret name': async () => {
+      await createWallet(data, { ...savings, name: secretName });
+      await saveRecord(
+        data,
+        fixtures.expense({ walletId: savings.id, date: parseLocalDate('2026-11-30') }),
+      );
+    },
     'the date of a record': () =>
       saveRecord(
         data,
