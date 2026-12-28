@@ -1,15 +1,17 @@
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import type { CategoryOption } from '@/components/CategoryPanel';
 import type { ErrorTexts } from '@/components/entryErrors';
 import type { EntryPanel } from '@/components/EntryPanels';
+import { IconButton } from '@/components/IconButton';
 import { SelectField } from '@/components/SelectField';
 import { TextField } from '@/components/TextField';
 import type { WalletOption } from '@/components/WalletPicker';
 import { partsOf } from '@/domain/localDate';
 import type { EntryForm, EntryFormAction } from '@/domain/records/entryForm';
 import { formatDate, t } from '@/i18n';
+import { margin, touchTarget } from '@/theme';
 import { ChangeFee } from './ChangeFee';
-import { LinkedField } from './LinkedField';
+import { LinkedField, TILE_CENTER } from './LinkedField';
 
 interface ChangeFieldsProps {
   form: EntryForm;
@@ -68,6 +70,14 @@ export function ChangeFields({
       </LinkedField>
       {isTransfer ? (
         <>
+          <View style={styles.swap}>
+            <IconButton
+              icon="swap"
+              label={t('recordEntry.swapWallets')}
+              color="muted"
+              onPress={() => onChange({ change: 'swap' })}
+            />
+          </View>
           <LinkedField>
             <SelectField
               label={t('recordEntry.destination')}
@@ -108,3 +118,7 @@ export function ChangeFields({
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  swap: { alignSelf: 'flex-start', marginLeft: margin.row + TILE_CENTER - touchTarget / 2 },
+});

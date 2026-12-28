@@ -133,6 +133,19 @@ describe('transfer between two wallets', () => {
     expect(screen.getByText('Sudah dipakai di Ke')).toBeOnTheScreen();
   });
 
+  it('decision 90: "Tukar Dari dan Ke" changes the direction and keeps the other input', async () => {
+    await enterWithdrawal();
+    await enterFee();
+    await press('Tukar Dari dan Ke');
+    expect(button('Dari, Tunai')).toBeOnTheScreen();
+    expect(button('Ke, Rekening Utama')).toBeOnTheScreen();
+    expect(nameInput()).toHaveDisplayValue('Tarik tunai');
+    await press('Simpan');
+    await screen.findByText('Tersimpan');
+    expect(await fixtures.balanceOf('Tunai')).toEqual(rupiah(147_500));
+    expect(await fixtures.balanceOf('Rekening Utama')).toEqual(rupiah(1_050_000));
+  });
+
   it('CAT-2: shows the errors together and keeps the two wallets', async () => {
     await openTransfer();
     await press('Simpan');
@@ -180,6 +193,7 @@ describe('transfer with one wallet', () => {
     await press('Batal');
     expect(screen.queryByText('Transfer perlu dua dompet')).toBeNull();
     expect(button('Ke, Pilih dompet')).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Tukar Dari dan Ke' })).toBeNull();
     await press('Simpan');
     expect(await screen.findByLabelText('Ke, Pilih dompet, Wajib dipilih')).toBeOnTheScreen();
     expect(await hasRecords(context)).toBe(false);

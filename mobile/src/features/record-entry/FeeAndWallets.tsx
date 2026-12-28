@@ -1,5 +1,5 @@
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
-import { Icon } from '@/components/Icon';
+import { IconButton } from '@/components/IconButton';
 import { TransferFee } from '@/components/TransferFee';
 import type { WalletOption } from '@/components/WalletPicker';
 import type { Money } from '@/domain/money';
@@ -20,6 +20,7 @@ interface FeeAndWalletsProps {
   onChangeFee: (fee: Money | null) => void;
   onOpenSources: () => void;
   onOpenDestinations: () => void;
+  onSwap: () => void;
 }
 
 const LARGE_TEXT = 1.3;
@@ -36,6 +37,7 @@ export function FeeAndWallets({
   onChangeFee,
   onOpenSources,
   onOpenDestinations,
+  onSwap,
 }: FeeAndWalletsProps) {
   const { fontScale } = useWindowDimensions();
   const isStacked = fontScale >= LARGE_TEXT;
@@ -64,7 +66,14 @@ export function FeeAndWallets({
             onPress={onOpenSources}
           />
         </View>
-        {!isStacked && <Icon name="forward" size={20} color="muted" />}
+        {source && destination && (
+          <IconButton
+            icon={isStacked ? 'swap' : 'swapSides'}
+            label={t('recordEntry.swapWallets')}
+            color="muted"
+            onPress={onSwap}
+          />
+        )}
         <View style={!isStacked && styles.side}>
           <EntryChoice
             label={t('recordEntry.destination')}
@@ -81,6 +90,6 @@ export function FeeAndWallets({
 
 const styles = StyleSheet.create({
   inset: { paddingHorizontal: gap.inline },
-  row: { flexDirection: 'row', alignItems: 'center', gap: gap.stack },
+  row: { flexDirection: 'row', alignItems: 'center' },
   side: { flexGrow: 1, flexBasis: 0 },
 });

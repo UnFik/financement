@@ -26,6 +26,7 @@ export type EntryFormAction =
   | { readonly change: 'date'; readonly date: LocalDate }
   | { readonly change: 'wallet'; readonly walletId: string }
   | { readonly change: 'destination'; readonly walletId: string }
+  | { readonly change: 'swap' }
   | { readonly change: 'fee'; readonly fee: Money | null }
   | { readonly change: 'category'; readonly categoryId: string }
   | { readonly change: 'parts'; readonly parts: readonly EntryPart[] };
@@ -64,6 +65,12 @@ export function changeEntryForm(form: EntryForm, action: EntryFormAction): Entry
       return { ...form, walletIds: { ...form.walletIds, [form.type]: action.walletId } };
     case 'destination':
       return { ...form, destinationWalletId: action.walletId };
+    case 'swap':
+      return {
+        ...form,
+        walletIds: { ...form.walletIds, transfer: form.destinationWalletId },
+        destinationWalletId: form.walletIds.transfer,
+      };
     case 'fee':
       return { ...form, fee: action.fee };
     case 'category':

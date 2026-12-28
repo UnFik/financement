@@ -78,6 +78,7 @@ export const recordEntry = {
   splitTitle: 'Bagi kategori',
   splitTooFew: 'Pilih minimal dua kategori',
   splitUsed: 'Sudah dipakai di bagian lain',
+  swapWallets: 'Tukar Dari dan Ke',
   typeChange: 'Ganti jenis catatan',
   typeExpense: 'Pengeluaran',
   typeIncome: 'Pemasukan',

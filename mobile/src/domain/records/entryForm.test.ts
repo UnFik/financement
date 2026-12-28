@@ -100,6 +100,21 @@ describe('entryForm', () => {
   });
 });
 
+it('decision 90: changes the direction of a transfer and keeps the other input', () => {
+  const transfer = change(
+    ...filled,
+    { change: 'type', type: 'transfer' },
+    { change: 'fee', fee: rupiah(2_500) },
+  );
+  const swapped = changeEntryForm(transfer, { change: 'swap' });
+  expect(swapped).toEqual({
+    ...transfer,
+    walletIds: { expense: 'cash', income: 'bank', transfer: 'cash' },
+    destinationWalletId: 'bank',
+  });
+  expect(changeEntryForm(swapped, { change: 'swap' })).toEqual(transfer);
+});
+
 describe('input for the save', () => {
   it('sends the parts of a split and not a category', () => {
     const form = change({ change: 'category', categoryId: 'food' }, { change: 'parts', parts });

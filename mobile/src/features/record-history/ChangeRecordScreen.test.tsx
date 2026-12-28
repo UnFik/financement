@@ -378,6 +378,16 @@ describe('the change of a transfer', () => {
     await expectBalances(1_000_000, 50_000, 50_000);
   });
 
+  it('decision 90: "Tukar Dari dan Ke" changes the direction and moves the fee', async () => {
+    await openChange(/^Tarik tunai/, cashWithdrawal({ fee: fee() }));
+    await press('Tukar Dari dan Ke');
+    expect(await button('Dari, Tunai')).toBeOnTheScreen();
+    expect(await button('Ke, Rekening Utama')).toBeOnTheScreen();
+    await saveChange();
+    await expectDetail('Rp 50.000', 'transfer');
+    await expectBalances(1_050_000, 47_500, 0);
+  });
+
   it('PRD 4.3: a new fee changes the source and the money out', async () => {
     await openChange(/^Tarik tunai/, cashWithdrawal({ fee: fee() }));
     await expectBalances(947_500, 150_000, 0);

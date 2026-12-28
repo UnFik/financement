@@ -169,6 +169,7 @@ export function EntryPage({
               onChangeFee={(fee) => change({ change: 'fee', fee })}
               onOpenSources={() => open('wallet')}
               onOpenDestinations={() => open('destination')}
+              onSwap={() => change({ change: 'swap' })}
             />
           ) : (
             <CategoryAndWallet

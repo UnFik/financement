@@ -7,7 +7,7 @@ interface LinkedFieldProps {
   children: ReactNode;
 }
 
-const TILE_CENTER = 20;
+export const TILE_CENTER = 20;
 
 export function LinkedField({ isLast = false, children }: LinkedFieldProps) {
   const { colors } = useTheme();

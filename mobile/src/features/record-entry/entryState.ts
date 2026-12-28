@@ -48,6 +48,7 @@ function problemsAfter(
       return { ...remaining, category: undefined, parts: undefined };
     case 'wallet':
     case 'destination':
+    case 'swap':
       return { ...remaining, wallet: undefined, destinationWallet: undefined };
     case 'date':
     case 'fee':

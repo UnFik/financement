@@ -92,6 +92,19 @@ The app SHALL NOT let a user select the same wallet as "Dari" and "Ke" (PRD 4.3)
 - **THEN** "Ke" shows "Pilih dompet", and the app shows "Transfer perlu dua dompet", "Tambah satu dompet dulu.", "Tambah dompet" and "Batal"
 - **AND** "Simpan" makes no transfer
 
+### Requirement: A user can change the direction of a transfer
+The app SHALL show the button "Tukar Dari dan Ke" between "Dari" and "Ke" when the two sides have a wallet, on the form of a new transfer and on "Ubah transaksi" (owner decision 90). A tap SHALL exchange the two wallets and SHALL keep the amount, the name, the date and the fee. The app SHALL take the fee from the new "Dari".
+
+#### Scenario: The first cash withdrawal with two wallets
+- **GIVEN** the only wallets are "Tunai" with Rp 200.000 and "Rekening Utama" with Rp 1.000.000, and the form has "Dari" "Tunai", "Ke" "Rekening Utama", Rp 50.000 and a fee of Rp 2.500
+- **WHEN** the user taps "Tukar Dari dan Ke" and saves
+- **THEN** "Rekening Utama" has Rp 947.500 and "Tunai" has Rp 250.000
+
+#### Scenario: The user has one wallet
+- **GIVEN** "Tunai" is the only wallet
+- **WHEN** the user opens the form "Transfer"
+- **THEN** the button "Tukar Dari dan Ke" does not show
+
 ### Requirement: A transfer from before the opening balance moves each affected wallet
 When the date of a transfer is before the balance date of one or two of its wallets, the app SHALL ask the same question as for an expense, and SHALL save nothing before the answer (PRD 4.4). The app SHALL move the opening balance of only the wallets that have a later balance date. The design has no text for two wallets (text in work).
 
