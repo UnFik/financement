@@ -9,7 +9,7 @@ import type { WalletOption } from '@/components/WalletPicker';
 import { partsOf } from '@/domain/localDate';
 import type { EntryForm, EntryFormAction } from '@/domain/records/entryForm';
 import { formatDate, t } from '@/i18n';
-import { margin, touchTarget } from '@/theme';
+import { gap, margin, touchTarget, useTheme } from '@/theme';
 import { ChangeFee } from './ChangeFee';
 import { LinkedField, TILE_CENTER } from './LinkedField';
 
@@ -32,6 +32,7 @@ export function ChangeFields({
   onChange,
   onOpen,
 }: ChangeFieldsProps) {
+  const { colors } = useTheme();
   const { type, parts } = form;
   const isTransfer = type === 'transfer';
   const nameOfWallet = (id: string | null) => wallets.find((wallet) => wallet.id === id)?.name;
@@ -71,7 +72,7 @@ export function ChangeFields({
       </LinkedField>
       {isTransfer ? (
         <>
-          <View style={styles.swap}>
+          <View style={[styles.swap, { backgroundColor: colors.canvas }]}>
             <IconButton
               icon="swap"
               label={t('recordEntry.swapWallets')}
@@ -121,6 +122,14 @@ export function ChangeFields({
   );
 }
 
+const SWAP_BELOW = gap.inline - 2;
+
 const styles = StyleSheet.create({
-  swap: { alignSelf: 'flex-start', marginLeft: margin.row + TILE_CENTER - touchTarget / 2 },
+  swap: {
+    alignSelf: 'flex-start',
+    marginLeft: margin.row + TILE_CENTER - touchTarget / 2,
+    marginTop: SWAP_BELOW - touchTarget,
+    marginBottom: -SWAP_BELOW,
+    zIndex: 1,
+  },
 });
