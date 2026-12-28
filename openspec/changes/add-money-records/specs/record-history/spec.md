@@ -123,6 +123,12 @@ A tap on a row SHALL open "Detail transaksi" with the amount, the name, the type
 - **THEN** the page shows Rp 50.000 without a sign, "Transfer", the two wallets, the date and the fee of Rp 2.500
 - **AND** the page shows "Total berkurang Rp 52.500 dari Rekening Utama. Hanya biayanya yang dihitung sebagai pengeluaran."
 
+#### Scenario: Detail of a transfer without a fee
+- **GIVEN** the user saved a transfer without a fee
+- **WHEN** the user opens its detail
+- **THEN** the page shows no row "Biaya transfer"
+- **AND** the page shows "Tidak dihitung sebagai pemasukan atau pengeluaran."
+
 #### Scenario: Tap the fee
 - **WHEN** the user taps the row "Biaya transfer" of the transfer "Tarik tunai"
 - **THEN** the detail of "Tarik tunai" opens (CAT-4)

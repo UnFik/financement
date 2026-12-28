@@ -91,10 +91,7 @@ function transferDetail(
       date,
       { label: t('recordEntry.source'), value: wallet.name },
       { label: t('recordEntry.destination'), value: destinationWallet.name },
-      {
-        label: t('recordEntry.feeTitle'),
-        value: fee ? formatMoney(fee) : t('recordEntry.feeNone'),
-      },
+      ...(fee ? [{ label: t('recordEntry.feeTitle'), value: formatMoney(fee) }] : []),
     ],
     note: total ? t('recordHistory.feeNote', { total }) : t('recordHistory.notCounted'),
   };

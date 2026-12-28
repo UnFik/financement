@@ -113,10 +113,12 @@ describe('the detail of a transfer', () => {
     expect(screen).toHavePathname('/records/transfer');
   });
 
-  it('CAT-4: says that there is no fee', async () => {
+  it('CAT-4: shows no row for the fee when there is no fee', async () => {
     await open(/^Tarik tunai/, { ...withFee(), fee: null });
-    expect(await screen.findByLabelText('Biaya transfer, Tidak ada')).toBeOnTheScreen();
-    expectTexts('Tidak dihitung sebagai pemasukan atau pengeluaran.');
+    expect(
+      await screen.findByText('Tidak dihitung sebagai pemasukan atau pengeluaran.'),
+    ).toBeOnTheScreen();
+    expect(screen.queryByText('Biaya transfer')).toBeNull();
   });
 });
 
