@@ -163,6 +163,7 @@ Owner menyetujui saran di `RISET-PRAKTIK-BACKEND.md`, `RISET-PRAKTIK-MOBILE-DATA
 | 98 | Bulan baru yang masih kosong | Bila sudah pernah ada catatan, Transaksi menulis "Belum ada transaksi bulan ini." Pengguna baru tetap melihat "Catat pemasukan atau pengeluaran pertamamu." | UMUM-3 |
 | 99 | Kartu kredit lebih bayar di Sesuaikan saldo | Ditulis "Lebih bayar tercatat Rp 50.000", bukan utang dengan tanda minus. | CAT-10 |
 | 100 | Tanda di detail penyesuaian kartu kredit | Detail transaksi menulis "Rp 50.000, Utang naik" atau "Utang turun" tanpa tanda. Daftar Transaksi tetap memakai tanda. | PRD 4.4 |
+| 101 | Salinan proyek di GitHub | Kode, desain, dan dokumen diunggah ke `github.com/UnFik/financement`. Repo tetap publik (jawaban owner, 29 Desember 2026), dengan rilis uji 0.1.0. Mengganti larangan unggah di nomor 91 dan 93 untuk repo ini saja. | 3 |
 
 ## Masih terbuka
 
