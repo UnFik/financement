@@ -34,7 +34,7 @@ After an upgrade of Expo or React Native, compare these versions with `mobile/no
 
 Each script examines the free space before a large step and stops when less than 6 GB is free. The scripts do not examine the space during a step. When the memory is full, Windows makes its page file larger. In the build of 28 December 2026 the page file became 16.8 GB, and the free space went from 16 GB to 8 GB. Close large programs before you build.
 
-The build uses a maximum of 3 GB for the Gradle heap, two workers and three C++ compile jobs. The Gradle daemon stops at the end of the build. The C++ and Kotlin steps take approximately 20 minutes. The first build also downloads the Gradle packages.
+The build uses a maximum of 3 GB for the Gradle heap, two workers and three C++ compile jobs. The Gradle daemon stops at the end of the build. A build from an empty `app` folder, with the Gradle packages already downloaded, took 28 minutes on 28 December 2026. The first build also downloads the Gradle packages.
 
 To get the space back, delete `C:\pf-build\app` and `C:\pf-build\gradle-home`. The next build makes them again.
 
