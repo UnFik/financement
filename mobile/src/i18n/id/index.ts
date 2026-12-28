@@ -2,7 +2,6 @@ import { builtInCategoryNames, categories } from './categories';
 import { common } from './common';
 import { dateNames, dates } from './dates';
 import { favorites } from './favorites';
-import { foundation } from './foundation';
 import { home } from './home';
 import { laterStage } from './laterStage';
 import { onboarding } from './onboarding';
@@ -18,7 +17,6 @@ export const texts = {
   common,
   dates,
   favorites,
-  foundation,
   home,
   laterStage,
   onboarding,
