@@ -139,7 +139,7 @@ The page "Dompet" SHALL show the number of wallets, and the type, the name and t
 - **GIVEN** the user made "Rekening Utama", "Dompet digital" and "Tunai" in this order
 - **WHEN** the user opens "Dompet"
 - **THEN** the page shows "Dompetmu" and "3 dompet"
-- **AND** the rows are "Bank, Rekening Utama, Rp 24.800.000", "Digital, Dompet digital, Rp 2.150.000" and "Uang tunai, Tunai, Rp 1.450.000"
+- **AND** the rows are "Rekening bank, Rekening Utama, Rp 24.800.000", "Dompet digital, Dompet digital, Rp 2.150.000" and "Tunai, Tunai, Rp 1.450.000"
 
 ### Requirement: The app shows the share of each wallet
 The page "Dompet" SHALL show the share of each wallet, but not of a credit card, as a bar and as a whole percentage in text (UANG-7, AKSES-7). The sum of the percentages SHALL be 100%. The app SHALL give a rounding difference to the largest remainder, and at equal remainders to the first wallet of the list.
@@ -227,7 +227,7 @@ The app SHALL let a user change the type of a wallet between "Tunai", "Rekening 
 #### Scenario: Change between ordinary types
 - **GIVEN** the wallet "GoPay" has the type "Rekening bank" and Rp 150.000
 - **WHEN** the user changes the type to "Dompet digital" and taps "Simpan"
-- **THEN** the list shows "Digital, GoPay, Rp 150.000"
+- **THEN** the list shows "Dompet digital, GoPay, Rp 150.000"
 
 #### Scenario: The type of an ordinary wallet
 - **GIVEN** the wallet "Tunai" has the type "Tunai"
@@ -287,7 +287,7 @@ When a user archives a wallet with a balance that is not Rp 0, the app SHALL arc
 The page "Diarsipkan" SHALL show each archived wallet with its type and its balance. A tap on "Aktifkan" SHALL put the wallet back in the list and in the choices. Its records SHALL stay the same.
 
 #### Scenario: Activate a wallet
-- **GIVEN** the page "Diarsipkan" shows "Tidak muncul di daftar dan pilihan dompet. Catatan lama tetap ada." and the row "Uang harian" with "Uang tunai · Rp 0"
+- **GIVEN** the page "Diarsipkan" shows "Tidak muncul di daftar dan pilihan dompet. Catatan lama tetap ada." and the row "Uang harian" with "Tunai · Rp 0"
 - **WHEN** the user taps the button with the name "Aktifkan Uang harian lagi"
 - **THEN** "Dompet" shows "4 dompet" with "Uang harian", and the row "Diarsipkan" is not on the page
 - **AND** the user can select "Uang harian" for a new record

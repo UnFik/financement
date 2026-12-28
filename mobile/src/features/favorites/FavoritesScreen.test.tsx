@@ -60,6 +60,16 @@ describe('list', () => {
     expect(screen.getByRole('header', { name: 'Tambah favorit' })).toBeOnTheScreen();
   });
 
+  it.each([
+    ['income', 'Gaji'],
+    ['transfer', 'Tarik tunai'],
+  ])('UMUM-3: an empty page of the type %s has the example %s', async (type, example) => {
+    await show(`/favorites/${type}`);
+    expect(
+      await screen.findByText(`Simpan nama yang sering kamu catat, misalnya ${example}.`),
+    ).toBeOnTheScreen();
+  });
+
   it('R-3.3: shows only the favorites of the type, the last used one first', async () => {
     await add('income', 'Gaji', 'Bonus');
     await add('expense', 'Kopi');

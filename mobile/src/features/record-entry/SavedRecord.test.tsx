@@ -88,7 +88,7 @@ describe('values of a saved record', () => {
       'Rekening Utama',
       'Ke',
       'Tunai',
-      'Biaya',
+      'Biaya transfer',
       'Rp\u00a02.500',
     );
     expect(screen.queryByText('Kategori')).toBeNull();

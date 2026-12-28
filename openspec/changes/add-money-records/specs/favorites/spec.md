@@ -161,3 +161,4 @@ The star button on the form SHALL open the page "Favorit" for the type of the fo
 - **GIVEN** the user has no favorite for the type of the form
 - **WHEN** the user opens "Favorit"
 - **THEN** the page shows "Belum ada favorit", "Simpan nama yang sering kamu catat, misalnya Kopi." and the button "Tambah favorit"
+- **AND** the example is "Gaji" for income and "Tarik tunai" for transfers

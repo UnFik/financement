@@ -50,7 +50,6 @@ export const recordEntry = {
   saveFailedBack: 'Kembali ke catatan',
   saveFailedText: 'Isianmu masih ada.',
   savedDone: 'Selesai',
-  savedFee: 'Biaya',
   savedMissing: 'Catatan tidak ditemukan',
   savedMissingText: 'Catatan ini mungkin sudah dihapus.',
   savedMissingTitle: 'Catatan',

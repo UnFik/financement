@@ -16,6 +16,12 @@ import { contentWidth, inset, margin, useTheme } from '@/theme';
 import { FavoritePanels } from './FavoritePanels';
 import { useFavoritePanel } from './useFavoritePanel';
 
+const emptyTexts = {
+  expense: 'favorites.emptyExpense',
+  income: 'favorites.emptyIncome',
+  transfer: 'favorites.emptyTransfer',
+} as const;
+
 const typeOf = (type?: string): EntryType =>
   type === 'income' || type === 'transfer' ? type : 'expense';
 
@@ -48,7 +54,7 @@ export function FavoritesScreen() {
           <EmptyState
             picture="favorites"
             title={t('favorites.emptyTitle')}
-            text={t('favorites.emptyText')}
+            text={t(emptyTexts[type])}
             action={{ label: t('favorites.add'), onPress: panel.openAdd }}
           />
         </ScrollView>
