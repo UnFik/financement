@@ -184,6 +184,19 @@ describe('changeRecord', () => {
     expect(await getRecord(data, 'coffee')).toMatchObject({ name: 'Kopi', amount: rupiah(18_000) });
   });
 
+  it('TGL-1: a record of "tomorrow" keeps its day after a change of the time zone', async () => {
+    const tomorrow = parseLocalDate('2026-12-22');
+    data.setNow('2026-12-22T00:30:00+09:00');
+    data.setTimeZone('Asia/Jayapura');
+    await saveRecord(data, fixtures.expense({ date: tomorrow }));
+    data.setTimeZone('Asia/Jakarta');
+    await change(fixtures.expense({ date: tomorrow, name: 'Teh', amount: rupiah(20_000) }));
+    expect(await getRecord(data, 'coffee')).toMatchObject({ name: 'Teh', date: tomorrow });
+    await expect(
+      change(fixtures.expense({ date: parseLocalDate('2026-12-23') })),
+    ).rejects.toHaveProperty('problems.date', 'after_today');
+  });
+
   it('PRD 4.4: a move to an earlier date keeps the balance', async () => {
     await fixtures.addWallet('new', 100_000, { openingDate: today });
     const input = { walletId: 'new', amount: rupiah(25_500) };

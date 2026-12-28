@@ -6,7 +6,12 @@ import type { LocalDate } from '@/domain/localDate';
 import { largestEntry, type Money } from '@/domain/money';
 import { throwProblems, type InputProblems } from '@/domain/records/inputError';
 import { cleanName, nameProblem } from '@/domain/records/names';
-import { fromShownBalance, isCreditCard, type WalletType } from '@/domain/wallets/walletType';
+import {
+  fromShownBalance,
+  isCreditCard,
+  toShownBalance,
+  type WalletType,
+} from '@/domain/wallets/walletType';
 import { addWallet, findWallet, readWallet, readWallets, updateWallet } from './walletRows';
 
 export interface WalletInput {
@@ -28,16 +33,20 @@ async function problemsOf(
   sql: Sql,
   context: DataContext,
   { id, name, shownOpeningBalance, openingDate }: WalletInput,
+  before: Wallet | null = null,
 ): Promise<InputProblems> {
   const others = await sql.all<{ name: string }>('SELECT name FROM wallets WHERE id <> ?', [id]);
-  const isTooLarge = Math.abs(shownOpeningBalance.amount) > largestEntry.amount;
+  const { amount } = shownOpeningBalance;
+  const isSameAmount =
+    before !== null && amount === toShownBalance(before.type, before.openingBalance).amount;
+  const isSameDate = openingDate === before?.openingDate;
   return {
-    amount: isTooLarge ? 'too_large' : undefined,
+    amount: !isSameAmount && Math.abs(amount) > largestEntry.amount ? 'too_large' : undefined,
     name: nameProblem(
       name,
       others.map((other) => other.name),
     ),
-    date: openingDate > todayOf(context) ? 'after_today' : undefined,
+    date: !isSameDate && openingDate > todayOf(context) ? 'after_today' : undefined,
   };
 }
 
@@ -64,7 +73,7 @@ export function changeWallet(context: DataContext, input: WalletInput): Promise<
   return context.database.write(async (sql) => {
     const wallet = await readWallet(sql, input.id);
     if (wallet.isArchived) throw new DomainError('wallet_archived');
-    const problems = await problemsOf(sql, context, input);
+    const problems = await problemsOf(sql, context, input, wallet);
     if (isCreditCard(wallet.type) !== isCreditCard(input.type)) problems.type = 'fixed';
     const firstDate = await readFirstRecordDate(sql, input.id);
     const isAfterFirst = firstDate !== null && input.openingDate > firstDate;

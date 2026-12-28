@@ -35,10 +35,17 @@ function transferProblems(input: EntryInput): InputProblems {
   };
 }
 
-const problemsOf = (context: DataContext, input: EntryInput): InputProblems => ({
+const problemsOf = (
+  context: DataContext,
+  input: EntryInput,
+  before: SavedRecord | null,
+): InputProblems => ({
   amount: amountProblem(input.amount),
   name: nameProblem(input.name),
-  date: input.date > todayOf(context) ? 'after_today' : undefined,
+  date:
+    input.date !== before?.row.local_date && input.date > todayOf(context)
+      ? 'after_today'
+      : undefined,
   wallet: input.walletId === null ? 'missing' : undefined,
   ...categoryProblems(input),
   ...transferProblems(input),
@@ -74,7 +81,7 @@ export async function checkEntry(
   input: EntryInput,
   before: SavedRecord | null = null,
 ): Promise<CheckedEntry> {
-  const problems = problemsOf(context, input);
+  const problems = problemsOf(context, input, before);
   throwProblems(problems);
   if (input.walletId === null) throw new DomainError('wallet_not_found');
   const isTransfer = input.type === 'transfer';

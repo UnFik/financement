@@ -13,6 +13,7 @@ import { ChoiceSheet } from './ChoiceSheet';
 import { DatePicker } from './DatePicker';
 import { FieldFrame } from './FieldFrame';
 import type { IconTone } from './IconTile';
+import { Notice } from './Notice';
 import { SelectField } from './SelectField';
 import { TextField } from './TextField';
 import { WalletAmount } from './WalletAmount';
@@ -82,6 +83,11 @@ export function WalletFields({
         value={shownOpeningBalance}
         onChange={(next) => change({ shownOpeningBalance: next })}
       />
+      {problems.amount && (
+        <View style={styles.amountError}>
+          <Notice kind="error" text={t('recordEntry.errorAmountLarge')} />
+        </View>
+      )}
       <View>
         <Linked>
           <TextField
@@ -213,6 +219,7 @@ const styles = StyleSheet.create({
     gap: gap.inline,
     paddingHorizontal: margin.button,
   },
+  amountError: { paddingHorizontal: margin.button },
   chip: { flexGrow: 1, flexBasis: '45%' },
   fixed: { paddingVertical: gap.stack },
   link: { position: 'absolute', top: 0, left: margin.row + TILE_CENTER - 1, width: 2 },

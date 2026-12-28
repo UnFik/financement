@@ -2,6 +2,7 @@ import { listHistory } from '@/data/records/history';
 import { parseLocalDate } from '@/domain/localDate';
 import { rupiah } from '@/domain/money';
 import { InputError } from '@/domain/records/inputError';
+import { fromShownBalance } from '@/domain/wallets/walletType';
 import { createTestData, type TestData } from '@/test/createTestData';
 import {
   changeWallet,
@@ -96,6 +97,36 @@ describe('walletRepository', () => {
     const { problems } = await problemsOf(createWallet(data, input));
     expect(problems).toEqual({ amount: 'too_large', name: 'empty', date: 'after_today' });
     expect(await names()).toEqual([]);
+  });
+
+  it.each(['bank', 'credit_card'] as const)(
+    'CAT-2: a %s with an opening balance over the limit gets a new name',
+    async (type) => {
+      await createWallet(data, wallet({ type }));
+      const amount = rupiah(1_500_000_000_000);
+      await data.database.run('UPDATE wallets SET opening_balance = ?', [
+        fromShownBalance(type, amount).amount,
+      ]);
+      const large = wallet({ type, shownOpeningBalance: amount });
+      await changeWallet(data, { ...large, name: 'Tabungan' });
+      expect(await names()).toEqual(['Tabungan']);
+      const larger = { ...large, shownOpeningBalance: rupiah(1_500_000_000_001) };
+      expect((await problemsOf(changeWallet(data, larger))).problems).toEqual({
+        amount: 'too_large',
+      });
+    },
+  );
+
+  it('TGL-1: an opening date of "tomorrow" stays after a change of the time zone', async () => {
+    const openingDate = parseLocalDate('2026-12-22');
+    data.setNow('2026-12-22T00:30:00+09:00');
+    data.setTimeZone('Asia/Jayapura');
+    await createWallet(data, wallet({ openingDate }));
+    data.setTimeZone('Asia/Jakarta');
+    await changeWallet(data, wallet({ openingDate, name: 'Tabungan' }));
+    expect(await names()).toEqual(['Tabungan']);
+    const later = wallet({ openingDate: parseLocalDate('2026-12-23') });
+    expect((await problemsOf(changeWallet(data, later))).problems).toEqual({ date: 'after_today' });
   });
 
   it('decision 71: accepts a name of 50 characters and refuses 51', async () => {

@@ -55,6 +55,11 @@ describe('WalletFields', () => {
     expect(button('Saldo awal, Rp\u00a05.000')).toBeOnTheScreen();
   });
 
+  it('CAT-2: shows the problem of an opening balance that is too large', async () => {
+    await render(<Form problems={{ amount: 'too_large' }} />);
+    expect(screen.getByText(/Nominal terlalu besar/)).toBeOnTheScreen();
+  });
+
   it('CAT-10: asks for the owed amount of a credit card', async () => {
     await render(<Form />);
     await press('Jenis, Tunai');
