@@ -7,6 +7,7 @@ import { readVersion, runMigrations } from './runMigrations';
 
 const tables = ['wallets', 'categories', 'records', 'record_parts', 'favorites', 'settings'];
 const oldMigrations = migrations.slice(0, 2);
+const newMigrations = migrations.slice(0, 3);
 const idOf = (ids: readonly string[], key: string) =>
   ids[builtInCategories.findIndex((category) => category.key === key)] ?? '';
 
@@ -85,7 +86,7 @@ describe('fixed category ids', () => {
   it('CAT-9: gives the fixed ids to a database with random ids, in all tables and the history', async () => {
     await addOldData(driver, randomIds);
     const before = await readAll();
-    await runMigrations(driver, migrations);
+    await runMigrations(driver, newMigrations);
     const after = await readAll();
     expect(after).toBe(withFixedIds(before));
     for (const id of randomIds) expect(after).not.toContain(id);
@@ -95,13 +96,13 @@ describe('fixed category ids', () => {
   it('CAT-9: does not change a database that has the fixed ids', async () => {
     await addOldData(driver, fixedIds);
     const before = await readAll();
-    await runMigrations(driver, migrations);
+    await runMigrations(driver, newMigrations);
     expect(await readAll()).toBe(before);
   });
 
   it('CAT-9: gives each history row a different entry id', async () => {
     await addOldData(driver, fixedIds);
-    await runMigrations(driver, migrations);
+    await runMigrations(driver, newMigrations);
     const rows = await driver.all<{ entry_id: string }>('SELECT entry_id FROM change_log');
     expect(rows).toHaveLength(builtInCategories.length + 2);
     expect(new Set(rows.map(({ entry_id }) => entry_id)).size).toBe(rows.length);
@@ -126,7 +127,7 @@ describe('fixed category ids', () => {
       );
       expect(await readVersion(driver)).toBe(2);
       expect(await readAll()).toBe(before);
-      await runMigrations(driver, migrations);
+      await runMigrations(driver, newMigrations);
       expect(await readAll()).toBe(withFixedIds(before));
     },
   );

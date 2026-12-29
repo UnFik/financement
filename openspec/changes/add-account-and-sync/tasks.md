@@ -84,7 +84,7 @@ Keep the test page out of the product: use a separate entry file outside `mobile
 
 ## 8. Sync in the app (Mobile Developer)
 
-- [ ] 8.1 Add migration 005 and the queue in the same transaction as each write. Test: a failed write leaves no row in the queue, and an installed `v0.1.0` gets the tables without loss (CAT-9)
+- [x] 8.1 Add migration 005 and the queue in the same transaction as each write. Test: a failed write leaves no row in the queue, and an installed `v0.1.0` gets the tables without loss (CAT-9)
 - [ ] 8.2 Add the versions and the rule for the shown version. Test: random orders give the same result on three phones, a favorite that one phone only used and another phone deleted goes away without a question, and a control with a wrong rule fails (SINK-5, SINK-6)
 - [ ] 8.3 Send and receive with the real server. Test: each scenario of the spec `sync` with two databases, a stop before the answer, a different order and a wrong clock (SINK-1 to SINK-4, SINK-13)
 - [ ] 8.4 Find damaged and missing changes, and repair the server after a restore. Test: each scenario of `local-data-safety` and `sync` for these cases, an own change with an empty box above the checkpoint of a new key, a note from a phone that is not in the list, and a removal that arrives on a later page than the empty box (SINK-20, SINK-21, decisions 16 and 18)
