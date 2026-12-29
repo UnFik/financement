@@ -64,7 +64,13 @@ The script does these steps:
 4. It builds the release variant.
 5. It writes the APK to `C:\pf-build\output` and shows its size and its SHA-256.
 
-To build again after a change of only the source code, add `-KeepPackages`. The script stops if the packages, the app config or the assets are different.
+To build again after a change of only the source code, add `-KeepPackages`. The script stops if the packages, the app config, the plugins or the assets are different.
+
+## The local server
+
+The script sets `FINANCEMENT_TEST_BUILD=1`. With this value, `mobile/plugins/withLocalServerHttp.js` permits HTTP to `127.0.0.1` and refuses HTTP to all other addresses. Without this value, the app has no such rule, and Android 9 and later refuse all HTTP. Do not set this value for a build that users get.
+
+To use a server on the computer, connect the phone and run `adb reverse tcp:<port> tcp:<port>`. Then the address `http://127.0.0.1:<port>` in the app goes to the computer.
 
 ## Long paths on Windows
 
@@ -85,6 +91,7 @@ Make sure that:
 
 - the package is `com.unfik.financement` and `native-code` is only `arm64-v8a`
 - the output does not contain `application-debuggable`
+- `aapt2.exe dump xmltree --file res/xml/network_security_config.xml <apk>` shows only the domain `127.0.0.1`. If the file has a short name in the APK, find it with `aapt2.exe dump resources <apk>`
 - the APK contains `assets/index.android.bundle`, `lib/arm64-v8a/libexpo-sqlite.so` and `lib/arm64-v8a/libcrypto.so`
 - `libexpo-sqlite.so` contains the texts `cipher_version` and `sqlcipher_export`
 - `aapt2.exe dump permissions <apk>` shows only `android.permission.INTERNET` and the receiver permission of the app itself. `blockedPermissions` in `mobile/app.json` removes the permissions that the Expo template and the libraries add. When a later stage needs one of them, remove it from that list

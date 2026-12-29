@@ -56,7 +56,8 @@
           "dark": { "backgroundColor": "#14141C" }
         }
       ],
-      "@react-native-community/datetimepicker"
+      "@react-native-community/datetimepicker",
+      "./plugins/withLocalServerHttp"
     ],
     "experiments": {
       "reactCompiler": true,

@@ -21,6 +21,7 @@ $env:GRADLE_USER_HOME = "$Root\gradle-home"
 $env:EXPO_NO_TELEMETRY = '1'
 $env:CI = '1'
 $env:NODE_ENV = 'production'
+$env:FINANCEMENT_TEST_BUILD = '1'
 
 function Write-Step($Text) { Write-Output "$(Get-Date -Format 'HH:mm:ss') $Text" }
 
@@ -51,7 +52,7 @@ $hash = (Invoke-Native "$git rev-parse $Commit").Trim()
 Write-Step "Export commit $hash"
 if ($KeepPackages) {
   $previous = (Get-Content "$Root\source-commit.txt").Trim()
-  Invoke-Native "$git diff --exit-code --stat $previous $hash -- mobile/package.json mobile/package-lock.json mobile/app.json mobile/assets"
+  Invoke-Native "$git diff --exit-code --stat $previous $hash -- mobile/package.json mobile/package-lock.json mobile/app.json mobile/plugins mobile/assets"
   Remove-Item -Recurse -Force "$app\src"
 } else {
   if (Test-Path $app) { throw "$app is already there. Delete it, or use -KeepPackages." }
