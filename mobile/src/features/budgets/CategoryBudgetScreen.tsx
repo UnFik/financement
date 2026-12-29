@@ -18,6 +18,7 @@ import { budgetDays } from './budgetDays';
 import { isOver } from './budgetTexts';
 import { CategoryCard } from './CategoryCard';
 import { periodParam } from './periodParam';
+import { ThresholdList } from './ThresholdList';
 import { sourceOffer } from './moveView';
 
 export function CategoryBudgetScreen() {
@@ -67,6 +68,9 @@ export function CategoryBudgetScreen() {
             <View style={styles.header}>
               <CategoryCard budget={budget} />
               {note && <Notice text={note} />}
+              {data.period.start === data.current.start && (
+                <ThresholdList categoryId={params.categoryId} />
+              )}
             </View>
           }
           renderSectionHeader={({ section: { date, total } }) => (

@@ -14,6 +14,7 @@ import { BudgetCard } from './BudgetCard';
 import { BudgetSummary } from './BudgetSummary';
 import { DoneNotice } from './DoneNotice';
 import { MoveCover } from './MoveCover';
+import { MoveNotes } from './MoveNotes';
 import { periodParam } from './periodParam';
 import { PeriodSwitch } from './PeriodSwitch';
 
@@ -101,6 +102,7 @@ export function BudgetsScreen() {
                     />
                   ))}
                 </View>
+                <MoveNotes budgets={data.budgets} period={data.period} />
                 {data.period.start === data.current.start && (
                   <MoveCover budgets={data.budgets} period={data.period} />
                 )}

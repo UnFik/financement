@@ -7,6 +7,8 @@ import {
 } from '@/data/budgets/limits';
 import { saveMove, type MoveInput } from '@/data/budgets/moves';
 import { getPeriodBudgets, listBudgetRecords } from '@/data/budgets/periodBudgets';
+import { listPeriodMoves } from '@/data/budgets/periodMoves';
+import { getThresholdStates } from '@/data/budgets/thresholdStates';
 import type { LocalDate } from '@/domain/localDate';
 import { useData } from '@/hooks/DataProvider';
 import { useToday } from '@/hooks/useToday';
@@ -22,6 +24,20 @@ export function useBudgetRecords(categoryId: string | null, periodStart?: LocalD
   const today = useToday();
   return useRead(['budgets', 'records', categoryId, periodStart ?? today], async (data) =>
     categoryId === null ? null : listBudgetRecords(data, categoryId, periodStart),
+  );
+}
+
+export function usePeriodMoves(periodStart?: LocalDate) {
+  const today = useToday();
+  return useRead(['budgets', 'moves', periodStart ?? today], (data) =>
+    listPeriodMoves(data, periodStart),
+  );
+}
+
+export function useThresholdStates(categoryId: string, periodStart?: LocalDate) {
+  const today = useToday();
+  return useRead(['budgets', 'thresholds', categoryId, periodStart ?? today], (data) =>
+    getThresholdStates(data, categoryId, periodStart),
   );
 }
 

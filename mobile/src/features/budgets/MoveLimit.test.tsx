@@ -223,3 +223,24 @@ it('ANG-10: moves a second time, and the copy keeps the typed limits', async () 
   expect((await fixtures.card('food', nextStart))?.limit).toBe(3_000_000);
   expect((await fixtures.card('entertainment', nextStart))?.limit).toBe(1_000_000);
 });
+
+it('ANG-10: shows one line for each move of the period', async () => {
+  const fixtures = await overLimit();
+  await open(fixtures);
+  expect(screen.queryByText(/hanya periode ini/)).toBeNull();
+  await press(cover);
+  await press(confirm);
+  const first = 'Rp 180.000 dari Hiburan, hanya periode ini.';
+  expect(await screen.findByText(first)).toBeOnTheScreen();
+
+  await act(() => spend(fixtures, 'food', 20_000, '2026-12-21', 'snack'));
+  await act(async () => {
+    await fixtures.move('entertainment', 'food', 20_000);
+  });
+  await press('Periode berikutnya');
+  await press('Periode sebelumnya');
+
+  expect(await screen.findByText('Rp 20.000 dari Hiburan, hanya periode ini.')).toBeOnTheScreen();
+  expect(screen.getByText(first)).toBeOnTheScreen();
+  expect(await limits(fixtures)).toEqual([2_700_000, 800_000]);
+});
