@@ -36,13 +36,19 @@ export function syncNow(context: SyncContext): Promise<SyncOutcome> {
   const { database } = context;
   const present = running.get(database);
   if (present) return present;
-  const sync = takeTurn(context, () => runSync(context)).finally(() => running.delete(database));
+  const sync = takeTurn(context, () => runTurn(context)).finally(() => running.delete(database));
   running.set(database, sync);
   return sync;
 }
 
-async function runSync(context: SyncContext): Promise<SyncOutcome> {
+async function runTurn(context: SyncContext): Promise<SyncOutcome> {
   await endLaterSessions(context);
+  const outcome = await runSync(context);
+  await endLaterSessions(context);
+  return outcome;
+}
+
+async function runSync(context: SyncContext): Promise<SyncOutcome> {
   if (!(await readSession(context.database))) return { code: 'not_ready' };
   try {
     return await withSession(context, async (session): Promise<SyncOutcome> => {
@@ -51,6 +57,7 @@ async function runSync(context: SyncContext): Promise<SyncOutcome> {
       return { code: 'done' };
     });
   } catch (error) {
+    if (hasCode(error, 'session_replaced', 'sync_not_started')) return { code: 'not_ready' };
     if (!(error instanceof SyncError)) throw error;
     const { code: reason, waitSeconds } = error;
     return {
@@ -66,7 +73,7 @@ export async function completeSync(context: SyncContext, session: Session): Prom
     await prepareSync(context, session);
     await exchangeChanges(context, session);
   });
-  await markWorking(context);
+  await markWorking(context, session);
 }
 
 async function withRepeats(context: SyncContext, session: Session, task: () => Promise<void>) {

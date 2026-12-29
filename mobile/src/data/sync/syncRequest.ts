@@ -9,6 +9,10 @@ export interface SyncRequest {
   readonly address?: string;
 }
 
+export interface SyncSession extends Session {
+  readonly timeLimit?: number;
+}
+
 export const SERVER_ADDRESS = process.env.EXPO_PUBLIC_SERVER_ADDRESS ?? 'http://127.0.0.1:8787';
 const TIME_LIMIT = 60_000;
 const CODE = /^[a-z_]{1,40}$/;
@@ -38,9 +42,12 @@ export class SyncError extends Error {
 export const hasCode = (error: unknown, ...codes: readonly string[]): error is SyncError =>
   error instanceof SyncError && codes.includes(error.code);
 
-export async function sendSyncRequest(session: Session, request: SyncRequest): Promise<unknown> {
+export async function sendSyncRequest(
+  session: SyncSession,
+  request: SyncRequest,
+): Promise<unknown> {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), TIME_LIMIT);
+  const timer = setTimeout(() => controller.abort(), session.timeLimit ?? TIME_LIMIT);
   try {
     return await exchange(session, request, controller.signal);
   } finally {

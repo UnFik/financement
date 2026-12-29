@@ -62,11 +62,15 @@ export async function requireSession(context: SyncContext): Promise<Session> {
 export const isWorking = (state: SyncState | null): state is SyncState =>
   state !== null && workingStates.includes(state.state);
 
+export const isPresent = async (sql: Sql, { token }: Session): Promise<boolean> =>
+  (await readSession(sql))?.token === token;
+
 const baseState = (state: SyncState): SyncStateName =>
   state.is_joined === 1 ? 'active' : 'join_question';
 
-export async function markWorking(context: SyncContext): Promise<void> {
+export async function markWorking(context: SyncContext, session: Session): Promise<void> {
   await context.database.write(async (sql) => {
+    if (!(await isPresent(sql, session))) return;
     const state = await readState(sql);
     if (isWorking(state) && state.state !== baseState(state)) {
       await updateState(sql, { state: baseState(state) });

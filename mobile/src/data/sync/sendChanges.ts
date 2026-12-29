@@ -14,6 +14,7 @@ import type { Session } from '@/data/server/sendRequest';
 import { fromBase64, toBase64 } from './base64';
 import { queueItem, type ItemRef } from './outbox';
 import { addNote, prepareItem } from './prepare';
+import { isPresent } from './sessionState';
 import { toPlaces, type OwnAnswer } from './syncAnswers';
 import { sendSyncRequest, SyncError } from './syncRequest';
 import {
@@ -208,6 +209,7 @@ async function postSend(context: SyncContext, session: Session, rows: readonly S
     [rows[0]?.send_first ?? 0],
   );
   if (!send) throw new SyncError('own_change_damaged');
+  if (!(await isPresent(database, session))) throw new SyncError('session_replaced');
   const answer = await sendSyncRequest(session, {
     method: 'POST',
     path: '/v1/copy/changes',
