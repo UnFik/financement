@@ -129,7 +129,7 @@ export async function replaceCode({ context }: Phone, removedPhone?: string) {
 }
 
 export async function addEachType({ context, fixtures, ...phone }: Phone) {
-  const cash = await phone.addWallet('Saldo pribadi', 1_234_567);
+  const cash = await phone.addWallet('Saldo pribadi', 12_345_678);
   const bank = await phone.addWallet('Bank Melati', 500_000, { type: 'bank' });
   const empty = await phone.addWallet('Amplop lama', 0);
   await archiveWallet(context, empty);
@@ -148,7 +148,7 @@ export async function addEachType({ context, fixtures, ...phone }: Phone) {
   const shownRealBalance = rupiah(1_000_000);
   await saveAdjustment(context, { id: randomUUID(), walletId: cash, shownRealBalance });
   await addFavorite(context, { id: randomUUID(), type: 'expense', name: 'Bubur ayam' });
-  const changed = await phone.spend(cash, 'Bensin', 30_000);
+  const changed = await phone.spend(cash, 'Bensin motor', 30_000);
   await phone.change(changed, 45_000);
   await deleteRecord(context, await phone.spend(cash, 'Parkir', 5_000));
 }

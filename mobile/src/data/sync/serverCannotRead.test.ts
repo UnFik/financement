@@ -59,10 +59,18 @@ it('SINK-14: sends and stores no readable name, amount, category, wallet or date
 
   const secrets = [
     ...['Dompet Rahasia Melati', 'Kategori Anggrek', 'Favorit Kenanga', 'Rekaman Cempaka'],
-    ...['Saldo pribadi', 'Kopi Anggrek', 'Gaji Desember', 'Kopi kantor', 'Bubur ayam', 'Bensin'],
-    ...['71234509', '61482937', '51739246', '1234567', '2026-12-19', '2026-12-21'],
+    ...[
+      'Saldo pribadi',
+      'Kopi Anggrek',
+      'Gaji Desember',
+      'Kopi kantor',
+      'Bubur ayam',
+      'Bensin motor',
+    ],
+    ...['71234509', '61482937', '51739246', '12345678', '2026-12-19', '2026-12-21'],
     ...['local_date', 'opening_balance', 'wallet_id', testNames.food],
   ];
+  expect(secrets.flatMap(forms).filter((form) => form.length < 8)).toEqual([]);
   const requests = team.network.sent.slice(start);
   const network = requests.flatMap(({ route, body, headers }) => [
     Buffer.from(`${route} ${JSON.stringify(headers)} ${body}`),
