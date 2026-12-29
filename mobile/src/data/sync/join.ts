@@ -9,6 +9,7 @@ import { followStageOneRules, retryInbox } from './settle';
 import { refreshShownNames } from './shownNames';
 import { SyncError } from './syncRequest';
 import { readState, updateState, type SyncContext } from './syncState';
+import { keepBudgets } from './syncWarnings';
 import { takeTurn } from './turns';
 import { readAllVersions } from './versionRows';
 
@@ -71,6 +72,7 @@ async function joinItems(sql: Sql, context: SyncContext, items: readonly OwnItem
     await addVersion(sql, context, item, { values, history }, []);
   }
   await savePhoneName(sql, context);
+  await keepBudgets(sql, context);
   await retryInbox(sql, context);
   await followStageOneRules(sql, context);
   await refreshShownNames(sql, context.builtInNames);

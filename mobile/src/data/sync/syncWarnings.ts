@@ -1,17 +1,21 @@
 import { readCurrent, warnSince, type CurrentBudget } from '@/data/budgets/warnings';
+import type { Sql } from '@/data/database/types';
 import type { NewWarning } from '@/data/types';
 import { readState, type SyncContext } from './syncState';
 
 const key = 'syncBudgetsBefore';
 const found = new WeakMap<object, readonly NewWarning[]>();
 
+export async function keepBudgets(sql: Sql, context: SyncContext): Promise<void> {
+  await sql.run('INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)', [
+    key,
+    JSON.stringify(await readCurrent(sql, context)),
+  ]);
+}
+
 export async function rememberBudgets(context: SyncContext): Promise<void> {
   await context.database.write(async (sql) => {
-    if ((await readState(sql))?.is_joined !== 1) return;
-    await sql.run('INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)', [
-      key,
-      JSON.stringify(await readCurrent(sql, context)),
-    ]);
+    if ((await readState(sql))?.is_joined === 1) await keepBudgets(sql, context);
   });
 }
 
