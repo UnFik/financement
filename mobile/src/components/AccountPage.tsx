@@ -23,6 +23,7 @@ interface AccountPageProps {
 }
 
 const PICTURE_RADIUS = 36;
+const LARGEST_TITLE = 1.6;
 
 export function AccountPage({
   header,
@@ -59,7 +60,11 @@ export function AccountPage({
           <View style={styles.content}>
             {title && !isTyping && (
               <View style={styles.texts}>
-                <AppText variant="titleOnboarding" accessibilityRole="header">
+                <AppText
+                  variant="titleOnboarding"
+                  accessibilityRole="header"
+                  maxFontSizeMultiplier={LARGEST_TITLE}
+                >
                   {title}
                 </AppText>
                 {text && (

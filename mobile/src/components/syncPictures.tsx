@@ -35,7 +35,7 @@ export const syncPictures: Record<SyncPictureName, () => ReactNode> = {
   syncOffline: () => <SafePhone badge="offline" />,
   stopped: () => <SafePhone badge="close" />,
   attention: () => (
-    <PhoneAndCloud badge="attention" tone="late">
+    <PhoneAndCloud badge="attention" tone="warm">
       <Dots x={215} />
     </PhoneAndCloud>
   ),

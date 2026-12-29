@@ -84,6 +84,7 @@ const stateText = ({ question }: ShownQuestion, { isDeleted, isShown }: ShownVer
 
 const styles = StyleSheet.create({
   phones: {
+    alignSelf: 'stretch',
     flexDirection: 'row',
     justifyContent: 'center',
     gap: inset.row,

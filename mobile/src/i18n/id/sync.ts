@@ -98,10 +98,12 @@ export const sync = {
   joinInAccount: 'Di akun',
   joinInfo: 'Nama yang sama tidak ditimpa. Kalau ada dua Tunai, salah satunya menjadi Tunai (2).',
   joinNumbered: 'Nama yang sama diberi angka. Ketuk untuk menggantinya.',
+  joinNoRecords: 'Tanpa catatan',
   joinOnPhone: 'Di HP ini',
   joinStillNumbered:
     '%{count} nama masih memakai angka. Kamu juga bisa menggantinya nanti dari halaman masing-masing.',
   joinText: 'HP ini dan akunmu sama-sama berisi catatan. Belum ada yang dihapus.',
+  joinTextData: 'HP ini dan akunmu sama-sama berisi data. Belum ada yang dihapus.',
   joinTitle: 'Gabungkan catatan?',
   joinWallet: 'Dompet dari %{from}, %{balance}',
   joinYes: 'Gabungkan',

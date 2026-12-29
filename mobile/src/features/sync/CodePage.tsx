@@ -78,5 +78,5 @@ const styles = StyleSheet.create({
     marginHorizontal: margin.card,
     padding: margin.card,
   },
-  group: { alignItems: 'center', gap: gap.inline / 2 },
+  group: { gap: gap.inline / 2 },
 });

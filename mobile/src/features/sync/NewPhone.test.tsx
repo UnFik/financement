@@ -169,6 +169,20 @@ it('SINK-7: asks before it joins, sends nothing before that, and "Batal" keeps b
   expect(await old.names()).toEqual(['Bensin', 'Gula 1', 'Kopi Anggrek']);
 });
 
+it('SINK-7: a phone with a wallet and no records is asked too, in correct words', async () => {
+  const { phone, code } = await lockedPhone();
+  await phone.addWallet('Celengan', 80_000);
+  await openCodePage(phone);
+  await enterText('Kode pemulihan', code);
+  await press('Buka catatanku');
+  await heading('Gabungkan catatan?');
+  await shows(/^HP ini dan akunmu sama-sama berisi data\./);
+  expect(screen.getByLabelText('Di HP ini, Tanpa catatan')).toBeOnTheScreen();
+  expect(screen.getByLabelText('Di akun, 2 catatan')).toBeOnTheScreen();
+  await press('Gabungkan');
+  await heading('2 catatan sudah digabung');
+});
+
 it('SINK-7: equal names get a number after the join, and the user can change it', async () => {
   const { old, phone, code } = await lockedPhone(1, 'Rekening Utama');
   await openCodePage(phone);

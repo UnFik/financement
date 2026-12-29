@@ -77,7 +77,7 @@ function endOfRemoval(
         text: t('syncPhones.removeDoneText'),
         notes: (
           <>
-            <InfoCard icon="lock" text={t('syncPhones.removeDoneCode')} />
+            <InfoCard text={t('syncPhones.removeDoneCode')} />
             <InfoCard text={t('syncPhones.removeDonePassword')} />
           </>
         ),
@@ -129,7 +129,7 @@ export function CodeEnd({ end, phone, onEnd, onRetry, onLeave }: CodeEndProps) {
       return phone ? null : (
         <Button
           label={t('syncPhones.checkPhones')}
-          variant="text"
+          variant="second"
           onPress={() => router.navigate('/account/sync/phones')}
         />
       );
@@ -138,7 +138,7 @@ export function CodeEnd({ end, phone, onEnd, onRetry, onLeave }: CodeEndProps) {
       return (
         <Button
           label={t('syncPhones.removeOtherMake')}
-          variant="text"
+          variant="second"
           onPress={() => router.dismissTo('/account/sync/code')}
         />
       );

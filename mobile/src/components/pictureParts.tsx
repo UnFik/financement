@@ -90,7 +90,10 @@ export function Glyph({ path, color, width = 2 }: { path: string; color: string;
   );
 }
 
-export type BadgeTone = Extract<ColorName, 'alert' | 'focus' | 'late' | 'positive' | 'primary'>;
+export type BadgeTone = Extract<
+  ColorName,
+  'alert' | 'focus' | 'late' | 'positive' | 'primary' | 'warm'
+>;
 
 interface BadgeProps {
   x: number;
@@ -101,10 +104,11 @@ interface BadgeProps {
 
 export function Badge({ x, y, icon, tone }: BadgeProps) {
   const { colors } = useTheme();
+  const signColor = colors[tone === 'warm' ? 'late' : 'onPrimary'];
   return (
     <>
       <Circle cx={x} cy={y} r={27} fill={colors[tone]} stroke={colors.tint} strokeWidth={5} />
-      <Sign x={x - 12} y={y - 12} icon={icon} color={colors.onPrimary} />
+      <Sign x={x - 12} y={y - 12} icon={icon} color={signColor} />
     </>
   );
 }

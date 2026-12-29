@@ -93,6 +93,8 @@ function JustOpened({ count }: { count: number }) {
   );
 }
 
+const joinCount = (count: number) => (count > 0 ? recordText(count) : t('sync.joinNoRecords'));
+
 interface JoinProps {
   question: JoinQuestion;
   onMerge: () => void;
@@ -100,6 +102,7 @@ interface JoinProps {
 
 function Join({ question, onMerge }: JoinProps) {
   const leave = useLeaveAccount();
+  const { onPhone, inAccount } = question;
   const { syncNow } = useSync();
   const merge = useMergeRecords();
   const cancel = () => {
@@ -111,7 +114,7 @@ function Join({ question, onMerge }: JoinProps) {
       onBack={cancel}
       picture="join"
       title={t('sync.joinTitle')}
-      text={t('sync.joinText')}
+      text={t(onPhone > 0 && inAccount > 0 ? 'sync.joinText' : 'sync.joinTextData')}
       problem={merge.error}
       footer={
         <>
@@ -134,8 +137,8 @@ function Join({ question, onMerge }: JoinProps) {
     >
       <PairCard
         values={[
-          { label: t('sync.joinOnPhone'), value: recordText(question.onPhone) },
-          { label: t('sync.joinInAccount'), value: recordText(question.inAccount) },
+          { label: t('sync.joinOnPhone'), value: joinCount(onPhone) },
+          { label: t('sync.joinInAccount'), value: joinCount(inAccount) },
         ]}
       />
       {merge.error && (

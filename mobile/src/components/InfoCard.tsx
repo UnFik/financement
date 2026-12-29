@@ -17,7 +17,7 @@ export function InfoCard({ icon = 'info', tone = 'focus', title, text }: InfoCar
     <View
       accessible
       accessibilityLabel={[title, text].filter(Boolean).join('. ')}
-      style={[styles.card, { backgroundColor: colors.surface }]}
+      style={[styles.card, { backgroundColor: colors[icon === 'warning' ? 'warm' : 'surface'] }]}
     >
       <Icon name={icon} color={tone} />
       <View style={styles.texts}>
