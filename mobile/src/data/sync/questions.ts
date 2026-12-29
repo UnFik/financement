@@ -1,7 +1,7 @@
 import type { DataContext } from '@/data/context';
 import type { Sql } from '@/data/database/types';
 import { saveHistory } from '@/data/records/history';
-import type { HistoryEntity } from '@/data/types';
+import type { SyncedEntity } from '@/data/types';
 import type { Version } from '@/domain/sync/versions';
 import { isSameValue, type ItemValues } from '@/domain/sync/values';
 import { applyItem } from './applyItem';
@@ -16,7 +16,7 @@ import { readState, type SyncContext } from './syncState';
 import { allRemovals, readVersions, type KnownVersions } from './versionRows';
 
 export interface QuestionItem {
-  readonly type: HistoryEntity;
+  readonly type: SyncedEntity;
   readonly id: string;
 }
 

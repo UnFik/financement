@@ -16,6 +16,7 @@ export type DomainErrorCode =
   | 'key_store_unavailable'
   | 'last_active_category'
   | 'migration_failed'
+  | 'period_fixed'
   | 'record_not_found'
   | 'record_type_fixed'
   | 'start_day_invalid'

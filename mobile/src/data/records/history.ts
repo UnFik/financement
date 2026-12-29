@@ -1,7 +1,7 @@
 import type { DataContext } from '@/data/context';
 import type { Sql } from '@/data/database/types';
 import { queueItem } from '@/data/sync/outbox';
-import type { HistoryEntity, HistoryRow, HistoryValue } from '@/data/types';
+import type { HistoryEntity, HistoryRow, HistoryValue, SyncedEntity } from '@/data/types';
 
 interface Change {
   entity: HistoryEntity;
@@ -9,6 +9,9 @@ interface Change {
   before: object | null;
   after: object | null;
 }
+
+const syncedEntities: readonly HistoryEntity[] = ['wallet', 'category', 'record', 'favorite'];
+const isSynced = (entity: HistoryEntity): entity is SyncedEntity => syncedEntities.includes(entity);
 
 const withoutShownName = (key: string, value: unknown) =>
   key === 'shown_name' ? undefined : value;
@@ -36,6 +39,7 @@ export async function saveHistory(
       context.now(),
     ],
   );
+  if (!isSynced(entity)) return;
   const { transfer_id: transferId }: { transfer_id?: string | null } = { ...(after ?? before) };
   await queueItem(sql, context, { type: entity, id: transferId ?? id });
 }

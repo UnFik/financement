@@ -144,7 +144,8 @@ export interface Favorite {
   readonly name: string;
 }
 
-export type HistoryEntity = 'wallet' | 'category' | 'record' | 'favorite';
+export type SyncedEntity = 'wallet' | 'category' | 'record' | 'favorite';
+export type HistoryEntity = SyncedEntity | 'limit' | 'move' | 'start_day' | 'refund';
 export type HistoryValue = Readonly<Record<string, unknown>>;
 
 export interface HistoryRow {
