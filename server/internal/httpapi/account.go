@@ -8,7 +8,10 @@ import (
 	"financement/server/internal/account"
 )
 
-const dataAccount dataType = "account and email"
+const (
+	dataAccount dataType = "account and email"
+	dataSession dataType = "session"
+)
 
 type credentials struct {
 	Email    string `json:"email"`
@@ -36,7 +39,10 @@ type accountRoutes struct {
 func (a accountRoutes) table() []route {
 	return []route{
 		{pattern: "POST /v1/accounts", data: dataAccount, handle: a.create},
-		{pattern: "POST /v1/sessions", data: dataAccount, handle: a.signIn},
+		{pattern: "GET /v1/account", data: dataAccount, session: true, handle: a.read},
+		{pattern: "POST /v1/sessions", data: dataSession, handle: a.signIn},
+		{pattern: "DELETE /v1/sessions/current", data: dataSession, session: true, handle: a.signOutHere},
+		{pattern: "DELETE /v1/sessions", data: dataSession, session: true, handle: a.signOutEverywhere},
 	}
 }
 
@@ -60,6 +66,19 @@ func (a accountRoutes) signIn(c *call) (answer, error) {
 	}
 	signedIn, err := a.service.SignIn(c.request.Context(), input.Email, input.Password)
 	return signedInAnswer(signedIn), err
+}
+
+func (a accountRoutes) read(c *call) (answer, error) {
+	value, err := a.service.Account(c.request.Context(), c.session)
+	return answer{status: http.StatusOK, body: accountBodyOf(value)}, err
+}
+
+func (a accountRoutes) signOutHere(c *call) (answer, error) {
+	return answer{status: http.StatusNoContent}, a.service.SignOutHere(c.request.Context(), c.session)
+}
+
+func (a accountRoutes) signOutEverywhere(c *call) (answer, error) {
+	return answer{status: http.StatusNoContent}, a.service.SignOutEverywhere(c.request.Context(), c.session)
 }
 
 func signedInAnswer(signedIn account.SignedIn) answer {

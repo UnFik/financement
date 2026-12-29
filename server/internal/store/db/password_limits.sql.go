@@ -9,6 +9,15 @@ import (
 	"context"
 )
 
+const deleteOldPasswordLimits = `-- name: DeleteOldPasswordLimits :exec
+DELETE FROM password_limits WHERE last_failure_at <= ?
+`
+
+func (q *Queries) DeleteOldPasswordLimits(ctx context.Context, lastFailureAt int64) error {
+	_, err := q.db.ExecContext(ctx, deleteOldPasswordLimits, lastFailureAt)
+	return err
+}
+
 const deletePasswordLimit = `-- name: DeletePasswordLimit :exec
 DELETE FROM password_limits WHERE limit_key = ?
 `

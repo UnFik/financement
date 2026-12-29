@@ -15,9 +15,12 @@ func (a *testAPI) failFiveTimes(t *testing.T, email string) {
 
 func TestWaitAfterFiveWrongPasswords(t *testing.T) {
 	api := startAPI(t)
-	api.create(t, sari, sariPassword)
+	made := api.create(t, sari, sariPassword)
 	api.failFiveTimes(t, "SARI@example.com")
 	api.clock.add(time.Minute)
+	if got := api.as(t, made, "GET", "/v1/account", nil); got.status != http.StatusOK {
+		t.Fatalf("the other session gives %d", got.status)
+	}
 	refused := api.signIn(t, sari, sariPassword)
 	refused.want(t, 429, "too_many_passwords")
 	if wait := read[problemBody](t, refused).RetryAfterSeconds; wait != 14*60 {

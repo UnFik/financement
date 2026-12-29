@@ -11,12 +11,15 @@ import (
 	"os"
 	"os/signal"
 	"path/filepath"
+	"sync"
 	"syscall"
 	"time"
 
 	"financement/server/internal/account"
 	"financement/server/internal/config"
+	"financement/server/internal/failure"
 	"financement/server/internal/httpapi"
+	"financement/server/internal/removals"
 	"financement/server/internal/store"
 )
 
@@ -56,11 +59,36 @@ func serve(ctx context.Context, settings config.Settings, log *slog.Logger) (err
 		return err
 	}
 	defer func() { err = errors.Join(err, data.Close()) }()
-	accounts := account.New(account.Options{Store: data, LimitKey: keys.Limits, Now: time.Now})
+	removed, err := removals.Open(ctx, filepath.Join(settings.DataFolder, "removals.db"), keys.Removals)
+	if err != nil {
+		return err
+	}
+	defer func() { err = errors.Join(err, removed.Close()) }()
+	accounts := account.New(account.Options{
+		Store:    data,
+		Removals: removed,
+		LimitKey: keys.Limits,
+		Now:      time.Now,
+		Failed: func(err error) {
+			kind, code := failure.Kind(err)
+			log.Error("failure", "kind", kind, "code", code)
+		},
+	})
+	if err := accounts.FinishRemovals(ctx); err != nil {
+		return err
+	}
+	if err := accounts.DeleteOld(ctx); err != nil {
+		return err
+	}
 	listener, err := net.Listen("tcp4", settings.Listen)
 	if err != nil {
 		return fmt.Errorf("listen: %w", err)
 	}
+	workContext, stopWork := context.WithCancel(context.WithoutCancel(ctx))
+	var work sync.WaitGroup
+	work.Go(func() { accounts.Work(workContext) })
+	defer work.Wait()
+	defer stopWork()
 	log.Info("started")
 	if err := httpapi.New(accounts, log).Serve(ctx, listener); err != nil {
 		return err

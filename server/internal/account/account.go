@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"financement/server/internal/password"
+	"financement/server/internal/removals"
 	"financement/server/internal/store"
 	"financement/server/internal/store/db"
 )
@@ -44,14 +45,18 @@ func (e WaitError) Error() string {
 
 type Options struct {
 	Store    *store.Store
+	Removals *removals.List
 	LimitKey []byte
 	Now      func() time.Time
+	Failed   func(error)
 }
 
 type Service struct {
 	store       *store.Store
+	removals    *removals.List
 	limitKey    []byte
 	now         func() time.Time
+	failed      func(error)
 	hasher      *password.Hasher
 	newAccounts *window
 }
@@ -71,8 +76,10 @@ type SignedIn struct {
 func New(options Options) *Service {
 	return &Service{
 		store:       options.Store,
+		removals:    options.Removals,
 		limitKey:    options.LimitKey,
 		now:         options.Now,
+		failed:      options.Failed,
 		hasher:      password.NewHasher(),
 		newAccounts: newWindow(newAccountsPerHour, newAccountsTimeFrame),
 	}

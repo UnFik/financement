@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"io"
 	"log/slog"
 	"net/http"
@@ -14,6 +15,7 @@ import (
 	"time"
 
 	"financement/server/internal/account"
+	"financement/server/internal/removals"
 	"financement/server/internal/store"
 )
 
@@ -43,28 +45,40 @@ func (c *testClock) add(duration time.Duration) {
 
 type testAPI struct {
 	running
-	clock  *testClock
-	store  *store.Store
-	folder string
+	clock    *testClock
+	store    *store.Store
+	removals *removals.List
+	service  *account.Service
+	folder   string
 }
 
 func startAPI(t *testing.T) *testAPI {
 	t.Helper()
-	folder := t.TempDir()
-	data, err := store.Open(context.Background(), filepath.Join(folder, "data", "server.db"), bytes.Repeat([]byte{1}, 32))
+	api := &testAPI{clock: &testClock{now: time.Date(2026, 12, 29, 8, 0, 0, 0, time.UTC)}, folder: t.TempDir()}
+	var err error
+	api.store, err = store.Open(context.Background(), filepath.Join(api.folder, "data", "server.db"), bytes.Repeat([]byte{1}, 32))
+	if err != nil {
+		t.Fatal(err)
+	}
+	api.removals, err = removals.Open(context.Background(), filepath.Join(api.folder, "data", "removals.db"), bytes.Repeat([]byte{2}, 32))
 	if err != nil {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() {
-		if err := data.Close(); err != nil {
+		if err := errors.Join(api.store.Close(), api.removals.Close()); err != nil {
 			t.Error(err)
 		}
 	})
-	clock := &testClock{now: time.Date(2026, 12, 29, 8, 0, 0, 0, time.UTC)}
-	service := account.New(account.Options{Store: data, LimitKey: bytes.Repeat([]byte{3}, 32), Now: clock.Now})
+	api.service = account.New(account.Options{
+		Store:    api.store,
+		Removals: api.removals,
+		LimitKey: bytes.Repeat([]byte{3}, 32),
+		Now:      api.clock.Now,
+		Failed:   func(err error) { t.Error(err) },
+	})
 	log := &safeBuffer{}
-	server := New(service, slog.New(slog.NewJSONHandler(log, nil)))
-	return &testAPI{running: startServer(t, server, log), clock: clock, store: data, folder: folder}
+	api.running = startServer(t, New(api.service, slog.New(slog.NewJSONHandler(log, nil))), log)
+	return api
 }
 
 type reply struct {

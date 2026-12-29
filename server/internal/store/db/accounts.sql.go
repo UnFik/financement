@@ -39,6 +39,25 @@ func (q *Queries) AddAccount(ctx context.Context, arg AddAccountParams) (int64, 
 	return result.RowsAffected()
 }
 
+const getAccount = `-- name: GetAccount :one
+SELECT id, email, email_key, password_hash, password_set_at, email_proved_at, created_at FROM accounts WHERE id = ?
+`
+
+func (q *Queries) GetAccount(ctx context.Context, id []byte) (Account, error) {
+	row := q.db.QueryRowContext(ctx, getAccount, id)
+	var i Account
+	err := row.Scan(
+		&i.ID,
+		&i.Email,
+		&i.EmailKey,
+		&i.PasswordHash,
+		&i.PasswordSetAt,
+		&i.EmailProvedAt,
+		&i.CreatedAt,
+	)
+	return i, err
+}
+
 const getAccountByEmail = `-- name: GetAccountByEmail :one
 SELECT id, email, email_key, password_hash, password_set_at, email_proved_at, created_at FROM accounts WHERE email_key = ?
 `

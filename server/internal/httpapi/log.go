@@ -2,13 +2,11 @@ package httpapi
 
 import (
 	"crypto/rand"
-	"errors"
-	"fmt"
 	"log/slog"
 	"net/http"
 	"time"
 
-	"github.com/ncruces/go-sqlite3"
+	"financement/server/internal/failure"
 )
 
 type requestLog struct {
@@ -29,26 +27,8 @@ func (e logEntry) end(status, size int) {
 }
 
 func (e logEntry) failed(value any) {
-	kind, code := failureKind(value)
+	kind, code := failure.Kind(value)
 	e.log.Error("failure", "kind", kind, "code", code)
-}
-
-func failureKind(value any) (string, int) {
-	err, isError := value.(error)
-	if !isError {
-		return fmt.Sprintf("%T", value), 0
-	}
-	var database sqlite3.ExtendedErrorCode
-	if errors.As(err, &database) {
-		return "database", int(database)
-	}
-	for {
-		next := errors.Unwrap(err)
-		if next == nil {
-			return fmt.Sprintf("%T", err), 0
-		}
-		err = next
-	}
 }
 
 type connectionLog struct {

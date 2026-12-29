@@ -11,3 +11,6 @@ ON CONFLICT (limit_key) DO UPDATE SET
 
 -- name: DeletePasswordLimit :exec
 DELETE FROM password_limits WHERE limit_key = ?;
+
+-- name: DeleteOldPasswordLimits :exec
+DELETE FROM password_limits WHERE last_failure_at <= ?;

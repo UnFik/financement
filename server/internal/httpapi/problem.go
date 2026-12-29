@@ -23,12 +23,13 @@ type problemBody struct {
 }
 
 var (
-	errNotFound       = problem{status: http.StatusNotFound, code: "not_found"}
-	errServer         = problem{status: http.StatusInternalServerError, code: "server_error"}
-	errBodyTooLarge   = problem{status: http.StatusRequestEntityTooLarge, code: "body_too_large"}
-	errBodyTooSlow    = problem{status: http.StatusRequestTimeout, code: "body_too_slow"}
-	errBodyNotJSON    = problem{status: http.StatusUnsupportedMediaType, code: "body_not_json"}
-	errBodyNotCorrect = problem{status: http.StatusBadRequest, code: "body_not_correct"}
+	errNotFound        = problem{status: http.StatusNotFound, code: "not_found"}
+	errServer          = problem{status: http.StatusInternalServerError, code: "server_error"}
+	errSessionRequired = problem{status: http.StatusUnauthorized, code: "session_required"}
+	errBodyTooLarge    = problem{status: http.StatusRequestEntityTooLarge, code: "body_too_large"}
+	errBodyTooSlow     = problem{status: http.StatusRequestTimeout, code: "body_too_slow"}
+	errBodyNotJSON     = problem{status: http.StatusUnsupportedMediaType, code: "body_not_json"}
+	errBodyNotCorrect  = problem{status: http.StatusBadRequest, code: "body_not_correct"}
 )
 
 var problems = []struct {
@@ -61,6 +62,10 @@ func problemOf(err error) (problem, bool) {
 	var wait account.WaitError
 	if errors.As(err, &wait) {
 		return problem{status: http.StatusTooManyRequests, code: wait.Code, wait: wait.Wait}, true
+	}
+	var ended account.SessionEndedError
+	if errors.As(err, &ended) {
+		return problem{status: http.StatusUnauthorized, code: ended.Reason}, true
 	}
 	for _, item := range problems {
 		if errors.Is(err, item.err) {

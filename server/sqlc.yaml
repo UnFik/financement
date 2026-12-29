@@ -9,3 +9,12 @@ sql:
         out: "internal/store/db"
         emit_pointers_for_null_types: true
         omit_unused_structs: true
+  - engine: "sqlite"
+    schema: "internal/removals/migrations"
+    queries: "internal/removals/queries"
+    gen:
+      go:
+        package: "db"
+        out: "internal/removals/db"
+        emit_pointers_for_null_types: true
+        omit_unused_structs: true

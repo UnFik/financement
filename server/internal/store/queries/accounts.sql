@@ -5,3 +5,6 @@ ON CONFLICT (email_key) DO NOTHING;
 
 -- name: GetAccountByEmail :one
 SELECT * FROM accounts WHERE email_key = ?;
+
+-- name: GetAccount :one
+SELECT * FROM accounts WHERE id = ?;

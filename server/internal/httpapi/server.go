@@ -21,18 +21,18 @@ type Server struct {
 }
 
 func New(service *account.Service, logger *slog.Logger) *Server {
-	return newServer(allRoutes(service), defaultLimits, logger)
+	return newServer(service, allRoutes(service), defaultLimits, logger)
 }
 
 func allRoutes(service *account.Service) []route {
 	return accountRoutes{service: service}.table()
 }
 
-func newServer(routes []route, limits limits, logger *slog.Logger) *Server {
+func newServer(service *account.Service, routes []route, limits limits, logger *slog.Logger) *Server {
 	return &Server{
 		limits: limits,
 		http: &http.Server{
-			Handler:           newHandler(routes, limits, requestLog{log: logger}),
+			Handler:           newHandler(service, routes, limits, requestLog{log: logger}),
 			ReadHeaderTimeout: limits.headers,
 			WriteTimeout:      limits.body + limits.answer,
 			IdleTimeout:       limits.idle,

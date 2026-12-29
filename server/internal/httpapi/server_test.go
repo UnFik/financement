@@ -42,7 +42,7 @@ type running struct {
 func startRoutes(t *testing.T, routes []route, limits limits) running {
 	t.Helper()
 	log := &safeBuffer{}
-	return startServer(t, newServer(routes, limits, slog.New(slog.NewJSONHandler(log, nil))), log)
+	return startServer(t, newServer(nil, routes, limits, slog.New(slog.NewJSONHandler(log, nil))), log)
 }
 
 func startServer(t *testing.T, server *Server, log *safeBuffer) running {

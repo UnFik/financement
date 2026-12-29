@@ -35,3 +35,109 @@ func (q *Queries) AddSession(ctx context.Context, arg AddSessionParams) (int64, 
 	}
 	return result.RowsAffected()
 }
+
+const endRemovedSession = `-- name: EndRemovedSession :exec
+DELETE FROM sessions WHERE token_hash = ?
+`
+
+func (q *Queries) EndRemovedSession(ctx context.Context, tokenHash []byte) error {
+	_, err := q.db.ExecContext(ctx, endRemovedSession, tokenHash)
+	return err
+}
+
+const endSession = `-- name: EndSession :exec
+DELETE FROM sessions WHERE token_hash = ? AND account_id = ?
+`
+
+type EndSessionParams struct {
+	TokenHash []byte
+	AccountID []byte
+}
+
+func (q *Queries) EndSession(ctx context.Context, arg EndSessionParams) error {
+	_, err := q.db.ExecContext(ctx, endSession, arg.TokenHash, arg.AccountID)
+	return err
+}
+
+const endSessions = `-- name: EndSessions :exec
+DELETE FROM sessions WHERE account_id = ?
+`
+
+func (q *Queries) EndSessions(ctx context.Context, accountID []byte) error {
+	_, err := q.db.ExecContext(ctx, endSessions, accountID)
+	return err
+}
+
+const endUnusedSessions = `-- name: EndUnusedSessions :exec
+DELETE FROM sessions WHERE last_used_at <= ?
+`
+
+func (q *Queries) EndUnusedSessions(ctx context.Context, lastUsedAt int64) error {
+	_, err := q.db.ExecContext(ctx, endUnusedSessions, lastUsedAt)
+	return err
+}
+
+const getSession = `-- name: GetSession :one
+SELECT account_id, last_used_at FROM sessions WHERE token_hash = ?
+`
+
+type GetSessionRow struct {
+	AccountID  []byte
+	LastUsedAt int64
+}
+
+func (q *Queries) GetSession(ctx context.Context, tokenHash []byte) (GetSessionRow, error) {
+	row := q.db.QueryRowContext(ctx, getSession, tokenHash)
+	var i GetSessionRow
+	err := row.Scan(&i.AccountID, &i.LastUsedAt)
+	return i, err
+}
+
+const listSessions = `-- name: ListSessions :many
+SELECT token_hash FROM sessions WHERE account_id = ?
+`
+
+func (q *Queries) ListSessions(ctx context.Context, accountID []byte) ([][]byte, error) {
+	rows, err := q.db.QueryContext(ctx, listSessions, accountID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items [][]byte
+	for rows.Next() {
+		var token_hash []byte
+		if err := rows.Scan(&token_hash); err != nil {
+			return nil, err
+		}
+		items = append(items, token_hash)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const useSession = `-- name: UseSession :exec
+UPDATE sessions SET last_used_at = ?1
+WHERE token_hash = ?2 AND account_id = ?3 AND last_used_at <= ?4
+`
+
+type UseSessionParams struct {
+	Now          int64
+	TokenHash    []byte
+	AccountID    []byte
+	WrittenUntil int64
+}
+
+func (q *Queries) UseSession(ctx context.Context, arg UseSessionParams) error {
+	_, err := q.db.ExecContext(ctx, useSession,
+		arg.Now,
+		arg.TokenHash,
+		arg.AccountID,
+		arg.WrittenUntil,
+	)
+	return err
+}
