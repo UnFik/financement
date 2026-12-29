@@ -150,7 +150,7 @@ func TestSlowRequestIsRefused(t *testing.T) {
 }
 
 func TestDefaultLimits(t *testing.T) {
-	server := New(slog.New(slog.DiscardHandler))
+	server := New(nil, slog.New(slog.DiscardHandler))
 	if server.http.ReadHeaderTimeout != 5*time.Second || defaultLimits.body != 15*time.Second || defaultLimits.answer != 30*time.Second || defaultLimits.bodySize != 65536 {
 		t.Fatal("the limits are different from the design")
 	}

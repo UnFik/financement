@@ -12,7 +12,9 @@ import (
 	"os/signal"
 	"path/filepath"
 	"syscall"
+	"time"
 
+	"financement/server/internal/account"
 	"financement/server/internal/config"
 	"financement/server/internal/httpapi"
 	"financement/server/internal/store"
@@ -54,12 +56,13 @@ func serve(ctx context.Context, settings config.Settings, log *slog.Logger) (err
 		return err
 	}
 	defer func() { err = errors.Join(err, data.Close()) }()
+	accounts := account.New(account.Options{Store: data, Now: time.Now})
 	listener, err := net.Listen("tcp4", settings.Listen)
 	if err != nil {
 		return fmt.Errorf("listen: %w", err)
 	}
 	log.Info("started")
-	if err := httpapi.New(log).Serve(ctx, listener); err != nil {
+	if err := httpapi.New(accounts, log).Serve(ctx, listener); err != nil {
 		return err
 	}
 	log.Info("stopped")

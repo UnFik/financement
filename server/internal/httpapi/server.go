@@ -9,6 +9,8 @@ import (
 	"net"
 	"net/http"
 	"time"
+
+	"financement/server/internal/account"
 )
 
 const stopMargin = 5 * time.Second
@@ -18,8 +20,12 @@ type Server struct {
 	limits limits
 }
 
-func New(logger *slog.Logger) *Server {
-	return newServer(nil, defaultLimits, logger)
+func New(service *account.Service, logger *slog.Logger) *Server {
+	return newServer(allRoutes(service), defaultLimits, logger)
+}
+
+func allRoutes(service *account.Service) []route {
+	return accountRoutes{service: service}.table()
 }
 
 func newServer(routes []route, limits limits, logger *slog.Logger) *Server {

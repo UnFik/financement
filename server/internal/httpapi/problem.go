@@ -1,10 +1,14 @@
 package httpapi
 
 import (
+	"context"
 	"errors"
 	"math"
 	"net/http"
 	"time"
+
+	"financement/server/internal/account"
+	"financement/server/internal/password"
 )
 
 type problem struct {
@@ -27,6 +31,20 @@ var (
 	errBodyNotCorrect = problem{status: http.StatusBadRequest, code: "body_not_correct"}
 )
 
+var problems = []struct {
+	err     error
+	problem problem
+}{
+	{account.ErrEmailNotCorrect, problem{status: http.StatusUnprocessableEntity, code: "email_not_correct"}},
+	{account.ErrEmailHasAccount, problem{status: http.StatusConflict, code: "email_has_account"}},
+	{account.ErrSignInRefused, problem{status: http.StatusForbidden, code: "sign_in_refused"}},
+	{password.ErrTooShort, problem{status: http.StatusUnprocessableEntity, code: "password_too_short"}},
+	{password.ErrTooLong, problem{status: http.StatusUnprocessableEntity, code: "password_too_long"}},
+	{password.ErrTooEasy, problem{status: http.StatusUnprocessableEntity, code: "password_too_easy"}},
+	{context.DeadlineExceeded, problem{status: http.StatusServiceUnavailable, code: "server_busy"}},
+	{context.Canceled, problem{status: http.StatusServiceUnavailable, code: "server_busy"}},
+}
+
 func (p problem) Error() string {
 	return p.code
 }
@@ -39,6 +57,15 @@ func problemOf(err error) (problem, bool) {
 	var known problem
 	if errors.As(err, &known) {
 		return known, true
+	}
+	var wait account.WaitError
+	if errors.As(err, &wait) {
+		return problem{status: http.StatusTooManyRequests, code: wait.Code, wait: wait.Wait}, true
+	}
+	for _, item := range problems {
+		if errors.Is(err, item.err) {
+			return item.problem, true
+		}
 	}
 	return errServer, false
 }

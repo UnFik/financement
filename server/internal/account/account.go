@@ -1,0 +1,186 @@
+package account
+
+import (
+	"context"
+	"crypto/rand"
+	"crypto/sha256"
+	"database/sql"
+	"encoding/base64"
+	"errors"
+	"fmt"
+	"time"
+
+	"financement/server/internal/password"
+	"financement/server/internal/store"
+	"financement/server/internal/store/db"
+)
+
+const (
+	idSize               = 16
+	tokenSize            = 32
+	newAccountsPerHour   = 10
+	newAccountsTimeFrame = time.Hour
+)
+
+var (
+	ErrEmailNotCorrect = errors.New("the email is not correct")
+	ErrEmailHasAccount = errors.New("the email has an account")
+	ErrSignInRefused   = errors.New("the email or the password is wrong")
+)
+
+const WaitNewAccounts = "too_many_accounts"
+
+type WaitError struct {
+	Code string
+	Wait time.Duration
+}
+
+func (e WaitError) Error() string {
+	return e.Code
+}
+
+type Options struct {
+	Store *store.Store
+	Now   func() time.Time
+}
+
+type Service struct {
+	store       *store.Store
+	now         func() time.Time
+	hasher      *password.Hasher
+	newAccounts *window
+}
+
+type Account struct {
+	ID          []byte
+	Email       string
+	EmailProved bool
+	Generation  []byte
+}
+
+type SignedIn struct {
+	Token   string
+	Account Account
+}
+
+func New(options Options) *Service {
+	return &Service{
+		store:       options.Store,
+		now:         options.Now,
+		hasher:      password.NewHasher(),
+		newAccounts: newWindow(newAccountsPerHour, newAccountsTimeFrame),
+	}
+}
+
+func (s *Service) Create(ctx context.Context, address, emailText, passwordText string) (SignedIn, error) {
+	email, err := parseEmail(emailText)
+	if err != nil {
+		return SignedIn{}, err
+	}
+	if err := password.Check(passwordText, email.key); err != nil {
+		return SignedIn{}, err
+	}
+	place, wait := s.newAccounts.take(address, s.now())
+	if wait > 0 {
+		return SignedIn{}, WaitError{Code: WaitNewAccounts, Wait: wait}
+	}
+	signedIn, err := s.create(ctx, email, passwordText)
+	if err != nil {
+		s.newAccounts.giveBack(address, place)
+	}
+	return signedIn, err
+}
+
+func (s *Service) create(ctx context.Context, email email, passwordText string) (SignedIn, error) {
+	_, err := s.store.GetAccountByEmail(ctx, email.key)
+	if err == nil {
+		return SignedIn{}, ErrEmailHasAccount
+	}
+	if !errors.Is(err, sql.ErrNoRows) {
+		return SignedIn{}, fmt.Errorf("find the account: %w", err)
+	}
+	hash, err := s.hasher.Hash(ctx, passwordText)
+	if err != nil {
+		return SignedIn{}, fmt.Errorf("calculate the password hash: %w", err)
+	}
+	id, now := make([]byte, idSize), s.now().UnixMilli()
+	rand.Read(id)
+	row := db.Account{ID: id, Email: email.text, EmailKey: email.key, PasswordHash: hash, PasswordSetAt: now, CreatedAt: now}
+	token := newToken()
+	err = s.store.Write(ctx, func(q *db.Queries) error {
+		added, err := q.AddAccount(ctx, db.AddAccountParams{
+			ID: row.ID, Email: row.Email, EmailKey: row.EmailKey, PasswordHash: row.PasswordHash, PasswordSetAt: row.PasswordSetAt, CreatedAt: row.CreatedAt,
+		})
+		if err != nil {
+			return fmt.Errorf("add the account: %w", err)
+		}
+		if added == 0 {
+			return ErrEmailHasAccount
+		}
+		return s.addSession(ctx, q, row, token)
+	})
+	if err != nil {
+		return SignedIn{}, err
+	}
+	return s.signedIn(ctx, row, token)
+}
+
+func (s *Service) SignIn(ctx context.Context, emailText, passwordText string) (SignedIn, error) {
+	email, err := parseEmail(emailText)
+	if err != nil {
+		return SignedIn{}, err
+	}
+	row, err := s.store.GetAccountByEmail(ctx, email.key)
+	if err != nil && !errors.Is(err, sql.ErrNoRows) {
+		return SignedIn{}, fmt.Errorf("find the account: %w", err)
+	}
+	correct, err := s.hasher.Verify(ctx, row.PasswordHash, passwordText)
+	if err != nil {
+		return SignedIn{}, fmt.Errorf("examine the password: %w", err)
+	}
+	if !correct {
+		return SignedIn{}, ErrSignInRefused
+	}
+	token := newToken()
+	if err := s.store.Write(ctx, func(q *db.Queries) error { return s.addSession(ctx, q, row, token) }); err != nil {
+		return SignedIn{}, err
+	}
+	return s.signedIn(ctx, row, token)
+}
+
+func (s *Service) addSession(ctx context.Context, q *db.Queries, row db.Account, token string) error {
+	added, err := q.AddSession(ctx, db.AddSessionParams{
+		TokenHash: hashOf(token), Now: s.now().UnixMilli(), AccountID: row.ID, PasswordHash: row.PasswordHash,
+	})
+	if err != nil {
+		return fmt.Errorf("add the session: %w", err)
+	}
+	if added == 0 {
+		return ErrSignInRefused
+	}
+	return nil
+}
+
+func (s *Service) signedIn(ctx context.Context, row db.Account, token string) (SignedIn, error) {
+	account, err := s.accountOf(ctx, row)
+	return SignedIn{Token: token, Account: account}, err
+}
+
+func (s *Service) accountOf(ctx context.Context, row db.Account) (Account, error) {
+	generation, err := s.store.GetGeneration(ctx)
+	if err != nil {
+		return Account{}, fmt.Errorf("read the generation: %w", err)
+	}
+	return Account{ID: row.ID, Email: row.Email, EmailProved: row.EmailProvedAt != nil, Generation: generation}, nil
+}
+
+func newToken() string {
+	token := make([]byte, tokenSize)
+	rand.Read(token)
+	return base64.RawURLEncoding.EncodeToString(token)
+}
+
+func hashOf(token string) []byte {
+	hash := sha256.Sum256([]byte(token))
+	return hash[:]
+}

@@ -3,3 +3,13 @@
 //   sqlc v1.32.0
 
 package db
+
+type Account struct {
+	ID            []byte
+	Email         string
+	EmailKey      string
+	PasswordHash  string
+	PasswordSetAt int64
+	EmailProvedAt *int64
+	CreatedAt     int64
+}
