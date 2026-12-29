@@ -311,7 +311,7 @@ When the plan does not have the tag, the limit came from a plan that lost a ques
 
 | Selected side | A part of the changes is on the other phone |
 |---|---|
-| The shown limits | The shown amounts do not change. The move waits with a mark until its deletion arrives |
+| The shown limits | The shown amounts do not change. The move waits with a mark until its deletion arrives. When the limit of the move in one category is deleted first, the app can show the question about two limits of the other category |
 | The limits of a move | A category can show the kept limit without the move, and another category the old limit. The move waits with a mark, and the group question can show again. The total of the group can be different from the two sides. The last deletion of a shown limit makes the move count |
 
 **Two different selections offline.** Each limit then has a kept version and a deleted version. No limit is lost: the app asks for each such limit to keep it or to delete it (decision 7). After these answers, the group question or the question about two limits shows again, until one selection ends it.
