@@ -36,14 +36,14 @@ Use sample data only. All email goes to the local folder.
 
 ## 2. Server: skeleton and account (Backend Developer)
 
-- [ ] 2.1 Make the Go program, the settings, the encrypted database, the first migration and the check command (`go vet`, `govulncheck`, `go test -race`). Test: a wrong key stops the start, the key is in no log, and a second start changes nothing
-- [ ] 2.2 Add the routes, the limits, the fixed error codes and the log. Test: a large body and a slow body are refused, and the log has no email, id, header or body (PRIV-1)
-- [ ] 2.3 Make an account and sign in, with Argon2id and the rules for the password. Test: 14 characters are refused and 15 are accepted, the three easy examples are refused, two fast requests make one account, and a new account for a known email gets the direct answer (SINK-12)
-- [ ] 2.4 Add the wait after five wrong passwords. Test: parallel requests get no sixth attempt, an unknown email gives the same answers, the wait ends after 15 minutes, and other sessions continue (AMAN-4)
-- [ ] 2.5 Add the sessions, the sign-out here and the sign-out on all devices. Test: an old token is refused, and the database has no readable token (AMAN-6)
-- [ ] 2.6 Add the proof of the email, the reset of the password, the two web pages and the local mail folder. Test: each link has its time limit, a reset link works one time, a reset ends all sessions and the wait, a new session needs a sign-in, and the token is in no request line (SINK-20, SINK-21, SINK-22)
-- [ ] 2.7 Delete the account with the password, and write it to `removals.db` first. Test: a stop between the two steps completes the deletion at the next start, a second request gives the same result, and a new account with the same email is empty (DATA-4)
-- [ ] 2.8 Add the test of two accounts that reads the route table. Test: the test fails when a data type has no read, change and delete case (AMAN-2, AMAN-3)
+- [x] 2.1 Make the Go program, the settings, the encrypted database, the first migration and the check command (`go vet`, `govulncheck`, `go test -race`). Test: a wrong key stops the start, the key is in no log, and a second start changes nothing
+- [x] 2.2 Add the routes, the limits, the fixed error codes and the log. Test: a large body and a slow body are refused, and the log has no email, id, header or body (PRIV-1)
+- [x] 2.3 Make an account and sign in, with Argon2id and the rules for the password. Test: 14 characters are refused and 15 are accepted, the three easy examples are refused, two fast requests make one account, and a new account for a known email gets the direct answer (SINK-12)
+- [x] 2.4 Add the wait after five wrong passwords. Test: parallel requests get no sixth attempt, an unknown email gives the same answers, the wait ends after 15 minutes, and other sessions continue (AMAN-4)
+- [x] 2.5 Add the sessions, the sign-out here and the sign-out on all devices. Test: an old token is refused, and the database has no readable token (AMAN-6)
+- [x] 2.6 Add the proof of the email, the reset of the password, the two web pages and the local mail folder. Test: each link has its time limit, a reset link works one time, a reset ends all sessions and the wait, a new session needs a sign-in, and the token is in no request line (SINK-20, SINK-21, SINK-22)
+- [x] 2.7 Delete the account with the password, and write it to `removals.db` first. Test: a stop between the two steps completes the deletion at the next start, a second request gives the same result, and a new account with the same email is empty (DATA-4)
+- [x] 2.8 Add the test of two accounts that reads the route table. Test: the test fails when a data type has no read, change and delete case (AMAN-2, AMAN-3)
 
 ## 3. Proof of the libraries on the emulator (Mobile Developer)
 
