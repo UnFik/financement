@@ -12,6 +12,7 @@ import { archiveWallet } from '@/data/wallets/walletRepository';
 import { parseLocalDate } from '@/domain/localDate';
 import { rupiah } from '@/domain/money';
 import { createTestData } from './createTestData';
+import { findRowsThatCannotWrap } from './rowWrap';
 import { findAccessProblems } from './screenAccess';
 import { expectPath, startApp } from './startApp';
 
@@ -98,14 +99,14 @@ async function createFilledData() {
 const settle = () =>
   waitFor(() => expect(screen.queryAllByRole('button').length).toBeGreaterThan(0));
 
-it('AKSES-1, AKSES-5: each control has a name and each amount has a sign or a word', async () => {
+it('AKSES-1, AKSES-3, AKSES-5: each control has a name, each amount has a sign or a word, and each row can wrap', async () => {
   await startApp(await createFilledData(), '/');
   await screen.findByRole('button', { name: /^Saldo pribadi/ });
   const problems: Record<string, string[]> = {};
   for (const page of pages) {
     await testRouter.push(page);
     await settle();
-    const found = findAccessProblems();
+    const found = [...findAccessProblems(), ...findRowsThatCannotWrap()];
     if (found.length > 0) problems[page] = found;
     await testRouter.back('/');
   }
@@ -118,6 +119,6 @@ it('AKSES-5: each control of the introduction has a name', async () => {
   for (const page of ['/onboarding', '/onboarding/privacy', '/onboarding/wallet'] as const) {
     await testRouter.push(page);
     await settle();
-    expect(findAccessProblems()).toEqual([]);
+    expect([...findAccessProblems(), ...findRowsThatCannotWrap()]).toEqual([]);
   }
 });

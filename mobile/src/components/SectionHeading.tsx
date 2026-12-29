@@ -12,7 +12,7 @@ interface SectionHeadingProps {
 export function SectionHeading({ title, detail, onPress }: SectionHeadingProps) {
   const { colors } = useTheme();
   const texts = (
-    <>
+    <View style={styles.texts}>
       <AppText
         variant="titleSection"
         accessibilityRole={onPress ? undefined : 'header'}
@@ -21,11 +21,11 @@ export function SectionHeading({ title, detail, onPress }: SectionHeadingProps) 
         {title}
       </AppText>
       {detail && (
-        <AppText variant="detailMuted" color="muted">
+        <AppText variant="detailMuted" color="muted" style={styles.detail}>
           {detail}
         </AppText>
       )}
-    </>
+    </View>
   );
   if (!onPress) return <View style={styles.heading}>{texts}</View>;
   return (
@@ -45,11 +45,18 @@ const styles = StyleSheet.create({
   heading: {
     minHeight: touchTarget,
     flexDirection: 'row',
-    flexWrap: 'wrap',
     alignItems: 'center',
     gap: gap.inline,
     borderRadius: radius.tile,
     paddingHorizontal: margin.row,
   },
-  title: { flexGrow: 1, flexShrink: 1 },
+  texts: {
+    flex: 1,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    columnGap: gap.inline,
+  },
+  title: { flexGrow: 1, maxWidth: '100%' },
+  detail: { maxWidth: '100%' },
 });

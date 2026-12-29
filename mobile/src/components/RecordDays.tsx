@@ -79,7 +79,7 @@ export function DayHeading({ title, total }: { title: string; total: Money | nul
         {title}
       </AppText>
       {amount && (
-        <AppText variant="detailMuted" color="muted">
+        <AppText variant="detailMuted" color="muted" style={styles.amount}>
           {amount}
         </AppText>
       )}
@@ -104,5 +104,6 @@ const styles = StyleSheet.create({
     paddingTop: inset.row,
     paddingBottom: gap.inline / 2,
   },
-  title: { flexGrow: 1, flexShrink: 1 },
+  title: { flexGrow: 1, maxWidth: '100%' },
+  amount: { maxWidth: '100%' },
 });
