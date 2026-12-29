@@ -14,7 +14,6 @@ export const laterParts = {
   reports: 'laterStage.reports',
   security: 'laterStage.security',
   sharedWallets: 'laterStage.sharedWallets',
-  startDay: 'laterStage.startDay',
   wealth: 'laterStage.wealth',
 } as const satisfies Record<string, TextKey>;
 

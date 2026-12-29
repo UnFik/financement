@@ -25,6 +25,7 @@ async function show({ isEncrypted = true } = {}) {
     {
       settings: SettingsScreen,
       'later/[part]': Page,
+      'start-day': Page,
       'categories/index': Page,
       'account/sign-in': Page,
     },
@@ -40,7 +41,6 @@ describe('SettingsScreen', () => {
   });
 
   it.each([
-    ['Awal bulan', 'startDay'],
     ['Notifikasi', 'notifications'],
     ['Transaksi rutin', 'recurring'],
     ['Impor transaksi', 'import'],
@@ -53,6 +53,12 @@ describe('SettingsScreen', () => {
     await fireEvent.press(await row(`${name}, Tahap berikutnya`));
     expect(screen).toHavePathname(`/later/${part}`);
     await testRouter.back('/settings');
+  });
+
+  it('TGL-5: "Awal bulan" shows the day 1 and opens its page', async () => {
+    await show();
+    await fireEvent.press(await row('Awal bulan, Tanggal 1'));
+    expect(screen).toHavePathname('/start-day');
   });
 
   it('UMUM-3: shows no account and no false state', async () => {

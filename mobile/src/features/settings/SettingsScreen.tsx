@@ -9,8 +9,10 @@ import { ListRow } from '@/components/ListRow';
 import { PageHeader } from '@/components/PageHeader';
 import { TestNotice } from '@/components/TestNotice';
 import type { Account } from '@/data/server/accountRepository';
+import { selectedStartDay } from '@/domain/period';
 import { useAccount } from '@/hooks/queries/useAccount';
 import { useCategories } from '@/hooks/queries/useCategories';
+import { useStartDayHistory } from '@/hooks/queries/useStartDay';
 import { useSyncStatus } from '@/hooks/queries/useSyncState';
 import { t } from '@/i18n';
 import { contentWidth, gap, inset, margin, radius, useTheme } from '@/theme';
@@ -22,8 +24,7 @@ type LaterRow =
   | 'notifications'
   | 'receiptPhotos'
   | 'recurring'
-  | 'security'
-  | 'startDay';
+  | 'security';
 
 type AccountPagePath = '/account/data' | '/account/security';
 
@@ -50,7 +51,8 @@ export function SettingsScreen() {
   const { data: categories } = useCategories();
   const { data: account, error: accountError } = useAccount();
   const { data: sync, error: syncError } = useSyncStatus();
-  const error = accountError ?? syncError;
+  const { data: startDays, error: startDayError } = useStartDayHistory();
+  const error = accountError ?? syncError ?? startDayError;
   if (error) throw error;
   const isSignedIn = account != null && account.endReason === null;
 
@@ -84,7 +86,14 @@ export function SettingsScreen() {
         </View>
         <TestNotice />
         <Group title={t('settings.groupRecords')}>
-          {later('startDay', 'calendar', 'lilac')}
+          <ListRow
+            title={t('settings.startDay')}
+            detail={startDays && t('settings.startDayValue', { day: selectedStartDay(startDays) })}
+            icon="calendar"
+            tone="lilac"
+            hasArrow
+            onPress={() => router.navigate('/start-day')}
+          />
           {later('notifications', 'phone', 'lilac')}
           <ListRow
             title={t('settings.categories')}

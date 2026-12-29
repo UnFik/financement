@@ -8,7 +8,6 @@ const names = {
   reports: 'Laporan',
   recurring: 'Transaksi rutin',
   import: 'Impor transaksi',
-  startDay: 'Awal bulan',
   notifications: 'Notifikasi',
   security: 'Keamanan',
   dataInfo: 'Tentang data',

@@ -12,7 +12,6 @@ export const laterStage = {
   reports: 'Laporan',
   security: 'Keamanan',
   sharedWallets: 'Dompet bersama',
-  startDay: 'Awal bulan',
   text: 'Halaman ini hanya ada di versi uji.',
   title: 'Belum tersedia',
   wealth: 'Kekayaan pribadi',

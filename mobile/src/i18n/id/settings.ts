@@ -19,5 +19,16 @@ export const settings = {
   recurring: 'Transaksi rutin',
   security: 'Keamanan',
   startDay: 'Awal bulan',
+  startDayValue: 'Tanggal %{day}',
+  startDayLabel: 'Tanggal awal · bawaan 1',
+  startDayChoose: 'Tanggal awal',
+  startDayTransitionPeriod: 'Periode peralihan',
+  startDayTransition: 'Peralihan',
+  startDayNext: 'Berikutnya',
+  startDayDays: '%{count} hari',
+  startDayPastStays: 'Periode yang lalu tetap sama.',
+  startDayNote:
+    'Berlaku untuk anggaran dan laporan pribadi. Tidak ada hari yang terlewat atau dihitung dua kali.',
+  startDaySave: 'Simpan',
   title: 'Pengaturan',
 } as const;

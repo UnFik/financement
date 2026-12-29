@@ -44,7 +44,7 @@ export function BudgetsScreen() {
         lead={{
           icon: 'calendar',
           label: t('budgets.startDay'),
-          onPress: () => router.navigate('/later/startDay'),
+          onPress: () => router.navigate('/start-day'),
         }}
         action={
           data?.canChange ? { icon: 'add', label: t('budgets.add'), onPress: openLimit } : undefined
