@@ -3,7 +3,10 @@
 /data/
 /keys/
 /mail/
+/backup/
 *.key
+*.age
+*.partial
 *.db*
 *.eml
 *.log

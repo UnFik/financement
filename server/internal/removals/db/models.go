@@ -4,6 +4,13 @@
 
 package db
 
+type PhoneList struct {
+	CopyHash  []byte
+	Number    int64
+	EntryHash []byte
+	WrittenAt int64
+}
+
 type Removal struct {
 	Kind      string
 	Hash      []byte

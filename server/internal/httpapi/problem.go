@@ -61,6 +61,7 @@ var problems = []struct {
 	{copies.ErrNumberWrong, problem{status: http.StatusConflict, code: "number_wrong"}},
 	{copies.ErrPhoneHeld, problem{status: http.StatusConflict, code: "phone_held"}},
 	{copies.ErrSendPart, problem{status: http.StatusUnprocessableEntity, code: "send_not_complete"}},
+	{copies.ErrNewerNeeded, problem{status: http.StatusConflict, code: "newer_list_needed"}},
 	{copies.ErrCount, errBodyNotCorrect},
 	{copies.ErrStepWrong, errBodyNotCorrect},
 	{account.ErrBusy, problem{status: http.StatusServiceUnavailable, code: "server_busy"}},

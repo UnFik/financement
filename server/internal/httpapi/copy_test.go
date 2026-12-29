@@ -42,7 +42,12 @@ func idOf(t *testing.T, text string) locked.ID {
 
 func (a *testAPI) startCopy(t *testing.T, email, password string) *testCopy {
 	t.Helper()
-	first := testPhone{Phone: lockedtest.NewPhone(), user: a.createProved(t, email, password)}
+	return a.startCopyAs(t, a.createProved(t, email, password), email, password)
+}
+
+func (a *testAPI) startCopyAs(t *testing.T, user signedInBody, email, password string) *testCopy {
+	t.Helper()
+	first := testPhone{Phone: lockedtest.NewPhone(), user: user}
 	c := &testCopy{testAPI: a, email: email, password: password, first: first}
 	c.Copy = lockedtest.StartCopy(t, idOf(t, first.user.Account.AccountID), first.Phone)
 	a.as(t, first.user, "POST", "/v1/copy", stepBodyOf(t, c.Steps[0])).wantNumber(t, 1)

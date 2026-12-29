@@ -25,6 +25,8 @@ type Step struct {
 	Join       locked.ID
 	Approval   []byte
 	Permission string
+	Phone      locked.ID
+	Signature  []byte
 }
 
 type change struct {
@@ -44,6 +46,7 @@ func (s *Service) Start(ctx context.Context, session account.Session, step Step)
 	if err != nil {
 		return 0, err
 	}
+	var newest locked.Entry
 	err = s.store.Write(ctx, func(q *db.Queries) error {
 		session, err := s.accounts.ConfirmSession(ctx, q, session)
 		if err != nil {
@@ -52,6 +55,7 @@ func (s *Service) Start(ctx context.Context, session account.Session, step Step)
 		history, _, err := s.load(ctx, q, session.AccountID())
 		if err == nil {
 			if known, _ := history.Entry(1); known.Hash == first.Hash {
+				newest = history.Newest()
 				return nil
 			}
 			return ErrExists
@@ -59,56 +63,98 @@ func (s *Service) Start(ctx context.Context, session account.Session, step Step)
 		if !errors.Is(err, ErrMissing) {
 			return err
 		}
-		row, err := q.GetAccount(ctx, session.AccountID())
-		if err != nil {
-			return fmt.Errorf("read the account: %w", err)
+		if err := s.wantNew(ctx, q, session, first.Copy); err != nil {
+			return err
 		}
-		if row.EmailProvedAt == nil {
-			return ErrEmailNotProved
-		}
-		_, deleted, err := s.removals.Find(ctx, removals.Copy, copyHash(first.Copy[:]))
+		newer, found, err := s.removals.FindPhoneList(ctx, copyHash(first.Copy[:]))
 		if err != nil {
 			return err
 		}
-		if deleted {
-			return ErrDeleted
+		if found && newer.Number > 1 {
+			return ErrNewerNeeded
 		}
-		history = locked.NewHistory(locked.ID(row.ID), first.Copy)
+		history = locked.NewHistory(locked.ID(session.AccountID()), first.Copy)
 		c := change{q: q, session: session, history: history, step: step}
 		if c.entry, err = history.Add(step.Entries[0]); err != nil {
 			return err
 		}
-		added, err := q.AddCopy(ctx, db.AddCopyParams{AccountID: row.ID, CopyID: first.Copy[:], ListNumber: 1, CreatedAt: s.now().UnixMilli()})
-		if err != nil {
-			return fmt.Errorf("add the copy: %w", err)
+		if err := s.addCopy(ctx, q, session, first.Copy); err != nil {
+			return err
 		}
-		if added == 0 {
-			return ErrDeleted
-		}
+		newest = c.entry
 		return s.apply(ctx, c)
 	})
-	return first.Number, err
-}
-
-func (s *Service) ChangeList(ctx context.Context, session account.Session, step Step) (uint32, error) {
-	if len(step.Entries) != 1 {
-		return 0, ErrStepWrong
-	}
-	parsed, err := locked.ParseEntry(step.Entries[0].Entry)
 	if err != nil {
 		return 0, err
 	}
+	return first.Number, s.keepPlace(ctx, newest)
+}
+
+func (s *Service) wantNew(ctx context.Context, q *db.Queries, session account.Session, copyID locked.ID) error {
+	row, err := q.GetAccount(ctx, session.AccountID())
+	if err != nil {
+		return fmt.Errorf("read the account: %w", err)
+	}
+	if row.EmailProvedAt == nil {
+		return ErrEmailNotProved
+	}
+	_, deleted, err := s.removals.Find(ctx, removals.Copy, copyHash(copyID[:]))
+	if err != nil {
+		return err
+	}
+	if deleted {
+		return ErrDeleted
+	}
+	return nil
+}
+
+func (s *Service) addCopy(ctx context.Context, q *db.Queries, session account.Session, copyID locked.ID) error {
+	added, err := q.AddCopy(ctx, db.AddCopyParams{AccountID: session.AccountID(), CopyID: copyID[:], ListNumber: 1, CreatedAt: s.now().UnixMilli()})
+	if err != nil {
+		return fmt.Errorf("add the copy: %w", err)
+	}
+	if added == 0 {
+		return ErrDeleted
+	}
+	return nil
+}
+
+func (s *Service) ChangeList(ctx context.Context, session account.Session, step Step) (uint32, error) {
+	if len(step.Entries) == 0 {
+		return 0, ErrStepWrong
+	}
+	last, err := locked.ParseEntry(step.Entries[len(step.Entries)-1].Entry)
+	if err != nil {
+		return 0, err
+	}
+	var newest locked.Entry
 	err = s.store.Write(ctx, func(q *db.Queries) error {
 		session, err := s.accounts.ConfirmSession(ctx, q, session)
 		if err != nil {
 			return err
 		}
 		history, _, err := s.load(ctx, q, session.AccountID())
+		if errors.Is(err, ErrMissing) {
+			newest = last
+			return s.returnCopy(ctx, q, session, step, last)
+		}
 		if err != nil {
 			return err
 		}
-		if known, found := history.Entry(parsed.Number); found && known.Hash == parsed.Hash {
+		if known, found := history.Entry(last.Number); found && known.Hash == last.Hash {
+			newest = history.Newest()
 			return nil
+		}
+		newest = last
+		behind, err := s.behind(ctx, q, session.AccountID())
+		if err != nil {
+			return err
+		}
+		if behind != nil {
+			return s.catchUp(ctx, q, session, history, step, last, *behind)
+		}
+		if len(step.Entries) != 1 {
+			return ErrStepWrong
 		}
 		c := change{q: q, session: session, history: history, step: step, before: history.Newest()}
 		if c.entry, err = history.Add(step.Entries[0]); err != nil {
@@ -119,7 +165,10 @@ func (s *Service) ChangeList(ctx context.Context, session account.Session, step 
 		}
 		return s.apply(ctx, c)
 	})
-	return parsed.Number, err
+	if err != nil {
+		return 0, err
+	}
+	return last.Number, s.keepPlace(ctx, newest)
 }
 
 func (s *Service) permit(ctx context.Context, c change) error {
@@ -185,31 +234,40 @@ func (s *Service) apply(ctx context.Context, c change) error {
 	if err := s.addEntry(ctx, c.q, c.before, c.entry, c.step.Entries[0]); err != nil {
 		return err
 	}
-	return s.addKeys(ctx, c)
+	return s.addKeys(ctx, c.q, c.entry, c.step)
 }
 
 func (c change) checkBoxes() error {
-	receivers, oldKeys := []locked.ID{}, 0
+	receivers, firstOld, oldKeys := []locked.ID{}, c.before.Key, 0
 	switch c.entry.Kind {
 	case locked.Add:
 		receivers = append(receivers, c.entry.Phones[len(c.entry.Phones)-1].ID)
 	case locked.Start, locked.NewKeys:
-		receivers = append(receivers, locked.RecoveryKey)
-		for _, phone := range c.entry.Phones {
-			receivers = append(receivers, phone.ID)
-		}
+		receivers = allReceivers(c.entry)
 		oldKeys = int(c.entry.Key - max(c.before.Key, 1))
 	}
-	if len(c.step.KeyBoxes) != len(receivers) || len(c.step.OldKeys) != oldKeys {
+	return c.step.checkBoxes(receivers, firstOld, oldKeys)
+}
+
+func allReceivers(entry locked.Entry) []locked.ID {
+	receivers := []locked.ID{locked.RecoveryKey}
+	for _, phone := range entry.Phones {
+		receivers = append(receivers, phone.ID)
+	}
+	return receivers
+}
+
+func (s Step) checkBoxes(receivers []locked.ID, firstOld uint32, oldKeys int) error {
+	if len(s.KeyBoxes) != len(receivers) || len(s.OldKeys) != oldKeys {
 		return ErrKeyBoxes
 	}
 	for _, receiver := range receivers {
-		if len(c.step.KeyBoxes[receiver]) != locked.KeyBoxSize {
+		if len(s.KeyBoxes[receiver]) != locked.KeyBoxSize {
 			return ErrKeyBoxes
 		}
 	}
-	for index, old := range c.step.OldKeys {
-		if old.OldNumber != c.before.Key+uint32(index) || old.NewNumber != old.OldNumber+1 || len(old.Box) != locked.OldKeyBoxSize {
+	for index, old := range s.OldKeys {
+		if old.OldNumber != firstOld+uint32(index) || old.NewNumber != old.OldNumber+1 || len(old.Box) != locked.OldKeyBoxSize {
 			return ErrKeyBoxes
 		}
 	}
@@ -262,19 +320,19 @@ func (s *Service) removePhone(ctx context.Context, q *db.Queries, accountID, pho
 	return s.accounts.RemovePhone(ctx, q, accountID, phoneID)
 }
 
-func (s *Service) addKeys(ctx context.Context, c change) error {
-	accountID, key := c.entry.Account[:], int64(c.entry.Key)
-	if err := c.q.DeleteKeyBoxes(ctx, db.DeleteKeyBoxesParams{AccountID: accountID, KeyNumber: key}); err != nil {
+func (s *Service) addKeys(ctx context.Context, q *db.Queries, entry locked.Entry, step Step) error {
+	accountID, key := entry.Account[:], int64(entry.Key)
+	if err := q.DeleteKeyBoxes(ctx, db.DeleteKeyBoxesParams{AccountID: accountID, KeyNumber: key}); err != nil {
 		return fmt.Errorf("delete the key boxes of the old key: %w", err)
 	}
-	for receiver, box := range c.step.KeyBoxes {
-		err := c.q.AddKeyBox(ctx, db.AddKeyBoxParams{AccountID: accountID, KeyNumber: key, Receiver: receiver[:], Box: box})
+	for receiver, box := range step.KeyBoxes {
+		err := q.AddKeyBox(ctx, db.AddKeyBoxParams{AccountID: accountID, KeyNumber: key, Receiver: receiver[:], Box: box})
 		if err != nil {
 			return fmt.Errorf("add a key box: %w", err)
 		}
 	}
-	for _, old := range c.step.OldKeys {
-		err := c.q.AddOldKey(ctx, db.AddOldKeyParams{
+	for _, old := range step.OldKeys {
+		err := q.AddOldKey(ctx, db.AddOldKeyParams{
 			AccountID: accountID, OldNumber: int64(old.OldNumber), NewNumber: int64(old.NewNumber), Box: old.Box,
 		})
 		if err != nil {
@@ -290,6 +348,7 @@ type Keys struct {
 	Phone   bool
 	KeyBox  []byte
 	OldKeys []OldKey
+	Newer   *Place
 }
 
 func (s *Service) Keys(ctx context.Context, session account.Session) (Keys, error) {
@@ -310,11 +369,17 @@ func (s *Service) Keys(ctx context.Context, session account.Session) (Keys, erro
 			}
 			receiver, keys.Phone = phone, true
 		}
-		box, err := q.GetKeyBox(ctx, db.GetKeyBoxParams{AccountID: session.AccountID(), KeyNumber: int64(history.Newest().Key), Receiver: receiver[:]})
-		if err != nil && !errors.Is(err, sql.ErrNoRows) {
-			return fmt.Errorf("read the key box: %w", err)
+		keys.Newer, err = s.behind(ctx, q, session.AccountID())
+		if err != nil {
+			return err
 		}
-		keys.KeyBox = box
+		if keys.Newer == nil {
+			box, err := q.GetKeyBox(ctx, db.GetKeyBoxParams{AccountID: session.AccountID(), KeyNumber: int64(history.Newest().Key), Receiver: receiver[:]})
+			if err != nil && !errors.Is(err, sql.ErrNoRows) {
+				return fmt.Errorf("read the key box: %w", err)
+			}
+			keys.KeyBox = box
+		}
 		old, err := q.ListOldKeys(ctx, session.AccountID())
 		if err != nil {
 			return fmt.Errorf("read the old keys: %w", err)
@@ -336,6 +401,13 @@ func (s *Service) Connect(ctx context.Context, session account.Session, phoneID 
 		history, _, err := s.load(ctx, q, session.AccountID())
 		if err != nil {
 			return err
+		}
+		behind, err := s.behind(ctx, q, session.AccountID())
+		if err != nil {
+			return err
+		}
+		if behind != nil {
+			return ErrNewerNeeded
 		}
 		return s.connect(ctx, q, session, history, phoneID, signature)
 	})

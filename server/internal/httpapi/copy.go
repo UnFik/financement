@@ -73,6 +73,13 @@ type stepBody struct {
 	OldKeys    []oldKeyBody `json:"old_keys"`
 	JoinID     wireID       `json:"join_id"`
 	Approval   []byte       `json:"approval"`
+	PhoneID    wireID       `json:"phone_id"`
+	Signature  []byte       `json:"phone_signature"`
+}
+
+type listPlaceBody struct {
+	Number int64    `json:"number"`
+	Hash   wireHash `json:"hash"`
 }
 
 type listNumberBody struct {
@@ -80,11 +87,12 @@ type listNumberBody struct {
 }
 
 type keysBody struct {
-	CopyID     wireID       `json:"copy_id"`
-	List       []entryBody  `json:"list"`
-	KeyBox     []byte       `json:"key_box"`
-	CodeKeyBox []byte       `json:"code_key_box"`
-	OldKeys    []oldKeyBody `json:"old_keys"`
+	CopyID     wireID         `json:"copy_id"`
+	List       []entryBody    `json:"list"`
+	KeyBox     []byte         `json:"key_box"`
+	CodeKeyBox []byte         `json:"code_key_box"`
+	OldKeys    []oldKeyBody   `json:"old_keys"`
+	NewerList  *listPlaceBody `json:"newer_list"`
 }
 
 type connectBody struct {
@@ -158,6 +166,7 @@ func stepOf(c *call) (copies.Step, error) {
 	}
 	step := copies.Step{
 		KeyBoxes: map[locked.ID][]byte{}, Join: locked.ID(input.JoinID), Approval: input.Approval, Permission: c.request.Header.Get(permissionHeader),
+		Phone: locked.ID(input.PhoneID), Signature: input.Signature,
 	}
 	for _, entry := range input.Entries {
 		step.Entries = append(step.Entries, locked.Step{Entry: entry.Entry, Signature: entry.Signature, CodeSignature: entry.CodeSignature})
@@ -189,6 +198,9 @@ func (r copyRoutes) keys(c *call) (answer, error) {
 	}
 	for index, old := range keys.OldKeys {
 		body.OldKeys[index] = oldKeyBody(old)
+	}
+	if keys.Newer != nil {
+		body.NewerList = &listPlaceBody{Number: keys.Newer.Number, Hash: wireHash(keys.Newer.Hash)}
 	}
 	if keys.Phone {
 		body.KeyBox = keys.KeyBox

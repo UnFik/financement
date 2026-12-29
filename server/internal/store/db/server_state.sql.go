@@ -9,6 +9,23 @@ import (
 	"context"
 )
 
+const countRestored = `-- name: CountRestored :one
+SELECT (SELECT COUNT(*) FROM accounts) AS accounts, (SELECT COUNT(*) FROM copies) AS copies, (SELECT COUNT(*) FROM changes) AS changes
+`
+
+type CountRestoredRow struct {
+	Accounts int64
+	Copies   int64
+	Changes  int64
+}
+
+func (q *Queries) CountRestored(ctx context.Context) (CountRestoredRow, error) {
+	row := q.db.QueryRowContext(ctx, countRestored)
+	var i CountRestoredRow
+	err := row.Scan(&i.Accounts, &i.Copies, &i.Changes)
+	return i, err
+}
+
 const getGeneration = `-- name: GetGeneration :one
 SELECT generation FROM server_state WHERE id = 1
 `
@@ -18,4 +35,24 @@ func (q *Queries) GetGeneration(ctx context.Context) ([]byte, error) {
 	var generation []byte
 	err := row.Scan(&generation)
 	return generation, err
+}
+
+const getRestoreTime = `-- name: GetRestoreTime :one
+SELECT restored_at FROM server_state WHERE id = 1
+`
+
+func (q *Queries) GetRestoreTime(ctx context.Context) (*int64, error) {
+	row := q.db.QueryRowContext(ctx, getRestoreTime)
+	var restored_at *int64
+	err := row.Scan(&restored_at)
+	return restored_at, err
+}
+
+const startNewGeneration = `-- name: StartNewGeneration :exec
+UPDATE server_state SET generation = randomblob(16), restored_at = ? WHERE id = 1
+`
+
+func (q *Queries) StartNewGeneration(ctx context.Context, restoredAt *int64) error {
+	_, err := q.db.ExecContext(ctx, startNewGeneration, restoredAt)
+	return err
 }

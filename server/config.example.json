@@ -6,5 +6,9 @@
   "mail": {
     "kind": "folder",
     "folder": "/absolute/path/financement-server/mail"
+  },
+  "backup": {
+    "folder": "/absolute/path/financement-server/backup",
+    "public_key_file": "/absolute/path/financement-server/keys/backup-public.key"
   }
 }

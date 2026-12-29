@@ -285,12 +285,14 @@ A join that is wrong, old, used or of a different account gives `join_not_valid`
 ## After a restore of the server
 
 1. `GET /v1/account` has a new `generation`.
-2. `GET /v1/copy/keys`. When `newer_list` is not `null`, a phone that has this entry sends all entries that the server does not have, in one list step. The last entry must be the entry in `newer_list`. The phone makes new key boxes and old key boxes, because it has the data keys. `phone_id` and `phone_signature` are the values of "Connect the session". They also connect this session.
-3. When the server has no copy, but no phone deleted it, the phone sends the same step with all entries from number 1 to `POST /v1/copy/keys`. `copy_deleted` tells that the user deleted the copy. `copy_missing` tells that the server does not know this list.
-4. The phone reads `own` and sends its missing changes again, with the first sends and in the original order.
+2. `GET /v1/copy/keys`. When `newer_list` is not `null`, a phone that has this entry sends all entries that the server does not have, in one list step. The last entry must be the entry in `newer_list`. The phone makes new key boxes and old key boxes, because it has the data keys. `old_keys` has one box for each old key, from key 1. The server replaces all earlier boxes. `phone_id` and `phone_signature` are the values of "Connect the session". They also connect this session.
+3. When the server has no copy, but no phone deleted it, the phone sends the same step with all entries from number 1 to `POST /v1/copy/keys`. `copy_deleted` tells that the user deleted the copy. `copy_missing` tells that the server does not know this list. The phone can then start the copy again with `POST /v1/copy`. That request gives `newer_list_needed` when the server knows a longer list of this copy.
+4. The phone reads `own` and sends its missing changes again, with the first sends and in the original order. When the content of a change was permanently removed, the phone omits `box`. After a restore, the server accepts this also for a number that it does not have.
 5. The phone gets all changes with `after=0`.
 
 Until step 2 is complete, the server gives no key box, accepts no other entry and connects no session. It gives `newer_list_needed`. A connected session can still get changes.
+
+When the newer list removes a phone, the server deletes the changes of this phone that are above its last number in the list. Links in emails and password permissions from before the restore are not valid. The app asks for new ones.
 
 ## Codes for the locked copy
 

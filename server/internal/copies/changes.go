@@ -41,20 +41,21 @@ type storedChange struct {
 }
 
 type sending struct {
-	q       *db.Queries
-	account []byte
-	phone   db.Phone
-	history *locked.History
-	chain   *locked.Chain
-	sends   []Send
-	sendIDs map[int]int64
-	full    map[int]bool
-	stored  map[locked.ID]storedChange
-	removed map[locked.ID]bool
-	highest uint32
-	last    locked.Hash
-	place   int64
-	held    bool
+	q        *db.Queries
+	account  []byte
+	phone    db.Phone
+	history  *locked.History
+	chain    *locked.Chain
+	sends    []Send
+	sendIDs  map[int]int64
+	full     map[int]bool
+	stored   map[locked.ID]storedChange
+	removed  map[locked.ID]bool
+	highest  uint32
+	last     locked.Hash
+	place    int64
+	held     bool
+	restored bool
 }
 
 func (s *Service) Send(ctx context.Context, session account.Session, sends []Send) ([]int64, error) {
@@ -82,6 +83,11 @@ func (s *Service) Send(ctx context.Context, session account.Session, sends []Sen
 		work := sending{
 			q: q, account: row.ID, phone: phone, history: history, sends: sends, sendIDs: map[int]int64{}, held: s.now().UnixMilli() < phone.HeldUntil,
 		}
+		restoredAt, err := q.GetRestoreTime(ctx)
+		if err != nil {
+			return fmt.Errorf("read the time of the restore: %w", err)
+		}
+		work.restored = restoredAt != nil
 		if err := work.checkChanges(changes); err != nil {
 			return err
 		}
@@ -249,7 +255,7 @@ func (w *sending) storeOne(ctx context.Context, change sentChange) (int64, error
 	if w.held {
 		return 0, ErrPhoneHeld
 	}
-	if isNew && len(change.Box) == 0 {
+	if isNew && len(change.Box) == 0 && !w.restored {
 		return 0, locked.BoxDamaged
 	}
 	if isNew && !w.full[change.send] {

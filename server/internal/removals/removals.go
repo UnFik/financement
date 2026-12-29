@@ -91,10 +91,63 @@ func (l *List) All(ctx context.Context) ([]Entry, error) {
 	return entries, nil
 }
 
+type PhoneList struct {
+	Copy   []byte
+	Number int64
+	Entry  []byte
+	At     time.Time
+}
+
+func (l *List) KeepPhoneLists(ctx context.Context, lists ...PhoneList) error {
+	return l.database.Write(ctx, func(tx *sql.Tx) error {
+		queries := db.New(tx)
+		for _, list := range lists {
+			err := queries.KeepPhoneList(ctx, db.KeepPhoneListParams{
+				CopyHash: list.Copy, Number: list.Number, EntryHash: list.Entry, WrittenAt: list.At.UnixMilli(),
+			})
+			if err != nil {
+				return fmt.Errorf("keep the place of a phone list: %w", err)
+			}
+		}
+		return nil
+	})
+}
+
+func (l *List) FindPhoneList(ctx context.Context, copyHash []byte) (PhoneList, bool, error) {
+	row, err := l.queries.GetPhoneList(ctx, copyHash)
+	if errors.Is(err, sql.ErrNoRows) {
+		return PhoneList{}, false, nil
+	}
+	if err != nil {
+		return PhoneList{}, false, fmt.Errorf("find the place of a phone list: %w", err)
+	}
+	return phoneListOf(row), true, nil
+}
+
+func (l *List) PhoneLists(ctx context.Context) ([]PhoneList, error) {
+	rows, err := l.queries.ListPhoneLists(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("read the places of the phone lists: %w", err)
+	}
+	lists := make([]PhoneList, len(rows))
+	for index, row := range rows {
+		lists[index] = phoneListOf(row)
+	}
+	return lists, nil
+}
+
+func phoneListOf(row db.PhoneList) PhoneList {
+	return PhoneList{Copy: row.CopyHash, Number: row.Number, Entry: row.EntryHash, At: time.UnixMilli(row.WrittenAt)}
+}
+
 func (l *List) DeleteOld(ctx context.Context, until time.Time) error {
 	return l.database.Write(ctx, func(tx *sql.Tx) error {
-		if err := db.New(tx).DeleteOldRemovals(ctx, until.UnixMilli()); err != nil {
+		queries := db.New(tx)
+		if err := queries.DeleteOldRemovals(ctx, until.UnixMilli()); err != nil {
 			return fmt.Errorf("delete the old removals: %w", err)
+		}
+		if err := queries.DeleteOldPhoneLists(ctx, until.UnixMilli()); err != nil {
+			return fmt.Errorf("delete the old places of the phone lists: %w", err)
 		}
 		return nil
 	})

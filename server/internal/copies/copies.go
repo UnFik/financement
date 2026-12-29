@@ -29,6 +29,7 @@ var (
 	ErrSendPart       = errors.New("a new send does not have all its changes")
 	ErrCount          = errors.New("the request has the wrong number of parts")
 	ErrStepWrong      = errors.New("the step has the wrong number of entries")
+	ErrNewerNeeded    = errors.New("the server waits for the newer phone list")
 )
 
 type Options struct {

@@ -303,7 +303,7 @@ func TestRemoveAPhone(t *testing.T) {
 	if !bytes.Equal(keys.KeyBox, body.KeyBoxes[1].Box) || len(keys.OldKeys) != 1 || keys.OldKeys[0].NewNumber != 2 {
 		t.Fatalf("got %+v", keys)
 	}
-	boxes, err := c.openDatabase(t, "server.db", 1).Query("SELECT key_number, receiver FROM key_boxes")
+	boxes, err := c.openDatabase(t, "server.db").Query("SELECT key_number, receiver FROM key_boxes")
 	if err != nil {
 		t.Fatal(err)
 	}

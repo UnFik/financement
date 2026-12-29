@@ -15,11 +15,13 @@ type Account struct {
 }
 
 type Copy struct {
-	AccountID  []byte
-	CopyID     []byte
-	LastPlace  int64
-	ListNumber int64
-	CreatedAt  int64
+	AccountID   []byte
+	CopyID      []byte
+	LastPlace   int64
+	ListNumber  int64
+	CreatedAt   int64
+	NewerNumber *int64
+	NewerHash   []byte
 }
 
 type Join struct {

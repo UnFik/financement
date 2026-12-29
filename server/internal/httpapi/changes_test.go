@@ -63,7 +63,7 @@ func (c *testCopy) page(t *testing.T, phone testPhone, query string) pageBody {
 func (c *testCopy) count(t *testing.T, table string) int {
 	t.Helper()
 	var count int
-	if err := c.openDatabase(t, "server.db", 1).QueryRow("SELECT COUNT(*) FROM " + table).Scan(&count); err != nil {
+	if err := c.openDatabase(t, "server.db").QueryRow("SELECT COUNT(*) FROM " + table).Scan(&count); err != nil {
 		t.Fatal(err)
 	}
 	return count
@@ -183,7 +183,7 @@ func TestSendAndGetChanges(t *testing.T) {
 	for _, query := range []string{"?after=-1", "?limit=0", "?limit=101", "?after=x"} {
 		c.as(t, other.user, "GET", "/v1/copy/changes"+query, nil).want(t, 400, "body_not_correct")
 	}
-	rows, err := c.openDatabase(t, "server.db", 1).Query("SELECT change_id, item_id, phone_id, phone_number, key_number FROM changes ORDER BY place")
+	rows, err := c.openDatabase(t, "server.db").Query("SELECT change_id, item_id, phone_id, phone_number, key_number FROM changes ORDER BY place")
 	if err != nil {
 		t.Fatal(err)
 	}

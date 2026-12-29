@@ -147,6 +147,15 @@ func (q *Queries) AddPhone(ctx context.Context, arg AddPhoneParams) error {
 	return err
 }
 
+const deleteAllKeyBoxes = `-- name: DeleteAllKeyBoxes :exec
+DELETE FROM key_boxes WHERE account_id = ?
+`
+
+func (q *Queries) DeleteAllKeyBoxes(ctx context.Context, accountID []byte) error {
+	_, err := q.db.ExecContext(ctx, deleteAllKeyBoxes, accountID)
+	return err
+}
+
 const deleteCopy = `-- name: DeleteCopy :exec
 DELETE FROM copies WHERE account_id = ?
 `
@@ -193,8 +202,17 @@ func (q *Queries) DeleteOldJoins(ctx context.Context, expiresAt int64) error {
 	return err
 }
 
+const deleteOldKeys = `-- name: DeleteOldKeys :exec
+DELETE FROM old_keys WHERE account_id = ?
+`
+
+func (q *Queries) DeleteOldKeys(ctx context.Context, accountID []byte) error {
+	_, err := q.db.ExecContext(ctx, deleteOldKeys, accountID)
+	return err
+}
+
 const getCopy = `-- name: GetCopy :one
-SELECT account_id, copy_id, last_place, list_number, created_at FROM copies WHERE account_id = ?
+SELECT account_id, copy_id, last_place, list_number, created_at, newer_number, newer_hash FROM copies WHERE account_id = ?
 `
 
 func (q *Queries) GetCopy(ctx context.Context, accountID []byte) (Copy, error) {
@@ -206,6 +224,8 @@ func (q *Queries) GetCopy(ctx context.Context, accountID []byte) (Copy, error) {
 		&i.LastPlace,
 		&i.ListNumber,
 		&i.CreatedAt,
+		&i.NewerNumber,
+		&i.NewerHash,
 	)
 	return i, err
 }
@@ -297,12 +317,15 @@ func (q *Queries) HoldPhone(ctx context.Context, arg HoldPhoneParams) (int64, er
 }
 
 const listCopies = `-- name: ListCopies :many
-SELECT account_id, copy_id FROM copies
+SELECT copies.account_id, copies.copy_id, copies.list_number, phone_list.entry_hash
+FROM copies LEFT JOIN phone_list ON phone_list.account_id = copies.account_id AND phone_list.number = copies.list_number
 `
 
 type ListCopiesRow struct {
-	AccountID []byte
-	CopyID    []byte
+	AccountID  []byte
+	CopyID     []byte
+	ListNumber int64
+	EntryHash  []byte
 }
 
 func (q *Queries) ListCopies(ctx context.Context) ([]ListCopiesRow, error) {
@@ -314,7 +337,12 @@ func (q *Queries) ListCopies(ctx context.Context) ([]ListCopiesRow, error) {
 	var items []ListCopiesRow
 	for rows.Next() {
 		var i ListCopiesRow
-		if err := rows.Scan(&i.AccountID, &i.CopyID); err != nil {
+		if err := rows.Scan(
+			&i.AccountID,
+			&i.CopyID,
+			&i.ListNumber,
+			&i.EntryHash,
+		); err != nil {
 			return nil, err
 		}
 		items = append(items, i)
@@ -438,6 +466,28 @@ func (q *Queries) ListPhones(ctx context.Context, accountID []byte) ([]Phone, er
 	return items, nil
 }
 
+const lowerLastNumber = `-- name: LowerLastNumber :exec
+UPDATE phones SET last_number = ?1, last_hash = ?2
+WHERE account_id = ?3 AND phone_id = ?4 AND last_number > ?1
+`
+
+type LowerLastNumberParams struct {
+	Number    int64
+	Hash      []byte
+	AccountID []byte
+	PhoneID   []byte
+}
+
+func (q *Queries) LowerLastNumber(ctx context.Context, arg LowerLastNumberParams) error {
+	_, err := q.db.ExecContext(ctx, lowerLastNumber,
+		arg.Number,
+		arg.Hash,
+		arg.AccountID,
+		arg.PhoneID,
+	)
+	return err
+}
+
 const removePhone = `-- name: RemovePhone :exec
 UPDATE phones SET removed_at = ? WHERE account_id = ? AND phone_id = ?
 `
@@ -464,6 +514,21 @@ type SetListNumberParams struct {
 
 func (q *Queries) SetListNumber(ctx context.Context, arg SetListNumberParams) error {
 	_, err := q.db.ExecContext(ctx, setListNumber, arg.ListNumber, arg.AccountID)
+	return err
+}
+
+const setNewerList = `-- name: SetNewerList :exec
+UPDATE copies SET newer_number = ?, newer_hash = ? WHERE account_id = ?
+`
+
+type SetNewerListParams struct {
+	NewerNumber *int64
+	NewerHash   []byte
+	AccountID   []byte
+}
+
+func (q *Queries) SetNewerList(ctx context.Context, arg SetNewerListParams) error {
+	_, err := q.db.ExecContext(ctx, setNewerList, arg.NewerNumber, arg.NewerHash, arg.AccountID)
 	return err
 }
 

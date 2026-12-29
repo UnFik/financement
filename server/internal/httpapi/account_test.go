@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"financement/server/internal/account"
+	"financement/server/internal/config"
 	"financement/server/internal/copies"
 	"financement/server/internal/removals"
 	"financement/server/internal/store"
@@ -27,6 +28,14 @@ const (
 	sariPassword = "gajah minum teh di atap"
 	budiPassword = "kucing membaca koran pagi"
 )
+
+var testKeys = sync.OnceValue(func() config.Keys {
+	keys, err := config.ParseKeys(bytes.Repeat([]byte("1f"), 32))
+	if err != nil {
+		panic(err)
+	}
+	return keys
+})()
 
 type testClock struct {
 	mutex sync.Mutex
@@ -60,13 +69,18 @@ type testAPI struct {
 func startAPI(t *testing.T) *testAPI {
 	t.Helper()
 	t.Parallel()
-	api := &testAPI{mail: &testMail{}, clock: &testClock{now: time.Date(2026, 12, 29, 8, 0, 0, 0, time.UTC)}, folder: t.TempDir()}
+	return openAPI(t, t.TempDir(), &testMail{}, &testClock{now: time.Date(2026, 12, 29, 8, 0, 0, 0, time.UTC)})
+}
+
+func openAPI(t *testing.T, folder string, mail *testMail, clock *testClock) *testAPI {
+	t.Helper()
+	api := &testAPI{mail: mail, clock: clock, folder: folder}
 	var err error
-	api.store, err = store.Open(context.Background(), filepath.Join(api.folder, "data", "server.db"), bytes.Repeat([]byte{1}, 32))
+	api.store, err = store.Open(context.Background(), filepath.Join(api.folder, "data", "server.db"), testKeys.Database)
 	if err != nil {
 		t.Fatal(err)
 	}
-	api.removals, err = removals.Open(context.Background(), filepath.Join(api.folder, "data", "removals.db"), bytes.Repeat([]byte{2}, 32))
+	api.removals, err = removals.Open(context.Background(), filepath.Join(api.folder, "data", "removals.db"), testKeys.Removals)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -78,7 +92,7 @@ func startAPI(t *testing.T) *testAPI {
 	api.service = account.New(account.Options{
 		Store:    api.store,
 		Removals: api.removals,
-		LimitKey: bytes.Repeat([]byte{3}, 32),
+		LimitKey: testKeys.Limits,
 		Mail:     api.mail,
 		BaseURL:  "http://127.0.0.1:8787",
 		Now:      api.clock.Now,

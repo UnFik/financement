@@ -16,6 +16,7 @@ func validSettings(folder string) Settings {
 		DataFolder: filepath.Join(folder, "data"),
 		KeyFile:    filepath.Join(folder, "keys", "server.key"),
 		Mail:       Mail{Kind: "folder", Folder: filepath.Join(folder, "mail")},
+		Backup:     &Backup{Folder: filepath.Join(folder, "backup"), PublicKeyFile: filepath.Join(folder, "keys", "backup.public")},
 	}
 }
 
@@ -58,6 +59,12 @@ func TestSettings(t *testing.T) {
 		{"mail in a repository", func(s *Settings) { s.Mail.Folder = filepath.Join(repository, "server", "mail") }, "mail.folder"},
 		{"data behind a link", func(s *Settings) { s.DataFolder = filepath.Join(link, "data") }, "data_folder"},
 		{"key in the data folder", func(s *Settings) { s.KeyFile = filepath.Join(s.DataFolder, "server.key") }, "key_file"},
+		{"no backup", func(s *Settings) { s.Backup = nil }, ""},
+		{"key in the data folder without a backup", func(s *Settings) { s.Backup, s.KeyFile = nil, filepath.Join(s.DataFolder, "server.key") }, "key_file"},
+		{"backup in the data folder", func(s *Settings) { s.Backup.Folder = filepath.Join(s.DataFolder, "backup") }, "backup.folder"},
+		{"backup in a repository", func(s *Settings) { s.Backup.Folder = filepath.Join(repository, "backup") }, "backup.folder"},
+		{"key in the backup folder", func(s *Settings) { s.KeyFile = filepath.Join(s.Backup.Folder, "server.key") }, "key_file"},
+		{"relative public key", func(s *Settings) { s.Backup.PublicKeyFile = "backup.public" }, "backup.public_key_file"},
 	}
 	for _, test := range cases {
 		t.Run(test.name, func(t *testing.T) {

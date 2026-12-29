@@ -60,7 +60,21 @@ UPDATE joins SET used_at = ?, list_number = ?, approval = ? WHERE account_id = ?
 DELETE FROM joins WHERE expires_at <= ?;
 
 -- name: ListCopies :many
-SELECT account_id, copy_id FROM copies;
+SELECT copies.account_id, copies.copy_id, copies.list_number, phone_list.entry_hash
+FROM copies LEFT JOIN phone_list ON phone_list.account_id = copies.account_id AND phone_list.number = copies.list_number;
+
+-- name: SetNewerList :exec
+UPDATE copies SET newer_number = ?, newer_hash = ? WHERE account_id = ?;
 
 -- name: DeleteCopy :exec
 DELETE FROM copies WHERE account_id = ?;
+
+-- name: DeleteAllKeyBoxes :exec
+DELETE FROM key_boxes WHERE account_id = ?;
+
+-- name: DeleteOldKeys :exec
+DELETE FROM old_keys WHERE account_id = ?;
+
+-- name: LowerLastNumber :exec
+UPDATE phones SET last_number = sqlc.arg(number), last_hash = sqlc.arg(hash)
+WHERE account_id = sqlc.arg(account_id) AND phone_id = sqlc.arg(phone_id) AND last_number > sqlc.arg(number);

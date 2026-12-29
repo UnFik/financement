@@ -24,15 +24,23 @@ type Mail struct {
 	Folder string `json:"folder"`
 }
 
+type Backup struct {
+	Folder        string `json:"folder"`
+	PublicKeyFile string `json:"public_key_file"`
+}
+
 type Settings struct {
-	Listen     string `json:"listen"`
-	BaseURL    string `json:"base_url"`
-	DataFolder string `json:"data_folder"`
-	KeyFile    string `json:"key_file"`
-	Mail       Mail   `json:"mail"`
+	Listen     string  `json:"listen"`
+	BaseURL    string  `json:"base_url"`
+	DataFolder string  `json:"data_folder"`
+	KeyFile    string  `json:"key_file"`
+	Mail       Mail    `json:"mail"`
+	Backup     *Backup `json:"backup,omitempty"`
 }
 
 type Keys struct {
+	Name     string
+	Secret   []byte
 	Database []byte
 	Removals []byte
 	Limits   []byte
@@ -72,40 +80,59 @@ func (s Settings) check() error {
 		{"key_file", s.KeyFile},
 		{"mail.folder", s.Mail.Folder},
 	}
+	if s.Backup != nil {
+		paths = append(paths, []struct{ name, path string }{
+			{"backup.folder", s.Backup.Folder},
+			{"backup.public_key_file", s.Backup.PublicKeyFile},
+		}...)
+	}
 	for _, item := range paths {
 		if !filepath.IsAbs(item.path) {
 			return fmt.Errorf("%s must be an absolute path", item.name)
 		}
-		real, err := realPath(item.path)
-		if err != nil {
-			return fmt.Errorf("find %s: %w", item.name, err)
-		}
-		inside, err := insideRepository(real)
-		if err != nil {
-			return fmt.Errorf("examine %s: %w", item.name, err)
-		}
-		if inside {
-			return fmt.Errorf("%s must be outside a Git repository", item.name)
+		if err := OutsideRepository(item.name, item.path); err != nil {
+			return err
 		}
 	}
-	return s.checkKeyPlace()
+	if err := outside("key_file", s.KeyFile, "data_folder", s.DataFolder); err != nil || s.Backup == nil {
+		return err
+	}
+	if err := outside("backup.folder", s.Backup.Folder, "data_folder", s.DataFolder); err != nil {
+		return err
+	}
+	return outside("key_file", s.KeyFile, "backup.folder", s.Backup.Folder)
 }
 
-func (s Settings) checkKeyPlace() error {
-	data, err := realPath(s.DataFolder)
+func OutsideRepository(name, path string) error {
+	real, err := realPath(path)
 	if err != nil {
-		return fmt.Errorf("find data_folder: %w", err)
+		return fmt.Errorf("find %s: %w", name, err)
 	}
-	key, err := realPath(s.KeyFile)
+	inside, err := insideRepository(real)
 	if err != nil {
-		return fmt.Errorf("find key_file: %w", err)
+		return fmt.Errorf("examine %s: %w", name, err)
 	}
-	relative, err := filepath.Rel(data, key)
+	if inside {
+		return fmt.Errorf("%s must be outside a Git repository", name)
+	}
+	return nil
+}
+
+func outside(name, path, folderName, folder string) error {
+	realFolder, err := realPath(folder)
 	if err != nil {
-		return fmt.Errorf("compare key_file with data_folder: %w", err)
+		return fmt.Errorf("find %s: %w", folderName, err)
+	}
+	real, err := realPath(path)
+	if err != nil {
+		return fmt.Errorf("find %s: %w", name, err)
+	}
+	relative, err := filepath.Rel(realFolder, real)
+	if err != nil {
+		return fmt.Errorf("compare %s with %s: %w", name, folderName, err)
 	}
 	if relative != ".." && !strings.HasPrefix(relative, ".."+string(filepath.Separator)) {
-		return errors.New("key_file must be outside data_folder")
+		return fmt.Errorf("%s must be outside %s", name, folderName)
 	}
 	return nil
 }
@@ -122,6 +149,10 @@ func ReadKeys(path string) (Keys, error) {
 	if err != nil {
 		return Keys{}, fmt.Errorf("read the key file: %w", err)
 	}
+	return ParseKeys(content)
+}
+
+func ParseKeys(content []byte) (Keys, error) {
 	secret := make([]byte, keySize)
 	text := bytes.TrimSpace(content)
 	if len(text) != hex.EncodedLen(keySize) {
@@ -134,7 +165,8 @@ func ReadKeys(path string) (Keys, error) {
 }
 
 func deriveKeys(secret []byte) (Keys, error) {
-	var keys Keys
+	keys := Keys{Secret: secret}
+	var name []byte
 	targets := []struct {
 		label string
 		key   *[]byte
@@ -142,6 +174,7 @@ func deriveKeys(secret []byte) (Keys, error) {
 		{"financement/server/database", &keys.Database},
 		{"financement/server/removals", &keys.Removals},
 		{"financement/server/password-limits", &keys.Limits},
+		{"financement/server/backup-name", &name},
 	}
 	for _, target := range targets {
 		key, err := hkdf.Key(sha256.New, secret, nil, target.label, keySize)
@@ -150,6 +183,7 @@ func deriveKeys(secret []byte) (Keys, error) {
 		}
 		*target.key = key
 	}
+	keys.Name = hex.EncodeToString(name[:8])
 	return keys, nil
 }
 

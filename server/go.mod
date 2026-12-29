@@ -3,6 +3,7 @@ module financement/server
 go 1.27.5
 
 require (
+	filippo.io/age v1.4.0
 	github.com/ncruces/go-sqlite3 v0.39.1
 	github.com/pressly/goose/v3 v3.30.2
 	golang.org/x/crypto v0.62.0
@@ -10,6 +11,7 @@ require (
 )
 
 require (
+	filippo.io/hpke v0.4.0 // indirect
 	github.com/mfridman/interpolate v0.2.0 // indirect
 	github.com/ncruces/go-sqlite3-wasm/v6 v6.9.35500 // indirect
 	github.com/ncruces/julianday v1.0.0 // indirect

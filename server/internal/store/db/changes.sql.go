@@ -128,6 +128,21 @@ func (q *Queries) CountNumbers(ctx context.Context, arg CountNumbersParams) (int
 	return count, err
 }
 
+const deleteChangesAbove = `-- name: DeleteChangesAbove :exec
+DELETE FROM changes WHERE account_id = ? AND phone_id = ? AND phone_number > ?
+`
+
+type DeleteChangesAboveParams struct {
+	AccountID   []byte
+	PhoneID     []byte
+	PhoneNumber int64
+}
+
+func (q *Queries) DeleteChangesAbove(ctx context.Context, arg DeleteChangesAboveParams) error {
+	_, err := q.db.ExecContext(ctx, deleteChangesAbove, arg.AccountID, arg.PhoneID, arg.PhoneNumber)
+	return err
+}
+
 const emptyBox = `-- name: EmptyBox :exec
 UPDATE changes SET box = zeroblob(0), resend_asked = 0 WHERE account_id = ? AND change_id = ?
 `

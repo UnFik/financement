@@ -58,7 +58,8 @@ func deleteCopy(ctx context.Context, q *db.Queries, accountID []byte) error {
 }
 
 func (s *Service) FinishRemovals(ctx context.Context) error {
-	return s.store.Write(ctx, func(q *db.Queries) error {
+	var ahead []removals.PhoneList
+	err := s.store.Write(ctx, func(q *db.Queries) error {
 		rows, err := q.ListCopies(ctx)
 		if err != nil {
 			return fmt.Errorf("read the copies: %w", err)
@@ -68,15 +69,26 @@ func (s *Service) FinishRemovals(ctx context.Context) error {
 			if err != nil {
 				return err
 			}
-			if !removed {
+			if removed {
+				if err := deleteCopy(ctx, q, row.AccountID); err != nil {
+					return err
+				}
 				continue
 			}
-			if err := deleteCopy(ctx, q, row.AccountID); err != nil {
+			isAhead, err := s.comparePlace(ctx, q, row)
+			if err != nil {
 				return err
+			}
+			if isAhead {
+				ahead = append(ahead, removals.PhoneList{Copy: copyHash(row.CopyID), Number: row.ListNumber, Entry: row.EntryHash, At: s.now()})
 			}
 		}
 		return nil
 	})
+	if err != nil {
+		return err
+	}
+	return s.removals.KeepPhoneLists(ctx, ahead...)
 }
 
 func copyHash(id []byte) []byte {

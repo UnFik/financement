@@ -59,3 +59,6 @@ SELECT phone_number FROM changes WHERE account_id = ? AND phone_id = ? AND resen
 UPDATE changes SET resend_asked = 1
 WHERE changes.account_id = sqlc.arg(account_id) AND changes.place IN (sqlc.slice(places))
   AND NOT EXISTS (SELECT 1 FROM removed_changes WHERE removed_changes.account_id = changes.account_id AND removed_changes.change_id = changes.change_id);
+
+-- name: DeleteChangesAbove :exec
+DELETE FROM changes WHERE account_id = ? AND phone_id = ? AND phone_number > ?;
