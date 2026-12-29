@@ -54,7 +54,7 @@ In the test version, an entrance of a later stage SHALL stay visible and SHALL o
 #### Scenario: Signed in, but the sync is not active
 - **GIVEN** the user is signed in, and the email is not proved, the consent is not given, the recovery code is not complete, the records are locked, this phone was removed or the user stopped the sync
 - **WHEN** the user opens "Pengaturan"
-- **THEN** the card shows the email, does not show "Sinkronisasi aktif", and tells that there is no active sync (text in work)
+- **THEN** the card shows the email, does not show "Sinkronisasi aktif", and shows "Sinkronisasi belum aktif"
 
 #### Scenario: The start day is 25
 - **GIVEN** the user saved the start day 25

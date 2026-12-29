@@ -3,21 +3,21 @@
 ## Order
 
 1. **Gate 1 (complete on 29 December 2026):** the Tech Lead Manager reviewed this change.
-2. **Gate 2:** `design.md` answers D-1 to D-9, and the Tech Lead Manager reviews it. Sections 3 and 4 need it. The owner answered Q-1 to Q-5.
-3. Section 2 starts first and does not need Gate 2. Section 3 comes next, then section 5. Section 6 starts after 3.5. Section 4 starts after 3.5 and the answer to D-1.
+2. **Gate 2 (complete on 29 December 2026):** `design.md` answers D-1 to D-9, and the Tech Lead Manager reviewed it. The owner answered Q-1, Q-2, Q-3 and Q-5, and the Tech Lead Manager decided Q-4.
+3. Sections 1 and 2 are complete. Section 3 comes next, then section 5. Section 6 starts after 3.5. Section 4 starts after section 3.
 4. Section 7 starts after 4.6. Sections 9 and 10 come last.
 
-The changes `add-money-records` and `add-account-and-sync` go into the archive before this change.
+The changes `add-money-records` and `add-account-and-sync` go into the archive before this change, because the deltas of `app-navigation` and `home` need their base specs.
 
 ## Folders
 
 | Owner | Folders |
 |---|---|
-| Mobile Developer | `mobile/src/data/migrations`, `mobile/src/data/budgets`, `mobile/src/data/records`, `mobile/src/data/settings`, `mobile/src/data/sync`, `mobile/src/data/crypto`, `mobile/src/domain`, `docs/architecture.md` |
+| Mobile Developer | `mobile/src/data/migrations`, `mobile/src/data/budgets`, `mobile/src/data/records`, `mobile/src/data/settings`, `mobile/src/data/sync`, `mobile/src/data/crypto`, `mobile/src/domain`, `mobile/src/data/database`, `docs/architecture.md` |
 | Mobile Developer 2 | `mobile/src/features` |
 | Backend Developer | `server` |
-| UI/UX Designer 2 | the screens and texts in work, outside this repository |
-| Tech Lead Manager | each `_layout.tsx`, `mobile/src/i18n/id/index.ts`, `mobile/src/data/database`, `mobile/src/test` |
+| UI/UX Designer 2 | the screens and texts, outside this repository. `LAYAR-TAHAP-3.md` connects each scenario with its screen |
+| Tech Lead Manager | each `_layout.tsx`, `mobile/src/i18n/id/index.ts`, `mobile/src/test` |
 | Quality Assurance | the reports of the phone tests |
 
 `mobile/src/data/budgets` and `mobile/src/features/budgets` are new folders. Each feature has its own text file in `mobile/src/i18n/id`. A change outside your folders needs a message to the owner of the folder.
@@ -30,14 +30,14 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 
 ## 1. Screens in work (UI/UX Designer 2)
 
-- [ ] 1.1 Draw "Catat pengembalian dana", the row and the detail of a refund, the selection of a part, and the messages for a wrong amount or date. Test: each scenario of the spec `refunds` with "(text in work)" or "in work" has a screen and a text (ANG-8)
-- [ ] 1.2 Draw the moment of a warning in the app for one and for two categories, and its way to the category. Test: the text does not say that a notification was sent, and it does not stop the next record (ANG-2, ANG-3, ANG-4)
-- [ ] 1.3 Draw the pages for two versions of a limit, a move and a start day, and for refunds that are too much. Test: each scenario of the spec `budget-sync` with "(text in work)" has a text, and no text calls a limit a "catatan" (SINK-5)
-- [ ] 1.4 Draw "Anggaran" and Beranda without bills, an archived category with a limit, a use below Rp 0, and an excess that no category can cover. Test: the totals are Rp 6.500.000, 85% and Rp 992.000, and no bill is visible (UMUM-3)
-- [ ] 1.5 Write the text of the consent and the title of the page "Awal bulan". Test: the consent names limits, the start day and refunds (PRIV-7)
-- [ ] 1.6 Draw "Hapus batas" in "Ubah batas" and its confirmation. Test: the text tells that the records stay, and each scenario of "A user can delete a limit" has a screen (ANG-12)
+- [x] 1.1 Draw "Catat pengembalian dana", the row and the detail of a refund, the selection of a part, and the messages for a wrong amount or date. Test: each scenario of the spec `refunds` with "(text in work)" or "in work" has a screen and a text (ANG-8)
+- [x] 1.2 Draw the moment of a warning in the app for one and for two categories, and its way to the category. Test: the text does not say that a notification was sent, and it does not stop the next record (ANG-2, ANG-3, ANG-4)
+- [x] 1.3 Draw the pages for two versions of a limit, a move and a start day, and for refunds that are too much. Test: each scenario of the spec `budget-sync` with "(text in work)" has a text, and no text calls a limit a "catatan" (SINK-5)
+- [x] 1.4 Draw "Anggaran" and Beranda without bills, an archived category with a limit, a use below Rp 0, and an excess that no category can cover. Test: the totals are Rp 6.500.000, 85% and Rp 992.000, and no bill is visible (UMUM-3)
+- [x] 1.5 Write the text of the consent and the title of the page "Awal bulan". Test: the consent names limits, the start day and refunds (PRIV-7)
+- [x] 1.6 Draw "Hapus batas" in "Ubah batas" and its confirmation. Test: the text tells that the records stay, and each scenario of "A user can delete a limit" has a screen (ANG-12)
 
-## 2. Calculation without storage (Mobile Developer)
+## 2. Calculation without storage (Mobile Developer 2)
 
 - [x] 2.1 Extend `domain/period.ts` with a history of start days, the transition period and the preview. Test: each scenario of the first five requirements of `budget-period`, with the sums Rp 731.000 and Rp 181.000 for all days (R-2.1, R-2.2, R-2.3, TGL-5)
 - [x] 2.2 Calculate use, amount left, excess, percentage and totals from integers. Test: each scenario with an amount in "A limit shows the used part and the amount that is left", "A percentage is only for display" and "The summary shows all limits of the period" (ANG-1, ANG-4, UANG-5, UANG-7)
@@ -60,11 +60,11 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 
 - [ ] 4.1 Add the format of the design for the new data, with fixed examples. Do not change format 1. Test: all examples of `examples/format-1.json` give the same bytes, and the new examples give the same result in the app and in Go (SINK-14, D-1, D-2)
 - [ ] 4.2 Put each write of section 3 in the queue in the same transaction. Test: a failed write leaves no row, a repeated send makes one item, and an update without a limit puts nothing in the queue (SINK-1, SINK-4)
-- [ ] 4.3 Add the two versions of a limit and of a move. Test: each scenario of "The app keeps the two versions of a limit" and "A move is complete or does not occur on each phone", with random orders on three phones and the same total limit (SINK-5, ANG-9, ANG-10)
+- [ ] 4.3 Add the two versions of a limit and of a move. Test: each scenario of "The app keeps the two versions of a limit" and "A move is complete or does not occur on each phone", with random orders on three phones, a repair and a restore of the server, and the same total limit (SINK-5, ANG-9, ANG-10)
 - [ ] 4.4 Add the two versions of the start day. Test: each scenario of "All phones use the same start day", and each day is in one period before and after the selection (R-2.3, SINK-5)
-- [ ] 4.5 Add refunds and warnings from another phone. Test: each scenario of "No refund is lost when two phones are offline" and "A warning is not repeated on the other phone", with the same balances on the two phones (SINK-5, SINK-6, ANG-2, ANG-8)
+- [ ] 4.5 Add refunds and warnings from another phone. Test: each scenario of "No refund is lost when two phones are offline" and "A warning is not repeated on the other phone", with the same balances on the two phones, also when only the place of a refund changes after a restore (SINK-5, SINK-6, ANG-2, ANG-8)
 - [ ] 4.6 Join two sets with budgets. Test: each scenario of "A join keeps the budgets of the two sides", and nothing is sent or deleted before the selection (SINK-7)
-- [ ] 4.7 Check an app of stage 2 against the new data. Test: each scenario of "An app without budgets stops the sync safely", with the code of the last commit of stage 2 as the old app and the real server (SINK-8, CAT-9)
+- [ ] 4.7 Check an app of stage 2 against the new data. Test: each scenario of "An app without budgets stops the sync safely", with the code of the last commit before task 4.1 as the old app. Write its full commit number in the test and the real server (SINK-8, CAT-9)
 
 ## 5. Budget screens (Mobile Developer 2)
 
@@ -74,7 +74,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 - [ ] 5.4 Add the page of a category. Test: each scenario of "The page of a category shows the records that use its budget" (ANG-1, R-4.1)
 - [ ] 5.5 Add the panel "Pindah batas" and the note. Test: each scenario of `budget-moves` with a page, and the panel shows the same amounts as the result (ANG-10)
 - [ ] 5.6 Show a warning after a save and after a sync. Test: one warning for each threshold, two categories in one split expense, and no question about a permission (ANG-2, ANG-3, ANG-11)
-- [ ] 5.7 Add the pages of the thresholds, with their reasons. Test: "Terlewati transaksi yang sama" and "Batasnya dipindah" with "Tidak dikirim", and "Menunggu" (ANG-3, ANG-11)
+- [ ] 5.7 Add the pages of the thresholds, with their reasons. Test: "Terlewati transaksi yang sama" and "Batasnya dipindah" with "Tidak ditampilkan", and "Menunggu" (ANG-3, ANG-11)
 - [ ] 5.8 Check the pages with 200% text, in light and in dark, and with the names for the screen reader. Test: each scenario of "The budget pages obey the rules for access" (AKSES-1, AKSES-3, AKSES-4)
 
 ## 6. Changes of other screens (Mobile Developer 2)
@@ -93,7 +93,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 
 - [ ] 8.1 Accept and check the new format, if the design changes it. Test: the examples of 4.1 in Go, a change of format 1 still works, and an unknown format is refused as before (SINK-4)
 - [ ] 8.2 Search the open database and the log for budget data after a full sync. Test: the scenario "Search the server" (SINK-14, PRIV-1)
-- [ ] 8.3 Run the backup and the restore with budget data. Test: after a restore, the two phones have the same limits, start day and refunds (SINK-21)
+- [ ] 8.3 Run the backup and the restore with budget data. Test: after a restore, the two phones have the same limits, moves, marks, start day and refunds, as in the scenario "The server is restored" (SINK-21)
 
 ## 9. Checks of all parts together (Tech Lead Manager)
 

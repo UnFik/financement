@@ -28,7 +28,7 @@ Beranda SHALL show "Saldo pribadi", and "Masuk" and "Keluar" of the current mont
 #### Scenario: Only a refund in the month
 - **GIVEN** January has no expense
 - **WHEN** the user records in January a refund of Rp 200.000 for an expense of December
-- **THEN** "Masuk" is Rp 0, and "Keluar" tells that Rp 200.000 came back and does not show it as money that went out (text in work)
+- **THEN** "Masuk" is Rp 0, and "Keluar" shows "Rp 0" and "Rp 200.000 kembali"
 
 ### Requirement: Beranda does not show the parts of later stages
 In stage 3, Beranda SHALL show the budgets that need attention, as in the spec `budget-warnings`. It SHALL NOT show the row of the week, "Akan datang", a bill or a due date (UMUM-1, UMUM-3).

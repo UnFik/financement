@@ -46,7 +46,7 @@ When one change passes 80% and 100% at the same time, the app SHALL give only th
 - **GIVEN** "Makan & Minum" has a limit of Rp 1.000.000 and is used for Rp 700.000
 - **WHEN** the user saves an expense of Rp 350.000 in "Makan & Minum"
 - **THEN** the app shows one warning with 105% and "Lebih Rp 50.000", and no 80% warning
-- **AND** the page of the warning shows "Mencapai 80%" with "Terlewati transaksi yang sama" and "Tidak dikirim"
+- **AND** the page of the warning shows "Mencapai 80%" with "Terlewati transaksi yang sama" and "Tidak ditampilkan"
 
 #### Scenario: Back between the two thresholds
 - **GIVEN** the same category gave only the 100% warning
@@ -61,7 +61,7 @@ When the use passes 80% only because the user moved, lowered, added or copied a 
 - **WHEN** a move lowers its limit to Rp 1.020.000
 - **THEN** the use goes from 72% to 84%, and the app shows no warning
 - **AND** Beranda shows "Transportasi" in "Perlu ditindak" with "84% terpakai"
-- **AND** the page of the warning shows "Mencapai 80%" with "Batasnya dipindah" and "Tidak dikirim", and "Mencapai 100%" with "Menunggu"
+- **AND** the page of the warning shows "Mencapai 80%" with "Batasnya dipindah" and "Tidak ditampilkan", and "Mencapai 100%" with "Menunggu"
 
 #### Scenario: A later record
 - **GIVEN** "Transportasi" is at Rp 860.000 of Rp 1.020.000 after the move
@@ -103,7 +103,7 @@ The warnings SHALL show only in the app (PRD section 3, stage 3). The app SHALL 
 - **GIVEN** a new app without the permission for notifications
 - **WHEN** an expense gives the 80% warning
 - **THEN** the app shows the warning after the save, without a question about a permission, and the record is saved
-- **AND** the user can close the warning or open the category (screen in work)
+- **AND** the user can close the warning with "Tutup" or open the category with "Lihat kategori"
 
 ### Requirement: "Perlu ditindak" shows the budgets that need attention
 Beranda SHALL show each category at 80% or more of its limit in "Perlu ditindak" (UMUM-1, ANG-11). Categories at 100% or more SHALL come first, and a higher percentage SHALL come before a lower one. The number SHALL be the number of rows. Without a row, Beranda SHALL NOT show the section (UMUM-3).

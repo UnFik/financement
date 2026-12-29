@@ -203,7 +203,7 @@ A move is **one** change with the two limits, the amount and the base of each li
 |---|---|
 | The move is in `moves` of the limit | It is already in the amount. Nothing to add |
 | The state is equal to the base | It fits |
-| The limit has a different typed amount or is deleted. No other move changed it, the base has no calculated part, the limit does not know this move and the server received the limit **later** than the move | It fits with the amount of the base. The typed amount or the deletion waits with a mark |
+| The limit has a different typed amount or is deleted. No other move changed it, the base has no calculated part, the limit does not know this move and the server received the shown version of the limit **later** than the move | It fits with the amount of the base. The typed amount or the deletion waits with a mark |
 | The limit is in `over` of the move: the user selected the move against this amount | It fits with the amount of the base, without a mark |
 | The limit or a move in the base is not on this phone yet | The move waits without a mark. More data must come |
 | Each other case | It does not fit |
@@ -216,6 +216,8 @@ A move counts only when **both** limits fit. Otherwise it changes nothing and ha
 - An expense is not in the base. The scenario with "! 102%" thus keeps the move and the expense.
 - A move whose base has a move that does not count waits too.
 - Nothing of this is stored and nothing is sent. Each phone calculates the same result from the same changes.
+- In the third row, the place is that of the version that the page shows, and not that of the first version of the limit. The place of the move is its first version, or the version with `is_based_again`.
+- **After a repair or a restore of the server**, a change can get a new place (decision 17 of `add-account-and-sync`). The phone then calculates the result again, also when only the place changed. An amount between two moves can thus change one time after a restore, but it is the same on all phones and no change is lost. Tasks 4.3, 4.5 and 8.3 test this.
 
 **Measured**: all scenarios of `budget-moves` for the storage and of the move in `budget-sync` have the amounts of the specs. In 2,000 random runs, three phones added, typed, deleted, moved and selected with stops after 1 to 3 changes. In 144,000 views, no total of the limits had a half move, and all phones were equal at the end. The control that lets one half count failed 8,379 times.
 
@@ -234,13 +236,13 @@ A selection must apply to the complete move, also when the connection stops afte
 
 | Selection | The one change |
 |---|---|
-| The move | A new version of the move. `over` has the typed amounts and deletions that it wins against. `instead_of` has the other moves that it replaces. `turn` is the highest known turn and 1 |
+| The move | A new version of the move. `over` has the typed amounts and deletions that it wins against, with the `moves` of each limit. `instead_of` has the other moves that it replaces. `turn` is the highest known turn and 1 |
 | The changed limit | The move gets `deleted_at` |
 | Another move | A new version of that other move, with this move in `instead_of` |
 
 - When the base is not possible now, because other moves came between, the selection takes the present state as the new base. `is_based_again` is then true, and the order uses the place of this version.
 - A move in `instead_of` does not count and has no mark. Thus "Hiburan" as the source gives Rp 2.680.000, Rp 1.200.000 and Rp 820.000.
-- When two phones answer offline with different moves, a kept move is before a deleted one, then the higher `turn`, then the order of the server. The other one gets a mark. No specs scenario has this case. The result follows from the rule for two different selections of stage 2.
+- When two phones answer offline with different moves, a kept move is before a deleted one, then the higher `turn`, then the order of the server. The other one gets a mark. The result follows from the rule for two different selections of stage 2.
 - The panel shows a move only when the two limits are on the phone.
 
 **Measured**: 282 of 282 selections of a move in the random runs answered the question. The first version of these rules did not have `turn`, and some answers had no effect.
@@ -335,7 +337,7 @@ For each expense, the app takes the refunds that are not deleted, in the order o
 
 - The app asks one question for each expense. The answer is a normal change or deletion of a refund.
 - The place of the **first** version is the order. Thus a later change of a refund does not put it behind the others.
-- `refunds.is_counted` has the result for the queries. The app calculates it again in the same transaction as each write or page that touches the expense or a refund. It never sends it.
+- `refunds.is_counted` has the result for the queries. The app calculates it again in the same transaction as each write or page that touches the expense or a refund, and as each change of the place of a refund, for example after a repair or a restore of the server. It never sends it.
 
 **A refund against the deletion of its expense.** The refund stays, and the expense is deleted. The app shows the two with a mark, and the refund counts. One question is for the two: "keep" restores the expense, and "delete" deletes the refunds. In all sums, an expense with a kept refund is present. The view `present_records` gives this rule one place. The app does not remove such an expense after 30 days while the question is open.
 
@@ -530,7 +532,7 @@ No new package and no new permission of Android is necessary.
 
 ## Points for the specs
 
-This document does not change the specs. All scenarios can be met. No two scenarios are in conflict. The Tech Lead Manager must decide or correct these points:
+All scenarios can be met. No two scenarios are in conflict. The Tech Lead Manager decided these points in the review of 29 December 2026. The specs, `proposal.md` and `tasks.md` have the result. "Anggaran" shows one line for each move (point 5), and the consent names the use of budgets (point 10):
 
 1. **`proposal.md`, "Out of scope"** still has a limit that the user can take away as question Q-5. Q-5 is answered with yes. The row of Q-5 also says "None until the answer".
 2. **A limit that the user did not set.** `budget-sync` forbids it, and `budget-period` gives the two periods of a past start day the same limits. This design reads the second one from the first and sends nothing (decision 11). Both texts are then true. One sentence in the spec would make this clear.
@@ -545,7 +547,7 @@ This document does not change the specs. All scenarios can be met. No two scenar
 
 ## Open Questions
 
-There is no open question for the owner. The Tech Lead Manager reviews decisions 1 to 18, and with priority 5 (no notice), 8 and 9 (moves) and 11 (limits after a new start day).
+There is no open question. The Tech Lead Manager accepted decisions 1 to 18 on 29 December 2026.
 
 ## Answers to the questions of the proposal
 

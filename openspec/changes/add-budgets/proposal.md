@@ -82,7 +82,6 @@ This change is row 3 of the table in PRD section 3 (line 458), with sections 2.2
 | The page "Notifikasi" and notifications of the phone (TAG-5) | 4 |
 | Personal report, comparison and trend with the same periods (LAP-1 to LAP-9) | 6 |
 | Budgets and shared wallets (KEL-14) | 9 |
-| A limit that the user can take away from a period | Not in the PRD. Question Q-5 |
 | Own thresholds in place of 80% and 100% | Not in the PRD. ANG-2 calls them "ambang bawaan" |
 | Money that is left and goes to the next period | Not in the MVP (PRD line 164) |
 
@@ -104,7 +103,7 @@ The owner answered on 29 December 2026 (owner decisions 144 to 147). The Tech Le
 | Q-2 | On 26 December the user selects the start day 25. When does the new month start? | 25 December. The current month becomes two periods, 1 to 24 December and 25 December to 24 January, each with the full limit | The user sees the budget of the new salary immediately. Days that already passed go into the short period | 25 January. The current period then has 55 days with one limit, and the user waits one month | `budget-period`: A new start day changes only the current and the later periods |
 | Q-3 | An expense is split into categories. Which budget goes down after a refund? | The user selects the part | The budget is correct for the thing that went back. It needs one more selection, only for a split expense | All parts in proportion: no selection, but a budget can go down for a thing that the user kept | `refunds`: The user selects the category of a refund for a split expense |
 | Q-4 | A refund is more than the expenses of the category in this month. What does the budget show? | The real amount: limit Rp 500.000 and refund Rp 200.000 give "Sisa Rp 700.000" | The amounts stay correct after later expenses. "Sisa" can be more than the limit, and one sentence explains it | Stop at Rp 500.000: simpler to read, but Rp 200.000 of the refund does not help the budget | `refunds`: A refund can be more than the use of the period |
-| Q-5 | Can a user take away a limit that was a mistake? The PRD and the design have only add and change | Yes, "Hapus batas" in "Ubah batas" with a confirmation, for the current and the next period | One small requirement and one screen come into this change. Records do not change | No: a wrong limit stays until the period ends, and the user can only make it larger | None until the answer |
+| Q-5 | Can a user take away a limit that was a mistake? The PRD and the design have only add and change | Yes, "Hapus batas" in "Ubah batas" with a confirmation, for the current and the next period | One small requirement and one screen come into this change. Records do not change | No: a wrong limit stays until the period ends, and the user can only make it larger | `budgets`: A user can delete a limit |
 
 ## Questions for the design step
 
@@ -135,12 +134,16 @@ The Tech Lead Manager accepted the treatment in the last column for all points o
 | 5 | The totals of the design include bills: Rp 7.605.000, 81% and Rp 1.477.000. "Keluar" on Beranda is Rp 5.628.000, with the interest of Rp 120.000 from an installment. "Dari tagihan" and the number on "Tagihan" are also in the images of 01 and 01C to 01N | `design.md` lines 268, 278 and 283 | Without bills: Rp 6.500.000, 85% and Rp 992.000, and "Keluar" Rp 5.508.000 |
 | 6 | A category near its limit has no mark on "Anggaran", but it has "! Hampir habis" on its page | `design.md` line 273 | The percentage is in text, so AKSES-1 is correct. The two stay as they are |
 | 7 | The empty page has "untuk bulan ini" in the figcraft file and in the prototype, but "untuk periode ini" in the image of the form | `fitur-1-3.figcraft`, frame 07; `prototype-html/index.html`; `form-tambah-anggaran.png` | "untuk bulan ini". TGL-5 says that "bulan" is this period |
-| 8 | The name is "Awal bulan" in "Pengaturan" and in the field, but "Awal periode" for the page | `screens.csv` line 14; `DAFTAR-LAYAR.md` line 15 | "Awal bulan" for the row. The design team selects the title |
+| 8 | The name is "Awal bulan" in "Pengaturan" and in the field, but "Awal periode" for the page | `screens.csv` line 14; `DAFTAR-LAYAR.md` line 15 | "Awal bulan" for the row and for the title of the page |
 | 9 | The older images say "Anda mengubah batas itu.", and the prototype says "Kamu" | `batas-pengingat-terang.png`; `prototype-html/index.html` | "Kamu" |
 | 10 | The rule for two versions names records, wallets, categories and favorites, and not limits, moves, the start day or refunds | `PRD.md` line 264 (SINK-5); `KEPUTUSAN.md` line 225 (no. 141) | The same rule: the app asks. This agrees with "Aplikasi selalu bertanya" |
 | 11 | The total of a day counts only expenses, but a refund makes "Keluar" smaller. The totals of the days can thus be more than "Keluar" of the month | `KEPUTUSAN.md` line 107 (no. 64); `PRD.md` line 159 | The total of a day stays as the owner decided. The total of the filter includes the refund |
 
 KEPUTUSAN 13 is in the reading list of this task, but it is about a credit card bill and thus stage 4. KEPUTUSAN 44 and 48 agree with ANG-10 and ANG-11.
+
+### Words "bulan" and "periode"
+
+"Bulan" is the word for the setting and for a complete month of the user: "Awal bulan", "Salin dari bulan lalu", "untuk bulan ini". "Periode" is the word for a range of dates on a page: "hanya periode ini", "Periode peralihan". TGL-5 says that the two are the same time.
 
 ### Technical details that this change adds
 
@@ -164,6 +167,6 @@ These points follow from a rule or keep data safe. The Tech Lead Manager accepte
 - Code: new parts for budgets, warnings, periods and refunds in the phone app. Beranda, "Transaksi", the page of a wallet, "Detail transaksi", "Pengaturan", the trash, the consent and the pages for two versions change. The server does not need the content of the new data, but its tests need the new format.
 - Data: at least one new migration after 005. An update from stage 1 or stage 2 must keep all data and the queue (CAT-9).
 - Sync: the format of the locked data needs a decision (D-1). All phones of an account need the new app before they have the same data again.
-- Screens: the design has the screens of groups 2.01 to 2.03 and 2.05 to 2.08 and the page "Awal periode". It does not have the refund, the moment of a warning, two versions of a limit or of the start day, an archived category with a limit, and an app without sufficient money to move. The specs mark them "(screen in work)" or "(text in work)".
+- Screens: the design has the screens of groups 2.01 to 2.03 and 2.05 to 2.08 and the page for the start day. At the time of the proposal it did not have the refund, the moment of a warning, two versions of a limit or of the start day, an archived category with a limit, and an app without sufficient money to move. The UI/UX Designer 2 drew them (tasks 1.1 to 1.6), and the specs have their texts.
 - Dependencies: no new package, service, permission or purchase is necessary.
 - Tests: all scenarios use sample data. The amounts can go directly into tests. The sync scenarios need two databases and the real local server.

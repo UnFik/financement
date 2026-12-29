@@ -7,7 +7,7 @@ Keeps limits, moves, the start day and refunds equal on all phones of an account
 ## ADDED Requirements
 
 ### Requirement: The budgets are equal on all phones
-After the sync, all phones of an account SHALL have the same limits, moves, start day, periods, refunds and given warnings, and exactly the same used and left amounts (SINK-2). The app SHALL add no limit and no start day to the data when the user did not set one.
+After the sync, all phones of an account SHALL have the same limits, moves, start day, periods, refunds and given warnings, and exactly the same used and left amounts (SINK-2). The app SHALL add no limit and no start day to the data when the user did not set one. When a new start day divides the current period, the second period SHALL read the limits of the first one until the user changes them, and the app SHALL send no new limit for this.
 
 #### Scenario: All parts of the budget
 - **GIVEN** HP A has the four limits with a move of Rp 180.000 from "Hiburan" to "Makan & Minum", a changed start day with its transition period, and a refund of Rp 100.000
@@ -30,13 +30,18 @@ After the sync, all phones of an account SHALL have the same limits, moves, star
 - **WHEN** HP B gets an expense from HP A
 - **THEN** the used amount changes on HP B, and HP B has no new change to send
 
+#### Scenario: The server is restored
+- **GIVEN** two phones have limits, a move that waits with a mark and two refunds of which one does not count, and the server goes back to a backup from before these changes
+- **WHEN** the two phones connect again in any order
+- **THEN** no limit, move or refund is lost, and the two phones show the same amounts and the same marks as each other
+
 ### Requirement: The app keeps the two versions of a limit
 When two phones change the same limit offline, the app SHALL keep the two versions, SHALL mark the limit and SHALL ask the user (SINK-5, UMUM-5). Until the selection, all connected phones SHALL use the version that the server received first. Equal values SHALL give no question.
 
 #### Scenario: Two different amounts
 - **GIVEN** "Makan & Minum" has a limit of Rp 2.500.000 with Rp 2.070.000 used, HP A changes it offline to Rp 3.000.000, and HP B changes it offline to Rp 2.300.000
 - **WHEN** HP B connects first and then HP A connects
-- **THEN** the two phones show the limit Rp 2.300.000, 90% and "Sisa Rp 230.000" with a mark, and the app asks for Rp 3.000.000 or Rp 2.300.000 (text in work)
+- **THEN** the two phones show the limit Rp 2.300.000, 90% and "Sisa Rp 230.000" with a mark, and the app shows "Pakai Rp 3.000.000 dari HP ini" and "Pakai Rp 2.300.000 dari HP lain" on HP A
 - **AND** after the selection of Rp 3.000.000, the two phones show 69% and "Sisa Rp 930.000" without a mark
 
 #### Scenario: Two new limits for one category
@@ -64,7 +69,7 @@ When two phones change the same limit offline, the app SHALL keep the two versio
 #### Scenario: The list of decisions
 - **GIVEN** the record "Kopi" and the limit of "Makan & Minum" each have two versions
 - **WHEN** the user opens "Sinkronisasi"
-- **THEN** the page shows the number 2, and the text does not call the limit a "catatan" (text in work)
+- **THEN** the page shows "2 data perlu dipilih", and the text does not call the limit a "catatan"
 
 ### Requirement: A move is complete or does not occur on each phone
 All phones SHALL show the two limits of a move together, and never only one of them (ANG-10). When a move and another offline change use the same limit, the app SHALL keep the two and ask the user (SINK-5). A selection SHALL apply to the complete move. The app SHALL NOT add two moves for the same excess.
@@ -97,6 +102,17 @@ All phones SHALL show the two limits of a move together, and never only one of t
 - **WHEN** the two phones connect
 - **THEN** the move and the expense stay, and "Belanja Harian" shows "! 102%" and "Lebih Rp 28.000"
 
+#### Scenario: The move arrives before the change of the source
+- **GIVEN** HP A moves Rp 180.000 offline from "Hiburan" (Rp 1.000.000) to "Makan & Minum" (Rp 2.500.000), and HP B changes the limit of "Hiburan" offline to Rp 900.000
+- **WHEN** HP A connects first and then HP B connects
+- **THEN** the two phones show Rp 2.680.000 and Rp 820.000, and "Hiburan" has a mark
+- **AND** when the user selects Rp 900.000, the two phones show "Makan & Minum" Rp 2.500.000 and "Hiburan" Rp 900.000
+
+#### Scenario: Two different answers about a move
+- **GIVEN** the two phones have the question about the move of HP A and the limit of Rp 900.000 of HP B
+- **WHEN** the user selects the move on one phone and Rp 900.000 on the other phone, both offline, and the two phones connect in any order
+- **THEN** the two phones show the move with Rp 2.680.000 and Rp 820.000, and no phone shows one half of the move
+
 ### Requirement: All phones use the same start day
 When two phones change the start day offline to different days, the app SHALL keep the two and ask the user (SINK-5, R-2.3). Until the selection, all connected phones SHALL use the one that the server received first, with all its periods. The app SHALL NOT mix the periods of the two versions. No record SHALL change its date.
 
@@ -126,6 +142,11 @@ When two phones change the start day offline to different days, the app SHALL ke
 - **WHEN** the app shows this period
 - **THEN** "Hiburan" has one limit, the one that the server received first, with a mark, and the user can select the other one (ANG-9)
 
+#### Scenario: A move and two limits in one period
+- **GIVEN** a selection of the start day puts two limits of "Hiburan" into the same period, and a move uses the limit that is not shown
+- **WHEN** the app shows this period
+- **THEN** the move changes no limit and has a mark, and the total limit is the same on the two phones
+
 ### Requirement: A warning is not repeated on the other phone
 A phone SHALL NOT give a warning that it knows from another phone of the account (ANG-2). Two phones that are offline at the same time can each give the same warning one time. The suppressed 80% warning of ANG-11 SHALL also apply on all phones.
 
@@ -150,7 +171,7 @@ A refund SHALL obey the rules for a record with two versions and for a deletion 
 #### Scenario: Two refunds that are too much
 - **GIVEN** an expense of Rp 100.000 in "Hiburan" from "Tunai", with Rp 400.000 in "Tunai", has a refund of Rp 60.000 offline on HP A and a refund of Rp 70.000 offline on HP B
 - **WHEN** HP B connects first and then HP A connects
-- **THEN** the two phones show the two refunds, and the refund of Rp 60.000 has a mark and a text that it does not count (text in work)
+- **THEN** the two phones show the two refunds, and the refund of Rp 60.000 has a mark and "Tidak dihitung dulu"
 - **AND** "Tunai" has Rp 470.000, and "Hiburan" is used for Rp 30.000, on the two phones
 - **AND** the user can delete or change one of the refunds, and after this the mark goes away
 
@@ -168,6 +189,11 @@ A refund SHALL obey the rules for a record with two versions and for a deletion 
 - **GIVEN** HP A records a refund of Rp 80.000 for an expense of Rp 100.000 offline, and HP B changes this expense offline to Rp 50.000
 - **WHEN** the two phones connect
 - **THEN** no change is lost, the refund has a mark and does not count, and the app asks the user
+
+#### Scenario: The expense gets a later date on the other phone
+- **GIVEN** HP A records a refund with the date 12 December offline, and HP B changes the date of its expense offline from 10 to 13 December
+- **WHEN** the two phones connect
+- **THEN** the refund counts in the period of 12 December on the two phones, and the app does not ask
 
 ### Requirement: A join keeps the budgets of the two sides
 "Gabungkan" SHALL keep the limits, the start day and the refunds of the phone and of the account (SINK-7). A limit for the same category and period, and a different start day, SHALL obey the rules of this spec for two versions. The app SHALL NOT add two limits. The app SHALL send and delete nothing before the selection.

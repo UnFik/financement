@@ -46,7 +46,7 @@ The panel SHALL show the amount, the period and the text that the total limit an
 - **THEN** the panel shows Rp 1.620.000 as its new limit, with 96% and Rp 72.000 left
 
 ### Requirement: Only a category with sufficient money left can be the source
-The user SHALL be able to select a different source. The app SHALL offer only a category whose left amount is equal to or more than the excess (ANG-10). The app SHALL first select the category with the largest left amount. When no category has sufficient money left, the app SHALL NOT show the button.
+The user SHALL be able to select a different source. The app SHALL offer only a category whose left amount and whose limit are each equal to or more than the excess (ANG-10). Thus no limit goes below Rp 0. The app SHALL first select the category with the largest left amount. When more than one category is over its limit, the button SHALL cover the largest excess that has a source. When no excess has a source, the app SHALL NOT show the button.
 
 #### Scenario: The list of sources
 - **GIVEN** the excess is Rp 180.000, and the left amounts are Rp 580.000 for "Hiburan", Rp 340.000 for "Transportasi", Rp 252.000 for "Belanja Harian" and Rp 179.999 for "Rumah"
@@ -74,8 +74,18 @@ The user SHALL be able to select a different source. The app SHALL offer only a 
 - **WHEN** the user covers the excess of "Makan & Minum" from "Hiburan"
 - **THEN** the button covered the largest excess first, and the page now offers to cover Rp 50.000 of "Belanja Harian" from "Hiburan", which has Rp 400.000 left
 
+#### Scenario: A refund makes the left amount larger than the limit
+- **GIVEN** the excess is Rp 180.000, and "Belanja Harian" has a limit of Rp 100.000, no expense and a refund of Rp 200.000, so that Rp 300.000 is left
+- **WHEN** the user opens the panel
+- **THEN** "Belanja Harian" cannot be selected, because its limit would be less than Rp 0
+
+#### Scenario: Only the smaller excess has a source
+- **GIVEN** "Makan & Minum" is over by Rp 180.000, "Belanja Harian" is over by Rp 50.000, and only "Hiburan" has money left, Rp 100.000 of its limit of Rp 1.000.000
+- **WHEN** the user opens "Anggaran"
+- **THEN** the button covers Rp 50.000 of "Belanja Harian" from "Hiburan", and "Makan & Minum" still shows "Lebih Rp 180.000"
+
 ### Requirement: The page tells the source of a move
-After a move, "Anggaran", the page of the category and "Ubah batas" SHALL use the new limits. "Anggaran" SHALL show one note with the amount, the source and "hanya periode ini" (ANG-10).
+After a move, "Anggaran", the page of the category and "Ubah batas" SHALL use the new limits. "Anggaran" SHALL show one line for each move of the period, with the amount, the source and "hanya periode ini" (ANG-10).
 
 #### Scenario: After the move
 - **WHEN** the user moved Rp 180.000 from "Hiburan" to "Makan & Minum"
@@ -87,6 +97,7 @@ After a move, "Anggaran", the page of the category and "Ubah batas" SHALL use th
 - **WHEN** the user saves an expense of Rp 20.000 in "Makan & Minum"
 - **THEN** the page shows "Lebih Rp 20.000", and the user can cover it from "Hiburan"
 - **AND** after this second move the limits are Rp 2.700.000 and Rp 800.000
+- **AND** "Anggaran" shows two lines, "Rp 180.000 dari Hiburan, hanya periode ini." and "Rp 20.000 dari Hiburan, hanya periode ini."
 
 ### Requirement: A limit from before a move stays known
 The app SHALL keep the limit that the user typed apart from the moved amounts, so that a copy can use it (ANG-10). When the user types a new limit after a move, this new limit SHALL be the one for the copy.

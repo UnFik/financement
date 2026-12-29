@@ -276,7 +276,7 @@ When the user archives a category that has a limit, the limit and the use of thi
 #### Scenario: Archive a category with a limit
 - **GIVEN** "Hiburan" has a limit of Rp 1.000.000 and is used for Rp 420.000
 - **WHEN** the user archives "Hiburan"
-- **THEN** "Anggaran" still shows "Hiburan" with 42% and a text that it is archived (text in work), and the total limit does not change
+- **THEN** "Anggaran" still shows "Hiburan" with 42% and "Diarsipkan", and the total limit does not change
 - **AND** in the next period, "Salin dari bulan lalu" does not list "Hiburan"
 
 ### Requirement: The budget pages obey the rules for access
