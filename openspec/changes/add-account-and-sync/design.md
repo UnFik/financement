@@ -152,7 +152,7 @@ All bodies are JSON. Locked bytes are base64. Each path starts with `/v1`. The c
 - The account comes only from the session, never from the path or the body. Each SQL query has `account_id` as a condition. Data of another account gives the same answer as data that does not exist (AMAN-2).
 - **Send.** The body of `POST /copy/changes` is `{"sends":[{"first","hashes","signature","changes":[{"header","box","box_hash"}]}]}`. `hashes` has the change hashes one after the other. A new send has all its changes. A repair can have a part of them.
 - **Read.** The answer of `GET /copy/changes` has `sends` (`phone`, `first`, `hashes`, `signature`) and `changes` (`place`, the position of the send in this answer, `header`, `box`, `box_hash`).
-- **Permission (F9, F10).** `POST /password-checks` gets the password and one purpose: `add_phone`, `new_keys` (with the id of the phone to remove, if there is one), `delete_copy` or `delete_account`. A correct password gives a random token of 32 bytes. It is valid for 10 minutes, one time, for this session and this purpose. The next request sends it in the header `Password-Permission`. A phone that is not in the list can only get the two purposes for a deletion.
+- **Permission (F9, F10).** `POST /password-checks` gets the password and one purpose: `add_phone`, `new_keys` (with the id of the phone to remove, if there is one. The entry can then remove only this phone), `delete_copy` or `delete_account`. A correct password gives a random token of 32 bytes. It is valid for 10 minutes, one time, for this session and this purpose. The next request sends it in the header `Password-Permission`. A phone that is not in the list can only get the two purposes for a deletion.
 - The password is not in the body of a `DELETE`. RFC 9110 says that such a body has no general meaning and that some programs refuse the request [S18]. One mechanism for all four actions is also simpler.
 - A repeat of `POST /copy/keys` with an entry that the server already has gets the first answer, before the check of the permission. Thus a lost answer does not need the password again.
 - `POST /copy` and `POST /copy/changes` refuse an account without a proved email (SINK-22).
@@ -200,7 +200,7 @@ The server cannot see amounts, names, categories, wallets, dates of records, not
 
 ### 5. Migrations on the phone
 
-`mobile/src/data/migrations` gets two new files. `001` and `002` do not change.
+`mobile/src/data/migrations` gets three new files. `001` and `002` do not change.
 
 **Migration 003: fixed numbers of the built-in categories.** The app already has 13 fixed ids in `builtInCategories.ts`. Test builds between the commits `07ff711` and `c2932ed` made random ids, and these databases still have them. The tags `iter-1` and `v0.1.0` have the fixed ids. Migration 003 does this in one transaction:
 
@@ -212,11 +212,13 @@ The fixed ids are written in the migration. They must never change after this.
 
 **Measured** with the real SQL of `001` and `002` in Node.js: a database with random ids and 2,000 records had only fixed ids after 63 ms, with no wrong reference. A database with fixed ids did not change. Step 3 was not in this test.
 
-**Migration 004: the tables of the sync.**
+**Migration 004: the table of the account.** It has one row with the account id, the email, the proof, the session, the reason of an ended session and the selection of a deletion. The account works without the sync, so it has its own table.
+
+**Migration 005: the tables of the sync.**
 
 | Table | Contents |
 |---|---|
-| `sync_state` | One row: account, `copy_id`, phone id, private keys, session, state, generation, last place, next own number, last own hash, time of the last complete sync |
+| `sync_state` | One row: `copy_id`, phone id, private keys, state, generation, last place, next own number, last own hash, time of the last complete sync |
 | `sync_keys` | Data keys with their numbers |
 | `sync_list` | The accepted entries of the phone list |
 | `sync_outbox` | One row for each item that waits: type, id, time |
@@ -229,7 +231,7 @@ The fixed ids are written in the migration. They must never change after this.
 | `sync_problems` | Damaged, missing and waiting changes |
 | `sync_notices` | Notices about the phone list (decision 13) |
 
-Migration 004 also adds the column `shown_name` to the wallets, categories and favorites (decision 24).
+Migration 005 also adds the column `shown_name` to the wallets, categories and favorites (decision 24).
 
 Queries that use `rowid` for the order of equal dates must use the id. `rowid` is different on each phone.
 
@@ -706,6 +708,7 @@ Not used: only an id in the QR, because HP A must then trust the keys from the s
 - A new key locks only new changes. Old changes keep their key number. The new key opens the old keys, one after the other.
 - **An old key closes (F1).** The entry with the new key has the last number and hash of each phone. All phones refuse a later number with the old key (`after_close`).
 - An own change at or below the checkpoint keeps its bytes. The entry does not cover an own change above it, so the phone locks this change again. The change id and the number stay. The key, `list_number`, the nonce and the send are new.
+- **An own change above the checkpoint without a box.** The phone cannot lock the content again, because a permanent removal deleted it or because the 35 days are over. The phone makes a new header with the same change id, item, number and `removes`, and with the new key and list entry. It keeps the old `box_hash` and sends an empty box. Thus the numbers stay without a gap and the later changes keep their numbers. The receiver takes the empty box as correct when an accepted removal has this change id. When no removal has it, the phone also sends the present version of the item and a note with `closes` (decision 18). The server accepts a new number with an empty box only after a restore, and this case occurs only then.
 - When the own chain has a different hash at the checkpoint, the phone stops the sync and tells the user.
 - A reset does not change the key, because the person with the new password cannot open the old key. If the server permitted it, a stolen email would lock out the owner.
 - Unsent changes are not locked until the send. They always use the current key.
@@ -740,7 +743,9 @@ Each change has the next number of its phone and the hash of the change before i
 
 A phone keeps the header, `box_hash` and the send of its own changes for the life of the copy, about 250 bytes for each change. It keeps the boxes for 35 days after the confirmation, longer than the oldest backup.
 
-**Notes.** Some changes can never come back complete. A locked change of the type `note` closes them. A note has its own new id and no parents. A receiver accepts a note only from a phone in the newest entry.
+**Notes.** Some changes can never come back complete. A locked change of the type `note` closes them. A note has its own new id and no parents. A receiver accepts a note only from a phone in the newest entry. A note from a different phone is not refused, because its number is part of the chain. It only closes nothing, so it has no code. When the phone of a note leaves the list, the gap is open again. A phone in the list that has the changes then does the step of the table again with its own note. When no phone has them, the message about the missing part shows again. No record changes.
+
+An empty box can arrive before its removal or its note, also on an earlier page. The app keeps such a change in `sync_problems` and decides only after the last page.
 
 | Field of the note | Use |
 |---|---|
@@ -813,7 +818,10 @@ A backup from before the deletion still has the data. For this reason, the serve
 - For an account, a copy and a session, the server writes this file first and then deletes. At each start, it does the open deletions again.
 - For a new list entry, the server writes this file immediately after the commit. At each start it compares the two. When the database is newer, the server stopped between the two steps, and it corrects this file. When this file is newer, the database comes from a backup.
 - A phone sends the newer entries again with their signatures. The server accepts them without a permission only when the last one has the number and the hash in this file. The phone also sends new key boxes for all phones of the list and for the recovery key, and the locked old keys. It can make them again, because it has the data keys and the public keys.
-- The backup always takes the newest `removals.db`. A restore uses the newest one and not the one of the old backup.
+- The backup always takes the newest `removals.db`. A restore uses the rows of the two files together, so a row in one of them is sufficient.
+- One step after a restore can have more than one entry. The phone proves with its session signature that it is in the last entry. A body for the list can have 2 MiB for this reason.
+- When the server accepts the newer list, it deletes the changes of a phone that are above the last number in an entry that closes them.
+- After a restore, the links in emails and the permissions from before are not valid.
 - A row stays for 180 days, longer than the backups.
 
 ### 21. Backup, restore and restore test
@@ -830,6 +838,8 @@ The key of the database is also stored, locked by `age`, next to the backups. Wi
 
 **Restore.** The command makes a new folder. It never writes over the active database.
 
+The command stops when the server uses the database.
+
 1. Open the `age` file completely. Use the result only when the end is correct.
 2. Run `integrity_check` and `foreign_key_check`, and compare the numbers of rows.
 3. Do the open deletions of `removals.db`.
@@ -838,7 +848,7 @@ The key of the database is also stored, locked by `age`, next to the backups. Wi
 
 Step 1 is important. **Measured**: for a changed file, `age` gave 13 MB of data before it gave the error. A copied file without the check of the end would be a damaged database.
 
-**After a restore, the phones repair the server.** A phone sees the new generation, or a last place that is higher than the server has. It sends the newer entries of the phone list first. Then it sends its own changes that are missing, with their first signatures and in the original order. Then it gets all changes from the start. It knows most of them by their id and adds only new ones. It calculates the shown version again for each open question. The loss of up to one hour gives no message when the source phones connect.
+**After a restore, the phones repair the server.** A phone sees the new generation, or a last place that is higher than the server has. It sends the newer entries of the phone list first. Then it reads `own` in the answer of `GET /copy/changes`. It must use `missing` and not only `next_number`, because the server can have a later change and not an earlier one. It sends these changes, with their first signatures and in the original order. A change without a box goes with an empty box. Then it gets all changes from the start. It knows most of them by their id and adds only new ones. It calculates the shown version again for each open question. The loss of up to one hour gives no message when the source phones connect.
 
 **Measured** on 25,400 changes: with boxes of 768 bytes, the snapshot took 0.23 s and `age` 0.16 s. With boxes of 2,076 bytes and a page of 8 KiB, they took 0.6 s and 0.3 s. The restored file was correct and had all rows. The new type of `age` keys locked 25 MB in 0.10 to 0.14 s.
 
@@ -859,7 +869,7 @@ Android refuses HTTP by default for apps with a target of API level 28 or higher
 | Folder | Contents |
 |---|---|
 | `mobile/src/domain/sync` | Versions, open questions, size levels, recovery code, shown names. No database and no React |
-| `mobile/src/data/sync` | The tables of migration 004, the queue, the write of received changes |
+| `mobile/src/data/sync` | The tables of migration 005, the queue, the write of received changes |
 | `mobile/src/data/server` | Requests and their answers. New folder below `data` |
 | `mobile/src/data/crypto` | The lock, the key boxes, the phone list |
 | `mobile/src/features/account`, `features/sync` | The screens |
@@ -924,7 +934,7 @@ The shown names are a function of the set of items only. Each phone calculates t
 3. The first sync of 5,000 records and the first opening on a new phone: time, memory and a usable screen.
 4. The QR, the camera permission and the app without the microphone permission.
 5. Airplane mode, a closed app during a send, and `adb reverse`.
-6. Migration 003 and 004 from an installed version `v0.1.0`.
+6. Migrations 003, 004 and 005 from an installed version `v0.1.0`.
 
 ### The fixed examples
 
@@ -937,7 +947,7 @@ The shown names are a function of the set of items only. Each phone calculates t
 - A test locks with the nonces and keys of the file and compares the bytes. The product takes new random values.
 - `list` gives the entry that the phone knows. `before` has the sends that arrived earlier, and `page` has the sends to check. `expect` has one code for each change of the page.
 - `checked_by: app` marks a case that only the app refuses.
-- There is no example for a note or for the repair after a restore. The tests with real databases must have them.
+- There is no example for a note, for the repair after a restore or for an own change that is locked again with an empty box. The tests with real databases must have them.
 
 **Measured**: the program in JavaScript checked 138 values and an independent program in Go checked 183 values. All were correct.
 
@@ -1010,7 +1020,7 @@ The Tech Lead Manager granted all of them on 29 December 2026. The slug in `app.
 | File or package | Reason |
 |---|---|
 | `docs/architecture.md` | The queue is a separate table (decision 6), and three new folders (decision 23) |
-| `mobile/src/data/migrations`, `mobile/src/data/database` | Migrations 003 and 004, and the change to a new file at a sign-out |
+| `mobile/src/data/migrations`, `mobile/src/data/database` | Migrations 003, 004 and 005, and the change to a new file at a sign-out |
 | `mobile/package.json` | `@noble/curves`, `@noble/hashes`, `qr`, `expo-camera`, `expo-network` |
 | `mobile/jest.config.js` | `transformIgnorePatterns` for the ES modules |
 | `mobile/app.json` | Camera without microphone, scheme `financement`, package `com.unfik.financement` (owner decision 112), HTTP for `127.0.0.1` in the test build |
