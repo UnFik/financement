@@ -64,7 +64,7 @@ Keep the test page out of the product: use a separate entry file outside `mobile
 - [x] 5.3 Add the wait after wrong passwords and the message about bank secrets. Test: the remaining time is visible, and a record can be saved during the wait (AMAN-4, AMAN-5)
 - [x] 5.4 Add the proof of the email and the reset of the password, with the link `financement://` and a button for a new proof link. Test: each scenario for a correct, old, used and wrong link, and for a request that comes too soon (SINK-11, SINK-13, SINK-22)
 - [x] 5.5 Add the sign-out on all devices and the sign-in after a session ends. Test: the records stay, and the page tells the reason (AMAN-4, SINK-13)
-- [ ] 5.6 Add the deletion of the account with the password, two confirmations and the selection to keep or delete the records on this phone. Test: each scenario of the spec `account-deletion`, and an answer that is lost (DATA-4, owner decision 143)
+- [x] 5.6 Add the deletion of the account with the password, two confirmations and the selection to keep or delete the records on this phone. Test: each scenario of the spec `account-deletion`, and an answer that is lost (DATA-4, owner decision 143)
 
 ## 6. Locked data and keys (Mobile Developer)
 
