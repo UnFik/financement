@@ -22,14 +22,20 @@ export async function saveLaterSession(sql: Sql, later: LaterSession): Promise<v
 export const dropLaterSession = (sql: Sql, { token }: Session) =>
   sql.run('DELETE FROM sync_sign_outs WHERE session = ?', [token]);
 
-export async function endLaterSessions({ database }: Pick<SyncContext, 'database'>) {
-  const rows = await database.all<{ session: string; account_id: string; address: string }>(
+export async function readLaterSessions(sql: Sql): Promise<LaterSession[]> {
+  const rows = await sql.all<{ session: string; account_id: string; address: string }>(
     'SELECT session, account_id, address FROM sync_sign_outs',
   );
-  for (const { session: token, account_id: accountId, address } of rows) {
-    if (await isEnded({ token, accountId, address })) {
-      await dropLaterSession(database, { token, accountId });
-    }
+  return rows.map(({ session, account_id, address }) => ({
+    token: session,
+    accountId: account_id,
+    address,
+  }));
+}
+
+export async function endLaterSessions({ database }: Pick<SyncContext, 'database'>) {
+  for (const later of await readLaterSessions(database)) {
+    if (await isEnded(later)) await dropLaterSession(database, later);
   }
 }
 

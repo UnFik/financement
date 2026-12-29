@@ -1,4 +1,4 @@
-import { act } from '@testing-library/react-native';
+import { act, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import { screen } from 'expo-router/testing-library';
 import { countRecords, getAccount } from '@/data/server/accountRepository';
@@ -13,7 +13,9 @@ import {
 import { listWallets } from '@/data/wallets/walletRepository';
 import { rupiah } from '@/domain/money';
 import { startSignedIn, startWithoutAccount, watchAppState } from '@/test/accountStart';
+import { createTestData } from '@/test/createTestData';
 import { choose, enterText, expectPath, press } from '@/test/startApp';
+import { replaceData } from '@/data/openData';
 
 const account = 'DELETE /v1/account';
 const checks = 'POST /v1/password-checks';
@@ -22,7 +24,10 @@ const permission = { status: 201, body: { permission: PERMISSION } };
 const heading = (name: string) => screen.findByRole('header', { name });
 const question = `Hapus akun ${EMAIL}?`;
 
-afterEach(() => jest.restoreAllMocks());
+afterEach(() => {
+  jest.mocked(replaceData).mockReset();
+  jest.restoreAllMocks();
+});
 
 async function openPassword(choice: RegExp, reply: TestReply | TestReply[] = permission) {
   const phone = await startSignedIn('/settings', { isProved: true });
@@ -41,6 +46,16 @@ async function openConfirmation(choice: RegExp) {
   const phone = await openPassword(choice);
   await heading(question);
   return phone;
+}
+
+async function mockNewData() {
+  const context = await createTestData();
+  const deleteOld = jest.fn(async () => undefined);
+  jest.mocked(replaceData).mockImplementation(async (fill) => {
+    await fill?.(context.database);
+    return { context, isEncrypted: true, deleteOld };
+  });
+  return { context, deleteOld };
 }
 
 const keep = /^Simpan di HP ini/;
@@ -127,14 +142,17 @@ describe('deletion of the account', () => {
     expect(screen.getByText('1 catatan di HP ini juga dihapus')).toBeOnTheScreen();
     expect(await countRecords(context)).toBe(1);
     server.set(account, { status: 204 });
+    const next = await mockNewData();
     await press('Ya, hapus akun');
     expect(await heading('Akun dan catatan dihapus')).toBeOnTheScreen();
-    expect(await countRecords(context)).toBe(0);
-    expect(await listWallets(context)).toEqual([]);
+    await waitFor(() => expect(next.deleteOld).toHaveBeenCalledTimes(1));
+    await expect(countRecords(context)).rejects.toThrow();
+    expect(await countRecords(next.context)).toBe(0);
+    expect(await listWallets(next.context)).toEqual([]);
     await press('Mulai dari awal');
     await expectPath(/^\/onboarding$/);
     expect(await heading('Catat uang, tahu sisanya.')).toBeOnTheScreen();
-    expect(await getAccount(context)).toBeNull();
+    expect(await getAccount(next.context)).toBeNull();
     expect(router.canGoBack()).toBe(false);
   });
 
@@ -189,6 +207,7 @@ describe('deletion of the account', () => {
   ])('DATA-4: a lost answer obeys the selection %s later', async (choice, title, count) => {
     const appState = watchAppState();
     const { context, server } = await openConfirmation(choice);
+    const next = await mockNewData();
     const correct = { status: 200, body: accountAnswer(true) };
     server.set('GET /v1/account', [correct, 'no_connection']);
     server.set(account, 'lost_answer');
@@ -198,7 +217,8 @@ describe('deletion of the account', () => {
     server.set('GET /v1/account', gone);
     await appState.open();
     expect(await heading(title)).toBeOnTheScreen();
-    expect(await countRecords(context)).toBe(count);
+    expect(next.deleteOld).toHaveBeenCalledTimes(1 - count);
+    expect(await countRecords(count === 1 ? context : next.context)).toBe(count);
     expect(server.sent(account)).toHaveLength(1);
   });
 

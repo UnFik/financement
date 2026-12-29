@@ -26,6 +26,8 @@ export interface OpenedDatabase {
   isEncrypted: boolean;
 }
 
+export type FillDatabase = (database: Database) => Promise<void>;
+
 const FILE_NUMBER = 'database-file-number';
 const FILES_TO_DELETE = 'database-files-to-delete';
 const LARGEST_FILE_NUMBER = 1_000;
@@ -47,8 +49,10 @@ export async function openDatabase(options: OpenOptions): Promise<OpenedDatabase
 export const startNewDatabase = (options: OpenOptions): Promise<OpenedDatabase> =>
   changeFile(options, (others) => others);
 
-export const replaceDatabase = (options: ReplaceOptions): Promise<OpenedDatabase> =>
-  changeFile(options, (others, old) => [...others, old]);
+export const replaceDatabase = (
+  options: ReplaceOptions,
+  fill?: FillDatabase,
+): Promise<OpenedDatabase> => changeFile(options, (others, old) => [...others, old], fill);
 
 export async function deleteOldFiles(options: ReplaceOptions): Promise<void> {
   const { keyStore, deleteFile } = options;
@@ -70,6 +74,7 @@ export async function deleteOldFiles(options: ReplaceOptions): Promise<void> {
 async function changeFile(
   options: OpenOptions,
   toDelete: (others: readonly number[], old: number) => readonly number[],
+  fill?: FillDatabase,
 ): Promise<OpenedDatabase> {
   if (!(await hasEncryption(options.connect))) throw new DomainError('encryption_missing');
   const { connect, keyStore } = options;
@@ -80,6 +85,12 @@ async function changeFile(
     if (number > LARGEST_FILE_NUMBER) throw new DomainError('database_unreadable');
   }
   const opened = await prepare(await openEncrypted(options, number), options.migrations, true);
+  try {
+    await fill?.(opened.database);
+  } catch (error) {
+    await opened.database.close();
+    throw error;
+  }
   const others = (await readFilesToDelete(keyStore)).filter((it) => it !== old);
   try {
     await saveFilesToDelete(keyStore, toDelete(others, old));

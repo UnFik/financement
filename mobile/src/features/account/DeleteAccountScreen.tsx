@@ -6,11 +6,8 @@ import { ChoiceRow, type Choice } from '@/components/ChoiceSheet';
 import { Notice } from '@/components/Notice';
 import type { Account, DeletionChoice } from '@/data/server/accountRepository';
 import { ServerError } from '@/data/server/serverError';
-import {
-  useCheckPasswordForDeletion,
-  useDeleteAccount,
-  useRecordCount,
-} from '@/hooks/queries/useAccount';
+import { useCheckPasswordForDeletion, useRecordCount } from '@/hooks/queries/useAccount';
+import { useDeleteAccount } from '@/hooks/queries/useDeleteAccount';
 import { useWait } from '@/hooks/useWait';
 import { t } from '@/i18n';
 import { codeOf, pageProblemOf, passwordProblemOf, waitSecondsOf } from './accountErrors';

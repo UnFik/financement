@@ -1,7 +1,11 @@
 import { addBuiltInCategories } from '@/data/categories/categoryRepository';
 import type { DataContext } from '@/data/context';
 import { createQueue } from '@/data/database/queue';
-import type { Sql } from '@/data/database/types';
+import type { Database, Sql } from '@/data/database/types';
+import { readLaterSessions, saveLaterSession } from '@/data/sync/laterSessions';
+import { removeOldDatabase } from '@/data/sync/oldDatabase';
+import { takeTurn } from '@/data/sync/turns';
+import { DomainError } from '@/domain/errors';
 import {
   requestAccount,
   requestDeletion,
@@ -29,6 +33,10 @@ export interface AccountDeletion {
   readonly permission: string;
   readonly choice: DeletionChoice;
 }
+
+export type ReplaceData = (
+  fill: (database: Database) => Promise<void>,
+) => Promise<{ readonly deleteOld: () => Promise<void> }>;
 
 export type AccountCheck = 'no_session' | 'waits_for_proof' | 'signed_in' | 'ended';
 
@@ -95,8 +103,8 @@ async function endSession(
 ): Promise<void> {
   await database.run(
     `UPDATE account SET session = NULL, end_reason = ?, deletion_choice = NULL
-     WHERE session = ?`,
-    [reason, token],
+     WHERE session = ? AND (? <> 'account_deleted' OR deletion_choice IS NULL)`,
+    [reason, token, reason],
   );
 }
 
@@ -155,7 +163,53 @@ async function removeAllRecords(sql: Sql): Promise<void> {
   for (const { name } of tables) await sql.run(`DELETE FROM "${name}"`);
 }
 
+function moveToNewDatabase(
+  context: DataContext,
+  { token }: Session,
+  replace: ReplaceData,
+): Promise<void> {
+  const { database } = context;
+  return takeTurn(context, async () => {
+    const replaced = await database.write(async (sql) => {
+      const row = await readRow(sql);
+      if (row?.session !== token) return null;
+      const sessions = await readLaterSessions(sql);
+      return replace((next) =>
+        next.write(async (to) => {
+          await to.run(
+            `INSERT INTO account
+              (id, account_id, email, email_proved, end_reason, deletion_choice)
+             VALUES (1, ?, ?, ?, 'account_deleted', 'delete')`,
+            [row.account_id, row.email, row.email_proved],
+          );
+          for (const later of sessions) await saveLaterSession(to, later);
+        }),
+      );
+    });
+    if (replaced) await removeOldDatabase(database, replaced.deleteOld);
+  });
+}
+
+const isWithoutEncryption = (error: unknown) =>
+  error instanceof DomainError && error.code === 'encryption_missing';
+
 async function completeDeletion(
+  context: DataContext,
+  session: Session,
+  choice: DeletionChoice | null,
+  replace?: ReplaceData,
+): Promise<void> {
+  if (choice === 'delete' && replace) {
+    try {
+      return await moveToNewDatabase(context, session, replace);
+    } catch (error) {
+      if (!isWithoutEncryption(error)) throw error;
+    }
+  }
+  await completeInPlace(context, session, choice);
+}
+
+async function completeInPlace(
   context: DataContext,
   { token }: Session,
   choice: DeletionChoice | null,
@@ -176,6 +230,7 @@ async function completeDeletion(
 export function deleteAccount(
   context: DataContext,
   { permission, choice }: AccountDeletion,
+  replace?: ReplaceData,
 ): Promise<void> {
   return checks.add(async () => {
     const session = await readSession(context);
@@ -194,11 +249,11 @@ export function deleteAccount(
         throw error;
       }
     }
-    await completeDeletion(context, session, choice);
+    await completeDeletion(context, session, choice, replace);
   });
 }
 
-export function checkAccount(context: DataContext): Promise<AccountCheck> {
+export function checkAccount(context: DataContext, replace?: ReplaceData): Promise<AccountCheck> {
   return checks.add(async () => {
     const row = await readRow(context.database);
     if (!row?.session) return row?.end_reason === 'account_deleted' ? 'ended' : 'no_session';
@@ -215,7 +270,7 @@ export function checkAccount(context: DataContext): Promise<AccountCheck> {
       const reason = sessionEndOf(error);
       if (!reason) throw error;
       if (reason === 'account_deleted') {
-        await completeDeletion(context, session, row.deletion_choice);
+        await completeDeletion(context, session, row.deletion_choice, replace);
       } else await endSession(context, session, reason);
       return 'ended';
     }

@@ -3,7 +3,6 @@ import type { DataContext } from '@/data/context';
 import {
   checkPasswordForDeletion,
   countRecords,
-  deleteAccount,
   forgetDeletedAccount,
   getAccount,
   makeAccount,
@@ -44,8 +43,6 @@ export const useSendProofLink = () => useServerWrite<void, void>(sendProofLink);
 export const useSignOutEverywhere = () => useServerWrite<void, void>(signOutEverywhere);
 
 export const useCheckPasswordForDeletion = () => useServerWrite(checkPasswordForDeletion);
-
-export const useDeleteAccount = () => useServerWrite(deleteAccount);
 
 export const useForgetDeletedAccount = () => useWrite<void, void>(forgetDeletedAccount);
 

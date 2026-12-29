@@ -1,6 +1,7 @@
 import { builtInCategories } from '@/data/categories/builtInCategories';
 import { addBuiltInCategories } from '@/data/categories/categoryRepository';
 import { getIntroduction } from '@/data/settings/introduction';
+import { DomainError } from '@/domain/errors';
 import { createTestData, type TestData } from '@/test/createTestData';
 import {
   checkAccount,
@@ -281,6 +282,33 @@ describe('deletion of the account', () => {
     server.set('GET /v1/account', refusal(401, 'account_deleted'));
     await deleteAccount(context, deletion);
     expect(await countRecords(context)).toBe(0);
+  });
+
+  it('decision 143: a different request keeps the selection for the deletion', async () => {
+    const { context, server } = await startSignedIn();
+    server.set('DELETE /v1/account', 'lost_answer');
+    const deletion = { permission: PERMISSION, choice: 'delete' } as const;
+    await expect(deleteAccount(context, deletion)).rejects.toThrow('no_answer');
+    server.set('POST /v1/password-checks', refusal(401, 'account_deleted'));
+    await expect(checkPasswordForDeletion(context, PASSWORD)).rejects.toThrow('account_deleted');
+    expect(await getAccount(context)).toMatchObject({ endReason: null, deletionChoice: 'delete' });
+    server.set('GET /v1/account', refusal(401, 'account_deleted'));
+    expect(await checkAccount(context)).toBe('ended');
+    expect(await countRecords(context)).toBe(0);
+  });
+
+  it('DATA-4: the sample file of the development build becomes empty', async () => {
+    const { context, server } = await startSignedIn();
+    server.set('DELETE /v1/account', { status: 204 });
+    const deletion = { permission: PERMISSION, choice: 'delete' } as const;
+    await deleteAccount(context, deletion, async () => {
+      throw new DomainError('encryption_missing');
+    });
+    expect(await countRecords(context)).toBe(0);
+    expect(await getAccount(context)).toMatchObject({
+      endReason: 'account_deleted',
+      deletionChoice: 'delete',
+    });
   });
 
   it('DATA-4: a deletion on another phone keeps the records here', async () => {

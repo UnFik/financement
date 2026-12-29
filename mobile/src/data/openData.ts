@@ -8,6 +8,7 @@ import {
   openDatabase,
   replaceDatabase,
   startNewDatabase,
+  type FillDatabase,
   type OpenedDatabase,
   type ReplaceOptions,
 } from './database/openDatabase';
@@ -59,7 +60,7 @@ export async function startNewData(): Promise<OpenedData> {
   return toData(await startNewDatabase(options));
 }
 
-export async function replaceData(): Promise<ReplacedData> {
-  const opened = toData(await replaceDatabase(options));
+export async function replaceData(fill?: FillDatabase): Promise<ReplacedData> {
+  const opened = toData(await replaceDatabase(options, fill));
   return { ...opened, deleteOld: () => deleteOldFiles(options) };
 }

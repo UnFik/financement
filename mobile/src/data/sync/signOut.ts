@@ -1,10 +1,16 @@
 import { leaveList } from '@/data/crypto/changeList';
 import type { DataContext } from '@/data/context';
-import type { Database, Sql } from '@/data/database/types';
-import { dropLaterSession, saveLaterSession, toLaterSession } from './laterSessions';
+import type { Database } from '@/data/database/types';
+import {
+  dropLaterSession,
+  readLaterSessions,
+  saveLaterSession,
+  toLaterSession,
+} from './laterSessions';
 import { MAX_STEP_TRIES, postEntry, readChainEnds } from './listSteps';
 import { connectSession, refreshList } from './listSync';
 import { replaceState } from './phoneState';
+import { removeOldDatabase } from './oldDatabase';
 import { receivePages } from './receivePages';
 import { withSession } from './sessionState';
 import { hasCode, sendSyncRequest, SyncError, type SyncSession } from './syncRequest';
@@ -35,14 +41,9 @@ export function deleteAndSignOut<Opened extends NewData>(
     const session = await readSession(database);
     const opened = await replace();
     const next = opened.context.database;
-    const steps = [
-      () => moveLaterSessions(database, next),
-      () => endSessionOn(context, next, session),
-      () => database.write(eraseAll),
-      () => database.close(),
-      () => opened.deleteOld(),
-    ];
-    for (const step of steps) await step().catch(() => undefined);
+    await moveLaterSessions(database, next).catch(() => undefined);
+    await endSessionOn(context, next, session).catch(() => undefined);
+    await removeOldDatabase(database, opened.deleteOld);
     return opened;
   });
 }
@@ -55,13 +56,9 @@ async function endSessionOn(context: SyncContext, next: Database, session: SyncS
 }
 
 async function moveLaterSessions(database: Database, next: Database) {
-  const rows = await database.all<{ session: string; account_id: string; address: string }>(
-    'SELECT session, account_id, address FROM sync_sign_outs',
-  );
+  const sessions = await readLaterSessions(database);
   await next.write(async (sql) => {
-    for (const { session: token, account_id: accountId, address } of rows) {
-      await saveLaterSession(sql, { token, accountId, address });
-    }
+    for (const later of sessions) await saveLaterSession(sql, later);
   });
 }
 
@@ -81,16 +78,6 @@ async function leave(context: SyncContext, session: SyncSession) {
       if (!isLate || attempt === MAX_STEP_TRIES) throw error;
     }
   }
-}
-
-async function eraseAll(sql: Sql) {
-  await sql.run('PRAGMA secure_delete = ON');
-  await sql.run('PRAGMA defer_foreign_keys = ON');
-  const tables = await sql.all<{ name: string }>(
-    `SELECT name FROM sqlite_master
-     WHERE type = 'table' AND name NOT LIKE 'sqlite~_%' ESCAPE '~'`,
-  );
-  for (const { name } of tables) await sql.run(`DELETE FROM "${name}"`);
 }
 
 export function stopSync(context: SyncContext, permission: string): Promise<void> {

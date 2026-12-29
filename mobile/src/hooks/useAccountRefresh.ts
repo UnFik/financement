@@ -4,6 +4,7 @@ import { useEffect, useEffectEvent } from 'react';
 import { AppState } from 'react-native';
 import { checkAccount } from '@/data/server/accountRepository';
 import { useData } from './DataProvider';
+import { useReplaceData } from './useReplaceData';
 import { accountKey, useAccount } from './queries/useAccount';
 
 const AFTER_FAILURE = 60_000;
@@ -11,6 +12,7 @@ const DURING_PROOF = 30_000;
 
 export function useAccountRefresh(): void {
   const context = useData();
+  const replace = useReplaceData();
   const client = useQueryClient();
   const router = useRouter();
   const pathname = usePathname();
@@ -22,7 +24,7 @@ export function useAccountRefresh(): void {
 
   const check = useEffectEvent(async (): Promise<number | null> => {
     try {
-      const result = await checkAccount(context);
+      const result = await checkAccount(context, replace);
       if (result === 'no_session') return null;
       await client.invalidateQueries({ queryKey: result === 'ended' ? undefined : accountKey });
       if (result === 'ended' && !/^\/(account|password-reset)/.test(pathname))

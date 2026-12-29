@@ -97,8 +97,8 @@ export async function keepRefusal(
     if (reason) {
       const { changes } = await sql.run(
         `UPDATE account SET session = NULL, end_reason = ?, deletion_choice = NULL
-         WHERE session = ?`,
-        [reason, token],
+         WHERE session = ? AND (? <> 'account_deleted' OR deletion_choice IS NULL)`,
+        [reason, token, reason],
       );
       if (changes === 0) return;
     }
