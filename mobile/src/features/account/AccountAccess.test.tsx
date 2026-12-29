@@ -43,7 +43,7 @@ it('AKSES-1, AKSES-5: the account pages of a phone with an account', async () =>
       ['/account', 'Buka tautan di emailmu'],
       ['/account/security', 'Keamanan'],
       ['/account/data', 'Tentang data'],
-      ['/account/sync', 'Belum tersedia'],
+      ['/account/sync', 'Buka tautan di emailmu'],
       ['/account/later/lock', 'Belum tersedia'],
     ]),
   ).toEqual({});

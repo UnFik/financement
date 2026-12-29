@@ -11,6 +11,7 @@ import { TestNotice } from '@/components/TestNotice';
 import type { Account } from '@/data/server/accountRepository';
 import { useAccount } from '@/hooks/queries/useAccount';
 import { useCategories } from '@/hooks/queries/useCategories';
+import { useSyncStatus } from '@/hooks/queries/useSyncState';
 import { t } from '@/i18n';
 import { contentWidth, gap, inset, margin, radius, useTheme } from '@/theme';
 
@@ -26,22 +27,30 @@ type LaterRow =
 
 type AccountPagePath = '/account/data' | '/account/security';
 
-function accountTexts(account: Account | null) {
+function accountTexts(account: Account | null, isSyncActive: boolean) {
   if (!account) return { title: t('settings.account'), detail: t('settings.accountText') };
   if (account.endReason === 'account_deleted') {
     return { title: t('settings.account'), detail: t('settings.accountDeleted') };
   }
+  if (account.endReason) return { title: account.email, detail: t('settings.accountEnded') };
   return {
     title: account.email,
-    detail: t(account.endReason ? 'settings.accountEnded' : 'settings.accountNoSync'),
+    detail: t(isSyncActive ? 'settings.accountSync' : 'settings.accountNoSync'),
   };
+}
+
+function accountPage(account: Account | null) {
+  if (!account) return '/account/sign-in';
+  return account.isEmailProved && !account.endReason ? '/account/sync' : '/account';
 }
 
 export function SettingsScreen() {
   const { colors } = useTheme();
   const router = useRouter();
   const { data: categories } = useCategories();
-  const { data: account, error } = useAccount();
+  const { data: account, error: accountError } = useAccount();
+  const { data: sync, error: syncError } = useSyncStatus();
+  const error = accountError ?? syncError;
   if (error) throw error;
   const isSignedIn = account != null && account.endReason === null;
 
@@ -64,12 +73,12 @@ export function SettingsScreen() {
       />
       <ScrollView contentContainerStyle={styles.content}>
         <View style={[styles.account, { backgroundColor: colors.surface }]}>
-          {account !== undefined && (
+          {account !== undefined && sync !== undefined && (
             <ListRow
-              {...accountTexts(account)}
+              {...accountTexts(account, sync.state === 'active')}
               icon="profile"
               hasArrow
-              onPress={() => router.navigate(account ? '/account' : '/account/sign-in')}
+              onPress={() => router.navigate(accountPage(account))}
             />
           )}
         </View>

@@ -9,7 +9,11 @@ import { topPage } from './topPage';
 let mockClient: QueryClient;
 let app: RenderRouterResult;
 
-jest.mock('@/data/openData', () => ({ openData: jest.fn(), startNewData: jest.fn() }));
+jest.mock('@/data/openData', () => ({
+  openData: jest.fn(),
+  replaceData: jest.fn(),
+  startNewData: jest.fn(),
+}));
 jest.mock('expo-font', () => ({ useFonts: () => [true, null] }));
 jest.mock('@/hooks/queryClient', () => {
   const { createQueryClient } = jest.requireActual('@/hooks/queryClient');

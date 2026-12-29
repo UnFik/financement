@@ -15,6 +15,7 @@ export function SessionGate({ children }: SessionGateProps) {
   if (account === undefined) return null;
   if (account === null) return <Redirect href="/account/sign-in" />;
   if (account.endReason === 'account_deleted') return <DeletedAccount account={account} />;
+  if (account.endReason === 'phone_removed') return <Redirect href="/account/sync" />;
   if (account.endReason) return <EndedSession reason={account.endReason} />;
   return children(account);
 }

@@ -63,7 +63,6 @@ describe('a session that ended', () => {
   it.each([
     ['password_changed', 'Kata sandi akunmu sudah diganti, jadi semua HP lain dikeluarkan.'],
     ['signed_out_everywhere', 'Akunmu dikeluarkan dari semua perangkat, termasuk HP ini.'],
-    ['phone_removed', 'HP ini sudah dilepas dari akunmu.'],
     ['session_ended', 'Sesi akunmu di HP ini sudah berakhir.'],
   ] as const)(
     'SINK-13: tells the reason %s and continues without a sign-in',

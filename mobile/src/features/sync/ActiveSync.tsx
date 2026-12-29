@@ -1,0 +1,164 @@
+import { useRouter } from 'expo-router';
+import { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
+import { AccountPage } from '@/components/AccountPage';
+import type { AccountPictureName } from '@/components/AccountPicture';
+import { Button } from '@/components/Button';
+import { InfoCard } from '@/components/InfoCard';
+import { ListRow } from '@/components/ListRow';
+import { recordText } from '@/components/recordText';
+import type { SyncProblem, SyncStatus } from '@/data/sync/status';
+import type { SyncActivity } from '@/data/sync/syncSchedule';
+import { useSync } from '@/hooks/SyncProvider';
+import { useAnnouncement } from '@/hooks/useAnnouncement';
+import { useBack } from '@/hooks/useLeaveAccount';
+import { t } from '@/i18n';
+import { margin } from '@/theme';
+import { SignOutRow } from './SignOutRow';
+import { SyncCard } from './SyncCard';
+import { changeText } from './syncTexts';
+
+interface Headline {
+  readonly picture: AccountPictureName;
+  readonly title: string;
+  readonly text: string;
+  readonly info?: string;
+}
+
+function problemHeadline({ kind, phoneName }: SyncProblem): Headline {
+  const phone = phoneName ?? t('sync.otherPhone');
+  switch (kind) {
+    case 'damaged':
+      return {
+        picture: 'attention',
+        title: t('sync.damaged'),
+        text: t('sync.damagedText'),
+        info: t('sync.damagedInfo'),
+      };
+    case 'missing':
+      return {
+        picture: 'attention',
+        title: t('sync.missing'),
+        text: t('sync.missingText', { phone }),
+        info: t('sync.missingInfo', { phone }),
+      };
+    case 'fork':
+      return {
+        picture: 'attention',
+        title: t('sync.fork'),
+        text: t('sync.forkText', { phone }),
+        info: t('sync.forkInfo'),
+      };
+    case 'too_large':
+      return {
+        picture: 'attention',
+        title: t('sync.tooLarge'),
+        text: t('sync.tooLargeText'),
+        info: t('sync.tooLargeInfo'),
+      };
+  }
+}
+
+function headlineOf(
+  { lastSyncAt, unsentCount, problems }: SyncStatus,
+  { trouble, reason }: SyncActivity,
+  isSending: boolean,
+  count: number,
+): Headline {
+  if (isSending) {
+    return {
+      picture: 'syncing',
+      title: t('sync.activeSending'),
+      text: t('sync.activeSendingText'),
+    };
+  }
+  const [problem] = problems;
+  if (problem) return problemHeadline(problem);
+  if (trouble === 'no_internet') {
+    return {
+      picture: 'syncOffline',
+      title:
+        lastSyncAt === null
+          ? t('sync.startWaiting', { records: recordText(count) })
+          : t('sync.activeOffline'),
+      text: t('sync.activeOfflineText'),
+    };
+  }
+  if (reason === 'server_busy') {
+    return { picture: 'noAnswer', title: t('sync.activeBusy'), text: t('sync.activeBusyText') };
+  }
+  if (trouble === 'server_not_reached') {
+    return {
+      picture: 'noAnswer',
+      title: t('sync.activeServer'),
+      text: t('sync.activeServerText'),
+    };
+  }
+  if (trouble === 'refused') {
+    return {
+      picture: 'attention',
+      title: t('sync.activeRefused'),
+      text: t('sync.activeRefusedText'),
+    };
+  }
+  if (unsentCount > 0 || lastSyncAt === null) {
+    return {
+      picture: 'upload',
+      title: t('sync.activeWaiting', { count: unsentCount }),
+      text: t('sync.activeWaitingText'),
+    };
+  }
+  return { picture: 'syncDone', title: t('sync.activeSynced'), text: t('sync.activeSyncedText') };
+}
+
+export function ActiveSync({ status, count }: { status: SyncStatus; count: number }) {
+  const router = useRouter();
+  const goBack = useBack();
+  const { activity, syncNow } = useSync();
+  const [asks, setAsks] = useState<'no' | 'running' | 'done'>('no');
+  const isOffline = activity.trouble === 'no_internet';
+  const isSending =
+    !isOffline &&
+    (asks === 'running' ||
+      (activity.isRunning && (status.unsentCount > 0 || status.lastSyncAt === null)));
+  const headline = headlineOf(status, activity, isSending, count);
+  useAnnouncement(asks === 'no' ? undefined : headline.title);
+
+  const startSync = async () => {
+    if (asks === 'running') return;
+    setAsks('running');
+    await syncNow().finally(() => setAsks('done'));
+  };
+  return (
+    <AccountPage
+      header={t('sync.title')}
+      onBack={goBack}
+      picture={headline.picture}
+      title={headline.title}
+      text={headline.text}
+    >
+      <SyncCard lastSyncAt={status.lastSyncAt} value={changeText(status.unsentCount)} />
+      {headline.info && <InfoCard text={headline.info} />}
+      <View style={styles.button}>
+        <Button
+          label={t(isSending ? 'sync.sending' : 'sync.syncNow')}
+          variant="second"
+          isBusy={isSending}
+          onPress={() => void startSync()}
+        />
+      </View>
+      <View>
+        <ListRow
+          title={t('sync.rowStop')}
+          detail={t('sync.rowStopText')}
+          icon="server"
+          hasArrow
+          onPress={() => router.navigate('/account/sync/stop')}
+        />
+        <SignOutRow status={status} detail={t('sync.rowSignOutText')} />
+      </View>
+    </AccountPage>
+  );
+}
+
+const styles = StyleSheet.create({ button: { paddingHorizontal: margin.button } });

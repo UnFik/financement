@@ -68,7 +68,6 @@ export const account = {
   endedNotice: 'Catatan di HP ini tidak berubah. Kamu tetap bisa mencatat tanpa masuk.',
   endedOther: 'Sesi akunmu di HP ini sudah berakhir.',
   endedPassword: 'Kata sandi akunmu sudah diganti, jadi semua HP lain dikeluarkan.',
-  endedPhone: 'HP ini sudah dilepas dari akunmu.',
   endedSkip: 'Lanjut tanpa masuk',
   endedTitle: 'Masuk lagi di HP ini',
   endedEverywhere: 'Akunmu dikeluarkan dari semua perangkat, termasuk HP ini.',

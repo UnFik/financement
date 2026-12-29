@@ -3,6 +3,7 @@ export const settings = {
   accountText: 'Data hanya ada di HP ini',
   accountDeleted: 'Akunmu sudah dihapus',
   accountEnded: 'Masuk lagi di HP ini',
+  accountSync: 'Sinkronisasi aktif',
   accountNoSync: 'Sinkronisasi belum aktif',
   activeCategories: '%{count} aktif',
   aiFeatures: 'Fitur AI',

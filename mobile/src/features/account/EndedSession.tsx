@@ -6,11 +6,10 @@ import { AccountPage } from '@/components/AccountPage';
 import { InfoCard } from '@/components/InfoCard';
 import { useBack, useLeaveAccount } from '@/hooks/useLeaveAccount';
 
-type EndReason = Exclude<Account['endReason'], 'account_deleted' | null>;
+type EndReason = Exclude<Account['endReason'], 'account_deleted' | 'phone_removed' | null>;
 
 const reasons = {
   password_changed: 'account.endedPassword',
-  phone_removed: 'account.endedPhone',
   session_ended: 'account.endedOther',
   signed_out_everywhere: 'account.endedEverywhere',
 } as const satisfies Record<EndReason, string>;
