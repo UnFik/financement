@@ -15,6 +15,8 @@
   },
   "dependencies": {
     "@expo-google-fonts/manrope": "^0.4.3",
+    "@noble/curves": "2.5.2",
+    "@noble/hashes": "2.5.1",
     "@react-native-community/datetimepicker": "9.2.1",
     "@tanstack/react-query": "^5.108.9",
     "expo": "~58.1.5",

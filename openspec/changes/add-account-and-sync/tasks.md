@@ -47,7 +47,7 @@ Use sample data only. All email goes to the local folder.
 
 ## 3. Proof of the libraries on the emulator (Mobile Developer)
 
-- [ ] 3.1 Add `@noble/curves` and `@noble/hashes` with exact versions, and the Jest setting for ES modules. Test: `npm run check` and `npx expo-doctor` pass
+- [x] 3.1 Add `@noble/curves` and `@noble/hashes` with exact versions, and the Jest setting for ES modules. Test: `npm run check` and `npx expo-doctor` pass
 - [ ] 3.2 phone test (emulator): in a release build with Hermes, lock and open with `expo-crypto` and additional data, refuse one changed byte, and open a box from Node.js. Test: the result of each case is in the report, with the version of Android
 - [ ] 3.3 phone test (emulator): in the same build, run the official examples for Ed25519, X25519, HKDF and SHA-256, and check that the random values come from `expo-crypto`. Test: all examples are correct. The times of the emulator are not a measure for a phone
 
