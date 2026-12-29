@@ -17,7 +17,16 @@ import {
   spendIn,
   totalOf,
 } from '@/test/sync/budgets';
-import { createPhone, mustSync, startSync, startTeam, type Phone } from '@/test/sync/phones';
+import {
+  createPhone,
+  idOf,
+  mustSync,
+  replaceCode,
+  startSync,
+  startTeam,
+  type Credentials,
+  type Phone,
+} from '@/test/sync/phones';
 import { mergeRecords } from './join';
 
 jest.mock('expo-crypto', () => jest.requireActual('@/data/crypto/webCrypto'));
@@ -123,6 +132,76 @@ describe('the facts of a decision about a limit', () => {
       const question = await questionOf(phone, 'limit');
       expect(question.isAdded).toBe(true);
       expect(question.previousAmount).toBeNull();
+    }
+  });
+});
+
+const factsOf = async (phone: Phone) => {
+  const { isAdded, previousAmount } = await questionOf(phone, 'limit');
+  return { isAdded, previousAmount };
+};
+
+async function joinNewPhone(credentials: Credentials, code: string) {
+  const third = await createPhone('HP C');
+  await team.join(third, credentials, code);
+  await mustSync(third);
+  return third;
+}
+
+const lostCases = [
+  {
+    name: 'two changes',
+    limits: undefined,
+    values: [3_000_000, 2_300_000],
+    truth: { isAdded: false, previousAmount: rupiah(2_500_000) },
+  },
+  {
+    name: 'two new limits',
+    limits: { fun: 1_000_000 },
+    values: [3_000_000, 2_300_000],
+    truth: { isAdded: true, previousAmount: null },
+  },
+];
+
+async function conflictOf({ limits, values }: (typeof lostCases)[number]) {
+  const made = await pair(limits);
+  await team.server.makeBackup();
+  await setLimit(made.first, 'food', values[0]!);
+  await setLimit(made.second, 'food', values[1]!);
+  await mustSync(made.first, made.second, made.first);
+  return made;
+}
+
+function expectNoWrongFact(
+  found: Awaited<ReturnType<typeof factsOf>>,
+  truth: (typeof lostCases)[number]['truth'],
+) {
+  expect([false, truth.isAdded]).toContain(found.isAdded);
+  expect([null, truth.previousAmount]).toContainEqual(found.previousAmount);
+}
+
+describe('the facts after a loss of data on the server', () => {
+  it.each(lostCases)('gives no wrong fact after a restore, for $name', async (lost) => {
+    const { first, second, credentials, code } = await conflictOf(lost);
+
+    await team.server.restore();
+    await mustSync(first, second, first, second);
+    const third = await joinNewPhone(credentials, code);
+
+    for (const phone of [first, second, third]) {
+      expectNoWrongFact(await factsOf(phone), lost.truth);
+    }
+  });
+
+  it.each(lostCases)('gives no wrong fact after a removed phone, for $name', async (lost) => {
+    const { first, second, credentials } = await conflictOf(lost);
+
+    const code = await replaceCode(first, await idOf(second));
+    await mustSync(first);
+    const third = await joinNewPhone(credentials, code);
+
+    for (const phone of [first, third]) {
+      expectNoWrongFact(await factsOf(phone), lost.truth);
     }
   });
 });

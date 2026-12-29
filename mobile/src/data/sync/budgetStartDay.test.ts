@@ -11,6 +11,7 @@ import {
   chooseBudgetAnswer,
   listBudgetQuestions,
   type BudgetQuestion,
+  type KeptLimitsOption,
   type VersionOption,
 } from './budgetQuestions';
 import { budgetPair, categoryOf, limitsOf, move, setLimit, totalOf } from '@/test/sync/budgets';
@@ -292,6 +293,19 @@ describe('two limits of one category in one period', () => {
   });
 });
 
+const selectSide = (phone: Phone, amount: number) =>
+  choose(
+    phone,
+    'group',
+    (option) =>
+      'limits' in option &&
+      (option as KeptLimitsOption).limits.some(
+        (limit) =>
+          limit.categoryId === categoryOf(phone, 'fun') &&
+          limit.amount.amount === rupiah(amount).amount,
+      ),
+  );
+
 async function moveWithHiddenLimit() {
   const made = await pair({ fun: 1_000_000 });
   const { first, second, wallet } = made;
@@ -318,14 +332,14 @@ describe('a move and two limits in one period', () => {
       expect(await limitsOf(phone)).toEqual({ fun: 1_000_000, travel: 1_200_000 });
       expect(await totalOf(phone)).toBe(2_200_000);
       expect((await getPeriodBudgets(phone.context)).marks).toHaveLength(1);
-      expect(await kindsOf(phone)).toEqual(['start_day', 'duplicate']);
+      expect(await kindsOf(phone)).toEqual(['start_day', 'group']);
     }
   });
 
   it('ANG-10: deletes the other limit and the move when the user selects the limit that is not in it', async () => {
     const { first, second } = await moveWithHiddenLimit();
 
-    await selectLimit(first, 1_000_000);
+    await selectSide(first, 1_000_000);
     await mustSync(first, second);
 
     for (const phone of [first, second]) {
@@ -343,8 +357,8 @@ describe('a move and two limits in one period', () => {
     'ANG-10: keeps the move when the two phones select different limits, %s first',
     async (early) => {
       const { first, second } = await moveWithHiddenLimit();
-      await selectLimit(first, 1_000_000);
-      await selectLimit(second, 800_000);
+      await selectSide(first, 1_000_000);
+      await selectSide(second, 980_000);
       const order = early === 'HP A' ? [first, second] : [second, first];
       await mustSync(order[0]!, order[1]!, order[0]!);
 
@@ -368,7 +382,7 @@ describe('a move and two limits in one period', () => {
   it('ANG-10: counts the move when the user selects its limit', async () => {
     const { first, second } = await moveWithHiddenLimit();
 
-    await selectLimit(second, 800_000);
+    await selectSide(second, 980_000);
     await mustSync(second, first);
 
     for (const phone of [first, second]) {

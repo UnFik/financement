@@ -1,5 +1,8 @@
+import { randomUUID } from 'node:crypto';
 import { copyLimits } from '@/data/budgets/limits';
 import { getPeriodBudgets } from '@/data/budgets/periodBudgets';
+import { saveStartDay } from '@/data/budgets/startDay';
+import type { LocalDate } from '@/domain/localDate';
 import { money, rupiah } from '@/domain/money';
 import { chooseBudgetAnswer } from './budgetQuestions';
 import {
@@ -376,5 +379,79 @@ describe('three phones with moves and typed limits', () => {
       expect(await totalOf(third)).toBe(6_600_000);
       expect(await options(third)).toEqual([]);
     },
+  );
+});
+
+describe('random steps with two limits of a category and a move', () => {
+  async function twinPhones() {
+    const limits = { fun: 900_000, travel: 1_100_000 };
+    const { first, second, credentials, code, wallet } = await budgetPair(team, limits);
+    const third = await createPhone('HP C');
+    await team.join(third, credentials, code);
+    await mustSync(third, first, second);
+    const phones = [first, second, third];
+    for (const phone of phones) phone.context.setNow('2026-12-21T10:00:00+07:00');
+    for (const [index, phone] of phones.entries()) {
+      await saveStartDay(phone.context, [25, 28, 20][index]!);
+    }
+    for (const phone of phones) phone.context.setNow('2026-12-26T10:00:00+07:00');
+    await first.spend(wallet, 'Tiket konser', 1_180_000, {
+      id: randomUUID(),
+      categoryId: categoryOf(first, 'fun'),
+      date: '2026-12-26' as LocalDate,
+    });
+    await setLimit(first, 'fun', 1_000_000);
+    await setLimit(first, 'travel', 1_200_000);
+    await move(first, 'travel', 180_000, 'fun');
+    await setLimit(third, 'fun', 950_000);
+    await setLimit(third, 'travel', 1_150_000);
+    await mustSync(second, first, third, second, first, second, third);
+    return phones;
+  }
+
+  async function expectNoHalfMove({ context }: Phone) {
+    const { budgets } = await getPeriodBudgets(context);
+    const changes = budgets.map(({ use, typed }) => use.limit.amount - typed.amount);
+    expect(changes.reduce((sum, change) => sum + change, 0)).toBe(0);
+  }
+
+  async function answerOne(phone: Phone, below: (limit: number) => number) {
+    const [question] = await decisionsOf(phone);
+    if (!question) return false;
+    const texts = describeOptions(phone, question);
+    await answer(phone, texts[below(texts.length)]!);
+    return true;
+  }
+
+  it.each([1, 2, 3, 4])(
+    'ANG-10: converges and ends each question for the random order %i',
+    async (seed) => {
+      const phones = await twinPhones();
+      const random = createRandom(seed);
+      let isTyped = false;
+      for (let step = 0; step < 18; step += 1) {
+        const phone = random.pick(phones);
+        const kind = random.below(5);
+        if (kind === 0) {
+          await move(phone, 'travel', 180_000, 'fun').catch(() => undefined);
+        } else if (kind === 1) {
+          isTyped = true;
+          await setLimit(phone, random.pick(['fun', 'travel']), 100_000 * (9 + random.below(5)));
+        } else if (kind < 4) await answerOne(phone, random.below);
+        else await mustSync(phone);
+        if (!isTyped) await expectNoHalfMove(phone);
+      }
+      await mustSync(...phones, ...phones);
+      for (let count = 0; count < 20; count += 1) {
+        if (!(await answerOne(phones[0]!, random.below))) break;
+        await mustSync(...phones, ...phones);
+      }
+
+      for (const phone of phones) {
+        expect(await limitsOf(phone)).toEqual(await limitsOf(phones[0]!));
+      }
+      await expectSettled(...phones);
+    },
+    60_000,
   );
 });

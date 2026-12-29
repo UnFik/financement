@@ -162,6 +162,12 @@ async function readWaiting(context: SyncContext) {
     if (question.kind === 'limit' || question.kind === 'duplicate') {
       return [{ ...target, key: `${question.categoryId} ${question.periodStart}` }];
     }
+    if (question.kind === 'group') {
+      return question.options[0]!.limits.map(({ categoryId }) => ({
+        ...target,
+        key: `${categoryId} ${question.periodStart}`,
+      }));
+    }
     if (question.kind === 'move') {
       const move = moves.get(question.id);
       return (move?.waiting ?? []).map((categoryId) => ({

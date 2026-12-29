@@ -52,7 +52,7 @@ const inServerOrder = (first: PlacedMove, second: PlacedMove) =>
 const isSameSet = (first: readonly string[], second: readonly string[]) =>
   first.length === second.length && first.every((id) => second.includes(id));
 
-function findReplaced(moves: readonly PlacedMove[]): ReadonlyMap<string, string> {
+export function findReplaced(moves: readonly PlacedMove[]): ReadonlyMap<string, string> {
   const replaced = new Map<string, string>();
   const byChoice = [...moves].sort(
     (first, second) =>

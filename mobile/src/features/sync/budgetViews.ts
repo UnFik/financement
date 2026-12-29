@@ -16,6 +16,7 @@ import type { MovePreview } from '@/hooks/queries/budgetQuestionData';
 import { nameOfCategory } from '@/hooks/queries/categoryNames';
 import type { Questions } from '@/hooks/queries/useQuestions';
 import { formatDateRange, formatDay, t } from '@/i18n';
+import { groupPage, groupRow } from './groupQuestion';
 import type { Look } from './questionVersions';
 import type { PhoneView } from './VersionPhones';
 
@@ -162,6 +163,8 @@ export function budgetRow(question: BudgetQuestion, data: Questions): BudgetRow 
         look: moveLook,
       };
     }
+    case 'group':
+      return { ...groupRow(question, data), look: moveLook };
     case 'start_day':
       return {
         question,
@@ -613,6 +616,8 @@ export function budgetPage(
       return limitPage(question, data, isLargeText || question.options.length > 2);
     case 'move':
       return movePage(question, data);
+    case 'group':
+      return groupPage(question, data);
     case 'start_day':
       return startDayPage(question, data);
     case 'refund':

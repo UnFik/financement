@@ -16,6 +16,7 @@ import { t } from '@/i18n';
 import { gap, margin } from '@/theme';
 import { BudgetCards } from './BudgetCards';
 import { budgetPage, type BudgetAction } from './budgetViews';
+import { categoryOf, isAboutLimits } from './groupQuestion';
 import { VersionPhones } from './VersionPhones';
 
 const LARGE_TEXT = 1.3;
@@ -52,10 +53,10 @@ export function BudgetQuestionPage({
   const isBusy = choice.isPending || deletion.isPending;
 
   const leave = (optionId: string) => {
-    if (from === 'budgets' && (question.kind === 'limit' || question.kind === 'duplicate')) {
+    if (from === 'budgets' && isAboutLimits(question)) {
       router.dismissTo({
         pathname: '/budgets',
-        params: { period: question.periodStart, chosen: question.categoryId },
+        params: { period: question.periodStart, chosen: categoryOf(question) },
       });
       return;
     }

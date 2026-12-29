@@ -383,7 +383,7 @@ describe('the decision for a start day', () => {
 
     await open(first, '/budgets');
     await press(/^Hiburan, .*Perlu dipilih/);
-    await press(/^Pakai Rp 800\.000 dari /);
+    await press(/^Pertahankan .*Hiburan Rp 980\.000/);
     await expectPath(/^\/budgets$/);
     await shows('Batas dipilih');
     expect(await limitsOf(first)).toEqual({ fun: 980_000, travel: 1_020_000 });
