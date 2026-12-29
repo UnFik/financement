@@ -1,4 +1,4 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { keepPreviousData, skipToken, useQuery } from '@tanstack/react-query';
 import { saveAdjustment } from '@/data/records/adjustment';
 import { listRecords, type FixedNames, type RecordFilter } from '@/data/records/recordList';
 import { changeRecord, getRecord, saveRecord } from '@/data/records/recordRepository';
@@ -29,11 +29,21 @@ export const useHasRecords = () => useRead(['hasRecords'], hasRecords);
 
 export const useOldestRecordDate = () => useRead(['oldestRecordDate'], getOldestRecordDate);
 
-export const usePeriodTotals = (period: Period) =>
-  useRead(['periodTotals', period], (data) => getPeriodTotals(data, period));
+export function usePeriodTotals(period: Period | undefined) {
+  const context = useData();
+  return useQuery({
+    queryKey: ['periodTotals', period],
+    queryFn: period ? () => getPeriodTotals(context, period) : skipToken,
+  });
+}
 
-export const useWalletTotals = (walletId: string, period: Period) =>
-  useRead(['walletTotals', walletId, period], (data) => getWalletTotals(data, walletId, period));
+export function useWalletTotals(walletId: string, period: Period | undefined) {
+  const context = useData();
+  return useQuery({
+    queryKey: ['walletTotals', walletId, period],
+    queryFn: period ? () => getWalletTotals(context, walletId, period) : skipToken,
+  });
+}
 
 export const useSaveRecord = () => useWrite(saveRecord);
 

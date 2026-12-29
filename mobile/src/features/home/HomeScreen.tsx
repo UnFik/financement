@@ -11,9 +11,9 @@ import { TestNotice } from '@/components/TestNotice';
 import { typeUnlessInName } from '@/components/walletDetail';
 import { walletIcons } from '@/components/WalletPicker';
 import { formatMoney } from '@/domain/money';
-import { periodOf } from '@/domain/period';
 import { personalBalance } from '@/domain/wallets/personalBalance';
 import { useIsSignedIn } from '@/hooks/queries/useAccount';
+import { useCurrentPeriod } from '@/hooks/queries/useCurrentPeriod';
 import { useIntroduction } from '@/hooks/queries/useIntroduction';
 import { useHasRecords, usePeriodTotals, useRecords } from '@/hooks/queries/useRecords';
 import { useSyncStatus } from '@/hooks/queries/useSyncState';
@@ -29,8 +29,6 @@ import { NeedsAttention } from './NeedsAttention';
 import { NoRecords } from './NoRecords';
 import { PhoneNotices } from './PhoneNotices';
 import { fixedNames } from './homeTexts';
-
-const MONTH_START = 1;
 
 const menuPages = {
   home: '/',
@@ -49,13 +47,15 @@ export function HomeScreen() {
   const introduction = useIntroduction();
   const isSignedIn = useIsSignedIn();
   const sync = useSyncStatus();
-  const totals = usePeriodTotals(periodOf(today, MONTH_START));
+  const current = useCurrentPeriod(today);
+  const totals = usePeriodTotals(current.period);
   const records = useRecords({ period: { start: today, end: today } }, fixedNames());
 
   const error =
     wallets.error ??
     hasRecords.error ??
     introduction.error ??
+    current.error ??
     totals.error ??
     records.error ??
     sync.error;

@@ -9,9 +9,11 @@ import { EmptyState } from '@/components/EmptyState';
 import { PageHeader } from '@/components/PageHeader';
 import { DayHeading, RecordDays } from '@/components/RecordDays';
 import { SearchField } from '@/components/SearchField';
+import type { StartDayHistory } from '@/domain/period';
 import { useHasRecords, useRecords } from '@/hooks/queries/useRecords';
 import { useAnnouncement } from '@/hooks/useAnnouncement';
 import { useToday } from '@/hooks/useToday';
+import { useStartDayHistory } from '@/hooks/queries/useStartDay';
 import { useWaiting } from '@/hooks/queries/useQuestions';
 import { t } from '@/i18n';
 import { gap, margin, useTheme } from '@/theme';
@@ -25,13 +27,19 @@ import {
 } from './recordFilter';
 
 export function RecordsScreen() {
+  const { data: history, error } = useStartDayHistory();
+  if (error) throw error;
+  return history ? <Records history={history} /> : null;
+}
+
+function Records({ history }: { history: StartDayHistory }) {
   const { colors } = useTheme();
   const router = useRouter();
   const waiting = useWaiting('record');
   const today = useToday();
   const [filters, setFilters] = useState(noFilters);
   const { data, error, isPlaceholderData } = useRecords(
-    toRecordFilter(filters, today),
+    toRecordFilter(filters, today, history),
     fixedNames(),
   );
   const hasRecords = useHasRecords();
@@ -71,7 +79,12 @@ export function RecordsScreen() {
                   value={filters.search}
                   onChange={(search) => setFilters({ ...filters, search })}
                 />
-                <RecordFilters filters={filters} today={today} onChange={setFilters} />
+                <RecordFilters
+                  filters={filters}
+                  today={today}
+                  history={history}
+                  onChange={setFilters}
+                />
                 {isFiltered && count > 0 && (
                   <View accessibilityLiveRegion="polite">
                     <DayHeading title={result} total={data.total} />

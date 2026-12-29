@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions } from 'react-native';
 import { categoryChoice } from '@/components/CategoryPanel';
+import { isCalendarMonth, periodLabel } from '@/components/periodNames';
 import { ChoiceSheet } from '@/components/ChoiceSheet';
 import { walletIcons } from '@/components/WalletPicker';
 import type { Category } from '@/data/types';
 import { partsOf, type LocalDate } from '@/domain/localDate';
+import { periodAt, type StartDayHistory } from '@/domain/period';
 import { nameOfCategory } from '@/hooks/queries/categoryNames';
 import { useCategories } from '@/hooks/queries/useCategories';
 import { useWallets } from '@/hooks/queries/useWallets';
@@ -19,6 +21,7 @@ import type { Filters, MonthFilter } from './recordFilter';
 interface RecordFiltersProps {
   filters: Filters;
   today: LocalDate;
+  history: StartDayHistory;
   onChange: (filters: Filters) => void;
 }
 
@@ -28,14 +31,16 @@ const FULL_ROW = 360;
 const ALL = 'all';
 const idOf = (value: string) => (value === ALL ? null : value);
 
-function monthLabel(month: MonthFilter, today: LocalDate) {
+function monthLabel(month: MonthFilter, today: LocalDate, history: StartDayHistory) {
   if (month === 'all') return t('recordHistory.monthAll');
-  const parts = partsOf(month === 'current' ? today : month);
+  const period = periodAt(month === 'current' ? today : month, history);
+  if (!isCalendarMonth(period)) return periodLabel(period);
+  const parts = partsOf(period.start);
   const name = dateNames.months[parts.month - 1];
   return name && parts.year === partsOf(today).year ? name : formatDate(parts, 'monthYear');
 }
 
-export function RecordFilters({ filters, today, onChange }: RecordFiltersProps) {
+export function RecordFilters({ filters, today, history, onChange }: RecordFiltersProps) {
   const { width, fontScale } = useWindowDimensions();
   const [open, setOpen] = useState<FilterName | null>(null);
   const wallets = useWallets();
@@ -74,7 +79,12 @@ export function RecordFilters({ filters, today, onChange }: RecordFiltersProps) 
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={[styles.row, isFullRow && styles.fits]}
       >
-        {chip('month', t('recordHistory.month'), monthLabel(month, today), month !== 'current')}
+        {chip(
+          'month',
+          t('recordHistory.month'),
+          monthLabel(month, today, history),
+          month !== 'current',
+        )}
         {chip(
           'wallet',
           t('recordHistory.wallet'),
@@ -91,6 +101,7 @@ export function RecordFilters({ filters, today, onChange }: RecordFiltersProps) 
       {open === 'month' && (
         <MonthSheet
           today={today}
+          history={history}
           selected={month}
           onSelect={(next) => change({ month: next })}
           onClose={close}

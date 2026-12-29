@@ -1,4 +1,5 @@
 import { StyleSheet, View } from 'react-native';
+import { periodLabel } from '@/components/periodNames';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { categoryIconTones, isCategoryIconName } from '@/components/categoryIcons';
@@ -9,7 +10,6 @@ import { formatMoney } from '@/domain/money';
 import { nameOfCategory } from '@/hooks/queries/categoryNames';
 import { t } from '@/i18n';
 import { gap, margin } from '@/theme';
-import { periodLabel } from './budgetTexts';
 
 interface CopySheetProps {
   isOpen: boolean;

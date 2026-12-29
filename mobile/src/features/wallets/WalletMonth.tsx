@@ -1,23 +1,28 @@
 import { StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/AppText';
-import { partsOf, type LocalDate } from '@/domain/localDate';
+import { isCalendarMonth, periodLabel } from '@/components/periodNames';
+import { partsOf } from '@/domain/localDate';
 import { formatMoney, negateMoney, type Money } from '@/domain/money';
+import type { Period } from '@/domain/period';
 import { formatDate, t } from '@/i18n';
 import { gap, margin } from '@/theme';
 import { AmountRow } from './AmountRow';
 
 interface WalletMonthProps {
-  today: LocalDate;
+  period: Period;
   moneyIn: Money;
   moneyOut: Money;
 }
 
-export function WalletMonth({ today, moneyIn, moneyOut }: WalletMonthProps) {
+export function WalletMonth({ period, moneyIn, moneyOut }: WalletMonthProps) {
   const largest = Math.max(moneyIn.amount, moneyOut.amount, 1);
+  const month = isCalendarMonth(period)
+    ? formatDate(partsOf(period.start), 'month')
+    : periodLabel(period);
   return (
     <View style={styles.month}>
       <AppText variant="detailCaption" color="muted" accessibilityRole="header">
-        {t('wallets.monthWithTransfers', { month: formatDate(partsOf(today), 'month') })}
+        {t('wallets.monthWithTransfers', { month })}
       </AppText>
       <AmountRow
         label={t('home.moneyIn')}

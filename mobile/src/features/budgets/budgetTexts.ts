@@ -1,15 +1,6 @@
-import { addDays, partsOf } from '@/domain/localDate';
 import type { BudgetUse } from '@/domain/budgets/budgetUse';
 import { formatMoney } from '@/domain/money';
-import type { Period } from '@/domain/period';
-import { formatDate, formatDateRange, t } from '@/i18n';
-
-export function periodLabel({ start, end }: Period): string {
-  const first = partsOf(start);
-  const isMonth = first.day === 1 && partsOf(addDays(end, 1)).day === 1;
-  if (isMonth && first.month === partsOf(end).month) return formatDate(first, 'monthYear');
-  return formatDateRange(first, partsOf(end));
-}
+import { t } from '@/i18n';
 
 export const isOver = ({ excess }: BudgetUse) => excess.amount > 0;
 

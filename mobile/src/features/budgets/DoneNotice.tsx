@@ -1,10 +1,10 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
+import { periodLabel } from '@/components/periodNames';
 import { Notice } from '@/components/Notice';
 import type { Period } from '@/domain/period';
 import { nameOfCategory } from '@/hooks/queries/categoryNames';
 import { useCategories } from '@/hooks/queries/useCategories';
 import { t } from '@/i18n';
-import { periodLabel } from './budgetTexts';
 
 export type Done = 'saved' | 'copied' | 'removed' | 'moved';
 

@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { AppText } from '@/components/AppText';
-import { formatMoney, type Money } from '@/domain/money';
+import { formatMoney, money, negateMoney, type Money } from '@/domain/money';
 import { t } from '@/i18n';
 import { gap, inset, margin, radius, touchTarget, useTheme } from '@/theme';
 
@@ -16,19 +16,24 @@ export function MonthSummary({ balance, totals, onPress }: MonthSummaryProps) {
   const { colors } = useTheme();
   const { fontScale } = useWindowDimensions();
   const isStacked = fontScale >= LARGE_TEXT;
+  const isBelowZero = totals !== undefined && totals.moneyOut.amount < 0;
+  const cameBack = isBelowZero
+    ? t('home.cameBack', { amount: formatMoney(negateMoney(totals.moneyOut)) })
+    : null;
   const parts = totals
     ? ([
         [t('home.moneyIn'), formatMoney(totals.moneyIn)],
-        [t('home.moneyOut'), formatMoney(totals.moneyOut)],
+        [t('home.moneyOut'), formatMoney(isBelowZero ? money(0) : totals.moneyOut)],
       ] as const)
     : [];
   const shownBalance = formatMoney(balance);
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={[[t('home.balance'), shownBalance], ...parts]
-        .map((texts) => texts.join(' '))
-        .join(', ')}
+      accessibilityLabel={[
+        ...[[t('home.balance'), shownBalance], ...parts].map((texts) => texts.join(' ')),
+        ...(cameBack ? [cameBack] : []),
+      ].join(', ')}
       onPress={onPress}
       style={({ pressed }) => [
         styles.card,
@@ -71,6 +76,11 @@ export function MonthSummary({ balance, totals, onPress }: MonthSummaryProps) {
               </AppText>
             </View>
           ))}
+          {cameBack && (
+            <AppText variant="detailMuted" color="muted" style={styles.cameBack}>
+              {cameBack}
+            </AppText>
+          )}
         </View>
       )}
     </Pressable>
@@ -91,4 +101,5 @@ const styles = StyleSheet.create({
   line: { borderLeftWidth: 1, paddingLeft: inset.row },
   total: { flexDirection: 'row', alignItems: 'center', gap: gap.inline },
   amount: { flex: 1, textAlign: 'right' },
+  cameBack: { textAlign: 'right' },
 });

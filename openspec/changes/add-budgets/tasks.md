@@ -83,7 +83,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 
 - [x] 6.1 Add "Perlu ditindak" to Beranda. Test: each scenario of ""Perlu ditindak" shows the budgets that need attention" and of "Beranda does not show the parts of later stages" (UMUM-1, UMUM-3)
 - [x] 6.2 Add the page "Awal bulan" with the preview, and the true state in "Pengaturan". Test: each scenario of "The app shows the transition period before the save" and ""Pengaturan" shows no false state" (R-2.3, TGL-5, UMUM-3)
-- [ ] 6.3 Use the period on Beranda, in the filter of "Transaksi" and on the page of a wallet, in place of the fixed day 1. Test: each scenario of "All pages use the same month" and "Beranda shows the balance and the totals of the month", and a search finds no fixed start day (UMUM-1, TGL-5, Q-1)
+- [x] 6.3 Use the period on Beranda, in the filter of "Transaksi" and on the page of a wallet, in place of the fixed day 1. Test: each scenario of "All pages use the same month" and "Beranda shows the balance and the totals of the month", and a search finds no fixed start day (UMUM-1, TGL-5, Q-1)
 - [x] 6.4 Add the refund to "Detail transaksi", "Transaksi" and the trash. Test: each scenario of `refunds` with a page, and a transfer, a fee, an income and an adjustment have no entrance (ANG-8, CAT-6)
 
 ## 7. Sync screens (Mobile Developer 2)

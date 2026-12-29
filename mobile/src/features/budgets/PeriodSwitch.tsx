@@ -1,10 +1,10 @@
 import { StyleSheet, View } from 'react-native';
+import { periodLabel } from '@/components/periodNames';
 import { AppText } from '@/components/AppText';
 import { IconButton } from '@/components/IconButton';
 import type { Period } from '@/domain/period';
 import { t } from '@/i18n';
 import { gap, touchTarget } from '@/theme';
-import { periodLabel } from './budgetTexts';
 
 interface PeriodSwitchProps {
   period: Period;

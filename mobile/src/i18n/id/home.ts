@@ -13,6 +13,7 @@ export const home = {
   firstRecordHint: 'Ketuk + untuk catatan pertama',
   moneyIn: 'Masuk',
   moneyOut: 'Keluar',
+  cameBack: '%{amount} kembali',
   needsAttention: 'Perlu ditindak',
   overUsed: '! %{percentage}% terpakai',
   percentUsed: '%{percentage}% terpakai',

@@ -2,6 +2,7 @@ import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { periodLabel } from '@/components/periodNames';
 import { warnedParams } from '@/components/BudgetWarnings';
 import { Button } from '@/components/Button';
 import { categoryIconTones, isCategoryIconName } from '@/components/categoryIcons';
@@ -27,7 +28,6 @@ import {
 import { useCategories } from '@/hooks/queries/useCategories';
 import { t } from '@/i18n';
 import { contentWidth, gap, inset, margin, useTheme } from '@/theme';
-import { periodLabel } from './budgetTexts';
 import { CopySheet } from './CopySheet';
 import { periodParam } from './periodParam';
 import { SpentCard, SpentWithoutLimit } from './SpentCard';

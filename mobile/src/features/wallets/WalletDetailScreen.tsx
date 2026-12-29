@@ -3,8 +3,8 @@ import { StyleSheet, View } from 'react-native';
 import { EmptyState } from '@/components/EmptyState';
 import { RecordDays } from '@/components/RecordDays';
 import type { Wallet } from '@/data/types';
-import { periodOf } from '@/domain/period';
 import { walletShares } from '@/domain/wallets/walletShares';
+import { useCurrentPeriod } from '@/hooks/queries/useCurrentPeriod';
 import { useRecords, useWalletTotals } from '@/hooks/queries/useRecords';
 import { useWallets } from '@/hooks/queries/useWallets';
 import { useToday } from '@/hooks/useToday';
@@ -18,8 +18,6 @@ import { WalletMonth } from './WalletMonth';
 import { WalletFrame } from './WalletPage';
 import { categoryDetail, fixedNames } from './walletRecords';
 import { shareText } from './walletTexts';
-
-const START_DAY = 1;
 
 export function WalletDetailScreen() {
   return (
@@ -35,12 +33,13 @@ function WalletDetail({ wallet }: { wallet: Wallet }) {
   const waiting = useWaiting('record');
   const today = useToday();
   const wallets = useWallets();
-  const totals = useWalletTotals(id, periodOf(today, START_DAY));
+  const current = useCurrentPeriod(today);
+  const totals = useWalletTotals(id, current.period);
   const records = useRecords({ walletId: id }, fixedNames());
-  for (const { error } of [wallets, totals, records]) {
+  for (const { error } of [wallets, current, totals, records]) {
     if (error) throw error;
   }
-  if (!wallets.data || !totals.data || !records.data) return null;
+  if (!wallets.data || !current.period || !totals.data || !records.data) return null;
   const share = walletShares(wallets.data).get(id);
   const params = { id };
 
@@ -71,7 +70,7 @@ function WalletDetail({ wallet }: { wallet: Wallet }) {
                 onChange={() => router.navigate({ pathname: '/wallets/[id]/edit', params })}
               />
             )}
-            <WalletMonth today={today} {...totals.data} />
+            <WalletMonth period={current.period} {...totals.data} />
           </View>
         }
         empty={
