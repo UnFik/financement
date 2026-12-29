@@ -1,4 +1,4 @@
-import { addMoney, formatMoney, zeroMoney, type Money } from '@/domain/money';
+import { addMoney, formatMoney, largestEntry, zeroMoney, type Money } from '@/domain/money';
 import { t } from '@/i18n';
 import { AmountSheet } from './AmountSheet';
 
@@ -28,19 +28,18 @@ export function FeeSheet({
     onClose();
     onChange(next && next.amount > 0 ? next : null);
   };
-  const textsFor = (draft: Money) => {
-    const category = t('recordEntry.feeCategory', { category: categoryName });
+  const totalText = (draft: Money) => {
     const total = totalWithFee(amount, draft);
-    return total
-      ? [category, t('recordEntry.feeTotalFrom', { total, wallet: walletName })]
-      : [category];
+    return total && t('recordEntry.feeTotalFrom', { total, wallet: walletName });
   };
+  const longest = totalText(largestEntry);
   return (
     <AmountSheet
       isOpen={isOpen}
       title={t('recordEntry.feeTitle')}
       value={fee ?? zeroMoney}
-      textsFor={textsFor}
+      textsFor={() => [t('recordEntry.feeCategory', { category: categoryName })]}
+      extra={longest ? { textFor: totalText, longest } : undefined}
       remove={fee ? { label: t('recordEntry.feeDelete'), onPress: () => save(null) } : undefined}
       onSave={save}
       onClose={onClose}

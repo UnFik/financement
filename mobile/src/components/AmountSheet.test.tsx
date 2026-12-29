@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react-native';
 import { formatMoney, largestEntry, rupiah, zeroMoney } from '@/domain/money';
 import { pressTogether } from '@/test/pressTogether';
 import { AmountSheet } from './AmountSheet';
+import { FeeSheet } from './FeeSheet';
 
 const onSave = jest.fn();
 
@@ -17,8 +18,51 @@ const open = (value = zeroMoney) =>
     />,
   );
 
+function scrollsWith(name: string) {
+  let node = screen.getByRole('button', { name }).parent;
+  while (node) {
+    if (node.type === 'RCTScrollView') return true;
+    node = node.parent;
+  }
+  return false;
+}
+
+const openFee = () =>
+  render(
+    <FeeSheet
+      isOpen
+      fee={null}
+      amount={rupiah(50_000)}
+      walletName="Rekening Utama"
+      categoryName="Biaya admin"
+      onChange={jest.fn()}
+      onClose={jest.fn()}
+    />,
+  );
+
+const totalSpace = () =>
+  screen.getByText(
+    `Total berkurang ${formatMoney(rupiah(1_000_000_049_999))} dari Rekening Utama.`,
+    { includeHiddenElements: true },
+  );
+
 describe('AmountSheet', () => {
   beforeEach(() => jest.clearAllMocks());
+
+  it('AKSES-3: keeps the keys and "Simpan" outside the part that scrolls', async () => {
+    await open();
+    for (const name of ['1', '000', 'Hapus angka', 'Simpan']) expect(scrollsWith(name)).toBe(false);
+  });
+
+  it('CAT-2: keeps the space of the total before and after the first digit', async () => {
+    await openFee();
+    expect(totalSpace()).toHaveStyle({ opacity: 0 });
+    for (const count of [1, 2, 7, 12]) {
+      await pressTogether(...Array.from({ length: count }, () => '1'));
+      expect(totalSpace()).toBeOnTheScreen();
+      expect(screen.getByText(/^Total berkurang .*dari Rekening Utama/)).toBeOnTheScreen();
+    }
+  });
 
   it('CAT-2: keeps all digits of keys that come before the screen draws again', async () => {
     await open();

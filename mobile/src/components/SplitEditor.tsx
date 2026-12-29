@@ -140,6 +140,7 @@ function Editor({ amount, parts: savedParts, categories, onSave, onClose }: Edit
       <Sheet
         isOpen={isPanelOpen}
         contentKey={panel.use}
+        hasOwnScroll={panel.use === 'amount'}
         onRequestClose={closePanel}
         outside={{ label: t('common.close'), onPress: closePanel }}
       >

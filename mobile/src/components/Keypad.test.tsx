@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
-import { StyleSheet } from 'react-native';
+import * as ReactNative from 'react-native';
 import { formatMoney, largestEntry, rupiah, zeroMoney, type Money } from '@/domain/money';
 import { textStyles } from '@/theme';
 import { EntryAmount, Keys } from './Keypad';
@@ -23,10 +23,12 @@ describe('Keypad', () => {
     const lineHeight = 1.366;
     for (const name of ['1', '000']) {
       const { fontSize, maxFontSizeMultiplier } = {
-        ...StyleSheet.flatten(screen.getByText(name).props.style),
+        ...ReactNative.StyleSheet.flatten(screen.getByText(name).props.style),
         ...screen.getByText(name).props,
       };
-      const { minHeight } = StyleSheet.flatten(screen.getByRole('button', { name }).props.style);
+      const { minHeight } = ReactNative.StyleSheet.flatten(
+        screen.getByRole('button', { name }).props.style,
+      );
       expect(maxFontSizeMultiplier).toBeGreaterThan(1);
       expect(fontSize * maxFontSizeMultiplier * lineHeight).toBeLessThanOrEqual(minHeight);
     }
@@ -43,8 +45,24 @@ describe('Keypad', () => {
     await render(amountOf(rupiah(amount)));
     const text = screen.getByText(formatMoney(rupiah(amount)));
     expect(text).toHaveStyle({ fontSize });
-    expect(text.parent).toHaveStyle({ minHeight: textStyles.amountEntry.fontSize * 1.4 });
   });
+
+  it.each([1, 1.3, 2])(
+    'CAT-2 AKSES-3: keeps one height for the amount with text at %d times',
+    async (fontScale) => {
+      jest
+        .spyOn(jest.requireActual('react-native'), 'useWindowDimensions')
+        .mockReturnValue({ width: 360, height: 640, scale: 2, fontScale });
+      const minHeight = textStyles.amountEntry.fontSize * 1.4 * fontScale;
+      for (const amount of [1, 12, 1_234_567, 999_999_999_999]) {
+        const { unmount } = await render(amountOf(rupiah(amount)));
+        const text = screen.getByText(formatMoney(rupiah(amount)));
+        expect(text.parent).toHaveStyle({ minHeight });
+        await unmount();
+      }
+      jest.restoreAllMocks();
+    },
+  );
 
   it('uses the full size for an empty amount', async () => {
     await render(amountOf(zeroMoney));

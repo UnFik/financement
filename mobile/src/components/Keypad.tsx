@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { formatMoney, type KeypadKey, type Money } from '@/domain/money';
 import { useAnnouncement } from '@/hooks/useAnnouncement';
 import { useScrollMark } from '@/hooks/useFormScroll';
@@ -26,6 +26,7 @@ const ROWS: readonly (readonly KeypadKey[])[] = [
 const LARGEST_KEY_TEXT = 1.5;
 const FULL_SIZE_DIGITS = 7;
 const LONG_AMOUNT_SIZES = [46, 42, 38, 36, 33];
+const AMOUNT_HEIGHT = textStyles.amountEntry.fontSize * 1.4;
 
 function amountSize(amount: string) {
   const extraDigits = amount.replace(/\D/g, '').length - FULL_SIZE_DIGITS;
@@ -37,8 +38,9 @@ export function EntryAmount({ value, label }: EntryAmountProps) {
   const name = `${label}, ${amount}`;
   const mark = useScrollMark('amount');
   useAnnouncement(name, { interrupts: true });
+  const { fontScale } = useWindowDimensions();
   return (
-    <View ref={mark} style={styles.amountArea}>
+    <View ref={mark} style={[styles.amountArea, { minHeight: AMOUNT_HEIGHT * fontScale }]}>
       <AppText
         variant="amountEntry"
         numberOfLines={1}
@@ -90,7 +92,6 @@ export function Keys({ deleteLabel, onPress }: KeysProps) {
 
 const styles = StyleSheet.create({
   amountArea: {
-    minHeight: textStyles.amountEntry.fontSize * 1.4,
     justifyContent: 'center',
     marginHorizontal: -gap.inline,
   },

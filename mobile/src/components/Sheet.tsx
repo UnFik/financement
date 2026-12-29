@@ -9,10 +9,18 @@ interface SheetProps {
   onRequestClose: () => void;
   outside?: { label: string; onPress: () => void };
   contentKey?: string;
+  hasOwnScroll?: boolean;
   children: ReactNode;
 }
 
-export function Sheet({ isOpen, onRequestClose, outside, contentKey, children }: SheetProps) {
+export function Sheet({
+  isOpen,
+  onRequestClose,
+  outside,
+  contentKey,
+  hasOwnScroll = false,
+  children,
+}: SheetProps) {
   const { colors } = useTheme();
   const turn = usePanelTurn(isOpen);
   return (
@@ -35,16 +43,25 @@ export function Sheet({ isOpen, onRequestClose, outside, contentKey, children }:
               style={StyleSheet.absoluteFill}
             />
           )}
-          <View style={[styles.sheet, { backgroundColor: colors.surface }]}>
+          <View
+            style={[styles.sheet, hasOwnScroll && styles.tall, { backgroundColor: colors.surface }]}
+          >
             <View style={[styles.handle, { backgroundColor: colors.key }]} />
-            <ScrollView
-              key={contentKey}
-              contentContainerStyle={styles.content}
-              keyboardShouldPersistTaps="handled"
-            >
-              {children}
-              <SafeAreaView edges={['bottom']} />
-            </ScrollView>
+            {hasOwnScroll ? (
+              <View key={contentKey} style={styles.own}>
+                {children}
+                <SafeAreaView edges={['bottom']} />
+              </View>
+            ) : (
+              <ScrollView
+                key={contentKey}
+                contentContainerStyle={styles.content}
+                keyboardShouldPersistTaps="handled"
+              >
+                {children}
+                <SafeAreaView edges={['bottom']} />
+              </ScrollView>
+            )}
           </View>
         </KeyboardAvoidingView>
       </SafeAreaProvider>
@@ -62,6 +79,8 @@ const styles = StyleSheet.create({
     elevation: elevation.overlay,
     overflow: 'hidden',
   },
+  tall: { maxHeight: '96%' },
+  own: { flexShrink: 1 },
   handle: { alignSelf: 'center', width: 40, height: 5, borderRadius: 5, marginTop: gap.stack },
   content: { gap: gap.stack, paddingVertical: inset.row },
 });
