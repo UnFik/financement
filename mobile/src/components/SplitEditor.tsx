@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { formatMoney, negateMoney, subtractMoney, zeroMoney, type Money } from '@/domain/money';
 import { useAnnouncement } from '@/hooks/useAnnouncement';
 import { usePanelTurn } from '@/hooks/usePanelTurn';
@@ -60,7 +60,9 @@ export function SplitEditor({ isOpen, ...editor }: SplitEditorProps) {
       animationType="fade"
       onRequestClose={editor.onClose}
     >
-      <Editor {...editor} />
+      <SafeAreaProvider>
+        <Editor {...editor} />
+      </SafeAreaProvider>
     </Modal>
   );
 }

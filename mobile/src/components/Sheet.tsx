@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { KeyboardAvoidingView, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { usePanelTurn } from '@/hooks/usePanelTurn';
 import { colors as schemes, elevation, gap, inset, radius, useTheme } from '@/theme';
 
@@ -24,28 +24,30 @@ export function Sheet({ isOpen, onRequestClose, outside, contentKey, children }:
       animationType="fade"
       onRequestClose={onRequestClose}
     >
-      <KeyboardAvoidingView behavior="padding" style={styles.page}>
-        <View style={[StyleSheet.absoluteFill, styles.scrim]} />
-        {outside && (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={outside.label}
-            onPress={outside.onPress}
-            style={StyleSheet.absoluteFill}
-          />
-        )}
-        <View style={[styles.sheet, { backgroundColor: colors.surface }]}>
-          <View style={[styles.handle, { backgroundColor: colors.key }]} />
-          <ScrollView
-            key={contentKey}
-            contentContainerStyle={styles.content}
-            keyboardShouldPersistTaps="handled"
-          >
-            {children}
-            <SafeAreaView edges={['bottom']} />
-          </ScrollView>
-        </View>
-      </KeyboardAvoidingView>
+      <SafeAreaProvider>
+        <KeyboardAvoidingView behavior="padding" style={styles.page}>
+          <View style={[StyleSheet.absoluteFill, styles.scrim]} />
+          {outside && (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={outside.label}
+              onPress={outside.onPress}
+              style={StyleSheet.absoluteFill}
+            />
+          )}
+          <View style={[styles.sheet, { backgroundColor: colors.surface }]}>
+            <View style={[styles.handle, { backgroundColor: colors.key }]} />
+            <ScrollView
+              key={contentKey}
+              contentContainerStyle={styles.content}
+              keyboardShouldPersistTaps="handled"
+            >
+              {children}
+              <SafeAreaView edges={['bottom']} />
+            </ScrollView>
+          </View>
+        </KeyboardAvoidingView>
+      </SafeAreaProvider>
     </Modal>
   );
 }

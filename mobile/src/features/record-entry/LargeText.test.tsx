@@ -50,6 +50,14 @@ describe('entry form with large text on a small screen', () => {
     expect(scrolling().getByRole('button', { name: 'Transfer' })).toBeOnTheScreen();
   });
 
+  it('AKSES-3: makes the menu of the types wider when a name needs more space', async () => {
+    await openForm(2);
+    await fireEvent.press(screen.getByRole('button', { name: 'Pengeluaran' }));
+    const menu = screen.getByLabelText('Ganti jenis catatan');
+    expect(menu).toHaveStyle({ minWidth: 280, maxWidth: '90%' });
+    expect(menu).not.toHaveStyle({ width: 280 });
+  });
+
   it('AKSES-3: shows the amount above the keypad after each key', async () => {
     const { layOut, scrollTo } = placeViews(({ children }) =>
       isAmount(children) ? { top: 290, height: 145 } : undefined,
