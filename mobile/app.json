@@ -43,7 +43,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Financement memakai kamera untuk memindai kode QR pasangan.",
+          "cameraPermission": "Financement memakai kamera untuk memindai kode QR.",
           "microphonePermission": false,
           "recordAudioAndroid": false
         }
@@ -67,7 +67,8 @@
       ],
       "@react-native-community/datetimepicker",
       "./plugins/withTextSizeChange",
-      "./plugins/withLocalServerHttp"
+      "./plugins/withLocalServerHttp",
+      "./plugins/withoutUsageData"
     ],
     "experiments": {
       "reactCompiler": true,
