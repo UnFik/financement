@@ -1,0 +1,76 @@
+package locked_test
+
+import (
+	"encoding/json"
+	"os"
+	"testing"
+
+	"financement/server/internal/locked"
+	"financement/server/internal/lockedtest"
+)
+
+func TestFormatTwo(t *testing.T) {
+	examples := lockedtest.Load(t)
+	content, err := os.ReadFile(os.Getenv("FORMAT_2"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var next struct {
+		Changes map[string]struct {
+			Header  lockedtest.Bytes `json:"header"`
+			Box     lockedtest.Bytes `json:"box"`
+			BoxHash lockedtest.Bytes `json:"box_hash"`
+			Hash    lockedtest.Bytes `json:"hash"`
+		} `json:"changes"`
+		Sends map[string]lockedtest.Send `json:"sends"`
+	}
+	if err := json.Unmarshal(content, &next); err != nil {
+		t.Fatal(err)
+	}
+	check := func(send lockedtest.Send, damaged string) (accepted, refused int) {
+		history := examples.History(t, 1)
+		chain := history.Chain(locked.ID(send.Phone))
+		signed := locked.Send{Phone: locked.ID(send.Phone), First: send.First, Signature: send.Signature}
+		for _, hash := range send.Hashes {
+			signed.Hashes = append(signed.Hashes, locked.Hash(hash))
+		}
+		for _, name := range send.Changes {
+			example := next.Changes[name]
+			header := append([]byte{}, example.Header...)
+			if name == damaged {
+				header[5] = 9
+			}
+			change, err := locked.ParseChange(header, example.Box, locked.Hash(example.BoxHash))
+			if err == nil && change.Hash != locked.Hash(example.Hash) {
+				err = locked.Refusal("different_hash")
+			}
+			if err == nil {
+				err = history.CheckChange(signed, change)
+			}
+			if err == nil {
+				err = history.CheckOpen(change.Header)
+			}
+			if err == nil {
+				err = chain.Check(change)
+			}
+			if err == nil {
+				chain.Know(change.Header.Number, change.Header.Change, change.Hash, change.Header.Previous)
+				accepted++
+				continue
+			}
+			t.Log(name, err)
+			refused++
+		}
+		return accepted, refused
+	}
+	for name, send := range next.Sends {
+		accepted, refused := check(send, "")
+		t.Logf("%s: %d accepted, %d refused", name, accepted, refused)
+		if refused > 0 {
+			t.Fail()
+		}
+	}
+	if _, refused := check(next.Sends["all"], "limit"); refused == 0 {
+		t.Error("the control did not fail")
+	}
+}
