@@ -173,7 +173,7 @@ The foundation tests the rules for currencies, decimals, the rupiah format and r
 `tahap-1/uji-emulator/HASIL.md` in the product folder has the steps and the pictures of QA-5 to QA-13 and D-1.
 
 - [x] 10.1 Calculate each key of the keypad from the newest value and not from the last drawn value (D-1). Test: many key presses in one batch, before the screen draws again, give all digits, and the limit of the amount stays (CAT-2)
-- [ ] 10.2 Keep the entry form usable with 200% text on a screen of 360 x 640 dp (QA-5). Test: the amount, the name, the category and the wallet can come into view, and "Simpan" stays available (AKSES-3)
+- [x] 10.2 Keep the entry form usable with 200% text on a screen of 360 x 640 dp (QA-5). Test: the amount, the name, the category and the wallet can come into view, and "Simpan" stays available (AKSES-3)
 - [ ] 10.3 Bring the first field with an error into view after "Simpan" (QA-6). Test: a missing category is visible above the keypad, also for a transfer and a split (CAT-2, AKSES-5)
 - [ ] 10.4 Put the detail of a section heading on the next line when there is no space (QA-7). Test: "Hari ini" stays on one line with 200% text (AKSES-3)
 - [ ] 10.5 Show the entry form after the clock of the phone goes back (QA-8). Test: the form opens after a step back of 8 minutes and of 5 hours, and it shows new data (CAT-1)

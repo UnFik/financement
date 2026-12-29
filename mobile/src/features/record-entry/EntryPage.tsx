@@ -1,6 +1,12 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Keyboard, KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
+import {
+  Keyboard,
+  KeyboardAvoidingView,
+  StyleSheet,
+  useWindowDimensions,
+  View,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '@/components/Button';
 import type { CategoryOption } from '@/components/CategoryPanel';
@@ -8,6 +14,7 @@ import { ConfirmSheet } from '@/components/ConfirmSheet';
 import { errorTextsOf } from '@/components/entryErrors';
 import { EntryPanels, type EntryPanel } from '@/components/EntryPanels';
 import { EntrySaveSheets } from '@/components/EntrySaveSheets';
+import { FormScroll } from '@/components/FormScroll';
 import { EntryAmount, Keys } from '@/components/Keypad';
 import { LeaveQuestion } from '@/components/LeaveQuestion';
 import { TestNotice } from '@/components/TestNotice';
@@ -15,20 +22,23 @@ import type { WalletOption } from '@/components/WalletPicker';
 import { changeEntry, startEntry } from '@/domain/records/entryState';
 import { amountProblem } from '@/domain/records/entryAmount';
 import { hasEntryInput, type EntryFormStart, type WalletSide } from '@/domain/records/entryForm';
+import type { InputProblems } from '@/domain/records/inputError';
 import type { CategoryType, EntryType } from '@/domain/records/recordType';
 import { useData } from '@/hooks/DataProvider';
 import { useSaveRecord } from '@/hooks/queries/useRecords';
 import { useEntrySave } from '@/hooks/useEntrySave';
+import type { ScrollReason } from '@/hooks/useFormScroll';
 import { useLeaveQuestion } from '@/hooks/useLeaveQuestion';
 import { useNewestReducer } from '@/hooks/useNewestReducer';
 import { useToday } from '@/hooks/useToday';
 import { useWalletAddition } from '@/hooks/useWalletAddition';
 import { t } from '@/i18n';
-import { contentWidth, gap, inset, radius, useTheme } from '@/theme';
+import { contentWidth, gap, inset, radius, touchTarget, useTheme } from '@/theme';
 import { CategoryAndWallet } from './CategoryAndWallet';
 import { EntryDate } from './EntryDate';
 import { EntryFavorites, type FavoriteLists } from './EntryFavorites';
 import { EntryHeader } from './EntryHeader';
+import { EntryTypeButton, hasTypeInHeader } from './EntryTypeButton';
 import { FeeAndWallets } from './FeeAndWallets';
 import { FieldError } from './FieldError';
 import { NameField } from './NameField';
@@ -73,7 +83,9 @@ export function EntryPage({
   const leaving = useLeaveQuestion(hasEntryInput(form, firstState.form));
   const [isTyping, setIsTyping] = useState(false);
   const [panel, setPanel] = useState(() => panelAtStart(start.type, wallets));
+  const [reveal, setReveal] = useState<ScrollReason>();
   const [usedPick, setUsedPick] = useState<string>();
+  const isTypeInHeader = hasTypeInHeader(useWindowDimensions());
   const { type, amount, name, date } = form;
   const wallet = wallets.find((option) => option.id === form.walletIds[type]);
   const destination = wallets.find((option) => option.id === form.destinationWalletId);
@@ -81,6 +93,10 @@ export function EntryPage({
   const category = options.find((option) => option.id === form.categoryId);
 
   const errors = errorTextsOf(problems, type);
+  const showProblems = (found: InputProblems) => {
+    change({ change: 'problems', problems: found });
+    setReveal({ mark: 'problem' });
+  };
   const saving = useEntrySave({
     id,
     readForm: () => readNewest().form,
@@ -90,7 +106,7 @@ export function EntryPage({
       router.dismissTo('/');
       router.navigate({ pathname: '/records/[id]/saved', params: { id } });
     },
-    onProblems: (found) => change({ change: 'problems', problems: found }),
+    onProblems: showProblems,
   });
   const startAddition = useWalletAddition(wallets, (side, walletId) =>
     change({ change: side, walletId }),
@@ -100,6 +116,10 @@ export function EntryPage({
     changeInRender({ change: 'name', name: picked.name });
   }
 
+  const selectType = (next: EntryType) => {
+    change({ change: 'type', type: next });
+    setPanel(panelAtStart(next, wallets));
+  };
   const open = (next: EntryPanel) => {
     Keyboard.dismiss();
     setPanel(next);
@@ -112,9 +132,7 @@ export function EntryPage({
   const openSplit = () => {
     const newest = readNewest();
     const problem = amountProblem(newest.form.amount);
-    if (problem) {
-      change({ change: 'problems', problems: { ...newest.problems, amount: problem } });
-    }
+    if (problem) showProblems({ ...newest.problems, amount: problem });
     setPanel(problem ? null : 'split');
   };
 
@@ -125,23 +143,20 @@ export function EntryPage({
     >
       <KeyboardAvoidingView behavior="padding" style={styles.page}>
         <EntryHeader
-          type={type}
-          onSelectType={(next) => {
-            change({ change: 'type', type: next });
-            setPanel(panelAtStart(next, wallets));
-          }}
+          hasCamera={type === 'expense'}
           onClose={() => router.back()}
           onOpenCamera={() => router.navigate('/later/camera')}
           onOpenFavorites={() =>
             router.navigate({ pathname: '/favorites/[type]', params: { type } })
           }
-        />
-        <ScrollView
-          style={styles.entry}
-          contentContainerStyle={styles.content}
-          keyboardShouldPersistTaps="handled"
         >
+          {isTypeInHeader && <EntryTypeButton type={type} onSelect={selectType} />}
+        </EntryHeader>
+        <FormScroll reason={reveal} style={styles.entry} contentContainerStyle={styles.content}>
           <View style={styles.top}>
+            {!isTypeInHeader && (
+              <EntryTypeButton type={type} above={touchTarget} onSelect={selectType} />
+            )}
             <TestNotice isShort />
             <EntryDate date={date} today={today} onPress={() => open('date')} />
             {errors.date && (
@@ -194,7 +209,7 @@ export function EntryPage({
               onOpenWallets={() => open('wallet')}
             />
           )}
-        </ScrollView>
+        </FormScroll>
         <SafeAreaView
           edges={isTyping ? [] : ['bottom']}
           style={[styles.panel, { backgroundColor: colors.panel }]}
@@ -203,7 +218,10 @@ export function EntryPage({
             {!isTyping && (
               <Keys
                 deleteLabel={t('recordEntry.deleteDigit')}
-                onPress={(key) => change({ change: 'key', key })}
+                onPress={(key) => {
+                  change({ change: 'key', key });
+                  setReveal({ mark: 'amount' });
+                }}
               />
             )}
             <Button

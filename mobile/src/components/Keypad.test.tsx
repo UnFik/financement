@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
 import { formatMoney, largestEntry, rupiah, zeroMoney, type Money } from '@/domain/money';
 import { textStyles } from '@/theme';
 import { EntryAmount, Keys } from './Keypad';
@@ -15,6 +16,20 @@ describe('Keypad', () => {
       ...['000', '0', 'delete'],
     ]);
     expect(screen.getByRole('button', { name: 'Hapus angka' })).toBeOnTheScreen();
+  });
+
+  it('AKSES-3: a key keeps its height with 200% text', async () => {
+    await render(<Keys deleteLabel="Hapus angka" onPress={jest.fn()} />);
+    const lineHeight = 1.366;
+    for (const name of ['1', '000']) {
+      const { fontSize, maxFontSizeMultiplier } = {
+        ...StyleSheet.flatten(screen.getByText(name).props.style),
+        ...screen.getByText(name).props,
+      };
+      const { minHeight } = StyleSheet.flatten(screen.getByRole('button', { name }).props.style);
+      expect(maxFontSizeMultiplier).toBeGreaterThan(1);
+      expect(fontSize * maxFontSizeMultiplier * lineHeight).toBeLessThanOrEqual(minHeight);
+    }
   });
 
   it.each([

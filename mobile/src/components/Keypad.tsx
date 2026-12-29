@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import { formatMoney, type KeypadKey, type Money } from '@/domain/money';
 import { useAnnouncement } from '@/hooks/useAnnouncement';
+import { useScrollMark } from '@/hooks/useFormScroll';
 import { gap, radius, textStyles, touchTarget, useTheme } from '@/theme';
 import { AppText } from './AppText';
 import { Icon } from './Icon';
@@ -22,6 +23,7 @@ const ROWS: readonly (readonly KeypadKey[])[] = [
   ['000', '0', 'delete'],
 ];
 
+const LARGEST_KEY_TEXT = 1.5;
 const FULL_SIZE_DIGITS = 7;
 const LONG_AMOUNT_SIZES = [46, 42, 38, 36, 33];
 
@@ -33,9 +35,10 @@ function amountSize(amount: string) {
 export function EntryAmount({ value, label }: EntryAmountProps) {
   const amount = formatMoney(value);
   const name = `${label}, ${amount}`;
+  const mark = useScrollMark('amount');
   useAnnouncement(name, { interrupts: true });
   return (
-    <View style={styles.amountArea}>
+    <View ref={mark} style={styles.amountArea}>
       <AppText
         variant="amountEntry"
         numberOfLines={1}
@@ -70,7 +73,12 @@ export function Keys({ deleteLabel, onPress }: KeysProps) {
               {key === 'delete' ? (
                 <Icon name="backspace" />
               ) : (
-                <AppText variant={key === '000' ? 'keyTriple' : 'keyDigit'}>{key}</AppText>
+                <AppText
+                  variant={key === '000' ? 'keyTriple' : 'keyDigit'}
+                  maxFontSizeMultiplier={LARGEST_KEY_TEXT}
+                >
+                  {key}
+                </AppText>
               )}
             </Pressable>
           ))}
