@@ -3,6 +3,7 @@ import { adjustmentBalances } from './002-adjustment-balances';
 import { fixedCategoryIds } from './003-fixed-category-ids';
 import { accountTable } from './004-account';
 import { syncTables } from './005-sync';
+import { budgetTables } from './006-budgets';
 
 export const migrations: readonly string[] = [
   firstTables,
@@ -10,4 +11,5 @@ export const migrations: readonly string[] = [
   fixedCategoryIds,
   accountTable,
   syncTables,
+  budgetTables,
 ];

@@ -1,0 +1,64 @@
+import { migrations } from '@/data/migrations';
+import { runMigrations } from '@/data/migrations/runMigrations';
+import { createNodeDriver } from '@/test/nodeDriver';
+import * as nodeDriver from '@/test/nodeDriver';
+import { expectEqual } from '@/test/sync/changesOnServer';
+import { mustSync, startTeam } from '@/test/sync/phones';
+import { amountOf, phonesWithRecord } from '@/test/sync/questions';
+import { listQuestionItems } from './questions';
+
+jest.mock('expo-crypto', () => jest.requireActual('@/data/crypto/webCrypto'));
+jest.mock('@/data/migrations', () => {
+  const actual =
+    jest.requireActual<typeof import('@/data/migrations')>('@/data/migrations').migrations;
+  return { migrations: actual.slice(0, 5), allMigrations: actual };
+});
+
+const { allMigrations } = jest.requireMock<{ allMigrations: readonly string[] }>(
+  '@/data/migrations',
+);
+const create = createNodeDriver;
+const drivers: ReturnType<typeof createNodeDriver>[] = [];
+jest.spyOn(nodeDriver, 'createNodeDriver').mockImplementation((connection) => {
+  const driver = create(connection);
+  drivers.push(driver);
+  return driver;
+});
+
+const team = startTeam();
+
+it('CAT-9: an update from stage 2 keeps the unsent changes and the open question', async () => {
+  expect(migrations).toHaveLength(5);
+  const { first, second, wallet, id } = await phonesWithRecord(team, 'Kopi', 20_000);
+  const driver = drivers[0]!;
+  await driver.execute(
+    'CREATE VIEW present_records AS SELECT * FROM records WHERE deleted_at IS NULL',
+  );
+  await first.change(id, 25_000);
+  await second.change(id, 30_000);
+  await mustSync(second, first);
+  expect(await listQuestionItems(first.context)).toEqual([{ type: 'record', id }]);
+
+  team.network.goOffline();
+  const added = [
+    await first.spend(wallet, 'Roti', 1_000),
+    await first.spend(wallet, 'Susu', 2_000),
+    await first.spend(wallet, 'Teh', 3_000),
+  ];
+  expect(await first.unsent()).toBe(3);
+  await driver.execute('DROP VIEW present_records');
+  await runMigrations(driver, allMigrations);
+  expect(await first.unsent()).toBe(3);
+
+  team.network.goOnline();
+  await mustSync(first, second);
+
+  expect(await first.state()).toBe('active');
+  expect(await first.unsent()).toBe(0);
+  for (const phone of [first, second]) {
+    for (const record of added) expect(await phone.count(`records WHERE id = '${record}'`)).toBe(1);
+    expect(await listQuestionItems(phone.context)).toEqual([{ type: 'record', id }]);
+    expect(await amountOf(phone, id)).toBe(30_000);
+  }
+  await expectEqual(first, second);
+});
