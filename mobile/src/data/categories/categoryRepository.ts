@@ -1,5 +1,6 @@
 import type { DataContext } from '@/data/context';
 import type { Sql } from '@/data/database/types';
+import { refreshCategoryNames } from '@/data/sync/shownNames';
 import type { Category, CategoryType } from '@/data/types';
 import { DomainError } from '@/domain/errors';
 import { throwProblems } from '@/domain/records/inputError';
@@ -10,7 +11,13 @@ import {
   categoryNameOf,
   type BuiltInNames,
 } from './builtInCategories';
-import { insertCategory, readCategories, readCategoryRow, updateCategory } from './categoryRows';
+import {
+  insertCategory,
+  readCategories,
+  readCategoryRow,
+  toCategoryLabel,
+  updateCategory,
+} from './categoryRows';
 
 export interface CategoryLists {
   readonly expense: readonly Category[];
@@ -87,6 +94,7 @@ export function addCategory(
       name: cleanName(name),
       icon,
     });
+    await refreshCategoryNames(sql, builtInNames);
   });
 }
 
@@ -100,10 +108,13 @@ export function changeCategory(
     await checkName(sql, { id, type: row.type, name }, builtInNames);
     const newName = cleanName(name);
     const key = row.built_in_key;
+    const isSameName = newName === cleanName(categoryNameOf(toCategoryLabel(row), builtInNames));
+    const ownName = key !== null && newName === builtInNames[key] ? null : newName;
     await updateCategory(sql, context, row, {
-      name: key !== null && newName === builtInNames[key] ? null : newName,
+      name: isSameName ? row.name : ownName,
       icon: key !== null && icon === builtInIcons[key] ? null : icon,
     });
+    await refreshCategoryNames(sql, builtInNames);
   });
 }
 

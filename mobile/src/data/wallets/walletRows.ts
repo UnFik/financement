@@ -1,6 +1,7 @@
 import type { DataContext } from '@/data/context';
 import type { Sql, SqlValue } from '@/data/database/types';
 import { saveHistory } from '@/data/records/history';
+import { refreshWalletNames } from '@/data/sync/shownNames';
 import type { Wallet } from '@/data/types';
 import { DomainError } from '@/domain/errors';
 import type { LocalDate } from '@/domain/localDate';
@@ -27,7 +28,7 @@ export interface WalletValues {
 }
 
 const selectWallets = `
-  SELECT id, name, type, currency, opening_balance, opening_date, archived_at,
+  SELECT id, COALESCE(shown_name, name) AS name, type, currency, opening_balance, opening_date, archived_at,
     opening_balance
     + COALESCE((
         SELECT SUM(CASE WHEN type IN ('income', 'adjustment') THEN amount ELSE -amount END)
@@ -89,6 +90,7 @@ export async function updateWallet(
   );
   const after = await readValues(sql, id);
   await saveHistory(sql, context, { entity: 'wallet', id, before, after });
+  if (values.name !== undefined) await refreshWalletNames(sql);
 }
 
 export async function addWallet(
@@ -111,4 +113,5 @@ export async function addWallet(
     before: null,
     after: await readValues(sql, id),
   });
+  await refreshWalletNames(sql);
 }

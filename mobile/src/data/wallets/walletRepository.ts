@@ -35,7 +35,7 @@ async function problemsOf(
   { id, name, shownOpeningBalance, openingDate }: WalletInput,
   before: Wallet | null = null,
 ): Promise<InputProblems> {
-  const others = await sql.all<{ name: string }>('SELECT name FROM wallets WHERE id <> ?', [id]);
+  const others = await readWallets(sql, 'id <> ?', [id]);
   const { amount } = shownOpeningBalance;
   const isSameAmount =
     before !== null && amount === toShownBalance(before.type, before.openingBalance).amount;
@@ -79,7 +79,9 @@ export function changeWallet(context: DataContext, input: WalletInput): Promise<
     const isAfterFirst = firstDate !== null && input.openingDate > firstDate;
     if (isAfterFirst) problems.date = 'after_first_record';
     throwProblems(problems, isAfterFirst ? firstDate : null);
-    await updateWallet(sql, context, input.id, toValues(input));
+    const { name, ...values } = toValues(input);
+    const isSameName = name === cleanName(wallet.name);
+    await updateWallet(sql, context, input.id, isSameName ? values : { ...values, name });
   });
 }
 

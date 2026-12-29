@@ -1,6 +1,7 @@
 import type { DataContext } from '@/data/context';
 import type { Sql } from '@/data/database/types';
 import { saveHistory } from '@/data/records/history';
+import { refreshFavoriteNames } from '@/data/sync/shownNames';
 import type { EntryType, Favorite } from '@/data/types';
 import { DomainError } from '@/domain/errors';
 import { throwProblems } from '@/domain/records/inputError';
@@ -13,6 +14,7 @@ interface FavoriteRow {
   created_at: number;
   updated_at: number;
   last_used_at: number;
+  shown_name: string | null;
 }
 
 export type FavoriteLists = Readonly<Record<EntryType, readonly Favorite[]>>;
@@ -28,7 +30,7 @@ async function readFavorite(sql: Sql, id: string): Promise<FavoriteRow> {
 
 async function checkName(sql: Sql, { id, type, name }: Favorite) {
   const others = await sql.all<{ name: string }>(
-    'SELECT name FROM favorites WHERE record_type = ? AND id <> ?',
+    'SELECT COALESCE(shown_name, name) AS name FROM favorites WHERE record_type = ? AND id <> ?',
     [type, id],
   );
   throwProblems({
@@ -61,6 +63,7 @@ async function updateFavorite(
     after.id,
   ]);
   await saveHistory(sql, context, { entity: 'favorite', id: before.id, before, after });
+  if (values.name !== undefined) await refreshFavoriteNames(sql);
 }
 
 export async function listFavorites({ database }: DataContext): Promise<FavoriteLists> {
@@ -70,7 +73,7 @@ export async function listFavorites({ database }: DataContext): Promise<Favorite
   const listOf = (type: EntryType) =>
     rows
       .filter(({ record_type }) => record_type === type)
-      .map(({ id, name }) => ({ id, type, name }));
+      .map(({ id, name, shown_name: shownName }) => ({ id, type, name: shownName ?? name }));
   return {
     expense: listOf('expense'),
     income: listOf('income'),
@@ -84,7 +87,7 @@ export function addFavorite(context: DataContext, favorite: Favorite): Promise<v
     await checkName(sql, favorite);
     const { id, type, name } = favorite;
     const now = context.now();
-    const after: FavoriteRow = {
+    const after: Omit<FavoriteRow, 'shown_name'> = {
       id,
       record_type: type,
       name: cleanName(name),
@@ -98,6 +101,7 @@ export function addFavorite(context: DataContext, favorite: Favorite): Promise<v
       Object.values(after),
     );
     await saveHistory(sql, context, { entity: 'favorite', id, before: null, after });
+    await refreshFavoriteNames(sql);
   });
 }
 
@@ -109,7 +113,8 @@ export function renameFavorite(
     const row = await readFavorite(sql, id);
     await checkName(sql, { id, type: row.record_type, name });
     const newName = cleanName(name);
-    if (newName !== row.name) await updateFavorite(sql, context, row, { name: newName });
+    if (newName !== cleanName(row.shown_name ?? row.name))
+      await updateFavorite(sql, context, row, { name: newName });
   });
 }
 
@@ -127,5 +132,6 @@ export function deleteFavorite(context: DataContext, id: string): Promise<void> 
     if (!before) return;
     await sql.run('DELETE FROM favorites WHERE id = ?', [id]);
     await saveHistory(sql, context, { entity: 'favorite', id, before, after: null });
+    await refreshFavoriteNames(sql);
   });
 }

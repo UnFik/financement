@@ -17,6 +17,7 @@ export interface CategoryLabelRow {
   built_in_key: BuiltInCategoryKey | null;
   name: string | null;
   icon: string | null;
+  shown_name?: string | null;
 }
 
 export interface CategoryRow extends CategoryLabelRow {
@@ -24,12 +25,13 @@ export interface CategoryRow extends CategoryLabelRow {
   created_at: number;
   updated_at: number;
   archived_at: number | null;
+  shown_name: string | null;
 }
 
-const toName = ({ built_in_key, name }: CategoryLabelRow): CategoryName =>
-  built_in_key === null
-    ? { builtInKey: null, name: name ?? '' }
-    : { builtInKey: built_in_key, name };
+function toName({ built_in_key: key, name, shown_name }: CategoryLabelRow): CategoryName {
+  const shown = shown_name ?? name;
+  return key === null ? { builtInKey: key, name: shown ?? '' } : { builtInKey: key, name: shown };
+}
 
 const defaultIcon = (key: BuiltInCategoryKey | null) => builtInIcons[key ?? 'other'];
 

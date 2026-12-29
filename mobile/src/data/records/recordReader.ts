@@ -28,12 +28,12 @@ interface JoinedPart extends CategoryColumns {
 
 const categoryColumns = `
   c.type AS category_type, c.built_in_key AS category_key,
-  c.name AS category_name, c.icon AS category_icon`;
+  COALESCE(c.shown_name, c.name) AS category_name, c.icon AS category_icon`;
 
 const selectRecords = `
   SELECT r.*, ${categoryColumns},
-    w.name AS wallet_name, w.type AS wallet_type,
-    d.name AS destination_name, d.type AS destination_type,
+    COALESCE(w.shown_name, w.name) AS wallet_name, w.type AS wallet_type,
+    COALESCE(d.shown_name, d.name) AS destination_name, d.type AS destination_type,
     f.amount AS fee_amount
   FROM records r
   JOIN wallets w ON w.id = r.wallet_id

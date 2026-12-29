@@ -19,6 +19,7 @@ import { refreshList } from './listSync';
 import type { ItemRef } from './outbox';
 import { prepareItem, saveNote, type ChainPoint } from './prepare';
 import { numberProblem, readKept, saveProblem, type ProblemKind } from './problems';
+import { refreshShownNames } from './shownNames';
 import { toPage, type IncomingChange, type OwnAnswer, type PageAnswer } from './syncAnswers';
 import { sendSyncRequest, SyncError } from './syncRequest';
 import {
@@ -167,6 +168,9 @@ export async function takeChanges(
     }
     for (const item of [...touched.values()].sort(inApplyOrder)) {
       await applyItem(sql, context, item);
+    }
+    if ((await requireState(sql)).is_joined === 1) {
+      await refreshShownNames(sql, context.builtInNames);
     }
     const last = Math.max(0, ...changes.map(({ place }) => place));
     if (page) {
