@@ -176,7 +176,7 @@ The foundation tests the rules for currencies, decimals, the rupiah format and r
 - [x] 10.2 Keep the entry form usable with 200% text on a screen of 360 x 640 dp (QA-5). Test: the amount, the name, the category and the wallet can come into view, and "Simpan" stays available (AKSES-3)
 - [x] 10.3 Bring the first field with an error into view after "Simpan" (QA-6). Test: a missing category is visible above the keypad, also for a transfer and a split (CAT-2, AKSES-5)
 - [x] 10.4 Put the detail of a section heading on the next line when there is no space (QA-7). Test: "Hari ini" stays on one line with 200% text (AKSES-3)
-- [ ] 10.5 Show the entry form after the clock of the phone goes back (QA-8). Test: the form opens after a step back of 8 minutes and of 5 hours, and it shows new data (CAT-1)
+- [x] 10.5 Show the entry form after the clock of the phone goes back (QA-8). Test: the form opens after a step back of 8 minutes and of 5 hours, and it shows new data (CAT-1)
 - [ ] 10.6 Keep the buttons of the bottom sheet above the navigation buttons of Android 8 (QA-10). Test: the sheet uses the safe area of the window that it is in
 - [ ] 10.7 Put the filters of "Transaksi" in one row with the margin of the page (QA-11). Test: the picture `12-beranda-transaksi-tukar-terang.png` and the screen agree at 360 dp
 - [ ] 10.8 Do not divide a word when there is space on the next line with 200% text (QA-12). Test: "Lewati", "Pengeluaran", "Dompetmu" and "Pengaturan" stay complete on a screen of 360 dp, or the text becomes smaller only as much as necessary (AKSES-3)
