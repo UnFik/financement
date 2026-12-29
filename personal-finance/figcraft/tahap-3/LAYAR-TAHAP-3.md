@@ -6,17 +6,17 @@ Masuk dan Keluar berisi nomor layar dari tautan ketuk, tanpa tautan di bilah sta
 
 ## Ringkasan
 
-82 layar baru dan 3 layar yang diubah.
+86 layar baru dan 4 layar lama yang diubah. Koreksi pada hari yang sama menambah 33G, 33H, 11J, dan 14G, serta mengubah teks di 10, 10Z, 12E, 12F, dan 22A.
 
 | Tugas | Isi | Layar |
 | --- | --- | --- |
-| 1.1 | Pengembalian dana | 1.30 sampai 1.33: 30 sampai 33F |
+| 1.1 | Pengembalian dana | 1.30 sampai 1.33: 30 sampai 33H |
 | 1.2 | Peringatan di aplikasi | 2.10: 12 sampai 12G |
 | 1.3 | Data yang perlu dipilih | 0.27: 40 sampai 45C, 40Z, 41Z |
-| 1.4 | Anggaran, Beranda, dan Pengaturan tanpa tagihan | 2.09: 11 sampai 11I. 0.28: 46 sampai 47A |
+| 1.4 | Anggaran, Beranda, dan Pengaturan tanpa tagihan | 2.09: 11 sampai 11J. 0.28: 46 sampai 47A. Diubah: 22A di 1.09 |
 | 1.5 | Persetujuan dan judul "Awal bulan" | Diubah: 10 dan 10Z di F0, serta 06 di 0.03 |
 | 1.6 | Hapus batas | 2.11: 13 sampai 13C |
-| Semua | Teks 200% untuk layar yang padat | 2.12: 14 sampai 14F. 0.27: 40Z, 41Z |
+| Semua | Teks 200% untuk layar yang padat | 2.12: 14 sampai 14G. 0.27: 40Z, 41Z |
 
 ## Skenario "in work" dan teks pastinya
 
@@ -49,8 +49,10 @@ Ada 17 tanda "(text in work)" atau "(screen in work)" di specs. Semua kutipan di
 | 1.1 | Cari menurut kategori, dana kembali ikut terlihat | 31E | "Pengembalian dana" |
 | 1.1 | Hapus belanja yang punya dana kembali | 31F, 31G | "Dana kembali Rp 100.000 ikut masuk Tempat sampah. Saldo Tunai bertambah Rp 200.000. Bisa dipulihkan bersama selama 30 hari." |
 | 1.1 | Dompet yang diarsipkan aktif lagi | 30F | "Dompet Uang harian aktif lagi" |
-| 1.2 | Satu catatan melewati 80% dan 100% | 12B, lalu 12E | "Terlewati transaksi yang sama", "Tidak dikirim" (teks dari spec) |
-| 1.2 | Pindah batas melewati 80% | 12F | "Batasnya dipindah", "Tidak dikirim" (teks dari spec) |
+| 1.1 | Membagi belanja yang punya dana kembali, tetapi bagiannya terlalu kecil | 33G | "Rp 40.000 sudah kembali untuk Belanja Harian. Isi paling sedikit Rp 40.000." |
+| 1.1 | Mengganti kategori bagian yang punya dana kembali | 33H | "Kategori Rumah tidak bisa diganti. Rp 20.000 sudah kembali untuk Rumah." |
+| 1.2 | Satu catatan melewati 80% dan 100% | 12B, lalu 12E | "Terlewati transaksi yang sama", "Tidak ditampilkan" |
+| 1.2 | Pindah batas melewati 80% | 12F | "Batasnya dipindah", "Tidak ditampilkan" |
 | 1.3 | Batas baru di dua HP, dan tiga jumlah | 41A, 41B | Setiap tombol menyebut jumlah dan HP asalnya |
 | 1.3 | Hapus lawan ubah batas | 41C | "Batas Hiburan Rp 1.000.000 diubah di HP ini dan dihapus di HP lain saat tanpa internet. Transaksi dan saldo tetap ada." |
 | 1.3 | Pindah batas lawan ubah batas | 42 | "Dua HP mengubah batas Hiburan saat tanpa internet. Hanya satu perubahan yang bisa dipakai." |
@@ -60,10 +62,13 @@ Ada 17 tanda "(text in work)" atau "(screen in work)" di specs. Semua kutipan di
 | 1.3 | Dana kembali lawan belanja yang lebih kecil | 44C, 44D | "Tiket konser diubah dari Rp 100.000 jadi Rp 50.000 di HP lain. HP ini mencatat Rp 80.000 kembali saat tanpa internet." |
 | 1.4 | Kelebihan yang tidak bisa ditutup kategori mana pun | 11D, 11E | "Belum ada kategori lain yang sisanya cukup untuk menutup Rp 180.000. Kamu tetap bisa mencatat seperti biasa." |
 | 1.4 | Batas Rp 0 lalu ada belanja | 11G | Kartu bertanda "!" dan "Lebih" |
+| 1.4 | Dua kali pindah batas, satu baris untuk setiap pindah | 11J, 14G | "Rp 180.000 dari Hiburan, hanya periode ini.", "Rp 20.000 dari Hiburan, hanya periode ini." |
+| 1.4 | Kategori di halaman Diarsipkan | 22A | "Batasnya tetap terlihat sampai periode ini selesai. Kategori ini tidak bisa dipilih untuk catatan atau batas baru. Riwayat dan laporan tetap menampilkan namanya." |
+| 1.5 | Yang tetap terlihat oleh server | 10, 10Z | "Apakah akun ini memakai anggaran atau pengembalian dana, serta jumlah perubahannya, tetapi tidak isinya" |
 | 1.6 | Hapus batas, konfirmasi, dan hasilnya | 13, 13A, 13B, 13C | "Batas untuk 25 Nov – 24 Des dihapus. Transaksi dan saldomu tetap ada." |
 | 1.6 | Batas di periode yang sudah lewat | 11H, 11I | "Periode ini sudah selesai, jadi batasnya tidak bisa diubah atau dihapus." |
 
-## 82 layar baru
+## 86 layar baru
 
 ### 0.27 Anggaran yang perlu dipilih
 
@@ -144,9 +149,11 @@ Ada 17 tanda "(text in work)" atau "(screen in work)" di specs. Semua kutipan di
 | 78557 | 33A / Pilih bagian | ANG-8, R-4.1 | 33, 33B, 33C, 33D | 33, 33B |
 | 78591 | 33B / Jumlah untuk Rumah | ANG-8, R-4.1 | 33A | 33A, 30D (1.30), 33D |
 | 78629 | 33C / Lebih dari bagiannya | ANG-8, R-4.1 | keadaan saja | 33A, 30D (1.30) |
-| 78670 | 33D / Tersimpan untuk Rumah | ANG-8, R-4.1 | 33B, 33E, 33F | 31 (1.31), 31A (1.31), 13AA (1.20), 33A |
+| 78670 | 33D / Tersimpan untuk Rumah | ANG-8, R-4.1 | 33B, 33E, 33F, 33H | 31 (1.31), 31A (1.31), 13AA (1.20), 33A |
 | 78731 | 33E / Bagian lebih kecil dari yang kembali | ANG-8, R-4.1 | keadaan saja | 33D, 13AI (1.20) |
 | 78786 | 33F / Hapus bagian yang punya dana kembali | ANG-8, R-4.1 | keadaan saja | 33D, 13AI (1.20) |
+| 80666 | 33G / Bagi belanja, bagian lebih kecil dari yang kembali | ANG-8, R-4.1 | keadaan saja | 13 (1.06), 13AI (1.20) |
+| 80721 | 33H / Ganti kategori bagian yang punya dana kembali | ANG-8, R-4.1 | keadaan saja | 33D, 13AI (1.20) |
 
 ### 2.09 Anggaran tanpa tagihan
 
@@ -155,13 +162,14 @@ Ada 17 tanda "(text in work)" atau "(screen in work)" di specs. Semua kutipan di
 | 78843 | 11 / Anggaran | ANG-1, ANG-4, UMUM-3 | 46 (0.28), 12D (2.10), 12E (2.10), 12F (2.10), 12G (2.10), 13 (2.11), 13A (2.11), 14 (2.12) | 03 (2.01), 01C (2.05) |
 | 78935 | 11A / Kategori diarsipkan | ANG-1, CAT-7 | keadaan saja | 03 (2.01), 01C (2.05) |
 | 79028 | 11B / Hanya dana kembali | ANG-8 | 11C | 11C |
-| 79093 | 11C / Belanja Harian, hanya dana kembali | ANG-8, ANG-1 | 11B | 11B, 31A (1.31), 02 (2.01) |
+| 79093 | 11C / Belanja Harian, hanya dana kembali | ANG-8, ANG-1 | 11B | 11B, 31A (1.31), 13 (2.11) |
 | 79131 | 11D / Tidak ada kategori yang cukup | ANG-10, ANG-4 | 11E | 11E |
-| 79222 | 11E / Makan & Minum, tidak bisa ditutup | ANG-10, ANG-4 | 11D | 11D, 12 (1.05), 02 (2.01) |
+| 79222 | 11E / Makan & Minum, tidak bisa ditutup | ANG-10, ANG-4 | 11D | 11D, 12 (1.05), 13 (2.11) |
 | 79267 | 11F / Total melebihi batas | ANG-1, ANG-4, AKSES-1 | keadaan saja | tidak ada |
 | 79341 | 11G / Batas Rp 0 lalu ada belanja | ANG-10, ANG-4 | keadaan saja | tidak ada |
 | 79419 | 11H / Periode yang sudah lewat | ANG-7, ANG-12 | 11I | 11I |
 | 79507 | 11I / Kategori di periode yang sudah lewat | ANG-7, ANG-12 | 11H | 11H, 12 (1.05) |
+| 80574 | 11J / Anggaran, sesudah dua kali pindah batas | ANG-10, ANG-4 | keadaan saja | 03 (2.01) |
 
 ### 2.10 Peringatan di aplikasi
 
@@ -180,7 +188,7 @@ Ada 17 tanda "(text in work)" atau "(screen in work)" di specs. Semua kutipan di
 
 | Node | Layar | Kode PRD | Masuk dari | Keluar ke |
 | --- | --- | --- | --- | --- |
-| 80045 | 13 / Ubah batas | ANG-12, ANG-1 | 13A | 11 (2.09), 13A |
+| 80045 | 13 / Ubah batas | ANG-12, ANG-1 | 11C (2.09), 11E (2.09), 13A | 11 (2.09), 13A |
 | 80093 | 13A / Yakin hapus batas | ANG-12, ANG-1 | 13 | 11 (2.09), 13, 13B |
 | 80154 | 13B / Batas dihapus | ANG-12 | 13A | tidak ada |
 | 80226 | 13C / Batas terakhir dihapus | ANG-12, UMUM-3 | keadaan saja | 01B (2.01) |
@@ -189,21 +197,23 @@ Ada 17 tanda "(text in work)" atau "(screen in work)" di specs. Semua kutipan di
 
 | Node | Layar | Kode PRD | Masuk dari | Keluar ke |
 | --- | --- | --- | --- | --- |
-| 80300 | 14 / Anggaran, teks 200% | ANG-1, AKSES-3 | 14A, 14B, 14C, 14D | 11 (2.09), 14D, 14B |
+| 80300 | 14 / Anggaran, teks 200% | ANG-1, AKSES-3 | 14A, 14B, 14C, 14D, 14G | 11 (2.09), 14D, 14B |
 | 80364 | 14A / Makan & Minum, teks 200% | ANG-1, AKSES-3 | 14E | 14, 12 (1.05), 14B |
-| 80400 | 14B / Tambah batas, teks 200% | ANG-1, AKSES-3 | 14, 14A, 14C | 14, 14C |
+| 80400 | 14B / Tambah batas, teks 200% | ANG-1, AKSES-3 | 14, 14A, 14C, 14G | 14, 14C |
 | 80428 | 14C / Salin batas, teks 200% | ANG-7, AKSES-3 | 14B | 14B, 14 |
 | 80463 | 14D / Pindah batas, teks 200% | ANG-10, AKSES-3 | 14 | 14 |
 | 80506 | 14E / Peringatan, teks 200% | ANG-2, AKSES-3 | keadaan saja | 46 (0.28), 14A, 12C (1.17) |
 | 80533 | 14F / Pengembalian dana, teks 200% | ANG-8, AKSES-3 | keadaan saja | 30 (1.30) |
+| 80776 | 14G / Anggaran, dua kali pindah batas, teks 200% | ANG-10, AKSES-3 | keadaan saja | 14, 14B |
 
-## 3 layar lama yang diubah
+## 4 layar lama yang diubah
 
 | Node | Layar | Yang berubah |
 | --- | --- | --- |
-| 2507 | 10 / persetujuan sinkronisasi | Data yang dikirim dan data yang tidak bisa dibaca server kini menyebut batas anggaran, awal bulan, dan pengembalian dana |
+| 2507 | 10 / persetujuan sinkronisasi | Data yang dikirim dan data yang tidak bisa dibaca server kini menyebut batas anggaran, awal bulan, dan pengembalian dana. Bagian "Tetap terlihat oleh server" punya satu baris baru tentang pemakaian anggaran dan pengembalian dana |
 | 71636 | 10Z / persetujuan, teks 200% | Sama dengan layar 10 |
 | 2411 | 06 / Awal bulan · TGL-5 | Judul halaman dan nama layar berubah dari "Awal periode" |
+| 28223 | 22A / Diarsipkan | "Tidak muncul di anggaran" diganti dengan aturan yang benar: batas tetap terlihat sampai periode ini selesai |
 
 ## Gambar
 
@@ -216,7 +226,7 @@ Ada 17 tanda "(text in work)" atau "(screen in work)" di specs. Semua kutipan di
 | 3-pengembalian-dana-ditolak-1 | 32, 32A, 32B |
 | 3-pengembalian-dana-ditolak-2 | 32C, 32D, 32E |
 | 4-belanja-yang-dibagi-1 | 33, 33A, 33B, 33C |
-| 4-belanja-yang-dibagi-2 | 33D, 33E, 33F |
+| 4-belanja-yang-dibagi-2 | 33D, 33E, 33F, 33G, 33H |
 | 5-peringatan-di-aplikasi-1 | 12, 12A, 12B, 12C |
 | 5-peringatan-di-aplikasi-2 | 12G, 12D, 12E, 12F |
 | 6-data-perlu-dipilih-1 | 40, 40A, 41, 41A |
@@ -226,29 +236,28 @@ Ada 17 tanda "(text in work)" atau "(screen in work)" di specs. Semua kutipan di
 | 6-data-perlu-dipilih-5 | 45B, 45C, 40Z, 41Z |
 | 7-anggaran-tanpa-tagihan-1 | 11, 11A, 11B, 11C |
 | 7-anggaran-tanpa-tagihan-2 | 11D, 11E, 11F, 11G |
-| 7-anggaran-tanpa-tagihan-3 | 11H, 11I |
+| 7-anggaran-tanpa-tagihan-3 | 11H, 11I, 11J |
 | 8-beranda-dan-pengaturan | 46, 46A, 46B, 47, 47A |
 | 9-persetujuan-dan-awal-bulan | 10, 10Z, 06 |
 | 10-hapus-batas | 13, 13A, 13B, 13C |
 | 11-teks-200-1 | 14, 14A, 14B, 14C |
-| 11-teks-200-2 | 14D, 14E, 14F |
+| 11-teks-200-2 | 14D, 14E, 14F, 14G |
+| 12-kategori-diarsipkan | 22A |
 | komponen-baru-terang | 15 komponen baru di Hening Library |
 
-## Perbedaan yang perlu diputuskan
+## Keputusan untuk 8 perbedaan
 
-| Nomor | Yang berbeda | Yang dipakai di layar baru |
+| Nomor | Perbedaan | Keputusan |
 | --- | --- | --- |
-| 1 | Specs `budget-warnings` menulis "Tidak dikirim" di halaman peringatan, padahal tahap 3 tidak mengirim notifikasi. Teks itu bisa dikira tentang notifikasi | 12E dan 12F memakai teks spec apa adanya. Usul: "Tidak ditampilkan" |
-| 2 | Layar lama peringatan (04 dan 05 di 2.02, 04A, 04B, 04D) masih menulis "Dikirim" atau "Sudah dikirim sekali" | Layar lama tidak diubah. Tahap 3 memakai 12D sampai 12F |
-| 3 | Proposal masih menaruh hapus batas di luar cakupan ("Not in the PRD", Q-5), padahal ANG-12 dan tugas 1.6 memintanya | Layar 13 sampai 13C mengikuti ANG-12 |
-| 4 | Judul halaman "Awal periode" di desain lama dan proposal, "Awal bulan" di tugas 1.5. Teks lain memakai "bulan" dan "periode" bergantian | Judul "Awal bulan". Kata "periode ini" mengikuti specs |
-| 5 | Layar Anggaran lama (01, 01C, 01D, 01E, 01I, 01J, 01K) memuat tagihan dan total Rp 7.605.000 | Layar lama tetap untuk tahap dengan tagihan. Tahap 3 memakai 2.09 |
-| 6 | Halaman arsip kategori lama (22A di 1.09) menulis "Tidak muncul di anggaran". Specs `budgets` meminta kategori itu tetap tampil di periode berjalan | 11A mengikuti specs. Teks 22A belum diubah |
-| 7 | Layar lama 11B di 0.05 menulis "2 catatan perlu dipilih" | 40 menulis "2 data perlu dipilih". 11B hanya cocok bila semuanya catatan |
-| 8 | Ubah batas lama (02 di 2.01) tidak punya "Hapus batas" | 13 adalah versi tahap 3. Tautan "Ubah batas" dari 11C dan 11E masih menuju layar lama |
-
-`design.md` belum menyebut 82 layar dan 15 komponen baru ini, karena berkas itu di luar tugas.
+| 1 | "Tidak dikirim" di halaman peringatan | Menjadi "Tidak ditampilkan" di 12E dan 12F |
+| 2 | Layar peringatan lama (04 dan 05) menulis "Dikirim" | Layar lama tetap. Tahap 3 memakai 12D sampai 12F |
+| 3 | Hapus batas di proposal | Proposal sudah dibetulkan. Layar 13 sampai 13C berlaku |
+| 4 | Kata "bulan" dan "periode" | "bulan" untuk pengaturan dan bulan utuh. "periode" untuk rentang tanggal di halaman |
+| 5 | Layar Anggaran lama dengan tagihan | Layar lama tetap untuk tahap dengan tagihan. Tahap 3 memakai 2.09 |
+| 6 | "Tidak muncul di anggaran" di halaman arsip kategori | Mengikuti specs. Teks 22A sudah diganti |
+| 7 | "2 catatan perlu dipilih" di layar lama 11B (0.05) | 40 memakai "2 data perlu dipilih". Layar lama tetap |
+| 8 | Tautan "Ubah batas" dari 11C dan 11E | Menuju 13 |
 
 ## Belum diuji
 
-Layar belum dicoba di HP asli, emulator, atau dengan pembaca layar.
+Layar belum dicoba di HP asli, emulator, atau dengan pembaca layar. 33G, 33H, 12E, 12F, dan 22A belum digambar dengan teks 200%.

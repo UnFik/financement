@@ -205,15 +205,15 @@ Lima puluh layar baru. Layar yang diubah dan pintu masuknya ada di `figcraft/tah
 - Usulan ikon aplikasi dan gambar pembuka, belum dipasang: `ikon/perbandingan-ikon.png`
 
 ## Tambahan 29 Desember 2026: tahap 3 Anggaran
-Delapan puluh dua layar baru. Gambar, pintu masuk, dan teks pasti setiap skenario ada di `figcraft/tahap-3/LAYAR-TAHAP-3.md`.
+Delapan puluh enam layar baru. Gambar, pintu masuk, dan teks pasti setiap skenario ada di `figcraft/tahap-3/LAYAR-TAHAP-3.md`.
 - Anggaran yang perlu dipilih, baris 0.27 (SINK-5, ANG-8, SINK-6, ANG-10, ANG-9, ANG-12, R-2.3, TGL-5, AKSES-1, AKSES-3): 40 75920, 40A 76000, 41 76065, 41A 76108, 41B 76151, 41C 76196, 42 76239, 42A 76285, 43 76337, 44 76383, 44A 76422, 44B 76496, 44C 76535, 44D 76575, 45 76613, 45A 76704, 45B 76797, 45C 76876, 40Z 76921, 41Z 76943
 - Beranda dan Pengaturan tahap 3, baris 0.28 (UMUM-1, UMUM-3, ANG-11, ANG-8, SINK-8, TGL-5): 46 76976, 46A 77068, 46B 77139, 47 77205, 47A 77281
 - Catat pengembalian dana, baris 1.30 (ANG-8, CAT-5, CAT-13, TGL-1, CAT-7): 30 77360, 30A 77419, 30B 77457, 30C 77516, 30D 77554, 30E 77659, 30F 77736
 - Pengembalian dana di Transaksi, baris 1.31 (ANG-8, CAT-6, CAT-5): 31 77815, 31A 77876, 31B 77916, 31C 77954, 31D 78005, 31E 78037, 31F 78090, 31G 78158
 - Pengembalian dana yang ditolak, baris 1.32 (ANG-8, CAT-5, CAT-13, CAT-6): 32 78191, 32A 78232, 32B 78273, 32C 78352, 32D 78415, 32E 78476
-- Pengembalian dana untuk belanja yang dibagi, baris 1.33 (ANG-8, R-4.1): 33 78514, 33A 78557, 33B 78591, 33C 78629, 33D 78670, 33E 78731, 33F 78786
-- Anggaran tanpa tagihan, baris 2.09 (ANG-1, ANG-4, UMUM-3, CAT-7, ANG-8, ANG-10, AKSES-1, ANG-7, ANG-12): 11 78843, 11A 78935, 11B 79028, 11C 79093, 11D 79131, 11E 79222, 11F 79267, 11G 79341, 11H 79419, 11I 79507
+- Pengembalian dana untuk belanja yang dibagi, baris 1.33 (ANG-8, R-4.1): 33 78514, 33A 78557, 33B 78591, 33C 78629, 33D 78670, 33E 78731, 33F 78786, 33G 80666, 33H 80721
+- Anggaran tanpa tagihan, baris 2.09 (ANG-1, ANG-4, UMUM-3, CAT-7, ANG-8, ANG-10, AKSES-1, ANG-7, ANG-12): 11 78843, 11A 78935, 11B 79028, 11C 79093, 11D 79131, 11E 79222, 11F 79267, 11G 79341, 11H 79419, 11I 79507, 11J 80574
 - Peringatan di aplikasi, baris 2.10 (ANG-2, ANG-4, ANG-3, R-4.1, ANG-11): 12 79544, 12A 79610, 12B 79676, 12C 79742, 12D 79798, 12E 79844, 12F 79891, 12G 79938
 - Hapus batas, baris 2.11 (ANG-12, ANG-1, UMUM-3): 13 80045, 13A 80093, 13B 80154, 13C 80226
-- Anggaran, teks 200%, baris 2.12 (ANG-1, AKSES-3, ANG-7, ANG-10, ANG-2, ANG-8): 14 80300, 14A 80364, 14B 80400, 14C 80428, 14D 80463, 14E 80506, 14F 80533
-- Layar yang diubah: 10 2507, 10Z 71636, 06 2411 (judulnya sekarang "Awal bulan")
+- Anggaran, teks 200%, baris 2.12 (ANG-1, AKSES-3, ANG-7, ANG-10, ANG-2, ANG-8): 14 80300, 14A 80364, 14B 80400, 14C 80428, 14D 80463, 14E 80506, 14F 80533, 14G 80776
+- Layar yang diubah: 10 2507, 10Z 71636, 06 2411 (judulnya sekarang "Awal bulan"), 22A 28223 (teks tentang batas kategori yang diarsipkan)

@@ -25,7 +25,7 @@ This decision covers visual design. The [PRD](PRD.md) defines product behavior. 
 
 ## Component library
 
-Use **Design System** in the same file. The library has 57 sets with 215 variants and 22 Hening source blocks. Stage 1 added 37 single components on 24 December 2026 and 29 on 28 December 2026. Stage 2 added 5 sets and 17 single components on 28 December 2026. The review of stage 2 added 3 sets and 10 single components on 29 December 2026 and removed one. Use only instances as direct children of product frames. Keep criteria in the frame name. See the [screen index](figcraft/screens.csv), [library preview](figcraft/system.png) and [page exports and audits](figcraft/hening-previews.zip). The library preview and the page exports do not show the stage 2 components. See the [stage 2 components](figcraft/tahap-2/komponen-baru-terang.png) and the [components after the review](figcraft/tahap-2/komponen-baru-2-terang.png).
+Use **Design System** in the same file. The library has 57 sets with 215 variants and 22 Hening source blocks. Stage 1 added 37 single components on 24 December 2026 and 29 on 28 December 2026. Stage 2 added 5 sets and 17 single components on 28 December 2026. The review of stage 2 added 3 sets and 10 single components on 29 December 2026 and removed one. Use only instances as direct children of product frames. Keep criteria in the frame name. See the [screen index](figcraft/screens.csv), [library preview](figcraft/system.png) and [page exports and audits](figcraft/hening-previews.zip). Stage 3 added 6 sets and 9 single components on 29 December 2026. The library preview and the page exports do not show the stage 2 and stage 3 components. See the [stage 2 components](figcraft/tahap-2/komponen-baru-terang.png) and the [components after the review](figcraft/tahap-2/komponen-baru-2-terang.png). See also the [stage 3 components](figcraft/tahap-3/komponen-baru-terang.png).
 
 - Use a Primitives value through a Semantic alias. Set Semantic to Light or Dark on the parent. Use Color/Canvas for the background, Color/Ink for text and Color/OnPrimary on Color/Primary. The Dark palette follows Pendar.
 - Use Color/Tile Rose #FFE1E8, Color/Tile Gold #FFEBCA, Color/Tile Mint #CCF5ED and Color/Tile Iris #E8E0FF for every icon tile. They are equal in Light and Dark. There is no blue tile: the four blue ones now use Tile Iris with the glyph #5943CA.
@@ -50,6 +50,7 @@ Use **Design System** in the same file. The library has 57 sets with 215 variant
 - Use the components added for stage 1 by group: Ikon kategori/ (Kesehatan, Pendidikan, Biaya admin, Lainnya, Hadiah, Olahraga), Kategori/Pilihan ikon/, Tanggal/ (calendar states), Catat/Bagi kategori/ (states of the parts), Catat/Pay from/ with a long wallet name or a split, Riwayat/Filter/Aktif, lebar and Biasa, sempit, Dompet/Card/Kartu kredit, Transaksi/Trash row, tiap jenis, and Topik kosong/Arsip. Tahap/Gambar/Berikutnya and Versi uji/Baris exist in the test version only.
 - Use the components added on 28 December 2026 by group: Feedback/Notice/Salah (one line and **tiga baris**) for a refused action, Feedback/Toast/Dengan Tutup, Catat/Bagi kategori/ (Satu bagian, awal; Tanpa bagian; Satu bagian; Bagian Rp 0), Dompet/Hitungan saldo/ (Satu baris, Dua baris, Tiga baris, Empat baris), Riwayat/Filter/ (**Aktif, nama panjang**, **Aktif, bulan dan tahun** and **Biasa, ringkas**), Ikon baris/Peringatan for a panel with a danger button, Rincian/Baris/Satu teks for a row with one line, Tanggal/Kalender/ (1 Des and 20 Des dipilih), Form/09/Rail/Wallet/Fixed/Continue for a type that cannot change, and the Form/09/Rail/ variants with **salah** for a field error.
 - Use the components added for stage 2 by group: Sinkron/Hero akun (top area for the email, recovery code and locked states), Kode/Kartu (recovery code in 7 numbered groups), Kode/Isian (one field for the code, with its states), QR/Kartu (valid or expired), QR/Kamera, Akun/HP (this phone or another phone), Sinkron/Terlihat server and Sinkron/Tidak terlihat server (the two lists of the consent), Sinkron/Catatan panjang, Konten/Paragraf, Data/Keterangan (Terhapus, Tetap, Perhatian), Riwayat/Baris/Perlu dipilih (a row with an open choice) and Sinkron/Pemberitahuan (a notice on Beranda). The Teks 200%/ components are drawings of the text at 200%. Do not build them as separate components: the normal component must grow.
+- Use the components added for stage 3 by group: Anggaran/Total, Anggaran/Kartu kategori, Anggaran/Rincian kategori and Anggaran/Pemakaian batas, isi bebas (budgets without bills); Anggaran/Peringatan di aplikasi (the warning in the app); Ikon/Pengembalian dana, Form/Pesan isian, Tanggal/Kalender/Dibatasi belanja, Catat/Bagi kategori/Pas, isi bebas and Beranda/Glance, dana kembali (refunds); Sinkron/Versi beberapa isi and Sinkron/Point panjang (data that needs a choice, and the consent). Teks 200%/Total anggaran, Teks 200%/Kartu kategori and Teks 200%/Peringatan are drawings of the text at 200%. Do not build them as separate components.
 - Reserve Hening source blocks for exact reference layouts. Keep the 15 comparison frames outside the product inventory. F9 contains empty states for F0 through F8.
 
 ### Static checks on 28 December 2026
@@ -59,6 +60,8 @@ Use **Design System** in the same file. The library has 57 sets with 215 variant
 **After stage 2:** The file has 706 frames, and all of them have direct instances only. The accessibility audit of the whole file found no issues in Light or Dark. The recommended audit found 203 medium and 5,020 low issues. They concern fixed values, spacing, radii and weights. All 6,305 prototype links have an existing target. A comparison of the document data shows changes on the affected screens, their component board, the section positions and the links only. The new screens have no touch target smaller than 48 x 48. Nine drawings show the text at 200% (row 0.23). The real 200% setting on a phone, the screen reader, the camera and the QR scan were not tested. The file `figcraft/present.html` is an older export with 166 frames and does not show stage 2.
 
 **After the review of stage 2, 29 December 2026:** The file has 756 frames: 50 new, 17 changed. The accessibility audit of the whole file found no issues in Light or Dark. All 6,662 prototype links have an existing target. The new and changed screens have no touch target smaller than 48 x 48. The title that opens the next state in the prototype is not a control of the app. A comparison of the document data shows changes on the affected screens, their component board, the positions and the links only. A real phone and a screen reader were not used. `figcraft/present-links.csv` leaves out 49 links from titles and arrows of older screens.
+
+**After stage 3, 29 December 2026:** The file has 842 frames: 86 new, 4 older ones changed. The accessibility audit of the whole file found no issues in Light or Dark. All 7,247 links in `figcraft/present-links.csv` have an existing target. Three drawings of stage 3 data choices and consent and eight drawings of budgets and refunds show the text at 200%. A real phone, an emulator and a screen reader were not used.
 
 | Pair | Light | Dark |
 | --- | ---: | ---: |
@@ -476,6 +479,30 @@ Rows **0.15** to **0.23** got 58 frames on 28 December 2026 for decisions 77 to 
 The format of the recovery code agrees with the server design: 28 characters in 7 groups, without I, L, O and U. The codes are sample data.
 
 **Open, do not decide this in code:** a favorite that is used on one phone and deleted on another phone. The PRD does not describe it.
+
+### Stage 3: budgets, refunds and warnings in the app
+
+Ten rows got 86 frames on 29 December 2026 for the change `add-budgets`. See the [screen table, the exact texts and the decisions](figcraft/tahap-3/LAYAR-TAHAP-3.md). The same folder has the Light and Dark images.
+
+| Row | Frames | Requirement |
+| --- | --- | --- |
+| 0.27 | 40 to 45C, 40Z, 41Z budget data that needs a choice | SINK-5, SINK-6 |
+| 0.28 | 46 to 47A Beranda and Pengaturan without bills | UMUM-1, UMUM-3, SINK-8 |
+| 1.30 | 30 to 30F record a refund | ANG-8 |
+| 1.31 | 31 to 31G refunds in Transaksi | ANG-8, CAT-6 |
+| 1.32 | 32 to 32E refused refunds | ANG-8 |
+| 1.33 | 33 to 33H refunds and split expenses | ANG-8, R-4.1 |
+| 2.09 | 11 to 11J Anggaran without bills | ANG-1, ANG-4, ANG-7, ANG-10 |
+| 2.10 | 12 to 12G warnings in the app | ANG-2, ANG-3, ANG-11 |
+| 2.11 | 13 to 13C delete a limit | ANG-12 |
+| 2.12 | 14 to 14G text at 200% | AKSES-3 |
+
+- **Older screens:** the Anggaran screens with bills stay for the stage that adds bills. In stage 3, use row 2.09, and use 13 for **Ubah batas**.
+- **Warning page (12D to 12F):** the app shows the warning only in the app. Say **Tidak ditampilkan** for a warning that did not show. The older 04C and 05 say **Tidak dikirim** and stay as they are.
+- **Moves (11J, 14G):** show one line for each move, with its amount and its source.
+- **Refund limit (33E to 33H):** a part cannot become smaller than its refund, and the user cannot delete it or change its category. Show the reason and do not save the change.
+- **Consent (10, 10Z):** state that the server can see if the account uses budgets or refunds and the number of changes, but not the content.
+- **Words:** use **bulan** for the setting and a full month. Use **periode** for the date range on a page.
 
 ### Transaksi and Dompet
 

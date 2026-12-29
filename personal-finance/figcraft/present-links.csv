@@ -4843,9 +4843,21 @@
 1.33   Pengembalian dana untuk belanja yang dibagi,33E / Bagian lebih kecil dari yang kembali   ·   ANG-8 R-4.1,Title,Pengaturan,33F / Hapus bagian yang punya dana kembali   ·   ANG-8 R-4.1,1.33   Pengembalian dana untuk belanja yang dibagi
 1.33   Pengembalian dana untuk belanja yang dibagi,33E / Bagian lebih kecil dari yang kembali   ·   ANG-8 R-4.1,Control,Action/Button,"13AI / Ubah pembagian, tambah kategori   ·   R-4.1 CAT-5",1.20   Ubah yang dibagi
 1.33   Pengembalian dana untuk belanja yang dibagi,33F / Hapus bagian yang punya dana kembali   ·   ANG-8 R-4.1,Left,33F / Hapus bagian yang punya dana kembali   ·   ANG-8 R-4.1,33E / Bagian lebih kecil dari yang kembali   ·   ANG-8 R-4.1,1.33   Pengembalian dana untuk belanja yang dibagi
+1.33   Pengembalian dana untuk belanja yang dibagi,33F / Hapus bagian yang punya dana kembali   ·   ANG-8 R-4.1,Right,33F / Hapus bagian yang punya dana kembali   ·   ANG-8 R-4.1,"33G / Bagi belanja, bagian lebih kecil dari yang kembali   ·   ANG-8 R-4.1",1.33   Pengembalian dana untuk belanja yang dibagi
 1.33   Pengembalian dana untuk belanja yang dibagi,33F / Hapus bagian yang punya dana kembali   ·   ANG-8 R-4.1,Status,Hening/Status/Entry,33E / Bagian lebih kecil dari yang kembali   ·   ANG-8 R-4.1,1.33   Pengembalian dana untuk belanja yang dibagi
 1.33   Pengembalian dana untuk belanja yang dibagi,33F / Hapus bagian yang punya dana kembali   ·   ANG-8 R-4.1,Back,Back,33D / Tersimpan untuk Rumah   ·   ANG-8 R-4.1,1.33   Pengembalian dana untuk belanja yang dibagi
+1.33   Pengembalian dana untuk belanja yang dibagi,33F / Hapus bagian yang punya dana kembali   ·   ANG-8 R-4.1,Title,Pengaturan,"33G / Bagi belanja, bagian lebih kecil dari yang kembali   ·   ANG-8 R-4.1",1.33   Pengembalian dana untuk belanja yang dibagi
 1.33   Pengembalian dana untuk belanja yang dibagi,33F / Hapus bagian yang punya dana kembali   ·   ANG-8 R-4.1,Control,Action/Button,"13AI / Ubah pembagian, tambah kategori   ·   R-4.1 CAT-5",1.20   Ubah yang dibagi
+1.33   Pengembalian dana untuk belanja yang dibagi,"33G / Bagi belanja, bagian lebih kecil dari yang kembali   ·   ANG-8 R-4.1",Left,"33G / Bagi belanja, bagian lebih kecil dari yang kembali   ·   ANG-8 R-4.1",33F / Hapus bagian yang punya dana kembali   ·   ANG-8 R-4.1,1.33   Pengembalian dana untuk belanja yang dibagi
+1.33   Pengembalian dana untuk belanja yang dibagi,"33G / Bagi belanja, bagian lebih kecil dari yang kembali   ·   ANG-8 R-4.1",Right,"33G / Bagi belanja, bagian lebih kecil dari yang kembali   ·   ANG-8 R-4.1",33H / Ganti kategori bagian yang punya dana kembali   ·   ANG-8 R-4.1,1.33   Pengembalian dana untuk belanja yang dibagi
+1.33   Pengembalian dana untuk belanja yang dibagi,"33G / Bagi belanja, bagian lebih kecil dari yang kembali   ·   ANG-8 R-4.1",Status,Hening/Status/Entry,33F / Hapus bagian yang punya dana kembali   ·   ANG-8 R-4.1,1.33   Pengembalian dana untuk belanja yang dibagi
+1.33   Pengembalian dana untuk belanja yang dibagi,"33G / Bagi belanja, bagian lebih kecil dari yang kembali   ·   ANG-8 R-4.1",Back,Back,13 / Ubah transaksi   ·   CAT-5,1.06   Ubah dan hapus
+1.33   Pengembalian dana untuk belanja yang dibagi,"33G / Bagi belanja, bagian lebih kecil dari yang kembali   ·   ANG-8 R-4.1",Title,Pengaturan,33H / Ganti kategori bagian yang punya dana kembali   ·   ANG-8 R-4.1,1.33   Pengembalian dana untuk belanja yang dibagi
+1.33   Pengembalian dana untuk belanja yang dibagi,"33G / Bagi belanja, bagian lebih kecil dari yang kembali   ·   ANG-8 R-4.1",Control,Action/Button,"13AI / Ubah pembagian, tambah kategori   ·   R-4.1 CAT-5",1.20   Ubah yang dibagi
+1.33   Pengembalian dana untuk belanja yang dibagi,33H / Ganti kategori bagian yang punya dana kembali   ·   ANG-8 R-4.1,Left,33H / Ganti kategori bagian yang punya dana kembali   ·   ANG-8 R-4.1,"33G / Bagi belanja, bagian lebih kecil dari yang kembali   ·   ANG-8 R-4.1",1.33   Pengembalian dana untuk belanja yang dibagi
+1.33   Pengembalian dana untuk belanja yang dibagi,33H / Ganti kategori bagian yang punya dana kembali   ·   ANG-8 R-4.1,Status,Hening/Status/Entry,"33G / Bagi belanja, bagian lebih kecil dari yang kembali   ·   ANG-8 R-4.1",1.33   Pengembalian dana untuk belanja yang dibagi
+1.33   Pengembalian dana untuk belanja yang dibagi,33H / Ganti kategori bagian yang punya dana kembali   ·   ANG-8 R-4.1,Back,Back,33D / Tersimpan untuk Rumah   ·   ANG-8 R-4.1,1.33   Pengembalian dana untuk belanja yang dibagi
+1.33   Pengembalian dana untuk belanja yang dibagi,33H / Ganti kategori bagian yang punya dana kembali   ·   ANG-8 R-4.1,Control,Action/Button,"13AI / Ubah pembagian, tambah kategori   ·   R-4.1 CAT-5",1.20   Ubah yang dibagi
 2.01   Atur dan salin batas,01 / Anggaran   ·   ANG-1 ANG-4,Right,01 / Anggaran   ·   ANG-1 ANG-4,01A / Anggaran digulir   ·   ANG-1 TAG-12,2.04   Pos dari tagihan
 2.01   Atur dan salin batas,01 / Anggaran   ·   ANG-1 ANG-4,Left,01 / Anggaran   ·   ANG-1 ANG-4,"12G / Detail penyesuaian, kartu lebih bayar   ·   4.4 CAT-6",1.17   Detail tiap jenis
 2.01   Atur dan salin batas,01 / Anggaran   ·   ANG-1 ANG-4,Control,Hening/Status/Budget,"12G / Detail penyesuaian, kartu lebih bayar   ·   4.4 CAT-6",1.17   Detail tiap jenis
@@ -5265,7 +5277,7 @@
 2.09   Anggaran tanpa tagihan,"11C / Belanja Harian, hanya dana kembali   ·   ANG-8 ANG-1",Back,Back,11B / Hanya dana kembali   ·   ANG-8,2.09   Anggaran tanpa tagihan
 2.09   Anggaran tanpa tagihan,"11C / Belanja Harian, hanya dana kembali   ·   ANG-8 ANG-1",Title,Pengaturan,11D / Tidak ada kategori yang cukup   ·   ANG-10 ANG-4,2.09   Anggaran tanpa tagihan
 2.09   Anggaran tanpa tagihan,"11C / Belanja Harian, hanya dana kembali   ·   ANG-8 ANG-1",Control,List/Row,31A / Detail pengembalian dana   ·   ANG-8 CAT-6,1.31   Pengembalian dana di Transaksi
-2.09   Anggaran tanpa tagihan,"11C / Belanja Harian, hanya dana kembali   ·   ANG-8 ANG-1",Control,Action/Button,02 / Ubah batas   ·   ANG-1 ANG-9,2.01   Atur dan salin batas
+2.09   Anggaran tanpa tagihan,"11C / Belanja Harian, hanya dana kembali   ·   ANG-8 ANG-1",Control,Action/Button,13 / Ubah batas   ·   ANG-12 ANG-1,2.11   Hapus batas
 2.09   Anggaran tanpa tagihan,11D / Tidak ada kategori yang cukup   ·   ANG-10 ANG-4,Left,11D / Tidak ada kategori yang cukup   ·   ANG-10 ANG-4,"11C / Belanja Harian, hanya dana kembali   ·   ANG-8 ANG-1",2.09   Anggaran tanpa tagihan
 2.09   Anggaran tanpa tagihan,11D / Tidak ada kategori yang cukup   ·   ANG-10 ANG-4,Right,11D / Tidak ada kategori yang cukup   ·   ANG-10 ANG-4,"11E / Makan & Minum, tidak bisa ditutup   ·   ANG-10 ANG-4",2.09   Anggaran tanpa tagihan
 2.09   Anggaran tanpa tagihan,11D / Tidak ada kategori yang cukup   ·   ANG-10 ANG-4,Status,Hening/Status/Budget,"11C / Belanja Harian, hanya dana kembali   ·   ANG-8 ANG-1",2.09   Anggaran tanpa tagihan
@@ -5278,7 +5290,7 @@
 2.09   Anggaran tanpa tagihan,"11E / Makan & Minum, tidak bisa ditutup   ·   ANG-10 ANG-4",Title,Pengaturan,11F / Total melebihi batas   ·   ANG-1 ANG-4 AKSES-1,2.09   Anggaran tanpa tagihan
 2.09   Anggaran tanpa tagihan,"11E / Makan & Minum, tidak bisa ditutup   ·   ANG-10 ANG-4",Control,List/Row,12 / Detail transaksi   ·   CAT-5,1.05   Riwayat dan pencarian
 2.09   Anggaran tanpa tagihan,"11E / Makan & Minum, tidak bisa ditutup   ·   ANG-10 ANG-4",Control,List/Row,12 / Detail transaksi   ·   CAT-5,1.05   Riwayat dan pencarian
-2.09   Anggaran tanpa tagihan,"11E / Makan & Minum, tidak bisa ditutup   ·   ANG-10 ANG-4",Control,Action/Button,02 / Ubah batas   ·   ANG-1 ANG-9,2.01   Atur dan salin batas
+2.09   Anggaran tanpa tagihan,"11E / Makan & Minum, tidak bisa ditutup   ·   ANG-10 ANG-4",Control,Action/Button,13 / Ubah batas   ·   ANG-12 ANG-1,2.11   Hapus batas
 2.09   Anggaran tanpa tagihan,11F / Total melebihi batas   ·   ANG-1 ANG-4 AKSES-1,Left,11F / Total melebihi batas   ·   ANG-1 ANG-4 AKSES-1,"11E / Makan & Minum, tidak bisa ditutup   ·   ANG-10 ANG-4",2.09   Anggaran tanpa tagihan
 2.09   Anggaran tanpa tagihan,11F / Total melebihi batas   ·   ANG-1 ANG-4 AKSES-1,Right,11F / Total melebihi batas   ·   ANG-1 ANG-4 AKSES-1,11G / Batas Rp 0 lalu ada belanja   ·   ANG-10 ANG-4,2.09   Anggaran tanpa tagihan
 2.09   Anggaran tanpa tagihan,11F / Total melebihi batas   ·   ANG-1 ANG-4 AKSES-1,Status,Hening/Status/Budget,"11E / Makan & Minum, tidak bisa ditutup   ·   ANG-10 ANG-4",2.09   Anggaran tanpa tagihan
@@ -5293,9 +5305,14 @@
 2.09   Anggaran tanpa tagihan,11H / Periode yang sudah lewat   ·   ANG-7 ANG-12,Title,Judul,11I / Kategori di periode yang sudah lewat   ·   ANG-7 ANG-12,2.09   Anggaran tanpa tagihan
 2.09   Anggaran tanpa tagihan,11H / Periode yang sudah lewat   ·   ANG-7 ANG-12,Control,Anggaran/Kartu kategori,11I / Kategori di periode yang sudah lewat   ·   ANG-7 ANG-12,2.09   Anggaran tanpa tagihan
 2.09   Anggaran tanpa tagihan,11I / Kategori di periode yang sudah lewat   ·   ANG-7 ANG-12,Left,11I / Kategori di periode yang sudah lewat   ·   ANG-7 ANG-12,11H / Periode yang sudah lewat   ·   ANG-7 ANG-12,2.09   Anggaran tanpa tagihan
+2.09   Anggaran tanpa tagihan,11I / Kategori di periode yang sudah lewat   ·   ANG-7 ANG-12,Right,11I / Kategori di periode yang sudah lewat   ·   ANG-7 ANG-12,"11J / Anggaran, sesudah dua kali pindah batas   ·   ANG-10 ANG-4",2.09   Anggaran tanpa tagihan
 2.09   Anggaran tanpa tagihan,11I / Kategori di periode yang sudah lewat   ·   ANG-7 ANG-12,Status,Hening/Status/Entry,11H / Periode yang sudah lewat   ·   ANG-7 ANG-12,2.09   Anggaran tanpa tagihan
 2.09   Anggaran tanpa tagihan,11I / Kategori di periode yang sudah lewat   ·   ANG-7 ANG-12,Back,Back,11H / Periode yang sudah lewat   ·   ANG-7 ANG-12,2.09   Anggaran tanpa tagihan
+2.09   Anggaran tanpa tagihan,11I / Kategori di periode yang sudah lewat   ·   ANG-7 ANG-12,Title,Pengaturan,"11J / Anggaran, sesudah dua kali pindah batas   ·   ANG-10 ANG-4",2.09   Anggaran tanpa tagihan
 2.09   Anggaran tanpa tagihan,11I / Kategori di periode yang sudah lewat   ·   ANG-7 ANG-12,Control,List/Row,12 / Detail transaksi   ·   CAT-5,1.05   Riwayat dan pencarian
+2.09   Anggaran tanpa tagihan,"11J / Anggaran, sesudah dua kali pindah batas   ·   ANG-10 ANG-4",Left,"11J / Anggaran, sesudah dua kali pindah batas   ·   ANG-10 ANG-4",11I / Kategori di periode yang sudah lewat   ·   ANG-7 ANG-12,2.09   Anggaran tanpa tagihan
+2.09   Anggaran tanpa tagihan,"11J / Anggaran, sesudah dua kali pindah batas   ·   ANG-10 ANG-4",Status,Hening/Status/Budget,11I / Kategori di periode yang sudah lewat   ·   ANG-7 ANG-12,2.09   Anggaran tanpa tagihan
+2.09   Anggaran tanpa tagihan,"11J / Anggaran, sesudah dua kali pindah batas   ·   ANG-10 ANG-4",Control,Anggaran/Kartu kategori,03 / Makan & Minum   ·   ANG-1 ANG-4,2.01   Atur dan salin batas
 2.10   Peringatan di aplikasi,12 / Hiburan 80%   ·   ANG-2 ANG-4,Right,12 / Hiburan 80%   ·   ANG-2 ANG-4,12A / Hiburan 100%   ·   ANG-2 ANG-4,2.10   Peringatan di aplikasi
 2.10   Peringatan di aplikasi,12 / Hiburan 80%   ·   ANG-2 ANG-4,Left,12 / Hiburan 80%   ·   ANG-2 ANG-4,24 / Catatan tersimpan   ·   CAT-8,1.01   Catat transaksi
 2.10   Peringatan di aplikasi,12 / Hiburan 80%   ·   ANG-2 ANG-4,Status,Hening/Status/Entry,24 / Catatan tersimpan   ·   CAT-8,1.01   Catat transaksi
@@ -5422,8 +5439,14 @@
 "2.12   Anggaran, teks 200%","14E / Peringatan, teks 200%   ·   ANG-2 AKSES-3",Control,Tutup,12C / Detail yang dibagi   ·   R-4.1,1.17   Detail tiap jenis
 "2.12   Anggaran, teks 200%","14E / Peringatan, teks 200%   ·   ANG-2 AKSES-3",Control,Teks 200%/Tombol,"46 / Beranda, dua kategori perlu ditindak   ·   UMUM-1 UMUM-3 ANG-11",0.28   Beranda dan Pengaturan tahap 3
 "2.12   Anggaran, teks 200%","14F / Pengembalian dana, teks 200%   ·   ANG-8 AKSES-3",Left,"14F / Pengembalian dana, teks 200%   ·   ANG-8 AKSES-3","14E / Peringatan, teks 200%   ·   ANG-2 AKSES-3","2.12   Anggaran, teks 200%"
+"2.12   Anggaran, teks 200%","14F / Pengembalian dana, teks 200%   ·   ANG-8 AKSES-3",Right,"14F / Pengembalian dana, teks 200%   ·   ANG-8 AKSES-3","14G / Anggaran, dua kali pindah batas, teks 200%   ·   ANG-10 AKSES-3","2.12   Anggaran, teks 200%"
 "2.12   Anggaran, teks 200%","14F / Pengembalian dana, teks 200%   ·   ANG-8 AKSES-3",Status,Hening/Status/Entry,"14E / Peringatan, teks 200%   ·   ANG-2 AKSES-3","2.12   Anggaran, teks 200%"
 "2.12   Anggaran, teks 200%","14F / Pengembalian dana, teks 200%   ·   ANG-8 AKSES-3",Back,Back,30 / Detail belanja   ·   ANG-8 CAT-5,1.30   Catat pengembalian dana
+"2.12   Anggaran, teks 200%","14F / Pengembalian dana, teks 200%   ·   ANG-8 AKSES-3",Title,Title,"14G / Anggaran, dua kali pindah batas, teks 200%   ·   ANG-10 AKSES-3","2.12   Anggaran, teks 200%"
+"2.12   Anggaran, teks 200%","14G / Anggaran, dua kali pindah batas, teks 200%   ·   ANG-10 AKSES-3",Left,"14G / Anggaran, dua kali pindah batas, teks 200%   ·   ANG-10 AKSES-3","14F / Pengembalian dana, teks 200%   ·   ANG-8 AKSES-3","2.12   Anggaran, teks 200%"
+"2.12   Anggaran, teks 200%","14G / Anggaran, dua kali pindah batas, teks 200%   ·   ANG-10 AKSES-3",Status,Hening/Status/Entry,"14F / Pengembalian dana, teks 200%   ·   ANG-8 AKSES-3","2.12   Anggaran, teks 200%"
+"2.12   Anggaran, teks 200%","14G / Anggaran, dua kali pindah batas, teks 200%   ·   ANG-10 AKSES-3",Back,Back,"14 / Anggaran, teks 200%   ·   ANG-1 AKSES-3","2.12   Anggaran, teks 200%"
+"2.12   Anggaran, teks 200%","14G / Anggaran, dua kali pindah batas, teks 200%   ·   ANG-10 AKSES-3",Control,Teks 200%/Tombol,"14B / Tambah batas, teks 200%   ·   ANG-1 AKSES-3","2.12   Anggaran, teks 200%"
 3.01   Kelola tagihan,01 / Tagihan   ·   TAG-4 TAG-9,Right,01 / Tagihan   ·   TAG-4 TAG-9,02 / Tambah tagihan   ·   TAG-1 TAG-7 TAG-10,3.01   Kelola tagihan
 3.01   Kelola tagihan,01 / Tagihan   ·   TAG-4 TAG-9,Left,01 / Tagihan   ·   TAG-4 TAG-9,07 / Anggaran   ·   UMUM-3,2.03   Kondisi kosong
 3.01   Kelola tagihan,01 / Tagihan   ·   TAG-4 TAG-9,Status,Hening/Status/Bills,07 / Anggaran   ·   UMUM-3,2.03   Kondisi kosong
