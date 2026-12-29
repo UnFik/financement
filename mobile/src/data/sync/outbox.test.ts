@@ -88,7 +88,14 @@ const writes: Record<string, [prepare: Write, write: Write, items: readonly stri
     ['favorite coffee'],
   ],
   'the deletion of a favorite': [
-    () => addFavorite(data, { id: 'coffee', type: 'expense', name: 'Kopi' }),
+    async () => {
+      await addFavorite(data, { id: 'coffee', type: 'expense', name: 'Kopi' });
+      await data.database.run(
+        `INSERT INTO sync_versions
+           (change_id, type, item_id, phone_id, number, parents, kind, is_only_use)
+         VALUES ('change', 'favorite', 'coffee', 'other', 1, '[]', 'kept', 0)`,
+      );
+    },
     () => deleteFavorite(data, 'coffee'),
     ['favorite coffee'],
   ],
@@ -141,4 +148,12 @@ it('SINK-2: an item with two changes counts one time', async () => {
             (3, 'phone', 'phone', 'phone', '[]', 'ready', '{}')`,
   );
   expect(await countUnsent(data.database)).toBe(2);
+});
+
+it('SINK-1: the deletion of a favorite that no other phone has sends nothing', async () => {
+  await joinCopy();
+  await addFavorite(data, { id: 'coffee', type: 'expense', name: 'Kopi' });
+  expect(await queued()).toEqual(['favorite coffee']);
+  await deleteFavorite(data, 'coffee');
+  expect(await queued()).toEqual([]);
 });
