@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, useWindowDimensions } from 'react-native';
 import { categoryChoice } from '@/components/CategoryPanel';
 import { ChoiceSheet } from '@/components/ChoiceSheet';
 import { walletIcons } from '@/components/WalletPicker';
@@ -10,7 +10,7 @@ import { useCategories } from '@/hooks/queries/useCategories';
 import { useWallets } from '@/hooks/queries/useWallets';
 import { formatDate, t } from '@/i18n';
 import { dateNames } from '@/i18n/id';
-import { gap } from '@/theme';
+import { gap, margin } from '@/theme';
 import { balanceText } from '@/components/balanceText';
 import { FilterChip } from './FilterChip';
 import { MonthSheet } from './MonthSheet';
@@ -24,6 +24,7 @@ interface RecordFiltersProps {
 
 type FilterName = 'month' | 'wallet' | 'category';
 
+const FULL_ROW = 360;
 const ALL = 'all';
 const idOf = (value: string) => (value === ALL ? null : value);
 
@@ -35,6 +36,7 @@ function monthLabel(month: MonthFilter, today: LocalDate) {
 }
 
 export function RecordFilters({ filters, today, onChange }: RecordFiltersProps) {
+  const { width, fontScale } = useWindowDimensions();
   const [open, setOpen] = useState<FilterName | null>(null);
   const wallets = useWallets();
   const categories = useCategories();
@@ -45,6 +47,7 @@ export function RecordFilters({ filters, today, onChange }: RecordFiltersProps) 
   const { expense = [], income = [], archived = [] } = categories.data ?? {};
   const wallet = wallets.data?.find(({ id }) => id === walletId);
   const selected = [...expense, ...income, ...archived].find(({ id }) => id === categoryId);
+  const hasActive = month !== 'current' || wallet !== undefined || selected !== undefined;
   const close = () => setOpen(null);
   const change = (values: Partial<Filters>) => {
     onChange({ ...filters, ...values });
@@ -57,25 +60,33 @@ export function RecordFilters({ filters, today, onChange }: RecordFiltersProps) 
       label={isActive || name === 'month' ? value : title}
       accessibilityLabel={`${title}, ${value}`}
       isActive={isActive}
+      isCompact={hasActive}
       onPress={() => setOpen(name)}
     />
   );
 
   return (
-    <View style={styles.row}>
-      {chip('month', t('recordHistory.month'), monthLabel(month, today), month !== 'current')}
-      {chip(
-        'wallet',
-        t('recordHistory.wallet'),
-        wallet?.name ?? t('recordHistory.walletAll'),
-        wallet !== undefined,
-      )}
-      {chip(
-        'category',
-        t('recordHistory.category'),
-        selected ? nameOfCategory(selected) : t('recordHistory.categoryAll'),
-        selected !== undefined,
-      )}
+    <>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={[styles.row, width >= FULL_ROW * fontScale && styles.fits]}
+      >
+        {chip('month', t('recordHistory.month'), monthLabel(month, today), month !== 'current')}
+        {chip(
+          'wallet',
+          t('recordHistory.wallet'),
+          wallet?.name ?? t('recordHistory.walletAll'),
+          wallet !== undefined,
+        )}
+        {chip(
+          'category',
+          t('recordHistory.category'),
+          selected ? nameOfCategory(selected) : t('recordHistory.categoryAll'),
+          selected !== undefined,
+        )}
+      </ScrollView>
       {open === 'month' && (
         <MonthSheet
           today={today}
@@ -127,10 +138,11 @@ export function RecordFilters({ filters, today, onChange }: RecordFiltersProps) 
         onSelect={(value) => change({ categoryId: idOf(value) })}
         onClose={close}
       />
-    </View>
+    </>
   );
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', flexWrap: 'wrap', gap: gap.inline },
+  row: { flexDirection: 'row', flexGrow: 1, gap: gap.inline, paddingHorizontal: margin.card },
+  fits: { width: '100%' },
 });

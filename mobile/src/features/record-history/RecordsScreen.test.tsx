@@ -1,5 +1,6 @@
-import { fireEvent } from '@testing-library/react-native';
+import { fireEvent, within } from '@testing-library/react-native';
 import { renderRouter, screen, testRouter } from 'expo-router/testing-library';
+import { StyleSheet, type ViewStyle } from 'react-native';
 import { PageStack } from '@/components/PageStack';
 import { archiveCategory } from '@/data/categories/categoryRepository';
 import { saveAdjustment } from '@/data/records/adjustment';
@@ -11,6 +12,8 @@ import { parseLocalDate } from '@/domain/localDate';
 import { rupiah } from '@/domain/money';
 import { createTestData, type TestData } from '@/test/createTestData';
 import { createWrapper } from '@/test/renderWithData';
+import { resetWindow, setWindow } from '@/test/setWindow';
+import { topPage } from '@/test/topPage';
 import { RecordsScreen } from './RecordsScreen';
 
 let context: TestData;
@@ -378,5 +381,49 @@ describe('the filters of "Transaksi"', () => {
       'Dompet digital, Rp 2.150.000',
       'Kartu, Terutang Rp 500.000',
     ]);
+  });
+});
+
+describe('the row of filters', () => {
+  afterEach(resetWindow);
+
+  const filterScroll = () => {
+    const isRow = ({ type, props }: ReturnType<typeof topPage>) =>
+      type === 'RCTScrollView' && props.horizontal === true;
+    const [row] = topPage().queryAll(isRow);
+    return row!;
+  };
+  const filterRow = () => within(filterScroll());
+  const styleOfRow = () =>
+    StyleSheet.flatten(filterScroll().props.contentContainerStyle) as ViewStyle;
+
+  it('PRD 2.1: fits in one row with the margin of the page at 360 dp', async () => {
+    await setWindow({ width: 360, height: 640, fontScale: 1 });
+    await show();
+    await press(/^Dompet, /);
+    await fireEvent.press(screen.getByRole('radio', { name: /^Rekening Utama/ }));
+    await screen.findByRole('button', { name: 'Dompet, Rekening Utama' });
+    expect(styleOfRow()).toMatchObject({
+      flexDirection: 'row',
+      width: '100%',
+      paddingHorizontal: 18,
+    });
+    for (const name of ['Desember', 'Rekening Utama', 'Kategori']) {
+      expect(filterRow().getByText(name)).toHaveProp('numberOfLines', 1);
+    }
+    expect(filterRow().getByRole('button', { name: /^Bulan, / })).toHaveStyle({
+      flexShrink: 0,
+      paddingHorizontal: 6,
+    });
+    expect(filterRow().getByRole('button', { name: /^Dompet, / })).toHaveStyle({ flexShrink: 1 });
+  });
+
+  it('AKSES-3: scrolls sideways with 200% text', async () => {
+    await setWindow({ width: 360, height: 640, fontScale: 2 });
+    await show();
+    await screen.findByRole('button', { name: /^Bulan, / });
+    expect(filterRow().getAllByRole('button')).toHaveLength(3);
+    expect(styleOfRow().width).toBeUndefined();
+    expect(filterRow().getByRole('button', { name: /^Bulan, / })).toHaveStyle({ maxWidth: 324 });
   });
 });
