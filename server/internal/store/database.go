@@ -79,6 +79,18 @@ func (d *Database) Write(ctx context.Context, work func(*sql.Tx) error) error {
 	return nil
 }
 
+func (d *Database) Read(ctx context.Context, work func(*sql.Tx) error) error {
+	tx, err := d.Reader.BeginTx(ctx, nil)
+	if err != nil {
+		return fmt.Errorf("start the read transaction: %w", err)
+	}
+	workErr, endErr := work(tx), tx.Rollback()
+	if errors.Is(endErr, sql.ErrTxDone) {
+		endErr = nil
+	}
+	return errors.Join(workErr, endErr)
+}
+
 func (d *Database) migrate(ctx context.Context, migrations fs.FS) error {
 	if err := d.Writer.PingContext(ctx); err != nil {
 		if errors.Is(err, sqlite3.NOTADB) {

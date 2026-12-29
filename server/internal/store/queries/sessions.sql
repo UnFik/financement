@@ -5,7 +5,9 @@ FROM accounts
 WHERE accounts.id = sqlc.arg(account_id) AND accounts.password_hash = sqlc.arg(password_hash);
 
 -- name: GetSession :one
-SELECT account_id, last_used_at FROM sessions WHERE token_hash = ?;
+SELECT sessions.account_id, sessions.last_used_at, phones.phone_id FROM sessions
+LEFT JOIN phones ON phones.account_id = sessions.account_id AND phones.phone_id = sessions.phone_id AND phones.removed_at IS NULL
+WHERE sessions.token_hash = ?;
 
 -- name: UseSession :exec
 UPDATE sessions SET last_used_at = sqlc.arg(now)
@@ -25,3 +27,9 @@ DELETE FROM sessions WHERE token_hash = ?;
 
 -- name: EndUnusedSessions :exec
 DELETE FROM sessions WHERE last_used_at <= ?;
+
+-- name: ConnectSession :exec
+UPDATE sessions SET phone_id = ? WHERE token_hash = ? AND account_id = ?;
+
+-- name: ListPhoneSessions :many
+SELECT token_hash FROM sessions WHERE account_id = ? AND phone_id = ?;

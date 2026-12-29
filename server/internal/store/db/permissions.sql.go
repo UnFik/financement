@@ -10,16 +10,17 @@ import (
 )
 
 const addPermission = `-- name: AddPermission :execrows
-INSERT INTO permissions (token_hash, account_id, session_hash, purpose, expires_at)
-SELECT ?1, sessions.account_id, sessions.token_hash, ?2, ?3
+INSERT INTO permissions (token_hash, account_id, session_hash, purpose, phone_id, expires_at)
+SELECT ?1, sessions.account_id, sessions.token_hash, ?2, ?3, ?4
 FROM sessions JOIN accounts ON accounts.id = sessions.account_id
-WHERE sessions.token_hash = ?4 AND sessions.account_id = ?5
-  AND accounts.password_hash = ?6
+WHERE sessions.token_hash = ?5 AND sessions.account_id = ?6
+  AND accounts.password_hash = ?7
 `
 
 type AddPermissionParams struct {
 	TokenHash    []byte
 	Purpose      string
+	PhoneID      []byte
 	ExpiresAt    int64
 	SessionHash  []byte
 	AccountID    []byte
@@ -30,6 +31,7 @@ func (q *Queries) AddPermission(ctx context.Context, arg AddPermissionParams) (i
 	result, err := q.db.ExecContext(ctx, addPermission,
 		arg.TokenHash,
 		arg.Purpose,
+		arg.PhoneID,
 		arg.ExpiresAt,
 		arg.SessionHash,
 		arg.AccountID,
@@ -50,10 +52,11 @@ func (q *Queries) DeleteOldPermissions(ctx context.Context, expiresAt int64) err
 	return err
 }
 
-const usePermission = `-- name: UsePermission :execrows
+const usePermission = `-- name: UsePermission :one
 UPDATE permissions SET used_at = ?1
 WHERE token_hash = ?2 AND account_id = ?3 AND session_hash = ?4
   AND purpose = ?5 AND expires_at > ?6 AND used_at IS NULL
+RETURNING phone_id
 `
 
 type UsePermissionParams struct {
@@ -65,8 +68,8 @@ type UsePermissionParams struct {
 	Now         int64
 }
 
-func (q *Queries) UsePermission(ctx context.Context, arg UsePermissionParams) (int64, error) {
-	result, err := q.db.ExecContext(ctx, usePermission,
+func (q *Queries) UsePermission(ctx context.Context, arg UsePermissionParams) ([]byte, error) {
+	row := q.db.QueryRowContext(ctx, usePermission,
 		arg.UsedAt,
 		arg.TokenHash,
 		arg.AccountID,
@@ -74,8 +77,7 @@ func (q *Queries) UsePermission(ctx context.Context, arg UsePermissionParams) (i
 		arg.Purpose,
 		arg.Now,
 	)
-	if err != nil {
-		return 0, err
-	}
-	return result.RowsAffected()
+	var phone_id []byte
+	err := row.Scan(&phone_id)
+	return phone_id, err
 }

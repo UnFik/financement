@@ -36,6 +36,21 @@ func (q *Queries) AddSession(ctx context.Context, arg AddSessionParams) (int64, 
 	return result.RowsAffected()
 }
 
+const connectSession = `-- name: ConnectSession :exec
+UPDATE sessions SET phone_id = ? WHERE token_hash = ? AND account_id = ?
+`
+
+type ConnectSessionParams struct {
+	PhoneID   []byte
+	TokenHash []byte
+	AccountID []byte
+}
+
+func (q *Queries) ConnectSession(ctx context.Context, arg ConnectSessionParams) error {
+	_, err := q.db.ExecContext(ctx, connectSession, arg.PhoneID, arg.TokenHash, arg.AccountID)
+	return err
+}
+
 const endRemovedSession = `-- name: EndRemovedSession :exec
 DELETE FROM sessions WHERE token_hash = ?
 `
@@ -78,19 +93,54 @@ func (q *Queries) EndUnusedSessions(ctx context.Context, lastUsedAt int64) error
 }
 
 const getSession = `-- name: GetSession :one
-SELECT account_id, last_used_at FROM sessions WHERE token_hash = ?
+SELECT sessions.account_id, sessions.last_used_at, phones.phone_id FROM sessions
+LEFT JOIN phones ON phones.account_id = sessions.account_id AND phones.phone_id = sessions.phone_id AND phones.removed_at IS NULL
+WHERE sessions.token_hash = ?
 `
 
 type GetSessionRow struct {
 	AccountID  []byte
 	LastUsedAt int64
+	PhoneID    []byte
 }
 
 func (q *Queries) GetSession(ctx context.Context, tokenHash []byte) (GetSessionRow, error) {
 	row := q.db.QueryRowContext(ctx, getSession, tokenHash)
 	var i GetSessionRow
-	err := row.Scan(&i.AccountID, &i.LastUsedAt)
+	err := row.Scan(&i.AccountID, &i.LastUsedAt, &i.PhoneID)
 	return i, err
+}
+
+const listPhoneSessions = `-- name: ListPhoneSessions :many
+SELECT token_hash FROM sessions WHERE account_id = ? AND phone_id = ?
+`
+
+type ListPhoneSessionsParams struct {
+	AccountID []byte
+	PhoneID   []byte
+}
+
+func (q *Queries) ListPhoneSessions(ctx context.Context, arg ListPhoneSessionsParams) ([][]byte, error) {
+	rows, err := q.db.QueryContext(ctx, listPhoneSessions, arg.AccountID, arg.PhoneID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items [][]byte
+	for rows.Next() {
+		var token_hash []byte
+		if err := rows.Scan(&token_hash); err != nil {
+			return nil, err
+		}
+		items = append(items, token_hash)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const listSessions = `-- name: ListSessions :many

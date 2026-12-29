@@ -89,10 +89,16 @@ func signedInAnswer(signedIn account.SignedIn) answer {
 }
 
 func accountBodyOf(value account.Account) accountBody {
-	return accountBody{
+	body := accountBody{
 		AccountID:   base64.RawURLEncoding.EncodeToString(value.ID),
 		Email:       value.Email,
 		EmailProved: value.EmailProved,
+		ListNumber:  value.ListNumber,
 		Generation:  base64.RawURLEncoding.EncodeToString(value.Generation),
 	}
+	if value.CopyID != nil {
+		id := base64.RawURLEncoding.EncodeToString(value.CopyID)
+		body.CopyID = &id
+	}
+	return body
 }

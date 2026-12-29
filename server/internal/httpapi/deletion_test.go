@@ -16,7 +16,7 @@ import (
 
 func (a *testAPI) checkPassword(t *testing.T, user signedInBody, purpose account.Purpose, password string) reply {
 	t.Helper()
-	return a.as(t, user, "POST", "/v1/password-checks", passwordCheckBody{password, purpose})
+	return a.as(t, user, "POST", "/v1/password-checks", passwordCheckBody{Password: password, Purpose: purpose})
 }
 
 func (a *testAPI) permission(t *testing.T, user signedInBody, purpose account.Purpose, password string) string {

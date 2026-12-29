@@ -12,6 +12,7 @@ import (
 const (
 	removalKept   = 180 * 24 * time.Hour
 	upkeepPeriods = time.Hour
+	joinKept      = 24 * time.Hour
 )
 
 func (s *Service) FinishRemovals(ctx context.Context) error {
@@ -85,6 +86,9 @@ func (s *Service) DeleteOld(ctx context.Context) error {
 		}
 		if err := q.DeleteOldPermissions(ctx, now.UnixMilli()); err != nil {
 			return fmt.Errorf("delete the old permissions: %w", err)
+		}
+		if err := q.DeleteOldJoins(ctx, now.Add(-joinKept).UnixMilli()); err != nil {
+			return fmt.Errorf("delete the old joins: %w", err)
 		}
 		return nil
 	})

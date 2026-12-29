@@ -22,6 +22,7 @@ type route struct {
 	pattern  string
 	data     dataType
 	session  bool
+	size     int64
 	repeatOf string
 	handle   func(*call) (answer, error)
 }
@@ -107,7 +108,7 @@ func (h handler) answer(item route, response http.ResponseWriter, request *http.
 		}
 		session = found
 	}
-	body, err := h.readBody(response, request)
+	body, err := h.readBody(response, request, max(item.size, h.limits.bodySize))
 	if err != nil {
 		return answer{}, err
 	}
@@ -133,8 +134,8 @@ func (h handler) findSession(request *http.Request) (account.Session, error) {
 	return h.service.FindSession(ctx, token, accountID)
 }
 
-func (h handler) readBody(response http.ResponseWriter, request *http.Request) ([]byte, error) {
-	body, err := io.ReadAll(http.MaxBytesReader(response, request.Body, h.limits.bodySize))
+func (h handler) readBody(response http.ResponseWriter, request *http.Request, size int64) ([]byte, error) {
+	body, err := io.ReadAll(http.MaxBytesReader(response, request.Body, size))
 	var tooLarge *http.MaxBytesError
 	switch {
 	case errors.As(err, &tooLarge):

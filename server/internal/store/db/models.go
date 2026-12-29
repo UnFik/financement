@@ -14,9 +14,40 @@ type Account struct {
 	CreatedAt     int64
 }
 
+type Copy struct {
+	AccountID  []byte
+	CopyID     []byte
+	LastPlace  int64
+	ListNumber int64
+	CreatedAt  int64
+}
+
+type Join struct {
+	AccountID  []byte
+	ID         []byte
+	PhoneID    []byte
+	SignKey    []byte
+	BoxKey     []byte
+	ExpiresAt  int64
+	UsedAt     *int64
+	ListNumber *int64
+	Approval   []byte
+}
+
 type PasswordLimit struct {
 	LimitKey      []byte
 	Failures      int64
 	LastFailureAt int64
 	BlockedUntil  *int64
+}
+
+type Phone struct {
+	AccountID  []byte
+	PhoneID    []byte
+	SignKey    []byte
+	BoxKey     []byte
+	LastNumber int64
+	LastHash   []byte
+	HeldUntil  int64
+	RemovedAt  *int64
 }

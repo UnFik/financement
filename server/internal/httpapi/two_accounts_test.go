@@ -31,6 +31,9 @@ var casesOfData = map[dataType]accountCases{
 	dataSession:    {read: readSession, change: changeSession, delete: deleteSession},
 	dataPermission: {read: readPermission, change: changePermission, delete: deletePermission},
 	dataLink:       {read: readLink, change: changeLink, delete: deleteLink},
+	dataCopy:       {read: readCopy, change: changeCopy, delete: deleteCopy},
+	dataPhone:      {read: readPhone, change: changePhone, delete: deletePhone},
+	dataJoin:       {read: readJoin, change: changeJoin, delete: deleteJoin},
 }
 
 var routesWithoutSession = []string{
@@ -58,7 +61,7 @@ func missingCases(routes []route, cases map[dataType]accountCases) []string {
 }
 
 func TestEachDataTypeHasItsCases(t *testing.T) {
-	routes := allRoutes(nil)
+	routes := allRoutes(nil, nil)
 	if missing := missingCases(routes, casesOfData); len(missing) != 0 {
 		t.Fatalf("these cases are missing: %v", missing)
 	}
@@ -90,7 +93,7 @@ func TestEachRouteNeedsASession(t *testing.T) {
 	api := startAPI(t)
 	made := api.create(t, sari, sariPassword)
 	var open []string
-	for _, item := range allRoutes(api.service) {
+	for _, item := range allRoutes(api.service, api.copies) {
 		if item.data == dataNone {
 			continue
 		}

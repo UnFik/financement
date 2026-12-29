@@ -21,7 +21,7 @@ func (s *Service) Delete(ctx context.Context, session Session, permission string
 		if err != nil {
 			return fmt.Errorf("read the account: %w", err)
 		}
-		if err := s.usePermission(ctx, q, session, DeleteAccount, permission); err != nil {
+		if _, err := s.UsePermission(ctx, q, session, DeleteAccount, permission); err != nil {
 			return err
 		}
 		err = s.removals.Add(ctx, removals.Entry{Kind: removals.Account, Hash: idHash(row.ID), Reason: EndedAccountDeleted, At: now})

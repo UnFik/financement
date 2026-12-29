@@ -34,6 +34,10 @@ func (s *Store) Write(ctx context.Context, work func(*db.Queries) error) error {
 	return s.database.Write(ctx, func(tx *sql.Tx) error { return work(db.New(tx)) })
 }
 
+func (s *Store) Read(ctx context.Context, work func(*db.Queries) error) error {
+	return s.database.Read(ctx, func(tx *sql.Tx) error { return work(db.New(tx)) })
+}
+
 func (s *Store) Close() error {
 	return s.database.Close()
 }

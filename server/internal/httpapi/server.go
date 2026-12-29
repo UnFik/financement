@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"financement/server/internal/account"
+	"financement/server/internal/copies"
 )
 
 const stopMargin = 5 * time.Second
@@ -21,12 +22,15 @@ type Server struct {
 	limits limits
 }
 
-func New(service *account.Service, logger *slog.Logger) *Server {
-	return newServer(service, allRoutes(service), defaultLimits, logger)
+func New(service *account.Service, copies *copies.Service, logger *slog.Logger) *Server {
+	return newServer(service, allRoutes(service, copies), defaultLimits, logger)
 }
 
-func allRoutes(service *account.Service) []route {
-	return slices.Concat(accountRoutes{service: service}.table(), linkRoutes{service: service}.table(), permissionRoutes{service: service}.table(), pageRoutes())
+func allRoutes(service *account.Service, copies *copies.Service) []route {
+	return slices.Concat(
+		accountRoutes{service: service}.table(), linkRoutes{service: service}.table(), permissionRoutes{service: service}.table(),
+		copyRoutes{service: copies}.table(), pageRoutes(),
+	)
 }
 
 func newServer(service *account.Service, routes []route, limits limits, logger *slog.Logger) *Server {

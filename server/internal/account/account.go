@@ -74,6 +74,8 @@ type Account struct {
 	Email       string
 	EmailProved bool
 	Generation  []byte
+	CopyID      []byte
+	ListNumber  int64
 }
 
 type SignedIn struct {
@@ -203,7 +205,13 @@ func (s *Service) accountOf(ctx context.Context, row db.Account) (Account, error
 	if err != nil {
 		return Account{}, fmt.Errorf("read the generation: %w", err)
 	}
-	return Account{ID: row.ID, Email: row.Email, EmailProved: row.EmailProvedAt != nil, Generation: generation}, nil
+	copy, err := s.store.GetCopy(ctx, row.ID)
+	if err != nil && !errors.Is(err, sql.ErrNoRows) {
+		return Account{}, fmt.Errorf("read the copy: %w", err)
+	}
+	return Account{
+		ID: row.ID, Email: row.Email, EmailProved: row.EmailProvedAt != nil, Generation: generation, CopyID: copy.CopyID, ListNumber: copy.ListNumber,
+	}, nil
 }
 
 func newToken() string {

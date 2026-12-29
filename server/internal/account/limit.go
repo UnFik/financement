@@ -18,8 +18,17 @@ const (
 )
 
 func (s *Service) emailLimit(emailKey string) []byte {
+	return s.limitOf("email", []byte(emailKey))
+}
+
+func (s *Service) sessionLimit(sessionHash []byte) []byte {
+	return s.limitOf("session", sessionHash)
+}
+
+func (s *Service) limitOf(kind string, value []byte) []byte {
 	code := hmac.New(sha256.New, s.limitKey)
-	code.Write([]byte("email\x00" + emailKey))
+	code.Write([]byte(kind + "\x00"))
+	code.Write(value)
 	return code.Sum(nil)
 }
 

@@ -1,11 +1,14 @@
 package account
 
 import (
+	"bytes"
 	"context"
 	"crypto/sha256"
 	"database/sql"
+	"encoding/base64"
 	"errors"
 	"fmt"
+	"slices"
 	"time"
 
 	"financement/server/internal/removals"
@@ -21,6 +24,7 @@ const (
 	EndedPasswordChanged     = "password_changed"
 	EndedSignedOutEverywhere = "signed_out_everywhere"
 	EndedAccountDeleted      = "account_deleted"
+	EndedPhoneRemoved        = "phone_removed"
 	endedSignedOutHere       = "session_ended"
 )
 
@@ -33,8 +37,22 @@ func (e SessionEndedError) Error() string {
 }
 
 type Session struct {
-	hash      []byte
-	accountID []byte
+	hash       []byte
+	accountID  []byte
+	phoneID    []byte
+	signedHash [sha256.Size]byte
+}
+
+func (s Session) AccountID() []byte {
+	return s.accountID
+}
+
+func (s Session) PhoneID() []byte {
+	return s.phoneID
+}
+
+func (s Session) SignedHash() [sha256.Size]byte {
+	return s.signedHash
 }
 
 func (s *Service) FindSession(ctx context.Context, token string, accountID []byte) (Session, error) {
@@ -60,7 +78,69 @@ func (s *Service) FindSession(ctx context.Context, token string, accountID []byt
 			return Session{}, fmt.Errorf("write the use of the session: %w", err)
 		}
 	}
-	return Session{hash: hash, accountID: row.AccountID}, nil
+	plain, err := base64.RawURLEncoding.DecodeString(token)
+	if err != nil {
+		return Session{}, fmt.Errorf("decode the token: %w", err)
+	}
+	return Session{hash: hash, accountID: row.AccountID, phoneID: row.PhoneID, signedHash: sha256.Sum256(plain)}, nil
+}
+
+func (s *Service) ConfirmSession(ctx context.Context, q *db.Queries, session Session) (Session, error) {
+	row, err := q.GetSession(ctx, session.hash)
+	if errors.Is(err, sql.ErrNoRows) {
+		return Session{}, s.whyEnded(ctx, session.hash, session.accountID)
+	}
+	if err != nil {
+		return Session{}, fmt.Errorf("find the session: %w", err)
+	}
+	session.phoneID = row.PhoneID
+	return session, nil
+}
+
+func (s *Service) ConnectSession(ctx context.Context, q *db.Queries, session Session, phoneID []byte) error {
+	if err := s.endPhoneSessions(ctx, q, session.accountID, phoneID, endedSignedOutHere, session.hash); err != nil {
+		return err
+	}
+	if err := q.ConnectSession(ctx, db.ConnectSessionParams{PhoneID: phoneID, TokenHash: session.hash, AccountID: session.accountID}); err != nil {
+		return fmt.Errorf("connect the session: %w", err)
+	}
+	return nil
+}
+
+func (s *Service) RemovePhone(ctx context.Context, q *db.Queries, accountID, phoneID []byte) error {
+	return s.endPhoneSessions(ctx, q, accountID, phoneID, EndedPhoneRemoved, nil)
+}
+
+func (s *Service) LeavePhone(ctx context.Context, q *db.Queries, accountID, phoneID []byte) error {
+	return s.endPhoneSessions(ctx, q, accountID, phoneID, endedSignedOutHere, nil)
+}
+
+func (s *Service) endPhoneSessions(ctx context.Context, q *db.Queries, accountID, phoneID []byte, reason string, kept []byte) error {
+	hashes, err := q.ListPhoneSessions(ctx, db.ListPhoneSessionsParams{AccountID: accountID, PhoneID: phoneID})
+	if err != nil {
+		return fmt.Errorf("read the sessions of the phone: %w", err)
+	}
+	hashes = slices.DeleteFunc(hashes, func(hash []byte) bool { return bytes.Equal(hash, kept) })
+	if len(hashes) == 0 {
+		return nil
+	}
+	if err := s.removals.Add(ctx, s.endedSessions(hashes, reason)...); err != nil {
+		return err
+	}
+	for _, hash := range hashes {
+		if err := q.EndSession(ctx, db.EndSessionParams{TokenHash: hash, AccountID: accountID}); err != nil {
+			return fmt.Errorf("end the session of the phone: %w", err)
+		}
+	}
+	return nil
+}
+
+func (s *Service) endedSessions(hashes [][]byte, reason string) []removals.Entry {
+	entries := make([]removals.Entry, len(hashes))
+	for index, hash := range hashes {
+		entries[index] = removals.Entry{Kind: removals.Session, Hash: hash, Reason: reason, At: s.now()}
+	}
+	return entries
 }
 
 func (s *Service) whyEnded(ctx context.Context, sessionHash, accountID []byte) error {
@@ -124,11 +204,7 @@ func (s *Service) endSessions(ctx context.Context, q *db.Queries, accountID []by
 	if err != nil {
 		return fmt.Errorf("read the sessions: %w", err)
 	}
-	entries := more
-	for _, hash := range hashes {
-		entries = append(entries, removals.Entry{Kind: removals.Session, Hash: hash, Reason: reason, At: s.now()})
-	}
-	if err := s.removals.Add(ctx, entries...); err != nil {
+	if err := s.removals.Add(ctx, append(more, s.endedSessions(hashes, reason)...)...); err != nil {
 		return err
 	}
 	if err := q.EndSessions(ctx, accountID); err != nil {

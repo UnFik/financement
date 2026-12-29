@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"financement/server/internal/account"
+	"financement/server/internal/copies"
 	"financement/server/internal/removals"
 	"financement/server/internal/store"
 )
@@ -50,6 +51,7 @@ type testAPI struct {
 	store    *store.Store
 	removals *removals.List
 	service  *account.Service
+	copies   *copies.Service
 	mail     *testMail
 	folder   string
 	failures atomic.Bool
@@ -93,8 +95,9 @@ func startAPI(t *testing.T) *testAPI {
 		stop()
 		group.Wait()
 	})
+	api.copies = copies.New(copies.Options{Store: api.store, Accounts: api.service, Now: api.clock.Now})
 	log := &safeBuffer{}
-	api.running = startServer(t, New(api.service, slog.New(slog.NewJSONHandler(log, nil))), log)
+	api.running = startServer(t, New(api.service, api.copies, slog.New(slog.NewJSONHandler(log, nil))), log)
 	return api
 }
 

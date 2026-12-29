@@ -17,6 +17,7 @@ import (
 
 	"financement/server/internal/account"
 	"financement/server/internal/config"
+	"financement/server/internal/copies"
 	"financement/server/internal/failure"
 	"financement/server/internal/httpapi"
 	"financement/server/internal/mail"
@@ -97,7 +98,7 @@ func serve(ctx context.Context, settings config.Settings, log *slog.Logger) (err
 	defer work.Wait()
 	defer stopWork()
 	log.Info("started")
-	if err := httpapi.New(accounts, log).Serve(ctx, listener); err != nil {
+	if err := httpapi.New(accounts, copies.New(copies.Options{Store: data, Accounts: accounts, Now: time.Now}), log).Serve(ctx, listener); err != nil {
 		return err
 	}
 	log.Info("stopped")
