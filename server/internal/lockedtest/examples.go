@@ -72,8 +72,15 @@ type Session struct {
 }
 
 type Examples struct {
-	Account  Bytes             `json:"account"`
-	Copy     Bytes             `json:"copy"`
+	Account  Bytes `json:"account"`
+	Copy     Bytes `json:"copy"`
+	DataKeys []struct {
+		Key Bytes `json:"key"`
+	} `json:"data_keys"`
+	RecoveryCodes []struct {
+		Text   string `json:"text"`
+		Secret Bytes  `json:"secret"`
+	} `json:"recovery_codes"`
 	Boxes    map[string]Bytes  `json:"boxes"`
 	Changes  map[string]Change `json:"changes"`
 	Sends    map[string]Send   `json:"sends"`
