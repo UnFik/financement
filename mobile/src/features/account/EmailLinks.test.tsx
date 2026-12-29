@@ -1,7 +1,9 @@
-import { openURL } from 'expo-linking';
 import { act, waitFor } from '@testing-library/react-native';
+import { startActivityAsync } from 'expo-intent-launcher';
+import { openURL } from 'expo-linking';
 import { router } from 'expo-router';
 import { screen } from 'expo-router/testing-library';
+import { Platform } from 'react-native';
 import {
   accountAnswer,
   EMAIL,
@@ -18,6 +20,7 @@ jest.mock('expo-linking', () => ({
   ...jest.requireActual('expo-linking'),
   openURL: jest.fn(),
 }));
+jest.mock('expo-intent-launcher', () => ({ startActivityAsync: jest.fn() }));
 
 const links = 'POST /v1/email-proofs/links';
 const resets = 'POST /v1/password-resets';
@@ -69,13 +72,42 @@ describe('proof of the email', () => {
     await expectPath(/^\/account\/sync$/);
   });
 
-  it('tells when the phone cannot open an email app', async () => {
-    jest.mocked(openURL).mockRejectedValueOnce(new Error('no app'));
-    await startSignedIn('/account');
-    await press('Buka aplikasi email');
-    expect(
-      await screen.findByRole('alert', { name: /^Aplikasi email tidak bisa dibuka/ }),
-    ).toBeOnTheScreen();
+  describe('SINK-22: "Buka aplikasi email"', () => {
+    const phones = [
+      { system: 'android', open: startActivityAsync, other: openURL },
+      { system: 'ios', open: openURL, other: startActivityAsync },
+    ] as const;
+    const targets = {
+      android: ['android.intent.action.MAIN', { category: 'android.intent.category.APP_EMAIL' }],
+      ios: ['message:'],
+    };
+    const failure = { name: /^Aplikasi email tidak bisa dibuka/ };
+
+    beforeEach(() => {
+      jest.mocked(openURL).mockReset().mockResolvedValue(true);
+      jest.mocked(startActivityAsync).mockReset().mockResolvedValue({ resultCode: 0 });
+    });
+
+    it.each(phones)('opens the inbox on $system', async ({ system, open, other }) => {
+      jest.replaceProperty(Platform, 'OS', system);
+      await startSignedIn('/account');
+      await press('Buka aplikasi email');
+      await waitFor(() => expect(open).toHaveBeenCalledWith(...targets[system]));
+      expect(other).not.toHaveBeenCalled();
+      expect(screen.queryByRole('alert', failure)).toBeNull();
+    });
+
+    it.each(phones)('tells on $system that there is no email app', async ({ system, open }) => {
+      jest.replaceProperty(Platform, 'OS', system);
+      jest
+        .mocked<(...values: never[]) => Promise<unknown>>(open)
+        .mockRejectedValueOnce(new Error('no app'));
+      await startSignedIn('/account');
+      await press('Buka aplikasi email');
+      expect(await screen.findByRole('alert', failure)).toBeOnTheScreen();
+      await press('Buka aplikasi email');
+      await waitFor(() => expect(screen.queryByRole('alert', failure)).toBeNull());
+    });
   });
 });
 

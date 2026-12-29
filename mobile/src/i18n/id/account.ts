@@ -99,7 +99,7 @@ export const account = {
     'Tautan berlaku 1 jam dan hanya bisa dipakai sekali. Kalau belum ada, periksa juga folder spam.',
   mailSentText: 'Kalau %{email} terdaftar, tautan untuk membuat kata sandi baru sudah dikirim.',
   makeAccount: 'Buat akun',
-  makeText: 'Akun diperlukan untuk sinkronisasi, cadangan, dan dompet bersama.',
+  makeText: 'Akun diperlukan untuk sinkronisasi dan cadangan.',
   makeTitle: 'Catatan ikut ke HP lain',
   password: 'Kata sandi',
   passwordEmpty: 'Kata sandi belum diisi',

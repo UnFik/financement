@@ -31,6 +31,14 @@ async function start(reply: TestReply) {
 describe('page "Buat akun"', () => {
   afterEach(() => jest.restoreAllMocks());
 
+  it('SINK-1: tells what the account is for, and promises no shared wallets', async () => {
+    await start(sessionAnswer());
+    expect(
+      await screen.findByText('Akun diperlukan untuk sinkronisasi dan cadangan.'),
+    ).toBeOnTheScreen();
+    expect(screen.queryByText(/dompet bersama/i)).toBeNull();
+  });
+
   it('SINK-11: makes an account, keeps the records and shows the email on "Pengaturan"', async () => {
     const { context, server } = await start(sessionAnswer());
     await fill(` ${EMAIL} `);
