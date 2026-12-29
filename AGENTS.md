@@ -47,6 +47,8 @@ Get the permission of the Tech Lead Manager before you change one of these files
 
 Run `npm run check` in `mobile` before each commit. It runs the type check, the lint and the tests. Commit only when all of them pass.
 
+The tests of the sync start the real server, thus the check needs Go 1.27.5 in `PATH` (the version in `server/go.mod`).
+
 ## Git
 
 - The author and the committer are always the git account of the owner.

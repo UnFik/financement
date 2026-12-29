@@ -36,4 +36,6 @@ cd mobile
 npm run check
 ```
 
+The tests of the sync start the real server of `server` on 127.0.0.1. Thus the check needs Go 1.27.5 in `PATH`, the version in `server/go.mod`. Without it, these tests fail with a clear message. The tests do not get a different Go from the internet.
+
 Read `AGENTS.md` before you change a file.
