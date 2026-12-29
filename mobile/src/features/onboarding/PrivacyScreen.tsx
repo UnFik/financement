@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { Button } from '@/components/Button';
 import { Notice } from '@/components/Notice';
+import { useIsSignedIn } from '@/hooks/queries/useAccount';
 import { t } from '@/i18n';
 import { PrivacyPicture } from './introductionPictures';
 import { IntroductionPoint } from './IntroductionPoint';
@@ -8,6 +9,7 @@ import { IntroductionStep } from './IntroductionStep';
 
 export function PrivacyScreen() {
   const router = useRouter();
+  const isSignedIn = useIsSignedIn();
   return (
     <IntroductionStep
       step={2}
@@ -29,7 +31,7 @@ export function PrivacyScreen() {
     >
       <IntroductionPoint glyph="noAccount" text={t('onboarding.pointNoAccount')} />
       <IntroductionPoint glyph="private" text={t('onboarding.pointPrivate')} />
-      <Notice kind="warning" text={t('onboarding.dataWarning')} />
+      {isSignedIn === false && <Notice kind="warning" text={t('onboarding.dataWarning')} />}
     </IntroductionStep>
   );
 }

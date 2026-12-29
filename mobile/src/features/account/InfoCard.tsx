@@ -1,0 +1,48 @@
+import { StyleSheet, View } from 'react-native';
+import { AppText } from '@/components/AppText';
+import { Icon, type IconName } from '@/components/Icon';
+import { t } from '@/i18n';
+import { gap, inset, margin, radius, touchTarget, useTheme, type ColorName } from '@/theme';
+
+interface InfoCardProps {
+  icon?: IconName;
+  tone?: Extract<ColorName, 'alert' | 'focus' | 'late' | 'positive'>;
+  title?: string;
+  text: string;
+}
+
+export function InfoCard({ icon = 'info', tone = 'focus', title, text }: InfoCardProps) {
+  const { colors } = useTheme();
+  return (
+    <View
+      accessible
+      accessibilityLabel={[title, text].filter(Boolean).join('. ')}
+      style={[styles.card, { backgroundColor: colors.surface }]}
+    >
+      <Icon name={icon} color={tone} />
+      <View style={styles.texts}>
+        {title && <AppText variant="bodyLabel">{title}</AppText>}
+        <AppText variant="detailCaption" color={title ? 'muted' : 'ink'}>
+          {text}
+        </AppText>
+      </View>
+    </View>
+  );
+}
+
+export const BankNotice = () => (
+  <InfoCard icon="shield" tone="positive" text={t('account.bankNotice')} />
+);
+
+const styles = StyleSheet.create({
+  card: {
+    minHeight: touchTarget,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: gap.stack,
+    borderRadius: radius.card,
+    marginHorizontal: margin.card,
+    padding: inset.row,
+  },
+  texts: { flex: 1, gap: gap.inline / 2 },
+});

@@ -1,6 +1,9 @@
 export const settings = {
   account: 'Belum ada akun',
   accountText: 'Data hanya ada di HP ini',
+  accountDeleted: 'Akunmu sudah dihapus',
+  accountEnded: 'Masuk lagi di HP ini',
+  accountNoSync: 'Sinkronisasi belum aktif',
   activeCategories: '%{count} aktif',
   aiFeatures: 'Fitur AI',
   categories: 'Kategori',

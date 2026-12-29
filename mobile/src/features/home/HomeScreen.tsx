@@ -13,6 +13,7 @@ import { walletIcons } from '@/components/WalletPicker';
 import { formatMoney } from '@/domain/money';
 import { periodOf } from '@/domain/period';
 import { personalBalance } from '@/domain/wallets/personalBalance';
+import { useIsSignedIn } from '@/hooks/queries/useAccount';
 import { useIntroduction } from '@/hooks/queries/useIntroduction';
 import { useHasRecords, usePeriodTotals, useRecords } from '@/hooks/queries/useRecords';
 import { useWallets } from '@/hooks/queries/useWallets';
@@ -41,6 +42,7 @@ export function HomeScreen() {
   const wallets = useWallets();
   const hasRecords = useHasRecords();
   const introduction = useIntroduction();
+  const isSignedIn = useIsSignedIn();
   const totals = usePeriodTotals(periodOf(today, MONTH_START));
   const records = useRecords({ period: { start: today, end: today } }, fixedNames());
 
@@ -92,8 +94,8 @@ export function HomeScreen() {
                   </View>
                 )}
                 {isEmpty && <NoRecords title={t('home.emptyTitle')} text={t('home.emptyText')} />}
-                {introduction.data.showsDataWarning && (
-                  <DataWarning onPress={() => router.navigate('/later/account')} />
+                {introduction.data.showsDataWarning && isSignedIn === false && (
+                  <DataWarning onPress={() => router.navigate('/account/new')} />
                 )}
                 <TestNotice />
                 {!isEmpty && (

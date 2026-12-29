@@ -8,6 +8,8 @@ import type { IconTone } from '@/components/IconTile';
 import { ListRow } from '@/components/ListRow';
 import { PageHeader } from '@/components/PageHeader';
 import { TestNotice } from '@/components/TestNotice';
+import type { Account } from '@/data/server/accountRepository';
+import { useAccount } from '@/hooks/queries/useAccount';
 import { useCategories } from '@/hooks/queries/useCategories';
 import { t } from '@/i18n';
 import { contentWidth, gap, inset, margin, radius, useTheme } from '@/theme';
@@ -22,19 +24,35 @@ type LaterRow =
   | 'security'
   | 'startDay';
 
+type AccountPagePath = '/account/data' | '/account/security';
+
+function accountTexts(account: Account | null) {
+  if (!account) return { title: t('settings.account'), detail: t('settings.accountText') };
+  if (account.endReason === 'account_deleted') {
+    return { title: t('settings.account'), detail: t('settings.accountDeleted') };
+  }
+  return {
+    title: account.email,
+    detail: t(account.endReason ? 'settings.accountEnded' : 'settings.accountNoSync'),
+  };
+}
+
 export function SettingsScreen() {
   const { colors } = useTheme();
   const router = useRouter();
   const { data: categories } = useCategories();
+  const { data: account, error } = useAccount();
+  if (error) throw error;
+  const isSignedIn = account != null && account.endReason === null;
 
-  const later = (part: LaterRow, icon: IconName, tone: IconTone) => (
+  const later = (part: LaterRow, icon: IconName, tone: IconTone, page?: AccountPagePath) => (
     <ListRow
       title={t(`settings.${part}`)}
-      detail={t('settings.laterStage')}
+      detail={page ? undefined : t('settings.laterStage')}
       icon={icon}
       tone={tone}
       hasArrow
-      onPress={() => router.navigate(`/later/${part}`)}
+      onPress={() => router.navigate(page ?? `/later/${part}`)}
     />
   );
 
@@ -46,13 +64,14 @@ export function SettingsScreen() {
       />
       <ScrollView contentContainerStyle={styles.content}>
         <View style={[styles.account, { backgroundColor: colors.surface }]}>
-          <ListRow
-            title={t('settings.account')}
-            detail={t('settings.accountText')}
-            icon="profile"
-            hasArrow
-            onPress={() => router.navigate('/later/account')}
-          />
+          {account !== undefined && (
+            <ListRow
+              {...accountTexts(account)}
+              icon="profile"
+              hasArrow
+              onPress={() => router.navigate(account ? '/account' : '/account/sign-in')}
+            />
+          )}
         </View>
         <TestNotice />
         <Group title={t('settings.groupRecords')}>
@@ -78,8 +97,8 @@ export function SettingsScreen() {
           {later('receiptPhotos', 'camera', 'lilac')}
         </Group>
         <Group title={t('settings.groupData')}>
-          {later('security', 'profile', 'orange')}
-          {later('dataInfo', 'records', 'mint')}
+          {later('security', 'profile', 'orange', isSignedIn ? '/account/security' : undefined)}
+          {later('dataInfo', 'records', 'mint', isSignedIn ? '/account/data' : undefined)}
         </Group>
       </ScrollView>
     </SafeAreaView>

@@ -98,7 +98,7 @@ interface ChoiceRowProps {
   onPress: () => void;
 }
 
-function ChoiceRow({ choice, isSelected, onPress }: ChoiceRowProps) {
+export function ChoiceRow({ choice, isSelected, onPress }: ChoiceRowProps) {
   const { colors } = useTheme();
   const { title, detail, icon, tone, disabledReason } = choice;
   const isDisabled = Boolean(disabledReason);

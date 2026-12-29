@@ -22,7 +22,12 @@ async function show({ isEncrypted = true } = {}) {
     </DataProvider>
   );
   await renderRouter(
-    { settings: SettingsScreen, 'later/[part]': Page, 'categories/index': Page },
+    {
+      settings: SettingsScreen,
+      'later/[part]': Page,
+      'categories/index': Page,
+      'account/sign-in': Page,
+    },
     { initialUrl: '/settings', wrapper },
   );
 }
@@ -57,7 +62,7 @@ describe('SettingsScreen', () => {
       expect(screen.queryByText(text)).toBeNull();
     }
     await fireEvent.press(await row('Belum ada akun, Data hanya ada di HP ini'));
-    expect(screen).toHavePathname('/later/account');
+    expect(screen).toHavePathname('/account/sign-in');
   });
 
   it.each([true, false])('shows the test notice when the data is encrypted: %s', async (is) => {

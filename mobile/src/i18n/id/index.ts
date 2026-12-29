@@ -1,3 +1,4 @@
+import { account } from './account';
 import { builtInCategoryNames, categories } from './categories';
 import { common } from './common';
 import { dateNames, dates } from './dates';
@@ -13,6 +14,7 @@ import { trash } from './trash';
 import { wallets } from './wallets';
 
 export const texts = {
+  account,
   categories,
   common,
   dates,

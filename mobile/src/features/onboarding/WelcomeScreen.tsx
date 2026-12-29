@@ -21,7 +21,7 @@ export function WelcomeScreen() {
           <Button
             label={t('onboarding.account')}
             variant="text"
-            onPress={() => router.navigate('/onboarding/later/account')}
+            onPress={() => router.navigate('/account/sign-in')}
           />
         </>
       }

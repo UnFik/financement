@@ -14,6 +14,7 @@ const show = async (initialUrl: string) =>
       'onboarding/privacy': PrivacyScreen,
       'onboarding/wallet': () => null,
       'onboarding/later/[part]': () => null,
+      'account/sign-in': () => null,
     },
     { initialUrl, wrapper: createWrapper(await createTestData()) },
   );
@@ -38,7 +39,7 @@ describe('Introduction, pages 1 and 2', () => {
     expect(screen.getByText('Tidak perlu akun untuk mulai')).toBeOnTheScreen();
     expect(screen.getByText('Tidak dijual dan tidak untuk iklan')).toBeOnTheScreen();
     expect(
-      screen.getByText(
+      await screen.findByText(
         'Tanpa akun, data bisa hilang bila HP rusak atau app dihapus. Buat akun kapan saja untuk cadangan.',
       ),
     ).toBeOnTheScreen();
@@ -47,10 +48,10 @@ describe('Introduction, pages 1 and 2', () => {
     expect(screen).toHavePathname('/onboarding/wallet');
   });
 
-  it('UMUM-7: the entrances of later parts open their page', async () => {
+  it('UMUM-7: the entrances of the account and of a later part open their page', async () => {
     await show('/onboarding');
     await press('Sudah punya akun? Masuk');
-    expect(screen).toHavePathname('/onboarding/later/account');
+    expect(screen).toHavePathname('/account/sign-in');
     await testRouter.push('/onboarding/privacy');
     await press('Tentang data');
     expect(screen).toHavePathname('/onboarding/later/dataInfo');
