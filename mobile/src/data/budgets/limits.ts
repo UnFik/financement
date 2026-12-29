@@ -11,6 +11,7 @@ import { periodBefore, type Period } from '@/domain/period';
 import { amountProblem } from '@/domain/records/entryAmount';
 import { throwProblems } from '@/domain/records/inputError';
 import {
+  findShown,
   knownMoves,
   openPeriod,
   openPeriods,
@@ -32,13 +33,7 @@ export interface CopyOffer {
   readonly limits: readonly { readonly category: Category; readonly amount: Money }[];
 }
 
-function findShown(state: BudgetState, period: Period, categoryId: string) {
-  const shown = state.inPeriod(period).shown.get(categoryId);
-  const now = shown && state.states.get(shown.limit.id);
-  return shown && now ? { ...shown, now } : null;
-}
-
-async function writeLimit(
+export async function writeLimit(
   sql: Sql,
   context: DataContext,
   state: BudgetState,

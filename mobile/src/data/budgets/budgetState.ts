@@ -1,6 +1,6 @@
 import type { Sql } from '@/data/database/types';
 import type { PlacedLimit, PlacedMove } from '@/domain/budgets/budgetValues';
-import { applyMoves, type MoveResult } from '@/domain/budgets/moveState';
+import { applyMoves, type LimitState, type MoveResult } from '@/domain/budgets/moveState';
 import { limitsInPeriod, startOfLimit, type PeriodLimits } from '@/domain/budgets/periodLimits';
 import type { StartDayPlan } from '@/domain/budgets/startDayPlan';
 import { periodAfter, periodAt, type Period } from '@/domain/period';
@@ -43,3 +43,13 @@ export const knownMoves = ({ allMoves }: BudgetState, limitId: string) =>
   allMoves
     .filter(({ values }) => values.source_id === limitId || values.target_id === limitId)
     .map(({ id }) => id);
+
+export function findShown(state: BudgetState, period: Period, categoryId: string) {
+  const shown = state.inPeriod(period).shown.get(categoryId);
+  const found = shown && state.states.get(shown.limit.id);
+  if (!shown || !found) return null;
+  const now: LimitState = shown.isInherited
+    ? { ...found, limit: found.typed, moves: [], waiting: null }
+    : found;
+  return { ...shown, now };
+}

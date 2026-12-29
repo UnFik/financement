@@ -1,4 +1,5 @@
 import { copyLimits, deleteLimit, getCopyOffer, saveLimit } from '@/data/budgets/limits';
+import { saveMove } from '@/data/budgets/moves';
 import { getPeriodBudgets } from '@/data/budgets/periodBudgets';
 import { createRecordFixtures } from '@/data/records/recordFixtures';
 import type { BuiltInCategoryKey } from '@/data/types';
@@ -25,6 +26,12 @@ export async function createBudgetFixtures(driver?: Driver) {
       saveLimit(data, { categoryId: category(key), periodStart: start, amount: rupiah(whole) }),
     remove: (key: BuiltInCategoryKey, start = currentStart) =>
       deleteLimit(data, { categoryId: category(key), periodStart: start }),
+    move: (from: BuiltInCategoryKey, to: BuiltInCategoryKey, whole: number) =>
+      saveMove(data, {
+        sourceCategoryId: category(from),
+        targetCategoryId: category(to),
+        amount: rupiah(whole),
+      }),
     offer: (start = currentStart) => getCopyOffer(data, start),
     copy: (start = currentStart) => copyLimits(data, start),
     card: async (key: BuiltInCategoryKey, start = currentStart) => {

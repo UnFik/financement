@@ -7,7 +7,7 @@ import type { MoveMark } from '@/domain/budgets/moveState';
 import type { LocalDate } from '@/domain/localDate';
 import { money, zeroMoney, type Money } from '@/domain/money';
 import { periodAt, type Period } from '@/domain/period';
-import { openPeriods, readBudgetState } from './budgetState';
+import { findShown, openPeriods, readBudgetState, type BudgetState } from './budgetState';
 
 export interface PeriodBudget {
   readonly limitId: string;
@@ -51,6 +51,22 @@ async function readUsed(sql: Sql, { start, end }: Period) {
   return usedByCategory(expenses.map(toPart), refunds.map(toPart));
 }
 
+export async function listBudgets(
+  sql: Sql,
+  state: BudgetState,
+  period: Period,
+): Promise<PeriodBudget[]> {
+  const used = await readUsed(sql, period);
+  const categories = await readCategories(sql, "type = 'expense'");
+  return categories.flatMap((category): PeriodBudget[] => {
+    const found = findShown(state, period, category.id);
+    if (!found || found.now.isDeleted) return [];
+    const { limit, isInherited, now } = found;
+    const use = budgetUse({ limit: money(now.limit), used: used.get(category.id) ?? zeroMoney });
+    return [{ limitId: limit.id, category, typed: money(now.typed), use, isInherited }];
+  });
+}
+
 export function getPeriodBudgets(
   context: DataContext,
   periodStart?: LocalDate,
@@ -59,20 +75,7 @@ export function getPeriodBudgets(
     const state = await readBudgetState(sql);
     const { current, next } = openPeriods(state.plan, todayOf(context));
     const period = periodStart ? periodAt(periodStart, state.plan.changes) : current;
-    const { shown, duplicates } = state.inPeriod(period);
-    const used = await readUsed(sql, period);
-    const categories = await readCategories(sql, "type = 'expense'");
-    const budgets = categories.flatMap((category): PeriodBudget[] => {
-      const found = shown.get(category.id);
-      const now = found && state.states.get(found.limit.id);
-      if (!found || !now || now.isDeleted) return [];
-      const use = budgetUse({
-        limit: money(now.limit),
-        used: used.get(category.id) ?? zeroMoney,
-      });
-      const { limit, isInherited } = found;
-      return [{ limitId: limit.id, category, typed: money(now.typed), use, isInherited }];
-    });
+    const budgets = await listBudgets(sql, state, period);
     return {
       period,
       current,
@@ -81,7 +84,7 @@ export function getPeriodBudgets(
       budgets,
       total: totalUse(budgets.map(({ use }) => use)),
       marks: state.marks,
-      duplicates,
+      duplicates: state.inPeriod(period).duplicates,
     };
   });
 }
