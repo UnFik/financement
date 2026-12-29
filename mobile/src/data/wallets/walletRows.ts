@@ -56,7 +56,7 @@ export async function readWallets(
   params: readonly SqlValue[] = [],
 ): Promise<Wallet[]> {
   const rows = await sql.all<WalletRow>(
-    `${selectWallets} WHERE ${condition} ORDER BY created_at, rowid`,
+    `${selectWallets} WHERE ${condition} ORDER BY created_at, id`,
     params,
   );
   return rows.map(toWallet);

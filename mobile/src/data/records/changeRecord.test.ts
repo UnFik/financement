@@ -72,11 +72,12 @@ describe('changeRecord', () => {
     const saved = await getRecord(data, 'coffee');
     data.setNow('2026-12-21T10:00:00+07:00');
     data.setTimeZone('Asia/Jayapura');
+    const changedAt = data.now();
     await change(fixtures.expense({ amount: rupiah(20_000) }));
     expect(await getRecord(data, 'coffee')).toEqual({ ...saved, amount: rupiah(20_000) });
     const [, row] = await listHistory(data, 'record', 'coffee');
     expect(row).toMatchObject({
-      changedAt: data.now(),
+      changedAt,
       valueBefore: { amount: 1_800_000 },
       valueAfter: { amount: 2_000_000 },
     });

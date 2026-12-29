@@ -13,7 +13,7 @@ export async function getDefaultWallets(context: DataContext): Promise<DefaultWa
     context.database.first<{ wallet_id: string; destination_wallet_id: string | null }>(
       `SELECT wallet_id, destination_wallet_id FROM records
        WHERE type = ? AND transfer_id IS NULL AND deleted_at IS NULL
-       ORDER BY created_at DESC, rowid DESC LIMIT 1`,
+       ORDER BY created_at DESC, id DESC LIMIT 1`,
       [type],
     );
   const activeOrFirst = (id: string | null | undefined, ids: readonly string[]) =>

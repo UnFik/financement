@@ -65,7 +65,7 @@ async function updateFavorite(
 
 export async function listFavorites({ database }: DataContext): Promise<FavoriteLists> {
   const rows = await database.all<FavoriteRow>(
-    'SELECT * FROM favorites ORDER BY last_used_at DESC, rowid DESC',
+    'SELECT * FROM favorites ORDER BY last_used_at DESC, id DESC',
   );
   const listOf = (type: EntryType) =>
     rows

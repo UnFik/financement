@@ -55,6 +55,7 @@ All source code is in `mobile/src`.
 - Each write runs in one transaction, together with its row in `change_log`. The row has the time, the value before and the value after (PRD 4.4). Each row has an `entry_id` that is different on all phones.
 - The rows of `change_log` are not the send queue, because they have no state of a send and the app removes them after 30 days. The queue is the table `sync_outbox`, with one row for each item that waits. `saveHistory` adds this row in the same transaction. `removeExpiredRecords` does not use `saveHistory`, thus it adds its row itself.
 - A change from the server does not go through `saveHistory`, thus it does not go back into the queue. The app writes each received page in one transaction and then marks all queries as old.
+- Use the id for the order of rows with equal dates. Do not use `rowid`, because it is different on each phone.
 - Ids are UUIDs. A built-in category has the same id on each phone, so that the sync of stage 2 does not make it two times. The form makes the id of a new record when it opens. A second save with the same id does not make a second record (CAT-8).
 - The balance is not a column. The app calculates it: the opening balance plus all records that are not deleted (PRD 4.4).
 - Delete sets `deleted_at`. The app removes the row and its history permanently 30 days later (CAT-6).

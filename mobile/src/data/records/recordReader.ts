@@ -49,7 +49,7 @@ const selectParts = `
   JOIN categories c ON c.id = p.category_id`;
 
 const newestFirst = `r.local_date DESC, r.created_at DESC,
-  COALESCE(t.rowid, r.rowid) DESC, r.transfer_id IS NOT NULL`;
+  COALESCE(t.id, r.id) DESC, r.transfer_id IS NOT NULL`;
 
 function required<Value>(value: Value | null): Value {
   if (value === null) throw new DomainError('database_unreadable');

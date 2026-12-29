@@ -90,6 +90,7 @@ describe('categoryRepository', () => {
 
   it('CAT-7: archives and activates a category, and keeps its place and its history', async () => {
     const id = await idOf('expense', 'Biaya admin');
+    const archivedAt = data.now();
     await archiveCategory(data, id);
     await archiveCategory(data, id);
     expect(await namesOf('expense')).not.toContain('Biaya admin');
@@ -100,7 +101,7 @@ describe('categoryRepository', () => {
     expect(history).toHaveLength(3);
     expect(history[1]).toMatchObject({
       valueBefore: { archived_at: null },
-      valueAfter: { archived_at: data.now() },
+      valueAfter: { archived_at: archivedAt },
     });
   });
 

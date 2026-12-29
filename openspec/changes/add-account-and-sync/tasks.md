@@ -56,7 +56,7 @@ Keep the test page out of the product: use a separate entry file outside `mobile
 ## 4. Built-in categories with fixed ids (Mobile Developer)
 
 - [x] 4.1 Add migration 003. Test: a database with random ids gets the fixed ids in all tables and in the history, a database of `v0.1.0` does not change, each history row has a different `entry_id`, and a stop in the middle changes nothing (CAT-9)
-- [ ] 4.2 Use the id and not `rowid` for the order of equal dates. Test: two databases with a different order of writes show the same list
+- [x] 4.2 Use the id and not `rowid` for the order of equal dates. Test: two databases with a different order of writes show the same list
 
 ## 5. Account in the app (Mobile Developer)
 

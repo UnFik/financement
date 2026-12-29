@@ -51,7 +51,7 @@ export async function readCategories(
   params: readonly SqlValue[] = [],
 ): Promise<Category[]> {
   const rows = await sql.all<CategoryRow>(
-    `SELECT * FROM categories WHERE ${condition} ORDER BY type, position, created_at, rowid`,
+    `SELECT * FROM categories WHERE ${condition} ORDER BY type, position, created_at, id`,
     params,
   );
   return rows.map(toCategory);

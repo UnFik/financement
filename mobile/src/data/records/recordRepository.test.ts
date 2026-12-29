@@ -70,6 +70,7 @@ describe('recordRepository', () => {
 
   describe('expense and income', () => {
     it('PRD 2.1: saves an expense and an income with all their values', async () => {
+      const createdAt = data.now();
       await saveRecord(data, expense({ name: '  Kopi ' }));
       await saveRecord(data, income());
       expect(await getRecord(data, 'coffee')).toEqual({
@@ -79,7 +80,7 @@ describe('recordRepository', () => {
         name: 'Kopi',
         date: today,
         timeZone: 'Asia/Jakarta',
-        createdAt: data.now(),
+        createdAt,
         wallet: { id: 'cash', name: 'Tunai', type: 'cash' },
         category: {
           id: category('food'),

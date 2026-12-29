@@ -62,7 +62,7 @@ export async function listDeletedRecords(context: DataContext): Promise<DeletedR
   const { database } = context;
   const condition = 'r.deleted_date > ? AND r.transfer_id IS NULL';
   const params = [lastExpiredDate(context)];
-  const records = await readRecords(database, condition, params, 'r.deleted_at DESC, r.rowid DESC');
+  const records = await readRecords(database, condition, params, 'r.deleted_at DESC, r.id DESC');
   const rows = await database.all<{ id: string; deleted_date: LocalDate }>(
     `SELECT r.id, r.deleted_date FROM records r WHERE ${condition}`,
     params,

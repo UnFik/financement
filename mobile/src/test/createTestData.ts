@@ -17,8 +17,16 @@ export async function createTestData(
   let now = Date.parse(isoTime);
   let timeZone = 'Asia/Jakarta';
   let idCount = 0;
+  const database = createDatabase(driver);
   return {
-    database: createDatabase(driver),
+    database: {
+      ...database,
+      write: async (work) => {
+        const result = await database.write(work);
+        now += 1;
+        return result;
+      },
+    },
     now: () => now,
     newId: () => {
       idCount += 1;
