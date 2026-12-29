@@ -1,9 +1,9 @@
-import { Button } from '@/components/Button';
+import { Button } from './Button';
 import type { Wait } from '@/hooks/useWait';
 import { t } from '@/i18n';
 import { AccountPage } from './AccountPage';
 import { BankNotice, InfoCard } from './InfoCard';
-import { useClock } from './useClock';
+import { useClock } from '@/hooks/useClock';
 
 interface WaitPageProps {
   header: string;

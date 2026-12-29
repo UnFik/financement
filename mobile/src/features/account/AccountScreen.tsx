@@ -5,12 +5,12 @@ import { useSendProofLink } from '@/hooks/queries/useAccount';
 import { useWait } from '@/hooks/useWait';
 import { t } from '@/i18n';
 import { codeOf, pageProblemOf, waitSecondsOf } from './accountErrors';
-import { AccountPage } from './AccountPage';
-import { InfoCard } from './InfoCard';
+import { AccountPage } from '@/components/AccountPage';
+import { InfoCard } from '@/components/InfoCard';
 import { MailButton } from './MailButton';
 import { SessionGate } from './SessionGate';
-import { useClock } from './useClock';
-import { useBack, useLeaveAccount } from './useLeaveAccount';
+import { useClock } from '@/hooks/useClock';
+import { useBack, useLeaveAccount } from '@/hooks/useLeaveAccount';
 
 export function AccountScreen() {
   return (

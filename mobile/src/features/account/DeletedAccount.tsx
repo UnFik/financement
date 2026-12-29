@@ -4,8 +4,8 @@ import type { Account } from '@/data/server/accountRepository';
 import { useForgetDeletedAccount, useRecordCount } from '@/hooks/queries/useAccount';
 import { useIntroduction } from '@/hooks/queries/useIntroduction';
 import { t } from '@/i18n';
-import { AccountPage } from './AccountPage';
-import { InfoCard } from './InfoCard';
+import { AccountPage } from '@/components/AccountPage';
+import { InfoCard } from '@/components/InfoCard';
 import { recordText } from './recordText';
 
 export function DeletedAccount({ account }: { account: Account }) {

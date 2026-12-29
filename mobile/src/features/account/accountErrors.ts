@@ -1,11 +1,7 @@
+import type { FieldProblem } from '@/components/AccountField';
 import { findPasswordProblem } from '@/data/server/passwordRule';
 import { ServerError, type ServerErrorCode } from '@/data/server/serverError';
 import { t } from '@/i18n';
-
-export interface FieldProblem {
-  readonly error: string;
-  readonly help?: string;
-}
 
 const EMAIL = /^\S+@\S+$/;
 

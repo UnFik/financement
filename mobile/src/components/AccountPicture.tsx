@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import { Circle, Path, Rect } from 'react-native-svg';
-import type { IconName } from '@/components/Icon';
-import { iconPaths } from '@/components/iconPaths';
-import { Coin, Glyph, Phone, Picture } from '@/components/pictureParts';
+import type { IconName } from './Icon';
+import { iconPaths } from './iconPaths';
+import { Coin, Glyph, Phone, Picture } from './pictureParts';
 import { colors as schemes, useTheme, type ColorName } from '@/theme';
 
 export type AccountPictureName =

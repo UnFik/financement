@@ -1,11 +1,15 @@
 import { useState, type ComponentRef, type Ref } from 'react';
 import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
-import { AppText } from '@/components/AppText';
-import { FieldFrame } from '@/components/FieldFrame';
-import { IconButton } from '@/components/IconButton';
+import { AppText } from './AppText';
+import { FieldFrame } from './FieldFrame';
+import { IconButton } from './IconButton';
 import { t } from '@/i18n';
 import { gap, inset, margin, textStyles, touchTarget, useTheme } from '@/theme';
-import type { FieldProblem } from './accountErrors';
+
+export interface FieldProblem {
+  readonly error: string;
+  readonly help?: string;
+}
 
 interface AccountFieldProps extends Pick<TextInputProps, 'returnKeyType' | 'onSubmitEditing'> {
   kind: 'email' | 'password' | 'newPassword';

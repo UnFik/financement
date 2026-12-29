@@ -6,10 +6,10 @@ import { Notice } from '@/components/Notice';
 import { useSignOutEverywhere } from '@/hooks/queries/useAccount';
 import { t } from '@/i18n';
 import { pageProblemOf } from './accountErrors';
-import { AccountPage } from './AccountPage';
-import { RowGroup } from './RowGroup';
+import { AccountPage } from '@/components/AccountPage';
+import { RowGroup } from '@/components/RowGroup';
 import { SessionGate } from './SessionGate';
-import { useBack } from './useLeaveAccount';
+import { useBack } from '@/hooks/useLeaveAccount';
 
 export function SecurityScreen() {
   return <SessionGate>{() => <Security />}</SessionGate>;

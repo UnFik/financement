@@ -15,11 +15,11 @@ import {
   passwordProblemOf,
   waitSecondsOf,
 } from './accountErrors';
-import { AccountField } from './AccountField';
-import { AccountPage } from './AccountPage';
-import { BankNotice } from './InfoCard';
-import { useBack } from './useLeaveAccount';
-import { WaitPage } from './WaitPage';
+import { AccountField } from '@/components/AccountField';
+import { AccountPage } from '@/components/AccountPage';
+import { BankNotice } from '@/components/InfoCard';
+import { useBack } from '@/hooks/useLeaveAccount';
+import { WaitPage } from '@/components/WaitPage';
 
 export function SignInScreen() {
   const router = useRouter();

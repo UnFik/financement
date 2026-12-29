@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
-import { AppText } from '@/components/AppText';
-import { Icon, type IconName } from '@/components/Icon';
+import { AppText } from './AppText';
+import { Icon, type IconName } from './Icon';
 import { t } from '@/i18n';
 import { gap, inset, margin, radius, touchTarget, useTheme, type ColorName } from '@/theme';
 

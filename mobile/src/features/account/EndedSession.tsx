@@ -2,9 +2,9 @@ import { useRouter } from 'expo-router';
 import { Button } from '@/components/Button';
 import type { Account } from '@/data/server/accountRepository';
 import { t } from '@/i18n';
-import { AccountPage } from './AccountPage';
-import { InfoCard } from './InfoCard';
-import { useBack, useLeaveAccount } from './useLeaveAccount';
+import { AccountPage } from '@/components/AccountPage';
+import { InfoCard } from '@/components/InfoCard';
+import { useBack, useLeaveAccount } from '@/hooks/useLeaveAccount';
 
 type EndReason = Exclude<Account['endReason'], 'account_deleted' | null>;
 

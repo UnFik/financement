@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { AppText } from '@/components/AppText';
+import { AppText } from './AppText';
 import { gap, margin } from '@/theme';
 
 export function RowGroup({ title, children }: { title: string; children: ReactNode }) {

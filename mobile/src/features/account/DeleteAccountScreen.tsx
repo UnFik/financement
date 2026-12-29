@@ -14,13 +14,13 @@ import {
 import { useWait } from '@/hooks/useWait';
 import { t } from '@/i18n';
 import { codeOf, pageProblemOf, passwordProblemOf, waitSecondsOf } from './accountErrors';
-import { AccountField } from './AccountField';
-import { AccountPage } from './AccountPage';
-import { InfoCard } from './InfoCard';
+import { AccountField } from '@/components/AccountField';
+import { AccountPage } from '@/components/AccountPage';
+import { InfoCard } from '@/components/InfoCard';
 import { recordText, recordTextInside } from './recordText';
 import { SessionGate } from './SessionGate';
-import { useBack } from './useLeaveAccount';
-import { WaitPage } from './WaitPage';
+import { useBack } from '@/hooks/useLeaveAccount';
+import { WaitPage } from '@/components/WaitPage';
 
 const steps = ['about', 'choice', 'password', 'confirm'] as const;
 type Step = (typeof steps)[number];

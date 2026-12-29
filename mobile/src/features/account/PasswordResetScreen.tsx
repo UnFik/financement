@@ -6,10 +6,10 @@ import { isToken } from '@/data/server/accountRequests';
 import { useCompleteReset, useResetLink } from '@/hooks/queries/useAccount';
 import { t } from '@/i18n';
 import { checkNewPassword, codeOf, pageProblemOf, passwordProblemOf } from './accountErrors';
-import { AccountField } from './AccountField';
-import { AccountPage } from './AccountPage';
-import { BankNotice, InfoCard } from './InfoCard';
-import { useBack } from './useLeaveAccount';
+import { AccountField } from '@/components/AccountField';
+import { AccountPage } from '@/components/AccountPage';
+import { BankNotice, InfoCard } from '@/components/InfoCard';
+import { useBack } from '@/hooks/useLeaveAccount';
 
 export function PasswordResetScreen() {
   const { '#': token } = useLocalSearchParams<{ '#'?: string }>();

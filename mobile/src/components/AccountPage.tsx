@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 import { KeyboardAvoidingView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { AppText } from '@/components/AppText';
-import { FormScroll } from '@/components/FormScroll';
-import { PageHeader } from '@/components/PageHeader';
+import { AppText } from './AppText';
+import { FormScroll } from './FormScroll';
+import { PageHeader } from './PageHeader';
 import { useIsKeyboardOpen } from '@/hooks/useIsKeyboardOpen';
 import type { ScrollReason } from '@/hooks/useFormScroll';
 import { t } from '@/i18n';

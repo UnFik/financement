@@ -4,10 +4,10 @@ import { AppText } from '@/components/AppText';
 import { ListRow } from '@/components/ListRow';
 import { t } from '@/i18n';
 import { margin } from '@/theme';
-import { AccountPage } from './AccountPage';
-import { RowGroup } from './RowGroup';
+import { AccountPage } from '@/components/AccountPage';
+import { RowGroup } from '@/components/RowGroup';
 import { SessionGate } from './SessionGate';
-import { useBack } from './useLeaveAccount';
+import { useBack } from '@/hooks/useLeaveAccount';
 
 export function DataScreen() {
   return <SessionGate>{() => <DataRows />}</SessionGate>;

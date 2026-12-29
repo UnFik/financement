@@ -5,11 +5,11 @@ import { Notice } from '@/components/Notice';
 import { useAccount, useRequestResetLink } from '@/hooks/queries/useAccount';
 import { t } from '@/i18n';
 import { checkEmail, emailProblemOf, pageProblemOf } from './accountErrors';
-import { AccountField } from './AccountField';
-import { AccountPage } from './AccountPage';
-import { InfoCard } from './InfoCard';
+import { AccountField } from '@/components/AccountField';
+import { AccountPage } from '@/components/AccountPage';
+import { InfoCard } from '@/components/InfoCard';
 import { MailButton } from './MailButton';
-import { useBack } from './useLeaveAccount';
+import { useBack } from '@/hooks/useLeaveAccount';
 
 export function ForgotPasswordScreen() {
   const router = useRouter();
