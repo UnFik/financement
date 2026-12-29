@@ -22,7 +22,7 @@ import (
 )
 
 var (
-	ErrNone       = errors.New("there is no backup")
+	ErrNone       = errors.New("there is no backup for the key in key_file")
 	ErrMany       = errors.New("the backup folder has backups of more than one server key")
 	ErrNotOpen    = errors.New("the backup file is damaged or this private key does not open it")
 	ErrOtherKey   = errors.New("key_file is not the key of this backup")
