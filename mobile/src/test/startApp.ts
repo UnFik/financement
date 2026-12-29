@@ -3,6 +3,7 @@ import { fireEvent, waitFor, within } from '@testing-library/react-native';
 import { renderRouter, screen, type RenderRouterResult } from 'expo-router/testing-library';
 import type { DataContext } from '@/data/context';
 import { openData } from '@/data/openData';
+import './signals';
 import { topPage } from './topPage';
 
 let mockClient: QueryClient;

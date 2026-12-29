@@ -5,6 +5,7 @@ import { getIntroduction } from '@/data/settings/introduction';
 import { listWallets } from '@/data/wallets/walletRepository';
 import { rupiah } from '@/domain/money';
 import { createTestData, type TestData } from '@/test/createTestData';
+import '@/test/signals';
 
 jest.mock('@/data/openData', () => ({ openData: jest.fn(), startNewData: jest.fn() }));
 jest.mock('expo-font', () => ({ useFonts: () => [true, null] }));

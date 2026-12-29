@@ -6,6 +6,7 @@ import { openData } from '@/data/openData';
 import { completeIntroduction } from '@/data/settings/introduction';
 import { rupiah } from '@/domain/money';
 import { createTestData, type TestData } from './createTestData';
+import './signals';
 
 let mockClient: QueryClient;
 

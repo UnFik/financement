@@ -3,19 +3,20 @@ import { useFonts } from 'expo-font';
 import { hideAsync, preventAutoHideAsync } from 'expo-splash-screen';
 import { useEffect, useState } from 'react';
 import { openData, startNewData, type OpenedData } from '@/data/openData';
-import { getIntroduction } from '@/data/settings/introduction';
 import { DomainError, type DomainErrorCode } from '@/domain/errors';
 import { fontFiles } from '@/theme';
-import { introductionKey } from './queries/useIntroduction';
+import { introductionKey, readIntroduction } from './queries/useIntroduction';
 import { createQueryClient } from './queryClient';
 
 interface AppData extends OpenedData {
   client: QueryClient;
 }
 
+type Replace = (opened: OpenedData) => Promise<void>;
+
 export type AppStart =
   | { status: 'loading' }
-  | { status: 'ready'; data: AppData }
+  | { status: 'ready'; data: AppData; replaceCount: number; replaceData: Replace }
   | {
       status: 'failed';
       code: DomainErrorCode | 'unknown';
@@ -36,7 +37,7 @@ async function prepare(data: OpenedData): Promise<AppData> {
   try {
     await client.fetchQuery({
       queryKey: introductionKey,
-      queryFn: () => getIntroduction(data.context),
+      queryFn: () => readIntroduction(data.context),
     });
   } catch (error) {
     await data.context.database.close();
@@ -57,6 +58,7 @@ export function useAppStart(): AppStart {
   const [areFontsLoaded, fontError] = useFonts(fontFiles);
   const [result, setResult] = useState<Result>({ status: 'loading' });
   const [isBusy, setIsBusy] = useState(false);
+  const [replaceCount, setReplaceCount] = useState(0);
   const areFontsReady = areFontsLoaded || fontError !== null;
   const isLoading = result.status === 'loading' || !areFontsReady;
 
@@ -85,7 +87,13 @@ export function useAppStart(): AppStart {
   };
 
   if (result.status === 'loading' || !areFontsReady) return { status: 'loading' };
-  if (result.status === 'ready') return result;
+  if (result.status === 'ready') {
+    const replaceData = async (opened: OpenedData) => {
+      setResult(await resultOf(() => Promise.resolve(opened)));
+      setReplaceCount((count) => count + 1);
+    };
+    return { ...result, replaceCount, replaceData };
+  }
   return {
     ...result,
     isBusy,

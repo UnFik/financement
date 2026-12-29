@@ -4,6 +4,7 @@ import { useCategories } from '@/hooks/queries/useCategories';
 import { createQueryClient } from '@/hooks/queryClient';
 import { useAppStart, type AppStart } from '@/hooks/useAppStart';
 import { createTestData } from '@/test/createTestData';
+import '@/test/signals';
 import { builtInCategoryNames } from '@/i18n';
 import { AppFrame } from './AppFrame';
 import { TestNotice } from './TestNotice';
@@ -32,6 +33,8 @@ async function createReady(isEncrypted = true): Promise<AppStart> {
   return {
     status: 'ready',
     data: { context, isEncrypted, client: createQueryClient(Infinity) },
+    replaceCount: 0,
+    replaceData: async () => undefined,
   };
 }
 
