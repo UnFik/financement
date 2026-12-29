@@ -68,7 +68,7 @@ Keep the test page out of the product: use a separate entry file outside `mobile
 
 ## 6. Locked data and keys (Mobile Developer)
 
-- [ ] 6.1 Add the envelope, the chain, the signature and the size levels. Test: each case of `examples/format-1.json` gives the same bytes and the same code, a header with 4,096 ids is correct and one with 4,097 is refused, and a signing key of small order is refused (F1, F2, F5, F6)
+- [x] 6.1 Add the envelope, the chain, the signature and the size levels. Test: each case of `examples/format-1.json` gives the same bytes and the same code, a header with 4,096 ids is correct and one with 4,097 is refused, and a signing key of small order is refused (F1, F2, F5, F6)
 - [x] 6.2 Add the keys of the phone, the signed phone list, the replacement of the data key and the removal of a phone. Test: a phone that is not in the list, a list with a missing entry, a removal without new keys and a late change with an old key are refused (SINK-14, SINK-23, F3, F4)
 - [x] 6.3 Add the recovery code. Test: 28 characters are correct with and without spaces, one wrong character is found, and the old code opens nothing after a new code (SINK-15, SINK-19)
 - [x] 6.4 Add the QR for a new phone. Test: an old, used or different QR is refused, and the server cannot replace a key (SINK-16)
