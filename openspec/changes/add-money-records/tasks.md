@@ -182,10 +182,10 @@ The foundation tests the rules for currencies, decimals, the rupiah format and r
 - [x] 10.8 Do not divide a word when there is space on the next line with 200% text (QA-12). Test: "Lewati", "Pengeluaran", "Dompetmu" and "Pengaturan" stay complete on a screen of 360 dp, or the text becomes smaller only as much as necessary (AKSES-3)
 - [x] 10.9 Keep the input when the text size of the phone changes (QA-9). Test: on the emulator, the form and its input stay after a change of the text size (AKSES-6)
 
-- [ ] 10.10 Keep the keypad in one position while the user types in an amount panel (QA-14). Give the amount and the extra line a fixed height for the current text size. Test: with 1, 2, 7 and 13 digits, each key has the same position in the fee panel and in each other amount panel. On the emulator, 8 of 8 fast entries are correct at 360 x 640 dp with 100%, 130% and 200% text, and at 360 x 800 dp with 200% (CAT-2, AKSES-3)
-- [ ] 10.11 Keep the keypad and "Simpan" of an amount panel in view, outside the part that scrolls (QA-10). Test: "Simpan" is complete and above the navigation buttons in each amount panel, for the same sizes as 10.10 (AKSES-3)
-- [ ] 10.12 Do not divide the words "Rekening" and "digital" in step 3 of the introduction with 200% text (QA-12). Test: the two words stay complete at 360 dp (AKSES-3)
-- [ ] 10.13 Show sufficient text of the name of a filter with 200% text (QA-15). Test: "Makan & Minum" is not cut to "M..." at 360 dp, and its full name stays available for the screen reader (AKSES-3)
-- [ ] 10.14 Keep a very large amount on one line, and make its text smaller only as much as necessary (QA-16). Test: the largest permitted amount is on one line and complete at 360 dp with 100% and 200% text (AKSES-3)
+- [x] 10.10 Keep the keypad in one position while the user types in an amount panel (QA-14). Give the amount and the extra line a fixed height for the current text size. Test: with 1, 2, 7 and 13 digits, each key has the same position in the fee panel and in each other amount panel. On the emulator, 8 of 8 fast entries are correct at 360 x 640 dp with 100%, 130% and 200% text, and at 360 x 800 dp with 200% (CAT-2, AKSES-3)
+- [x] 10.11 Keep the keypad and "Simpan" of an amount panel in view, outside the part that scrolls (QA-10). Test: "Simpan" is complete and above the navigation buttons in each amount panel, for the same sizes as 10.10 (AKSES-3)
+- [x] 10.12 Do not divide the words "Rekening" and "digital" in step 3 of the introduction with 200% text (QA-12). Test: the two words stay complete at 360 dp (AKSES-3)
+- [x] 10.13 Show sufficient text of the name of a filter with 200% text (QA-15). Test: "Makan & Minum" is not cut to "M..." at 360 dp, and its full name stays available for the screen reader (AKSES-3)
+- [x] 10.14 Keep a very large amount on one line, and make its text smaller only as much as necessary (QA-16). Test: the largest permitted amount is on one line and complete at 360 dp with 100% and 200% text (AKSES-3)
 
 QA-13 (start picture) waits for the selection of the app icon by the owner.
