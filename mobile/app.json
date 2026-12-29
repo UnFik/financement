@@ -20,7 +20,8 @@
         "android.permission.SYSTEM_ALERT_WINDOW",
         "android.permission.VIBRATE",
         "android.permission.USE_BIOMETRIC",
-        "android.permission.USE_FINGERPRINT"
+        "android.permission.USE_FINGERPRINT",
+        "android.permission.RECORD_AUDIO"
       ],
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
@@ -39,6 +40,14 @@
       "expo-status-bar",
       ["expo-sqlite", { "useSQLCipher": true }],
       ["expo-secure-store", { "faceIDPermission": false }],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Financement memakai kamera untuk memindai kode QR pasangan.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
       [
         "expo-localization",
         {

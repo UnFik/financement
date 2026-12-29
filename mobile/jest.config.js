@@ -10,7 +10,7 @@ module.exports = {
   setupFiles: ['<rootDir>/src/test/modal.ts'],
   testTimeout: 20_000,
   transformIgnorePatterns: preset.transformIgnorePatterns.map((pattern) =>
-    pattern.replace(nativePackages, `${nativePackages}@noble|`),
+    pattern.replace(nativePackages, `${nativePackages}@noble|qr/|`),
   ),
   transform: {
     [scripts]: [
