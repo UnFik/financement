@@ -33,6 +33,7 @@ export interface RecordRowProps<Row extends RowRecord = RowRecord> {
   record: Row;
   shownAmount: Money;
   detail?: string;
+  isWaiting?: boolean;
   onOpen: (id: string) => void;
 }
 
@@ -71,14 +72,18 @@ function walletsOf(record: RowRecord): string {
   return wallet;
 }
 
-export function RecordRow({ record, shownAmount, detail, onOpen }: RecordRowProps) {
+export const shownRecordId = (record: RowRecord) =>
+  record.kind === 'fee' ? record.transferId : record.id;
+
+export function RecordRow({ record, shownAmount, detail, isWaiting, onOpen }: RecordRowProps) {
   return (
     <ListRow
       {...recordPicture(record)}
       title={recordName(record)}
       detail={detail ?? walletsOf(record)}
       amount={formatMoney(shownAmount, record.kind === 'transfer' ? 'never' : 'always')}
-      onPress={() => onOpen(record.kind === 'fee' ? record.transferId : record.id)}
+      mark={isWaiting ? t('syncQuestions.mark') : undefined}
+      onPress={() => onOpen(shownRecordId(record))}
     />
   );
 }

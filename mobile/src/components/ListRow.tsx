@@ -3,15 +3,18 @@ import { gap, inset, margin, radius, touchTarget, useTheme, type ColorName } fro
 import { AppText } from './AppText';
 import { Icon, type IconName } from './Icon';
 import { IconTile, type IconTone } from './IconTile';
+import { Mark } from './Mark';
 
 interface ListRowProps {
   title: string;
   detail?: string;
   detailColor?: ColorName;
+  mark?: string;
   amount?: string;
   amountColor?: ColorName;
   icon?: IconName;
   tone?: IconTone;
+  action?: string;
   hasArrow?: boolean;
   accessibilityLabel?: string;
   onPress?: () => void;
@@ -23,17 +26,20 @@ export function ListRow({
   title,
   detail,
   detailColor = 'muted',
+  mark,
   amount,
   amountColor = 'ink',
   icon,
   tone,
+  action,
   hasArrow = false,
   accessibilityLabel,
   onPress,
 }: ListRowProps) {
   const { colors } = useTheme();
   const { fontScale } = useWindowDimensions();
-  const label = accessibilityLabel ?? [title, detail, amount].filter(Boolean).join(', ');
+  const label =
+    accessibilityLabel ?? [title, mark ?? detail, amount, action].filter(Boolean).join(', ');
   const isStacked = fontScale >= LARGE_TEXT;
 
   const content = (
@@ -42,7 +48,8 @@ export function ListRow({
       <View style={[styles.texts, !isStacked && styles.sideBySide]}>
         <View style={!isStacked && styles.names}>
           <AppText variant="bodyLead">{title}</AppText>
-          {detail && (
+          {mark && <Mark text={mark} />}
+          {detail && !mark && (
             <AppText variant="detailCaption" color={detailColor}>
               {detail}
             </AppText>
@@ -53,8 +60,13 @@ export function ListRow({
             {amount}
           </AppText>
         )}
+        {action && (
+          <AppText variant="detailStrong" color="focus">
+            {action}
+          </AppText>
+        )}
       </View>
-      {hasArrow && <Icon name="forward" color="muted" />}
+      {hasArrow && <Icon name="forward" color={action ? 'focus' : 'muted'} />}
     </>
   );
 

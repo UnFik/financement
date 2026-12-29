@@ -11,6 +11,7 @@ import type { Favorite } from '@/data/types';
 import type { EntryType } from '@/domain/records/recordType';
 import { useData } from '@/hooks/DataProvider';
 import { useFavorites, useSelectFavorite } from '@/hooks/queries/useFavorites';
+import { useWaiting } from '@/hooks/queries/useQuestions';
 import { t } from '@/i18n';
 import { contentWidth, inset, margin, useTheme } from '@/theme';
 import { FavoritePanels } from './FavoritePanels';
@@ -30,6 +31,7 @@ export function FavoritesScreen() {
   const type = typeOf(params.type);
   const { colors } = useTheme();
   const router = useRouter();
+  const waiting = useWaiting('favorite');
   const { newId } = useData();
   const { data: lists, error } = useFavorites();
   const { mutate: saveUse } = useSelectFavorite();
@@ -69,24 +71,30 @@ export function FavoritesScreen() {
                 {t('favorites.useText')}
               </AppText>
             }
-            renderItem={({ item }) => (
-              <View style={styles.row}>
-                <View style={styles.name}>
-                  <ListRow
-                    title={item.name}
-                    icon="star"
-                    tone="orange"
-                    onPress={() => select(item)}
+            renderItem={({ item }) => {
+              const isWaiting = waiting.has(item.id);
+              return (
+                <View style={styles.row}>
+                  <View style={styles.name}>
+                    <ListRow
+                      title={item.name}
+                      icon="star"
+                      tone="orange"
+                      mark={isWaiting ? t('syncQuestions.mark') : undefined}
+                      onPress={() => select(item)}
+                    />
+                  </View>
+                  <IconButton
+                    icon="edit"
+                    label={t(isWaiting ? 'syncQuestions.openItem' : 'favorites.changeName', {
+                      name: item.name,
+                    })}
+                    color="muted"
+                    onPress={() => (isWaiting ? waiting.open(item.id) : panel.openChange(item))}
                   />
                 </View>
-                <IconButton
-                  icon="edit"
-                  label={t('favorites.changeName', { name: item.name })}
-                  color="muted"
-                  onPress={() => panel.openChange(item)}
-                />
-              </View>
-            )}
+              );
+            }}
           />
           <View style={styles.footer}>
             <Button label={t('favorites.add')} onPress={panel.openAdd} />

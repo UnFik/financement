@@ -95,10 +95,11 @@ export function ChoiceList<Value extends string>({
 interface ChoiceRowProps {
   choice: Choice<string>;
   isSelected: boolean;
+  isCard?: boolean;
   onPress: () => void;
 }
 
-export function ChoiceRow({ choice, isSelected, onPress }: ChoiceRowProps) {
+export function ChoiceRow({ choice, isSelected, isCard = false, onPress }: ChoiceRowProps) {
   const { colors } = useTheme();
   const { title, detail, icon, tone, disabledReason } = choice;
   const isDisabled = Boolean(disabledReason);
@@ -114,6 +115,7 @@ export function ChoiceRow({ choice, isSelected, onPress }: ChoiceRowProps) {
       onPress={onPress}
       style={({ pressed }) => [
         styles.row,
+        isCard && { backgroundColor: colors.surface },
         (pressed || isSelected) && { backgroundColor: colors.tint },
         isSelected && { borderColor: colors.focus },
       ]}

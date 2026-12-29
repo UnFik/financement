@@ -2,10 +2,11 @@ import type { ReactElement } from 'react';
 import { SectionList, StyleSheet, View } from 'react-native';
 import { partsOf, type LocalDate } from '@/domain/localDate';
 import { formatMoney, type Money } from '@/domain/money';
+import type { Waiting } from '@/hooks/queries/useQuestions';
 import { formatDay, t } from '@/i18n';
 import { contentWidth, gap, inset, margin } from '@/theme';
 import { AppText } from './AppText';
-import { RecordRow, type RecordRowProps, type RowRecord } from './RecordRow';
+import { RecordRow, shownRecordId, type RecordRowProps, type RowRecord } from './RecordRow';
 
 type DayRow<Row extends RowRecord> = Readonly<Pick<RecordRowProps<Row>, 'record' | 'shownAmount'>>;
 
@@ -22,6 +23,7 @@ interface RecordDaysProps<Row extends RowRecord> {
   footer?: ReactElement;
   empty?: ReactElement;
   detailOf?: (record: Row) => string;
+  waiting?: Waiting;
   onOpen: (id: string) => void;
 }
 
@@ -32,6 +34,7 @@ export function RecordDays<Row extends RowRecord>({
   footer,
   empty,
   detailOf,
+  waiting,
   onOpen,
 }: RecordDaysProps<Row>) {
   return (
@@ -48,14 +51,18 @@ export function RecordDays<Row extends RowRecord>({
           total={total}
         />
       )}
-      renderItem={({ item: { record, shownAmount } }) => (
-        <RecordRow
-          record={record}
-          shownAmount={shownAmount}
-          detail={detailOf?.(record)}
-          onOpen={onOpen}
-        />
-      )}
+      renderItem={({ item: { record, shownAmount } }) => {
+        const isWaiting = waiting?.has(shownRecordId(record)) ?? false;
+        return (
+          <RecordRow
+            record={record}
+            shownAmount={shownAmount}
+            detail={detailOf?.(record)}
+            isWaiting={isWaiting}
+            onOpen={isWaiting && waiting ? waiting.open : onOpen}
+          />
+        );
+      }}
       ListHeaderComponent={header}
       ListFooterComponent={footer}
       ListEmptyComponent={empty}

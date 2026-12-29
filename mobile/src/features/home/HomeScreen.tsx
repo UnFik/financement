@@ -5,7 +5,7 @@ import { balanceText } from '@/components/balanceText';
 import { BottomMenu, type MenuPage } from '@/components/BottomMenu';
 import { ListRow } from '@/components/ListRow';
 import { PageHeader } from '@/components/PageHeader';
-import { RecordRow } from '@/components/RecordRow';
+import { RecordRow, shownRecordId } from '@/components/RecordRow';
 import { SectionHeading } from '@/components/SectionHeading';
 import { TestNotice } from '@/components/TestNotice';
 import { typeUnlessInName } from '@/components/walletDetail';
@@ -19,6 +19,7 @@ import { useHasRecords, usePeriodTotals, useRecords } from '@/hooks/queries/useR
 import { useSyncStatus } from '@/hooks/queries/useSyncState';
 import { useWallets } from '@/hooks/queries/useWallets';
 import { useToday } from '@/hooks/useToday';
+import { useWaiting } from '@/hooks/queries/useQuestions';
 import { t } from '@/i18n';
 import { contentWidth, gap, inset, margin, radius, useTheme } from '@/theme';
 import { DataWarning } from './DataWarning';
@@ -40,6 +41,7 @@ const menuPages = {
 export function HomeScreen() {
   const { colors } = useTheme();
   const router = useRouter();
+  const waiting = useWaiting('record');
   const today = useToday();
   const wallets = useWallets();
   const hasRecords = useHasRecords();
@@ -80,7 +82,13 @@ export function HomeScreen() {
           <FlatList
             data={day?.records ?? []}
             keyExtractor={({ record }) => record.id}
-            renderItem={({ item }) => <RecordRow {...item} onOpen={openRecords} />}
+            renderItem={({ item }) => (
+              <RecordRow
+                {...item}
+                isWaiting={waiting.has(shownRecordId(item.record))}
+                onOpen={openRecords}
+              />
+            )}
             ListHeaderComponent={
               <View style={styles.header}>
                 <MonthSummary

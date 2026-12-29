@@ -11,6 +11,7 @@ import { SearchField } from '@/components/SearchField';
 import { useHasRecords, useRecords } from '@/hooks/queries/useRecords';
 import { useAnnouncement } from '@/hooks/useAnnouncement';
 import { useToday } from '@/hooks/useToday';
+import { useWaiting } from '@/hooks/queries/useQuestions';
 import { t } from '@/i18n';
 import { gap, margin, useTheme } from '@/theme';
 import { RecordFilters } from './RecordFilters';
@@ -25,6 +26,7 @@ import {
 export function RecordsScreen() {
   const { colors } = useTheme();
   const router = useRouter();
+  const waiting = useWaiting('record');
   const today = useToday();
   const [filters, setFilters] = useState(noFilters);
   const { data, error, isPlaceholderData } = useRecords(
@@ -58,6 +60,7 @@ export function RecordsScreen() {
           <RecordDays
             days={data.days}
             today={today}
+            waiting={waiting}
             header={
               <View style={styles.filters}>
                 <ActivatedWallets />

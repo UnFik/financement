@@ -3,6 +3,7 @@ import { EmptyState } from '@/components/EmptyState';
 import { ListRow } from '@/components/ListRow';
 import { SectionHeading } from '@/components/SectionHeading';
 import { useArchivedWallets, useWallets } from '@/hooks/queries/useWallets';
+import { useWaiting } from '@/hooks/queries/useQuestions';
 import { t } from '@/i18n';
 import { PersonalBalance } from './PersonalBalance';
 import { WalletCards } from './WalletCards';
@@ -10,6 +11,7 @@ import { WalletPage } from './WalletPage';
 
 export function WalletsScreen() {
   const router = useRouter();
+  const waiting = useWaiting('wallet');
   const active = useWallets();
   const archived = useArchivedWallets();
   for (const { error } of [active, archived]) {
@@ -45,6 +47,7 @@ export function WalletsScreen() {
           />
           <WalletCards
             wallets={wallets}
+            waiting={waiting}
             onOpen={(id) => router.navigate({ pathname: '/wallets/[id]', params: { id } })}
             onAdd={add}
           />

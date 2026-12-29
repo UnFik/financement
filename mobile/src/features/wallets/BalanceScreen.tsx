@@ -7,6 +7,7 @@ import type { Wallet } from '@/data/types';
 import { useRecords } from '@/hooks/queries/useRecords';
 import { useWalletCalculation } from '@/hooks/queries/useWallets';
 import { useToday } from '@/hooks/useToday';
+import { useWaiting } from '@/hooks/queries/useQuestions';
 import { t } from '@/i18n';
 import { gap } from '@/theme';
 import { AmountBar, AmountRow } from './AmountRow';
@@ -27,6 +28,7 @@ export function BalanceScreen() {
 
 function Balance({ wallet: { id, type } }: { wallet: Wallet }) {
   const router = useRouter();
+  const waiting = useWaiting('record');
   const today = useToday();
   const calculation = useWalletCalculation(id);
   const records = useRecords({ walletId: id }, fixedNames());
@@ -46,6 +48,7 @@ function Balance({ wallet: { id, type } }: { wallet: Wallet }) {
       <RecordDays
         days={days}
         today={today}
+        waiting={waiting}
         detailOf={categoryDetail}
         onOpen={(recordId) =>
           router.navigate({ pathname: '/records/[id]', params: { id: recordId } })

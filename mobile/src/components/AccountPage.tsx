@@ -14,6 +14,7 @@ interface AccountPageProps {
   header: string;
   onBack?: () => void;
   picture?: AccountPictureName;
+  art?: ReactNode;
   title?: string;
   text?: string;
   problem?: ScrollReason | null;
@@ -27,6 +28,7 @@ export function AccountPage({
   header,
   onBack,
   picture,
+  art,
   title,
   text,
   problem,
@@ -35,7 +37,7 @@ export function AccountPage({
 }: AccountPageProps) {
   const { colors } = useTheme();
   const isTyping = useIsKeyboardOpen();
-  const hasPicture = picture && !isTyping;
+  const hasPicture = Boolean(picture ?? art) && !isTyping;
   return (
     <SafeAreaView
       edges={['bottom', 'left', 'right']}
@@ -51,7 +53,7 @@ export function AccountPage({
         <FormScroll reason={problem} contentContainerStyle={styles.scroll} bounces={false}>
           {hasPicture && (
             <View style={[styles.picture, { backgroundColor: colors.tint }]}>
-              <AccountPicture name={picture} />
+              {picture ? <AccountPicture name={picture} /> : art}
             </View>
           )}
           <View style={styles.content}>

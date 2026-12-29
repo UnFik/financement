@@ -6,6 +6,7 @@ import { EmptyState } from '@/components/EmptyState';
 import { ListRow } from '@/components/ListRow';
 import { SaveFailed } from '@/components/SaveFailed';
 import { useActivateCategory, useCategories } from '@/hooks/queries/useCategories';
+import { useWaiting } from '@/hooks/queries/useQuestions';
 import { t } from '@/i18n';
 import { gap, margin } from '@/theme';
 import { categoryContent, CategoryFrame } from './CategoryPage';
@@ -13,6 +14,7 @@ import { listNameOf, nameOf, rowOf } from './categoryRows';
 
 export function ArchivedCategoriesScreen() {
   const router = useRouter();
+  const waiting = useWaiting('category');
   const { data: lists, error } = useCategories();
   const activation = useActivateCategory();
   if (error) throw error;
@@ -39,7 +41,11 @@ export function ArchivedCategoriesScreen() {
         }
         renderItem={({ item }) => (
           <View>
-            <ListRow {...rowOf(item, listNameOf(item))} />
+            <ListRow
+              {...rowOf(item, listNameOf(item))}
+              mark={waiting.has(item.id) ? t('syncQuestions.mark') : undefined}
+              onPress={waiting.has(item.id) ? () => waiting.open(item.id) : undefined}
+            />
             <View style={styles.action}>
               <Button
                 label={t('categories.activate', { name: nameOf(item) })}

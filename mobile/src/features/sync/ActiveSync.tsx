@@ -6,20 +6,25 @@ import type { AccountPictureName } from '@/components/AccountPicture';
 import { Button } from '@/components/Button';
 import { InfoCard } from '@/components/InfoCard';
 import { ListRow } from '@/components/ListRow';
+import { Notice } from '@/components/Notice';
 import { recordText } from '@/components/recordText';
 import type { SyncProblem, SyncStatus } from '@/data/sync/status';
 import type { SyncActivity } from '@/data/sync/syncSchedule';
 import { useSync } from '@/hooks/SyncProvider';
+import { useQuestions } from '@/hooks/queries/useQuestions';
 import { useAnnouncement } from '@/hooks/useAnnouncement';
 import { useBack } from '@/hooks/useLeaveAccount';
+import { useToday } from '@/hooks/useToday';
 import { t } from '@/i18n';
 import { margin } from '@/theme';
+import { QuestionList, questionsHeadline } from './QuestionList';
+import { showQuestion } from './questionVersions';
 import { SignOutRow } from './SignOutRow';
 import { SyncCard } from './SyncCard';
 import { changeText } from './syncTexts';
 
 interface Headline {
-  readonly picture: AccountPictureName;
+  readonly picture?: AccountPictureName;
   readonly title: string;
   readonly text: string;
   readonly info?: string;
@@ -121,7 +126,14 @@ export function ActiveSync({ status, count }: { status: SyncStatus; count: numbe
     !isOffline &&
     (asks === 'running' ||
       (activity.isRunning && (status.unsentCount > 0 || status.lastSyncAt === null)));
-  const headline = headlineOf(status, activity, isSending, count);
+  const today = useToday();
+  const { data, error } = useQuestions();
+  if (error) throw error;
+  const questions = data?.questions.map((question) => showQuestion(question, data, today)) ?? [];
+  const state = headlineOf(status, activity, isSending, count);
+  const hasQuestions = questions.length > 0;
+  const headline: Headline = hasQuestions ? questionsHeadline(questions, isOffline) : state;
+  const isTrouble = !isSending && !isOffline && (status.problems.length > 0 || activity.trouble);
   useAnnouncement(asks === 'no' ? undefined : headline.title);
 
   const startSync = async () => {
@@ -137,8 +149,10 @@ export function ActiveSync({ status, count }: { status: SyncStatus; count: numbe
       title={headline.title}
       text={headline.text}
     >
+      {hasQuestions && isTrouble && <Notice kind="warning" title={state.title} text={state.text} />}
+      {hasQuestions && <QuestionList questions={questions} />}
       <SyncCard lastSyncAt={status.lastSyncAt} value={changeText(status.unsentCount)} />
-      {headline.info && <InfoCard text={headline.info} />}
+      {state.info && <InfoCard text={state.info} />}
       <View style={styles.button}>
         <Button
           label={t(isSending ? 'sync.sending' : 'sync.syncNow')}

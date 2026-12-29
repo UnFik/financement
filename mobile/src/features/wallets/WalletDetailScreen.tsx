@@ -8,6 +8,7 @@ import { walletShares } from '@/domain/wallets/walletShares';
 import { useRecords, useWalletTotals } from '@/hooks/queries/useRecords';
 import { useWallets } from '@/hooks/queries/useWallets';
 import { useToday } from '@/hooks/useToday';
+import { useWaiting } from '@/hooks/queries/useQuestions';
 import { t } from '@/i18n';
 import { gap, inset } from '@/theme';
 import { WalletActions } from './WalletActions';
@@ -31,6 +32,7 @@ export function WalletDetailScreen() {
 function WalletDetail({ wallet }: { wallet: Wallet }) {
   const { id, name, balance, isArchived } = wallet;
   const router = useRouter();
+  const waiting = useWaiting('record');
   const today = useToday();
   const wallets = useWallets();
   const totals = useWalletTotals(id, periodOf(today, START_DAY));
@@ -47,6 +49,7 @@ function WalletDetail({ wallet }: { wallet: Wallet }) {
       <RecordDays
         days={records.data.days}
         today={today}
+        waiting={waiting}
         detailOf={categoryDetail}
         onOpen={(recordId) =>
           router.navigate({ pathname: '/records/[id]', params: { id: recordId } })

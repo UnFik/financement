@@ -3,14 +3,17 @@ import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { balanceText } from '@/components/balanceText';
 import { Icon } from '@/components/Icon';
+import { Mark } from '@/components/Mark';
 import { typeUnlessInName } from '@/components/walletDetail';
 import type { Wallet } from '@/data/types';
+import type { Waiting } from '@/hooks/queries/useQuestions';
 import { t } from '@/i18n';
 import { colors as schemes, gap, inset, margin, radius, useTheme } from '@/theme';
 import { walletColors } from './walletColors';
 
 interface WalletCardsProps {
   wallets: readonly Wallet[];
+  waiting: Waiting;
   onOpen: (id: string) => void;
   onAdd: () => void;
 }
@@ -18,26 +21,29 @@ interface WalletCardsProps {
 const CARD_HEIGHT = 132;
 const LARGE_TEXT = 1.3;
 
-export function WalletCards({ wallets, onOpen, onAdd }: WalletCardsProps) {
+export function WalletCards({ wallets, waiting, onOpen, onAdd }: WalletCardsProps) {
   const { colors } = useTheme();
   return (
     <View style={styles.cards}>
       {wallets.map(({ id, name, type, balance }) => {
         const typeText = typeUnlessInName({ name, type });
+        const isWaiting = waiting.has(id);
+        const mark = isWaiting ? t('syncQuestions.mark') : undefined;
         const shownBalance = balanceText(type, balance);
         return (
           <Cell key={id}>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={[typeText, name, shownBalance].filter(Boolean).join(', ')}
-              onPress={() => onOpen(id)}
+              accessibilityLabel={[mark ?? typeText, name, shownBalance].filter(Boolean).join(', ')}
+              onPress={() => (isWaiting ? waiting.open : onOpen)(id)}
               style={({ pressed }) => [
                 styles.card,
                 { backgroundColor: colors[walletColors[type]] },
                 pressed && styles.pressed,
               ]}
             >
-              {typeText && (
+              {mark && <Mark text={mark} scheme="light" />}
+              {typeText && !mark && (
                 <AppText variant="detailCaption" style={styles.onColor}>
                   {typeText}
                 </AppText>

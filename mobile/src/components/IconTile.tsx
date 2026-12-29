@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import { radius, useTheme, type ColorName } from '@/theme';
 import { Icon, type IconName } from './Icon';
 
-export type IconTone = 'rose' | 'orange' | 'mint' | 'lilac';
+export type IconTone = 'rose' | 'orange' | 'mint' | 'lilac' | 'grey';
 
 interface IconTileProps {
   name: IconName;
@@ -15,6 +15,7 @@ const TONES: Record<IconTone, { glyph: ColorName; tile: ColorName }> = {
   orange: { glyph: 'late', tile: 'goldTile' },
   mint: { glyph: 'positive', tile: 'mintTile' },
   lilac: { glyph: 'focus', tile: 'irisTile' },
+  grey: { glyph: 'muted', tile: 'key' },
 };
 
 export function IconTile({ name, tone = 'lilac', size = 44 }: IconTileProps) {
@@ -25,7 +26,7 @@ export function IconTile({ name, tone = 'lilac', size = 44 }: IconTileProps) {
       aria-hidden
       style={[styles.tile, { width: size, height: size, backgroundColor: colors[tile] }]}
     >
-      <Icon name={name} color={glyph} scheme="light" />
+      <Icon name={name} color={glyph} scheme={tone === 'grey' ? undefined : 'light'} />
     </View>
   );
 }

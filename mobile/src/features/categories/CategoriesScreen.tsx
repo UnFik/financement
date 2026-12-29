@@ -9,6 +9,7 @@ import { SectionHeading } from '@/components/SectionHeading';
 import type { CategoryLists } from '@/data/categories/categoryRepository';
 import { nameContains } from '@/domain/records/names';
 import { useCategories } from '@/hooks/queries/useCategories';
+import { useWaiting } from '@/hooks/queries/useQuestions';
 import { t } from '@/i18n';
 import { gap, inset, margin } from '@/theme';
 import { CategoryChanged } from './CategoryChanged';
@@ -19,6 +20,7 @@ const FIRST_ROWS = 20;
 
 export function CategoriesScreen() {
   const router = useRouter();
+  const waiting = useWaiting('category');
   const { changed, change } = useLocalSearchParams<{ changed?: string; change?: string }>();
   const [search, setSearch] = useState('');
   const { data: lists, error } = useCategories();
@@ -70,9 +72,12 @@ export function CategoriesScreen() {
         renderItem={({ item }) => (
           <ListRow
             {...rowOf(item, isSearch ? listNameOf(item) : t('categories.active'))}
+            mark={waiting.has(item.id) ? t('syncQuestions.mark') : undefined}
             hasArrow
             onPress={() =>
-              router.navigate({ pathname: '/categories/[id]', params: { id: item.id } })
+              waiting.has(item.id)
+                ? waiting.open(item.id)
+                : router.navigate({ pathname: '/categories/[id]', params: { id: item.id } })
             }
           />
         )}

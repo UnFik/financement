@@ -101,14 +101,14 @@ Keep the test page out of the product: use a separate entry file outside `mobile
 - [x] 9.1 Add the consent and the first recovery code. Test: nothing is sent before the consent and before the user types the part again, and the text has the complete list of F13 (PRIV-7, SINK-2, SINK-15)
 - [x] 9.2 Add the page "Sinkronisasi" with the true state. Test: each state of the spec, also without internet (SINK-8)
 - [x] 9.3 Add the locked new phone, the QR, the code, and the page for lost phones and a lost code. Test: each scenario of the spec `new-phone`, and the camera without permission (SINK-16, SINK-18)
-- [ ] 9.4 Add the decision for conflicts of records, wallets, categories and favorites. Test: each scenario of `sync-conflicts`, with two and three versions (SINK-5, SINK-6, owner decision 141)
+- [x] 9.4 Add the decision for conflicts of records, wallets, categories and favorites. Test: each scenario of `sync-conflicts`, with two and three versions (SINK-5, SINK-6, owner decision 141)
 - [x] 9.5 Add the new recovery code, the list of phones, "Lepas" and the notices. Test: the password comes first, the old code stops only after the new part is correct, and each other phone shows the notice (SINK-19, SINK-23, F8, F9)
 - [x] 9.6 Add the sign-out and the deletion of the copy. Test: the number of unsent changes is correct, and the deletion of the copy asks for the password (SINK-9, SINK-10, F10)
 - [x] 9.7 End the introduction after the records of the account are open. Test: each scenario of the spec `onboarding`
 - [x] 9.8 Show the true state of the account and the sync in "Pengaturan". Test: each scenario of "\"Pengaturan\" shows no false state" in `app-navigation` (UMUM-3)
 - [x] 9.9 Start the sync schedule in the app. Test: a write starts a sync, all pages show received items without a restart, and after "Keluar dan hapus dari HP" the app uses the new database
 - [ ] 9.10 Correct section 5: the page "Buat akun" does not name shared wallets, and "Buka aplikasi email" opens the inbox and not a new email. Test: the text, and the intent on the emulator. If the inbox does not open there, remove the button (UMUM-3)
-- [ ] 9.11 Show the names of decision 24 on all pages, in the search, on the decision page and in the check for a name that is in use. Test: "Tunai" and "Tunai (2)" on each of these pages, and a save without a new name keeps the stored name (owner decision 142)
+- [x] 9.11 Show the names of decision 24 on all pages, in the search, on the decision page and in the check for a name that is in use. Test: "Tunai" and "Tunai (2)" on each of these pages, and a save without a new name keeps the stored name (owner decision 142)
 
 ## 10. Local use of the server (Backend Developer)
 

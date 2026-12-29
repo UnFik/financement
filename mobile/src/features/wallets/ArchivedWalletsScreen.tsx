@@ -8,12 +8,14 @@ import { SaveFailed } from '@/components/SaveFailed';
 import { walletDetail } from '@/components/walletDetail';
 import { walletIcons } from '@/components/WalletPicker';
 import { useActivateWallet, useArchivedWallets } from '@/hooks/queries/useWallets';
+import { useWaiting } from '@/hooks/queries/useQuestions';
 import { t } from '@/i18n';
 import { gap, margin } from '@/theme';
 import { walletContent, WalletFrame } from './WalletPage';
 
 export function ArchivedWalletsScreen() {
   const router = useRouter();
+  const waiting = useWaiting('wallet');
   const { data: wallets, error } = useArchivedWallets();
   const activation = useActivateWallet();
   if (error) throw error;
@@ -36,7 +38,13 @@ export function ArchivedWalletsScreen() {
         }
         renderItem={({ item }) => (
           <View>
-            <ListRow title={item.name} detail={walletDetail(item)} icon={walletIcons[item.type]} />
+            <ListRow
+              title={item.name}
+              detail={walletDetail(item)}
+              icon={walletIcons[item.type]}
+              mark={waiting.has(item.id) ? t('syncQuestions.mark') : undefined}
+              onPress={waiting.has(item.id) ? () => waiting.open(item.id) : undefined}
+            />
             <View style={styles.action}>
               <Button
                 label={t('wallets.activate', { name: item.name })}

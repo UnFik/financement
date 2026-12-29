@@ -12,6 +12,7 @@ import { settings } from './settings';
 import { start } from './start';
 import { sync } from './sync';
 import { syncPhones } from './syncPhones';
+import { syncQuestions } from './syncQuestions';
 import { trash } from './trash';
 import { wallets } from './wallets';
 
@@ -29,6 +30,7 @@ export const texts = {
   settings,
   start,
   sync,
+  syncQuestions,
   syncPhones,
   trash,
   wallets,
