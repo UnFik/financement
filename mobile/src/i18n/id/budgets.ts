@@ -67,4 +67,11 @@ export const budgets = {
   noSource: 'Belum ada kategori lain yang sisanya cukup untuk menutup %{amount}.',
   noSourceHere:
     'Belum ada kategori lain yang sisanya cukup untuk menutup %{amount}. Kamu tetap bisa mencatat seperti biasa.',
+  seeCategory: 'Lihat kategori',
+  warning: '%{name} sudah %{percentage}%',
+  warningExcess: 'Lebih %{amount} dari batas.',
+  warningLeft: 'Sisa %{amount} sampai %{date}.',
+  warningMany: '%{total} kategori hampir habis',
+  warningManyText: 'Ketuk untuk melihat kategorinya.',
+  warningOver: '%{name} melebihi batas',
 } as const;

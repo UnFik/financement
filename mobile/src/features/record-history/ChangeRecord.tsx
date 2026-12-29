@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { useReducer, useState } from 'react';
 import { Keyboard, StyleSheet, View } from 'react-native';
 import { activatedParams } from '@/components/ActivatedWallets';
+import { warnedParams } from '@/components/BudgetWarnings';
 import { Button } from '@/components/Button';
 import type { CategoryOption } from '@/components/CategoryPanel';
 import { errorTextsOf } from '@/components/entryErrors';
@@ -52,11 +53,11 @@ export function ChangeRecord({ id, start, wallets, categories, feeCategory }: Ch
     id,
     readForm: () => form,
     mutation: useChangeRecord(),
-    onSaved: ({ activated }) => {
+    onSaved: ({ activated, warnings }) => {
       leaving.allowLeave();
       router.dismissTo({
         pathname: '/records/[id]',
-        params: { id, ...activatedParams(activated) },
+        params: { id, ...activatedParams(activated), ...warnedParams(warnings) },
       });
     },
     onProblems: showProblems,

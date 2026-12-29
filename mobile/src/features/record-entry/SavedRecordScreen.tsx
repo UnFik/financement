@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { AmountLine } from '@/components/AmountText';
 import { AppText } from '@/components/AppText';
+import { BudgetWarnings } from '@/components/BudgetWarnings';
 import { Button } from '@/components/Button';
 import { EmptyState } from '@/components/EmptyState';
 import { PageHeader } from '@/components/PageHeader';
@@ -32,6 +33,7 @@ export function SavedRecordScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         {entry ? (
           <>
+            <BudgetWarnings />
             <View style={[styles.confirmation, { backgroundColor: colors.primary }]}>
               <AppText variant="detailCaption" color="onPrimary">
                 {t('recordEntry.savedOnce')}

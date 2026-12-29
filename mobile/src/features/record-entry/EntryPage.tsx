@@ -8,6 +8,7 @@ import {
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { warnedParams } from '@/components/BudgetWarnings';
 import { Button } from '@/components/Button';
 import type { CategoryOption } from '@/components/CategoryPanel';
 import { ConfirmSheet } from '@/components/ConfirmSheet';
@@ -101,10 +102,13 @@ export function EntryPage({
     id,
     readForm: () => readNewest().form,
     mutation: useSaveRecord(),
-    onSaved: () => {
+    onSaved: ({ warnings }) => {
       leaving.allowLeave();
       router.dismissTo('/');
-      router.navigate({ pathname: '/records/[id]/saved', params: { id } });
+      router.navigate({
+        pathname: '/records/[id]/saved',
+        params: { id, ...warnedParams(warnings) },
+      });
     },
     onProblems: showProblems,
   });

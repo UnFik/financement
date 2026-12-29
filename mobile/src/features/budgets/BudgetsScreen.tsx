@@ -2,6 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { AppText } from '@/components/AppText';
+import { BudgetWarnings } from '@/components/BudgetWarnings';
 import { BottomMenu, type MenuPage } from '@/components/BottomMenu';
 import { EmptyState } from '@/components/EmptyState';
 import { PageHeader } from '@/components/PageHeader';
@@ -55,13 +56,22 @@ export function BudgetsScreen() {
               period={data.period}
               canGoNext={data.period.start !== data.next.start}
               onPrevious={() =>
-                router.setParams({ period: addDays(data.period.start, -1), done: undefined })
+                router.setParams({
+                  period: addDays(data.period.start, -1),
+                  done: undefined,
+                  warned: undefined,
+                })
               }
               onNext={() =>
-                router.setParams({ period: addDays(data.period.end, 1), done: undefined })
+                router.setParams({
+                  period: addDays(data.period.end, 1),
+                  done: undefined,
+                  warned: undefined,
+                })
               }
             />
             <DoneNotice period={data.period} />
+            <BudgetWarnings />
             {data.budgets.length === 0 ? (
               data.canChange ? (
                 <EmptyState

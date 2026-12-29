@@ -2,6 +2,7 @@ import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { warnedParams } from '@/components/BudgetWarnings';
 import { Button } from '@/components/Button';
 import { categoryIconTones, isCategoryIconName } from '@/components/categoryIcons';
 import { ChoiceSheet } from '@/components/ChoiceSheet';
@@ -11,6 +12,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { SaveFailed } from '@/components/SaveFailed';
 import { SelectField } from '@/components/SelectField';
 import { WalletAmount } from '@/components/WalletAmount';
+import type { NewWarning } from '@/data/types';
 import { money, sumMoney, zeroMoney, type Money } from '@/domain/money';
 import { InputError } from '@/domain/records/inputError';
 import { nameOfCategory } from '@/hooks/queries/categoryNames';
@@ -66,21 +68,24 @@ export function LimitScreen() {
   const title = t(shown ? 'budgets.edit' : 'budgets.add');
   const icon = category && isCategoryIconName(category.icon) ? category.icon : 'category';
 
-  const finish = (done: 'saved' | 'copied') =>
-    router.dismissTo({ pathname: '/budgets', params: { period: data?.period.start, done } });
+  const finish = (done: 'saved' | 'copied', warnings: readonly NewWarning[]) =>
+    router.dismissTo({
+      pathname: '/budgets',
+      params: { period: data?.period.start, done, ...warnedParams(warnings) },
+    });
   const save = () => {
     if (!data) return;
     saving.send(
       { categoryId, periodStart: data.period.start, amount },
-      { onSuccess: () => finish('saved') },
+      { onSuccess: (warnings) => finish('saved', warnings) },
     );
   };
   const copy = () => {
     if (!data) return;
     copying.send(data.period.start, {
-      onSuccess: () => {
+      onSuccess: (warnings) => {
         setPanel(null);
-        finish('copied');
+        finish('copied', warnings);
       },
     });
   };

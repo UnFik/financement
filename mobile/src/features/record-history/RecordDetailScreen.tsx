@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ActivatedWallets, activatedParams } from '@/components/ActivatedWallets';
+import { BudgetWarnings, warnedParams } from '@/components/BudgetWarnings';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { ConfirmSheet } from '@/components/ConfirmSheet';
@@ -32,8 +33,11 @@ export function RecordDetailScreen() {
   const detail = record && recordDetail(record);
   const remove = () =>
     deletion.mutate(id, {
-      onSuccess: ({ activated }) =>
-        router.replace({ pathname: '/trash', params: activatedParams(activated) }),
+      onSuccess: ({ activated, warnings }) =>
+        router.replace({
+          pathname: '/trash',
+          params: { ...activatedParams(activated), ...warnedParams(warnings) },
+        }),
       onError: () => setIsAsking(false),
     });
   return (
@@ -56,6 +60,7 @@ export function RecordDetailScreen() {
         {detail ? (
           <>
             <ActivatedWallets />
+            <BudgetWarnings />
             <Receipt
               record={record}
               amount={detail.amount}

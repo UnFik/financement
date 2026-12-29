@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/AppText';
+import { warnedParams } from '@/components/BudgetWarnings';
 import { Button } from '@/components/Button';
 import { Notice } from '@/components/Notice';
 import { SaveFailed } from '@/components/SaveFailed';
@@ -41,10 +42,12 @@ export function MoveCover({ budgets, period }: MoveCoverProps) {
         amount: offer.amount,
       },
       {
-        onSuccess: ({ isMoved }) => {
+        onSuccess: ({ isMoved, warnings }) => {
           setIsOpen(false);
           setIsStale(!isMoved);
-          if (isMoved) router.setParams({ done: 'moved', removed: undefined });
+          if (isMoved) {
+            router.setParams({ done: 'moved', removed: undefined, ...warnedParams(warnings) });
+          }
         },
       },
     );

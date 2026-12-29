@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ActivatedWallets, activatedParams } from '@/components/ActivatedWallets';
+import { BudgetWarnings, warnedParams } from '@/components/BudgetWarnings';
 import { AppText } from '@/components/AppText';
 import { EmptyState } from '@/components/EmptyState';
 import { PageHeader } from '@/components/PageHeader';
@@ -21,8 +22,11 @@ export function TrashScreen() {
   if (error) throw error;
   const restore = (id: string) =>
     mutate(id, {
-      onSuccess: ({ activated }) =>
-        router.dismissTo({ pathname: '/records', params: activatedParams(activated) }),
+      onSuccess: ({ activated, warnings }) =>
+        router.dismissTo({
+          pathname: '/records',
+          params: { ...activatedParams(activated), ...warnedParams(warnings) },
+        }),
     });
   return (
     <SafeAreaView style={[styles.page, { backgroundColor: colors.canvas }]}>
@@ -45,6 +49,7 @@ export function TrashScreen() {
           ListHeaderComponent={
             <View style={styles.header}>
               <ActivatedWallets />
+              <BudgetWarnings />
               {records.length > 0 && (
                 <AppText variant="detailMuted" color="muted" style={styles.text}>
                   {t('trash.text')}
