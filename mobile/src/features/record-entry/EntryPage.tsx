@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { useReducer, useState } from 'react';
+import { useState } from 'react';
 import { Keyboard, KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '@/components/Button';
@@ -20,6 +20,7 @@ import { useData } from '@/hooks/DataProvider';
 import { useSaveRecord } from '@/hooks/queries/useRecords';
 import { useEntrySave } from '@/hooks/useEntrySave';
 import { useLeaveQuestion } from '@/hooks/useLeaveQuestion';
+import { useNewestReducer } from '@/hooks/useNewestReducer';
 import { useToday } from '@/hooks/useToday';
 import { useWalletAddition } from '@/hooks/useWalletAddition';
 import { t } from '@/i18n';
@@ -66,9 +67,10 @@ export function EntryPage({
   const today = useToday();
   const { newId } = useData();
   const [id] = useState(newId);
-  const [{ form, problems }, change] = useReducer(changeEntry, start, startEntry);
-  const [firstForm] = useState(form);
-  const leaving = useLeaveQuestion(hasEntryInput(form, firstForm));
+  const [firstState] = useState(() => startEntry(start));
+  const { state, change, changeInRender, readNewest } = useNewestReducer(changeEntry, firstState);
+  const { form, problems } = state;
+  const leaving = useLeaveQuestion(hasEntryInput(form, firstState.form));
   const [isTyping, setIsTyping] = useState(false);
   const [panel, setPanel] = useState(() => panelAtStart(start.type, wallets));
   const [usedPick, setUsedPick] = useState<string>();
@@ -81,7 +83,7 @@ export function EntryPage({
   const errors = errorTextsOf(problems, type);
   const saving = useEntrySave({
     id,
-    form,
+    readForm: () => readNewest().form,
     mutation: useSaveRecord(),
     onSaved: () => {
       leaving.allowLeave();
@@ -95,7 +97,7 @@ export function EntryPage({
   );
   if (picked && picked.pick !== usedPick) {
     setUsedPick(picked.pick);
-    change({ change: 'name', name: picked.name });
+    changeInRender({ change: 'name', name: picked.name });
   }
 
   const open = (next: EntryPanel) => {
@@ -108,8 +110,11 @@ export function EntryPage({
   };
 
   const openSplit = () => {
-    const problem = amountProblem(amount);
-    if (problem) change({ change: 'problems', problems: { ...problems, amount: problem } });
+    const newest = readNewest();
+    const problem = amountProblem(newest.form.amount);
+    if (problem) {
+      change({ change: 'problems', problems: { ...newest.problems, amount: problem } });
+    }
     setPanel(problem ? null : 'split');
   };
 
@@ -197,9 +202,8 @@ export function EntryPage({
           <View style={styles.keys}>
             {!isTyping && (
               <Keys
-                value={amount}
                 deleteLabel={t('recordEntry.deleteDigit')}
-                onChange={(next) => change({ change: 'amount', amount: next })}
+                onPress={(key) => change({ change: 'key', key })}
               />
             )}
             <Button

@@ -1,6 +1,6 @@
-import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import type { Money } from '@/domain/money';
+import { pressKey, type Money } from '@/domain/money';
+import { useNewestReducer } from '@/hooks/useNewestReducer';
 import { t } from '@/i18n';
 import { gap, inset, margin } from '@/theme';
 import { AppText } from './AppText';
@@ -34,7 +34,7 @@ export function AmountSheet({ isOpen, onClose, ...entry }: AmountSheetProps) {
 }
 
 export function AmountEntry({ title, value, textsFor, remove, onSave }: EntryProps) {
-  const [draft, setDraft] = useState(value);
+  const { state: draft, change, readNewest } = useNewestReducer(pressKey, value);
   return (
     <>
       <View style={styles.texts}>
@@ -56,8 +56,8 @@ export function AmountEntry({ title, value, textsFor, remove, onSave }: EntryPro
         </View>
       )}
       <View style={styles.keys}>
-        <Keys value={draft} deleteLabel={t('recordEntry.deleteDigit')} onChange={setDraft} />
-        <Button label={t('common.save')} onPress={() => onSave(draft)} />
+        <Keys deleteLabel={t('recordEntry.deleteDigit')} onPress={change} />
+        <Button label={t('common.save')} onPress={() => onSave(readNewest())} />
       </View>
     </>
   );

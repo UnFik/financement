@@ -1,19 +1,18 @@
-import type { ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { formatMoney, pressKey, type KeypadKey, type Money } from '@/domain/money';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { formatMoney, type KeypadKey, type Money } from '@/domain/money';
 import { useAnnouncement } from '@/hooks/useAnnouncement';
-import { gap, inset, radius, textStyles, touchTarget, useTheme } from '@/theme';
+import { gap, radius, textStyles, touchTarget, useTheme } from '@/theme';
 import { AppText } from './AppText';
 import { Icon } from './Icon';
 
-interface KeypadProps {
+interface EntryAmountProps {
   value: Money;
   label: string;
+}
+
+interface KeysProps {
   deleteLabel: string;
-  children?: ReactNode;
-  footer?: ReactNode;
-  onChange: (value: Money) => void;
+  onPress: (key: KeypadKey) => void;
 }
 
 const ROWS: readonly (readonly KeypadKey[])[] = [
@@ -31,27 +30,7 @@ function amountSize(amount: string) {
   return LONG_AMOUNT_SIZES[extraDigits - 1] ?? textStyles.amountEntry.fontSize;
 }
 
-export function Keypad({ value, label, deleteLabel, children, footer, onChange }: KeypadProps) {
-  const { colors } = useTheme();
-  return (
-    <View style={styles.page}>
-      <ScrollView
-        style={styles.entry}
-        contentContainerStyle={styles.entryContent}
-        keyboardShouldPersistTaps="handled"
-      >
-        <EntryAmount value={value} label={label} />
-        {children}
-      </ScrollView>
-      <SafeAreaView edges={['bottom']} style={[styles.panel, { backgroundColor: colors.panel }]}>
-        <Keys value={value} deleteLabel={deleteLabel} onChange={onChange} />
-        {footer}
-      </SafeAreaView>
-    </View>
-  );
-}
-
-export function EntryAmount({ value, label }: Pick<KeypadProps, 'value' | 'label'>) {
+export function EntryAmount({ value, label }: EntryAmountProps) {
   const amount = formatMoney(value);
   const name = `${label}, ${amount}`;
   useAnnouncement(name, { interrupts: true });
@@ -71,16 +50,8 @@ export function EntryAmount({ value, label }: Pick<KeypadProps, 'value' | 'label
   );
 }
 
-export function Keys({
-  value,
-  deleteLabel,
-  onChange,
-}: Pick<KeypadProps, 'value' | 'deleteLabel' | 'onChange'>) {
+export function Keys({ deleteLabel, onPress }: KeysProps) {
   const { colors } = useTheme();
-  const press = (key: KeypadKey) => {
-    const next = pressKey(value, key);
-    if (next.amount !== value.amount) onChange(next);
-  };
   return (
     <View style={styles.keys}>
       {ROWS.map((row) => (
@@ -90,7 +61,7 @@ export function Keys({
               key={key}
               accessibilityRole="button"
               accessibilityLabel={key === 'delete' ? deleteLabel : key}
-              onPress={() => press(key)}
+              onPress={() => onPress(key)}
               style={({ pressed }) => [
                 styles.key,
                 { backgroundColor: colors[pressed ? 'tint' : 'key'] },
@@ -110,21 +81,12 @@ export function Keys({
 }
 
 const styles = StyleSheet.create({
-  page: { flex: 1 },
-  entry: { flex: 1 },
-  entryContent: { flexGrow: 1, justifyContent: 'center', gap: gap.stack, padding: inset.row },
   amountArea: {
     minHeight: textStyles.amountEntry.fontSize * 1.4,
     justifyContent: 'center',
     marginHorizontal: -gap.inline,
   },
   amount: { textAlign: 'center' },
-  panel: {
-    gap: gap.inline,
-    borderTopLeftRadius: radius.sheet,
-    borderTopRightRadius: radius.sheet,
-    padding: inset.row,
-  },
   keys: { gap: gap.inline },
   row: { flexDirection: 'row', gap: gap.inline },
   key: {

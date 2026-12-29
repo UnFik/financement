@@ -49,7 +49,7 @@ export function ChangeRecord({ id, start, wallets, categories, feeCategory }: Ch
   };
   const saving = useEntrySave({
     id,
-    form,
+    readForm: () => form,
     mutation: useChangeRecord(),
     onSaved: (activated) => {
       leaving.allowLeave();

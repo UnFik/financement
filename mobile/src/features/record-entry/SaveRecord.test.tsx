@@ -7,6 +7,7 @@ import { hasRecords } from '@/data/records/recordTotals';
 import { parseLocalDate } from '@/domain/localDate';
 import { rupiah } from '@/domain/money';
 import { createTestData, type TestData } from '@/test/createTestData';
+import { pressTogether } from '@/test/pressTogether';
 import { createWrapper } from '@/test/renderWithData';
 import { NewRecordScreen } from './NewRecordScreen';
 
@@ -71,6 +72,15 @@ describe('save of a new record', () => {
     await press('Simpan');
     await isSaved();
     expect(await fixtures.balanceOf('Tunai')).toEqual(rupiah(82_000));
+  });
+
+  it('CAT-2: saves all digits of fast keys, also with "Simpan" right after them', async () => {
+    await fireEvent.changeText(nameInput(), 'Kopi');
+    await press('Kategori, Pilih kategori');
+    await choose(/^Makan & Minum/);
+    await pressTogether('1', '2', '3', '4', '5', 'Hapus angka', 'Simpan');
+    await isSaved();
+    expect(await fixtures.balanceOf('Tunai')).toEqual(rupiah(98_766));
   });
 
   it('CAT-1: an income makes the balance of its wallet larger', async () => {

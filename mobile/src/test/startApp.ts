@@ -3,6 +3,7 @@ import { fireEvent, waitFor, within } from '@testing-library/react-native';
 import { renderRouter, screen, type RenderRouterResult } from 'expo-router/testing-library';
 import type { DataContext } from '@/data/context';
 import { openData } from '@/data/openData';
+import { topPage } from './topPage';
 
 let mockClient: QueryClient;
 let app: RenderRouterResult;
@@ -27,11 +28,6 @@ export async function startApp(context: DataContext, initialUrl = '/') {
 export const expectPath = (path: RegExp) => waitFor(() => expect(app.getPathname()).toMatch(path));
 
 export const refreshApp = () => mockClient.invalidateQueries();
-
-export const topPage = () =>
-  screen.container
-    .queryAll(({ props }) => 'onRequestClose' in props && props.visible !== false)
-    .at(-1) ?? screen.container;
 
 async function pressRole(role: 'button' | 'radio', name: string | RegExp) {
   await fireEvent.press(await waitFor(() => within(topPage()).getByRole(role, { name })));

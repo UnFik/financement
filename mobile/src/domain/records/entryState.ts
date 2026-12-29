@@ -54,6 +54,7 @@ function problemsAfter(
     case 'fee':
       return { ...remaining, [change]: undefined };
     case 'amount':
+    case 'key':
     case 'name':
       return remaining;
   }

@@ -7,7 +7,7 @@ import { OpeningDateError } from '@/domain/wallets/openingDateError';
 
 interface EntrySaveOptions<Result> {
   id: string;
-  form: EntryForm;
+  readForm: () => EntryForm;
   mutation: Pick<UseMutationResult<Result, Error, EntryInput>, 'mutate' | 'isPending'>;
   onSaved: (result: Result) => void;
   onProblems: (problems: InputProblems) => void;
@@ -17,7 +17,7 @@ export type EntrySave = ReturnType<typeof useEntrySave>;
 
 export function useEntrySave<Result>({
   id,
-  form,
+  readForm,
   mutation: { mutate, isPending },
   onSaved,
   onProblems,
@@ -28,7 +28,7 @@ export function useEntrySave<Result>({
 
   const send = (moves: boolean) => {
     setMovesOpeningBalance(moves);
-    mutate(toEntryInput(form, id, moves), {
+    mutate(toEntryInput(readForm(), id, moves), {
       onSuccess: onSaved,
       onError: (error) => {
         if (error instanceof InputError) {

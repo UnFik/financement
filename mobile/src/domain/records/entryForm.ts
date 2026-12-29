@@ -1,5 +1,5 @@
 import type { LocalDate } from '@/domain/localDate';
-import { zeroMoney, type Money } from '@/domain/money';
+import { pressKey, zeroMoney, type KeypadKey, type Money } from '@/domain/money';
 import type { EntryPart } from './entryAmount';
 import { cleanName } from './names';
 import type { EntryType } from './recordType';
@@ -23,6 +23,7 @@ export interface EntryForm {
 export type EntryFormAction =
   | { readonly change: 'type'; readonly type: EntryType }
   | { readonly change: 'amount'; readonly amount: Money }
+  | { readonly change: 'key'; readonly key: KeypadKey }
   | { readonly change: 'name'; readonly name: string }
   | { readonly change: 'date'; readonly date: LocalDate }
   | { readonly change: 'wallet'; readonly walletId: string }
@@ -58,6 +59,8 @@ export function changeEntryForm(form: EntryForm, action: EntryFormAction): Entry
       return { ...form, type: action.type, fee: null, categoryId: null, parts: [] };
     case 'amount':
       return { ...form, amount: action.amount };
+    case 'key':
+      return { ...form, amount: pressKey(form.amount, action.key) };
     case 'name':
       return { ...form, name: action.name };
     case 'date':
