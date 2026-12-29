@@ -1,0 +1,44 @@
+import { readCurrent, warnSince, type CurrentBudget } from '@/data/budgets/warnings';
+import type { NewWarning } from '@/data/types';
+import { readState, type SyncContext } from './syncState';
+
+const key = 'syncBudgetsBefore';
+const found = new WeakMap<object, readonly NewWarning[]>();
+
+export async function rememberBudgets(context: SyncContext): Promise<void> {
+  await context.database.write(async (sql) => {
+    if ((await readState(sql))?.is_joined !== 1) return;
+    await sql.run('INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)', [
+      key,
+      JSON.stringify(await readCurrent(sql, context)),
+    ]);
+  });
+}
+
+export async function warnAfterSync(context: SyncContext): Promise<boolean> {
+  const { database } = context;
+  const warnings = await database.write(async (sql) => {
+    const row = await sql.first<{ value: string }>('SELECT value FROM settings WHERE key = ?', [
+      key,
+    ]);
+    if (!row) return [];
+    await sql.run('DELETE FROM settings WHERE key = ?', [key]);
+    const before = JSON.parse(row.value) as CurrentBudget[];
+    return warnSince(sql, context, before, (old, use) => {
+      if (use.used.amount > (old?.used.amount ?? 0)) return 'record';
+      if (!old) return 'limit_added';
+      return use.limit.amount < old.limit.amount ? 'limit_changed' : null;
+    });
+  });
+  if (warnings.length === 0) return false;
+  found.set(database, [...(found.get(database) ?? []), ...warnings]);
+  return true;
+}
+
+export function takeSyncWarnings({
+  database,
+}: Pick<SyncContext, 'database'>): readonly NewWarning[] {
+  const warnings = found.get(database) ?? [];
+  found.delete(database);
+  return warnings;
+}

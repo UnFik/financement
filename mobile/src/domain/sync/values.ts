@@ -27,6 +27,7 @@ function selectedDayKey(values: ItemValues): string {
 
 export function comparisonKey(type: string, values: ItemValues | null): string {
   if (values === null) return 'removed';
+  if (type === 'warning') return type;
   if (typeof values.deleted_at === 'number') return 'deleted';
   if (type === 'start_day') return selectedDayKey(values);
   const ignored = [...alwaysIgnored, ...(ignoredByType[type] ?? [])];

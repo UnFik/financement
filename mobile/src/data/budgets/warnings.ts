@@ -21,13 +21,13 @@ type Writer = Pick<DataContext, 'now' | 'timeZone'>;
 const percentages = { near: 80, reached: 100 } as const;
 const thresholds: readonly Threshold[] = ['near', 'reached'];
 
-interface CurrentBudget {
+export interface CurrentBudget {
   readonly category: CategoryLabel;
   readonly limitId: string;
   readonly use: BudgetUse;
 }
 
-async function readCurrent(sql: Sql, context: Writer): Promise<CurrentBudget[]> {
+export async function readCurrent(sql: Sql, context: Writer): Promise<CurrentBudget[]> {
   const state = await readBudgetState(sql);
   if (state.limits.length === 0) return [];
   const { current } = openPeriods(state.plan, todayOf(context));
@@ -81,6 +81,26 @@ async function saveWarnings(
   return warning && percentages[warning];
 }
 
+type CauseOf = (old: BudgetUse | undefined, use: BudgetUse) => WarningCause | null;
+
+export async function warnSince(
+  sql: Sql,
+  context: Writer,
+  before: readonly CurrentBudget[],
+  causeOf: CauseOf,
+): Promise<NewWarning[]> {
+  const warnings: NewWarning[] = [];
+  for (const budget of await readCurrent(sql, context)) {
+    const { category, use } = budget;
+    const old = before.find((found) => found.category.id === category.id)?.use;
+    const cause = causeOf(old, use);
+    if (!cause) continue;
+    const threshold = await saveWarnings(sql, context, budget, cause);
+    if (threshold) warnings.push({ category, threshold, use });
+  }
+  return warnings;
+}
+
 export async function withBudgetWarnings<Result>(
   sql: Sql,
   context: Writer,
@@ -89,17 +109,12 @@ export async function withBudgetWarnings<Result>(
 ): Promise<{ result: Result; warnings: NewWarning[] }> {
   const before = await readCurrent(sql, context);
   const result = await write();
-  const warnings: NewWarning[] = [];
-  for (const budget of await readCurrent(sql, context)) {
-    const { category, use } = budget;
-    const old = before.find((found) => found.category.id === category.id)?.use;
+  const warnings = await warnSince(sql, context, before, (old, use) => {
     const isCloser =
       cause === 'record'
         ? use.used.amount > (old?.used.amount ?? 0)
         : !old || use.limit.amount < old.limit.amount;
-    if (!isCloser) continue;
-    const threshold = await saveWarnings(sql, context, budget, cause);
-    if (threshold) warnings.push({ category, threshold, use });
-  }
+    return isCloser ? cause : null;
+  });
   return { result, warnings };
 }

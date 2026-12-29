@@ -29,6 +29,7 @@ import {
   type CopyAccess,
   type SyncContext,
 } from './syncState';
+import { recountRefunds } from '@/data/records/refundRows';
 import { closeByRemoval, savePlaces, saveVersion } from './versionRows';
 
 const PAGE_SIZE = 100;
@@ -169,6 +170,7 @@ export async function takeChanges(
       await takeAccepted(sql, context, access, change, place, touched);
     }
     await applyItems(sql, context, [...touched.values()].sort(inApplyOrder));
+    if (changes.length > 0) await recountRefunds(sql);
     if ((await requireState(sql)).is_joined === 1) {
       await refreshShownNames(sql, context.builtInNames);
     }

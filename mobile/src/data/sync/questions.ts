@@ -37,7 +37,7 @@ export interface Question {
 }
 
 export interface BudgetItem {
-  readonly type: 'limit' | 'start_day';
+  readonly type: 'limit' | 'start_day' | 'refund';
   readonly id: string;
 }
 

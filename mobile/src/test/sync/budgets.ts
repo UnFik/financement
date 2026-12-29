@@ -80,6 +80,16 @@ export async function decisionCount({ context }: Phone) {
 }
 
 export function describeOptions(phone: Phone, question: BudgetQuestion) {
+  if (question.kind === 'refunds') return [];
+  if (question.kind === 'refunded_deletion') {
+    return question.options.map(({ id }) => id.split(':')[0]!);
+  }
+  if (question.kind === 'refund') {
+    return question.options.map(({ amount, isDeleted, isThisPhone }) => {
+      const value = isDeleted ? 'deleted' : String(whole(amount.amount));
+      return `${value} ${isThisPhone ? 'this' : 'other'}`;
+    });
+  }
   if (question.kind === 'start_day') {
     return question.options.map(({ startDay }) => `day ${startDay}`);
   }

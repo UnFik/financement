@@ -1,3 +1,4 @@
+import { recountRefunds } from '@/data/records/refundRows';
 import { countUnsent } from './outbox';
 import { settleJoin } from './join';
 import { connectSession, giveNewerList, refreshList } from './listSync';
@@ -17,6 +18,7 @@ import {
   type SyncContext,
 } from './syncState';
 import type { Session } from '@/data/server/sendRequest';
+import { rememberBudgets, warnAfterSync } from './syncWarnings';
 import { takeTurn } from './turns';
 
 export type SyncOutcome =
@@ -97,6 +99,7 @@ async function beginAgain({ database }: SyncContext) {
     await updateState(sql, { generation: null, last_place: 0, session_check: null });
     await sql.run('UPDATE sync_versions SET place = NULL');
     await sql.run('UPDATE sync_chain SET is_on_server = 0');
+    await recountRefunds(sql);
   });
 }
 
@@ -128,6 +131,7 @@ async function connect(context: SyncContext, session: Session) {
 
 async function exchangeChanges(context: SyncContext, session: Session) {
   const { database, now } = context;
+  await rememberBudgets(context);
   await takeKept(context, ['newer'], false);
   await stopIfNewer(database);
   for (let round = 0; round < MAX_ROUNDS; round += 1) {
@@ -137,7 +141,7 @@ async function exchangeChanges(context: SyncContext, session: Session) {
     const isRepaired = await repairOwn(context, session, own);
     const isSent =
       (await requireState(database)).is_joined === 1 && (await sendAll(context, session));
-    if (isRepaired || isSent) continue;
+    if (isRepaired || isSent || (await warnAfterSync(context))) continue;
     await database.write((sql) => updateState(sql, { synced_at: now() }));
     return;
   }

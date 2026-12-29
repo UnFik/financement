@@ -8,7 +8,7 @@ import { addDays, daysBetween, type LocalDate } from '@/domain/localDate';
 import { deleteWithExpense, restoreWithExpense } from './expenseRefunds';
 import { readRecords } from './recordReader';
 import { readFee, readSavedRecord, updateRecord } from './recordRows';
-import { readRefunds } from './refundRows';
+import { readRefunds, recountRefunds } from './refundRows';
 
 export interface DeletedRecord {
   readonly record: MoneyRecord;
@@ -41,20 +41,49 @@ export function deleteRecord(context: DataContext, id: string): Promise<WriteEff
   });
 }
 
+async function bringBack(
+  sql: Sql,
+  context: DataContext,
+  { row, records }: Awaited<ReturnType<typeof readWithFee>>,
+  write: () => Promise<void>,
+): Promise<WriteEffects> {
+  const walletIds = [row.wallet_id, row.destination_wallet_id];
+  const move = { walletIds, date: row.local_date, keeps: 'opening_balance' } as const;
+  return writeWithWallets(sql, context, { walletIds, move }, async () => {
+    for (const record of records) {
+      await updateRecord(sql, context, record, { deleted_at: null, deleted_date: null });
+    }
+    await write();
+  });
+}
+
+export async function keepRefundedExpense(
+  sql: Sql,
+  context: DataContext,
+  id: string,
+): Promise<void> {
+  await bringBack(sql, context, await readWithFee(sql, id), () => recountRefunds(sql, [id]));
+}
+
+export async function deleteKeptRefunds(sql: Sql, context: DataContext, id: string): Promise<void> {
+  const { row } = await readWithFee(sql, id);
+  const { deleted_at: deletedAt, deleted_date: deletedDate } = row;
+  if (deletedAt === null || deletedDate === null) return;
+  const walletIds = [row.wallet_id, row.destination_wallet_id];
+  await writeWithWallets(sql, context, { walletIds }, () =>
+    deleteWithExpense(sql, context, id, { deleted_at: deletedAt, deleted_date: deletedDate }),
+  );
+}
+
 export function restoreRecord(context: DataContext, id: string): Promise<WriteEffects> {
   return context.database.write(async (sql) => {
     const { row, records } = await readWithFee(sql, id);
     if (row.deleted_date === null || row.deleted_at === null) return noEffects;
     const deletedAt = row.deleted_at;
     if (row.deleted_date <= lastExpiredDate(context)) throw new DomainError('record_not_found');
-    const walletIds = [row.wallet_id, row.destination_wallet_id];
-    const move = { walletIds, date: row.local_date, keeps: 'opening_balance' } as const;
-    return writeWithWallets(sql, context, { walletIds, move }, async () => {
-      for (const record of records) {
-        await updateRecord(sql, context, record, { deleted_at: null, deleted_date: null });
-      }
-      await restoreWithExpense(sql, context, id, deletedAt);
-    });
+    return bringBack(sql, context, { row, records }, () =>
+      restoreWithExpense(sql, context, id, deletedAt),
+    );
   });
 }
 

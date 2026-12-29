@@ -1,0 +1,111 @@
+import { randomUUID } from 'node:crypto';
+import { getPeriodBudgets } from '@/data/budgets/periodBudgets';
+import { saveRecord } from '@/data/records/recordRepository';
+import { rupiah } from '@/domain/money';
+import { takeSyncWarnings } from './syncWarnings';
+import { categoryOf, move, setLimit, spendIn, type Name } from '@/test/sync/budgets';
+import { noConnection } from '@/test/sync/network';
+import { mustSync, startTeam, type Phone } from '@/test/sync/phones';
+
+jest.mock('expo-crypto', () => jest.requireActual('@/data/crypto/webCrypto'));
+
+const team = startTeam();
+const whole = (amount: number) => amount / rupiah(1).amount;
+
+async function pair(name: Name) {
+  const made = await team.pair();
+  const { first, second } = made;
+  for (const phone of [first, second]) phone.context.setNow('2026-12-21T10:00:00+07:00');
+  const wallet = await first.addWallet('Tunai', 5_000_000);
+  await setLimit(first, name, 1_000_000);
+  await mustSync(first, second);
+  return { ...made, wallet };
+}
+
+async function budgetOf(phone: Phone, name: Name) {
+  const { budgets } = await getPeriodBudgets(phone.context);
+  const { use } = budgets.find(({ category }) => category.id === categoryOf(phone, name))!;
+  return { used: whole(use.used.amount), limit: whole(use.limit.amount) };
+}
+
+const shownBy = (phone: Phone) =>
+  takeSyncWarnings(phone.context).map(({ threshold, use }) => ({
+    threshold,
+    left: whole(use.limit.amount - use.used.amount),
+  }));
+
+async function save(phone: Phone, walletId: string, name: Name, value: number) {
+  const input = { id: randomUUID(), walletId, name: `Belanja ${name}`, amount: rupiah(value) };
+  const expense = phone.fixtures.expense({ ...input, categoryId: categoryOf(phone, name) });
+  const { warnings } = await saveRecord(phone.context, expense);
+  return warnings;
+}
+
+const warningsOn = (phone: Phone) => phone.count('budget_warnings');
+
+async function expectSameOnTheTwo(first: Phone, second: Phone, name: Name) {
+  expect(await budgetOf(second, name)).toEqual(await budgetOf(first, name));
+  expect(await warningsOn(second)).toBe(await warningsOn(first));
+}
+
+describe('a warning is not repeated on the other phone', () => {
+  it('ANG-8: gives no warning for one that the other phone already gave', async () => {
+    const { first, second, wallet } = await pair('fun');
+    await spendIn(first, wallet, 'fun', 800_000);
+    await mustSync(first, second);
+    expect(shownBy(second)).toEqual([]);
+    expect(await save(second, wallet, 'fun', 20_000)).toEqual([]);
+    await mustSync(second, first);
+    expect(shownBy(first)).toEqual([]);
+    await expectSameOnTheTwo(first, second, 'fun');
+    expect(await warningsOn(first)).toBe(1);
+  });
+
+  it('ANG-2: warns once when only the sum of the two phones passes the threshold', async () => {
+    const { first, second, wallet } = await pair('fun');
+    await spendIn(first, wallet, 'fun', 500_000);
+    await spendIn(second, wallet, 'fun', 350_000);
+    await mustSync(second);
+    expect(shownBy(second)).toEqual([]);
+    await mustSync(first);
+    expect(shownBy(first)).toEqual([{ threshold: 80, left: 150_000 }]);
+    expect(await first.unsent()).toBe(0);
+    await mustSync(second);
+    expect(shownBy(second)).toEqual([]);
+    await expectSameOnTheTwo(first, second, 'fun');
+    expect(await warningsOn(second)).toBe(1);
+  });
+
+  it('ANG-8: gives no warning again after a move on the other phone', async () => {
+    const { first, second, wallet } = await pair('travel');
+    await setLimit(first, 'food', 100_000);
+    await spendIn(first, wallet, 'food', 240_000);
+    await spendIn(first, wallet, 'travel', 720_000);
+    await mustSync(first, second);
+    await move(first, 'travel', 140_000);
+    await mustSync(first, second);
+    expect(shownBy(second)).toEqual([]);
+    const before = await warningsOn(second);
+    expect(await save(second, wallet, 'travel', 40_000)).toEqual([]);
+    expect(await warningsOn(second)).toBe(before);
+    await mustSync(second, first);
+    expect(shownBy(first)).toEqual([]);
+    expect(await budgetOf(first, 'travel')).toEqual({ used: 760_000, limit: 860_000 });
+    await expectSameOnTheTwo(first, second, 'travel');
+  });
+
+  it('SINK-6: keeps the warnings of a sync that fails for the next sync', async () => {
+    const { first, second, wallet } = await pair('fun');
+    await spendIn(first, wallet, 'fun', 500_000);
+    await spendIn(second, wallet, 'fun', 350_000);
+    await mustSync(second);
+    team.network.on('POST /v1/copy/changes', noConnection);
+    expect(await first.sync()).toMatchObject({ code: 'failed' });
+    expect(shownBy(first)).toEqual([]);
+    expect(await first.count("settings WHERE key = 'syncBudgetsBefore'")).toBe(1);
+    team.network.goOnline();
+    await mustSync(first);
+    expect(shownBy(first)).toEqual([{ threshold: 80, left: 150_000 }]);
+    expect(await first.count("settings WHERE key = 'syncBudgetsBefore'")).toBe(0);
+  });
+});

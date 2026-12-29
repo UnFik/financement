@@ -300,7 +300,7 @@ Not used: a new `period_start` in each row after a change of the day, because th
 `status` is `given` or `not_sent`. `reason` is null for `given`, and one of `same_record`, `limit_moved`, `limit_changed`, `limit_added` and `limit_copied` for `not_sent`. A row that is not there means "Menunggu". `domain/budgets/budgetWarning.ts` decides which row comes.
 
 - The app writes the row in the same transaction as the record or the limit, before it shows the warning. After a stop, the app does not show it again. A stop directly after the write can thus lose the warning, but "Perlu ditindak" still shows the category.
-- After each sync, the app calculates the thresholds again for the limits that changed. It does this only after the last page, so that a known warning of the other phone comes first. This gives "Only the sum passes the threshold".
+- After each sync, the app calculates the thresholds again for the limits that changed. It does this only after the last page, so that a known warning of the other phone comes first. This gives "Only the sum passes the threshold". The phone keeps the use and the limit of each budget from before the sync in `settings`, until this calculation, also when the sync stops between two pages.
 - The two versions `given` and `not_sent` make no question. The first one of the server counts. For the user both mean: no more warning.
 - A warning stays when its limit is deleted. It has no foreign key, because the limit of a second period perhaps has no row.
 - An app that joins calculates nothing before the user selected and the first complete sync ended.

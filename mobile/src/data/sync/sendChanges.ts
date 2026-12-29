@@ -26,6 +26,7 @@ import {
   type SyncContext,
 } from './syncState';
 import { savePlaces } from './versionRows';
+import { recountRefunds } from '@/data/records/refundRows';
 
 const LARGEST_SEND = 1_300_000;
 
@@ -267,6 +268,7 @@ async function confirm(
     sql,
     new Map(rows.map(({ change_id: id }, index) => [id, places[index] ?? null])),
   );
+  await recountRefunds(sql);
 }
 
 export async function sendLocked(context: SyncContext, session: Session): Promise<boolean> {
