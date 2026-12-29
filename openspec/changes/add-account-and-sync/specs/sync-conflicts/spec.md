@@ -103,6 +103,31 @@ When two phones change the same wallet, category or favorite offline, the app SH
 - **WHEN** the three phones connect
 - **THEN** the page shows the three versions, and the user can select each of them (screen in work)
 
+### Requirement: The balance date stays correct after a sync
+After a sync, the app SHALL NOT show a balance date after the date of the first record of the wallet (owner decision 73). When the stored date is later, the app SHALL show the date of the first record. A record in the trash SHALL NOT count. The opening amount and the balance SHALL stay the same. The app SHALL NOT make a change or a question because of this rule.
+
+#### Scenario: An earlier record from a different phone
+- **GIVEN** "Tunai" has a balance date of 1 December 2026, an opening balance of Rp 100.000 and no record
+- **AND** HP A changes the balance date offline to 20 December 2026, and HP B saves an expense of Rp 20.000 on 19 December 2026 offline
+- **WHEN** the two phones connect
+- **THEN** the two phones show the balance date 19 December 2026, the opening balance Rp 100.000 and the balance Rp 80.000
+- **AND** no phone asks the user, and no phone has a new change to send
+
+#### Scenario: The user selects the later date
+- **GIVEN** "Tunai" has two versions with the balance dates 1 December 2026 and 20 December 2026, and its first record is on 19 December 2026
+- **WHEN** the user selects the version of 20 December 2026
+- **THEN** the two phones show the balance date 19 December 2026, and the mark goes away
+
+#### Scenario: The first record goes to the trash
+- **GIVEN** the stored balance date is 20 December 2026, the app shows 19 December 2026, and the only record before 20 December is on 19 December
+- **WHEN** the user moves this record to the trash
+- **THEN** the app shows the balance date 20 December 2026
+
+#### Scenario: Change only the name of the wallet
+- **GIVEN** the stored balance date is 20 December 2026, and the app shows 19 December 2026
+- **WHEN** the user changes only the name of the wallet and saves
+- **THEN** the change has the new name and the stored balance date 20 December 2026
+
 ### Requirement: A deletion and a change need a decision
 When one phone deletes a record or a favorite and another phone changes it offline, the item SHALL NOT be lost silently (SINK-6, UMUM-5). Until the decision, all connected phones SHALL show the changed version with a mark, and the balances SHALL include it. The user SHALL select to keep it or to delete it.
 

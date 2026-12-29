@@ -5,7 +5,7 @@
 1. Sections 1 to 4 start first. They do not use the format of the locked data.
 2. Section 5 starts after 2.6. The app can use a test server that gives the answers of the design until then.
 3. **Gate: open since 29 December 2026.** The Tech Lead Manager accepted `design.md` with F1 to F13, and section 3 is complete. `Shared/projects/financement-tahap-2.md` has F1 to F13.
-4. Sections 6 and 7 start together. They are complete, and the Tech Lead Manager accepted them on 29 December 2026. Section 8 can start. Section 9 can build screens with values from props before section 8 is complete.
+4. Sections 5, 6, 7 and 8.1 to 8.8 are complete. The Tech Lead Manager accepted them on 29 December 2026. Section 9 and tasks 8.9 to 8.11 can start at the same time.
 5. Sections 11 and 12 come last.
 
 The changes of stage 1 go into the archive before this change.
@@ -92,6 +92,9 @@ Keep the test page out of the product: use a separate entry file outside `mobile
 - [x] 8.6 Add the sign-out, the stop of the sync and the later message to the server. Test: each scenario of the spec `sync-exit` (SINK-9, SINK-10, F12)
 - [x] 8.7 Stop the sync when a change or a list entry has a newer format. Test: each scenario of "An app that is too old stops the sync safely" in `sync`, and the change is read after the update
 - [x] 8.8 Send the permanent removal after 30 days. Test: each scenario of the spec `trash` with two phones (CAT-6)
+- [ ] 8.9 Calculate the balance date when the app reads a wallet (decision 8). Test: each scenario of "The balance date stays correct after a sync" in `sync-conflicts`, with two databases and the real server (owner decision 73)
+- [ ] 8.10 Delete the old file and its key after "Keluar dan hapus dari HP", also when the app stops in the middle (decision 17). Test: a stop at each step and then a new start, a stop before the change to the new file deletes nothing, and "Mulai baru" keeps the old file (SINK-9)
+- [ ] 8.11 Add the native packages of this stage and make the test build for the emulator. Test: the build reaches the server on `127.0.0.1` with `adb reverse`, airplane mode gives "no internet", and the return to the front starts a sync
 
 ## 9. Sync screens (Mobile Developer 2)
 
@@ -103,6 +106,9 @@ Keep the test page out of the product: use a separate entry file outside `mobile
 - [ ] 9.6 Add the sign-out and the deletion of the copy. Test: the number of unsent changes is correct, and the deletion of the copy asks for the password (SINK-9, SINK-10, F10)
 - [ ] 9.7 End the introduction after the records of the account are open. Test: each scenario of the spec `onboarding`
 - [ ] 9.8 Show the true state of the account and the sync in "Pengaturan". Test: each scenario of "\"Pengaturan\" shows no false state" in `app-navigation` (UMUM-3)
+- [ ] 9.9 Start the sync schedule in the app. Test: a write starts a sync, all pages show received items without a restart, and after "Keluar dan hapus dari HP" the app uses the new database
+- [ ] 9.10 Correct section 5: the page "Buat akun" does not name shared wallets, and "Buka aplikasi email" opens the inbox and not a new email. Test: the text, and the intent on the emulator. If the inbox does not open there, remove the button (UMUM-3)
+- [ ] 9.11 Show the names of decision 24 on all pages, in the search, on the decision page and in the check for a name that is in use. Test: "Tunai" and "Tunai (2)" on each of these pages, and a save without a new name keeps the stored name (owner decision 142)
 
 ## 10. Local use of the server (Backend Developer)
 

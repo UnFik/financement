@@ -158,6 +158,8 @@ One phone only used a favorite, and another phone deleted it. The PRD does not t
 | Design screen 10 names only the email, the sync time, the number and size of the data, and shared wallets | The text also needs the other data of F13. The scenario "Read what stays visible" has the complete list |
 | Design screen 36 shows the time of the last use of each phone ("Terakhir aktif 20 Des, 19.12"). `design.md` does not send this time to the phones, and the server writes it one time each day | The specs do not have this time. The Tech Lead Manager decides: remove it from the screen or add it to the design |
 | Design screen 36 tells the user to replace the recovery code after "Lepas" | SINK-23 replaces the code in the same step. The text of the screen must change |
+| Design screens 33C and 33D show the model of the new phone. The QR has no name (decision 15 of `design.md`) | The screens say "HP baru" until the name arrives with the sync |
+| Design screen 08 says that an account is necessary for shared wallets. They do not exist in stage 2, and UMUM-3 forbids a false state | The page "Buat akun" names only the sync and the backup |
 | Two phones of the same model have the same name in the list. The PRD and `design.md` do not tell how the user sees the difference | The scenario "Two phones of the same model" needs a visible difference. The design team and the Backend Developer select it |
 
 ### Technical details that this change adds

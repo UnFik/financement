@@ -39,7 +39,7 @@ The old phone SHALL be able to open the records on the new phone with a scan of 
 - **THEN** HP A tells it, and HP B stays locked
 
 #### Scenario: The user does not confirm
-- **GIVEN** the user scanned the QR of HP B with HP A, and HP A shows the name of HP B
+- **GIVEN** the user scanned the QR of HP B with HP A, and HP A asks for a confirmation for "HP baru"
 - **WHEN** the user goes back without the password
 - **THEN** HP B stays locked and gets no access
 

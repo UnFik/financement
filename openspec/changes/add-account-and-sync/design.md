@@ -303,6 +303,12 @@ After each page, the app checks the rules of stage 1 that two phones can break t
 - A record whose wallet or category did not arrive waits in `sync_inbox`.
 - The app calculates the shown names again (decision 24).
 
+**The balance date after a sync.** The selection of a version, or a record that another phone made offline, can put the first record of a wallet before its stored balance date. Owner decision 73 forbids this for one phone. The app does not write a change for it, because two phones could then make a question that no user caused. The app calculates the balance date when it reads the wallet: it is the earlier one of the stored date and the date of the first record that is not in the trash.
+
+- All pages and all checks take the calculated date. The decision page shows the stored date of each version, so that the user can see the difference between them.
+- The opening amount and the balance stay the same, because the balance is the opening amount and all records.
+- When the user saves the wallet without a change of the date, the stored date stays. A new date is a normal change of the wallet.
+
 Not used: "the last write wins", because it loses a version without a question. Not used: a comparison in the server, because the server cannot read the values, and after a restore it would refuse correct changes. Not used: a mix of fields, because the spec forbids it.
 
 ### 9. Deletion, trash and permanent removal
@@ -693,6 +699,8 @@ The keys come from the screen and the approval comes back with the secret. Thus 
 
 `expo-camera` asks for the permission only when the user opens the scan. Its setting `recordAudioAndroid` must be `false`, because the default adds the microphone permission. **Phone test**: show and scan the QR.
 
+**The QR has no name.** The page before the approval cannot show the model of HP B, because the QR has only the 144 bytes above and a name from the server has no proof. The page says "HP baru". After the approval, HP A shows the name when the item `phone` of HP B arrives. Until then it says "HP baru".
+
 Not used: only an id in the QR, because HP A must then trust the keys from the server.
 
 ### 16. Replacement of the data key
@@ -725,6 +733,9 @@ Not used: only an id in the QR, because HP A must then trust the keys from the s
 - **App too old (`update_needed`).** A change or a list entry has a higher format number. The sync stops, the page asks for an update, and local records continue. The phone keeps the received change and reads it after the update.
 - **Problem with the list (`list_problem`).** A list entry is not correct, or two phones know a different entry (`list_fork`). The sync stops, and local records continue.
 - **"Keluar dan hapus dari HP"** makes a new empty database first and then deletes the old file and its key.
+  - Before the app changes to the new file, it saves the number of the old file in the key store as "to delete". After the change, it erases the tables, closes the old database, deletes its file and its key, and removes this number.
+  - When the app stops in the middle, the next start completes the deletion. When the number is the number of the current file, the change did not occur: the app only removes the number and deletes nothing.
+  - "Mulai baru" for a file that the app cannot read does not save this number. Thus that file stays, as in stage 1.
 - **Account deleted (owner decision 143).** The user selects "keep" or "delete" for the records on this phone. The phone stores the selection before the request. It deletes the records only after the server confirms the deletion, or answers `account_deleted` to a repeat. When the server cannot be reached, nothing is deleted. The other phones keep their records and go to `signed_out`.
 
 ### 18. Damaged and missing changes
@@ -1021,7 +1032,7 @@ The Tech Lead Manager granted all of them on 29 December 2026. The slug in `app.
 |---|---|
 | `docs/architecture.md` | The queue is a separate table (decision 6), and three new folders (decision 23) |
 | `mobile/src/data/migrations`, `mobile/src/data/database` | Migrations 003, 004 and 005, and the change to a new file at a sign-out |
-| `mobile/package.json` | `@noble/curves`, `@noble/hashes`, `qr`, `expo-camera`, `expo-network` |
+| `mobile/package.json` | `@noble/curves`, `@noble/hashes`, `qr`, `expo-camera`, `expo-network`, `expo-intent-launcher` (only to open the email app) |
 | `mobile/jest.config.js` | `transformIgnorePatterns` for the ES modules |
 | `mobile/app.json` | Camera without microphone, scheme `financement`, package `com.unfik.financement` (owner decision 112), HTTP for `127.0.0.1` in the test build |
 | `server/` | New folder, with its own check |
