@@ -50,6 +50,11 @@ export async function readPlaces(
     [type],
   );
   if (items.length === 0) return new Map();
+  const edited = await sql.all<{ id: string }>(
+    'SELECT item_id AS id FROM sync_outbox WHERE type = ?',
+    [type],
+  );
+  const unsent = new Set(edited.map(({ id }) => id));
   const known = await readAllVersions(
     sql,
     items.map(({ id }) => ({ type: type as SyncedType, id })),
@@ -60,7 +65,7 @@ export async function readPlaces(
       return [
         items[index]!.id,
         {
-          place: resolution.shown?.place ?? null,
+          place: unsent.has(items[index]!.id) ? null : (resolution.shown?.place ?? null),
           firstPlace: placed.length > 0 ? Math.min(...placed) : null,
         },
       ];

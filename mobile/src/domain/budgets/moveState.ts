@@ -151,7 +151,10 @@ export function applyMoves(
     }
     const winner = replaced.get(move.id);
     if (winner !== undefined) {
-      if (move.values.instead_of.includes(winner)) marks.push({ moveId: move.id, limitIds: both });
+      const isOpen =
+        move.values.instead_of.includes(winner) &&
+        move.values.turn >= (moves.find(({ id }) => id === winner)?.values.turn ?? 0);
+      if (isOpen) marks.push({ moveId: move.id, limitIds: both });
       continue;
     }
     const sides = both.map((id) => toSide(entries.get(id), id, move, gone));

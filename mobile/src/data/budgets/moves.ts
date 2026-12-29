@@ -52,16 +52,22 @@ function baseOf(state: BudgetState, period: Period, categoryId: string): [string
   return [limit.id, base];
 }
 
-async function writeMove(sql: Sql, context: DataContext, state: BudgetState, after: MoveValues) {
-  const id = moveId(after);
+export async function writeMove(
+  sql: Sql,
+  context: DataContext,
+  state: BudgetState,
+  id: string,
+  after: MoveValues,
+) {
   const before = state.allMoves.find((move) => move.id === id)?.values ?? null;
   await sql.run(
     `INSERT INTO limit_moves
        (id, source_id, target_id, amount, bases, over, instead_of, turn, is_based_again,
         created_at, updated_at, deleted_at)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-     ON CONFLICT (id) DO UPDATE SET over = excluded.over, instead_of = excluded.instead_of,
-       turn = excluded.turn, is_based_again = excluded.is_based_again,
+     ON CONFLICT (id) DO UPDATE SET bases = excluded.bases, over = excluded.over,
+       instead_of = excluded.instead_of, turn = excluded.turn,
+       is_based_again = excluded.is_based_again, created_at = excluded.created_at,
        updated_at = excluded.updated_at, deleted_at = excluded.deleted_at`,
     [
       id,
@@ -102,7 +108,7 @@ export function saveMove(
       const source = baseOf(state, current, sourceCategoryId);
       const target = baseOf(state, current, targetCategoryId);
       const now = context.now();
-      await writeMove(sql, context, state, {
+      const move: MoveValues = {
         source_id: source[0],
         target_id: target[0],
         amount: amount.amount,
@@ -114,7 +120,8 @@ export function saveMove(
         created_at: now,
         updated_at: now,
         deleted_at: null,
-      });
+      };
+      await writeMove(sql, context, state, moveId(move), move);
     });
     return { isMoved: true, warnings };
   });

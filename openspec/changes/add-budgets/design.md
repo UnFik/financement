@@ -242,7 +242,7 @@ A selection must apply to the complete move, also when the connection stops afte
 
 - When the base is not possible now, because other moves came between, the selection takes the present state as the new base. `is_based_again` is then true, and the order uses the place of this version.
 - A move in `instead_of` does not count and has no mark. Thus "Hiburan" as the source gives Rp 2.680.000, Rp 1.200.000 and Rp 820.000.
-- When two phones answer offline with different moves, a kept move is before a deleted one, then the higher `turn`, then the order of the server. The other one gets a mark. The result follows from the rule for two different selections of stage 2.
+- When two phones answer offline with different moves, a kept move is before a deleted one, then the higher `turn`, then the order of the server. The other one gets a mark while its `turn` is not lower than the `turn` of the winner. Thus the next selection ends the question. The result follows from the rule for two different selections of stage 2.
 - The panel shows a move only when the two limits are on the phone.
 
 **Measured**: 282 of 282 selections of a move in the random runs answered the question. The first version of these rules did not have `turn`, and some answers had no effect.

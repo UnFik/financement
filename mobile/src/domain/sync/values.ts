@@ -2,6 +2,13 @@ export type ItemValues = Readonly<Record<string, unknown>>;
 
 const alwaysIgnored = ['updated_at', 'last_used_at'];
 
+const ignoredByType: Readonly<Record<string, readonly string[]>> = {
+  category: ['created_at'],
+  limit: ['created_at', 'made_in'],
+  move: ['created_at'],
+  refund: ['created_at'],
+};
+
 function inKeyOrder(value: unknown, ignored: readonly string[]): unknown {
   if (Array.isArray(value)) return value.map((entry) => inKeyOrder(entry, ignored));
   if (typeof value !== 'object' || value === null) return value;
@@ -16,7 +23,7 @@ function inKeyOrder(value: unknown, ignored: readonly string[]): unknown {
 export function comparisonKey(type: string, values: ItemValues | null): string {
   if (values === null) return 'removed';
   if (typeof values.deleted_at === 'number') return 'deleted';
-  const ignored = type === 'category' ? [...alwaysIgnored, 'created_at'] : alwaysIgnored;
+  const ignored = [...alwaysIgnored, ...(ignoredByType[type] ?? [])];
   return JSON.stringify(inKeyOrder(values, ignored));
 }
 

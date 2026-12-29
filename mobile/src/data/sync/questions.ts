@@ -36,15 +36,22 @@ export interface Question {
   readonly differences: readonly string[];
 }
 
+export interface LimitItem {
+  readonly type: 'limit';
+  readonly id: string;
+}
+
+type ChoosableItem = QuestionItem | LimitItem;
+
 export interface Selection {
-  readonly item: QuestionItem;
+  readonly item: ChoosableItem;
   readonly versionId: string;
   readonly seen: readonly string[];
 }
 
 export type SelectionResult = 'saved' | 'changed' | 'not_ready';
 
-const ignoredFields = ['updated_at', 'last_used_at', 'created_at'];
+const ignoredFields = ['updated_at', 'last_used_at', 'created_at', 'made_in'];
 
 function differencesOf(versions: readonly QuestionVersion[]): string[] {
   const values = versions.flatMap((version) =>
@@ -61,11 +68,11 @@ function differencesOf(versions: readonly QuestionVersion[]): string[] {
     .sort();
 }
 
-function distinct(open: readonly Version[]): Version[] {
+export function distinct(open: readonly Version[]): Version[] {
   return open.filter(({ key }, index) => open.findIndex((other) => other.key === key) === index);
 }
 
-async function prepareWaitingEdits(context: SyncContext) {
+export async function prepareWaitingEdits(context: SyncContext) {
   const { database } = context;
   const edited = `SELECT o.type, o.item_id AS id FROM sync_outbox o
     WHERE o.is_too_large = 0 AND (
@@ -81,13 +88,19 @@ async function prepareWaitingEdits(context: SyncContext) {
   });
 }
 
-async function readQuestions(sql: Sql) {
-  const items = await sql.all<QuestionItem>(
+const listedTypes: readonly QuestionItem['type'][] = ['wallet', 'category', 'record', 'favorite'];
+
+export async function readQuestions<Item extends ChoosableItem>(
+  sql: Sql,
+  types: readonly Item['type'][],
+) {
+  const items = await sql.all<Item>(
     `SELECT type, item_id AS id FROM sync_versions
-     WHERE content IS NOT NULL AND type IN ('wallet', 'category', 'record', 'favorite')
+     WHERE content IS NOT NULL AND type IN (SELECT value FROM json_each(?))
      GROUP BY type, item_id HAVING count(*) > 1 ORDER BY min(place), item_id`,
+    [JSON.stringify(types)],
   );
-  const questions: { item: QuestionItem; known: KnownVersions }[] = [];
+  const questions: { item: Item; known: KnownVersions }[] = [];
   for (const item of items) {
     const known = await readVersions(sql, item);
     if (known.resolution.isQuestion) questions.push({ item, known });
@@ -98,17 +111,25 @@ async function readQuestions(sql: Sql) {
 export async function listQuestionItems({
   database,
 }: Pick<DataContext, 'database'>): Promise<QuestionItem[]> {
-  return (await readQuestions(database)).map(({ item }) => item);
+  return (await readQuestions<QuestionItem>(database, listedTypes)).map(({ item }) => item);
+}
+
+export async function readPhoneNames(sql: Sql) {
+  const state = await readState(sql);
+  const names = await sql.all<{ id: string; name: string | null }>(
+    'SELECT phone_id AS id, name FROM sync_phones',
+  );
+  return (phone: string) => ({
+    phoneName: names.find((entry) => entry.id === phone)?.name ?? null,
+    isThisPhone: phone === state?.phone_id,
+  });
 }
 
 export async function listQuestions(context: SyncContext): Promise<Question[]> {
   const { database } = context;
   await prepareWaitingEdits(context);
-  const state = await readState(database);
-  const names = await database.all<{ id: string; name: string | null }>(
-    'SELECT phone_id AS id, name FROM sync_phones',
-  );
-  return (await readQuestions(database)).flatMap(({ item, known }) => {
+  const phoneOf = await readPhoneNames(database);
+  return (await readQuestions<QuestionItem>(database, listedTypes)).flatMap(({ item, known }) => {
     const { shown, open } = known.resolution;
     if (!shown) return [];
     const versions = distinct(open).map(({ id, kind, phone }): QuestionVersion => {
@@ -116,8 +137,7 @@ export async function listQuestions(context: SyncContext): Promise<Question[]> {
         id,
         kind: kind === 'kept' ? 'kept' : 'deleted',
         values: known.contents.get(id)?.values ?? null,
-        phoneName: names.find((entry) => entry.id === phone)?.name ?? null,
-        isThisPhone: phone === state?.phone_id,
+        ...phoneOf(phone),
       };
     });
     return [
@@ -138,7 +158,7 @@ const feeOf = (values: ItemValues) => (values.fee ?? null) as ItemValues | null;
 async function saveReplaced(
   sql: Sql,
   context: SyncContext,
-  { type, id }: QuestionItem,
+  { type, id }: ChoosableItem,
   before: ItemValues,
   after: ItemValues,
 ) {
@@ -165,7 +185,7 @@ async function saveReplaced(
 async function selectValues(
   sql: Sql,
   context: SyncContext,
-  item: QuestionItem,
+  item: ChoosableItem,
   { versions, contents, resolution: { open } }: KnownVersions,
   chosen: Version,
 ): Promise<SelectionResult> {
@@ -187,25 +207,30 @@ async function selectValues(
   return 'saved';
 }
 
-export function chooseVersion(
+export async function selectVersion(
+  sql: Sql,
   context: SyncContext,
   { item, versionId, seen }: Selection,
 ): Promise<SelectionResult> {
-  return context.database.write(async (sql) => {
-    await prepareItem(sql, context, item);
-    const known = await readVersions(sql, item);
-    const { open, isQuestion } = known.resolution;
-    const present = distinct(open).map(({ id }) => id);
-    const chosen = open.find(({ id }) => id === versionId);
-    const isSeen = present.length === seen.length && present.every((id) => seen.includes(id));
-    if (!isQuestion || !chosen || !isSeen) return 'changed';
-    if (chosen.kind === 'removed') await removeItem(sql, context, item);
-    else {
-      const result = await selectValues(sql, context, item, known, chosen);
-      if (result !== 'saved') return result;
-    }
-    await followStageOneRules(sql, context);
-    await refreshShownNames(sql, context.builtInNames);
-    return 'saved';
-  });
+  await prepareItem(sql, context, item);
+  const known = await readVersions(sql, item);
+  const { open, isQuestion } = known.resolution;
+  const present = distinct(open).map(({ id }) => id);
+  const chosen = open.find(({ id }) => id === versionId);
+  const isSeen = present.length === seen.length && present.every((id) => seen.includes(id));
+  if (!isQuestion || !chosen || !isSeen) return 'changed';
+  if (chosen.kind === 'removed') await removeItem(sql, context, item);
+  else {
+    const result = await selectValues(sql, context, item, known, chosen);
+    if (result !== 'saved') return result;
+  }
+  await followStageOneRules(sql, context);
+  await refreshShownNames(sql, context.builtInNames);
+  return 'saved';
 }
+
+export const chooseVersion = (
+  context: SyncContext,
+  selection: Selection,
+): Promise<SelectionResult> =>
+  context.database.write((sql) => selectVersion(sql, context, selection));
