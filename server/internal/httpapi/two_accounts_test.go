@@ -34,6 +34,7 @@ var casesOfData = map[dataType]accountCases{
 	dataCopy:       {read: readCopy, change: changeCopy, delete: deleteCopy},
 	dataPhone:      {read: readPhone, change: changePhone, delete: deletePhone},
 	dataJoin:       {read: readJoin, change: changeJoin, delete: deleteJoin},
+	dataChange:     {read: readChange, change: changeChange, delete: deleteChange},
 }
 
 var routesWithoutSession = []string{

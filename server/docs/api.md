@@ -246,6 +246,7 @@ A join that is wrong, old, used or of a different account gives `join_not_valid`
 - After a lost answer, send the same bytes again. The server gives the same places and stores nothing two times.
 - `key_replaced` means that the data key is new. Get the keys, and lock the same content again with the same change id and the same own number.
 - The next own number is one above the higher of the last number and the checkpoint of this phone in the newest entry. A different number gives `number_wrong`, if it does not fill a gap.
+- Fill a gap from its lowest number up. A change in a gap must connect to a change that the server knows, and it can have an old data key.
 - The ids in `removes` make the boxes of these changes empty. The header, `box_hash` and the send stay.
 
 ## Get changes

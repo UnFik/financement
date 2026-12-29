@@ -64,3 +64,10 @@ func compare(a, b uint32, left, right int) int {
 	}
 	return left - right
 }
+
+func (c *Chain) Touches(header Header) bool {
+	_, same := c.hashes[header.Number]
+	_, lower := c.hashes[header.Number-1]
+	_, higher := c.before[header.Number+1]
+	return same || lower || higher || header.Number == 1
+}

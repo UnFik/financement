@@ -22,6 +22,7 @@ type route struct {
 	pattern  string
 	data     dataType
 	session  bool
+	check    func(context.Context, account.Session) error
 	size     int64
 	repeatOf string
 	handle   func(*call) (answer, error)
@@ -107,6 +108,11 @@ func (h handler) answer(item route, response http.ResponseWriter, request *http.
 			return answer{}, err
 		}
 		session = found
+		if item.check != nil {
+			if err := h.checkSession(request, item, session); err != nil {
+				return answer{}, err
+			}
+		}
 	}
 	body, err := h.readBody(response, request, max(item.size, h.limits.bodySize))
 	if err != nil {
@@ -132,6 +138,12 @@ func (h handler) findSession(request *http.Request) (account.Session, error) {
 	ctx, cancel := context.WithTimeout(request.Context(), h.limits.answer)
 	defer cancel()
 	return h.service.FindSession(ctx, token, accountID)
+}
+
+func (h handler) checkSession(request *http.Request, item route, session account.Session) error {
+	ctx, cancel := context.WithTimeout(request.Context(), h.limits.answer)
+	defer cancel()
+	return item.check(ctx, session)
 }
 
 func (h handler) readBody(response http.ResponseWriter, request *http.Request, size int64) ([]byte, error) {

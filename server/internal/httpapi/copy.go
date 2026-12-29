@@ -9,9 +9,10 @@ import (
 )
 
 const (
-	dataCopy  dataType = "copy and keys"
-	dataPhone dataType = "phone of a session"
-	dataJoin  dataType = "join"
+	dataCopy   dataType = "copy and keys"
+	dataPhone  dataType = "phone of a session"
+	dataJoin   dataType = "join"
+	dataChange dataType = "changes"
 )
 
 const largeBody = 2 << 20
@@ -121,6 +122,9 @@ func (r copyRoutes) table() []route {
 		{pattern: "PUT /v1/sessions/current/phone", data: dataPhone, session: true, handle: r.connect},
 		{pattern: "POST /v1/copy/joins", data: dataJoin, session: true, handle: r.addJoin},
 		{pattern: "GET /v1/copy/joins/{join_id}", data: dataJoin, session: true, handle: r.join},
+		{pattern: "POST /v1/copy/changes", data: dataChange, session: true, check: r.service.CheckPhone, size: largeBody, handle: r.sendChanges},
+		{pattern: "GET /v1/copy/changes", data: dataChange, session: true, check: r.service.CheckPhone, handle: r.changes},
+		{pattern: "POST /v1/copy/repairs", data: dataChange, session: true, check: r.service.CheckPhone, handle: r.askRepairs},
 	}
 }
 
