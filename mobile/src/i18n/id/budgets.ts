@@ -43,4 +43,14 @@ export const budgets = {
   removeQuestion: 'Hapus batas %{name}?',
   removed: 'Batas %{name} dihapus',
   removedText: 'Transaksinya tetap ada',
+  cameBackInfo:
+    'Dana yang kembali bulan ini lebih besar dari belanjanya. Karena itu sisanya melebihi batas.',
+  excessTitle: 'Lebih',
+  leftTitle: 'Sisa',
+  limitOf: 'dari %{amount}',
+  over: '! Melebihi batas',
+  overWithPercentage: '! Melebihi batas · %{percentage}%',
+  pastInfo: 'Periode ini sudah selesai, jadi batasnya tidak bisa diubah atau dihapus.',
+  refundDetail: 'Dana kembali · %{wallet}',
+  spentOf: 'Terpakai %{amount}',
 } as const;

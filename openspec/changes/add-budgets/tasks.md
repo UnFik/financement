@@ -72,8 +72,8 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 
 - [x] 5.1 Add "Anggaran" with the summary, the cards, the arrows and the empty page, in place of the simple page. Test: the scenarios of `budgets` for these pages, no bill is visible, and each scenario of "The entrances of later stages open one simple page" (ANG-1, ANG-4, UMUM-3, UMUM-7)
 - [x] 5.2 Add "Tambah batas", "Ubah batas" and "Salin dari bulan lalu". Test: the messages for an empty field, a category that already has a limit, "Batal" and two fast taps (ANG-1, ANG-7, ANG-9)
-- [ ] 5.3 Add "Hapus batas" with its confirmation. Test: each scenario of "A user can delete a limit" (ANG-12)
-- [ ] 5.4 Add the page of a category. Test: each scenario of "The page of a category shows the records that use its budget" (ANG-1, R-4.1)
+- [x] 5.3 Add "Hapus batas" with its confirmation. Test: each scenario of "A user can delete a limit" (ANG-12)
+- [x] 5.4 Add the page of a category. Test: each scenario of "The page of a category shows the records that use its budget" (ANG-1, R-4.1)
 - [ ] 5.5 Add the panel "Pindah batas" and the note. Test: each scenario of `budget-moves` with a page, and the panel shows the same amounts as the result (ANG-10)
 - [ ] 5.6 Show a warning after a save and after a sync. Test: one warning for each threshold, two categories in one split expense, and no question about a permission (ANG-2, ANG-3, ANG-11)
 - [ ] 5.7 Add the pages of the thresholds, with their reasons. Test: "Terlewati transaksi yang sama" and "Batasnya dipindah" with "Tidak ditampilkan", and "Menunggu" (ANG-3, ANG-11)
