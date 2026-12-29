@@ -104,7 +104,7 @@ Keep the test page out of the product: use a separate entry file outside `mobile
 - [ ] 9.4 Add the decision for conflicts of records, wallets, categories and favorites. Test: each scenario of `sync-conflicts`, with two and three versions (SINK-5, SINK-6, owner decision 141)
 - [x] 9.5 Add the new recovery code, the list of phones, "Lepas" and the notices. Test: the password comes first, the old code stops only after the new part is correct, and each other phone shows the notice (SINK-19, SINK-23, F8, F9)
 - [x] 9.6 Add the sign-out and the deletion of the copy. Test: the number of unsent changes is correct, and the deletion of the copy asks for the password (SINK-9, SINK-10, F10)
-- [ ] 9.7 End the introduction after the records of the account are open. Test: each scenario of the spec `onboarding`
+- [x] 9.7 End the introduction after the records of the account are open. Test: each scenario of the spec `onboarding`
 - [x] 9.8 Show the true state of the account and the sync in "Pengaturan". Test: each scenario of "\"Pengaturan\" shows no false state" in `app-navigation` (UMUM-3)
 - [x] 9.9 Start the sync schedule in the app. Test: a write starts a sync, all pages show received items without a restart, and after "Keluar dan hapus dari HP" the app uses the new database
 - [ ] 9.10 Correct section 5: the page "Buat akun" does not name shared wallets, and "Buka aplikasi email" opens the inbox and not a new email. Test: the text, and the intent on the emulator. If the inbox does not open there, remove the button (UMUM-3)
