@@ -40,7 +40,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 ## 2. Calculation without storage (Mobile Developer)
 
 - [x] 2.1 Extend `domain/period.ts` with a history of start days, the transition period and the preview. Test: each scenario of the first five requirements of `budget-period`, with the sums Rp 731.000 and Rp 181.000 for all days (R-2.1, R-2.2, R-2.3, TGL-5)
-- [ ] 2.2 Calculate use, amount left, excess, percentage and totals from integers. Test: each scenario with an amount in "A limit shows the used part and the amount that is left", "A percentage is only for display" and "The summary shows all limits of the period" (ANG-1, ANG-4, UANG-5, UANG-7)
+- [x] 2.2 Calculate use, amount left, excess, percentage and totals from integers. Test: each scenario with an amount in "A limit shows the used part and the amount that is left", "A percentage is only for display" and "The summary shows all limits of the period" (ANG-1, ANG-4, UANG-5, UANG-7)
 - [ ] 2.3 Calculate the result of a move, the list of sources and the first selection. Test: each scenario of `budget-moves` with the amounts of the three sources, exactly sufficient, and a limit of Rp 0 (ANG-10)
 - [ ] 2.4 Decide which warning comes. Test: each scenario of the first four requirements of `budget-warnings`, and a control that uses the rounded percentage fails (ANG-2, ANG-3, ANG-11)
 - [ ] 2.5 Check the amount, date and part of a refund. Test: Rp 200.000 is accepted and Rp 200.001 is refused, and each scenario of "The refunds are not more than the expense" and "The user selects the category of a refund for a split expense" (ANG-8, R-4.1)
