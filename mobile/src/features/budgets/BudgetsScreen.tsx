@@ -7,7 +7,9 @@ import { BottomMenu, type MenuPage } from '@/components/BottomMenu';
 import { EmptyState } from '@/components/EmptyState';
 import { PageHeader } from '@/components/PageHeader';
 import { addDays } from '@/domain/localDate';
+import { useWaitingBudgets } from '@/hooks/queries/budgetQuestionData';
 import { usePeriodBudgets } from '@/hooks/queries/useBudgets';
+import { useOpenQuestion } from '@/hooks/queries/useQuestions';
 import { t } from '@/i18n';
 import { contentWidth, gap, inset, margin, useTheme } from '@/theme';
 import { BudgetCard } from './BudgetCard';
@@ -30,6 +32,8 @@ export function BudgetsScreen() {
   const router = useRouter();
   const params = useLocalSearchParams<{ period?: string }>();
   const { data, error } = usePeriodBudgets(periodParam(params.period));
+  const waiting = useWaitingBudgets();
+  const openQuestion = useOpenQuestion();
   if (error) throw error;
 
   const openLimit = () =>
@@ -61,6 +65,7 @@ export function BudgetsScreen() {
                   period: addDays(data.period.start, -1),
                   done: undefined,
                   warned: undefined,
+                  chosen: undefined,
                 })
               }
               onNext={() =>
@@ -68,10 +73,11 @@ export function BudgetsScreen() {
                   period: addDays(data.period.end, 1),
                   done: undefined,
                   warned: undefined,
+                  chosen: undefined,
                 })
               }
             />
-            <DoneNotice period={data.period} />
+            <DoneNotice period={data.period} budgets={data.budgets} />
             <BudgetWarnings />
             {data.budgets.length === 0 ? (
               data.canChange ? (
@@ -89,18 +95,31 @@ export function BudgetsScreen() {
               <>
                 <BudgetSummary total={data.total} />
                 <View style={styles.cards}>
-                  {data.budgets.map((budget) => (
-                    <BudgetCard
-                      key={budget.category.id}
-                      budget={budget}
-                      onPress={() =>
-                        router.navigate({
-                          pathname: '/budgets/[categoryId]',
-                          params: { categoryId: budget.category.id, period: data.period.start },
-                        })
-                      }
-                    />
-                  ))}
+                  {data.budgets.map((budget) => {
+                    const question = waiting.limit(budget.category.id, data.period.start);
+                    return (
+                      <BudgetCard
+                        key={budget.category.id}
+                        budget={budget}
+                        isWaiting={question !== undefined}
+                        onPress={() =>
+                          question
+                            ? openQuestion({
+                                type: question.type,
+                                id: question.id,
+                                from: 'budgets',
+                              })
+                            : router.navigate({
+                                pathname: '/budgets/[categoryId]',
+                                params: {
+                                  categoryId: budget.category.id,
+                                  period: data.period.start,
+                                },
+                              })
+                        }
+                      />
+                    );
+                  })}
                 </View>
                 <MoveNotes budgets={data.budgets} period={data.period} />
                 {data.period.start === data.current.start && (

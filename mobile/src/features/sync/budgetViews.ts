@@ -1,0 +1,625 @@
+import { categoryChoice } from '@/components/CategoryPanel';
+import type { IconName } from '@/components/Icon';
+import type { IconTone } from '@/components/IconTile';
+import type {
+  BudgetQuestion,
+  KeptLimitsOption,
+  MoveOption,
+  VersionOption,
+} from '@/data/sync/budgetQuestions';
+import type { PhoneOfChange } from '@/data/sync/phoneOfItem';
+import type { QuestionRefund } from '@/data/sync/refundQuestions';
+import { partsOf, type LocalDate } from '@/domain/localDate';
+import { formatMoney, sumMoney, zeroMoney, type Money } from '@/domain/money';
+import { periodAfter, periodAt, previewStartDay, type Period } from '@/domain/period';
+import type { MovePreview } from '@/hooks/queries/budgetQuestionData';
+import { nameOfCategory } from '@/hooks/queries/categoryNames';
+import type { Questions } from '@/hooks/queries/useQuestions';
+import { formatDateRange, formatDay, t } from '@/i18n';
+import type { Look } from './questionVersions';
+import type { PhoneView } from './VersionPhones';
+
+type QuestionOf<Kind> = Extract<BudgetQuestion, { kind: Kind }>;
+
+export interface BudgetRow {
+  readonly question: BudgetQuestion;
+  readonly title: string;
+  readonly detail: string;
+  readonly look: Look;
+}
+
+export type BudgetAction =
+  | { readonly type: 'answer'; readonly optionId: string }
+  | { readonly type: 'editRefund'; readonly refundId: string }
+  | { readonly type: 'deleteRefund'; readonly refundId: string }
+  | { readonly type: 'editExpense' };
+
+export interface BudgetChoice {
+  readonly label: string;
+  readonly variant?: 'second';
+  readonly action: BudgetAction;
+}
+
+export interface BudgetCardView {
+  readonly id: string;
+  readonly title: string;
+  readonly state: string;
+  readonly detail: string;
+  readonly lines: readonly { readonly label: string; readonly value: string }[];
+  readonly isUsed: boolean;
+}
+
+export interface BudgetRadio {
+  readonly id: string;
+  readonly title: string;
+  readonly detail: string;
+  readonly look: Look;
+}
+
+export interface BudgetRecordRow {
+  readonly key: string;
+  readonly title: string;
+  readonly detail?: string;
+  readonly mark?: string;
+  readonly amount: string;
+  readonly look: Look;
+}
+
+export interface BudgetPageView {
+  readonly header: string;
+  readonly title: string;
+  readonly text: string;
+  readonly info: string;
+  readonly phones?: readonly PhoneView[];
+  readonly radios?: readonly BudgetRadio[];
+  readonly firstRadio?: string;
+  readonly cards?: readonly BudgetCardView[];
+  readonly rows?: readonly BudgetRecordRow[];
+  readonly choices: (selectedId?: string) => readonly BudgetChoice[];
+}
+
+const numberKeys = [
+  'syncQuestions.numberOne',
+  'syncQuestions.numberTwo',
+  'syncQuestions.numberThree',
+  'syncQuestions.numberFour',
+  'syncQuestions.numberFive',
+] as const;
+
+const numberText = (count: number) => {
+  const key = numberKeys[count - 1];
+  return key ? t(key) : String(count);
+};
+
+const moveLook: Look = { icon: 'wallet', tone: 'lilac' };
+const startLook: Look = { icon: 'calendar', tone: 'lilac' };
+const refundLook: Look = { icon: 'back', tone: 'mint' };
+const phoneLook = (isDeleted: boolean): Look => ({
+  icon: isDeleted ? 'delete' : 'phone',
+  tone: isDeleted ? 'rose' : 'lilac',
+});
+
+function categoryOf({ categories }: Questions, id: string) {
+  return categories.find((category) => category.id === id);
+}
+
+function categoryName(data: Questions, id: string): string {
+  const category = categoryOf(data, id);
+  return category ? nameOfCategory(category) : t('syncQuestions.unknown');
+}
+
+function categoryLook(data: Questions, id: string): Look {
+  const choice = categoryChoice({ id: '', name: '', icon: categoryOf(data, id)?.icon ?? 'other' });
+  return {
+    icon: choice.icon ?? ('category' as IconName),
+    tone: choice.tone ?? ('lilac' as IconTone),
+  };
+}
+
+function phoneText(options: readonly PhoneOfChange[], option: PhoneOfChange): string {
+  if (option.isThisPhone) return t('syncQuestions.thisPhone');
+  const isPair = options.length === 2 && options.some(({ isThisPhone }) => isThisPhone);
+  return (isPair ? null : option.phoneName) ?? t('sync.otherPhone');
+}
+
+const rangeText = ({ start, end }: Period) => formatDateRange(partsOf(start), partsOf(end));
+
+const dayText = (date: LocalDate, today: LocalDate) =>
+  formatDay(partsOf(date), partsOf(today), 'dayMonth');
+
+const total = (amounts: readonly Money[]) => sumMoney(amounts, zeroMoney.currency);
+
+const listOf = (values: readonly number[]) => {
+  const head = values.slice(0, -1).join(values.length > 2 ? ', ' : '');
+  const joint = values.length > 2 ? t('syncBudgets.orLast') : t('syncBudgets.or');
+  return `${head}${joint}${values.at(-1)}`;
+};
+
+const isMove = (option: MoveOption | KeptLimitsOption): option is MoveOption => 'moveId' in option;
+
+export function budgetRow(question: BudgetQuestion, data: Questions): BudgetRow {
+  switch (question.kind) {
+    case 'limit':
+    case 'duplicate':
+      return {
+        question,
+        title: categoryName(data, question.categoryId),
+        detail: question.options.some(({ isDeleted }) => isDeleted)
+          ? t('syncBudgets.rowLimitDeleted')
+          : t('syncBudgets.rowLimit', { count: question.options.length }),
+        look: categoryLook(data, question.categoryId),
+      };
+    case 'move': {
+      const moves = question.options.filter(isMove);
+      const name = categoryName(data, moves[0]?.targetCategoryId ?? '');
+      return {
+        question,
+        title: t('syncBudgets.move'),
+        detail: t(moves.length > 1 ? 'syncBudgets.rowSources' : 'syncBudgets.rowChoices', {
+          name,
+          count: question.options.length,
+        }),
+        look: moveLook,
+      };
+    }
+    case 'start_day':
+      return {
+        question,
+        title: t('settings.startDay'),
+        detail: t('syncBudgets.rowStartDay', {
+          days: listOf(question.options.map(({ startDay }) => startDay).sort((a, b) => a - b)),
+        }),
+        look: startLook,
+      };
+    case 'refund': {
+      const name = data.budget.expenseNames.get(question.expenseId);
+      return {
+        question,
+        title: name || t('recordHistory.refundRow'),
+        detail: question.options.some(({ isDeleted }) => isDeleted)
+          ? t('syncBudgets.rowRefundDeleted')
+          : t('syncBudgets.rowRefund', { count: question.options.length }),
+        look: refundLook,
+      };
+    }
+    case 'refunds':
+      return {
+        question,
+        title: question.name,
+        detail: t('syncBudgets.rowTooMuch'),
+        look: refundLook,
+      };
+    case 'refunded_deletion':
+      return {
+        question,
+        title: question.name,
+        detail: t('syncBudgets.rowExpenseDeleted'),
+        look: refundLook,
+      };
+  }
+}
+
+function limitPage(
+  question: QuestionOf<'limit' | 'duplicate'>,
+  data: Questions,
+  isList: boolean,
+): BudgetPageView {
+  const { options, categoryId, periodStart, shownId } = question;
+  const name = categoryName(data, categoryId);
+  const isDeletion = options.some(({ isDeleted }) => isDeleted);
+  const phone = (option: VersionOption) => phoneText(options, option);
+  const amount = (option: VersionOption) => formatMoney(option.amount);
+  const kept = options.filter(({ isDeleted }) => !isDeleted);
+  const shown = options.find(({ id }) => id === shownId) ?? kept[0];
+  const phones = numberText(options.length);
+  const period = rangeText(periodAt(periodStart, data.budget.history));
+  const choiceOf = (option: VersionOption): BudgetChoice => {
+    const action = { type: 'answer', optionId: option.id } as const;
+    if (option.isDeleted) {
+      return { label: t('syncBudgets.deleteLimit'), variant: 'second', action };
+    }
+    const values = { value: amount(option), phone: phone(option) };
+    if (isDeletion) return { label: t('syncQuestions.keep', values), action };
+    return {
+      label: t(isList ? 'syncQuestions.use' : 'syncQuestions.useFrom', values),
+      action,
+    };
+  };
+  const stateOf = (option: VersionOption) => {
+    if (isDeletion) return t(option.isDeleted ? 'syncQuestions.gone' : 'syncQuestions.exists');
+    return t(option.id === shownId ? 'syncQuestions.inUse' : 'syncQuestions.notInUse');
+  };
+  const changed = kept[0];
+  const deleted = options.find(({ isDeleted }) => isDeleted);
+  return {
+    header: t(isDeletion ? 'syncBudgets.headerDeleted' : 'syncBudgets.header'),
+    title: t(isDeletion ? 'syncBudgets.keepTitle' : 'syncQuestions.title'),
+    text:
+      isDeletion && changed && deleted
+        ? t('syncBudgets.deletedText', {
+            name,
+            period,
+            changed: phone(changed),
+            deleted: phone(deleted),
+          })
+        : t(question.kind === 'duplicate' ? 'syncBudgets.addedText' : 'syncBudgets.changedText', {
+            name,
+            period,
+            phones,
+          }),
+    info: isDeletion
+      ? t('syncBudgets.keepInfo', { value: changed ? amount(changed) : '' })
+      : t('syncQuestions.usedByAll', { value: shown ? amount(shown) : '' }),
+    phones: isList
+      ? undefined
+      : options.map((option) => ({
+          id: option.id,
+          phone: phone(option),
+          caption: t('syncBudgets.limit'),
+          value: option.isDeleted ? t('syncQuestions.deleted') : amount(option),
+          others: [],
+          time: null,
+          isDeleted: option.isDeleted,
+          state: stateOf(option),
+          isInUse: isDeletion ? option.isDeleted : option.id === shownId,
+          look: categoryLook(data, categoryId),
+        })),
+    radios: isList
+      ? options.map((option) => ({
+          id: option.id,
+          title: option.isDeleted ? t('syncBudgets.deleteLimit') : amount(option),
+          detail: [phone(option), option.id === shownId && t('syncQuestions.inUse')]
+            .filter(Boolean)
+            .join('. '),
+          look: phoneLook(option.isDeleted),
+        }))
+      : undefined,
+    choices: (selectedId) =>
+      isList
+        ? options.filter(({ id }) => id === selectedId).map(choiceOf)
+        : [...options]
+            .sort((first, second) => Number(first.isDeleted) - Number(second.isDeleted))
+            .map(choiceOf),
+  };
+}
+
+function movePage(question: QuestionOf<'move'>, data: Questions): BudgetPageView {
+  const preview = data.budget.moves.get(question.id) as MovePreview;
+  const moves = question.options.filter(isMove);
+  const isSources = moves.length === question.options.length;
+  const [first] = moves;
+  const target = categoryName(data, first?.targetCategoryId ?? '');
+  const optionPhones = question.options.map((option) =>
+    isMove(option) ? option : (option.limits[0] ?? { phoneName: null, isThisPhone: false }),
+  );
+  const views = question.options.map((option, index) => {
+    const lines = preview.options.find(({ id }) => id === option.id);
+    const phone = phoneText(optionPhones, optionPhones[index]!);
+    const change = isMove(option)
+      ? t('syncBudgets.movedFrom', {
+          value: formatMoney(option.amount),
+          name: categoryName(data, option.sourceCategoryId),
+        })
+      : option.limits
+          .map(({ categoryId, amount, isDeleted }) =>
+            isDeleted
+              ? t('syncBudgets.limitGone', { name: categoryName(data, categoryId) })
+              : t('syncBudgets.limitBecomes', {
+                  name: categoryName(data, categoryId),
+                  value: formatMoney(amount),
+                }),
+          )
+          .join(', ');
+    const source = isMove(option) ? categoryName(data, option.sourceCategoryId) : '';
+    const title = isSources
+      ? t('syncBudgets.fromSource', { name: source })
+      : t(isMove(option) ? 'syncBudgets.move' : 'syncBudgets.changeLimit');
+    const button = isSources
+      ? t('syncBudgets.useSource', { name: source })
+      : t(isMove(option) ? 'syncBudgets.useMove' : 'syncBudgets.useChange');
+    return {
+      button,
+      card: {
+        id: option.id,
+        title,
+        state: t(lines?.isUsed ? 'syncQuestions.inUse' : 'syncQuestions.notInUse'),
+        detail: `${phone}. ${change}`,
+        lines: (lines?.lines ?? []).map(({ categoryId, amount }) => ({
+          label: categoryName(data, categoryId),
+          value: amount ? formatMoney(amount) : t('syncQuestions.deleted'),
+        })),
+        isUsed: lines?.isUsed ?? false,
+      },
+    };
+  });
+  const kept = question.options.flatMap((option) => ('limits' in option ? option.limits : []));
+  return {
+    header: t(isSources ? 'syncBudgets.headerSource' : 'syncBudgets.header'),
+    title: t(isSources ? 'syncBudgets.sourceTitle' : 'syncQuestions.title'),
+    text: isSources
+      ? t('syncBudgets.sourceText', {
+          value: formatMoney(first?.amount ?? zeroMoney),
+          name: target,
+          phones: numberText(question.options.length),
+        })
+      : t('syncBudgets.moveText', {
+          name: categoryName(data, kept[0]?.categoryId ?? ''),
+          phones: atStart(numberText(question.options.length)),
+        }),
+    info: isSources
+      ? t('syncBudgets.sourceInfo', { value: formatMoney(preview.total) })
+      : t('syncBudgets.moveInfo'),
+    cards: views.map(({ card }) => card),
+    choices: () =>
+      views.map(({ button, card }) => ({
+        label: button,
+        action: { type: 'answer', optionId: card.id },
+      })),
+  };
+}
+
+const atStart = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
+function startDayPage(question: QuestionOf<'start_day'>, data: Questions): BudgetPageView {
+  const { options, shownId } = question;
+  const { history, today } = data.budget;
+  const periodsOf = (day: number) => {
+    const preview = previewStartDay(history, day, today);
+    if (preview) return preview;
+    const transition = periodAt(today, history);
+    return { transition, next: periodAfter(transition, history) };
+  };
+  const shown = options.find(({ id }) => id === shownId);
+  return {
+    header: t('settings.startDay'),
+    title: t('syncBudgets.startTitle'),
+    text: t('syncBudgets.startText', { phones: numberText(options.length) }),
+    info: t('syncBudgets.startInfo', { day: shown?.startDay ?? 1 }),
+    cards: options.map((option) => {
+      const { transition, next } = periodsOf(option.startDay);
+      return {
+        id: option.id,
+        title: t('settings.startDayValue', { day: option.startDay }),
+        state: t(option.id === shownId ? 'syncQuestions.inUse' : 'syncQuestions.notInUse'),
+        detail: phoneText(options, option),
+        lines: [
+          { label: t('syncBudgets.transition'), value: rangeText(transition) },
+          { label: t('syncBudgets.next'), value: rangeText(next) },
+        ],
+        isUsed: option.id === shownId,
+      };
+    }),
+    choices: () =>
+      options.map((option) => ({
+        label: t('syncBudgets.useStartDay', { day: option.startDay }),
+        action: { type: 'answer', optionId: option.id },
+      })),
+  };
+}
+
+function refundPage(
+  question: QuestionOf<'refund'>,
+  data: Questions,
+  isList: boolean,
+): BudgetPageView {
+  const { options, shownId } = question;
+  const name = data.budget.expenseNames.get(question.expenseId) ?? '';
+  const isDeletion = options.some(({ isDeleted }) => isDeleted);
+  const amount = (value: Money) => formatMoney(value);
+  const kept = options.find(({ isDeleted }) => !isDeleted);
+  const shown = options.find(({ id }) => id === shownId) ?? kept;
+  const choiceOf = (option: (typeof options)[number]): BudgetChoice => {
+    const action = { type: 'answer', optionId: option.id } as const;
+    if (option.isDeleted) return { label: t('syncQuestions.deleteAll'), variant: 'second', action };
+    const values = { value: amount(option.amount), phone: phoneText(options, option) };
+    if (isDeletion) return { label: t('syncQuestions.keep', values), action };
+    return {
+      label: t(isList ? 'syncQuestions.use' : 'syncQuestions.useFrom', values),
+      action,
+    };
+  };
+  return {
+    header: t('syncBudgets.headerRefund'),
+    title: t(isDeletion ? 'syncBudgets.keepRefundTitle' : 'syncQuestions.title'),
+    text: t(isDeletion ? 'syncBudgets.refundDeletedText' : 'syncBudgets.refundText', {
+      name,
+      phones: numberText(options.length),
+    }),
+    info: isDeletion
+      ? t('syncBudgets.keepRefundInfo')
+      : t('syncQuestions.usedByAll', { value: shown ? amount(shown.amount) : '' }),
+    phones: isList
+      ? undefined
+      : options.map((option) => ({
+          id: option.id,
+          phone: phoneText(options, option),
+          caption: t('recordHistory.refundRow'),
+          value: option.isDeleted ? t('syncQuestions.deleted') : amount(option.amount),
+          others: option.isDeleted ? [] : [dayText(option.date, data.budget.today)],
+          time: null,
+          isDeleted: option.isDeleted,
+          state: t(option.id === shownId ? 'syncQuestions.inUse' : 'syncQuestions.notInUse'),
+          isInUse: option.id === shownId,
+          look: refundLook,
+        })),
+    radios: isList
+      ? options.map((option) => ({
+          id: option.id,
+          title: option.isDeleted ? t('syncQuestions.deleteAll') : amount(option.amount),
+          detail: [
+            phoneText(options, option),
+            !option.isDeleted && dayText(option.date, data.budget.today),
+            option.id === shownId && t('syncQuestions.inUse'),
+          ]
+            .filter(Boolean)
+            .join('. '),
+          look: phoneLook(option.isDeleted),
+        }))
+      : undefined,
+    choices: (selectedId) =>
+      isList ? options.filter(({ id }) => id === selectedId).map(choiceOf) : options.map(choiceOf),
+  };
+}
+
+function refundRecordRow(refund: QuestionRefund, data: Questions, mark?: string): BudgetRecordRow {
+  return {
+    key: refund.id,
+    title: t('recordHistory.refundRow'),
+    detail: dayText(refund.date, data.budget.today),
+    mark,
+    amount: formatMoney(refund.amount, 'always'),
+    look: refundLook,
+  };
+}
+
+function expenseRow(
+  question: QuestionOf<'refunds' | 'refunded_deletion'>,
+  mark?: string,
+): BudgetRecordRow {
+  return {
+    key: question.expenseId,
+    title: question.name,
+    mark,
+    amount: formatMoney({ ...question.amount, amount: -question.amount.amount }),
+    look: { icon: 'category', tone: 'orange' },
+  };
+}
+
+function oneRefundPage(
+  question: QuestionOf<'refunds'>,
+  refund: QuestionRefund,
+  data: Questions,
+): BudgetPageView {
+  const { id: refundId } = refund;
+  return {
+    header: t('syncBudgets.headerRefund'),
+    title: t('syncBudgets.tooMuchTitle'),
+    text: t('syncBudgets.smallerText', {
+      name: question.name,
+      amount: formatMoney(question.amount),
+      value: formatMoney(refund.amount),
+    }),
+    info: t('syncBudgets.smallerInfo', { value: formatMoney(refund.amount) }),
+    rows: [expenseRow(question), refundRecordRow(refund, data, t('syncBudgets.notCounted'))],
+    choices: () => [
+      { label: t('syncBudgets.changeRefund'), action: { type: 'editRefund', refundId } },
+      {
+        label: t('syncBudgets.changeExpense'),
+        variant: 'second',
+        action: { type: 'editExpense' },
+      },
+      {
+        label: t('syncBudgets.deleteRefund'),
+        variant: 'second',
+        action: { type: 'deleteRefund', refundId },
+      },
+    ],
+  };
+}
+
+function tooMuchPage(question: QuestionOf<'refunds'>, data: Questions): BudgetPageView {
+  const { refunds, name, amount } = question;
+  const [only, ...rest] = refunds;
+  if (only && rest.length === 0) return oneRefundPage(question, only, data);
+  const counted = total(refunds.filter(({ isCounted }) => isCounted).map((it) => it.amount));
+  const phones = new Set(refunds.map((refund) => phoneText(refunds, refund))).size;
+  const values = {
+    name,
+    amount: formatMoney(amount),
+    total: formatMoney(total(refunds.map((refund) => refund.amount))),
+  };
+  return {
+    header: t('syncBudgets.headerRefund'),
+    title: t('syncBudgets.tooMuchTitle'),
+    text:
+      phones > 1
+        ? t('syncBudgets.tooMuchText', { ...values, phones: atStart(numberText(phones)) })
+        : t('syncBudgets.tooMuchOneText', values),
+    info: t('syncBudgets.tooMuchInfo', { value: formatMoney(counted) }),
+    radios: refunds.map((refund) => ({
+      id: refund.id,
+      title: formatMoney(refund.amount),
+      detail: [
+        phoneText(refunds, refund),
+        dayText(refund.date, data.budget.today),
+        t(refund.isCounted ? 'syncBudgets.counted' : 'syncBudgets.notCounted'),
+      ].join('. '),
+      look: refundLook,
+    })),
+    firstRadio: refunds.find(({ isCounted }) => !isCounted)?.id,
+    choices: (selectedId) =>
+      refunds
+        .filter(({ id }) => id === selectedId)
+        .flatMap(({ id, amount: value }): BudgetChoice[] => [
+          {
+            label: t('syncBudgets.changeAmount', { value: formatMoney(value) }),
+            action: { type: 'editRefund', refundId: id },
+          },
+          {
+            label: t('syncBudgets.deleteAmount', { value: formatMoney(value) }),
+            variant: 'second',
+            action: { type: 'deleteRefund', refundId: id },
+          },
+        ]),
+  };
+}
+
+function expenseDeletedPage(
+  question: QuestionOf<'refunded_deletion'>,
+  data: Questions,
+): BudgetPageView {
+  const { refunds, name, options } = question;
+  const value = formatMoney(total(refunds.map((refund) => refund.amount)));
+  const isFromHere = refunds.some(({ isThisPhone }) => isThisPhone);
+  return {
+    header: t('syncBudgets.headerExpenseDeleted'),
+    title: t('syncBudgets.keepBothTitle'),
+    text: t(isFromHere ? 'syncBudgets.expenseDeletedText' : 'syncBudgets.expenseKeptText', {
+      name,
+      value,
+    }),
+    info: t('syncBudgets.keepBothInfo'),
+    rows: [
+      expenseRow(question, t('syncQuestions.deleted')),
+      ...refunds.map((refund) =>
+        refundRecordRow(
+          refund,
+          data,
+          t('syncBudgets.recordedOn', { phone: phoneText(refunds, refund) }),
+        ),
+      ),
+    ],
+    choices: () =>
+      options.map(({ id }) =>
+        id.startsWith('keep:')
+          ? { label: t('syncBudgets.keepBoth'), action: { type: 'answer', optionId: id } }
+          : {
+              label: t('syncBudgets.deleteBoth'),
+              variant: 'second',
+              action: { type: 'answer', optionId: id },
+            },
+      ),
+  };
+}
+
+export function budgetPage(
+  question: BudgetQuestion,
+  data: Questions,
+  isLargeText: boolean,
+): BudgetPageView {
+  switch (question.kind) {
+    case 'limit':
+    case 'duplicate':
+      return limitPage(question, data, isLargeText || question.options.length > 2);
+    case 'move':
+      return movePage(question, data);
+    case 'start_day':
+      return startDayPage(question, data);
+    case 'refund':
+      return refundPage(question, data, isLargeText || question.options.length > 2);
+    case 'refunds':
+      return tooMuchPage(question, data);
+    case 'refunded_deletion':
+      return expenseDeletedPage(question, data);
+  }
+}

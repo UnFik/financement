@@ -14,6 +14,7 @@ import { useToday } from '@/hooks/useToday';
 import { t } from '@/i18n';
 import { gap } from '@/theme';
 import { ActiveGate } from './ActiveGate';
+import { BudgetQuestionPage } from './BudgetQuestionPage';
 import {
   cardTitle,
   choiceText,
@@ -21,6 +22,7 @@ import {
   headerText,
   infoText,
   otherValues,
+  phoneViews,
   titleText,
 } from './questionTexts';
 import { showQuestion, type ShownQuestion, type ShownVersion } from './questionVersions';
@@ -42,6 +44,8 @@ function OpenQuestion() {
   if (!data) return null;
   const question = data.questions.find(({ item }) => item.type === type && item.id === id);
   if (question) return <QuestionPage shown={showQuestion(question, data, today)} />;
+  const budget = data.budget.questions.find((it) => it.kind === type && it.id === id);
+  if (budget) return <BudgetQuestionPage key={budget.id} question={budget} data={data} />;
   return (
     <AccountPage
       header={t('syncQuestions.header')}
@@ -95,7 +99,7 @@ function QuestionPage({ shown }: { shown: ShownQuestion }) {
     <AccountPage
       header={headerText(shown)}
       onBack={goBack}
-      art={isList ? undefined : <VersionPhones shown={shown} />}
+      art={isList ? undefined : <VersionPhones phones={phoneViews(shown)} />}
       title={titleText(shown)}
       text={explanationOf(shown)}
       problem={problem && atProblem}

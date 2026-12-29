@@ -96,3 +96,89 @@ export const syncQuestions = {
   versionOf: 'Versi dari %{phone}',
   walletBalanceText: 'Saldo awal dompet %{name} diubah di %{phones} HP saat tanpa internet.',
 } as const;
+
+export const syncBudgets = {
+  addedText:
+    'Batas %{name}, %{period}, ditambah di %{phones} HP saat tanpa internet. Keduanya tidak dijumlahkan.',
+  changeAmount: 'Ubah %{value}',
+  changeExpense: 'Ubah belanja',
+  changeLimit: 'Ubah batas',
+  changeRefund: 'Ubah dana kembali',
+  changedText: 'Batas %{name}, %{period}, diubah di %{phones} HP saat tanpa internet.',
+  chosen: 'Batas dipilih',
+  chosenStartDay: 'Awal bulan dipilih',
+  chosenStartDayText: 'Semua HP memakai tanggal %{day}.',
+  counted: 'Sudah dihitung',
+  deleteAmount: 'Hapus %{value}',
+  deleteBoth: 'Hapus keduanya di semua HP',
+  deleteLimit: 'Hapus batas di semua HP',
+  deleteRefund: 'Hapus dana kembali',
+  deletedText:
+    'Batas %{name}, %{period}, diubah di %{changed} dan dihapus di %{deleted} saat tanpa internet. Transaksi dan saldo tetap ada.',
+  expenseDeletedText:
+    '%{name} dihapus di HP lain. HP ini mencatat %{value} kembali untuk belanja itu saat tanpa internet.',
+  expenseKeptText:
+    '%{name} dihapus, tetapi HP lain mencatat %{value} kembali untuk belanja itu saat tanpa internet.',
+  fromSource: 'Dari %{name}',
+  header: 'Pilih batas',
+  headerDeleted: 'Batas dihapus',
+  headerExpenseDeleted: 'Belanja dihapus',
+  headerRefund: 'Pengembalian dana',
+  headerSource: 'Pilih sumber',
+  keepBoth: 'Pertahankan keduanya',
+  keepBothInfo:
+    'Keduanya tetap ada sampai kamu memilih. Belanja dan dana yang kembali selalu dipertahankan atau dihapus bersama.',
+  keepBothTitle: 'Pertahankan keduanya?',
+  keepInfo: 'Batas %{value} tidak akan hilang sebelum kamu memilih.',
+  keepRefundInfo: 'Dana kembali ini tidak akan hilang sebelum kamu memilih.',
+  keepRefundTitle: 'Pertahankan dana kembali?',
+  keepTitle: 'Pertahankan batas?',
+  limit: 'Batas',
+  limitBecomes: '%{name} jadi %{value}',
+  limitGone: '%{name} dihapus',
+  move: 'Pindah batas',
+  moveInfo: 'Pilihanmu berlaku untuk dua kategori sekaligus.',
+  moveText:
+    '%{phones} HP mengubah batas %{name} saat tanpa internet. Hanya satu perubahan yang bisa dipakai.',
+  movedFrom: '%{value} dari %{name}',
+  next: 'Berikutnya',
+  notCounted: 'Tidak dihitung dulu',
+  or: ' atau ',
+  orLast: ', atau ',
+  recordedOn: 'Dicatat di %{phone}',
+  refundDeletedText: 'Dana kembali %{name} diubah dan dihapus saat tanpa internet.',
+  refundText: 'Dana kembali %{name} diubah di %{phones} HP saat tanpa internet.',
+  rowChoices: 'Untuk %{name}, %{count} versi',
+  rowExpenseDeleted: 'Belanja dihapus, dana kembali baru',
+  rowLimit: 'Batas anggaran, %{count} jumlah',
+  rowLimitDeleted: 'Batas, diubah dan dihapus',
+  rowRefund: 'Dana kembali, %{count} versi',
+  rowRefundDeleted: 'Dana kembali, diubah dan dihapus',
+  rowSources: 'Untuk %{name}, %{count} sumber',
+  rowStartDay: 'Tanggal %{days}',
+  rowTooMuch: 'Dana kembali, lebih dari belanja',
+  smallerInfo:
+    '%{value} belum menambah saldo dan belum mengurangi pemakaian anggaran. Ubah salah satunya supaya cocok.',
+  smallerText:
+    '%{name} sekarang %{amount}. Dana kembali %{value} lebih dari belanjanya, dicatat saat tanpa internet.',
+  sourceInfo: 'Total batas tetap %{value} apa pun pilihanmu.',
+  sourceText:
+    'Kelebihan %{value} di %{name} ditutup di %{phones} HP saat tanpa internet. Cukup satu yang dipakai.',
+  sourceTitle: 'Dari kategori mana?',
+  startInfo: 'Sampai kamu memilih, semua HP memakai tanggal %{day}.',
+  startText:
+    'Awal bulan diubah di %{phones} HP saat tanpa internet. Tanggal transaksimu tidak berubah.',
+  startTitle: 'Mulai tanggal berapa?',
+  tooMuchInfo:
+    'Ubah atau hapus salah satu. Sampai itu, saldo dan anggaran hanya menghitung %{value}.',
+  tooMuchOneText:
+    '%{name} %{amount}. Dana kembali dicatat saat tanpa internet. Jumlahnya %{total}.',
+  tooMuchText:
+    '%{name} %{amount}. %{phones} HP mencatat dana kembali saat tanpa internet. Jumlahnya %{total}.',
+  tooMuchTitle: 'Lebih dari belanjanya',
+  transition: 'Peralihan',
+  useChange: 'Pakai ubah batas',
+  useMove: 'Pakai pindah batas',
+  useSource: 'Pakai dari %{name}',
+  useStartDay: 'Pakai tanggal %{day}',
+} as const;

@@ -4,34 +4,39 @@ import { IconTile } from '@/components/IconTile';
 import { useChangeTime } from '@/hooks/useChangeTime';
 import { t } from '@/i18n';
 import { gap, inset, margin, radius, useTheme } from '@/theme';
-import { captionOf, otherValues, valueText } from './questionTexts';
-import type { ShownQuestion, ShownVersion } from './questionVersions';
+import type { Look } from './questionVersions';
 
 const PHONE_HEIGHT = 280;
 const PHONE_WIDTH = 220;
 
-export function VersionPhones({ shown }: { shown: ShownQuestion }) {
+export interface PhoneView {
+  readonly id: string;
+  readonly phone: string;
+  readonly caption: string;
+  readonly value: string;
+  readonly others: readonly string[];
+  readonly time: number | null;
+  readonly isDeleted: boolean;
+  readonly state: string;
+  readonly isInUse: boolean;
+  readonly look: Look;
+}
+
+export function VersionPhones({ phones }: { phones: readonly PhoneView[] }) {
   return (
     <View style={styles.phones}>
-      {shown.versions.map((version) => (
-        <VersionPhone key={version.id} shown={shown} version={version} />
+      {phones.map((view) => (
+        <VersionPhone key={view.id} view={view} />
       ))}
     </View>
   );
 }
 
-function VersionPhone({ shown, version }: { shown: ShownQuestion; version: ShownVersion }) {
+function VersionPhone({ view }: { view: PhoneView }) {
   const { colors } = useTheme();
   const changeTime = useChangeTime();
-  const { isDeleted, isShown, phone, look, time } = version;
-  const isInUse = shown.question.hasDeletion ? isDeleted : isShown;
+  const { isDeleted, isInUse, phone, look, time, caption, value, others, state } = view;
   const timeText = time === null ? null : versionTime(changeTime(time), isDeleted);
-  const state = stateText(shown, version);
-  const value = valueText(shown, version);
-  const caption = isDeleted
-    ? captionOf(shown, shown.versions.find((other) => !other.isDeleted) ?? version)
-    : captionOf(shown, version);
-  const others = otherValues(version);
   return (
     <View
       accessible
@@ -75,11 +80,6 @@ function VersionPhone({ shown, version }: { shown: ShownQuestion; version: Shown
 const versionTime = ({ text, isToday }: { text: string; isToday: boolean }, isDeleted: boolean) => {
   if (!isDeleted) return t('syncQuestions.changedAt', { time: text });
   return isToday ? t('syncQuestions.deletedAt', { time: text }) : text;
-};
-
-const stateText = ({ question }: ShownQuestion, { isDeleted, isShown }: ShownVersion) => {
-  if (question.hasDeletion) return t(isDeleted ? 'syncQuestions.gone' : 'syncQuestions.exists');
-  return t(isShown ? 'syncQuestions.inUse' : 'syncQuestions.notInUse');
 };
 
 const styles = StyleSheet.create({

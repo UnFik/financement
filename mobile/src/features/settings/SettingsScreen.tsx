@@ -12,6 +12,8 @@ import type { Account } from '@/data/server/accountRepository';
 import { selectedStartDay } from '@/domain/period';
 import { useAccount } from '@/hooks/queries/useAccount';
 import { useCategories } from '@/hooks/queries/useCategories';
+import { useWaitingBudgets } from '@/hooks/queries/budgetQuestionData';
+import { useOpenQuestion } from '@/hooks/queries/useQuestions';
 import { useStartDayHistory } from '@/hooks/queries/useStartDay';
 import { useSyncStatus } from '@/hooks/queries/useSyncState';
 import { t } from '@/i18n';
@@ -52,6 +54,10 @@ export function SettingsScreen() {
   const { data: account, error: accountError } = useAccount();
   const { data: sync, error: syncError } = useSyncStatus();
   const { data: startDays, error: startDayError } = useStartDayHistory();
+  const waiting = useWaitingBudgets().startDay;
+  const openQuestion = useOpenQuestion();
+  const startDayText =
+    startDays && t('settings.startDayValue', { day: selectedStartDay(startDays) });
   const error = accountError ?? syncError ?? startDayError;
   if (error) throw error;
   const isSignedIn = account != null && account.endReason === null;
@@ -88,11 +94,17 @@ export function SettingsScreen() {
         <Group title={t('settings.groupRecords')}>
           <ListRow
             title={t('settings.startDay')}
-            detail={startDays && t('settings.startDayValue', { day: selectedStartDay(startDays) })}
+            detail={waiting ? undefined : startDayText}
+            mark={waiting && t('syncQuestions.mark')}
+            amount={waiting && startDayText}
             icon="calendar"
             tone="lilac"
             hasArrow
-            onPress={() => router.navigate('/start-day')}
+            onPress={() =>
+              waiting
+                ? openQuestion({ type: waiting.type, id: waiting.id, from: 'start' })
+                : router.navigate('/start-day')
+            }
           />
           {later('notifications', 'phone', 'lilac')}
           <ListRow

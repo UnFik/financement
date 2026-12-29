@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { listCategories } from '@/data/categories/categoryRepository';
 import { listFavorites } from '@/data/favorites/favoriteRepository';
+import { chooseBudgetAnswer, type BudgetAnswer } from '@/data/sync/budgetQuestions';
 import {
   chooseVersion,
   listQuestionItems,
@@ -12,6 +13,7 @@ import {
 import type { SyncContext } from '@/data/sync/syncState';
 import type { Category, Favorite, Wallet } from '@/data/types';
 import { listArchivedWallets, listWallets } from '@/data/wallets/walletRepository';
+import { readBudgetQuestionData, type BudgetQuestions } from './budgetQuestionData';
 import { useRead } from './useRead';
 import { useSyncRead, useSyncSend } from './useSyncState';
 
@@ -23,6 +25,7 @@ export interface ShownItems {
 
 export interface Questions extends ShownItems {
   readonly questions: readonly Question[];
+  readonly budget: BudgetQuestions;
 }
 
 export interface Waiting {
@@ -32,6 +35,7 @@ export interface Waiting {
 
 async function readQuestions(context: SyncContext): Promise<Questions> {
   const questions = await listQuestions(context);
+  const budget = await readBudgetQuestionData(context);
   const [active, archived, categories, favorites] = await Promise.all([
     listWallets(context),
     listArchivedWallets(context),
@@ -40,6 +44,7 @@ async function readQuestions(context: SyncContext): Promise<Questions> {
   ]);
   return {
     questions,
+    budget,
     wallets: [...active, ...archived],
     categories: [...categories.expense, ...categories.income, ...categories.archived],
     favorites: [...favorites.expense, ...favorites.income, ...favorites.transfer],
@@ -55,10 +60,22 @@ export const useChooseVersion = (onSaved: () => void) =>
     return result;
   });
 
-export function useOpenQuestion(): (item: QuestionItem) => void {
+export const useChooseBudgetAnswer = () =>
+  useSyncSend((context, answer: BudgetAnswer) => chooseBudgetAnswer(context, answer));
+
+export interface OpenedQuestion {
+  readonly type: string;
+  readonly id: string;
+  readonly from?: 'budgets' | 'start';
+}
+
+export function useOpenQuestion(): (item: OpenedQuestion) => void {
   const router = useRouter();
-  return ({ type, id }) =>
-    router.navigate({ pathname: '/account/sync/questions/[type]/[id]', params: { type, id } });
+  return ({ type, id, from }) =>
+    router.navigate({
+      pathname: '/account/sync/questions/[type]/[id]',
+      params: { type, id, from },
+    });
 }
 
 export function useWaiting(type: QuestionItem['type']): Waiting {

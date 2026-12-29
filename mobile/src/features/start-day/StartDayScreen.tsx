@@ -1,10 +1,11 @@
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { ChoiceSheet } from '@/components/ChoiceSheet';
+import { Notice } from '@/components/Notice';
 import { PageHeader } from '@/components/PageHeader';
 import { SaveFailed } from '@/components/SaveFailed';
 import { SelectField } from '@/components/SelectField';
@@ -20,6 +21,7 @@ const days = Array.from({ length: 31 }, (_, index) => String(index + 1));
 export function StartDayScreen() {
   const { colors } = useTheme();
   const router = useRouter();
+  const { chosen: decided } = useLocalSearchParams<{ chosen?: string }>();
   const today = useToday();
   const history = useStartDayHistory();
   const saving = useSaveStartDay();
@@ -45,6 +47,17 @@ export function StartDayScreen() {
       {startDay !== undefined && (
         <>
           <ScrollView style={styles.page} contentContainerStyle={styles.content}>
+            {decided && (
+              <Notice
+                kind="success"
+                title={t('syncBudgets.chosenStartDay')}
+                text={t('syncBudgets.chosenStartDayText', { day: Number(decided) })}
+                action={{
+                  label: t('common.close'),
+                  onPress: () => router.setParams({ chosen: undefined }),
+                }}
+              />
+            )}
             <SelectField
               label={t('settings.startDayLabel')}
               icon="calendar"

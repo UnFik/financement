@@ -44,6 +44,7 @@ export function RefundList({ data, total, isSplit }: RefundListProps) {
             tone="mint"
             title={t('recordHistory.refundRow')}
             detail={isSplit ? `${nameOfCategory(refund.category)} · ${date}` : date}
+            mark={refund.isCounted ? undefined : t('syncBudgets.notCounted')}
             amount={formatMoney(refund.amount, 'always')}
             onPress={() =>
               router.navigate({

@@ -2,6 +2,7 @@ import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { categoryIconTones, isCategoryIconName } from '@/components/categoryIcons';
 import { IconTile } from '@/components/IconTile';
+import { Mark } from '@/components/Mark';
 import type { PeriodBudget } from '@/data/budgets/periodBudgets';
 import { nameOfCategory } from '@/hooks/queries/categoryNames';
 import { t } from '@/i18n';
@@ -11,12 +12,13 @@ import { amountLine, cameBackLine, isOver, percentageMark } from './budgetTexts'
 
 interface BudgetCardProps {
   budget: PeriodBudget;
+  isWaiting: boolean;
   onPress: () => void;
 }
 
 const LARGE_TEXT = 1.3;
 
-export function BudgetCard({ budget: { category, use }, onPress }: BudgetCardProps) {
+export function BudgetCard({ budget: { category, use }, isWaiting, onPress }: BudgetCardProps) {
   const { colors } = useTheme();
   const { fontScale } = useWindowDimensions();
   const icon = isCategoryIconName(category.icon) ? category.icon : 'category';
@@ -27,10 +29,13 @@ export function BudgetCard({ budget: { category, use }, onPress }: BudgetCardPro
   const mark = percentageMark(use);
   const archived = category.isArchived ? t('budgets.archived') : null;
   const color = isOver(use) ? 'alert' : 'ink';
+  const waiting = isWaiting ? t('syncQuestions.mark') : null;
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={[name, mark, amount, cameBack, archived].filter(Boolean).join(', ')}
+      accessibilityLabel={[name, mark, waiting, amount, cameBack, archived]
+        .filter(Boolean)
+        .join(', ')}
       onPress={onPress}
       style={({ pressed }) => [
         styles.card,
@@ -52,6 +57,7 @@ export function BudgetCard({ budget: { category, use }, onPress }: BudgetCardPro
         </View>
       </View>
       <AppText variant="bodyLead">{name}</AppText>
+      {waiting && <Mark text={waiting} />}
       <AppText variant="detailCaption" color={isOver(use) ? 'alert' : 'muted'}>
         {amount}
       </AppText>

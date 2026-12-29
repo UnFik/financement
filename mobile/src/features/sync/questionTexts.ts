@@ -1,6 +1,7 @@
 import type { QuestionItem } from '@/data/sync/questions';
 import { t } from '@/i18n';
 import type { ShownQuestion, ShownVersion } from './questionVersions';
+import type { PhoneView } from './VersionPhones';
 
 type ItemType = QuestionItem['type'];
 
@@ -144,6 +145,28 @@ export const otherValues = ({ others, isDeleted, isArchived }: ShownVersion): re
   isDeleted || isArchived
     ? []
     : others.map(({ label, value }) => t('syncQuestions.field', { label, value }));
+
+export function phoneViews(shown: ShownQuestion): PhoneView[] {
+  const { hasDeletion } = shown.question;
+  return shown.versions.map((version) => {
+    const { id, isDeleted, isShown, phone, look, time } = version;
+    const kept = isDeleted ? shown.versions.find((other) => !other.isDeleted) : undefined;
+    const existence = isDeleted ? 'syncQuestions.gone' : 'syncQuestions.exists';
+    const use = isShown ? 'syncQuestions.inUse' : 'syncQuestions.notInUse';
+    return {
+      id,
+      phone,
+      caption: captionOf(shown, kept ?? version),
+      value: valueText(shown, version),
+      others: otherValues(version),
+      time,
+      isDeleted,
+      state: t(hasDeletion ? existence : use),
+      isInUse: hasDeletion ? isDeleted : isShown,
+      look,
+    };
+  });
+}
 
 export function cardTitle(shown: ShownQuestion, version: ShownVersion): string {
   const { main } = version;

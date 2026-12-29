@@ -3,15 +3,20 @@ import { InfoCard } from '@/components/InfoCard';
 import { ListRow } from '@/components/ListRow';
 import { useOpenQuestion } from '@/hooks/queries/useQuestions';
 import { t } from '@/i18n';
+import type { BudgetRow } from './budgetViews';
 import { rowDetail } from './questionTexts';
 import type { ShownQuestion } from './questionVersions';
 
 export const hasOnlyRecords = (questions: readonly ShownQuestion[]) =>
   questions.every(({ question }) => question.item.type === 'record');
 
-export function questionsHeadline(questions: readonly ShownQuestion[], isOffline: boolean) {
-  const count = questions.length;
-  const onlyRecords = hasOnlyRecords(questions);
+export function questionsHeadline(
+  questions: readonly ShownQuestion[],
+  budgets: readonly BudgetRow[],
+  isOffline: boolean,
+) {
+  const count = questions.length + budgets.length;
+  const onlyRecords = budgets.length === 0 && hasOnlyRecords(questions);
   const isOnTwoPhones = questions.every(({ versions }) => versions.length === 2);
   const text =
     onlyRecords && isOnTwoPhones ? 'syncQuestions.recordsText' : 'syncQuestions.dataText';
@@ -21,9 +26,15 @@ export function questionsHeadline(questions: readonly ShownQuestion[], isOffline
   };
 }
 
-export function QuestionList({ questions }: { questions: readonly ShownQuestion[] }) {
+export function QuestionList({
+  questions,
+  budgets,
+}: {
+  questions: readonly ShownQuestion[];
+  budgets: readonly BudgetRow[];
+}) {
   const open = useOpenQuestion();
-  const onlyRecords = hasOnlyRecords(questions);
+  const onlyRecords = budgets.length === 0 && hasOnlyRecords(questions);
   return (
     <>
       <View>
@@ -36,6 +47,17 @@ export function QuestionList({ questions }: { questions: readonly ShownQuestion[
             action={t('syncQuestions.open')}
             hasArrow
             onPress={() => open(shown.question.item)}
+          />
+        ))}
+        {budgets.map(({ question, title, detail, look }) => (
+          <ListRow
+            key={`${question.kind} ${question.id}`}
+            {...look}
+            title={title}
+            detail={detail}
+            action={t('syncQuestions.open')}
+            hasArrow
+            onPress={() => open({ type: question.kind, id: question.id })}
           />
         ))}
       </View>
