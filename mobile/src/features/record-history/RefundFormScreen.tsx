@@ -105,8 +105,10 @@ function RefundForm({ expense, refunds, refund }: RefundFormProps) {
   const [isPartStep, setIsPartStep] = useState(isSplit && !refund);
   const saving = useSaveRefund();
   const changing = useChangeRefund();
+  const stepBack = isSplit && !refund && !isPartStep ? () => setIsPartStep(true) : null;
   const leaving = useLeaveQuestion(
     amount.amount !== (refund?.amount.amount ?? 0) || date !== (refund?.date ?? today),
+    stepBack,
   );
 
   const categoryId = expense.kind === 'split' ? chosen : expense.category.id;
@@ -143,7 +145,8 @@ function RefundForm({ expense, refunds, refund }: RefundFormProps) {
   }
 
   const remaining = refund ? addMoney(left.amount, refund.amount) : left.amount;
-  const maximum = refund && compareMoney(refund.amount, remaining) > 0 ? refund.amount : remaining;
+  const maximum =
+    refund?.isCounted && compareMoney(refund.amount, remaining) > 0 ? refund.amount : remaining;
   const total =
     expense.kind === 'split'
       ? expense.parts.find((part) => part.category.id === categoryId)!.amount
@@ -218,10 +221,7 @@ function RefundForm({ expense, refunds, refund }: RefundFormProps) {
   ];
 
   return (
-    <Page
-      isChange={refund !== undefined}
-      onBack={() => (isSplit && !refund ? setIsPartStep(true) : router.back())}
-    >
+    <Page isChange={refund !== undefined} onBack={() => router.back()}>
       <WalletAmount
         label={t('recordHistory.refundAmount')}
         value={amount}

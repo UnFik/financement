@@ -14,6 +14,7 @@ export interface DeletedRecord {
   readonly record: MoneyRecord;
   readonly deletedDate: LocalDate;
   readonly daysLeft: number;
+  readonly hasRefunds: boolean;
 }
 
 const daysInTrash = 30;
@@ -92,16 +93,25 @@ export async function listDeletedRecords(context: DataContext): Promise<DeletedR
   const condition = 'r.deleted_date > ? AND r.transfer_id IS NULL';
   const params = [lastExpiredDate(context)];
   const records = await readRecords(database, condition, params, 'r.deleted_at DESC, r.id DESC');
-  const rows = await database.all<{ id: string; deleted_date: LocalDate }>(
-    `SELECT r.id, r.deleted_date FROM records r WHERE ${condition}`,
+  const rows = await database.all<{ id: string; deleted_date: LocalDate; has_refunds: number }>(
+    `SELECT r.id, r.deleted_date, EXISTS (SELECT 1 FROM refunds
+       WHERE refunds.expense_id = r.id AND refunds.deleted_at = r.deleted_at) AS has_refunds
+     FROM records r WHERE ${condition}`,
     params,
   );
-  const dates = new Map(rows.map(({ id, deleted_date }) => [id, deleted_date]));
+  const deleted = new Map(rows.map((row) => [row.id, row]));
   return records.flatMap((record) => {
-    const deletedDate = dates.get(record.id);
-    if (!deletedDate) return [];
-    const days = Math.max(0, daysBetween(deletedDate, todayOf(context)));
-    return [{ record, deletedDate, daysLeft: daysInTrash - days }];
+    const row = deleted.get(record.id);
+    if (!row) return [];
+    const days = Math.max(0, daysBetween(row.deleted_date, todayOf(context)));
+    return [
+      {
+        record,
+        deletedDate: row.deleted_date,
+        daysLeft: daysInTrash - days,
+        hasRefunds: row.has_refunds === 1,
+      },
+    ];
   });
 }
 

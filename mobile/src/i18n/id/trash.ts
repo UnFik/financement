@@ -13,4 +13,5 @@ export const trash = {
   withDate: '%{amount} · %{date}',
   withFee: '%{amount} · biaya %{fee}',
   withParts: '%{amount} · %{count} kategori',
+  withRefunds: 'Belanja dan dana kembali',
 } as const;

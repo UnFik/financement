@@ -6,6 +6,7 @@ import { BudgetWarnings } from '@/components/BudgetWarnings';
 import { BottomMenu, type MenuPage } from '@/components/BottomMenu';
 import { ListRow } from '@/components/ListRow';
 import { PageHeader } from '@/components/PageHeader';
+import { RefundRow, rowsOf } from '@/components/RecordDays';
 import { RecordRow, shownRecordId } from '@/components/RecordRow';
 import { SectionHeading } from '@/components/SectionHeading';
 import { TestNotice } from '@/components/TestNotice';
@@ -82,15 +83,19 @@ export function HomeScreen() {
       <View style={styles.page}>
         {isReady && hasRecords.data !== undefined && (
           <FlatList
-            data={day?.records ?? []}
-            keyExtractor={({ record }) => record.id}
-            renderItem={({ item }) => (
-              <RecordRow
-                {...item}
-                isWaiting={waiting.has(shownRecordId(item.record))}
-                onOpen={openRecords}
-              />
-            )}
+            data={rowsOf(day?.records ?? [], day?.refunds)}
+            keyExtractor={(item) => ('refund' in item ? item.refund.id : item.record.id)}
+            renderItem={({ item }) =>
+              'refund' in item ? (
+                <RefundRow refund={item.refund} />
+              ) : (
+                <RecordRow
+                  {...item}
+                  isWaiting={waiting.has(shownRecordId(item.record))}
+                  onOpen={openRecords}
+                />
+              )
+            }
             ListHeaderComponent={
               <View style={styles.header}>
                 <MonthSummary

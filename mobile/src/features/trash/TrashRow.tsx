@@ -71,7 +71,8 @@ export function TrashRow({ icon, tone, name, detail, days, isDisabled, onRestore
   );
 }
 
-function detailOf({ record, deletedDate }: DeletedRecord, today: LocalDate): string {
+function detailOf({ record, deletedDate, hasRefunds }: DeletedRecord, today: LocalDate): string {
+  if (hasRefunds) return t('trash.withRefunds');
   const isExpense = record.kind === 'expense' || record.kind === 'split';
   const amount = formatMoney(
     isExpense ? negateMoney(record.amount) : record.amount,

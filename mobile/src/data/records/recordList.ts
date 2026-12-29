@@ -2,7 +2,7 @@ import type { DataContext } from '@/data/context';
 import type { Sql, SqlValue } from '@/data/database/types';
 import type { MoneyRecord } from '@/data/types';
 import type { LocalDate } from '@/domain/localDate';
-import { negateMoney, sumMoney, type Money } from '@/domain/money';
+import { negateMoney, sumMoney, zeroMoney, type Money } from '@/domain/money';
 import type { Period } from '@/domain/period';
 import { nameContains } from '@/domain/records/names';
 import { readListedRefunds, type ListedRefund } from './listedRefunds';
@@ -74,7 +74,11 @@ function toDays(records: readonly ListedRecord[], refunds: readonly ListedRefund
   for (const refund of refunds) dayOf(refund.date).refunds.push(refund);
   return [...days]
     .sort(([first], [second]) => (first < second ? 1 : -1))
-    .map(([date, day]) => ({ date, total: totalOf(day.records), ...day }));
+    .map(([date, day]) => ({
+      date,
+      total: day.records.length > 0 ? totalOf(day.records) : zeroMoney,
+      ...day,
+    }));
 }
 
 function filterTotal(

@@ -92,7 +92,7 @@ export function RecordDays<Row extends RowRecord>({
   );
 }
 
-function rowsOf<Row extends RowRecord>(
+export function rowsOf<Row extends RowRecord>(
   records: readonly DayRow<Row>[],
   refunds: readonly DayRefund[] = [],
 ): (DayRow<Row> | { readonly refund: DayRefund })[] {
@@ -102,7 +102,7 @@ function rowsOf<Row extends RowRecord>(
   return refunds.length > 0 ? rows.sort((a, b) => createdAt(b) - createdAt(a)) : rows;
 }
 
-function RefundRow({ refund }: { refund: DayRefund }) {
+export function RefundRow({ refund }: { refund: DayRefund }) {
   const router = useRouter();
   return (
     <ListRow
