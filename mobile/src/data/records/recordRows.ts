@@ -80,7 +80,7 @@ interface InsertOptions {
 
 export async function insertRecord(
   sql: Sql,
-  context: Pick<DataContext, 'now' | 'timeZone'>,
+  context: Pick<DataContext, 'now' | 'newId' | 'timeZone'>,
   newRow: NewRecordRow,
   { parts = [], origin }: InsertOptions = {},
 ): Promise<void> {
@@ -108,7 +108,7 @@ export async function insertRecord(
 
 export async function updateRecord(
   sql: Sql,
-  context: Pick<DataContext, 'now'>,
+  context: Pick<DataContext, 'now' | 'newId'>,
   before: SavedRecord,
   values: Partial<RecordRow>,
   parts: readonly PartRow[] = before.parts,
@@ -137,7 +137,7 @@ export async function updateRecord(
 
 export async function removeFee(
   sql: Sql,
-  context: Pick<DataContext, 'now'>,
+  context: Pick<DataContext, 'now' | 'newId'>,
   fee: SavedRecord,
 ): Promise<void> {
   await sql.run('DELETE FROM records WHERE id = ?', [fee.row.id]);

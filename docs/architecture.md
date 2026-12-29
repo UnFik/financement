@@ -52,7 +52,7 @@ All source code is in `mobile/src`.
 - A migration that is in a tag does not change again. Add a new migration.
 - A migration runs with the foreign keys off, because SQLite deletes the rows of the parts and the fees when a migration makes the table of the records again. `runMigrations` does this and checks all references before the end of the transaction.
 - A repository is a set of functions. Each function gets the `DataContext`: the database, the clock, the id maker and the time zone. Tests give their own values.
-- Each write runs in one transaction, together with its row in `change_log`. The row has the time, the value before and the value after (PRD 4.4).
+- Each write runs in one transaction, together with its row in `change_log`. The row has the time, the value before and the value after (PRD 4.4). Each row has an `entry_id` that is different on all phones.
 - The rows of `change_log` are not the send queue, because they have no state of a send and the app removes them after 30 days. The queue is the table `sync_outbox`, with one row for each item that waits. `saveHistory` adds this row in the same transaction. `removeExpiredRecords` does not use `saveHistory`, thus it adds its row itself.
 - A change from the server does not go through `saveHistory`, thus it does not go back into the queue. The app writes each received page in one transaction and then marks all queries as old.
 - Ids are UUIDs. A built-in category has the same id on each phone, so that the sync of stage 2 does not make it two times. The form makes the id of a new record when it opens. A second save with the same id does not make a second record (CAT-8).

@@ -14,13 +14,13 @@ const toValue = (text: string | null) => (text ? (JSON.parse(text) as HistoryVal
 
 export async function saveHistory(
   sql: Sql,
-  context: Pick<DataContext, 'now'>,
+  context: Pick<DataContext, 'now' | 'newId'>,
   { entity, id, before, after }: Change,
 ): Promise<void> {
   await sql.run(
-    `INSERT INTO change_log (entity, entity_id, changed_at, value_before, value_after)
-     VALUES (?, ?, ?, ?, ?)`,
-    [entity, id, context.now(), toText(before), toText(after)],
+    `INSERT INTO change_log (entry_id, entity, entity_id, changed_at, value_before, value_after)
+     VALUES (?, ?, ?, ?, ?, ?)`,
+    [context.newId(), entity, id, context.now(), toText(before), toText(after)],
   );
 }
 

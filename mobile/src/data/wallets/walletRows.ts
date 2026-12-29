@@ -77,7 +77,7 @@ const readValues = (sql: Sql, id: string) =>
 
 export async function updateWallet(
   sql: Sql,
-  context: Pick<DataContext, 'now'>,
+  context: Pick<DataContext, 'now' | 'newId'>,
   id: string,
   values: Partial<WalletValues>,
 ): Promise<void> {
@@ -93,7 +93,7 @@ export async function updateWallet(
 
 export async function addWallet(
   sql: Sql,
-  context: Pick<DataContext, 'now'>,
+  context: Pick<DataContext, 'now' | 'newId'>,
   id: string,
   { name, type, opening_balance, opening_date }: Omit<WalletValues, 'archived_at'>,
   currency: CurrencyCode,

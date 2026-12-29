@@ -65,7 +65,7 @@ export async function readCategoryRow(sql: Sql, id: string): Promise<CategoryRow
 
 export async function insertCategory(
   sql: Sql,
-  context: Pick<DataContext, 'now'>,
+  context: Pick<DataContext, 'now' | 'newId'>,
   { id, type, built_in_key, name, icon }: CategoryLabelRow,
 ): Promise<void> {
   const now = context.now();
@@ -81,7 +81,7 @@ export async function insertCategory(
 
 export async function updateCategory(
   sql: Sql,
-  context: Pick<DataContext, 'now'>,
+  context: Pick<DataContext, 'now' | 'newId'>,
   before: CategoryRow,
   values: Partial<Pick<CategoryRow, 'name' | 'icon' | 'archived_at'>>,
 ): Promise<void> {
