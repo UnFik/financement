@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { partsOf, type LocalDate } from '@/domain/localDate';
 import type { Money } from '@/domain/money';
 import { InputError, type InputProblems } from '@/domain/records/inputError';
@@ -45,6 +45,7 @@ const TYPES = {
 
 const TYPE_ORDER = ['cash', 'bank', 'digital', 'credit_card'] as const;
 const TILE_CENTER = 20;
+const LARGE_TEXT = 1.5;
 
 export function WalletFields({
   values,
@@ -55,6 +56,7 @@ export function WalletFields({
   onChange,
 }: WalletFieldsProps) {
   const [openSheet, setOpenSheet] = useState<'type' | 'date'>();
+  const isLarge = useWindowDimensions().fontScale >= LARGE_TEXT;
   const { name, type, shownOpeningBalance, openingDate } = values;
   const problems = error instanceof InputError ? error.problems : {};
   const latestDate = error instanceof InputError ? error.latestDate : null;
@@ -68,7 +70,7 @@ export function WalletFields({
       {typeLook === 'chips' && (
         <View style={styles.chips}>
           {TYPE_ORDER.map((choice) => (
-            <View key={choice} style={styles.chip}>
+            <View key={choice} style={[styles.chip, isLarge && styles.wideChip]}>
               <Chip
                 label={walletTypeText(choice)}
                 isSelected={choice === type}
@@ -223,6 +225,7 @@ const styles = StyleSheet.create({
   },
   amountError: { paddingHorizontal: margin.button },
   chip: { flexGrow: 1, flexBasis: '45%' },
+  wideChip: { flexBasis: '100%' },
   fixed: { paddingVertical: gap.stack },
   link: { position: 'absolute', top: 0, left: margin.row + TILE_CENTER - 1, width: 2 },
   fullLink: { bottom: 0 },

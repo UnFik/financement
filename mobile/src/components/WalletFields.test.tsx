@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { useState } from 'react';
+import { Dimensions } from 'react-native';
 import type { LocalDate } from '@/domain/localDate';
 import { rupiah } from '@/domain/money';
 import { InputError, type InputProblems } from '@/domain/records/inputError';
@@ -46,6 +47,19 @@ const press = (name: string | RegExp) => fireEvent.press(button(name));
 const choice = (name: string) => screen.getByRole('radio', { name });
 
 describe('WalletFields', () => {
+  it.each([
+    [1, '45%'],
+    [2, '100%'],
+  ])('AKSES-3: with text at %d times, a type takes %s of the row', async (fontScale, flexBasis) => {
+    const window = Dimensions.get('window');
+    Dimensions.set({ window: { ...window, width: 360, fontScale } });
+    await render(<Form typeLook="chips" />);
+    for (const name of ['Rekening bank', 'Dompet digital']) {
+      expect(button(name).parent).toHaveStyle({ flexBasis });
+    }
+    Dimensions.set({ window });
+  });
+
   it('starts with Rp 0, the type Tunai and the current day', async () => {
     await render(<Form />);
     expect(button('Saldo awal, Rp\u00a00')).toBeOnTheScreen();
