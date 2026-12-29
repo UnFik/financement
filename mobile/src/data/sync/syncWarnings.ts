@@ -19,6 +19,10 @@ export async function rememberBudgets(context: SyncContext): Promise<void> {
   });
 }
 
+export async function forgetBudgets(sql: Sql): Promise<void> {
+  await sql.run('DELETE FROM settings WHERE key = ?', [key]);
+}
+
 export async function warnAfterSync(context: SyncContext): Promise<boolean> {
   const { database } = context;
   const warnings = await database.write(async (sql) => {
@@ -26,8 +30,10 @@ export async function warnAfterSync(context: SyncContext): Promise<boolean> {
       key,
     ]);
     if (!row) return [];
-    await sql.run('DELETE FROM settings WHERE key = ?', [key]);
-    const before = JSON.parse(row.value) as CurrentBudget[];
+    await forgetBudgets(sql);
+    const present = new Set((await readCurrent(sql, context)).map(({ limitId }) => limitId));
+    const kept = JSON.parse(row.value) as CurrentBudget[];
+    const before = kept.filter(({ limitId }) => present.has(limitId));
     return warnSince(sql, context, before, (old, use) => {
       if (use.used.amount > (old?.used.amount ?? 0)) return 'record';
       if (!old) return 'limit_added';

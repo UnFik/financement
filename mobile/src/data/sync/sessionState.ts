@@ -12,6 +12,7 @@ import {
   type SyncState,
   type SyncStateName,
 } from './syncState';
+import { forgetBudgets } from './syncWarnings';
 
 const copyTables = [
   'sync_sent',
@@ -42,6 +43,7 @@ const workingStates: readonly SyncStateName[] = [
 export async function forgetCopy(sql: Sql): Promise<void> {
   for (const table of copyTables) await sql.run(`DELETE FROM ${table}`);
   await sql.run('UPDATE change_log SET is_sent = 0');
+  await forgetBudgets(sql);
 }
 
 export async function isOfOtherAccount(sql: Sql, { accountId }: Session): Promise<boolean> {

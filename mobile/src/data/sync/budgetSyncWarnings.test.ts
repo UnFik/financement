@@ -2,6 +2,8 @@ import { randomUUID } from 'node:crypto';
 import { getPeriodBudgets } from '@/data/budgets/periodBudgets';
 import { saveRecord } from '@/data/records/recordRepository';
 import { rupiah } from '@/domain/money';
+import { checkPassword } from './listSteps';
+import { stopSync } from './signOut';
 import { takeSyncWarnings } from './syncWarnings';
 import { categoryOf, move, setLimit, spendIn, type Name } from '@/test/sync/budgets';
 import { noConnection } from '@/test/sync/network';
@@ -106,6 +108,39 @@ describe('a warning is not repeated on the other phone', () => {
     team.network.goOnline();
     await mustSync(first);
     expect(shownBy(first)).toEqual([{ threshold: 80, left: 150_000 }]);
+    expect(await first.count("settings WHERE key = 'syncBudgetsBefore'")).toBe(0);
+  });
+
+  it('ANG-2: warns in the new period after a sync that failed in the old one', async () => {
+    const { first, second, wallet } = await pair('fun');
+    await spendIn(first, wallet, 'fun', 900_000);
+    await mustSync(first, second);
+    await spendIn(second, wallet, 'fun', 10_000);
+    await mustSync(second);
+    await spendIn(first, wallet, 'fun', 1_000);
+    team.network.on('POST /v1/copy/changes', noConnection);
+    expect(await first.sync()).toMatchObject({ code: 'failed' });
+    team.network.goOnline();
+    for (const phone of [first, second]) phone.context.setNow('2027-01-05T10:00:00+07:00');
+    await setLimit(first, 'fun', 1_000_000);
+    const january = { date: '2027-01-05' as never, categoryId: categoryOf(first, 'fun') };
+    await first.spend(wallet, 'Satu', 500_000, january);
+    await second.spend(wallet, 'Dua', 350_000, january);
+    await mustSync(second);
+    await mustSync(first);
+    expect(await budgetOf(first, 'fun')).toEqual({ used: 850_000, limit: 1_000_000 });
+    expect(shownBy(first)).toEqual([{ threshold: 80, left: 150_000 }]);
+  });
+
+  it('SINK-10: forgets the amounts of a failed sync when the phone stops the sync', async () => {
+    const { first, wallet, credentials } = await pair('fun');
+    await spendIn(first, wallet, 'fun', 500_000);
+    team.network.on('POST /v1/copy/changes', noConnection);
+    expect(await first.sync()).toMatchObject({ code: 'failed' });
+    team.network.goOnline();
+    const { password } = credentials;
+    const permission = await checkPassword(first.context, { password, purpose: 'delete_copy' });
+    await stopSync(first.context, permission);
     expect(await first.count("settings WHERE key = 'syncBudgetsBefore'")).toBe(0);
   });
 });
