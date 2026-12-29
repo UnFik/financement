@@ -25,7 +25,7 @@ This decision covers visual design. The [PRD](PRD.md) defines product behavior. 
 
 ## Component library
 
-Use **Design System** in the same file. The library has 49 sets with 189 variants and 22 Hening source blocks. Stage 1 added 37 single components on 24 December 2026 and 29 on 28 December 2026. Use only instances as direct children of product frames. Keep criteria in the frame name. See the [screen index](figcraft/screens.csv), [library preview](figcraft/system.png) and [page exports and audits](figcraft/hening-previews.zip).
+Use **Design System** in the same file. The library has 54 sets with 208 variants and 22 Hening source blocks. Stage 1 added 37 single components on 24 December 2026 and 29 on 28 December 2026. Stage 2 added 5 sets and 17 single components on 28 December 2026. Use only instances as direct children of product frames. Keep criteria in the frame name. See the [screen index](figcraft/screens.csv), [library preview](figcraft/system.png) and [page exports and audits](figcraft/hening-previews.zip). The library preview and the page exports do not show the stage 2 components. See the [stage 2 components](figcraft/tahap-2/komponen-baru-terang.png).
 
 - Use a Primitives value through a Semantic alias. Set Semantic to Light or Dark on the parent. Use Color/Canvas for the background, Color/Ink for text and Color/OnPrimary on Color/Primary. The Dark palette follows Pendar.
 - Use Color/Tile Rose #FFE1E8, Color/Tile Gold #FFEBCA, Color/Tile Mint #CCF5ED and Color/Tile Iris #E8E0FF for every icon tile. They are equal in Light and Dark. There is no blue tile: the four blue ones now use Tile Iris with the glyph #5943CA.
@@ -49,11 +49,14 @@ Use **Design System** in the same file. The library has 49 sets with 189 variant
 - Use Anggaran/Perubahan batas for a limit before and after a move. Its note shows the new percentage and, for the source, also the amount left. Use Tagihan/Perkiraan for the optional estimate, Anggaran/Rincian tagihan/Belum ada batas for a budget without a limit, Pos anggaran/Pilihan/Tidak tersedia for a choice that is not available with its reason, and Bersama/Dompet ditutup for a wallet that waits for deletion. Anggaran/Rincian pas batas, Anggaran/Pemakaian pas batas and Beranda/Budget row/Full are samples of exactly 100%. The Anggaran/Sesudah pindah/ components, Beranda/Budget row/Near/ (Belanja Harian 96%, Transportasi 84%) and Bersama/Anggota ringkas/ (Sari dan Ayu, Ayu dan Sari) are samples of one state after a change.
 - Use the components added for stage 1 by group: Ikon kategori/ (Kesehatan, Pendidikan, Biaya admin, Lainnya, Hadiah, Olahraga), Kategori/Pilihan ikon/, Tanggal/ (calendar states), Catat/Bagi kategori/ (states of the parts), Catat/Pay from/ with a long wallet name or a split, Riwayat/Filter/Aktif, lebar and Biasa, sempit, Dompet/Card/Kartu kredit, Transaksi/Trash row, tiap jenis, and Topik kosong/Arsip. Tahap/Gambar/Berikutnya and Versi uji/Baris exist in the test version only.
 - Use the components added on 28 December 2026 by group: Feedback/Notice/Salah (one line and **tiga baris**) for a refused action, Feedback/Toast/Dengan Tutup, Catat/Bagi kategori/ (Satu bagian, awal; Tanpa bagian; Satu bagian; Bagian Rp 0), Dompet/Hitungan saldo/ (Satu baris, Dua baris, Tiga baris, Empat baris), Riwayat/Filter/ (**Aktif, nama panjang**, **Aktif, bulan dan tahun** and **Biasa, ringkas**), Ikon baris/Peringatan for a panel with a danger button, Rincian/Baris/Satu teks for a row with one line, Tanggal/Kalender/ (1 Des and 20 Des dipilih), Form/09/Rail/Wallet/Fixed/Continue for a type that cannot change, and the Form/09/Rail/ variants with **salah** for a field error.
+- Use the components added for stage 2 by group: Sinkron/Hero akun (top area for the email, recovery code and locked states), Kode/Kartu (recovery code in 7 numbered groups), Kode/Isian (one field for the code, with its states), QR/Kartu (valid or expired), QR/Kamera, Akun/HP (this phone or another phone), Sinkron/Yang terlihat server, Sinkron/Catatan panjang and Konten/Paragraf. The Teks 200%/ components are drawings of the text at 200%. Do not build them as separate components: the normal component must grow.
 - Reserve Hening source blocks for exact reference layouts. Keep the 15 comparison frames outside the product inventory. F9 contains empty states for F0 through F8.
 
 ### Static checks on 28 December 2026
 
-All 648 feature and state frames have direct instances only. The accessibility audit of the whole file found no issues in Light or Dark. The recommended audit found 128 medium and 4,506 low issues after decisions 94 and 97 to 100 were drawn. Before this change, it found 128 medium and 4,487 low. They concern fixed values, spacing, radii and weights. A comparison of the document data shows changes on the affected screens, their component board, and the links between them only. Growth of the text to 200% was not tested in the file; 03V is a drawing at about 130%. All 5,877 prototype links have an existing target, and every screen has an incoming link. The scrolled Transaksi list has a last row that continues below the frame, as designed. The **01 Hening** and **Manrope / 01-05** pages named above were already absent before this change.
+**Before stage 2:** All 648 feature and state frames have direct instances only. The accessibility audit of the whole file found no issues in Light or Dark. The recommended audit found 128 medium and 4,506 low issues after decisions 94 and 97 to 100 were drawn. Before this change, it found 128 medium and 4,487 low. They concern fixed values, spacing, radii and weights. A comparison of the document data shows changes on the affected screens, their component board, and the links between them only. Growth of the text to 200% was not tested in the file; 03V is a drawing at about 130%. All 5,877 prototype links have an existing target, and every screen has an incoming link. The scrolled Transaksi list has a last row that continues below the frame, as designed. The **01 Hening** and **Manrope / 01-05** pages named above were already absent before this change.
+
+**After stage 2:** The file has 706 frames, and all of them have direct instances only. The accessibility audit of the whole file found no issues in Light or Dark. The recommended audit found 203 medium and 5,020 low issues. They concern fixed values, spacing, radii and weights. All 6,305 prototype links have an existing target. A comparison of the document data shows changes on the affected screens, their component board, the section positions and the links only. The new screens have no touch target smaller than 48 x 48. Nine drawings show the text at 200% (row 0.23). The real 200% setting on a phone, the screen reader, the camera and the QR scan were not tested. The file `figcraft/present.html` is an older export with 166 frames and does not show stage 2.
 
 | Pair | Light | Dark |
 | --- | ---: | ---: |
@@ -382,11 +385,13 @@ Row **0.11** has the forgotten password screens 09C to 09K. Row **7.05** has the
 - Forgotten password (SINK-11): put **Lupa kata sandi?** below the password field on every Masuk screen. After the request, show the same text for a registered and an unregistered email. The link is valid for 1 hour and works once. State both on Periksa email. An expired or used link opens 09G with **Minta tautan baru**. After the reset, return to Masuk. From foto struk, Masuk then continues to the permission screen.
 - New password (SINK-12): show **Minimal 15 karakter. Pakai kalimat agar mudah diingat. Simbol tidak wajib.** below the field in Buat akun and Kata sandi baru (row 84). If the password is too easy to guess, show **Terlalu mudah ditebak** and **Coba kalimat dengan kata yang tidak berkaitan. Simbol tidak wajib.** (08B, 09J, 10S, 10T). State that symbols and capital letters are not required. Do not add such a rule.
 - Other phones (SINK-13): after a reset, state that all other phones are signed out. 09K is the view on such a phone: ask for a new sign-in, state that the records stay on the phone, and show the number of unsent changes that wait.
-- Open in the PRD: how long the sign-in limit lasts.
+- Sign-in limit (AMAN-4, decision 136): after 5 wrong passwords, the next try waits for 15 minutes. Screen 25 shows the time when the user can try again. It does not show a running countdown.
+- Reset and encryption (SINK-17): 09C, 09E, 09F, 09J, 10H, 10J, 10K and 10T state that a new password restores the account, not the content of the records. Show this before the user sends the request and again after the reset.
+- **Buat akun** continues to 30 Bukti email. **Masuk** on a new phone continues to 32 Catatanmu masih terkunci. On a phone that still has its records, the records open immediately (SINK-17).
 
 ### Sinkronisasi and Keluar akun
 
-Row **0.05** has eight frames: 10 Kirim data, 11 offline, 11A sending, 11B records that need a decision, 11C all in sync, 12 Pilih versi, 13 Catatan dihapus, 14 Gabungkan data. Row **0.06** has 15 to 15C Keluar akun and 16 Hentikan sinkronisasi. See the [preview](sinkronisasi-baru.png).
+Row **0.05** has eight frames: 10 Aktifkan sinkronisasi?, 11 offline, 11A sending, 11B records that need a decision, 11C all in sync, 12 Pilih versi, 13 Catatan dihapus, 14 Gabungkan data. Row **0.06** has 15 to 15C Keluar akun and 16 Hentikan sinkronisasi. See the [preview](sinkronisasi-baru.png).
 
 - **Two rows at the bottom of 11, 11A, 11B and 11C:** **Hentikan sinkronisasi** says that the copy on the server is deleted. **Keluar akun** says that the copy on the server stays. Never put both actions in one button.
 - **Keluar akun:** 15 warns about 2 unsent changes. 15A has none. Removing the data from the phone asks again (15B, 15C). **Batal** returns to Sinkronisasi (SINK-9).
@@ -399,8 +404,58 @@ Row **0.05** has eight frames: 10 Kirim data, 11 offline, 11A sending, 11B recor
 - Deleted record: keep it until the user decides (SINK-6).
 - At 200% text, stack the two phones and the two facts.
 - References: [Google offline and sync guideline](https://developers.google.com/open-health-stack/design/offline-sync-guideline), [sync status and recovery](https://screensdesign.com/articles/mobile-cloud-sync-status-recovery-ux/), [conflict screens](https://vp0.com/blogs/local-first-database-conflict-resolution-ui-mobile).
-- Open in the PRD: a manual sync button, how long the server keeps the data, and the version that other phones use while a deletion conflict is open. Do not add these before the owner decides.
-- **Not drawn yet:** end-to-end encryption (SINK-14 to SINK-20, PRIV-7, decision 77) needs new screens before stage 2. The list is in `DAFTAR-LAYAR.md`. The text of 10 Kirim data and of the forgotten password screens must also change, because a new password does not open the records.
+- **Sinkronkan sekarang** (SINK-8) is on 11, 11B and 11C. On 11A, the button shows the sending state and is not available. When the phone is offline, keep the button and state that the phone has no internet connection.
+- **Kode pemulihan** opens 35. **HP di akunmu** opens 36.
+- Open in the PRD: the version that other phones use while a deletion conflict is open. Do not add this before the owner decides.
+
+### Stage 2: encryption, recovery code and phones
+
+Rows **0.15** to **0.23** have 58 frames, drawn on 28 December 2026 for decisions 77 to 84 and 126 to 139. The owner gave the design team the choice of the form (decision 129) and reviews it at the final check. See the [screen table and the PRD codes](figcraft/tahap-2/LAYAR-TAHAP-2.md). The same folder has the Light and Dark images.
+
+| Row | Frames | Requirement |
+| --- | --- | --- |
+| 0.05 | 10 consent, 11 to 11C manual sync | SINK-2, SINK-8, SINK-14, PRIV-7 |
+| 0.15 | 30 to 30D email proof | SINK-22 |
+| 0.16 | 31 to 31F first recovery code | SINK-15 |
+| 0.17 | 32 to 32H new phone, still locked | SINK-16, SINK-7 |
+| 0.18 | 33 to 33E connect from the old phone | SINK-16 |
+| 0.19 | 34 to 34D all phones and the code are lost | SINK-18 |
+| 0.20 | 35 to 35F new recovery code | SINK-19, AMAN-4 |
+| 0.21 | 36 to 36E phones in the account | Finding E-1, AMAN-4 |
+| 0.22 | 37 to 37C sync problems | SINK-8, SINK-10, SINK-20, SINK-21 |
+| 0.23 | Nine drawings with the text at 200% | All of the above |
+
+- **Consent (10):** state first that the records are locked on the phone. Then list what the server can see: the email, the sync time, and the number and size of the data. Say **dikunci di HP**, not "enkripsi end-to-end", in the main text.
+- **Email proof (30):** the records on the phone stay available. Do not block the app.
+- **Recovery code (31, 35C):** show the code in 7 numbered groups of 4 characters. Use a font size that separates similar characters. After **Salin kode**, tell the user to keep the code in a safe place (31A).
+- **Retype (31B, 35D):** ask for two random groups by their numbers. This step has no skip action (SINK-15). If the user leaves, sync stays off and 31E states this. Do not send a record before this step is complete.
+- **Code entry (32D):** use one field for the whole code. Accept paste, spaces and lower case. Keep the entered text after an error. State the error in text and with an icon, not only with a color.
+- **Locked phone (32 to 32G):** show no amount, no wallet name and no number of records. Offer the QR first and the code second. A link to 34 helps a user who has neither.
+- **QR (32A, 33):** keep the QR dark on white in Light and Dark, because a camera must read it. The new phone shows the QR and the old phone scans it. The old phone always asks for approval and shows the name of the new phone (33C).
+- **All lost (34):** state that nobody can open the old records, including the team. Offer **coba lagi nanti** and a new start. Delete the locked copy only after the confirmation in 34A.
+- **New code (35):** ask for the password first. The old code stays valid until the retype is complete (35D). 35F states that the old code is still valid when the phone has no connection to the server.
+- **Rejected or missing data (37A, 37B):** state that the records on this phone did not change. In 37B, name the phone that made the change. Do not blame the user and do not show a technical code.
+- **Text at 200%:** put the content in one column and let it scroll. Stack the buttons. The drawings use body text at 2x and large titles at about 1.7x, because Android increases large text less.
+- Icons and top areas are decorative. Hide them from screen readers. Read the code one group at a time.
+
+**References, read on 28 December 2026:**
+
+| Question | Source | Decision |
+| --- | --- | --- |
+| How does a user keep a recovery code? | [Apple recovery key](https://support.apple.com/en-us/109345): 28 characters, a retype step, and a statement that Apple cannot supply the key | Adapt: retype two groups, not the full code |
+| How does an old phone approve a new one? | [Bitwarden log in with device](https://bitwarden.com/help/log-in-with-device/): an existing device approves the request | Adapt: approval on the old phone after the QR scan |
+| Where are the connected phones? | [WhatsApp linked devices](https://faq.whatsapp.com/1428782138011916/?cms_platform=web): list, then sign out per device. The page was read in part | Adapt: list with one action per phone |
+| One field or many fields for a code? | [W3C failure F109](https://www.w3.org/WAI/WCAG22/Techniques/failures/F109): do not prevent paste of a code | Adopt: one field |
+
+**Open, do not decide this in code:**
+
+- How long the backups keep a deleted copy. Screens 10 and 10Z show **30 hari**, the proposal in the server design. The Tech Lead Manager must confirm it. If the value changes, change the two screens.
+- Removal of one phone (36A to 36D) is not in the PRD. If the owner rejects it, delete these frames and the action **Lepas**.
+- How long the email link and the QR are valid. The server design proposes 24 hours and 5 minutes. The screens state no time.
+- The format of the recovery code. The screens agree with the server design: 28 characters in 7 groups, without I, L, O and U. The codes are sample data.
+- If a password reset ends the wait of 15 minutes. The server design proposes yes. The screens do not state it.
+- If the old code can stay valid until the retype is complete. SINK-19 says that the old code stops immediately.
+- If the app lock can replace the password on 35A. SINK-19 permits both. The drawing shows the password.
 
 ### Transaksi and Dompet
 

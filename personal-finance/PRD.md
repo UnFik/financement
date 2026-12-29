@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Disetujui owner** pada 23 Desember 2026 (draf 3), dengan rincian tambahan disetujui 24 Desember 2026. Enkripsi end-to-end ditambahkan 27 Desember 2026 (keputusan 77 sampai 81, dan 83). Diselaraskan dengan keputusan 102 sampai 139 pada 29 Desember 2026. Yang masih menunggu: AMAN-9 dan penerbit versi iPhone |
+| Status | **Disetujui owner** pada 23 Desember 2026 (draf 3), dengan rincian tambahan disetujui 24 Desember 2026. Enkripsi end-to-end ditambahkan 27 Desember 2026 (keputusan 77 sampai 81, dan 83). Diselaraskan dengan keputusan 102 sampai 143 pada 29 Desember 2026. Yang masih menunggu: AMAN-9 dan penerbit versi iPhone |
 | Tanggal | 21 Desember 2026 |
 | Penyusun | System Analysist, jawaban owner di draf 3 dimasukkan Tech Lead Manager |
 | Nama produk | Financement |
@@ -261,9 +261,9 @@ Bila pengguna hanya mencatat cicilan tanpa sisa utangnya, seluruh pembayaran dih
 | SINK-2 | HP A punya 40 catatan sebelum akun dibuat. Setelah sinkronisasi selesai, HP B menampilkan 40 catatan yang sama dengan saldo sama persis. |
 | SINK-3 | Tanpa internet, HP A menambah 10 catatan dan HP B menambah 5. Setelah keduanya tersambung, kedua HP memiliki 15 catatan baru itu, tanpa yang ganda. |
 | SINK-4 | Bila pengiriman terputus lalu diulang, setiap catatan tetap tersimpan satu kali. |
-| SINK-5 | Catatan Rp20.000 diubah offline menjadi Rp25.000 di HP A dan Rp30.000 di HP B. Kedua versi disimpan, dan pengguna diminta memilih. Sebelum dipilih, semua HP yang sudah tersambung memakai versi yang lebih dulu diterima server dan menandai catatan itu. |
-| SINK-6 | Bila satu HP menghapus catatan dan HP lain mengubahnya secara offline, catatan tidak hilang diam-diam. Pengguna memilih hapus atau pertahankan. |
-| SINK-7 | Masuk akun di HP yang sudah berisi catatan lain menampilkan jumlah catatan di HP dan di akun. Pengguna memilih gabungkan atau batal, dan tidak ada data yang dihapus sebelum pilihan dibuat. |
+| SINK-5 | Catatan Rp20.000 diubah offline menjadi Rp25.000 di HP A dan Rp30.000 di HP B. Kedua versi disimpan, dan pengguna diminta memilih. Sebelum dipilih, semua HP yang sudah tersambung memakai versi yang lebih dulu diterima server dan menandai catatan itu. Aturan yang sama berlaku untuk dompet, kategori, dan favorit. **[Owner]** |
+| SINK-6 | Bila satu HP menghapus catatan dan HP lain mengubahnya secara offline, catatan tidak hilang diam-diam. Pengguna memilih hapus atau pertahankan. Sebelum dipilih, versi yang diubah tetap tampil dengan tanda di semua HP. **[Owner]** |
+| SINK-7 | Masuk akun di HP yang sudah berisi catatan lain menampilkan jumlah catatan di HP dan di akun. Pengguna memilih gabungkan atau batal, dan tidak ada data yang dihapus sebelum pilihan dibuat. Bila dompet, kategori buatan sendiri, atau favorit di kedua sisi bernama sama, keduanya disimpan. Yang kedua diberi nama berbeda, misalnya "Tunai (2)", dan pengguna bisa menggantinya. **[Owner]** |
 | SINK-8 | Aplikasi menampilkan waktu sinkronisasi terakhir dan jumlah perubahan yang belum terkirim. Ada tombol "Sinkronkan sekarang". **[Owner]** |
 | SINK-9 | Keluar dari akun saat ada perubahan yang belum terkirim menampilkan peringatan dan jumlahnya. Pengguna memilih menyimpan atau menghapus data pribadi di HP itu. |
 | SINK-10 | Pengguna bisa berhenti sinkronisasi dan menghapus salinan data pribadinya di server, sementara catatan pribadi di HP tetap ada. |
@@ -279,6 +279,7 @@ Bila pengguna hanya mencatat cicilan tanpa sisa utangnya, seluruh pembayaran dih
 | SINK-20 | Bila data dari server rusak atau diubah pihak lain, HP menolaknya dan memberi tahu pengguna. Catatan di HP tidak berubah, dan catatan lain tetap tersinkron. **[Owner]** |
 | SINK-21 | Bila ada perubahan catatan yang hilang di server, HP mencoba memperbaikinya sendiri dulu dengan mengirim ulang. Bila tetap hilang, aplikasi memberi tahu pengguna bahwa sebagian perubahan dari HP lain belum diterima, dan menyebut HP asalnya. Catatan di HP tidak berubah. **[Owner]** |
 | SINK-22 | Sinkronisasi, dompet bersama, dan foto struk lewat server baru aktif setelah pengguna membuka tautan bukti di emailnya. Membuat akun dan memakai catatan di HP tidak menunggu langkah ini. **[Owner]** |
+| SINK-23 | Pengguna bisa melihat daftar HP yang bisa membuka catatannya dan melepas satu HP, misalnya HP yang hilang. HP itu dikeluarkan dari akun dan tidak bisa membuka data baru. Kode pemulihan baru dibuat di langkah yang sama. Aplikasi menjelaskan bahwa data yang sudah ada di HP itu tidak bisa ditarik. **[Owner]** HP lain diberi tahu bila ada HP yang ditambahkan atau dilepas, dan bila kode pemulihan diganti. **[Asumsi]** |
 
 ### 2.7 Impor transaksi dari berkas
 
@@ -453,7 +454,7 @@ flowchart LR
 | Tahap | Bagian terkecil yang berguna | Selesai bila | Alasan urutan |
 |---|---|---|---|
 | 1. Catat uang | Dompet, uang masuk dan keluar, transfer, koreksi, kategori bawaan, favorit, bagi kategori | CAT-1 sampai CAT-13, R-3.1, R-3.2, R-3.3, dan R-4.2 lulus di satu HP. Saldo pada R-4.1 benar | Semua fitur memakai catatan ini |
-| 2. Akun dan sinkronisasi | Akun opsional, cadangan, dua HP dengan data sama | SINK-1 sampai SINK-22 lulus untuk fitur yang sudah ada, dan CAT-9 diuji ulang | Risiko data hilang atau ganda diuji lebih awal |
+| 2. Akun dan sinkronisasi | Akun opsional, cadangan, dua HP dengan data sama | SINK-1 sampai SINK-23 lulus untuk fitur yang sudah ada, dan CAT-9 diuji ulang | Risiko data hilang atau ganda diuji lebih awal |
 | 3. Anggaran | Satu batas per kategori, sisa, peringatan di aplikasi, awal bulan ikut gajian | ANG-1 sampai ANG-11, R-2.1, R-2.2, R-2.3, dan R-4.1 lulus untuk anggaran | Langsung memakai data tahap 1 |
 | 4. Tagihan | Tagihan sekali, bulanan, dan tahunan, daftar jatuh tempo, tanda bayar, pengingat, transaksi berulang | TAG-1 sampai TAG-21, R-1.1, dan R-1.2 lulus, termasuk uji HP | Pembayaran memakai catatan tahap 1 |
 | 5. Kekayaan | Target tabungan, utang manual, nilai investasi manual, total kekayaan | KAY-1 sampai KAY-8 lulus | Perlu data dompet dan cicilan |
@@ -609,8 +610,8 @@ UU PDP mewajibkan langkah teknis dan tingkat keamanan yang sesuai dengan risiko 
 | DATA-1 | Pengguna bisa mengekspor semua datanya ke format umum tanpa menghubungi tim. |
 | DATA-2 | Jumlah catatan dan total nominal per dompet di hasil ekspor sama dengan di aplikasi. |
 | DATA-3 | Pengguna diberi peringatan bahwa berkas ekspor berisi data keuangan sensitif. |
-| DATA-4 | Penghapusan akun bisa dimulai dari aplikasi dan dari satu halaman web sederhana, memerlukan konfirmasi ulang, dan menjelaskan apa yang dihapus. Jalur di aplikasi masuk MVP, dan halaman web dibuat sebelum tahap 10. **[Owner]** |
-| DATA-5 | Setelah selesai, akun tidak bisa dibuka dan datanya terhapus dari sistem aktif. Bila ada data di cadangan atau data yang wajib disimpan, jenis, alasan, dan lamanya diberitahukan. |
+| DATA-4 | Penghapusan akun bisa dimulai dari aplikasi dan dari satu halaman web sederhana, memerlukan konfirmasi ulang, dan menjelaskan apa yang dihapus. Jalur di aplikasi masuk MVP, dan halaman web dibuat sebelum tahap 10. Di HP yang dipakai untuk menghapus akun, pengguna memilih menyimpan atau menghapus catatannya. HP lain tetap menyimpan catatannya. **[Owner]** |
+| DATA-5 | Setelah selesai, akun tidak bisa dibuka dan datanya terhapus dari sistem aktif. Bila ada data di cadangan atau data yang wajib disimpan, jenis, alasan, dan lamanya diberitahukan. Cadangan server disimpan paling lama 30 hari. **[Asumsi]** |
 | DATA-6 | Pengguna tanpa akun bisa menghapus semua data di perangkatnya. |
 | DATA-7 | Halaman web bisa menerima permintaan hapus akun tanpa memasang ulang aplikasi, memastikan pemohon adalah pemilik akun, dan tidak menampilkan data keuangan. |
 | DATA-8 | Ekspor dan hapus akun mencakup foto struk yang disimpan. Catatan di dompet bersama mengikuti KEL-11, KEL-12, dan KEL-16, serta dijelaskan sebelum pengguna mengonfirmasi. |

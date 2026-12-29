@@ -201,7 +201,7 @@
 0.04   Akun dan akses masuk,08 / Buat akun   ·   AMAN-4 SINK-12,Title,Pengaturan,"08A / Buat akun, sedang mengetik   ·   AMAN-4 SINK-12",0.04   Akun dan akses masuk
 0.04   Akun dan akses masuk,08 / Buat akun   ·   AMAN-4 SINK-12,Control,Akun/Email,"08A / Buat akun, sedang mengetik   ·   AMAN-4 SINK-12",0.04   Akun dan akses masuk
 0.04   Akun dan akses masuk,08 / Buat akun   ·   AMAN-4 SINK-12,Control,Akun/Password,"08A / Buat akun, sedang mengetik   ·   AMAN-4 SINK-12",0.04   Akun dan akses masuk
-0.04   Akun dan akses masuk,08 / Buat akun   ·   AMAN-4 SINK-12,Control,Action/Button,10 / Kirim data?   ·   SINK-2,0.05   Sinkronisasi
+0.04   Akun dan akses masuk,08 / Buat akun   ·   AMAN-4 SINK-12,Control,Action/Button,30 / Buka tautan di emailmu   ·   SINK-22,0.15   Bukti email
 0.04   Akun dan akses masuk,08 / Buat akun   ·   AMAN-4 SINK-12,Control,Action/Button,03 / Beranda   ·   UMUM-1,0.01   Mulai
 0.04   Akun dan akses masuk,09 / Masuk   ·   AMAN-4 SINK-11,Right,09 / Masuk   ·   AMAN-4 SINK-11,"09A / Masuk, sedang mengetik   ·   AMAN-4 SINK-11",0.04   Akun dan akses masuk
 0.04   Akun dan akses masuk,09 / Masuk   ·   AMAN-4 SINK-11,Left,09 / Masuk   ·   AMAN-4 SINK-11,08B / Kata sandi mudah ditebak   ·   SINK-12,0.04   Akun dan akses masuk
@@ -210,7 +210,7 @@
 0.04   Akun dan akses masuk,09 / Masuk   ·   AMAN-4 SINK-11,Title,Pengaturan,"09A / Masuk, sedang mengetik   ·   AMAN-4 SINK-11",0.04   Akun dan akses masuk
 0.04   Akun dan akses masuk,09 / Masuk   ·   AMAN-4 SINK-11,Control,Akun/Email,"09A / Masuk, sedang mengetik   ·   AMAN-4 SINK-11",0.04   Akun dan akses masuk
 0.04   Akun dan akses masuk,09 / Masuk   ·   AMAN-4 SINK-11,Control,Akun/Password,"09A / Masuk, sedang mengetik   ·   AMAN-4 SINK-11",0.04   Akun dan akses masuk
-0.04   Akun dan akses masuk,09 / Masuk   ·   AMAN-4 SINK-11,Control,Action/Button,10 / Kirim data?   ·   SINK-2,0.05   Sinkronisasi
+0.04   Akun dan akses masuk,09 / Masuk   ·   AMAN-4 SINK-11,Control,Action/Button,32 / Catatanmu masih terkunci   ·   SINK-16,0.17   HP baru masih terkunci
 0.04   Akun dan akses masuk,09 / Masuk   ·   AMAN-4 SINK-11,Control,Action/Button,08 / Buat akun   ·   AMAN-4 SINK-12,0.04   Akun dan akses masuk
 0.04   Akun dan akses masuk,09 / Masuk   ·   AMAN-4 SINK-11,Control,Action/Button,09C / Lupa kata sandi   ·   SINK-11,0.11   Lupa kata sandi
 0.04   Akun dan akses masuk,"09A / Masuk, sedang mengetik   ·   AMAN-4 SINK-11",Right,"09A / Masuk, sedang mengetik   ·   AMAN-4 SINK-11",09B / Email atau kata sandi salah   ·   AMAN-4 SINK-11,0.04   Akun dan akses masuk
@@ -218,7 +218,7 @@
 0.04   Akun dan akses masuk,"09A / Masuk, sedang mengetik   ·   AMAN-4 SINK-11",Status,Hening/Status/Entry,09 / Masuk   ·   AMAN-4 SINK-11,0.04   Akun dan akses masuk
 0.04   Akun dan akses masuk,"09A / Masuk, sedang mengetik   ·   AMAN-4 SINK-11",Back,Back,09 / Masuk   ·   AMAN-4 SINK-11,0.04   Akun dan akses masuk
 0.04   Akun dan akses masuk,"09A / Masuk, sedang mengetik   ·   AMAN-4 SINK-11",Title,Pengaturan,09B / Email atau kata sandi salah   ·   AMAN-4 SINK-11,0.04   Akun dan akses masuk
-0.04   Akun dan akses masuk,"09A / Masuk, sedang mengetik   ·   AMAN-4 SINK-11",Control,Action/Button,10 / Kirim data?   ·   SINK-2,0.05   Sinkronisasi
+0.04   Akun dan akses masuk,"09A / Masuk, sedang mengetik   ·   AMAN-4 SINK-11",Control,Action/Button,32 / Catatanmu masih terkunci   ·   SINK-16,0.17   HP baru masih terkunci
 0.04   Akun dan akses masuk,"09A / Masuk, sedang mengetik   ·   AMAN-4 SINK-11",Control,Catat/Phone keyboard,09 / Masuk   ·   AMAN-4 SINK-11,0.04   Akun dan akses masuk
 0.04   Akun dan akses masuk,"09A / Masuk, sedang mengetik   ·   AMAN-4 SINK-11",Control,Action/Button,09C / Lupa kata sandi   ·   SINK-11,0.11   Lupa kata sandi
 0.04   Akun dan akses masuk,09B / Email atau kata sandi salah   ·   AMAN-4 SINK-11,Right,09B / Email atau kata sandi salah   ·   AMAN-4 SINK-11,09C / Lupa kata sandi   ·   SINK-11,0.11   Lupa kata sandi
@@ -228,14 +228,14 @@
 0.04   Akun dan akses masuk,09B / Email atau kata sandi salah   ·   AMAN-4 SINK-11,Title,Pengaturan,09C / Lupa kata sandi   ·   SINK-11,0.11   Lupa kata sandi
 0.04   Akun dan akses masuk,09B / Email atau kata sandi salah   ·   AMAN-4 SINK-11,Control,Akun/Email,"09A / Masuk, sedang mengetik   ·   AMAN-4 SINK-11",0.04   Akun dan akses masuk
 0.04   Akun dan akses masuk,09B / Email atau kata sandi salah   ·   AMAN-4 SINK-11,Control,Akun/Password,"09A / Masuk, sedang mengetik   ·   AMAN-4 SINK-11",0.04   Akun dan akses masuk
-0.04   Akun dan akses masuk,09B / Email atau kata sandi salah   ·   AMAN-4 SINK-11,Control,Action/Button,10 / Kirim data?   ·   SINK-2,0.05   Sinkronisasi
+0.04   Akun dan akses masuk,09B / Email atau kata sandi salah   ·   AMAN-4 SINK-11,Control,Action/Button,10 / Aktifkan sinkronisasi?   ·   SINK-2 SINK-14 PRIV-7,0.05   Sinkronisasi
 0.04   Akun dan akses masuk,09B / Email atau kata sandi salah   ·   AMAN-4 SINK-11,Control,Action/Button,08 / Buat akun   ·   AMAN-4 SINK-12,0.04   Akun dan akses masuk
 0.04   Akun dan akses masuk,09B / Email atau kata sandi salah   ·   AMAN-4 SINK-11,Control,Action/Button,09C / Lupa kata sandi   ·   SINK-11,0.11   Lupa kata sandi
-0.04   Akun dan akses masuk,25 / Login dibatasi   ·   AMAN-4,Right,25 / Login dibatasi   ·   AMAN-4,10 / Kirim data?   ·   SINK-2,0.05   Sinkronisasi
+0.04   Akun dan akses masuk,25 / Login dibatasi   ·   AMAN-4,Right,25 / Login dibatasi   ·   AMAN-4,10 / Aktifkan sinkronisasi?   ·   SINK-2 SINK-14 PRIV-7,0.05   Sinkronisasi
 0.04   Akun dan akses masuk,25 / Login dibatasi   ·   AMAN-4,Left,25 / Login dibatasi   ·   AMAN-4,09G / Tautan tidak berlaku   ·   SINK-11,0.11   Lupa kata sandi
 0.04   Akun dan akses masuk,25 / Login dibatasi   ·   AMAN-4,Status,Hening/Status/Entry,09G / Tautan tidak berlaku   ·   SINK-11,0.11   Lupa kata sandi
 0.04   Akun dan akses masuk,25 / Login dibatasi   ·   AMAN-4,Back,Back,09 / Masuk   ·   AMAN-4 SINK-11,0.04   Akun dan akses masuk
-0.04   Akun dan akses masuk,25 / Login dibatasi   ·   AMAN-4,Title,Pengaturan,10 / Kirim data?   ·   SINK-2,0.05   Sinkronisasi
+0.04   Akun dan akses masuk,25 / Login dibatasi   ·   AMAN-4,Title,Pengaturan,10 / Aktifkan sinkronisasi?   ·   SINK-2 SINK-14 PRIV-7,0.05   Sinkronisasi
 0.04   Akun dan akses masuk,25 / Login dibatasi   ·   AMAN-4,Control,Action/Button,09 / Masuk   ·   AMAN-4 SINK-11,0.04   Akun dan akses masuk
 0.04   Akun dan akses masuk,"08A / Buat akun, sedang mengetik   ·   AMAN-4 SINK-12",Right,"08A / Buat akun, sedang mengetik   ·   AMAN-4 SINK-12",08B / Kata sandi mudah ditebak   ·   SINK-12,0.04   Akun dan akses masuk
 0.04   Akun dan akses masuk,"08A / Buat akun, sedang mengetik   ·   AMAN-4 SINK-12",Left,"08A / Buat akun, sedang mengetik   ·   AMAN-4 SINK-12",08 / Buat akun   ·   AMAN-4 SINK-12,0.04   Akun dan akses masuk
@@ -251,22 +251,25 @@
 0.04   Akun dan akses masuk,08B / Kata sandi mudah ditebak   ·   SINK-12,Title,Pengaturan,09 / Masuk   ·   AMAN-4 SINK-11,0.04   Akun dan akses masuk
 0.04   Akun dan akses masuk,08B / Kata sandi mudah ditebak   ·   SINK-12,Control,Akun/Email,"08A / Buat akun, sedang mengetik   ·   AMAN-4 SINK-12",0.04   Akun dan akses masuk
 0.04   Akun dan akses masuk,08B / Kata sandi mudah ditebak   ·   SINK-12,Control,Akun/Password,"08A / Buat akun, sedang mengetik   ·   AMAN-4 SINK-12",0.04   Akun dan akses masuk
-0.04   Akun dan akses masuk,08B / Kata sandi mudah ditebak   ·   SINK-12,Control,Action/Button,10 / Kirim data?   ·   SINK-2,0.05   Sinkronisasi
+0.04   Akun dan akses masuk,08B / Kata sandi mudah ditebak   ·   SINK-12,Control,Action/Button,30 / Buka tautan di emailmu   ·   SINK-22,0.15   Bukti email
 0.04   Akun dan akses masuk,08B / Kata sandi mudah ditebak   ·   SINK-12,Control,Action/Button,03 / Beranda   ·   UMUM-1,0.01   Mulai
-0.05   Sinkronisasi,10 / Kirim data?   ·   SINK-2,Right,10 / Kirim data?   ·   SINK-2,11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
-0.05   Sinkronisasi,10 / Kirim data?   ·   SINK-2,Left,10 / Kirim data?   ·   SINK-2,25 / Login dibatasi   ·   AMAN-4,0.04   Akun dan akses masuk
-0.05   Sinkronisasi,10 / Kirim data?   ·   SINK-2,Status,Hening/Status/Entry,25 / Login dibatasi   ·   AMAN-4,0.04   Akun dan akses masuk
-0.05   Sinkronisasi,10 / Kirim data?   ·   SINK-2,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
-0.05   Sinkronisasi,10 / Kirim data?   ·   SINK-2,Title,Pengaturan,11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
-0.05   Sinkronisasi,10 / Kirim data?   ·   SINK-2,Control,Action/Button,"11A / Sedang mengirim   ·   SINK-4, SINK-8",0.05   Sinkronisasi
-0.05   Sinkronisasi,10 / Kirim data?   ·   SINK-2,Control,Action/Button,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.05   Sinkronisasi,10 / Aktifkan sinkronisasi?   ·   SINK-2 SINK-14 PRIV-7,Right,10 / Aktifkan sinkronisasi?   ·   SINK-2 SINK-14 PRIV-7,11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
+0.05   Sinkronisasi,10 / Aktifkan sinkronisasi?   ·   SINK-2 SINK-14 PRIV-7,Left,10 / Aktifkan sinkronisasi?   ·   SINK-2 SINK-14 PRIV-7,25 / Login dibatasi   ·   AMAN-4,0.04   Akun dan akses masuk
+0.05   Sinkronisasi,10 / Aktifkan sinkronisasi?   ·   SINK-2 SINK-14 PRIV-7,Status,Hening/Status/Entry,25 / Login dibatasi   ·   AMAN-4,0.04   Akun dan akses masuk
+0.05   Sinkronisasi,10 / Aktifkan sinkronisasi?   ·   SINK-2 SINK-14 PRIV-7,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.05   Sinkronisasi,10 / Aktifkan sinkronisasi?   ·   SINK-2 SINK-14 PRIV-7,Title,Pengaturan,11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
+0.05   Sinkronisasi,10 / Aktifkan sinkronisasi?   ·   SINK-2 SINK-14 PRIV-7,Control,Action/Button,31 / Simpan kode pemulihan   ·   SINK-15,0.16   Kode pemulihan pertama
+0.05   Sinkronisasi,10 / Aktifkan sinkronisasi?   ·   SINK-2 SINK-14 PRIV-7,Control,Action/Button,03 / Beranda   ·   UMUM-1,0.01   Mulai
 0.05   Sinkronisasi,11 / Sinkronisasi   ·   SINK-8 UMUM-7,Right,11 / Sinkronisasi   ·   SINK-8 UMUM-7,"11A / Sedang mengirim   ·   SINK-4, SINK-8",0.05   Sinkronisasi
-0.05   Sinkronisasi,11 / Sinkronisasi   ·   SINK-8 UMUM-7,Left,11 / Sinkronisasi   ·   SINK-8 UMUM-7,10 / Kirim data?   ·   SINK-2,0.05   Sinkronisasi
-0.05   Sinkronisasi,11 / Sinkronisasi   ·   SINK-8 UMUM-7,Status,Hening/Status/Entry,10 / Kirim data?   ·   SINK-2,0.05   Sinkronisasi
+0.05   Sinkronisasi,11 / Sinkronisasi   ·   SINK-8 UMUM-7,Left,11 / Sinkronisasi   ·   SINK-8 UMUM-7,10 / Aktifkan sinkronisasi?   ·   SINK-2 SINK-14 PRIV-7,0.05   Sinkronisasi
+0.05   Sinkronisasi,11 / Sinkronisasi   ·   SINK-8 UMUM-7,Status,Hening/Status/Entry,10 / Aktifkan sinkronisasi?   ·   SINK-2 SINK-14 PRIV-7,0.05   Sinkronisasi
 0.05   Sinkronisasi,11 / Sinkronisasi   ·   SINK-8 UMUM-7,Back,Back,05 / Pengaturan   ·   R-2 AMAN-3 AI-1 STRUK-16 UMUM-7,0.03   Preferensi
 0.05   Sinkronisasi,11 / Sinkronisasi   ·   SINK-8 UMUM-7,Title,Pengaturan,"11A / Sedang mengirim   ·   SINK-4, SINK-8",0.05   Sinkronisasi
 0.05   Sinkronisasi,11 / Sinkronisasi   ·   SINK-8 UMUM-7,Control,Pengaturan/Baris/Buka,16 / Hentikan sinkronisasi   ·   SINK-10,0.06   Keluar dan hentikan sinkronisasi
 0.05   Sinkronisasi,11 / Sinkronisasi   ·   SINK-8 UMUM-7,Control,Pengaturan/Baris/Buka,15 / Keluar akun   ·   SINK-9,0.06   Keluar dan hentikan sinkronisasi
+0.05   Sinkronisasi,11 / Sinkronisasi   ·   SINK-8 UMUM-7,Control,Action/Button,"11A / Sedang mengirim   ·   SINK-4, SINK-8",0.05   Sinkronisasi
+0.05   Sinkronisasi,11 / Sinkronisasi   ·   SINK-8 UMUM-7,Control,Pengaturan/Baris/Buka,35 / Kode pemulihan   ·   SINK-19,0.20   Kode pemulihan baru
+0.05   Sinkronisasi,11 / Sinkronisasi   ·   SINK-8 UMUM-7,Control,Pengaturan/Baris/Buka,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
 0.05   Sinkronisasi,"11A / Sedang mengirim   ·   SINK-4, SINK-8",Right,"11A / Sedang mengirim   ·   SINK-4, SINK-8","11B / Ada yang perlu dipilih   ·   SINK-5, SINK-6",0.05   Sinkronisasi
 0.05   Sinkronisasi,"11A / Sedang mengirim   ·   SINK-4, SINK-8",Left,"11A / Sedang mengirim   ·   SINK-4, SINK-8",11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
 0.05   Sinkronisasi,"11A / Sedang mengirim   ·   SINK-4, SINK-8",Status,Hening/Status/Entry,11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
@@ -274,6 +277,9 @@
 0.05   Sinkronisasi,"11A / Sedang mengirim   ·   SINK-4, SINK-8",Title,Pengaturan,"11B / Ada yang perlu dipilih   ·   SINK-5, SINK-6",0.05   Sinkronisasi
 0.05   Sinkronisasi,"11A / Sedang mengirim   ·   SINK-4, SINK-8",Control,Pengaturan/Baris/Buka,16 / Hentikan sinkronisasi   ·   SINK-10,0.06   Keluar dan hentikan sinkronisasi
 0.05   Sinkronisasi,"11A / Sedang mengirim   ·   SINK-4, SINK-8",Control,Pengaturan/Baris/Buka,15 / Keluar akun   ·   SINK-9,0.06   Keluar dan hentikan sinkronisasi
+0.05   Sinkronisasi,"11A / Sedang mengirim   ·   SINK-4, SINK-8",Control,Action/Button,11C / Semua tersinkron   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
+0.05   Sinkronisasi,"11A / Sedang mengirim   ·   SINK-4, SINK-8",Control,Pengaturan/Baris/Buka,35 / Kode pemulihan   ·   SINK-19,0.20   Kode pemulihan baru
+0.05   Sinkronisasi,"11A / Sedang mengirim   ·   SINK-4, SINK-8",Control,Pengaturan/Baris/Buka,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
 0.05   Sinkronisasi,"11B / Ada yang perlu dipilih   ·   SINK-5, SINK-6",Right,"11B / Ada yang perlu dipilih   ·   SINK-5, SINK-6",11C / Semua tersinkron   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
 0.05   Sinkronisasi,"11B / Ada yang perlu dipilih   ·   SINK-5, SINK-6",Left,"11B / Ada yang perlu dipilih   ·   SINK-5, SINK-6","11A / Sedang mengirim   ·   SINK-4, SINK-8",0.05   Sinkronisasi
 0.05   Sinkronisasi,"11B / Ada yang perlu dipilih   ·   SINK-5, SINK-6",Status,Hening/Status/Entry,"11A / Sedang mengirim   ·   SINK-4, SINK-8",0.05   Sinkronisasi
@@ -283,6 +289,9 @@
 0.05   Sinkronisasi,"11B / Ada yang perlu dipilih   ·   SINK-5, SINK-6",Control,Sinkron/Choice row,13 / Catatan dihapus   ·   SINK-6,0.05   Sinkronisasi
 0.05   Sinkronisasi,"11B / Ada yang perlu dipilih   ·   SINK-5, SINK-6",Control,Pengaturan/Baris/Buka,16 / Hentikan sinkronisasi   ·   SINK-10,0.06   Keluar dan hentikan sinkronisasi
 0.05   Sinkronisasi,"11B / Ada yang perlu dipilih   ·   SINK-5, SINK-6",Control,Pengaturan/Baris/Buka,"15A / Keluar akun, semua terkirim   ·   SINK-9",0.06   Keluar dan hentikan sinkronisasi
+0.05   Sinkronisasi,"11B / Ada yang perlu dipilih   ·   SINK-5, SINK-6",Control,Action/Button,"11A / Sedang mengirim   ·   SINK-4, SINK-8",0.05   Sinkronisasi
+0.05   Sinkronisasi,"11B / Ada yang perlu dipilih   ·   SINK-5, SINK-6",Control,Pengaturan/Baris/Buka,35 / Kode pemulihan   ·   SINK-19,0.20   Kode pemulihan baru
+0.05   Sinkronisasi,"11B / Ada yang perlu dipilih   ·   SINK-5, SINK-6",Control,Pengaturan/Baris/Buka,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
 0.05   Sinkronisasi,11C / Semua tersinkron   ·   SINK-8 UMUM-7,Right,11C / Semua tersinkron   ·   SINK-8 UMUM-7,12 / Pilih versi   ·   SINK-5,0.05   Sinkronisasi
 0.05   Sinkronisasi,11C / Semua tersinkron   ·   SINK-8 UMUM-7,Left,11C / Semua tersinkron   ·   SINK-8 UMUM-7,"11B / Ada yang perlu dipilih   ·   SINK-5, SINK-6",0.05   Sinkronisasi
 0.05   Sinkronisasi,11C / Semua tersinkron   ·   SINK-8 UMUM-7,Status,Hening/Status/Entry,"11B / Ada yang perlu dipilih   ·   SINK-5, SINK-6",0.05   Sinkronisasi
@@ -290,6 +299,9 @@
 0.05   Sinkronisasi,11C / Semua tersinkron   ·   SINK-8 UMUM-7,Title,Pengaturan,12 / Pilih versi   ·   SINK-5,0.05   Sinkronisasi
 0.05   Sinkronisasi,11C / Semua tersinkron   ·   SINK-8 UMUM-7,Control,Pengaturan/Baris/Buka,16 / Hentikan sinkronisasi   ·   SINK-10,0.06   Keluar dan hentikan sinkronisasi
 0.05   Sinkronisasi,11C / Semua tersinkron   ·   SINK-8 UMUM-7,Control,Pengaturan/Baris/Buka,"15A / Keluar akun, semua terkirim   ·   SINK-9",0.06   Keluar dan hentikan sinkronisasi
+0.05   Sinkronisasi,11C / Semua tersinkron   ·   SINK-8 UMUM-7,Control,Action/Button,"11A / Sedang mengirim   ·   SINK-4, SINK-8",0.05   Sinkronisasi
+0.05   Sinkronisasi,11C / Semua tersinkron   ·   SINK-8 UMUM-7,Control,Pengaturan/Baris/Buka,35 / Kode pemulihan   ·   SINK-19,0.20   Kode pemulihan baru
+0.05   Sinkronisasi,11C / Semua tersinkron   ·   SINK-8 UMUM-7,Control,Pengaturan/Baris/Buka,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
 0.05   Sinkronisasi,12 / Pilih versi   ·   SINK-5,Right,12 / Pilih versi   ·   SINK-5,13 / Catatan dihapus   ·   SINK-6,0.05   Sinkronisasi
 0.05   Sinkronisasi,12 / Pilih versi   ·   SINK-5,Left,12 / Pilih versi   ·   SINK-5,11C / Semua tersinkron   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
 0.05   Sinkronisasi,12 / Pilih versi   ·   SINK-5,Status,Hening/Status/Entry,11C / Semua tersinkron   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
@@ -307,7 +319,7 @@
 0.05   Sinkronisasi,14 / Gabungkan data?   ·   SINK-7,Right,14 / Gabungkan data?   ·   SINK-7,15 / Keluar akun   ·   SINK-9,0.06   Keluar dan hentikan sinkronisasi
 0.05   Sinkronisasi,14 / Gabungkan data?   ·   SINK-7,Left,14 / Gabungkan data?   ·   SINK-7,13 / Catatan dihapus   ·   SINK-6,0.05   Sinkronisasi
 0.05   Sinkronisasi,14 / Gabungkan data?   ·   SINK-7,Status,Hening/Status/Entry,13 / Catatan dihapus   ·   SINK-6,0.05   Sinkronisasi
-0.05   Sinkronisasi,14 / Gabungkan data?   ·   SINK-7,Back,Back,10 / Kirim data?   ·   SINK-2,0.05   Sinkronisasi
+0.05   Sinkronisasi,14 / Gabungkan data?   ·   SINK-7,Back,Back,10 / Aktifkan sinkronisasi?   ·   SINK-2 SINK-14 PRIV-7,0.05   Sinkronisasi
 0.05   Sinkronisasi,14 / Gabungkan data?   ·   SINK-7,Title,Pengaturan,15 / Keluar akun   ·   SINK-9,0.06   Keluar dan hentikan sinkronisasi
 0.05   Sinkronisasi,14 / Gabungkan data?   ·   SINK-7,Control,Action/Button,"11A / Sedang mengirim   ·   SINK-4, SINK-8",0.05   Sinkronisasi
 0.05   Sinkronisasi,14 / Gabungkan data?   ·   SINK-7,Control,Action/Button,05 / Pengaturan   ·   R-2 AMAN-3 AI-1 STRUK-16 UMUM-7,0.03   Preferensi
@@ -684,6 +696,422 @@
 0.14   Data tidak bisa dibuka,29B / Halaman belum bisa dibuka   ·   AMAN-1,Left,29B / Halaman belum bisa dibuka   ·   AMAN-1,29A / Mulai baru?   ·   AMAN-1,0.14   Data tidak bisa dibuka
 0.14   Data tidak bisa dibuka,29B / Halaman belum bisa dibuka   ·   AMAN-1,Status,Hening/Status/Entry,29A / Mulai baru?   ·   AMAN-1,0.14   Data tidak bisa dibuka
 0.14   Data tidak bisa dibuka,29B / Halaman belum bisa dibuka   ·   AMAN-1,Control,Action/Button,03B / Beranda tahap 1   ·   UMUM-1,0.12   Beranda versi uji
+0.15   Bukti email,30 / Buka tautan di emailmu   ·   SINK-22,Right,30 / Buka tautan di emailmu   ·   SINK-22,30A / Tautan dikirim lagi   ·   SINK-22,0.15   Bukti email
+0.15   Bukti email,30 / Buka tautan di emailmu   ·   SINK-22,Left,30 / Buka tautan di emailmu   ·   SINK-22,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.15   Bukti email,30 / Buka tautan di emailmu   ·   SINK-22,Status,Hening/Status/Entry,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.15   Bukti email,30 / Buka tautan di emailmu   ·   SINK-22,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.15   Bukti email,30 / Buka tautan di emailmu   ·   SINK-22,Title,Pengaturan,30A / Tautan dikirim lagi   ·   SINK-22,0.15   Bukti email
+0.15   Bukti email,30 / Buka tautan di emailmu   ·   SINK-22,Control,Action/Button,30B / Email sudah terbukti   ·   SINK-22,0.15   Bukti email
+0.15   Bukti email,30 / Buka tautan di emailmu   ·   SINK-22,Control,Action/Button,30A / Tautan dikirim lagi   ·   SINK-22,0.15   Bukti email
+0.15   Bukti email,30A / Tautan dikirim lagi   ·   SINK-22,Right,30A / Tautan dikirim lagi   ·   SINK-22,30B / Email sudah terbukti   ·   SINK-22,0.15   Bukti email
+0.15   Bukti email,30A / Tautan dikirim lagi   ·   SINK-22,Left,30A / Tautan dikirim lagi   ·   SINK-22,30 / Buka tautan di emailmu   ·   SINK-22,0.15   Bukti email
+0.15   Bukti email,30A / Tautan dikirim lagi   ·   SINK-22,Status,Hening/Status/Entry,30 / Buka tautan di emailmu   ·   SINK-22,0.15   Bukti email
+0.15   Bukti email,30A / Tautan dikirim lagi   ·   SINK-22,Back,Back,30 / Buka tautan di emailmu   ·   SINK-22,0.15   Bukti email
+0.15   Bukti email,30A / Tautan dikirim lagi   ·   SINK-22,Title,Pengaturan,30B / Email sudah terbukti   ·   SINK-22,0.15   Bukti email
+0.15   Bukti email,30A / Tautan dikirim lagi   ·   SINK-22,Control,Action/Button,30B / Email sudah terbukti   ·   SINK-22,0.15   Bukti email
+0.15   Bukti email,30A / Tautan dikirim lagi   ·   SINK-22,Control,Action/Button,30D / Email belum terkirim   ·   SINK-22,0.15   Bukti email
+0.15   Bukti email,30B / Email sudah terbukti   ·   SINK-22,Right,30B / Email sudah terbukti   ·   SINK-22,30C / Tautan tidak berlaku   ·   SINK-22,0.15   Bukti email
+0.15   Bukti email,30B / Email sudah terbukti   ·   SINK-22,Left,30B / Email sudah terbukti   ·   SINK-22,30A / Tautan dikirim lagi   ·   SINK-22,0.15   Bukti email
+0.15   Bukti email,30B / Email sudah terbukti   ·   SINK-22,Status,Hening/Status/Entry,30A / Tautan dikirim lagi   ·   SINK-22,0.15   Bukti email
+0.15   Bukti email,30B / Email sudah terbukti   ·   SINK-22,Back,Back,30 / Buka tautan di emailmu   ·   SINK-22,0.15   Bukti email
+0.15   Bukti email,30B / Email sudah terbukti   ·   SINK-22,Title,Pengaturan,30C / Tautan tidak berlaku   ·   SINK-22,0.15   Bukti email
+0.15   Bukti email,30B / Email sudah terbukti   ·   SINK-22,Control,Action/Button,10 / Aktifkan sinkronisasi?   ·   SINK-2 SINK-14 PRIV-7,0.05   Sinkronisasi
+0.15   Bukti email,30B / Email sudah terbukti   ·   SINK-22,Control,Action/Button,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.15   Bukti email,30C / Tautan tidak berlaku   ·   SINK-22,Right,30C / Tautan tidak berlaku   ·   SINK-22,30D / Email belum terkirim   ·   SINK-22,0.15   Bukti email
+0.15   Bukti email,30C / Tautan tidak berlaku   ·   SINK-22,Left,30C / Tautan tidak berlaku   ·   SINK-22,30B / Email sudah terbukti   ·   SINK-22,0.15   Bukti email
+0.15   Bukti email,30C / Tautan tidak berlaku   ·   SINK-22,Status,Hening/Status/Entry,30B / Email sudah terbukti   ·   SINK-22,0.15   Bukti email
+0.15   Bukti email,30C / Tautan tidak berlaku   ·   SINK-22,Back,Back,30 / Buka tautan di emailmu   ·   SINK-22,0.15   Bukti email
+0.15   Bukti email,30C / Tautan tidak berlaku   ·   SINK-22,Title,Pengaturan,30D / Email belum terkirim   ·   SINK-22,0.15   Bukti email
+0.15   Bukti email,30C / Tautan tidak berlaku   ·   SINK-22,Control,Action/Button,30A / Tautan dikirim lagi   ·   SINK-22,0.15   Bukti email
+0.15   Bukti email,30C / Tautan tidak berlaku   ·   SINK-22,Control,Action/Button,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.15   Bukti email,30D / Email belum terkirim   ·   SINK-22,Right,30D / Email belum terkirim   ·   SINK-22,31 / Simpan kode pemulihan   ·   SINK-15,0.16   Kode pemulihan pertama
+0.15   Bukti email,30D / Email belum terkirim   ·   SINK-22,Left,30D / Email belum terkirim   ·   SINK-22,30C / Tautan tidak berlaku   ·   SINK-22,0.15   Bukti email
+0.15   Bukti email,30D / Email belum terkirim   ·   SINK-22,Status,Hening/Status/Entry,30C / Tautan tidak berlaku   ·   SINK-22,0.15   Bukti email
+0.15   Bukti email,30D / Email belum terkirim   ·   SINK-22,Back,Back,30 / Buka tautan di emailmu   ·   SINK-22,0.15   Bukti email
+0.15   Bukti email,30D / Email belum terkirim   ·   SINK-22,Title,Pengaturan,31 / Simpan kode pemulihan   ·   SINK-15,0.16   Kode pemulihan pertama
+0.15   Bukti email,30D / Email belum terkirim   ·   SINK-22,Control,Action/Button,30A / Tautan dikirim lagi   ·   SINK-22,0.15   Bukti email
+0.15   Bukti email,30D / Email belum terkirim   ·   SINK-22,Control,Action/Button,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.16   Kode pemulihan pertama,31 / Simpan kode pemulihan   ·   SINK-15,Right,31 / Simpan kode pemulihan   ·   SINK-15,31A / Kode tersalin   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31 / Simpan kode pemulihan   ·   SINK-15,Left,31 / Simpan kode pemulihan   ·   SINK-15,10 / Aktifkan sinkronisasi?   ·   SINK-2 SINK-14 PRIV-7,0.05   Sinkronisasi
+0.16   Kode pemulihan pertama,31 / Simpan kode pemulihan   ·   SINK-15,Status,Hening/Status/Entry,10 / Aktifkan sinkronisasi?   ·   SINK-2 SINK-14 PRIV-7,0.05   Sinkronisasi
+0.16   Kode pemulihan pertama,31 / Simpan kode pemulihan   ·   SINK-15,Back,Back,10 / Aktifkan sinkronisasi?   ·   SINK-2 SINK-14 PRIV-7,0.05   Sinkronisasi
+0.16   Kode pemulihan pertama,31 / Simpan kode pemulihan   ·   SINK-15,Title,Pengaturan,31A / Kode tersalin   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31 / Simpan kode pemulihan   ·   SINK-15,Control,Action/Button,31B / Ketik ulang sebagian kode   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31 / Simpan kode pemulihan   ·   SINK-15,Control,Action/Button,31A / Kode tersalin   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31A / Kode tersalin   ·   SINK-15,Right,31A / Kode tersalin   ·   SINK-15,31B / Ketik ulang sebagian kode   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31A / Kode tersalin   ·   SINK-15,Left,31A / Kode tersalin   ·   SINK-15,31 / Simpan kode pemulihan   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31A / Kode tersalin   ·   SINK-15,Status,Hening/Status/Entry,31 / Simpan kode pemulihan   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31A / Kode tersalin   ·   SINK-15,Back,Back,31 / Simpan kode pemulihan   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31A / Kode tersalin   ·   SINK-15,Title,Pengaturan,31B / Ketik ulang sebagian kode   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31A / Kode tersalin   ·   SINK-15,Control,Action/Button,31B / Ketik ulang sebagian kode   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31A / Kode tersalin   ·   SINK-15,Control,Action/Button,31A / Kode tersalin   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31B / Ketik ulang sebagian kode   ·   SINK-15,Right,31B / Ketik ulang sebagian kode   ·   SINK-15,31C / Kode terisi   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31B / Ketik ulang sebagian kode   ·   SINK-15,Left,31B / Ketik ulang sebagian kode   ·   SINK-15,31A / Kode tersalin   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31B / Ketik ulang sebagian kode   ·   SINK-15,Status,Hening/Status/Entry,31A / Kode tersalin   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31B / Ketik ulang sebagian kode   ·   SINK-15,Back,Back,31 / Simpan kode pemulihan   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31B / Ketik ulang sebagian kode   ·   SINK-15,Title,Pengaturan,31C / Kode terisi   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31B / Ketik ulang sebagian kode   ·   SINK-15,Control,Action/Button,31C / Kode terisi   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31B / Ketik ulang sebagian kode   ·   SINK-15,Control,Action/Button,31 / Simpan kode pemulihan   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31C / Kode terisi   ·   SINK-15,Right,31C / Kode terisi   ·   SINK-15,31D / Kode belum cocok   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31C / Kode terisi   ·   SINK-15,Left,31C / Kode terisi   ·   SINK-15,31B / Ketik ulang sebagian kode   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31C / Kode terisi   ·   SINK-15,Status,Hening/Status/Entry,31B / Ketik ulang sebagian kode   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31C / Kode terisi   ·   SINK-15,Back,Back,31B / Ketik ulang sebagian kode   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31C / Kode terisi   ·   SINK-15,Title,Pengaturan,31D / Kode belum cocok   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31C / Kode terisi   ·   SINK-15,Control,Action/Button,"11A / Sedang mengirim   ·   SINK-4, SINK-8",0.05   Sinkronisasi
+0.16   Kode pemulihan pertama,31C / Kode terisi   ·   SINK-15,Control,Action/Button,31 / Simpan kode pemulihan   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31D / Kode belum cocok   ·   SINK-15,Right,31D / Kode belum cocok   ·   SINK-15,31E / Sinkronisasi belum menyala   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31D / Kode belum cocok   ·   SINK-15,Left,31D / Kode belum cocok   ·   SINK-15,31C / Kode terisi   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31D / Kode belum cocok   ·   SINK-15,Status,Hening/Status/Entry,31C / Kode terisi   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31D / Kode belum cocok   ·   SINK-15,Back,Back,31C / Kode terisi   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31D / Kode belum cocok   ·   SINK-15,Title,Pengaturan,31E / Sinkronisasi belum menyala   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31D / Kode belum cocok   ·   SINK-15,Control,Action/Button,"11A / Sedang mengirim   ·   SINK-4, SINK-8",0.05   Sinkronisasi
+0.16   Kode pemulihan pertama,31D / Kode belum cocok   ·   SINK-15,Control,Action/Button,31 / Simpan kode pemulihan   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31E / Sinkronisasi belum menyala   ·   SINK-15,Right,31E / Sinkronisasi belum menyala   ·   SINK-15,31F / 40 catatan menunggu internet   ·   SINK-15 SINK-8,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31E / Sinkronisasi belum menyala   ·   SINK-15,Left,31E / Sinkronisasi belum menyala   ·   SINK-15,31D / Kode belum cocok   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31E / Sinkronisasi belum menyala   ·   SINK-15,Status,Hening/Status/Entry,31D / Kode belum cocok   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31E / Sinkronisasi belum menyala   ·   SINK-15,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.16   Kode pemulihan pertama,31E / Sinkronisasi belum menyala   ·   SINK-15,Title,Pengaturan,31F / 40 catatan menunggu internet   ·   SINK-15 SINK-8,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31E / Sinkronisasi belum menyala   ·   SINK-15,Control,Action/Button,31 / Simpan kode pemulihan   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31E / Sinkronisasi belum menyala   ·   SINK-15,Control,Action/Button,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.16   Kode pemulihan pertama,31F / 40 catatan menunggu internet   ·   SINK-15 SINK-8,Right,31F / 40 catatan menunggu internet   ·   SINK-15 SINK-8,32 / Catatanmu masih terkunci   ·   SINK-16,0.17   HP baru masih terkunci
+0.16   Kode pemulihan pertama,31F / 40 catatan menunggu internet   ·   SINK-15 SINK-8,Left,31F / 40 catatan menunggu internet   ·   SINK-15 SINK-8,31E / Sinkronisasi belum menyala   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31F / 40 catatan menunggu internet   ·   SINK-15 SINK-8,Status,Hening/Status/Entry,31E / Sinkronisasi belum menyala   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31F / 40 catatan menunggu internet   ·   SINK-15 SINK-8,Back,Back,31C / Kode terisi   ·   SINK-15,0.16   Kode pemulihan pertama
+0.16   Kode pemulihan pertama,31F / 40 catatan menunggu internet   ·   SINK-15 SINK-8,Title,Pengaturan,32 / Catatanmu masih terkunci   ·   SINK-16,0.17   HP baru masih terkunci
+0.16   Kode pemulihan pertama,31F / 40 catatan menunggu internet   ·   SINK-15 SINK-8,Control,Action/Button,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.16   Kode pemulihan pertama,31F / 40 catatan menunggu internet   ·   SINK-15 SINK-8,Control,Action/Button,"11A / Sedang mengirim   ·   SINK-4, SINK-8",0.05   Sinkronisasi
+0.17   HP baru masih terkunci,32 / Catatanmu masih terkunci   ·   SINK-16,Right,32 / Catatanmu masih terkunci   ·   SINK-16,32A / Pindai QR ini   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32 / Catatanmu masih terkunci   ·   SINK-16,Left,32 / Catatanmu masih terkunci   ·   SINK-16,09 / Masuk   ·   AMAN-4 SINK-11,0.04   Akun dan akses masuk
+0.17   HP baru masih terkunci,32 / Catatanmu masih terkunci   ·   SINK-16,Status,Hening/Status/Entry,09 / Masuk   ·   AMAN-4 SINK-11,0.04   Akun dan akses masuk
+0.17   HP baru masih terkunci,32 / Catatanmu masih terkunci   ·   SINK-16,Back,Back,09 / Masuk   ·   AMAN-4 SINK-11,0.04   Akun dan akses masuk
+0.17   HP baru masih terkunci,32 / Catatanmu masih terkunci   ·   SINK-16,Title,Pengaturan,32A / Pindai QR ini   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32 / Catatanmu masih terkunci   ·   SINK-16,Control,Pengaturan/Baris/Buka,32A / Pindai QR ini   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32 / Catatanmu masih terkunci   ·   SINK-16,Control,Pengaturan/Baris/Buka,32D / Ketik kode pemulihan   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32 / Catatanmu masih terkunci   ·   SINK-16,Control,Pengaturan/Baris/Buka,34 / HP dan kode hilang   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.17   HP baru masih terkunci,32 / Catatanmu masih terkunci   ·   SINK-16,Control,Action/Button,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.17   HP baru masih terkunci,32A / Pindai QR ini   ·   SINK-16,Right,32A / Pindai QR ini   ·   SINK-16,32B / QR tidak berlaku lagi   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32A / Pindai QR ini   ·   SINK-16,Left,32A / Pindai QR ini   ·   SINK-16,32 / Catatanmu masih terkunci   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32A / Pindai QR ini   ·   SINK-16,Status,Hening/Status/Entry,32 / Catatanmu masih terkunci   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32A / Pindai QR ini   ·   SINK-16,Back,Back,32 / Catatanmu masih terkunci   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32A / Pindai QR ini   ·   SINK-16,Title,Pengaturan,32B / QR tidak berlaku lagi   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32A / Pindai QR ini   ·   SINK-16,Control,Action/Button,32D / Ketik kode pemulihan   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32B / QR tidak berlaku lagi   ·   SINK-16,Right,32B / QR tidak berlaku lagi   ·   SINK-16,32C / Perlu internet untuk membuka   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32B / QR tidak berlaku lagi   ·   SINK-16,Left,32B / QR tidak berlaku lagi   ·   SINK-16,32A / Pindai QR ini   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32B / QR tidak berlaku lagi   ·   SINK-16,Status,Hening/Status/Entry,32A / Pindai QR ini   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32B / QR tidak berlaku lagi   ·   SINK-16,Back,Back,32A / Pindai QR ini   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32B / QR tidak berlaku lagi   ·   SINK-16,Title,Pengaturan,32C / Perlu internet untuk membuka   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32B / QR tidak berlaku lagi   ·   SINK-16,Control,Action/Button,32A / Pindai QR ini   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32B / QR tidak berlaku lagi   ·   SINK-16,Control,Action/Button,32D / Ketik kode pemulihan   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32C / Perlu internet untuk membuka   ·   SINK-16,Right,32C / Perlu internet untuk membuka   ·   SINK-16,32D / Ketik kode pemulihan   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32C / Perlu internet untuk membuka   ·   SINK-16,Left,32C / Perlu internet untuk membuka   ·   SINK-16,32B / QR tidak berlaku lagi   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32C / Perlu internet untuk membuka   ·   SINK-16,Status,Hening/Status/Entry,32B / QR tidak berlaku lagi   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32C / Perlu internet untuk membuka   ·   SINK-16,Back,Back,32 / Catatanmu masih terkunci   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32C / Perlu internet untuk membuka   ·   SINK-16,Title,Pengaturan,32D / Ketik kode pemulihan   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32C / Perlu internet untuk membuka   ·   SINK-16,Control,Action/Button,32G / Membuka catatanmu   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32C / Perlu internet untuk membuka   ·   SINK-16,Control,Action/Button,32 / Catatanmu masih terkunci   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32D / Ketik kode pemulihan   ·   SINK-16,Right,32D / Ketik kode pemulihan   ·   SINK-16,32E / Kode terisi   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32D / Ketik kode pemulihan   ·   SINK-16,Left,32D / Ketik kode pemulihan   ·   SINK-16,32C / Perlu internet untuk membuka   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32D / Ketik kode pemulihan   ·   SINK-16,Status,Hening/Status/Entry,32C / Perlu internet untuk membuka   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32D / Ketik kode pemulihan   ·   SINK-16,Back,Back,32 / Catatanmu masih terkunci   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32D / Ketik kode pemulihan   ·   SINK-16,Title,Pengaturan,32E / Kode terisi   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32D / Ketik kode pemulihan   ·   SINK-16,Control,Action/Button,32E / Kode terisi   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32D / Ketik kode pemulihan   ·   SINK-16,Control,Action/Button,32A / Pindai QR ini   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32E / Kode terisi   ·   SINK-16,Right,32E / Kode terisi   ·   SINK-16,32F / Kode belum cocok   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32E / Kode terisi   ·   SINK-16,Left,32E / Kode terisi   ·   SINK-16,32D / Ketik kode pemulihan   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32E / Kode terisi   ·   SINK-16,Status,Hening/Status/Entry,32D / Ketik kode pemulihan   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32E / Kode terisi   ·   SINK-16,Back,Back,32D / Ketik kode pemulihan   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32E / Kode terisi   ·   SINK-16,Title,Pengaturan,32F / Kode belum cocok   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32E / Kode terisi   ·   SINK-16,Control,Action/Button,32G / Membuka catatanmu   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32F / Kode belum cocok   ·   SINK-16,Right,32F / Kode belum cocok   ·   SINK-16,32G / Membuka catatanmu   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32F / Kode belum cocok   ·   SINK-16,Left,32F / Kode belum cocok   ·   SINK-16,32E / Kode terisi   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32F / Kode belum cocok   ·   SINK-16,Status,Hening/Status/Entry,32E / Kode terisi   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32F / Kode belum cocok   ·   SINK-16,Back,Back,32E / Kode terisi   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32F / Kode belum cocok   ·   SINK-16,Title,Pengaturan,32G / Membuka catatanmu   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32F / Kode belum cocok   ·   SINK-16,Control,Action/Button,32G / Membuka catatanmu   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32G / Membuka catatanmu   ·   SINK-16,Right,32G / Membuka catatanmu   ·   SINK-16,32H / Catatanmu sudah terbuka   ·   SINK-16 SINK-7,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32G / Membuka catatanmu   ·   SINK-16,Left,32G / Membuka catatanmu   ·   SINK-16,32F / Kode belum cocok   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32G / Membuka catatanmu   ·   SINK-16,Status,Hening/Status/Entry,32F / Kode belum cocok   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32G / Membuka catatanmu   ·   SINK-16,Back,Back,32E / Kode terisi   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32G / Membuka catatanmu   ·   SINK-16,Title,Pengaturan,32H / Catatanmu sudah terbuka   ·   SINK-16 SINK-7,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32G / Membuka catatanmu   ·   SINK-16,Control,Action/Button,32H / Catatanmu sudah terbuka   ·   SINK-16 SINK-7,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32H / Catatanmu sudah terbuka   ·   SINK-16 SINK-7,Right,32H / Catatanmu sudah terbuka   ·   SINK-16 SINK-7,33 / Pindai QR di HP baru   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.17   HP baru masih terkunci,32H / Catatanmu sudah terbuka   ·   SINK-16 SINK-7,Left,32H / Catatanmu sudah terbuka   ·   SINK-16 SINK-7,32G / Membuka catatanmu   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32H / Catatanmu sudah terbuka   ·   SINK-16 SINK-7,Status,Hening/Status/Entry,32G / Membuka catatanmu   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32H / Catatanmu sudah terbuka   ·   SINK-16 SINK-7,Back,Back,32G / Membuka catatanmu   ·   SINK-16,0.17   HP baru masih terkunci
+0.17   HP baru masih terkunci,32H / Catatanmu sudah terbuka   ·   SINK-16 SINK-7,Title,Pengaturan,33 / Pindai QR di HP baru   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.17   HP baru masih terkunci,32H / Catatanmu sudah terbuka   ·   SINK-16 SINK-7,Control,Action/Button,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.17   HP baru masih terkunci,32H / Catatanmu sudah terbuka   ·   SINK-16 SINK-7,Control,Action/Button,14 / Gabungkan data?   ·   SINK-7,0.05   Sinkronisasi
+0.18   Hubungkan HP baru dari HP lama,33 / Pindai QR di HP baru   ·   SINK-16,Control,33 / Pindai QR di HP baru   ·   SINK-16,33C / Buka catatan di Redmi 13?   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33 / Pindai QR di HP baru   ·   SINK-16,Right,33 / Pindai QR di HP baru   ·   SINK-16,33A / Kamera belum diizinkan   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33 / Pindai QR di HP baru   ·   SINK-16,Left,33 / Pindai QR di HP baru   ·   SINK-16,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
+0.18   Hubungkan HP baru dari HP lama,33 / Pindai QR di HP baru   ·   SINK-16,Status,Hening/Status/Entry,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
+0.18   Hubungkan HP baru dari HP lama,33 / Pindai QR di HP baru   ·   SINK-16,Back,Back,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
+0.18   Hubungkan HP baru dari HP lama,33 / Pindai QR di HP baru   ·   SINK-16,Title,Pengaturan,33A / Kamera belum diizinkan   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33A / Kamera belum diizinkan   ·   SINK-16,Right,33A / Kamera belum diizinkan   ·   SINK-16,33B / QR tidak cocok   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33A / Kamera belum diizinkan   ·   SINK-16,Left,33A / Kamera belum diizinkan   ·   SINK-16,33 / Pindai QR di HP baru   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33A / Kamera belum diizinkan   ·   SINK-16,Status,Hening/Status/Entry,33 / Pindai QR di HP baru   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33A / Kamera belum diizinkan   ·   SINK-16,Back,Back,33 / Pindai QR di HP baru   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33A / Kamera belum diizinkan   ·   SINK-16,Title,Pengaturan,33B / QR tidak cocok   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33A / Kamera belum diizinkan   ·   SINK-16,Control,Action/Button,33 / Pindai QR di HP baru   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33A / Kamera belum diizinkan   ·   SINK-16,Control,Action/Button,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
+0.18   Hubungkan HP baru dari HP lama,33B / QR tidak cocok   ·   SINK-16,Right,33B / QR tidak cocok   ·   SINK-16,33C / Buka catatan di Redmi 13?   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33B / QR tidak cocok   ·   SINK-16,Left,33B / QR tidak cocok   ·   SINK-16,33A / Kamera belum diizinkan   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33B / QR tidak cocok   ·   SINK-16,Status,Hening/Status/Entry,33A / Kamera belum diizinkan   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33B / QR tidak cocok   ·   SINK-16,Back,Back,33 / Pindai QR di HP baru   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33B / QR tidak cocok   ·   SINK-16,Title,Pengaturan,33C / Buka catatan di Redmi 13?   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33B / QR tidak cocok   ·   SINK-16,Control,Action/Button,33 / Pindai QR di HP baru   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33B / QR tidak cocok   ·   SINK-16,Control,Action/Button,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
+0.18   Hubungkan HP baru dari HP lama,33C / Buka catatan di Redmi 13?   ·   SINK-16,Right,33C / Buka catatan di Redmi 13?   ·   SINK-16,33D / Redmi 13 terhubung   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33C / Buka catatan di Redmi 13?   ·   SINK-16,Left,33C / Buka catatan di Redmi 13?   ·   SINK-16,33B / QR tidak cocok   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33C / Buka catatan di Redmi 13?   ·   SINK-16,Status,Hening/Status/Entry,33B / QR tidak cocok   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33C / Buka catatan di Redmi 13?   ·   SINK-16,Back,Back,33 / Pindai QR di HP baru   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33C / Buka catatan di Redmi 13?   ·   SINK-16,Title,Pengaturan,33D / Redmi 13 terhubung   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33C / Buka catatan di Redmi 13?   ·   SINK-16,Control,Action/Button,33D / Redmi 13 terhubung   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33C / Buka catatan di Redmi 13?   ·   SINK-16,Control,Action/Button,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
+0.18   Hubungkan HP baru dari HP lama,33D / Redmi 13 terhubung   ·   SINK-16,Right,33D / Redmi 13 terhubung   ·   SINK-16,33E / HP baru belum terhubung   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33D / Redmi 13 terhubung   ·   SINK-16,Left,33D / Redmi 13 terhubung   ·   SINK-16,33C / Buka catatan di Redmi 13?   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33D / Redmi 13 terhubung   ·   SINK-16,Status,Hening/Status/Entry,33C / Buka catatan di Redmi 13?   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33D / Redmi 13 terhubung   ·   SINK-16,Back,Back,33C / Buka catatan di Redmi 13?   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33D / Redmi 13 terhubung   ·   SINK-16,Title,Pengaturan,33E / HP baru belum terhubung   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33D / Redmi 13 terhubung   ·   SINK-16,Control,Action/Button,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
+0.18   Hubungkan HP baru dari HP lama,33E / HP baru belum terhubung   ·   SINK-16,Right,33E / HP baru belum terhubung   ·   SINK-16,34 / HP dan kode hilang   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.18   Hubungkan HP baru dari HP lama,33E / HP baru belum terhubung   ·   SINK-16,Left,33E / HP baru belum terhubung   ·   SINK-16,33D / Redmi 13 terhubung   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33E / HP baru belum terhubung   ·   SINK-16,Status,Hening/Status/Entry,33D / Redmi 13 terhubung   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33E / HP baru belum terhubung   ·   SINK-16,Back,Back,33C / Buka catatan di Redmi 13?   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33E / HP baru belum terhubung   ·   SINK-16,Title,Pengaturan,34 / HP dan kode hilang   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.18   Hubungkan HP baru dari HP lama,33E / HP baru belum terhubung   ·   SINK-16,Control,Action/Button,33 / Pindai QR di HP baru   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33E / HP baru belum terhubung   ·   SINK-16,Control,Action/Button,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
+0.19   Semua HP dan kode hilang,34 / HP dan kode hilang   ·   SINK-18,Right,34 / HP dan kode hilang   ·   SINK-18,34A / Hapus salinan terkunci?   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34 / HP dan kode hilang   ·   SINK-18,Left,34 / HP dan kode hilang   ·   SINK-18,32 / Catatanmu masih terkunci   ·   SINK-16,0.17   HP baru masih terkunci
+0.19   Semua HP dan kode hilang,34 / HP dan kode hilang   ·   SINK-18,Status,Hening/Status/Entry,32 / Catatanmu masih terkunci   ·   SINK-16,0.17   HP baru masih terkunci
+0.19   Semua HP dan kode hilang,34 / HP dan kode hilang   ·   SINK-18,Back,Back,32 / Catatanmu masih terkunci   ·   SINK-16,0.17   HP baru masih terkunci
+0.19   Semua HP dan kode hilang,34 / HP dan kode hilang   ·   SINK-18,Title,Pengaturan,34A / Hapus salinan terkunci?   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34 / HP dan kode hilang   ·   SINK-18,Control,Action/Button,32 / Catatanmu masih terkunci   ·   SINK-16,0.17   HP baru masih terkunci
+0.19   Semua HP dan kode hilang,34 / HP dan kode hilang   ·   SINK-18,Control,Action/Button,34A / Hapus salinan terkunci?   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34A / Hapus salinan terkunci?   ·   SINK-18,Right,34A / Hapus salinan terkunci?   ·   SINK-18,34B / Belum bisa mulai baru   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34A / Hapus salinan terkunci?   ·   SINK-18,Left,34A / Hapus salinan terkunci?   ·   SINK-18,34 / HP dan kode hilang   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34A / Hapus salinan terkunci?   ·   SINK-18,Status,Hening/Status/Entry,34 / HP dan kode hilang   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34A / Hapus salinan terkunci?   ·   SINK-18,Back,Back,34 / HP dan kode hilang   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34A / Hapus salinan terkunci?   ·   SINK-18,Title,Pengaturan,34B / Belum bisa mulai baru   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34A / Hapus salinan terkunci?   ·   SINK-18,Control,Action/Button,32 / Catatanmu masih terkunci   ·   SINK-16,0.17   HP baru masih terkunci
+0.19   Semua HP dan kode hilang,34A / Hapus salinan terkunci?   ·   SINK-18,Control,Action/Button,34A / Hapus salinan terkunci?   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34A / Hapus salinan terkunci?   ·   SINK-18,Control,Action/Danger,34C / Akunmu siap dimulai lagi   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34A / Hapus salinan terkunci?   ·   SINK-18,Control,Action/Button,34 / HP dan kode hilang   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34B / Belum bisa mulai baru   ·   SINK-18,Right,34B / Belum bisa mulai baru   ·   SINK-18,34C / Akunmu siap dimulai lagi   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34B / Belum bisa mulai baru   ·   SINK-18,Left,34B / Belum bisa mulai baru   ·   SINK-18,34A / Hapus salinan terkunci?   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34B / Belum bisa mulai baru   ·   SINK-18,Status,Hening/Status/Entry,34A / Hapus salinan terkunci?   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34B / Belum bisa mulai baru   ·   SINK-18,Back,Back,34A / Hapus salinan terkunci?   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34B / Belum bisa mulai baru   ·   SINK-18,Title,Pengaturan,34C / Akunmu siap dimulai lagi   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34B / Belum bisa mulai baru   ·   SINK-18,Control,Action/Button,34C / Akunmu siap dimulai lagi   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34B / Belum bisa mulai baru   ·   SINK-18,Control,Action/Button,34 / HP dan kode hilang   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34C / Akunmu siap dimulai lagi   ·   SINK-18,Right,34C / Akunmu siap dimulai lagi   ·   SINK-18,34D / HP lama diberi tahu   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34C / Akunmu siap dimulai lagi   ·   SINK-18,Left,34C / Akunmu siap dimulai lagi   ·   SINK-18,34B / Belum bisa mulai baru   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34C / Akunmu siap dimulai lagi   ·   SINK-18,Status,Hening/Status/Entry,34B / Belum bisa mulai baru   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34C / Akunmu siap dimulai lagi   ·   SINK-18,Back,Back,34A / Hapus salinan terkunci?   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34C / Akunmu siap dimulai lagi   ·   SINK-18,Title,Pengaturan,34D / HP lama diberi tahu   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34C / Akunmu siap dimulai lagi   ·   SINK-18,Control,Action/Button,10 / Aktifkan sinkronisasi?   ·   SINK-2 SINK-14 PRIV-7,0.05   Sinkronisasi
+0.19   Semua HP dan kode hilang,34C / Akunmu siap dimulai lagi   ·   SINK-18,Control,Action/Button,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.19   Semua HP dan kode hilang,34D / HP lama diberi tahu   ·   SINK-18,Right,34D / HP lama diberi tahu   ·   SINK-18,35 / Kode pemulihan   ·   SINK-19,0.20   Kode pemulihan baru
+0.19   Semua HP dan kode hilang,34D / HP lama diberi tahu   ·   SINK-18,Left,34D / HP lama diberi tahu   ·   SINK-18,34C / Akunmu siap dimulai lagi   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34D / HP lama diberi tahu   ·   SINK-18,Status,Hening/Status/Entry,34C / Akunmu siap dimulai lagi   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34D / HP lama diberi tahu   ·   SINK-18,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.19   Semua HP dan kode hilang,34D / HP lama diberi tahu   ·   SINK-18,Title,Pengaturan,35 / Kode pemulihan   ·   SINK-19,0.20   Kode pemulihan baru
+0.19   Semua HP dan kode hilang,34D / HP lama diberi tahu   ·   SINK-18,Control,Action/Button,32 / Catatanmu masih terkunci   ·   SINK-16,0.17   HP baru masih terkunci
+0.19   Semua HP dan kode hilang,34D / HP lama diberi tahu   ·   SINK-18,Control,Action/Button,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.20   Kode pemulihan baru,35 / Kode pemulihan   ·   SINK-19,Right,35 / Kode pemulihan   ·   SINK-19,35A / Masukkan kata sandi   ·   SINK-19 AMAN-4,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35 / Kode pemulihan   ·   SINK-19,Left,35 / Kode pemulihan   ·   SINK-19,11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
+0.20   Kode pemulihan baru,35 / Kode pemulihan   ·   SINK-19,Status,Hening/Status/Entry,11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
+0.20   Kode pemulihan baru,35 / Kode pemulihan   ·   SINK-19,Back,Back,11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
+0.20   Kode pemulihan baru,35 / Kode pemulihan   ·   SINK-19,Title,Pengaturan,35A / Masukkan kata sandi   ·   SINK-19 AMAN-4,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35 / Kode pemulihan   ·   SINK-19,Control,Action/Button,35A / Masukkan kata sandi   ·   SINK-19 AMAN-4,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35A / Masukkan kata sandi   ·   SINK-19 AMAN-4,Right,35A / Masukkan kata sandi   ·   SINK-19 AMAN-4,35B / Kata sandi salah   ·   SINK-19 AMAN-4,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35A / Masukkan kata sandi   ·   SINK-19 AMAN-4,Left,35A / Masukkan kata sandi   ·   SINK-19 AMAN-4,35 / Kode pemulihan   ·   SINK-19,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35A / Masukkan kata sandi   ·   SINK-19 AMAN-4,Status,Hening/Status/Entry,35 / Kode pemulihan   ·   SINK-19,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35A / Masukkan kata sandi   ·   SINK-19 AMAN-4,Back,Back,35 / Kode pemulihan   ·   SINK-19,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35A / Masukkan kata sandi   ·   SINK-19 AMAN-4,Title,Pengaturan,35B / Kata sandi salah   ·   SINK-19 AMAN-4,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35A / Masukkan kata sandi   ·   SINK-19 AMAN-4,Control,Action/Button,35C / Simpan kode baru   ·   SINK-19,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35B / Kata sandi salah   ·   SINK-19 AMAN-4,Right,35B / Kata sandi salah   ·   SINK-19 AMAN-4,35C / Simpan kode baru   ·   SINK-19,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35B / Kata sandi salah   ·   SINK-19 AMAN-4,Left,35B / Kata sandi salah   ·   SINK-19 AMAN-4,35A / Masukkan kata sandi   ·   SINK-19 AMAN-4,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35B / Kata sandi salah   ·   SINK-19 AMAN-4,Status,Hening/Status/Entry,35A / Masukkan kata sandi   ·   SINK-19 AMAN-4,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35B / Kata sandi salah   ·   SINK-19 AMAN-4,Back,Back,35A / Masukkan kata sandi   ·   SINK-19 AMAN-4,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35B / Kata sandi salah   ·   SINK-19 AMAN-4,Title,Pengaturan,35C / Simpan kode baru   ·   SINK-19,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35B / Kata sandi salah   ·   SINK-19 AMAN-4,Control,Action/Button,35C / Simpan kode baru   ·   SINK-19,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35C / Simpan kode baru   ·   SINK-19,Right,35C / Simpan kode baru   ·   SINK-19,35D / Ketik ulang kode baru   ·   SINK-19,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35C / Simpan kode baru   ·   SINK-19,Left,35C / Simpan kode baru   ·   SINK-19,35B / Kata sandi salah   ·   SINK-19 AMAN-4,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35C / Simpan kode baru   ·   SINK-19,Status,Hening/Status/Entry,35B / Kata sandi salah   ·   SINK-19 AMAN-4,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35C / Simpan kode baru   ·   SINK-19,Back,Back,35A / Masukkan kata sandi   ·   SINK-19 AMAN-4,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35C / Simpan kode baru   ·   SINK-19,Title,Pengaturan,35D / Ketik ulang kode baru   ·   SINK-19,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35C / Simpan kode baru   ·   SINK-19,Control,Action/Button,35D / Ketik ulang kode baru   ·   SINK-19,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35C / Simpan kode baru   ·   SINK-19,Control,Action/Button,35C / Simpan kode baru   ·   SINK-19,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35D / Ketik ulang kode baru   ·   SINK-19,Right,35D / Ketik ulang kode baru   ·   SINK-19,35E / Kode baru sudah berlaku   ·   SINK-19,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35D / Ketik ulang kode baru   ·   SINK-19,Left,35D / Ketik ulang kode baru   ·   SINK-19,35C / Simpan kode baru   ·   SINK-19,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35D / Ketik ulang kode baru   ·   SINK-19,Status,Hening/Status/Entry,35C / Simpan kode baru   ·   SINK-19,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35D / Ketik ulang kode baru   ·   SINK-19,Back,Back,35C / Simpan kode baru   ·   SINK-19,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35D / Ketik ulang kode baru   ·   SINK-19,Title,Pengaturan,35E / Kode baru sudah berlaku   ·   SINK-19,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35D / Ketik ulang kode baru   ·   SINK-19,Control,Action/Button,35E / Kode baru sudah berlaku   ·   SINK-19,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35D / Ketik ulang kode baru   ·   SINK-19,Control,Action/Button,35C / Simpan kode baru   ·   SINK-19,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35E / Kode baru sudah berlaku   ·   SINK-19,Right,35E / Kode baru sudah berlaku   ·   SINK-19,35F / Kode belum diganti   ·   SINK-19,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35E / Kode baru sudah berlaku   ·   SINK-19,Left,35E / Kode baru sudah berlaku   ·   SINK-19,35D / Ketik ulang kode baru   ·   SINK-19,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35E / Kode baru sudah berlaku   ·   SINK-19,Status,Hening/Status/Entry,35D / Ketik ulang kode baru   ·   SINK-19,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35E / Kode baru sudah berlaku   ·   SINK-19,Back,Back,35D / Ketik ulang kode baru   ·   SINK-19,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35E / Kode baru sudah berlaku   ·   SINK-19,Title,Pengaturan,35F / Kode belum diganti   ·   SINK-19,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35E / Kode baru sudah berlaku   ·   SINK-19,Control,Action/Button,11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
+0.20   Kode pemulihan baru,35E / Kode baru sudah berlaku   ·   SINK-19,Control,Action/Button,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
+0.20   Kode pemulihan baru,35F / Kode belum diganti   ·   SINK-19,Right,35F / Kode belum diganti   ·   SINK-19,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
+0.20   Kode pemulihan baru,35F / Kode belum diganti   ·   SINK-19,Left,35F / Kode belum diganti   ·   SINK-19,35E / Kode baru sudah berlaku   ·   SINK-19,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35F / Kode belum diganti   ·   SINK-19,Status,Hening/Status/Entry,35E / Kode baru sudah berlaku   ·   SINK-19,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35F / Kode belum diganti   ·   SINK-19,Back,Back,35D / Ketik ulang kode baru   ·   SINK-19,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35F / Kode belum diganti   ·   SINK-19,Title,Pengaturan,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
+0.20   Kode pemulihan baru,35F / Kode belum diganti   ·   SINK-19,Control,Action/Button,35C / Simpan kode baru   ·   SINK-19,0.20   Kode pemulihan baru
+0.20   Kode pemulihan baru,35F / Kode belum diganti   ·   SINK-19,Control,Action/Button,11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
+0.21   HP di akunmu,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,Right,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,36A / Lepas Redmi 13?   ·   E-1,0.21   HP di akunmu
+0.21   HP di akunmu,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,Left,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
+0.21   HP di akunmu,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,Status,Hening/Status/Entry,11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
+0.21   HP di akunmu,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,Back,Back,11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
+0.21   HP di akunmu,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,Title,Pengaturan,36A / Lepas Redmi 13?   ·   E-1,0.21   HP di akunmu
+0.21   HP di akunmu,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,Control,Akun/HP,36A / Lepas Redmi 13?   ·   E-1,0.21   HP di akunmu
+0.21   HP di akunmu,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,Control,Akun/HP,36A / Lepas Redmi 13?   ·   E-1,0.21   HP di akunmu
+0.21   HP di akunmu,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,Control,Action/Button,33 / Pindai QR di HP baru   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.21   HP di akunmu,36A / Lepas Redmi 13?   ·   E-1,Right,36A / Lepas Redmi 13?   ·   E-1,36B / Redmi 13 sudah dilepas   ·   E-1,0.21   HP di akunmu
+0.21   HP di akunmu,36A / Lepas Redmi 13?   ·   E-1,Left,36A / Lepas Redmi 13?   ·   E-1,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
+0.21   HP di akunmu,36A / Lepas Redmi 13?   ·   E-1,Status,Hening/Status/Entry,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
+0.21   HP di akunmu,36A / Lepas Redmi 13?   ·   E-1,Back,Back,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
+0.21   HP di akunmu,36A / Lepas Redmi 13?   ·   E-1,Title,Pengaturan,36B / Redmi 13 sudah dilepas   ·   E-1,0.21   HP di akunmu
+0.21   HP di akunmu,36A / Lepas Redmi 13?   ·   E-1,Control,Akun/HP,36A / Lepas Redmi 13?   ·   E-1,0.21   HP di akunmu
+0.21   HP di akunmu,36A / Lepas Redmi 13?   ·   E-1,Control,Akun/HP,36A / Lepas Redmi 13?   ·   E-1,0.21   HP di akunmu
+0.21   HP di akunmu,36A / Lepas Redmi 13?   ·   E-1,Control,Action/Button,33 / Pindai QR di HP baru   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.21   HP di akunmu,36A / Lepas Redmi 13?   ·   E-1,Control,Action/Danger,36B / Redmi 13 sudah dilepas   ·   E-1,0.21   HP di akunmu
+0.21   HP di akunmu,36A / Lepas Redmi 13?   ·   E-1,Control,Action/Button,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
+0.21   HP di akunmu,36B / Redmi 13 sudah dilepas   ·   E-1,Right,36B / Redmi 13 sudah dilepas   ·   E-1,36C / Redmi 13 belum dilepas   ·   E-1,0.21   HP di akunmu
+0.21   HP di akunmu,36B / Redmi 13 sudah dilepas   ·   E-1,Left,36B / Redmi 13 sudah dilepas   ·   E-1,36A / Lepas Redmi 13?   ·   E-1,0.21   HP di akunmu
+0.21   HP di akunmu,36B / Redmi 13 sudah dilepas   ·   E-1,Status,Hening/Status/Entry,36A / Lepas Redmi 13?   ·   E-1,0.21   HP di akunmu
+0.21   HP di akunmu,36B / Redmi 13 sudah dilepas   ·   E-1,Back,Back,36A / Lepas Redmi 13?   ·   E-1,0.21   HP di akunmu
+0.21   HP di akunmu,36B / Redmi 13 sudah dilepas   ·   E-1,Title,Pengaturan,36C / Redmi 13 belum dilepas   ·   E-1,0.21   HP di akunmu
+0.21   HP di akunmu,36B / Redmi 13 sudah dilepas   ·   E-1,Control,Akun/HP,36A / Lepas Redmi 13?   ·   E-1,0.21   HP di akunmu
+0.21   HP di akunmu,36B / Redmi 13 sudah dilepas   ·   E-1,Control,Action/Button,33 / Pindai QR di HP baru   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.21   HP di akunmu,36C / Redmi 13 belum dilepas   ·   E-1,Right,36C / Redmi 13 belum dilepas   ·   E-1,36D / Di HP yang dilepas   ·   E-1,0.21   HP di akunmu
+0.21   HP di akunmu,36C / Redmi 13 belum dilepas   ·   E-1,Left,36C / Redmi 13 belum dilepas   ·   E-1,36B / Redmi 13 sudah dilepas   ·   E-1,0.21   HP di akunmu
+0.21   HP di akunmu,36C / Redmi 13 belum dilepas   ·   E-1,Status,Hening/Status/Entry,36B / Redmi 13 sudah dilepas   ·   E-1,0.21   HP di akunmu
+0.21   HP di akunmu,36C / Redmi 13 belum dilepas   ·   E-1,Back,Back,36A / Lepas Redmi 13?   ·   E-1,0.21   HP di akunmu
+0.21   HP di akunmu,36C / Redmi 13 belum dilepas   ·   E-1,Title,Pengaturan,36D / Di HP yang dilepas   ·   E-1,0.21   HP di akunmu
+0.21   HP di akunmu,36C / Redmi 13 belum dilepas   ·   E-1,Control,Akun/HP,36A / Lepas Redmi 13?   ·   E-1,0.21   HP di akunmu
+0.21   HP di akunmu,36C / Redmi 13 belum dilepas   ·   E-1,Control,Akun/HP,36A / Lepas Redmi 13?   ·   E-1,0.21   HP di akunmu
+0.21   HP di akunmu,36C / Redmi 13 belum dilepas   ·   E-1,Control,Action/Button,36A / Lepas Redmi 13?   ·   E-1,0.21   HP di akunmu
+0.21   HP di akunmu,36D / Di HP yang dilepas   ·   E-1,Right,36D / Di HP yang dilepas   ·   E-1,36E / Hanya satu HP   ·   E-1 SINK-16,0.21   HP di akunmu
+0.21   HP di akunmu,36D / Di HP yang dilepas   ·   E-1,Left,36D / Di HP yang dilepas   ·   E-1,36C / Redmi 13 belum dilepas   ·   E-1,0.21   HP di akunmu
+0.21   HP di akunmu,36D / Di HP yang dilepas   ·   E-1,Status,Hening/Status/Entry,36C / Redmi 13 belum dilepas   ·   E-1,0.21   HP di akunmu
+0.21   HP di akunmu,36D / Di HP yang dilepas   ·   E-1,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.21   HP di akunmu,36D / Di HP yang dilepas   ·   E-1,Title,Pengaturan,36E / Hanya satu HP   ·   E-1 SINK-16,0.21   HP di akunmu
+0.21   HP di akunmu,36D / Di HP yang dilepas   ·   E-1,Control,Action/Button,09 / Masuk   ·   AMAN-4 SINK-11,0.04   Akun dan akses masuk
+0.21   HP di akunmu,36D / Di HP yang dilepas   ·   E-1,Control,Action/Button,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.21   HP di akunmu,36E / Hanya satu HP   ·   E-1 SINK-16,Right,36E / Hanya satu HP   ·   E-1 SINK-16,37 / Server belum terhubung   ·   SINK-8,0.22   Sinkronisasi bermasalah
+0.21   HP di akunmu,36E / Hanya satu HP   ·   E-1 SINK-16,Left,36E / Hanya satu HP   ·   E-1 SINK-16,36D / Di HP yang dilepas   ·   E-1,0.21   HP di akunmu
+0.21   HP di akunmu,36E / Hanya satu HP   ·   E-1 SINK-16,Status,Hening/Status/Entry,36D / Di HP yang dilepas   ·   E-1,0.21   HP di akunmu
+0.21   HP di akunmu,36E / Hanya satu HP   ·   E-1 SINK-16,Back,Back,11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
+0.21   HP di akunmu,36E / Hanya satu HP   ·   E-1 SINK-16,Title,Pengaturan,37 / Server belum terhubung   ·   SINK-8,0.22   Sinkronisasi bermasalah
+0.21   HP di akunmu,36E / Hanya satu HP   ·   E-1 SINK-16,Control,Action/Button,33 / Pindai QR di HP baru   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.21   HP di akunmu,36E / Hanya satu HP   ·   E-1 SINK-16,Control,Action/Button,35 / Kode pemulihan   ·   SINK-19,0.20   Kode pemulihan baru
+0.22   Sinkronisasi bermasalah,37 / Server belum terhubung   ·   SINK-8,Right,37 / Server belum terhubung   ·   SINK-8,37A / Ada data yang ditolak   ·   SINK-20,0.22   Sinkronisasi bermasalah
+0.22   Sinkronisasi bermasalah,37 / Server belum terhubung   ·   SINK-8,Left,37 / Server belum terhubung   ·   SINK-8,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.22   Sinkronisasi bermasalah,37 / Server belum terhubung   ·   SINK-8,Status,Hening/Status/Entry,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.22   Sinkronisasi bermasalah,37 / Server belum terhubung   ·   SINK-8,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.22   Sinkronisasi bermasalah,37 / Server belum terhubung   ·   SINK-8,Title,Pengaturan,37A / Ada data yang ditolak   ·   SINK-20,0.22   Sinkronisasi bermasalah
+0.22   Sinkronisasi bermasalah,37 / Server belum terhubung   ·   SINK-8,Control,Action/Button,"11A / Sedang mengirim   ·   SINK-4, SINK-8",0.05   Sinkronisasi
+0.22   Sinkronisasi bermasalah,37 / Server belum terhubung   ·   SINK-8,Control,Pengaturan/Baris/Buka,35 / Kode pemulihan   ·   SINK-19,0.20   Kode pemulihan baru
+0.22   Sinkronisasi bermasalah,37 / Server belum terhubung   ·   SINK-8,Control,Pengaturan/Baris/Buka,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
+0.22   Sinkronisasi bermasalah,37 / Server belum terhubung   ·   SINK-8,Control,Pengaturan/Baris/Buka,16 / Hentikan sinkronisasi   ·   SINK-10,0.06   Keluar dan hentikan sinkronisasi
+0.22   Sinkronisasi bermasalah,37 / Server belum terhubung   ·   SINK-8,Control,Pengaturan/Baris/Buka,15 / Keluar akun   ·   SINK-9,0.06   Keluar dan hentikan sinkronisasi
+0.22   Sinkronisasi bermasalah,37A / Ada data yang ditolak   ·   SINK-20,Right,37A / Ada data yang ditolak   ·   SINK-20,37B / Sebagian belum diterima   ·   SINK-21,0.22   Sinkronisasi bermasalah
+0.22   Sinkronisasi bermasalah,37A / Ada data yang ditolak   ·   SINK-20,Left,37A / Ada data yang ditolak   ·   SINK-20,37 / Server belum terhubung   ·   SINK-8,0.22   Sinkronisasi bermasalah
+0.22   Sinkronisasi bermasalah,37A / Ada data yang ditolak   ·   SINK-20,Status,Hening/Status/Entry,37 / Server belum terhubung   ·   SINK-8,0.22   Sinkronisasi bermasalah
+0.22   Sinkronisasi bermasalah,37A / Ada data yang ditolak   ·   SINK-20,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.22   Sinkronisasi bermasalah,37A / Ada data yang ditolak   ·   SINK-20,Title,Pengaturan,37B / Sebagian belum diterima   ·   SINK-21,0.22   Sinkronisasi bermasalah
+0.22   Sinkronisasi bermasalah,37A / Ada data yang ditolak   ·   SINK-20,Control,Action/Button,"11A / Sedang mengirim   ·   SINK-4, SINK-8",0.05   Sinkronisasi
+0.22   Sinkronisasi bermasalah,37A / Ada data yang ditolak   ·   SINK-20,Control,Pengaturan/Baris/Buka,35 / Kode pemulihan   ·   SINK-19,0.20   Kode pemulihan baru
+0.22   Sinkronisasi bermasalah,37A / Ada data yang ditolak   ·   SINK-20,Control,Pengaturan/Baris/Buka,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
+0.22   Sinkronisasi bermasalah,37A / Ada data yang ditolak   ·   SINK-20,Control,Pengaturan/Baris/Buka,16 / Hentikan sinkronisasi   ·   SINK-10,0.06   Keluar dan hentikan sinkronisasi
+0.22   Sinkronisasi bermasalah,37A / Ada data yang ditolak   ·   SINK-20,Control,Pengaturan/Baris/Buka,15 / Keluar akun   ·   SINK-9,0.06   Keluar dan hentikan sinkronisasi
+0.22   Sinkronisasi bermasalah,37B / Sebagian belum diterima   ·   SINK-21,Right,37B / Sebagian belum diterima   ·   SINK-21,37C / Dihentikan dari HP lain   ·   SINK-10,0.22   Sinkronisasi bermasalah
+0.22   Sinkronisasi bermasalah,37B / Sebagian belum diterima   ·   SINK-21,Left,37B / Sebagian belum diterima   ·   SINK-21,37A / Ada data yang ditolak   ·   SINK-20,0.22   Sinkronisasi bermasalah
+0.22   Sinkronisasi bermasalah,37B / Sebagian belum diterima   ·   SINK-21,Status,Hening/Status/Entry,37A / Ada data yang ditolak   ·   SINK-20,0.22   Sinkronisasi bermasalah
+0.22   Sinkronisasi bermasalah,37B / Sebagian belum diterima   ·   SINK-21,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.22   Sinkronisasi bermasalah,37B / Sebagian belum diterima   ·   SINK-21,Title,Pengaturan,37C / Dihentikan dari HP lain   ·   SINK-10,0.22   Sinkronisasi bermasalah
+0.22   Sinkronisasi bermasalah,37B / Sebagian belum diterima   ·   SINK-21,Control,Action/Button,"11A / Sedang mengirim   ·   SINK-4, SINK-8",0.05   Sinkronisasi
+0.22   Sinkronisasi bermasalah,37B / Sebagian belum diterima   ·   SINK-21,Control,Pengaturan/Baris/Buka,35 / Kode pemulihan   ·   SINK-19,0.20   Kode pemulihan baru
+0.22   Sinkronisasi bermasalah,37B / Sebagian belum diterima   ·   SINK-21,Control,Pengaturan/Baris/Buka,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
+0.22   Sinkronisasi bermasalah,37B / Sebagian belum diterima   ·   SINK-21,Control,Pengaturan/Baris/Buka,16 / Hentikan sinkronisasi   ·   SINK-10,0.06   Keluar dan hentikan sinkronisasi
+0.22   Sinkronisasi bermasalah,37B / Sebagian belum diterima   ·   SINK-21,Control,Pengaturan/Baris/Buka,15 / Keluar akun   ·   SINK-9,0.06   Keluar dan hentikan sinkronisasi
+0.22   Sinkronisasi bermasalah,37C / Dihentikan dari HP lain   ·   SINK-10,Right,37C / Dihentikan dari HP lain   ·   SINK-10,"10Z / Aktifkan sinkronisasi, teks 200%   ·   SINK-2 SINK-14 PRIV-7",0.23   Teks 200%
+0.22   Sinkronisasi bermasalah,37C / Dihentikan dari HP lain   ·   SINK-10,Left,37C / Dihentikan dari HP lain   ·   SINK-10,37B / Sebagian belum diterima   ·   SINK-21,0.22   Sinkronisasi bermasalah
+0.22   Sinkronisasi bermasalah,37C / Dihentikan dari HP lain   ·   SINK-10,Status,Hening/Status/Entry,37B / Sebagian belum diterima   ·   SINK-21,0.22   Sinkronisasi bermasalah
+0.22   Sinkronisasi bermasalah,37C / Dihentikan dari HP lain   ·   SINK-10,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.22   Sinkronisasi bermasalah,37C / Dihentikan dari HP lain   ·   SINK-10,Title,Pengaturan,"10Z / Aktifkan sinkronisasi, teks 200%   ·   SINK-2 SINK-14 PRIV-7",0.23   Teks 200%
+0.22   Sinkronisasi bermasalah,37C / Dihentikan dari HP lain   ·   SINK-10,Control,Action/Button,10 / Aktifkan sinkronisasi?   ·   SINK-2 SINK-14 PRIV-7,0.05   Sinkronisasi
+0.22   Sinkronisasi bermasalah,37C / Dihentikan dari HP lain   ·   SINK-10,Control,Action/Button,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.23   Teks 200%,"10Z / Aktifkan sinkronisasi, teks 200%   ·   SINK-2 SINK-14 PRIV-7",Right,"10Z / Aktifkan sinkronisasi, teks 200%   ·   SINK-2 SINK-14 PRIV-7","11Z / Sinkronisasi, teks 200%   ·   SINK-8",0.23   Teks 200%
+0.23   Teks 200%,"10Z / Aktifkan sinkronisasi, teks 200%   ·   SINK-2 SINK-14 PRIV-7",Left,"10Z / Aktifkan sinkronisasi, teks 200%   ·   SINK-2 SINK-14 PRIV-7",03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.23   Teks 200%,"10Z / Aktifkan sinkronisasi, teks 200%   ·   SINK-2 SINK-14 PRIV-7",Status,Hening/Status/Entry,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.23   Teks 200%,"10Z / Aktifkan sinkronisasi, teks 200%   ·   SINK-2 SINK-14 PRIV-7",Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.23   Teks 200%,"10Z / Aktifkan sinkronisasi, teks 200%   ·   SINK-2 SINK-14 PRIV-7",Title,Title,"11Z / Sinkronisasi, teks 200%   ·   SINK-8",0.23   Teks 200%
+0.23   Teks 200%,"10Z / Aktifkan sinkronisasi, teks 200%   ·   SINK-2 SINK-14 PRIV-7",Control,Teks 200%/Tombol,"31Z / Simpan kode, teks 200%   ·   SINK-15",0.23   Teks 200%
+0.23   Teks 200%,"10Z / Aktifkan sinkronisasi, teks 200%   ·   SINK-2 SINK-14 PRIV-7",Control,Teks 200%/Tombol,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.23   Teks 200%,"11Z / Sinkronisasi, teks 200%   ·   SINK-8",Right,"11Z / Sinkronisasi, teks 200%   ·   SINK-8","25Z / Login dibatasi, teks 200%   ·   AMAN-4",0.23   Teks 200%
+0.23   Teks 200%,"11Z / Sinkronisasi, teks 200%   ·   SINK-8",Left,"11Z / Sinkronisasi, teks 200%   ·   SINK-8","10Z / Aktifkan sinkronisasi, teks 200%   ·   SINK-2 SINK-14 PRIV-7",0.23   Teks 200%
+0.23   Teks 200%,"11Z / Sinkronisasi, teks 200%   ·   SINK-8",Status,Hening/Status/Entry,"10Z / Aktifkan sinkronisasi, teks 200%   ·   SINK-2 SINK-14 PRIV-7",0.23   Teks 200%
+0.23   Teks 200%,"11Z / Sinkronisasi, teks 200%   ·   SINK-8",Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.23   Teks 200%,"11Z / Sinkronisasi, teks 200%   ·   SINK-8",Title,Title,"25Z / Login dibatasi, teks 200%   ·   AMAN-4",0.23   Teks 200%
+0.23   Teks 200%,"11Z / Sinkronisasi, teks 200%   ·   SINK-8",Control,Teks 200%/Tombol,"11A / Sedang mengirim   ·   SINK-4, SINK-8",0.05   Sinkronisasi
+0.23   Teks 200%,"11Z / Sinkronisasi, teks 200%   ·   SINK-8",Control,Teks 200%/Baris,35 / Kode pemulihan   ·   SINK-19,0.20   Kode pemulihan baru
+0.23   Teks 200%,"11Z / Sinkronisasi, teks 200%   ·   SINK-8",Control,Teks 200%/Baris,"36Z / HP di akunmu, teks 200%   ·   E-1 SINK-16",0.23   Teks 200%
+0.23   Teks 200%,"25Z / Login dibatasi, teks 200%   ·   AMAN-4",Right,"25Z / Login dibatasi, teks 200%   ·   AMAN-4","31Z / Simpan kode, teks 200%   ·   SINK-15",0.23   Teks 200%
+0.23   Teks 200%,"25Z / Login dibatasi, teks 200%   ·   AMAN-4",Left,"25Z / Login dibatasi, teks 200%   ·   AMAN-4","11Z / Sinkronisasi, teks 200%   ·   SINK-8",0.23   Teks 200%
+0.23   Teks 200%,"25Z / Login dibatasi, teks 200%   ·   AMAN-4",Status,Hening/Status/Entry,"11Z / Sinkronisasi, teks 200%   ·   SINK-8",0.23   Teks 200%
+0.23   Teks 200%,"25Z / Login dibatasi, teks 200%   ·   AMAN-4",Back,Back,09 / Masuk   ·   AMAN-4 SINK-11,0.04   Akun dan akses masuk
+0.23   Teks 200%,"25Z / Login dibatasi, teks 200%   ·   AMAN-4",Title,Title,"31Z / Simpan kode, teks 200%   ·   SINK-15",0.23   Teks 200%
+0.23   Teks 200%,"25Z / Login dibatasi, teks 200%   ·   AMAN-4",Control,Teks 200%/Tombol,09 / Masuk   ·   AMAN-4 SINK-11,0.04   Akun dan akses masuk
+0.23   Teks 200%,"31Z / Simpan kode, teks 200%   ·   SINK-15",Right,"31Z / Simpan kode, teks 200%   ·   SINK-15","31Y / Ketik ulang kode, teks 200%   ·   SINK-15",0.23   Teks 200%
+0.23   Teks 200%,"31Z / Simpan kode, teks 200%   ·   SINK-15",Left,"31Z / Simpan kode, teks 200%   ·   SINK-15","25Z / Login dibatasi, teks 200%   ·   AMAN-4",0.23   Teks 200%
+0.23   Teks 200%,"31Z / Simpan kode, teks 200%   ·   SINK-15",Status,Hening/Status/Entry,"25Z / Login dibatasi, teks 200%   ·   AMAN-4",0.23   Teks 200%
+0.23   Teks 200%,"31Z / Simpan kode, teks 200%   ·   SINK-15",Back,Back,"10Z / Aktifkan sinkronisasi, teks 200%   ·   SINK-2 SINK-14 PRIV-7",0.23   Teks 200%
+0.23   Teks 200%,"31Z / Simpan kode, teks 200%   ·   SINK-15",Title,Title,"31Y / Ketik ulang kode, teks 200%   ·   SINK-15",0.23   Teks 200%
+0.23   Teks 200%,"31Z / Simpan kode, teks 200%   ·   SINK-15",Control,Teks 200%/Tombol,"31Y / Ketik ulang kode, teks 200%   ·   SINK-15",0.23   Teks 200%
+0.23   Teks 200%,"31Z / Simpan kode, teks 200%   ·   SINK-15",Control,Teks 200%/Tombol,"31Z / Simpan kode, teks 200%   ·   SINK-15",0.23   Teks 200%
+0.23   Teks 200%,"31Y / Ketik ulang kode, teks 200%   ·   SINK-15",Right,"31Y / Ketik ulang kode, teks 200%   ·   SINK-15","32Z / HP baru terkunci, teks 200%   ·   SINK-16",0.23   Teks 200%
+0.23   Teks 200%,"31Y / Ketik ulang kode, teks 200%   ·   SINK-15",Left,"31Y / Ketik ulang kode, teks 200%   ·   SINK-15","31Z / Simpan kode, teks 200%   ·   SINK-15",0.23   Teks 200%
+0.23   Teks 200%,"31Y / Ketik ulang kode, teks 200%   ·   SINK-15",Status,Hening/Status/Entry,"31Z / Simpan kode, teks 200%   ·   SINK-15",0.23   Teks 200%
+0.23   Teks 200%,"31Y / Ketik ulang kode, teks 200%   ·   SINK-15",Back,Back,"31Z / Simpan kode, teks 200%   ·   SINK-15",0.23   Teks 200%
+0.23   Teks 200%,"31Y / Ketik ulang kode, teks 200%   ·   SINK-15",Title,Title,"32Z / HP baru terkunci, teks 200%   ·   SINK-16",0.23   Teks 200%
+0.23   Teks 200%,"31Y / Ketik ulang kode, teks 200%   ·   SINK-15",Control,Teks 200%/Tombol,"11A / Sedang mengirim   ·   SINK-4, SINK-8",0.05   Sinkronisasi
+0.23   Teks 200%,"31Y / Ketik ulang kode, teks 200%   ·   SINK-15",Control,Teks 200%/Tombol,"31Z / Simpan kode, teks 200%   ·   SINK-15",0.23   Teks 200%
+0.23   Teks 200%,"32Z / HP baru terkunci, teks 200%   ·   SINK-16",Right,"32Z / HP baru terkunci, teks 200%   ·   SINK-16","32Y / Ketik kode, teks 200%   ·   SINK-16",0.23   Teks 200%
+0.23   Teks 200%,"32Z / HP baru terkunci, teks 200%   ·   SINK-16",Left,"32Z / HP baru terkunci, teks 200%   ·   SINK-16","31Y / Ketik ulang kode, teks 200%   ·   SINK-15",0.23   Teks 200%
+0.23   Teks 200%,"32Z / HP baru terkunci, teks 200%   ·   SINK-16",Status,Hening/Status/Entry,"31Y / Ketik ulang kode, teks 200%   ·   SINK-15",0.23   Teks 200%
+0.23   Teks 200%,"32Z / HP baru terkunci, teks 200%   ·   SINK-16",Back,Back,09 / Masuk   ·   AMAN-4 SINK-11,0.04   Akun dan akses masuk
+0.23   Teks 200%,"32Z / HP baru terkunci, teks 200%   ·   SINK-16",Title,Title,"32Y / Ketik kode, teks 200%   ·   SINK-16",0.23   Teks 200%
+0.23   Teks 200%,"32Z / HP baru terkunci, teks 200%   ·   SINK-16",Control,Teks 200%/Baris,32A / Pindai QR ini   ·   SINK-16,0.17   HP baru masih terkunci
+0.23   Teks 200%,"32Z / HP baru terkunci, teks 200%   ·   SINK-16",Control,Teks 200%/Baris,"32Y / Ketik kode, teks 200%   ·   SINK-16",0.23   Teks 200%
+0.23   Teks 200%,"32Z / HP baru terkunci, teks 200%   ·   SINK-16",Control,Teks 200%/Baris,34 / HP dan kode hilang   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.23   Teks 200%,"32Z / HP baru terkunci, teks 200%   ·   SINK-16",Control,Teks 200%/Tombol,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.23   Teks 200%,"32Y / Ketik kode, teks 200%   ·   SINK-16",Right,"32Y / Ketik kode, teks 200%   ·   SINK-16","34Z / Hapus salinan, teks 200%   ·   SINK-18",0.23   Teks 200%
+0.23   Teks 200%,"32Y / Ketik kode, teks 200%   ·   SINK-16",Left,"32Y / Ketik kode, teks 200%   ·   SINK-16","32Z / HP baru terkunci, teks 200%   ·   SINK-16",0.23   Teks 200%
+0.23   Teks 200%,"32Y / Ketik kode, teks 200%   ·   SINK-16",Status,Hening/Status/Entry,"32Z / HP baru terkunci, teks 200%   ·   SINK-16",0.23   Teks 200%
+0.23   Teks 200%,"32Y / Ketik kode, teks 200%   ·   SINK-16",Back,Back,"32Z / HP baru terkunci, teks 200%   ·   SINK-16",0.23   Teks 200%
+0.23   Teks 200%,"32Y / Ketik kode, teks 200%   ·   SINK-16",Title,Title,"34Z / Hapus salinan, teks 200%   ·   SINK-18",0.23   Teks 200%
+0.23   Teks 200%,"32Y / Ketik kode, teks 200%   ·   SINK-16",Control,Teks 200%/Tombol,32G / Membuka catatanmu   ·   SINK-16,0.17   HP baru masih terkunci
+0.23   Teks 200%,"32Y / Ketik kode, teks 200%   ·   SINK-16",Control,Teks 200%/Tombol,32A / Pindai QR ini   ·   SINK-16,0.17   HP baru masih terkunci
+0.23   Teks 200%,"34Z / Hapus salinan, teks 200%   ·   SINK-18",Right,"34Z / Hapus salinan, teks 200%   ·   SINK-18","36Z / HP di akunmu, teks 200%   ·   E-1 SINK-16",0.23   Teks 200%
+0.23   Teks 200%,"34Z / Hapus salinan, teks 200%   ·   SINK-18",Left,"34Z / Hapus salinan, teks 200%   ·   SINK-18","32Y / Ketik kode, teks 200%   ·   SINK-16",0.23   Teks 200%
+0.23   Teks 200%,"34Z / Hapus salinan, teks 200%   ·   SINK-18",Status,Hening/Status/Entry,"32Y / Ketik kode, teks 200%   ·   SINK-16",0.23   Teks 200%
+0.23   Teks 200%,"34Z / Hapus salinan, teks 200%   ·   SINK-18",Back,Back,34 / HP dan kode hilang   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.23   Teks 200%,"34Z / Hapus salinan, teks 200%   ·   SINK-18",Title,Title,"36Z / HP di akunmu, teks 200%   ·   E-1 SINK-16",0.23   Teks 200%
+0.23   Teks 200%,"34Z / Hapus salinan, teks 200%   ·   SINK-18",Control,Teks 200%/Tombol,34C / Akunmu siap dimulai lagi   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.23   Teks 200%,"34Z / Hapus salinan, teks 200%   ·   SINK-18",Control,Teks 200%/Tombol,34 / HP dan kode hilang   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.23   Teks 200%,"36Z / HP di akunmu, teks 200%   ·   E-1 SINK-16",Left,"36Z / HP di akunmu, teks 200%   ·   E-1 SINK-16","34Z / Hapus salinan, teks 200%   ·   SINK-18",0.23   Teks 200%
+0.23   Teks 200%,"36Z / HP di akunmu, teks 200%   ·   E-1 SINK-16",Status,Hening/Status/Entry,"34Z / Hapus salinan, teks 200%   ·   SINK-18",0.23   Teks 200%
+0.23   Teks 200%,"36Z / HP di akunmu, teks 200%   ·   E-1 SINK-16",Back,Back,"11Z / Sinkronisasi, teks 200%   ·   SINK-8",0.23   Teks 200%
+0.23   Teks 200%,"36Z / HP di akunmu, teks 200%   ·   E-1 SINK-16",Control,Teks 200%/HP,36A / Lepas Redmi 13?   ·   E-1,0.21   HP di akunmu
+0.23   Teks 200%,"36Z / HP di akunmu, teks 200%   ·   E-1 SINK-16",Control,Teks 200%/HP,36A / Lepas Redmi 13?   ·   E-1,0.21   HP di akunmu
+0.23   Teks 200%,"36Z / HP di akunmu, teks 200%   ·   E-1 SINK-16",Control,Teks 200%/Tombol,33 / Pindai QR di HP baru   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
 1.01   Catat transaksi,01 / Catat transaksi   ·   CAT-2 CAT-8 CAT-12,Right,01 / Catat transaksi   ·   CAT-2 CAT-8 CAT-12,01A / Nominal terisi   ·   CAT-2,1.01   Catat transaksi
 1.01   Catat transaksi,01 / Catat transaksi   ·   CAT-2 CAT-8 CAT-12,Left,01 / Catat transaksi   ·   CAT-2 CAT-8 CAT-12,27H / Kunci baru gagal   ·   AI-3 AI-4,0.10   Kunci API sendiri
 1.01   Catat transaksi,01 / Catat transaksi   ·   CAT-2 CAT-8 CAT-12,Status,Hening/Status/Entry,27H / Kunci baru gagal   ·   AI-3 AI-4,0.10   Kunci API sendiri

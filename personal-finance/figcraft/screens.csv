@@ -25,11 +25,11 @@ Alur fitur 0–8,F0   /   Umum dan Beranda,0.04   Akun dan akses masuk,4,09B / E
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.04   Akun dan akses masuk,5,25 / Login dibatasi   ·   AMAN-4,8,False
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.04   Akun dan akses masuk,6,"08A / Buat akun, sedang mengetik   ·   AMAN-4 SINK-12",8,False
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.04   Akun dan akses masuk,7,08B / Kata sandi mudah ditebak   ·   SINK-12,10,False
-Alur fitur 0–8,F0   /   Umum dan Beranda,0.05   Sinkronisasi,1,10 / Kirim data?   ·   SINK-2,10,False
-Alur fitur 0–8,F0   /   Umum dan Beranda,0.05   Sinkronisasi,2,11 / Sinkronisasi   ·   SINK-8 UMUM-7,8,False
-Alur fitur 0–8,F0   /   Umum dan Beranda,0.05   Sinkronisasi,3,"11A / Sedang mengirim   ·   SINK-4, SINK-8",8,False
-Alur fitur 0–8,F0   /   Umum dan Beranda,0.05   Sinkronisasi,4,"11B / Ada yang perlu dipilih   ·   SINK-5, SINK-6",10,False
-Alur fitur 0–8,F0   /   Umum dan Beranda,0.05   Sinkronisasi,5,11C / Semua tersinkron   ·   SINK-8 UMUM-7,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.05   Sinkronisasi,1,10 / Aktifkan sinkronisasi?   ·   SINK-2 SINK-14 PRIV-7,14,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.05   Sinkronisasi,2,11 / Sinkronisasi   ·   SINK-8 UMUM-7,11,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.05   Sinkronisasi,3,"11A / Sedang mengirim   ·   SINK-4, SINK-8",11,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.05   Sinkronisasi,4,"11B / Ada yang perlu dipilih   ·   SINK-5, SINK-6",13,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.05   Sinkronisasi,5,11C / Semua tersinkron   ·   SINK-8 UMUM-7,11,False
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.05   Sinkronisasi,6,12 / Pilih versi   ·   SINK-5,8,False
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.05   Sinkronisasi,7,13 / Catatan dihapus   ·   SINK-6,8,False
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.05   Sinkronisasi,8,14 / Gabungkan data?   ·   SINK-7,8,False
@@ -60,14 +60,14 @@ Alur fitur 0–8,F0   /   Umum dan Beranda,0.10   Kunci API sendiri,6,"27E / Sam
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.10   Kunci API sendiri,7,27F / Ganti kunci API   ·   AI-3 AI-4,8,False
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.10   Kunci API sendiri,8,27G / Memeriksa kunci baru   ·   AI-3 AI-4,9,False
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.10   Kunci API sendiri,9,27H / Kunci baru gagal   ·   AI-3 AI-4,8,False
-Alur fitur 0–8,F0   /   Umum dan Beranda,0.11   Lupa kata sandi,1,09C / Lupa kata sandi   ·   SINK-11,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.11   Lupa kata sandi,1,09C / Lupa kata sandi   ·   SINK-11,9,False
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.11   Lupa kata sandi,2,09D / Periksa email   ·   SINK-11,8,False
-Alur fitur 0–8,F0   /   Umum dan Beranda,0.11   Lupa kata sandi,3,09E / Kata sandi baru   ·   SINK-11 SINK-12,9,False
-Alur fitur 0–8,F0   /   Umum dan Beranda,0.11   Lupa kata sandi,4,09F / Kata sandi berhasil diganti   ·   SINK-11 SINK-13,6,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.11   Lupa kata sandi,3,09E / Kata sandi baru   ·   SINK-11 SINK-12,10,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.11   Lupa kata sandi,4,09F / Kata sandi berhasil diganti   ·   SINK-11 SINK-13,7,False
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.11   Lupa kata sandi,5,09G / Tautan tidak berlaku   ·   SINK-11,7,False
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.11   Lupa kata sandi,6,"09H / Lupa kata sandi, sedang mengetik   ·   SINK-11",6,False
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.11   Lupa kata sandi,7,"09I / Kata sandi baru, sedang mengetik   ·   SINK-12",7,False
-Alur fitur 0–8,F0   /   Umum dan Beranda,0.11   Lupa kata sandi,8,"09J / Kata sandi baru, mudah ditebak   ·   SINK-12",9,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.11   Lupa kata sandi,8,"09J / Kata sandi baru, mudah ditebak   ·   SINK-12",10,False
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.11   Lupa kata sandi,9,"09K / HP lain, masuk lagi   ·   SINK-13",9,False
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.12   Beranda versi uji,1,03B / Beranda tahap 1   ·   UMUM-1,10,False
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.12   Beranda versi uji,2,"03C / Beranda tahap 1, belum ada catatan hari ini   ·   UMUM-3",9,False
@@ -81,6 +81,64 @@ Alur fitur 0–8,F0   /   Umum dan Beranda,0.13   Pengaturan dan bagian tahap be
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.14   Data tidak bisa dibuka,1,29 / Data belum bisa dibuka   ·   AMAN-1,5,False
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.14   Data tidak bisa dibuka,2,29A / Mulai baru?   ·   AMAN-1,9,False
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.14   Data tidak bisa dibuka,3,29B / Halaman belum bisa dibuka   ·   AMAN-1,3,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.15   Bukti email,1,30 / Buka tautan di emailmu   ·   SINK-22,9,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.15   Bukti email,2,30A / Tautan dikirim lagi   ·   SINK-22,10,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.15   Bukti email,3,30B / Email sudah terbukti   ·   SINK-22,7,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.15   Bukti email,4,30C / Tautan tidak berlaku   ·   SINK-22,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.15   Bukti email,5,30D / Email belum terkirim   ·   SINK-22,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.16   Kode pemulihan pertama,1,31 / Simpan kode pemulihan   ·   SINK-15,9,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.16   Kode pemulihan pertama,2,31A / Kode tersalin   ·   SINK-15,10,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.16   Kode pemulihan pertama,3,31B / Ketik ulang sebagian kode   ·   SINK-15,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.16   Kode pemulihan pertama,4,31C / Kode terisi   ·   SINK-15,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.16   Kode pemulihan pertama,5,31D / Kode belum cocok   ·   SINK-15,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.16   Kode pemulihan pertama,6,31E / Sinkronisasi belum menyala   ·   SINK-15,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.16   Kode pemulihan pertama,7,31F / 40 catatan menunggu internet   ·   SINK-15 SINK-8,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.17   HP baru masih terkunci,1,32 / Catatanmu masih terkunci   ·   SINK-16,9,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.17   HP baru masih terkunci,2,32A / Pindai QR ini   ·   SINK-16,7,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.17   HP baru masih terkunci,3,32B / QR tidak berlaku lagi   ·   SINK-16,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.17   HP baru masih terkunci,4,32C / Perlu internet untuk membuka   ·   SINK-16,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.17   HP baru masih terkunci,5,32D / Ketik kode pemulihan   ·   SINK-16,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.17   HP baru masih terkunci,6,32E / Kode terisi   ·   SINK-16,7,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.17   HP baru masih terkunci,7,32F / Kode belum cocok   ·   SINK-16,7,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.17   HP baru masih terkunci,8,32G / Membuka catatanmu   ·   SINK-16,9,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.17   HP baru masih terkunci,9,32H / Catatanmu sudah terbuka   ·   SINK-16 SINK-7,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.18   Hubungkan HP baru dari HP lama,1,33 / Pindai QR di HP baru   ·   SINK-16,3,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.18   Hubungkan HP baru dari HP lama,2,33A / Kamera belum diizinkan   ·   SINK-16,5,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.18   Hubungkan HP baru dari HP lama,3,33B / QR tidak cocok   ·   SINK-16,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.18   Hubungkan HP baru dari HP lama,4,33C / Buka catatan di Redmi 13?   ·   SINK-16,7,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.18   Hubungkan HP baru dari HP lama,5,33D / Redmi 13 terhubung   ·   SINK-16,6,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.18   Hubungkan HP baru dari HP lama,6,33E / HP baru belum terhubung   ·   SINK-16,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.19   Semua HP dan kode hilang,1,34 / HP dan kode hilang   ·   SINK-18,9,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.19   Semua HP dan kode hilang,2,34A / Hapus salinan terkunci?   ·   SINK-18,13,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.19   Semua HP dan kode hilang,3,34B / Belum bisa mulai baru   ·   SINK-18,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.19   Semua HP dan kode hilang,4,34C / Akunmu siap dimulai lagi   ·   SINK-18,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.19   Semua HP dan kode hilang,5,34D / HP lama diberi tahu   ·   SINK-18,9,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.20   Kode pemulihan baru,1,35 / Kode pemulihan   ·   SINK-19,7,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.20   Kode pemulihan baru,2,35A / Masukkan kata sandi   ·   SINK-19 AMAN-4,7,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.20   Kode pemulihan baru,3,35B / Kata sandi salah   ·   SINK-19 AMAN-4,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.20   Kode pemulihan baru,4,35C / Simpan kode baru   ·   SINK-19,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.20   Kode pemulihan baru,5,35D / Ketik ulang kode baru   ·   SINK-19,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.20   Kode pemulihan baru,6,35E / Kode baru sudah berlaku   ·   SINK-19,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.20   Kode pemulihan baru,7,35F / Kode belum diganti   ·   SINK-19,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.21   HP di akunmu,1,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.21   HP di akunmu,2,36A / Lepas Redmi 13?   ·   E-1,12,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.21   HP di akunmu,3,36B / Redmi 13 sudah dilepas   ·   E-1,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.21   HP di akunmu,4,36C / Redmi 13 belum dilepas   ·   E-1,9,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.21   HP di akunmu,5,36D / Di HP yang dilepas   ·   E-1,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.21   HP di akunmu,6,36E / Hanya satu HP   ·   E-1 SINK-16,7,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.22   Sinkronisasi bermasalah,1,37 / Server belum terhubung   ·   SINK-8,11,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.22   Sinkronisasi bermasalah,2,37A / Ada data yang ditolak   ·   SINK-20,12,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.22   Sinkronisasi bermasalah,3,37B / Sebagian belum diterima   ·   SINK-21,12,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.22   Sinkronisasi bermasalah,4,37C / Dihentikan dari HP lain   ·   SINK-10,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.23   Teks 200%,1,"10Z / Aktifkan sinkronisasi, teks 200%   ·   SINK-2 SINK-14 PRIV-7",17,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.23   Teks 200%,2,"11Z / Sinkronisasi, teks 200%   ·   SINK-8",10,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.23   Teks 200%,3,"25Z / Login dibatasi, teks 200%   ·   AMAN-4",6,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.23   Teks 200%,4,"31Z / Simpan kode, teks 200%   ·   SINK-15",9,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.23   Teks 200%,5,"31Y / Ketik ulang kode, teks 200%   ·   SINK-15",7,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.23   Teks 200%,6,"32Z / HP baru terkunci, teks 200%   ·   SINK-16",8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.23   Teks 200%,7,"32Y / Ketik kode, teks 200%   ·   SINK-16",7,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.23   Teks 200%,8,"34Z / Hapus salinan, teks 200%   ·   SINK-18",6,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.23   Teks 200%,9,"36Z / HP di akunmu, teks 200%   ·   E-1 SINK-16",8,False
 Alur fitur 0–8,F1   /   Catat uang,1.01   Catat transaksi,1,01 / Catat transaksi   ·   CAT-2 CAT-8 CAT-12,7,True
 Alur fitur 0–8,F1   /   Catat uang,1.01   Catat transaksi,2,01A / Nominal terisi   ·   CAT-2,7,False
 Alur fitur 0–8,F1   /   Catat uang,1.01   Catat transaksi,3,01B / Favorit dipilih   ·   R-3.1 R-3.3,7,False
@@ -597,16 +655,16 @@ Alur fitur 0–8,F7   /   Foto struk,7.04   Pilih jalur AI,2,10G / Pilih jalur A
 Alur fitur 0–8,F7   /   Foto struk,7.04   Pilih jalur AI,3,"10M / Kunci API sendiri, dari pilihan jalur AI   ·   AI-9 AI-3 AI-4",8,False
 Alur fitur 0–8,F7   /   Foto struk,7.04   Pilih jalur AI,4,"10N / Memeriksa sambungan, dari pilihan jalur AI   ·   AI-9 AI-3 AI-4",9,False
 Alur fitur 0–8,F7   /   Foto struk,7.04   Pilih jalur AI,5,"10O / Sambungan gagal, dari pilihan jalur AI   ·   AI-9 AI-3 AI-4",8,False
-Alur fitur 0–8,F7   /   Foto struk,7.05   Lupa kata sandi dari foto struk,1,"10H / Lupa kata sandi, dari foto struk   ·   SINK-11 STRUK-15",8,False
+Alur fitur 0–8,F7   /   Foto struk,7.05   Lupa kata sandi dari foto struk,1,"10H / Lupa kata sandi, dari foto struk   ·   SINK-11 STRUK-15",9,False
 Alur fitur 0–8,F7   /   Foto struk,7.05   Lupa kata sandi dari foto struk,2,"10I / Periksa email, dari foto struk   ·   SINK-11 STRUK-15",8,False
-Alur fitur 0–8,F7   /   Foto struk,7.05   Lupa kata sandi dari foto struk,3,"10J / Kata sandi baru, dari foto struk   ·   SINK-11 STRUK-15 SINK-12",9,False
-Alur fitur 0–8,F7   /   Foto struk,7.05   Lupa kata sandi dari foto struk,4,"10K / Kata sandi berhasil diganti, dari foto struk   ·   SINK-11 STRUK-15 SINK-13",6,False
+Alur fitur 0–8,F7   /   Foto struk,7.05   Lupa kata sandi dari foto struk,3,"10J / Kata sandi baru, dari foto struk   ·   SINK-11 STRUK-15 SINK-12",10,False
+Alur fitur 0–8,F7   /   Foto struk,7.05   Lupa kata sandi dari foto struk,4,"10K / Kata sandi berhasil diganti, dari foto struk   ·   SINK-11 STRUK-15 SINK-13",7,False
 Alur fitur 0–8,F7   /   Foto struk,7.05   Lupa kata sandi dari foto struk,5,"10L / Tautan tidak berlaku, dari foto struk   ·   SINK-11 STRUK-15",7,False
 Alur fitur 0–8,F7   /   Foto struk,7.05   Lupa kata sandi dari foto struk,6,"10P / Lupa kata sandi, sedang mengetik, dari foto struk   ·   SINK-11 STRUK-15",6,False
 Alur fitur 0–8,F7   /   Foto struk,7.05   Lupa kata sandi dari foto struk,7,"10Q / Kata sandi baru, sedang mengetik, dari foto struk   ·   SINK-12 STRUK-15",7,False
 Alur fitur 0–8,F7   /   Foto struk,7.05   Lupa kata sandi dari foto struk,8,"10R / Buat akun, sedang mengetik, dari foto struk   ·   AMAN-4 SINK-12 STRUK-15",8,False
 Alur fitur 0–8,F7   /   Foto struk,7.05   Lupa kata sandi dari foto struk,9,"10S / Kata sandi mudah ditebak, dari foto struk   ·   SINK-12 STRUK-15",10,False
-Alur fitur 0–8,F7   /   Foto struk,7.05   Lupa kata sandi dari foto struk,10,"10T / Kata sandi baru, mudah ditebak, dari foto struk   ·   SINK-12 STRUK-15",9,False
+Alur fitur 0–8,F7   /   Foto struk,7.05   Lupa kata sandi dari foto struk,10,"10T / Kata sandi baru, mudah ditebak, dari foto struk   ·   SINK-12 STRUK-15",10,False
 Alur fitur 0–8,F8   /   Dompet bersama,8.01   Buat dan undang,1,01 / Dompet bersama   ·   KEL-1,5,False
 Alur fitur 0–8,F8   /   Dompet bersama,8.01   Buat dan undang,2,02 / Buat dompet bersama   ·   KEL-3,6,False
 Alur fitur 0–8,F8   /   Dompet bersama,8.01   Buat dan undang,3,03 / Undang anggota   ·   KEL-2,9,False

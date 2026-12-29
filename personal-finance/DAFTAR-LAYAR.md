@@ -26,10 +26,13 @@ PRD disetujui owner pada 23 Desember 2026. Data contoh saja. Status [ADA] = suda
 - Konflik: pilih versi (SINK-5), hapus atau pertahankan (SINK-6)
 - Masuk di HP berisi data: gabungkan atau batal (SINK-7)
 - Keluar akun dengan perubahan belum terkirim, semua terkirim, dan konfirmasi hapus data HP (SINK-9); hentikan sinkronisasi (SINK-10)
-- **Belum digambar, untuk tahap 2.** Izin kirim data menyebut bahwa catatan dikunci di HP dan apa yang tetap terlihat server (SINK-14, PRIV-7)
-- **Belum digambar, untuk tahap 2.** Kode pemulihan: tampilkan dan simpan, ketik ulang sebagian, salah ketik, buat kode baru (SINK-15, SINK-19)
-- **Belum digambar, untuk tahap 2.** HP baru: catatan masih terkunci, tampilkan QR, pindai QR dari HP lama, ketik kode pemulihan, kode salah (SINK-16)
-- **Belum digambar, untuk tahap 2.** Atur ulang kata sandi menjelaskan bahwa hanya akun yang pulih (SINK-17); semua HP dan kode hilang, coba lagi atau mulai baru (SINK-18); data dari server ditolak (SINK-20); perubahan dari HP lain hilang di server (SINK-21)
+- Persetujuan sebelum sinkronisasi: catatan dikunci di HP, apa yang tetap terlihat server, dan lama penyimpanan (SINK-2, SINK-14, PRIV-7)
+- Bukti email: buka tautan, kirim lagi, berhasil, tidak berlaku, gagal terkirim (SINK-22)
+- Kode pemulihan: simpan, salin, ketik ulang sebagian, salah ketik, ditunda (SINK-15); buat kode baru setelah kata sandi (SINK-19)
+- HP baru: catatan masih terkunci, tampilkan QR, pindai QR dari HP lama, ketik kode pemulihan, kode salah, tanpa internet (SINK-16)
+- Atur ulang kata sandi menjelaskan bahwa hanya akun yang pulih (SINK-17); semua HP dan kode hilang, coba lagi atau mulai baru (SINK-18)
+- Sinkronisasi bermasalah: server belum terhubung (SINK-8), data ditolak (SINK-20), perubahan dari HP lain hilang (SINK-21), dihentikan dari HP lain (SINK-10)
+- Tombol Sinkronkan sekarang (SINK-8); HP di akunmu dan melepas HP (E-1 di tinjauan enkripsi, belum ada kode PRD); tunggu 15 menit setelah 5 kali salah (AMAN-4)
 - Ekspor data + peringatan data sensitif (DATA-1, DATA-3)
 - Hapus akun / hapus data di HP, dengan konfirmasi ulang; kunci API ikut terhapus dari HP (DATA-4, DATA-6, AI-5)
 
@@ -169,3 +172,19 @@ Kode dan nomor layar di `figcraft/fitur-1-3.figcraft`. Rincian pintu masuk dan k
 - Tanggal tahun lain memakai tahun: Transaksi dan Tempat sampah (TGL-1, CAT-5, CAT-6): 11L 68243, 15C 68330
 - Bulan baru yang masih kosong (UMUM-3, CAT-5): 11M 68186
 - Kartu kredit lebih bayar: Sesuaikan saldo tanpa minus, dan detail penyesuaian tanpa tanda (CAT-10, 4.4): 21D 67849, 12G 68387
+
+## Tambahan 28 Desember 2026: tahap 2
+Gambar terang dan gelap serta pintu masuk tiap layar ada di `figcraft/tahap-2/LAYAR-TAHAP-2.md`.
+- Bukti email, baris 0.15 (SINK-22): 30 68836, 30A 68875, 30B 68919, 30C 68953, 30D 69004
+- Kode pemulihan pertama, baris 0.16 (SINK-15, SINK-8): 31 69062, 31A 69103, 31B 69149, 31C 69238, 31D 69327, 31E 69416, 31F 69459
+- HP baru masih terkunci, baris 0.17 (SINK-16, SINK-7): 32 69520, 32A 69583, 32B 69605, 32C 69631, 32D 69674, 32E 69763, 32F 69850, 32G 69937, 32H 69990
+- Hubungkan HP baru dari HP lama, baris 0.18 (SINK-16): 33 70058, 33A 70085, 33B 70115, 33C 70166, 33D 70206, 33E 70267
+- Semua HP dan kode hilang, baris 0.19 (SINK-18): 34 70325, 34A 70371, 34B 70430, 34C 70473, 34D 70528
+- Kode pemulihan baru, baris 0.20 (SINK-19, AMAN-4): 35 70584, 35A 70622, 35B 70714, 35C 70808, 35D 70846, 35E 70935, 35F 71001
+- HP di akunmu, baris 0.21 (E-1, AMAN-4, SINK-16): 36 71059, 36A 71098, 36B 71150, 36C 71187, 36D 71229, 36E 71284
+- Sinkronisasi bermasalah, baris 0.22 (SINK-8, SINK-20, SINK-21, SINK-10): 37 71313, 37A 71402, 37B 71489, 37C 71576
+- Teks 200%, baris 0.23 (SINK-2, SINK-14, PRIV-7, SINK-8, AMAN-4, SINK-15, SINK-16, SINK-18, E-1): 10Z 71636, 11Z 71679, 25Z 71712, 31Z 71730, 31Y 71774, 32Z 71796, 32Y 71821, 34Z 71843, 36Z 71861
+- Layar lama yang disesuaikan, persetujuan dan status (SINK-2, SINK-8, SINK-14, PRIV-7): 10 2507, 11 2527, 11A 15093, 11B 15154, 11C 15236
+- Layar lama yang disesuaikan, akun (AMAN-4, SINK-9, SINK-16, SINK-22): 08 2463, 08B 31043, 09 2486, 09A 14343, 09B 14440, 25 2846, 15C 28741
+- Layar lama yang disesuaikan, atur ulang kata sandi (SINK-17): 09C 29129, 09E 29305, 09F 29393, 09J 31232, 10H 29582, 10J 29758, 10K 29846, 10T 39469
+- Menunggu keputusan: lama cadangan server (10 dan 10Z menulis 30 hari, usulan rancangan server), melepas satu HP (36A sampai 36D), lama tautan bukti email dan QR.

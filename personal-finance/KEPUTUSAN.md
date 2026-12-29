@@ -217,6 +217,24 @@ MVP berarti tahap 1 sampai 9, ditambah pengaman sebelum dibagikan (nomor 126).
 | 138 | Kunci otomatis | Aplikasi terkunci lagi setelah 1 menit ditinggalkan. | AMAN-3 |
 | 139 | Hapus akun | Dari aplikasi masuk MVP. Halaman web hapus akun dibuat sebelum tahap 10. | DATA-4, DATA-7 |
 
+## 29 Desember 2026: pertanyaan dari tinjauan tahap 2
+
+| No. | Topik | Keputusan owner | PRD |
+|---|---|---|---|
+| 140 | Melepas satu HP | Dibuat di tahap 2. Ada daftar HP dan tombol "Lepas", dan kode pemulihan baru dibuat di langkah yang sama. | SINK-23 |
+| 141 | Bentrok data | Aplikasi selalu bertanya, juga untuk dompet, kategori, dan favorit. Bila satu HP menghapus dan HP lain mengubah, versi yang diubah tetap tampil dengan tanda sampai pengguna memilih. | SINK-5, SINK-6 |
+| 142 | Nama sama saat digabung | Simpan keduanya. Yang kedua diberi nama berbeda, misalnya "Tunai (2)". | SINK-7 |
+| 143 | Catatan di HP setelah akun dihapus | Pengguna memilih menyimpan atau menghapus catatan di HP itu. HP lain tetap menyimpan catatannya. | DATA-4 |
+
+Rincian teknis dari Tech Lead Manager, bisa diubah owner saat pemeriksaan MVP:
+
+- Cadangan server disimpan paling lama 30 hari. Tautan bukti email berlaku 24 jam dan bisa diminta lagi. QR berlaku 5 menit.
+- Mengatur ulang kata sandi lewat email mengakhiri masa tunggu 15 menit.
+- Saat membuat akun dengan email yang sudah terdaftar, aplikasi langsung memberi tahu, dengan batas percobaan. Halaman lupa kata sandi tetap memberi jawaban yang sama.
+- Kode pemulihan baru juga diketik ulang sebagian. Kode lama berhenti berlaku tepat setelah langkah itu berhasil.
+- Kata sandi diminta sebelum menghubungkan HP baru, melepas HP, menghapus salinan di server, dan menghapus akun, karena kunci aplikasi belum ada di tahap 2.
+- HP lain diberi tahu bila ada HP yang ditambahkan atau dilepas, dan bila kode pemulihan diganti.
+
 ## Masih terbuka
 
 Tidak ada yang menahan pembuatan kode sampai MVP di server lokal.
