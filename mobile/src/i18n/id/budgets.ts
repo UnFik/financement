@@ -38,4 +38,9 @@ export const budgets = {
   spentOver: '! Sudah terpakai %{percentage}%',
   spentAmount: '%{amount} periode ini',
   spentWithoutLimit: 'Sudah terpakai %{amount} periode ini.',
+  remove: 'Hapus batas',
+  removeEffect: 'Batas untuk %{period} dihapus. Transaksi dan saldomu tetap ada.',
+  removeQuestion: 'Hapus batas %{name}?',
+  removed: 'Batas %{name} dihapus',
+  removedText: 'Transaksinya tetap ada',
 } as const;

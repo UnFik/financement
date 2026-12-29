@@ -1,4 +1,10 @@
-import { copyLimits, getCopyOffer, saveLimit, type LimitInput } from '@/data/budgets/limits';
+import {
+  copyLimits,
+  deleteLimit,
+  getCopyOffer,
+  saveLimit,
+  type LimitInput,
+} from '@/data/budgets/limits';
 import { getPeriodBudgets, listBudgetRecords } from '@/data/budgets/periodBudgets';
 import type { LocalDate } from '@/domain/localDate';
 import { useData } from '@/hooks/DataProvider';
@@ -31,4 +37,11 @@ export function useSaveLimit() {
 export function useCopyLimits() {
   const context = useData();
   return useSend((periodStart: LocalDate) => copyLimits(context, periodStart));
+}
+
+export function useDeleteLimit() {
+  const context = useData();
+  return useSend((input: { categoryId: string; periodStart: LocalDate }) =>
+    deleteLimit(context, input),
+  );
 }

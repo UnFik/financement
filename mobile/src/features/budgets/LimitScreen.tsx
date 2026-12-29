@@ -1,10 +1,11 @@
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '@/components/Button';
 import { categoryIconTones, isCategoryIconName } from '@/components/categoryIcons';
 import { ChoiceSheet } from '@/components/ChoiceSheet';
+import { ConfirmSheet } from '@/components/ConfirmSheet';
 import { Notice } from '@/components/Notice';
 import { PageHeader } from '@/components/PageHeader';
 import { SaveFailed } from '@/components/SaveFailed';
@@ -17,6 +18,7 @@ import {
   useBudgetRecords,
   useCopyLimits,
   useCopyOffer,
+  useDeleteLimit,
   usePeriodBudgets,
   useSaveLimit,
 } from '@/hooks/queries/useBudgets';
@@ -28,7 +30,7 @@ import { CopySheet } from './CopySheet';
 import { periodParam } from './periodParam';
 import { SpentCard, SpentWithoutLimit } from './SpentCard';
 
-type Panel = 'category' | 'period' | 'copy';
+type Panel = 'category' | 'period' | 'copy' | 'delete';
 
 export function LimitScreen() {
   const { colors } = useTheme();
@@ -46,8 +48,10 @@ export function LimitScreen() {
   const offer = useCopyOffer(data?.canChange ? data.period.start : null);
   const saving = useSaveLimit();
   const copying = useCopyLimits();
+  const removing = useDeleteLimit();
   const failed = budgets.error ?? categories.error ?? records.error ?? offer.error;
   if (failed) throw failed;
+  if (data && !data.canChange) return <Redirect href="/budgets" />;
 
   const shown = data?.budgets.find(({ category }) => category.id === categoryId);
   const active = categories.data?.expense ?? [];
@@ -79,6 +83,22 @@ export function LimitScreen() {
         finish('copied');
       },
     });
+  };
+
+  const remove = () => {
+    if (!data || !category) return;
+    removing.send(
+      { categoryId: category.id, periodStart: data.period.start },
+      {
+        onSuccess: () => {
+          setPanel(null);
+          router.dismissTo({
+            pathname: '/budgets',
+            params: { period: data.period.start, done: 'removed', removed: category.id },
+          });
+        },
+      },
+    );
   };
 
   return (
@@ -125,6 +145,13 @@ export function LimitScreen() {
             <Button label={t('budgets.save')} isBusy={saving.isPending} onPress={save} />
             {offer.data && (
               <Button label={t('budgets.copy')} variant="second" onPress={() => setPanel('copy')} />
+            )}
+            {shown && (
+              <Button
+                label={t('budgets.remove')}
+                variant="text"
+                onPress={() => setPanel('delete')}
+              />
             )}
           </View>
         </ScrollView>
@@ -180,6 +207,21 @@ export function LimitScreen() {
           onClose={() => setPanel(null)}
         />
       )}
+      {data && category && (
+        <ConfirmSheet
+          isOpen={panel === 'delete' && !removing.error}
+          icon="trash"
+          question={t('budgets.removeQuestion', { name: nameOfCategory(category) })}
+          effect={t('budgets.removeEffect', { period: periodLabel(data.period) })}
+          confirmLabel={t('budgets.remove')}
+          cancelLabel={t('common.cancel')}
+          isDanger
+          isBusy={removing.isPending}
+          onConfirm={remove}
+          onCancel={() => setPanel(null)}
+        />
+      )}
+      <SaveFailed error={removing.error} onRetry={remove} onClose={removing.reset} />
       <SaveFailed error={saving.error} onRetry={save} onClose={saving.reset} />
       <SaveFailed error={copying.error} onRetry={copy} onClose={copying.reset} />
     </SafeAreaView>
