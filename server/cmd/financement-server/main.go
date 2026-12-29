@@ -7,12 +7,14 @@ import (
 	"fmt"
 	"io"
 	"log/slog"
+	"net"
 	"os"
 	"os/signal"
 	"path/filepath"
 	"syscall"
 
 	"financement/server/internal/config"
+	"financement/server/internal/httpapi"
 	"financement/server/internal/store"
 )
 
@@ -52,8 +54,14 @@ func serve(ctx context.Context, settings config.Settings, log *slog.Logger) (err
 		return err
 	}
 	defer func() { err = errors.Join(err, data.Close()) }()
+	listener, err := net.Listen("tcp4", settings.Listen)
+	if err != nil {
+		return fmt.Errorf("listen: %w", err)
+	}
 	log.Info("started")
-	<-ctx.Done()
+	if err := httpapi.New(log).Serve(ctx, listener); err != nil {
+		return err
+	}
 	log.Info("stopped")
 	return nil
 }
