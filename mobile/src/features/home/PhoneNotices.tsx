@@ -80,7 +80,7 @@ const styles = StyleSheet.create({
     flexShrink: 1,
     justifyContent: 'center',
     borderRadius: radius.sheet,
-    paddingHorizontal: inset.page,
+    paddingHorizontal: margin.card,
     paddingVertical: gap.stack,
   },
   label: { textAlign: 'center' },

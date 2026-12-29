@@ -70,6 +70,7 @@ function Deletion({ status: { state, unsentCount } }: SyncView) {
           icon="close"
           tone="alert"
           title={t('sync.signOutErased')}
+          titleColor="alert"
           text={t('sync.signOutErasedText')}
         />
       )}
@@ -78,6 +79,7 @@ function Deletion({ status: { state, unsentCount } }: SyncView) {
           icon="attention"
           tone="late"
           title={t('sync.signOutLost')}
+          titleColor="late"
           text={t('sync.signOutLostText', { count: unsentCount })}
         />
       )}

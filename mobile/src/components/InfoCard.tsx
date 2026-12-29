@@ -8,10 +8,17 @@ interface InfoCardProps {
   icon?: IconName;
   tone?: Extract<ColorName, 'alert' | 'focus' | 'late' | 'positive'>;
   title?: string;
+  titleColor?: ColorName;
   text: string;
 }
 
-export function InfoCard({ icon = 'info', tone = 'focus', title, text }: InfoCardProps) {
+export function InfoCard({
+  icon = 'info',
+  tone = 'focus',
+  title,
+  titleColor,
+  text,
+}: InfoCardProps) {
   const { colors } = useTheme();
   return (
     <View
@@ -21,7 +28,11 @@ export function InfoCard({ icon = 'info', tone = 'focus', title, text }: InfoCar
     >
       <Icon name={icon} color={tone} />
       <View style={styles.texts}>
-        {title && <AppText variant="bodyLabel">{title}</AppText>}
+        {title && (
+          <AppText variant="bodyLabel" color={titleColor}>
+            {title}
+          </AppText>
+        )}
         <AppText variant="detailCaption" color={title ? 'muted' : 'ink'}>
           {text}
         </AppText>
