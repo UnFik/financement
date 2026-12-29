@@ -13,7 +13,11 @@ All source code is in `mobile/src`.
 | `components` | The shared parts of the user interface, made from the design system | `hooks`, `domain`, `theme`, `i18n` |
 | `hooks` | The shared hooks. This is the only folder that can use `useEffect` | `data`, `domain`, `theme`, `i18n` |
 | `data` | The database, the migrations and the repositories. This is the only folder with SQL | `domain` |
+| `data/server` | The requests to the sync server and their answers | `domain` |
+| `data/crypto` | The lock of the data, the key boxes and the phone list | `domain` |
+| `data/sync` | The tables of the sync, the send queue and the write of received changes | `domain` |
 | `domain` | Pure TypeScript: money, dates, periods, balances and checks. No React and no database | nothing |
+| `domain/sync` | The versions, the open questions, the size levels and the recovery code. No database and no React | nothing |
 | `i18n` | The screen texts and the translate function | nothing |
 | `theme` | The design tokens and the text styles | nothing |
 | `test` | Tools for tests only | all folders |
@@ -48,7 +52,9 @@ All source code is in `mobile/src`.
 - A migration that is in a tag does not change again. Add a new migration.
 - A migration runs with the foreign keys off, because SQLite deletes the rows of the parts and the fees when a migration makes the table of the records again. `runMigrations` does this and checks all references before the end of the transaction.
 - A repository is a set of functions. Each function gets the `DataContext`: the database, the clock, the id maker and the time zone. Tests give their own values.
-- Each write runs in one transaction, together with its row in `change_log`. The row has the time, the value before and the value after (PRD 4.4). In stage 2, the same rows are the queue for the sync.
+- Each write runs in one transaction, together with its row in `change_log`. The row has the time, the value before and the value after (PRD 4.4).
+- The rows of `change_log` are not the send queue, because they have no state of a send and the app removes them after 30 days. The queue is the table `sync_outbox`, with one row for each item that waits. `saveHistory` adds this row in the same transaction. `removeExpiredRecords` does not use `saveHistory`, thus it adds its row itself.
+- A change from the server does not go through `saveHistory`, thus it does not go back into the queue. The app writes each received page in one transaction and then marks all queries as old.
 - Ids are UUIDs. A built-in category has the same id on each phone, so that the sync of stage 2 does not make it two times. The form makes the id of a new record when it opens. A second save with the same id does not make a second record (CAT-8).
 - The balance is not a column. The app calculates it: the opening balance plus all records that are not deleted (PRD 4.4).
 - Delete sets `deleted_at`. The app removes the row and its history permanently 30 days later (CAT-6).

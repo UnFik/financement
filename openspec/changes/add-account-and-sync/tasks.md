@@ -32,7 +32,7 @@ Use sample data only. All email goes to the local folder.
 
 - [x] 1.1 Change the name to "Financement", the scheme to `financement` and the Android package to `com.unfik.financement` (owner decision 112). Keep the slug. Change the package name in `mobile/package.json` to `financement-mobile`. Test: `npx expo config` shows the values, `npx expo-doctor` passes, and a search finds the old scheme and package only in old records
 - [x] 1.2 Permit HTTP to `127.0.0.1` in the test build only. Test: the generated files of the test build have the rule, and the generated files of a release build do not have it
-- [ ] 1.3 Change `docs/architecture.md`: the send queue is a separate table, and there are three new folders. Test: the document agrees with decisions 6 and 23 of the design
+- [x] 1.3 Change `docs/architecture.md`: the send queue is a separate table, and there are three new folders. Test: the document agrees with decisions 6 and 23 of the design
 
 ## 2. Server: skeleton and account (Backend Developer)
 
