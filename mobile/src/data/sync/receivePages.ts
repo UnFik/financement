@@ -53,6 +53,11 @@ export async function askRepairs(session: Session, places: readonly number[]): P
   }
 }
 
+export async function stopIfNewer(sql: Sql): Promise<void> {
+  const newer = await sql.first("SELECT 1 FROM sync_problems WHERE kind = 'newer'");
+  if (newer) throw new SyncError('update_needed');
+}
+
 export async function receivePages(context: SyncContext, session: Session): Promise<OwnAnswer> {
   const { database } = context;
   const damaged: number[] = [];
@@ -67,9 +72,7 @@ export async function receivePages(context: SyncContext, session: Session): Prom
       await refreshList(context, session);
     }
     damaged.push(...(await takeChanges(context, page.changes, page)));
-    if ((await requireState(database)).state === 'update_needed') {
-      throw new SyncError('update_needed');
-    }
+    await stopIfNewer(database);
     if (!page.more) {
       await askRepairs(session, damaged);
       return page.own;

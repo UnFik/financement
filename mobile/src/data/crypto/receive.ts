@@ -235,7 +235,7 @@ async function checkContents(
         return { code: envelope.code as EnvelopeRefusal, link: null, header };
       }
       const { link } = envelope;
-      if (header.format !== FORMAT) return { code: 'format_new', link, header };
+      if (header.format > FORMAT) return { code: 'format_new', link, header };
       if (header.hasTail) return { code: 'header_bad', link, header };
       if (change.box.length === 0) return { code: 'missing', link, header };
       const packed = await openBox(change.box, boxKey(header.key), change.header);

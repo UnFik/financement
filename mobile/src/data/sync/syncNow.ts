@@ -1,7 +1,7 @@
 import { countUnsent } from './outbox';
 import { settleJoin } from './join';
 import { connectSession, giveNewerList, refreshList } from './listSync';
-import { getPage, receivePages, takeKept } from './receivePages';
+import { getPage, receivePages, stopIfNewer, takeKept } from './receivePages';
 import { lockReady, prepareQueue, sendAgain, sendLocked } from './sendChanges';
 import { isWorking, markWorking, withSession } from './sessionState';
 import { settle } from './settle';
@@ -129,7 +129,7 @@ async function connect(context: SyncContext, session: Session) {
 async function exchangeChanges(context: SyncContext, session: Session) {
   const { database, now } = context;
   await takeKept(context, ['newer'], false);
-  if ((await requireState(database)).state === 'update_needed') await stopIfNewer(context);
+  await stopIfNewer(database);
   for (let round = 0; round < MAX_ROUNDS; round += 1) {
     const own = await receivePages(context, session);
     await settle(context, session);
@@ -141,11 +141,6 @@ async function exchangeChanges(context: SyncContext, session: Session) {
     await database.write((sql) => updateState(sql, { synced_at: now() }));
     return;
   }
-}
-
-async function stopIfNewer({ database }: SyncContext) {
-  const newer = await database.first("SELECT 1 FROM sync_problems WHERE kind = 'newer'");
-  if (newer) throw new SyncError('update_needed');
 }
 
 async function repairOwn(context: SyncContext, session: Session, first: OwnAnswer) {
