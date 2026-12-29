@@ -83,7 +83,7 @@ zipalign.exe -c -P 16 4 <apk>
 
 Make sure that:
 
-- the package is `com.example.personalfinance` and `native-code` is only `arm64-v8a`
+- the package is `com.unfik.financement` and `native-code` is only `arm64-v8a`
 - the output does not contain `application-debuggable`
 - the APK contains `assets/index.android.bundle`, `lib/arm64-v8a/libexpo-sqlite.so` and `lib/arm64-v8a/libcrypto.so`
 - `libexpo-sqlite.so` contains the texts `cipher_version` and `sqlcipher_export`

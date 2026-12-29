@@ -1,4 +1,4 @@
-# Personal finance app
+# Financement
 
 An app for Android and iPhone that records money in and money out. The data stays on the phone first. A server for sync comes in stage 2.
 

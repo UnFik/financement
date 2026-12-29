@@ -1,10 +1,10 @@
 {
   "expo": {
-    "name": "Personal Finance",
+    "name": "Financement",
     "slug": "personal-finance",
     "owner": "unfik",
     "version": "1.0.0",
-    "scheme": "personalfinance",
+    "scheme": "financement",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -12,7 +12,7 @@
       "supportsTablet": false
     },
     "android": {
-      "package": "com.example.personalfinance",
+      "package": "com.unfik.financement",
       "allowBackup": false,
       "blockedPermissions": [
         "android.permission.READ_EXTERNAL_STORAGE",
