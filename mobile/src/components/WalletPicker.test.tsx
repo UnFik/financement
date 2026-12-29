@@ -28,9 +28,7 @@ describe('WalletPicker', () => {
       `Tunai, ${formatMoney(rupiah(1_450_000))}`,
       `Kartu pribadi, Kartu kredit · Terutang ${formatMoney(rupiah(500_000))}`,
     ]);
-    expect(
-      screen.getByText(`Kartu kredit · Terutang ${formatMoney(rupiah(500_000))}`),
-    ).toBeOnTheScreen();
+    expect(screen.getByText(`Terutang ${formatMoney(rupiah(500_000))}`)).toBeOnTheScreen();
   });
 
   it.each([
@@ -44,9 +42,7 @@ describe('WalletPicker', () => {
       balance: rupiah(balance),
     };
     await render(<WalletPicker {...shared} use="expense" wallets={[card]} />);
-    expect(
-      screen.getByText(`Kartu kredit · ${word} ${formatMoney(rupiah(shown))}`),
-    ).toBeOnTheScreen();
+    expect(screen.getByText(`${word} ${formatMoney(rupiah(shown))}`)).toBeOnTheScreen();
   });
 
   it('AKSES-1: gives the selected wallet a mark, and gives the wallet of a tap', async () => {

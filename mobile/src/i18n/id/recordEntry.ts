@@ -91,7 +91,6 @@ export const recordEntry = {
   walletAddText: 'Tunai, bank, atau dompet digital',
   walletDestinationText: 'Pilih dompet yang menerima uangnya.',
   walletDestinationTitle: 'Transfer ke',
-  walletDetail: '%{type} · %{balance}',
   walletExpenseText: 'Saldo tercatat di tiap dompet.',
   walletIncomeText: 'Uangnya masuk ke dompet ini.',
   walletOverpaid: 'Lebih bayar %{amount}',

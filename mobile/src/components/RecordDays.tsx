@@ -5,6 +5,7 @@ import { formatMoney, type Money } from '@/domain/money';
 import type { Waiting } from '@/hooks/queries/useQuestions';
 import { formatDay, t } from '@/i18n';
 import { contentWidth, gap, inset, margin } from '@/theme';
+import { AmountText } from './AmountText';
 import { AppText } from './AppText';
 import { RecordRow, shownRecordId, type RecordRowProps, type RowRecord } from './RecordRow';
 
@@ -86,9 +87,9 @@ export function DayHeading({ title, total }: { title: string; total: Money | nul
         {title}
       </AppText>
       {amount && (
-        <AppText variant="detailMuted" color="muted" style={styles.amount}>
+        <AmountText variant="detailMuted" color="muted">
           {amount}
-        </AppText>
+        </AmountText>
       )}
     </View>
   );
@@ -112,5 +113,4 @@ const styles = StyleSheet.create({
     paddingBottom: gap.inline / 2,
   },
   title: { flexGrow: 1, maxWidth: '100%' },
-  amount: { maxWidth: '100%' },
 });

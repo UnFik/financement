@@ -1,4 +1,5 @@
 import { StyleSheet, View } from 'react-native';
+import { AmountText } from '@/components/AmountText';
 import { AppText } from '@/components/AppText';
 import { gap, useTheme, type ColorName } from '@/theme';
 
@@ -19,9 +20,9 @@ export function AmountRow({ label, amount, bar }: AmountRowProps) {
     <View accessible accessibilityLabel={`${label}, ${amount}`} style={styles.row}>
       <View style={styles.texts}>
         <AppText color="muted">{label}</AppText>
-        <AppText variant="bodyLabel" style={styles.amount}>
+        <AmountText variant="bodyLabel" style={styles.amount}>
           {amount}
-        </AppText>
+        </AmountText>
       </View>
       {bar && <AmountBar {...bar} />}
     </View>

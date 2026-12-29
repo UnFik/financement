@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import { gap, inset, margin, radius, touchTarget, useTheme } from '@/theme';
+import { AmountLine } from './AmountText';
 import { AppText } from './AppText';
 import type { IconName } from './Icon';
 import { IconTile, type IconTone } from './IconTile';
@@ -10,6 +11,7 @@ export interface Choice<Value extends string> {
   value: Value;
   title: string;
   detail?: string;
+  detailAmount?: string;
   icon?: IconName;
   tone?: IconTone;
   disabledReason?: string;
@@ -101,9 +103,10 @@ interface ChoiceRowProps {
 
 export function ChoiceRow({ choice, isSelected, isCard = false, onPress }: ChoiceRowProps) {
   const { colors } = useTheme();
-  const { title, detail, icon, tone, disabledReason } = choice;
+  const { title, detail, detailAmount, icon, tone, disabledReason } = choice;
   const isDisabled = Boolean(disabledReason);
-  const details = [detail, disabledReason].filter(Boolean);
+  const line = [detail, detailAmount].filter(Boolean).join(' · ');
+  const details = [line, disabledReason].filter(Boolean);
   return (
     <Pressable
       accessibilityRole="radio"
@@ -125,11 +128,20 @@ export function ChoiceRow({ choice, isSelected, isCard = false, onPress }: Choic
         <AppText variant="bodyLead" color={isDisabled ? 'muted' : 'ink'}>
           {title}
         </AppText>
-        {details.map((text) => (
-          <AppText key={text} variant="detailCaption" color="muted">
-            {text}
+        {detailAmount ? (
+          <AmountLine before={detail} amount={detailAmount} variant="detailCaption" color="muted" />
+        ) : (
+          detail && (
+            <AppText variant="detailCaption" color="muted">
+              {detail}
+            </AppText>
+          )
+        )}
+        {disabledReason && (
+          <AppText variant="detailCaption" color="muted">
+            {disabledReason}
           </AppText>
-        ))}
+        )}
       </View>
       {!isDisabled && (
         <View style={[styles.mark, { borderColor: colors[isSelected ? 'focus' : 'border'] }]}>

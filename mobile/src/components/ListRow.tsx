@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { gap, inset, margin, radius, touchTarget, useTheme, type ColorName } from '@/theme';
+import { AmountLine, AmountText } from './AmountText';
 import { AppText } from './AppText';
 import { Icon, type IconName } from './Icon';
 import { IconTile, type IconTone } from './IconTile';
@@ -8,6 +9,7 @@ import { Mark } from './Mark';
 interface ListRowProps {
   title: string;
   detail?: string;
+  detailAmount?: string;
   detailColor?: ColorName;
   mark?: string;
   amount?: string;
@@ -25,6 +27,7 @@ const LARGE_TEXT = 1.3;
 export function ListRow({
   title,
   detail,
+  detailAmount,
   detailColor = 'muted',
   mark,
   amount,
@@ -38,8 +41,9 @@ export function ListRow({
 }: ListRowProps) {
   const { colors } = useTheme();
   const { fontScale } = useWindowDimensions();
+  const line = [detail, detailAmount].filter(Boolean).join(' · ');
   const label =
-    accessibilityLabel ?? [title, mark ?? detail, amount, action].filter(Boolean).join(', ');
+    accessibilityLabel ?? [title, mark ?? line, amount, action].filter(Boolean).join(', ');
   const isStacked = fontScale >= LARGE_TEXT;
 
   const content = (
@@ -49,16 +53,26 @@ export function ListRow({
         <View style={!isStacked && styles.names}>
           <AppText variant="bodyLead">{title}</AppText>
           {mark && <Mark text={mark} />}
-          {detail && !mark && (
-            <AppText variant="detailCaption" color={detailColor}>
-              {detail}
-            </AppText>
+          {detailAmount && !mark ? (
+            <AmountLine
+              before={detail}
+              amount={detailAmount}
+              variant="detailCaption"
+              color={detailColor}
+            />
+          ) : (
+            detail &&
+            !mark && (
+              <AppText variant="detailCaption" color={detailColor}>
+                {detail}
+              </AppText>
+            )
           )}
         </View>
         {amount && (
-          <AppText variant="detailValue" color={amountColor} style={!isStacked && styles.amount}>
+          <AmountText variant="detailValue" color={amountColor} style={!isStacked && styles.amount}>
             {amount}
-          </AppText>
+          </AmountText>
         )}
         {action && (
           <AppText variant="detailStrong" color="focus">
@@ -102,5 +116,5 @@ const styles = StyleSheet.create({
   texts: { flex: 1, gap: gap.inline },
   sideBySide: { flexDirection: 'row', alignItems: 'center', gap: inset.row },
   names: { flex: 1 },
-  amount: { flexShrink: 0, maxWidth: '60%', textAlign: 'right' },
+  amount: { flexShrink: 0, maxWidth: '70%', textAlign: 'right' },
 });

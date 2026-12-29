@@ -48,6 +48,7 @@ export function RecordFilters({ filters, today, onChange }: RecordFiltersProps) 
   const wallet = wallets.data?.find(({ id }) => id === walletId);
   const selected = [...expense, ...income, ...archived].find(({ id }) => id === categoryId);
   const hasActive = month !== 'current' || wallet !== undefined || selected !== undefined;
+  const isFullRow = width >= FULL_ROW * fontScale && !(wallet && selected);
   const close = () => setOpen(null);
   const change = (values: Partial<Filters>) => {
     onChange({ ...filters, ...values });
@@ -71,7 +72,7 @@ export function RecordFilters({ filters, today, onChange }: RecordFiltersProps) 
         horizontal
         showsHorizontalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={[styles.row, width >= FULL_ROW * fontScale && styles.fits]}
+        contentContainerStyle={[styles.row, isFullRow && styles.fits]}
       >
         {chip('month', t('recordHistory.month'), monthLabel(month, today), month !== 'current')}
         {chip(
@@ -110,7 +111,7 @@ export function RecordFilters({ filters, today, onChange }: RecordFiltersProps) 
           ...(wallets.data ?? []).map(({ id, name, type, balance }) => ({
             value: id,
             title: name,
-            detail: balanceText(type, balance),
+            detailAmount: balanceText(type, balance),
             icon: walletIcons[type],
             tone: type === 'cash' ? ('orange' as const) : ('lilac' as const),
           })),

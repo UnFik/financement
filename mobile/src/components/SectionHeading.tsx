@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import { gap, margin, radius, touchTarget, useTheme } from '@/theme';
+import { AmountText } from './AmountText';
 import { AppText } from './AppText';
 import { Icon } from './Icon';
 
@@ -21,9 +22,9 @@ export function SectionHeading({ title, detail, onPress }: SectionHeadingProps) 
         {title}
       </AppText>
       {detail && (
-        <AppText variant="detailMuted" color="muted" style={styles.detail}>
+        <AmountText variant="detailMuted" color="muted">
           {detail}
-        </AppText>
+        </AmountText>
       )}
     </View>
   );
@@ -58,5 +59,4 @@ const styles = StyleSheet.create({
     columnGap: gap.inline,
   },
   title: { flexGrow: 1, maxWidth: '100%' },
-  detail: { maxWidth: '100%' },
 });

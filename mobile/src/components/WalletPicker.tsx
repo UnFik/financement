@@ -4,7 +4,8 @@ import { t } from '@/i18n';
 import { ChoiceSheet, type Choice } from './ChoiceSheet';
 import type { IconName } from './Icon';
 import type { IconTone } from './IconTile';
-import { walletDetail } from './walletDetail';
+import { balanceText } from './balanceText';
+import { typeUnlessInName } from './walletDetail';
 
 export interface WalletOption {
   id: string;
@@ -96,7 +97,8 @@ function walletChoice(wallet: WalletOption): Choice<string> {
   return {
     value: wallet.id,
     title: wallet.name,
-    detail: walletDetail(wallet),
+    detail: typeUnlessInName(wallet),
+    detailAmount: balanceText(wallet.type, wallet.balance),
     icon,
     tone,
   };

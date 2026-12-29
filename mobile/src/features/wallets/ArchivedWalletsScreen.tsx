@@ -5,7 +5,8 @@ import { Button } from '@/components/Button';
 import { EmptyState } from '@/components/EmptyState';
 import { ListRow } from '@/components/ListRow';
 import { SaveFailed } from '@/components/SaveFailed';
-import { walletDetail } from '@/components/walletDetail';
+import { balanceText } from '@/components/balanceText';
+import { typeUnlessInName } from '@/components/walletDetail';
 import { walletIcons } from '@/components/WalletPicker';
 import { useActivateWallet, useArchivedWallets } from '@/hooks/queries/useWallets';
 import { useWaiting } from '@/hooks/queries/useQuestions';
@@ -40,7 +41,8 @@ export function ArchivedWalletsScreen() {
           <View>
             <ListRow
               title={item.name}
-              detail={walletDetail(item)}
+              detail={typeUnlessInName(item)}
+              detailAmount={balanceText(item.type, item.balance)}
               icon={walletIcons[item.type]}
               mark={waiting.has(item.id) ? t('syncQuestions.mark') : undefined}
               onPress={waiting.has(item.id) ? () => waiting.open(item.id) : undefined}

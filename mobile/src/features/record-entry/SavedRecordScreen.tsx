@@ -1,6 +1,7 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { AmountLine } from '@/components/AmountText';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { EmptyState } from '@/components/EmptyState';
@@ -35,9 +36,12 @@ export function SavedRecordScreen() {
               <AppText variant="detailCaption" color="onPrimary">
                 {t('recordEntry.savedOnce')}
               </AppText>
-              <AppText variant="bodyStrong" color="onPrimary">
-                {`${entry.name} · ${formatMoney(entry.amount)}`}
-              </AppText>
+              <AmountLine
+                before={entry.name}
+                amount={formatMoney(entry.amount)}
+                variant="bodyStrong"
+                color="onPrimary"
+              />
             </View>
             <Receipt
               record={entry}

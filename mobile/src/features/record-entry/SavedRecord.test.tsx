@@ -54,7 +54,8 @@ describe('values of a saved record', () => {
     await openSaved(fixtures.expense());
     expectTexts(
       'Tersimpan satu kali',
-      'Kopi · Rp\u00a018.000',
+      'Kopi ·',
+      'Rp\u00a018.000',
       '\u2212Rp\u00a018.000',
       'Kopi',
       'Pengeluaran',
@@ -69,7 +70,8 @@ describe('values of a saved record', () => {
       fixtures.income({ amount: rupiah(5_000_000), name: 'Gaji bulanan', walletId: 'bank' }),
     );
     expectTexts(
-      'Gaji bulanan · Rp\u00a05.000.000',
+      'Gaji bulanan ·',
+      'Rp\u00a05.000.000',
       '+Rp\u00a05.000.000',
       'Pemasukan',
       'Senin, 21 Des 2026',
@@ -81,8 +83,7 @@ describe('values of a saved record', () => {
   it('AKSES-6: a transfer has two wallets and the fee, and no category', async () => {
     await openSaved(fixtures.transfer({ fee: rupiah(2_500) }));
     expectTexts(
-      'Tarik tunai · Rp\u00a050.000',
-      'Rp\u00a050.000',
+      'Tarik tunai ·',
       'Transfer',
       'Dari',
       'Rekening Utama',
@@ -91,6 +92,7 @@ describe('values of a saved record', () => {
       'Biaya transfer',
       'Rp\u00a02.500',
     );
+    expect(screen.getAllByText('Rp\u00a050.000')).toHaveLength(2);
     expect(screen.queryByText('Kategori')).toBeNull();
     expect(screen.queryByText('Dompet')).toBeNull();
   });
@@ -136,7 +138,7 @@ describe('after a save', () => {
     await press('Kategori, Pilih kategori');
     await choose(/^Makan & Minum/);
     await press('Simpan');
-    await screen.findByText('Kopi · Rp\u00a018.000');
+    await screen.findByText('Kopi ·');
   }
 
   it('CAT-8: the back button of the phone opens Beranda and not the form', async () => {

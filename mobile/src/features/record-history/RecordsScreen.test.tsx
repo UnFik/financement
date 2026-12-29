@@ -418,6 +418,18 @@ describe('the row of filters', () => {
     expect(filterRow().getByRole('button', { name: /^Dompet, / })).toHaveStyle({ flexShrink: 1 });
   });
 
+  it('AKSES-3: keeps the full names with two active filters at 360 dp', async () => {
+    await setWindow({ width: 360, height: 640, fontScale: 1 });
+    await show();
+    await press(/^Dompet, /);
+    await fireEvent.press(screen.getByRole('radio', { name: /^Rekening Utama/ }));
+    await press(/^Kategori, /);
+    await fireEvent.press(screen.getByRole('radio', { name: /^Makan & Minum/ }));
+    await screen.findByRole('button', { name: 'Kategori, Makan & Minum' });
+    expect(styleOfRow().width).toBeUndefined();
+    expect(filterRow().getByText('Makan & Minum')).toBeOnTheScreen();
+  });
+
   it('AKSES-3: scrolls sideways with 200% text', async () => {
     await setWindow({ width: 360, height: 640, fontScale: 2 });
     await show();

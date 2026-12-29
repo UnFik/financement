@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { AmountText } from '@/components/AmountText';
 import { AppText } from '@/components/AppText';
 import { balanceText } from '@/components/balanceText';
 import { Icon } from '@/components/Icon';
@@ -52,9 +53,9 @@ export function WalletCards({ wallets, waiting, onOpen, onAdd }: WalletCardsProp
                 <AppText variant="detailStrong" style={styles.onColor}>
                   {name}
                 </AppText>
-                <AppText variant="bodyLead" style={styles.onColor}>
+                <AmountText variant="bodyLead" style={styles.onColor}>
                   {shownBalance}
-                </AppText>
+                </AmountText>
               </View>
             </Pressable>
           </Cell>

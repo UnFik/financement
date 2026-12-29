@@ -37,7 +37,8 @@ describe('ListRow', () => {
     await render(<ListRow title="Kopi" amount={expense} />);
     const amount = screen.getByText(expense);
     expect(StyleSheet.flatten(amount.props.style).textAlign).toBe(side);
-    expect(amount.props.numberOfLines).toBeUndefined();
+    expect(amount.props.numberOfLines).toBe(1);
+    expect(amount.props.adjustsFontSizeToFit).toBe(true);
     await screen.unmount();
     Dimensions.set({ window: before });
   });
