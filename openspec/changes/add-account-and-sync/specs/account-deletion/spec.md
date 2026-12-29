@@ -76,6 +76,12 @@ Before the deletion of the account, the user SHALL select to keep or to delete t
 - **WHEN** the user selects to delete the records on this phone and completes the deletion of the account
 - **THEN** HP A has no wallet, no record and no trash, and the introduction opens
 
+#### Scenario: The app stops during the deletion of the records
+- **GIVEN** the user selected to delete the records on this phone, and the server deleted the account
+- **WHEN** the app stops before the deletion on the phone is complete, and the user opens the app again
+- **THEN** the app completes the deletion, and the old database file and its key are not on the phone
+- **AND** the app tells that the account is deleted
+
 #### Scenario: Delete the records with unsent changes
 - **GIVEN** HP A has 2 unsent changes
 - **WHEN** the user selects to delete the records on this phone

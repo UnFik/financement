@@ -699,6 +699,8 @@ The keys come from the screen and the approval comes back with the secret. Thus 
 
 `expo-camera` asks for the permission only when the user opens the scan. Its setting `recordAudioAndroid` must be `false`, because the default adds the microphone permission. **Phone test**: show and scan the QR.
 
+**No usage data from the scanner.** On Android, `expo-camera` reads the QR with Google ML Kit. The images and the content of the QR stay on the phone, but ML Kit sends usage data to Google: the phone model, the app name and version, an id of the installation, times and error codes (https://developers.google.com/ml-kit/terms and https://developers.google.com/ml-kit/android-data-disclosure). The consent text of decision 4 does not name this. For this reason, a config plugin removes the components of `com.google.android.datatransport` from the merged manifest. The scan must still operate, and a test must show that the app makes no connection to Google. If this is not possible, the owner selects between a different scanner and a clear text for the user.
+
 **The QR has no name.** The page before the approval cannot show the model of HP B, because the QR has only the 144 bytes above and a name from the server has no proof. The page says "HP baru". After the approval, HP A shows the name when the item `phone` of HP B arrives. Until then it says "HP baru".
 
 Not used: only an id in the QR, because HP A must then trust the keys from the server.
@@ -737,6 +739,7 @@ Not used: only an id in the QR, because HP A must then trust the keys from the s
   - When the app stops in the middle, the next start completes the deletion. When the number is the number of the current file, the change did not occur: the app only removes the number and deletes nothing.
   - "Mulai baru" for a file that the app cannot read does not save this number. Thus that file stays, as in stage 1.
 - **Account deleted (owner decision 143).** The user selects "keep" or "delete" for the records on this phone. The phone stores the selection before the request. It deletes the records only after the server confirms the deletion, or answers `account_deleted` to a repeat. When the server cannot be reached, nothing is deleted. The other phones keep their records and go to `signed_out`.
+  - "Delete" uses the same steps as "Keluar dan hapus dari HP": a new empty database, and then the deletion of the old file and its key. The state "account deleted" goes to the new database in the same step, so that the last page still opens after a stop.
 
 ### 18. Damaged and missing changes
 
@@ -874,6 +877,8 @@ When the source phone was removed, its lost changes cannot come back from it. De
 The server listens only on `127.0.0.1`. A phone or an emulator uses `adb reverse`, so that its own address `127.0.0.1` goes to the computer. No password goes through the Wi-Fi.
 
 Android refuses HTTP by default for apps with a target of API level 28 or higher [S15]. The test build gets a network setting for `127.0.0.1` only. A release build does not get it. **Phone test**: this setting and `adb reverse`.
+
+The minimum version of the app is lower than API level 28, and Android 8 permits HTTP by default. For this reason, a release build has a network setting that refuses HTTP to all addresses. Only the test build permits HTTP, and only to `127.0.0.1`. The development build keeps HTTP for the connection to Metro.
 
 ### 23. Folders of the app
 
@@ -1034,6 +1039,8 @@ The Tech Lead Manager granted all of them on 29 December 2026. The slug in `app.
 | `mobile/src/data/migrations`, `mobile/src/data/database` | Migrations 003, 004 and 005, and the change to a new file at a sign-out |
 | `mobile/package.json` | `@noble/curves`, `@noble/hashes`, `qr`, `expo-camera`, `expo-network`, `expo-intent-launcher` (only to open the email app) |
 | `mobile/jest.config.js` | `transformIgnorePatterns` for the ES modules |
+| `mobile/plugins` | Config plugins for the network setting (decision 22) and for the scanner (decision 15) |
+| `mobile/src/test` | Shared helpers for the tests of the sync |
 | `mobile/app.json` | Camera without microphone, scheme `financement`, package `com.unfik.financement` (owner decision 112), HTTP for `127.0.0.1` in the test build |
 | `server/` | New folder, with its own check |
 
