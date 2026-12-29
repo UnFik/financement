@@ -1,6 +1,8 @@
 # Hasil uji emulator, tahap 1
 
-**Ringkas:** pencatatan dan saldo benar di semua langkah. Dari 12 tugas uji HP: **6 lulus, 1 gagal, 1 sebagian, 4 belum diuji**. Ada **9 cacat: 3 sedang dan 6 rendah**. Tidak ada cacat tinggi yang terbukti, tetapi ada 1 dugaan soal angka (D-1) yang harus dicek di HP asli.
+**Ringkas (uji ulang 29 Desember 2026, commit `1c1cf33`): tahap 1 belum siap di-push.** Perbaikan QA-5 sampai QA-9 dan QA-11 lulus. Penyebab lama D-1 sudah beres, tetapi nominal **biaya transfer** masih salah saat diketik cepat di layar kecil, karena papan angkanya bergeser (QA-14, tinggi). Tombol Simpan di panel itu juga masih tertutup (QA-10). Dari 12 tugas uji HP: **6 lulus, 2 sebagian, 4 belum diuji, 0 gagal**. Rincian ada di **bagian 8**.
+
+Bagian 1 sampai 7 adalah hasil uji pertama dan tidak diubah.
 
 - **Tanggal:** 28 Desember 2026
 - **Versi aplikasi:** APK uji rilis dari commit `fc0b2fd`
@@ -155,3 +157,125 @@ Perbandingan dengan iPhone (7.7) butuh iPhone.
 ## 7. Keadaan emulator sesudah uji
 
 Jam, zona waktu, ukuran huruf, ukuran layar, jaringan dan hemat baterai sudah dikembalikan. Aplikasi kini berisi data contoh dari uji ini. Data contoh sebelumnya (satu dompet Tunai Rp 0) dihapus di awal uji.
+
+## 8. Uji ulang, 29 Desember 2026
+
+### 8.1 Yang diuji
+
+- **Commit:** `1c1cf333a2c9f09030e9c03b15d45668744c56aa`, commit terakhir `main` saat build dimulai.
+- **APK:** `personal-finance-1.0.0-test-1c1cf33-x86_64.apk`, 48.601.568 byte, SHA-256 `81a79da370d81df696a517f3c90765e971f95df6399487430c8152e904a2a512`. Berkas yang terpasang sudah dicocokkan.
+- **Commit sesudahnya:** sampai `ae14e72` tidak ada perubahan pada papan angka, panel bawah atau isian catatan. Yang berubah di komponen bersama hanya `InfoCard.tsx`. Commit itu sendiri belum diuji.
+- **Alat:** emulator Android 8.0 yang sama, 360 x 640 dp. Sebagian juga di 360 x 800 dp. Hanya data contoh.
+- **Halaman akun:** tautan "Sudah punya akun? Masuk" dan kartu "Belum ada akun" sudah muncul. Hanya dicatat, tidak dinilai.
+
+### 8.2 Status cacat lama
+
+| Nomor | Status | Yang terlihat | Bukti |
+|---|---|---|---|
+| D-1 Angka hilang saat mengetik cepat | **Penyebab lama beres, gejala masih ada di biaya transfer** | Nominal, bagi kategori dan saldo awal selalu benar pada huruf biasa. Biaya transfer salah karena sebab lain, lihat QA-14 dan tabel 8.3. | 122, 123, 150 |
+| QA-5 Isian baru pada 200% | **Beres** | Pengeluaran Rp 999.999.999.999 selesai dicatat, terang dan gelap. Nominal mengecil dan utuh, isian bisa digulir, papan angka dan Simpan tetap di layar. | 160 sampai 168 |
+| QA-6 Pesan "Wajib dipilih" tertutup | **Beres** | Layar bergulir ke isian yang kurang pada pengeluaran, transfer dan bagi kategori. | 130 sampai 133, 136 |
+| QA-7 Judul "Hari ini" pecah | **Beres** | Judul utuh, jumlah keluar turun ke baris bawah, terang dan gelap. | 173 |
+| QA-8 Isian kosong sesudah jam mundur | **Beres** | Mundur 8 menit dan 5 jam: isian langsung tampil, catat dan ubah berhasil, saldo benar. | 134, 135 |
+| QA-9 Isian hilang saat ukuran huruf diganti | **Beres** | Nominal, nama, kategori dan dompet tetap ada dari 100% ke 130%, 200%, lalu kembali ke 100%, dan catatan tersimpan benar. Perkenalan tetap di langkah 3. | 120, 137 |
+| QA-10 Tombol panel tertutup navigasi | **Belum beres** | Menu jenis dompet dan panel saldo awal pada huruf biasa sudah aman. Di panel biaya transfer pada 360 x 640 dp, Simpan setengah tertutup setelah angka diketik. Bila biaya sudah ada, atau huruf 130%, Simpan tidak terlihat sebelum digulir. Pada 200% panel saldo awal dan bagi kategori juga harus digulir. **Usul: naikkan ke Sedang.** | 113, 114, 121, 123, 150, 170 |
+| QA-11 Saringan menempel ke tepi | **Beres** | Satu baris dengan jarak tepi pada huruf biasa. Pada 130% dan 200% barisnya bisa digeser. Nama yang dipilih sulit dibaca, lihat QA-15. | 140, 141, 142 |
+| QA-12 Kata terpotong pada 200% | **Sebagian beres** | "Lewati", "Pengeluaran", "Dompetmu" dan "Pengaturan" kini utuh. Masih terpotong di perkenalan langkah 3: "Reke/ning bank" dan "Dom/pet digital". | 112, 118, 160, 174, 175 |
+| QA-13 Gambar pembuka bawaan | **Menunggu pilihan logo pemilik** | Gambar masih sama. | 180, 181 |
+
+### 8.3 Mengetik 123456789 cepat, lalu langsung Simpan
+
+Ketukan otomatis memakai letak tombol saat panel baru dibuka, seperti jari yang sudah hafal tempatnya. Android tidak menolak satu ketukan pun.
+
+| Isian | Layar | Huruf | Benar |
+|---|---|---|---:|
+| Nominal | 360 x 640 | biasa | 10 dari 10 |
+| Bagi kategori | 360 x 640 | biasa | 6 dari 6 |
+| Saldo awal | 360 x 640 | biasa | 8 dari 8 |
+| **Biaya transfer** | 360 x 640 | biasa | **0 dari 8** |
+| **Biaya transfer** | 360 x 640 | 130% | **0 dari 4** |
+| Biaya transfer | 360 x 800 | biasa | 4 dari 4 |
+| Biaya transfer | 360 x 800 | 130% | 4 dari 4 |
+| **Biaya transfer** | 360 x 800 | 200% | **0 dari 4** |
+
+Dua catatan nominal cepat juga disimpan sungguhan, keduanya Rp 123.456.789.
+
+### 8.4 Cacat baru
+
+#### QA-14. Papan angka bergeser saat mengetik, sehingga angka lain yang masuk (Tinggi, kondisi terbatas, dahulukan)
+- **Langkah:** layar 360 x 640 dp, huruf biasa. Buat transfer, buka Biaya transfer, ketik 123456789 dengan cepat.
+- **Diharapkan:** Rp 123.456.789.
+- **Nyata:** masuk Rp 1, Rp 12, Rp 123 atau Rp 1.234. Pada 130% masuk angka yang tampak wajar, misalnya Rp 123.123.456.
+- **Penyebab terukur:** setelah angka pertama muncul baris "Total berkurang Rp ... dari ...". Tombol turun 57 lalu 95 piksel, hampir satu baris tombol, jadi ketukan jatuh di sela atau di tombol lain. Bila letak tombol dibaca ulang untuk tiap angka, semua angka benar.
+- **Pada huruf 200%:** panel saldo awal di 360 x 640 dp naik sampai 158 piksel karena nominal mengecil. Tombol hapus pindah ke tempat angka 9: 12 ketukan menghasilkan Rp 9.999 (dicoba satu kali).
+- **Tidak terjadi:** 360 x 800 dp dengan huruf biasa atau 130%.
+- **Dampak:** nominal salah bisa tersimpan. Angkanya terlihat di layar sebelum disimpan.
+- **Sumber:** `components/FeeSheet.tsx` (baris tambahan), `components/Keypad.tsx` (tinggi area nominal ikut berubah), `components/Sheet.tsx`.
+- **Saran:** sediakan tempat tetap untuk baris itu dan untuk nominal, lalu taruh papan angka dan Simpan di luar bagian yang bergulir. Ini sekaligus membereskan QA-10.
+- **Bukti:** 113, 114, 122, 123, 150.
+
+#### QA-15. Nama saringan yang dipilih terlalu pendek (Rendah)
+- **Langkah:** huruf biasa, Transaksi, pilih dompet bernama panjang dan kategori "Makan & Minum".
+- **Diharapkan:** pilihan bisa dikenali.
+- **Nyata:** tertulis "Tabungan ..." dan "M...". Pada 130% dan 200% nama lebih terbaca karena barisnya bisa digeser.
+- **Sumber:** `features/record-history/RecordFilters.tsx`, saringan menyusut supaya muat satu baris.
+- **Bukti:** 140-saringan-dompet-panjang-100, 140-saringan-dua-100.
+
+#### QA-16. Nominal sangat besar terpotong ke dua baris (Rendah)
+- **Langkah:** catat Rp 999.999.999.999, buka Beranda.
+- **Diharapkan:** nominal mengecil dan tetap satu baris.
+- **Nyata:** "−Rp 999.999.999./999" di daftar, juga pada huruf biasa. Pada 200% juga di "Catatan tersimpan", judul hari, kartu dompet dan pilihan dompet (di pilihan dompet sudah terjadi pada ratusan juta). Semua angka tetap ada.
+- **Bukti:** 142-saringan-pilih-dompet-200, 166, 173, 175 (gelap), 180-pembuka-gelap-3.
+
+### 8.5 Status terbaru 12 tugas uji HP
+
+| Tugas | Status | Keterangan |
+|---|---|---|
+| 9.1 Expo Go | **Belum diuji** | Yang dipasang adalah APK. |
+| 9.2 Database terkunci | **Lulus** | Diperiksa ulang: SQLite di perangkat menolak berkas, dan kata contoh tidak ada di dalamnya. |
+| 9.3 Layar pembuka tanpa kilat putih | **Sebagian** | Terang: tidak ada kilat lain. Gelap: tidak ada kilat putih, dua kali, tetapi ada layar abu-abu (#303030) sebelum Beranda (180, 181). Gambar tidak diambil terus-menerus, jadi tetap perlu HP asli. Lihat D-3 dan D-5. |
+| 9.4 Perkenalan pada 200% | **Lulus** | Diulang, terang dan gelap (110 sampai 119). Sisa kata terpotong ada di QA-12. |
+| 7.1 Mode pesawat dan tutup paksa | **Lulus** | Hasil 28 Desember, tidak diulang. |
+| 7.2 Simpan diketuk dua kali | **Lulus** | Diulang pada simpan dan pulihkan: satu hasil. |
+| 7.3 Huruf 200%, terang dan gelap | **Sebagian** | Sebelumnya gagal. Semua layar yang diminta kini bisa dipakai, termasuk bagi kategori (169 sampai 172). Belum lulus karena panel nominal: Simpan dan sebagian angka di luar layar (QA-10) dan tombol bergeser (QA-14). |
+| 7.4 TalkBack atau VoiceOver | **Belum diuji** | Butuh HP asli. |
+| 7.5 Warna abu-abu | **Belum diuji** | Butuh HP asli. |
+| 7.6 Jakarta ke Jayapura | **Lulus** | Hasil 28 Desember, tidak diulang. |
+| 7.7 Android dibanding iPhone | **Belum diuji** | Butuh iPhone. |
+| 7.8 Jaringan dan log | **Lulus** | Diperiksa ulang sesudah semua uji, tanpa membuka halaman akun: 0 paket, tidak ada sambungan, tidak ada nama atau nominal contoh di log. |
+
+### 8.6 Alur utama dan saldo
+
+| Langkah | Saldo pribadi | Keluar | Hasil |
+|---|---:|---:|---|
+| Dua dompet, Makan 25.500, Gaji 5.000.000 | Rp 6.074.500 | 25.500 | Lulus |
+| Transfer 50.000, biaya 2.500 | Rp 6.072.000 | 28.000 | Lulus |
+| Belanja dibagi 70.000 dan 30.000 | Rp 5.972.000 | 128.000 | Lulus |
+| Makan diubah jadi 20.000 | Rp 5.977.500 | 122.500 | Lulus |
+| Belanja dihapus | Rp 6.077.500 | 22.500 | Lulus |
+| Belanja dipulihkan | Rp 5.977.500 | 122.500 | Lulus |
+
+Saldo dompet sesudahnya: Tunai Rp 30.000 dan Rekening Utama Rp 5.947.500. Saldo tetap cocok sampai catatan terakhir. Tidak ada crash aplikasi yang ditemukan di log. Baris crash yang ada berasal dari perintah alat uji.
+
+### 8.7 Pengamatan, belum disebut cacat
+
+| Nomor | Yang terlihat |
+|---|---|
+| D-2 | Sesudah ukuran huruf diganti ke 200% saat isian nama aktif, Simpan setengah tertutup navigasi (137-isian-sesudah-200). Terlihat satu kali. |
+| D-3 | Layar polos sebelum Beranda masih ada: abu-abu pada gelap (180-pembuka-gelap-2-abu), hampir putih pada terang. |
+| D-4 | Bila ukuran huruf diganti saat aplikasi terbuka di depan, sebagian teks tetap ukuran lama sampai halaman digambar ulang (120, 138). |
+| D-5 | Android 8 dengan hemat baterai saja: layar pembuka putih, lalu Beranda gelap (182). Terlihat dua kali. Uji gelap di 9.3 memakai mode gelap sistem dan hemat baterai bersama, supaya mirip HP yang lebih baru. |
+
+### 8.8 Rekomendasi
+
+**Jangan push dulu.** Yang harus dibereskan:
+1. QA-14: papan angka tidak boleh bergeser saat mengetik.
+2. QA-10: Simpan di panel nominal selalu terlihat utuh.
+
+Sesudah itu cukup uji ulang tabel 8.3, panel nominal pada 100%, 130% dan 200%, dan tugas 7.3. QA-12, QA-15 dan QA-16 boleh menyusul. QA-13 menunggu pilihan logo.
+
+**Tetap butuh HP Android asli:** 7.4, 7.5, 9.1, 9.3, mengetik cepat dengan jari, dan tombol panel dengan navigasi gerakan.
+
+### 8.9 Keadaan emulator
+
+Jam, zona waktu, ukuran huruf, ukuran layar, mode gelap dan hemat baterai sudah dikembalikan. Emulator masih menyala dan bebas dipakai. Data contoh uji ini masih ada di aplikasi.
