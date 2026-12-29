@@ -59,7 +59,7 @@ Keep the test page out of the product: use a separate entry file outside `mobile
 
 ## 5. Account in the app (Mobile Developer 2)
 
-- [ ] 5.1 Add the requests to the server, with time limits and fixed errors. Test: no internet, a slow answer, a wrong answer and an ended session each give the correct error, and an error has no email and no password (PRIV-1)
+- [x] 5.1 Add the requests to the server, with time limits and fixed errors. Test: no internet, a slow answer, a wrong answer and an ended session each give the correct error, and an error has no email and no password (PRIV-1)
 - [ ] 5.2 Add "Buat akun" and "Masuk" with the entrances in "Pengaturan". Test: each scenario of the spec `account` for these pages, two fast taps make one account, and the app without an account works as before (SINK-11, SINK-12)
 - [ ] 5.3 Add the wait after wrong passwords and the message about bank secrets. Test: the remaining time is visible, and a record can be saved during the wait (AMAN-4, AMAN-5)
 - [ ] 5.4 Add the proof of the email and the reset of the password, with the link `financement://` and a button for a new proof link. Test: each scenario for a correct, old, used and wrong link, and for a request that comes too soon (SINK-11, SINK-13, SINK-22)
