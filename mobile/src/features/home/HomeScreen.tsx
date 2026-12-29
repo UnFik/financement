@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { balanceText } from '@/components/balanceText';
+import { BudgetWarnings } from '@/components/BudgetWarnings';
 import { BottomMenu, type MenuPage } from '@/components/BottomMenu';
 import { ListRow } from '@/components/ListRow';
 import { PageHeader } from '@/components/PageHeader';
@@ -97,6 +98,7 @@ export function HomeScreen() {
                   totals={isEmpty ? undefined : totals.data}
                   onPress={() => router.navigate('/wallets')}
                 />
+                <BudgetWarnings />
                 {sync.data && <PhoneNotices notices={sync.data.notices} />}
                 <NeedsAttention />
                 {isEmpty && (

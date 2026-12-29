@@ -5,6 +5,7 @@ import { formatMoney } from '@/domain/money';
 import { nameOfCategory } from '@/hooks/queries/categoryNames';
 import { usePeriodBudgets } from '@/hooks/queries/useBudgets';
 import { useAnnouncement } from '@/hooks/useAnnouncement';
+import { useSyncWarned } from '@/hooks/syncWarned';
 import { formatDate, t } from '@/i18n';
 import { gap, inset, margin, radius, touchTarget, useTheme } from '@/theme';
 import { AppText } from './AppText';
@@ -21,7 +22,14 @@ export const warnedParams = (warnings: readonly { category: { id: string } }[]) 
 
 export function BudgetWarnings() {
   const { warned } = useLocalSearchParams<{ warned?: string }>();
-  return warned ? <Warnings ids={warned.split(SEPARATOR)} /> : null;
+  const router = useRouter();
+  const sync = useSyncWarned();
+  const ids = [...new Set([...(warned?.split(SEPARATOR) ?? []), ...sync.ids])];
+  const close = () => {
+    sync.clear();
+    if (warned) router.setParams(warnedParams([]));
+  };
+  return ids.length > 0 ? <Warnings ids={ids} onClose={close} /> : null;
 }
 
 function titleOf({ category, use }: PeriodBudget) {
@@ -39,7 +47,7 @@ function rowOf({ use }: PeriodBudget) {
   return use.percentage === null ? amount : `${use.percentage}% · ${amount}`;
 }
 
-function Warnings({ ids }: { ids: readonly string[] }) {
+function Warnings({ ids, onClose }: { ids: readonly string[]; onClose: () => void }) {
   const router = useRouter();
   const { colors } = useTheme();
   const { data } = usePeriodBudgets();
@@ -105,7 +113,7 @@ function Warnings({ ids }: { ids: readonly string[] }) {
         {isSingle && (
           <Action label={t('budgets.seeCategory')} onPress={() => open(first.category.id)} />
         )}
-        <Action label={t('common.close')} onPress={() => router.setParams(warnedParams([]))} />
+        <Action label={t('common.close')} onPress={onClose} />
       </View>
     </View>
   );

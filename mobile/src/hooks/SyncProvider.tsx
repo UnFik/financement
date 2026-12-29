@@ -4,6 +4,8 @@ import type { OpenedData } from '@/data/openData';
 import { phoneSignals } from '@/data/sync/phoneSignals';
 import { syncNow, type SyncOutcome } from '@/data/sync/syncNow';
 import { startSyncSchedule, type SyncActivity, type SyncSchedule } from '@/data/sync/syncSchedule';
+import { takeSyncWarnings } from '@/data/sync/syncWarnings';
+import { addSyncWarned } from './syncWarned';
 import { useSyncData } from './useSyncData';
 
 interface SyncControl {
@@ -34,7 +36,11 @@ export function SyncProvider({ replaceData, children }: SyncProviderProps) {
       sync: () => syncNow(context),
       signals: phoneSignals,
       onChange: setActivity,
-      onSynced: () => void client.invalidateQueries(),
+      onSynced: () => {
+        const warned = takeSyncWarnings(context).map(({ category }) => category.id);
+        if (warned.length > 0) addSyncWarned(client, warned);
+        void client.invalidateQueries();
+      },
     });
     const removeWatch = client.getMutationCache().subscribe((event) => {
       if (event.type === 'updated' && event.action.type === 'success') started.noteWrite();
