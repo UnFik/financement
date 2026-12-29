@@ -6,7 +6,10 @@ import { deleteRecord } from '@/data/records/trash';
 import { addCategory } from '@/data/categories/categoryRepository';
 import { addFavorite } from '@/data/favorites/favoriteRepository';
 import { makeAccount, signIn } from '@/data/server/accountRepository';
+import { checkPassword } from '@/data/sync/listSteps';
+import { prepareNewCode, saveNewCode } from '@/data/sync/newCode';
 import { openWithCode } from '@/data/sync/openRecords';
+import { listPhones } from '@/data/sync/phones';
 import { finishStart, prepareStart } from '@/data/sync/start';
 import { getUnsentCount, syncNow } from '@/data/sync/syncNow';
 import type { SyncContext } from '@/data/sync/syncState';
@@ -109,6 +112,19 @@ export const typedGroups = (code: string, asked: readonly number[]) =>
 export async function startSync({ context, name }: Pick<Phone, 'context' | 'name'>) {
   const { code, asked } = await prepareStart(context, name);
   await finishStart(context, { asked, typed: typedGroups(code, asked) });
+  return code;
+}
+
+export async function idOf({ context }: Phone): Promise<string> {
+  return (await listPhones(context)).find(({ isThisPhone }) => isThisPhone)?.id ?? '';
+}
+
+export async function replaceCode({ context }: Phone, removedPhone?: string) {
+  const step = { password: PASSWORD, purpose: 'new_keys', phoneId: removedPhone } as const;
+  const permission = await checkPassword(context, step);
+  const { code, asked } = await prepareNewCode(context);
+  const answer = { asked, typed: typedGroups(code, asked) };
+  await saveNewCode(context, { answer, permission, removedPhone });
   return code;
 }
 
