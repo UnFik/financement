@@ -285,7 +285,7 @@ When the plan does not have the tag, the limit came from a plan that lost a ques
 | "Rumah" Rp 500.000 in 1 to 31 December, new day 25 | In 1 to 24 December |
 | Prepared Rp 1.500.000 for January, new day 25 | In 25 December to 24 January |
 | 26 December, new day 25: two periods | Each has the full typed limit. The first one keeps its moves |
-| Two limits of one category come into one period | The first one of the server counts, with a mark. A selection deletes the other limit. Equal amounts make no question |
+| Two limits of one category come into one period | The first one of the server counts, with a mark. A selection deletes the other limit. It also writes the selected limit and its moves again, so that two different selections do not delete the two limits. Then each limit has a question to keep or to delete it, and the question about two limits waits for these answers. Equal amounts make no question |
 
 **The second one of two periods.** The app writes no new limits for it, because the specs forbid a limit that the user did not set, and because two phones would write them. The period takes the typed limits of the first one until it has an own row. When the user changes, deletes or moves such a limit, the app first writes the own row, with the id of the second period and the present tag. A deletion there is also an own row, so the limit does not come back. A warning uses the id that this row would have.
 

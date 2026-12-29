@@ -41,6 +41,9 @@ const isKept = ({ values }: PlacedMove) => values.deleted_at === null;
 const placeOf = ({ values, place, firstPlace }: PlacedMove) =>
   (values.is_based_again ? place : firstPlace) ?? Number.MAX_SAFE_INTEGER;
 
+export const isReceivedAfter = (limit: PlacedLimit, move: PlacedMove) =>
+  (limit.place ?? Number.MAX_SAFE_INTEGER) > placeOf(move);
+
 const inServerOrder = (first: PlacedMove, second: PlacedMove) =>
   placeOf(first) - placeOf(second) ||
   first.values.created_at - second.values.created_at ||
@@ -101,8 +104,7 @@ function toSide(
       isSameSet(win.moves, state.moves),
   );
   const isTypedLater =
-    !own.without.includes(move.id) &&
-    (state.isDeleted || (limit.place ?? Number.MAX_SAFE_INTEGER) > placeOf(move));
+    !own.without.includes(move.id) && (state.isDeleted || isReceivedAfter(limit, move));
   const isUntouched = state.limit === own.amount && isSameSet(state.moves, own.moves);
   const isClean =
     base.limit === base.typed && own.moves.every((it) => base.moves.includes(it) || gone.has(it));

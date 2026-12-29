@@ -9,6 +9,7 @@ import type { NewWarning } from '@/data/types';
 import type { WarningCause } from '@/domain/budgets/budgetWarning';
 import type { LimitValues, MoveValues, PlacedLimit } from '@/domain/budgets/budgetValues';
 import { moveConflicts, selectedMove, type MoveConflict } from '@/domain/budgets/moveChoice';
+import { isReceivedAfter } from '@/domain/budgets/moveState';
 import { startOfLimit } from '@/domain/budgets/periodLimits';
 import type { LocalDate } from '@/domain/localDate';
 import { money, type Money } from '@/domain/money';
@@ -133,7 +134,11 @@ async function findOfState(sql: Sql) {
   );
   if (!hasCause) return null;
   const state = await readBudgetState(sql);
-  return { state, conflicts: conflictsOf(state), duplicates: duplicatesOf(state) };
+  const asked = new Set((await versionQuestions(sql)).map(({ item }) => item.id));
+  const duplicates = duplicatesOf(state).filter(
+    ({ limits }) => !limits.some(({ id }) => asked.has(id)),
+  );
+  return { state, conflicts: conflictsOf(state), duplicates };
 }
 
 export async function listBudgetQuestionItems(sql: Sql): Promise<ItemRef[]> {
@@ -311,6 +316,23 @@ async function answerMove(
   await writeMove(sql, context, state, moveId, { ...selected, updated_at: context.now() });
 }
 
+async function writeKeptLimit(
+  sql: Sql,
+  context: SyncContext,
+  state: BudgetState,
+  limit: PlacedLimit,
+) {
+  const earlier = state.allMoves.filter(
+    (move) => knownMoves(state, limit.id).includes(move.id) && !isReceivedAfter(limit, move),
+  );
+  const without = new Set([...limit.values.without, ...earlier.map(({ id }) => id)]);
+  await saveLimitRow(sql, context, limit.id, limit.values, {
+    ...limit.values,
+    without: [...without],
+    updated_at: context.now(),
+  });
+}
+
 async function keepOneLimit(
   sql: Sql,
   context: SyncContext,
@@ -320,7 +342,9 @@ async function keepOneLimit(
   const { limits } = duplicatesOf(state).find((duplicate) => duplicate.id === id)!;
   const others = limits.filter((limit) => `${limit.id}:${limit.values.amount}` !== optionId);
   const lost = new Set(others.map((limit) => limit.id));
+  const kept = limits.find((limit) => !lost.has(limit.id))!;
   const now = context.now();
+  await writeKeptLimit(sql, context, state, kept);
   for (const limit of others) {
     const counted = state.states.get(limit.id)?.moves ?? [];
     await saveLimitRow(sql, context, limit.id, limit.values, {
@@ -332,9 +356,15 @@ async function keepOneLimit(
     });
   }
   for (const { id: moveId, values } of state.allMoves) {
-    const usesLost = lost.has(values.source_id) || lost.has(values.target_id);
-    if (!usesLost || values.deleted_at !== null) continue;
-    await writeMove(sql, context, state, moveId, { ...values, updated_at: now, deleted_at: now });
+    const sides = [values.source_id, values.target_id];
+    const usesLost = sides.some((side) => lost.has(side));
+    if (values.deleted_at !== null || !(usesLost || sides.includes(kept.id))) continue;
+    const deletedAt = usesLost ? now : null;
+    await writeMove(sql, context, state, moveId, {
+      ...values,
+      updated_at: now,
+      deleted_at: deletedAt,
+    });
   }
 }
 

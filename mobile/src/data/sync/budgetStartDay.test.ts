@@ -70,6 +70,17 @@ async function choose(
   });
 }
 
+async function answerLimits(phone: Phone, isKept: (limitAmount: number) => boolean) {
+  for (const question of await listBudgetQuestions(phone.context)) {
+    if (question.kind !== 'limit') continue;
+    const present = question.options.find(({ isDeleted }) => !isDeleted)!;
+    const gone = question.options.find(({ isDeleted }) => isDeleted)!;
+    const { id } = isKept(present.amount.amount) ? present : gone;
+    const seen = question.options.map((option) => option.id);
+    await chooseBudgetAnswer(phone.context, { id: question.id, optionId: id, seen });
+  }
+}
+
 const selectDay = (phone: Phone, day: number) =>
   choose(phone, 'start_day', (option) => 'startDay' in option && option.startDay === day);
 
@@ -212,6 +223,62 @@ describe('two limits of one category in one period', () => {
     }
   });
 
+  async function selectDifferent(first: Phone, second: Phone, early: string) {
+    await selectLimit(first, 1_000_000);
+    await selectLimit(second, 800_000);
+    const order = early === 'HP A' ? [first, second] : [second, first];
+    await mustSync(order[0]!, order[1]!, order[0]!);
+    return order;
+  }
+
+  it.each(['HP A', 'HP B'])(
+    'SINK-6: keeps the two limits when the two phones select different limits, %s first',
+    async (early) => {
+      const { first, second } = await twoPreparedLimits(800_000);
+      const order = await selectDifferent(first, second, early);
+
+      for (const phone of [first, second]) {
+        expect(await nextLimits(phone)).toEqual({
+          amounts: [rupiah(1_000_000).amount],
+          duplicates: 1,
+        });
+        expect(await kindsOf(phone)).toEqual(['start_day', 'limit', 'limit']);
+      }
+      await answerLimits(order[1]!, () => true);
+      await mustSync(order[1]!, order[0]!);
+      for (const phone of [first, second]) {
+        expect(await kindsOf(phone)).toEqual(['start_day', 'duplicate']);
+      }
+      await selectLimit(order[0]!, 800_000);
+      await mustSync(order[0]!, order[1]!);
+
+      for (const phone of [first, second]) {
+        expect(await nextLimits(phone)).toEqual({
+          amounts: [rupiah(800_000).amount],
+          duplicates: 0,
+        });
+        expect(await kindsOf(phone)).toEqual(['start_day']);
+        expect(await phone.unsent()).toBe(0);
+        expect(await phone.problems()).toEqual([]);
+      }
+    },
+  );
+
+  it('ANG-9: does not ask when the two phones select the same limit', async () => {
+    const { first, second } = await twoPreparedLimits(800_000);
+    await selectLimit(first, 800_000);
+    await selectLimit(second, 800_000);
+    await mustSync(first, second, first);
+
+    for (const phone of [first, second]) {
+      expect(await nextLimits(phone)).toEqual({
+        amounts: [rupiah(800_000).amount],
+        duplicates: 0,
+      });
+      expect(await kindsOf(phone)).toEqual(['start_day']);
+    }
+  });
+
   it('ANG-9: does not ask about two equal amounts', async () => {
     const { first, second } = await twoPreparedLimits(1_000_000);
 
@@ -271,6 +338,32 @@ describe('a move and two limits in one period', () => {
     expect(await totalOf(first)).toBe(await totalOf(second));
     expect((await getPeriodBudgets(first.context)).marks).toEqual([]);
   });
+
+  it.each(['HP A', 'HP B'])(
+    'ANG-10: keeps the move when the two phones select different limits, %s first',
+    async (early) => {
+      const { first, second } = await moveWithHiddenLimit();
+      await selectLimit(first, 1_000_000);
+      await selectLimit(second, 800_000);
+      const order = early === 'HP A' ? [first, second] : [second, first];
+      await mustSync(order[0]!, order[1]!, order[0]!);
+
+      for (const phone of [first, second]) {
+        expect(await limitsOf(phone)).toEqual({ fun: 1_000_000, travel: 1_200_000 });
+        expect((await getPeriodBudgets(phone.context)).marks).toHaveLength(1);
+        expect(await kindsOf(phone)).toEqual(['start_day', 'limit', 'limit']);
+      }
+      await answerLimits(order[1]!, (amount) => amount === rupiah(800_000).amount);
+      await mustSync(order[1]!, order[0]!);
+
+      for (const phone of [first, second]) {
+        expect(await limitsOf(phone)).toEqual({ fun: 980_000, travel: 1_020_000 });
+        expect((await getPeriodBudgets(phone.context)).marks).toEqual([]);
+        expect(await kindsOf(phone)).toEqual(['start_day']);
+        expect(await phone.problems()).toEqual([]);
+      }
+    },
+  );
 
   it('ANG-10: counts the move when the user selects its limit', async () => {
     const { first, second } = await moveWithHiddenLimit();
