@@ -106,7 +106,7 @@ Keep the test page out of the product: use a separate entry file outside `mobile
 
 ## 10. Local use of the server (Backend Developer)
 
-- [ ] 10.1 Write how to start the server, read the local mail, connect a phone with `adb reverse`, back up and restore. Test: a different person follows the steps without help
+- [x] 10.1 Write how to start the server, read the local mail, connect a phone with `adb reverse`, back up and restore. Test: a different person follows the steps without help
 
 ## 11. Checks of all parts together (Tech Lead Manager)
 
