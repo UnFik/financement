@@ -85,4 +85,10 @@ describe('createDatabase', () => {
     await add(database, 'after');
     expect(await names()).toEqual(['after']);
   });
+
+  it('closes one time, also after two calls', async () => {
+    await database.close();
+    await database.close();
+    await expect(names()).rejects.toThrow('not open');
+  });
 });

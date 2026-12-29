@@ -21,25 +21,37 @@ export async function keepAndSignOut({ database }: SyncContext): Promise<void> {
   });
 }
 
-export function deleteAndSignOut<Opened extends { readonly context: DataContext }>(
+interface NewData {
+  readonly context: DataContext;
+  readonly deleteOld: () => Promise<void>;
+}
+
+export function deleteAndSignOut<Opened extends NewData>(
   context: SyncContext,
-  startNew: () => Promise<Opened>,
+  replace: () => Promise<Opened>,
 ): Promise<Opened> {
   const { database } = context;
   return takeTurn(context, async () => {
     const session = await readSession(database);
-    const opened = await startNew();
+    const opened = await replace();
     const next = opened.context.database;
-    if (session) {
-      await next.write((sql) => saveLaterSession(sql, toLaterSession(session)));
-      if (await tryLeave(context, { ...session, timeLimit: LEAVE_LIMIT })) {
-        await dropLaterSession(next, session);
-      }
-    }
-    await moveLaterSessions(database, next);
-    await database.write(eraseAll);
+    const steps = [
+      () => moveLaterSessions(database, next),
+      () => endSessionOn(context, next, session),
+      () => database.write(eraseAll),
+      () => database.close(),
+      () => opened.deleteOld(),
+    ];
+    for (const step of steps) await step().catch(() => undefined);
     return opened;
   });
+}
+
+async function endSessionOn(context: SyncContext, next: Database, session: SyncSession | null) {
+  if (!session) return;
+  await next.write((sql) => saveLaterSession(sql, toLaterSession(session)));
+  await leave(context, { ...session, timeLimit: LEAVE_LIMIT });
+  await dropLaterSession(next, session);
 }
 
 async function moveLaterSessions(database: Database, next: Database) {
@@ -51,16 +63,6 @@ async function moveLaterSessions(database: Database, next: Database) {
       await saveLaterSession(sql, { token, accountId, address });
     }
   });
-}
-
-async function tryLeave(context: SyncContext, session: SyncSession): Promise<boolean> {
-  try {
-    await leave(context, session);
-    return true;
-  } catch (error) {
-    if (error instanceof SyncError) return false;
-    throw error;
-  }
 }
 
 async function leave(context: SyncContext, session: SyncSession) {

@@ -1,19 +1,25 @@
 import { getRandomBytesAsync, randomUUID } from 'expo-crypto';
 import { getCalendars } from 'expo-localization';
-import { getItemAsync, setItemAsync } from 'expo-secure-store';
+import { deleteItemAsync, getItemAsync, setItemAsync } from 'expo-secure-store';
 import type { DataContext } from './context';
-import { connectExpo } from './database/expoDriver';
+import { connectExpo, deleteExpoFile } from './database/expoDriver';
 import {
+  deleteOldFiles,
   openDatabase,
+  replaceDatabase,
   startNewDatabase,
   type OpenedDatabase,
-  type OpenOptions,
+  type ReplaceOptions,
 } from './database/openDatabase';
 import { migrations } from './migrations';
 
 export interface OpenedData {
   context: DataContext;
   isEncrypted: boolean;
+}
+
+export interface ReplacedData extends OpenedData {
+  deleteOld: () => Promise<void>;
 }
 
 const KEY_BYTES = 32;
@@ -26,13 +32,15 @@ export function phoneTimeZone(): string {
   return getCalendars()[0]?.timeZone ?? 'Asia/Jakarta';
 }
 
-const options: OpenOptions = {
+const options: ReplaceOptions = {
   connect: connectExpo,
   isRelease: !__DEV__,
   keyStore: {
     read: (name) => getItemAsync(name),
     save: (name, value) => setItemAsync(name, value),
+    remove: (name) => deleteItemAsync(name),
   },
+  deleteFile: deleteExpoFile,
   migrations,
   newKey: async () => toHex(await getRandomBytesAsync(KEY_BYTES)),
 };
@@ -43,9 +51,15 @@ const toData = ({ database, isEncrypted }: OpenedDatabase): OpenedData => ({
 });
 
 export async function openData(): Promise<OpenedData> {
+  await deleteOldFiles(options).catch(() => undefined);
   return toData(await openDatabase(options));
 }
 
 export async function startNewData(): Promise<OpenedData> {
   return toData(await startNewDatabase(options));
+}
+
+export async function replaceData(): Promise<ReplacedData> {
+  const opened = toData(await replaceDatabase(options));
+  return { ...opened, deleteOld: () => deleteOldFiles(options) };
 }

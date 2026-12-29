@@ -58,6 +58,21 @@ async function expectEmpty(phone: Phone) {
   for (const { name } of tables) expect([name, await phone.count(name)]).toEqual([name, 0]);
 }
 
+async function deleteFrom(phone: Phone) {
+  const { database } = phone.context;
+  const steps: string[] = [];
+  const { close } = database;
+  database.close = async () => void steps.push('close');
+  const next = await deleteAndSignOut(phone.context, async () => ({
+    ...(await createPhone(`${phone.name} baru`)),
+    deleteOld: async () => void steps.push('delete'),
+  }));
+  expect(steps).toEqual(['close', 'delete']);
+  await expectEmpty(phone);
+  await close();
+  return next;
+}
+
 const lastRoutes = (start: number) => team.network.sent.slice(start).map(({ route }) => route);
 
 describe('"Keluar dan simpan di HP"', () => {
@@ -163,8 +178,7 @@ describe('"Keluar dan hapus dari HP"', () => {
     const { first, second, code, credentials } = await pairWithCash();
     const data = await readData(first);
     await addTwoUnsent(second);
-    const next = await deleteAndSignOut(second.context, () => createPhone('HP B baru'));
-    await expectEmpty(second);
+    const next = await deleteFrom(second);
     expect(await next.names()).toEqual([]);
     expect(await getAccount(next.context)).toBeNull();
     expect(await next.count('sync_sign_outs')).toBe(0);
@@ -186,8 +200,7 @@ describe('"Keluar dan hapus dari HP"', () => {
     const { first, second } = await pairWithCash();
     team.network.goOffline();
     await addTwoUnsent(second);
-    const next = await deleteAndSignOut(second.context, () => createPhone('HP B baru'));
-    await expectEmpty(second);
+    const next = await deleteFrom(second);
     expect([await next.count('wallets'), await next.count('records')]).toEqual([0, 0]);
     expect([await next.count('sync_keys'), await next.count('sync_state')]).toEqual([0, 0]);
 
@@ -205,7 +218,7 @@ describe('"Keluar dan hapus dari HP"', () => {
     const { first, second, credentials, code } = await team.pair();
     const third = await createPhone('HP C');
     await team.join(third, credentials, code);
-    await deleteAndSignOut(second.context, () => createPhone('HP B baru'));
+    await deleteFrom(second);
     await mustSync(first);
     expect((await listPhones(first.context)).map(({ name }) => name)).toHaveLength(2);
   });

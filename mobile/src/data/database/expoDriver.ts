@@ -1,4 +1,4 @@
-import { openDatabaseAsync } from 'expo-sqlite';
+import { deleteDatabaseAsync, openDatabaseAsync } from 'expo-sqlite';
 import type { Driver } from './types';
 
 export async function connectExpo(name: string): Promise<Driver> {
@@ -13,4 +13,10 @@ export async function connectExpo(name: string): Promise<Driver> {
     all: (source, params = []) => connection.getAllAsync(source, [...params]),
     close: () => connection.closeAsync(),
   };
+}
+
+export async function deleteExpoFile(name: string): Promise<void> {
+  const connection = await openDatabaseAsync(name, { useNewConnection: true });
+  await connection.closeAsync();
+  await deleteDatabaseAsync(name);
 }

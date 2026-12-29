@@ -39,11 +39,17 @@ export async function runTransaction<Result>(
 
 export function createDatabase(driver: Driver): Database {
   const queue = createQueue();
+  let isClosed = false;
+  const close = async () => {
+    if (isClosed) return;
+    await driver.close();
+    isClosed = true;
+  };
   return {
     run: (source, params) => queue.add(() => driver.run(source, params)),
     first: (source, params) => queue.add(() => driver.first(source, params)),
     all: (source, params) => queue.add(() => driver.all(source, params)),
     write: (task) => queue.add(() => runTransaction(driver, task)),
-    close: () => queue.add(() => driver.close()),
+    close: () => queue.add(close),
   };
 }

@@ -1,7 +1,8 @@
 import { randomUUID } from 'expo-crypto';
+import { getItemAsync } from 'expo-secure-store';
 import { createNodeDriver } from '@/test/nodeDriver';
 import { todayOf } from './context';
-import { openData, phoneTimeZone, startNewData, toHex } from './openData';
+import { openData, phoneTimeZone, replaceData, startNewData, toHex } from './openData';
 
 const mockConnect = jest.fn();
 let mockTimeZone: string | null = 'Asia/Jakarta';
@@ -35,6 +36,14 @@ describe('openData', () => {
 
   it('refuses a new file without encryption', async () => {
     await expect(startNewData()).rejects.toThrow('encryption_missing');
+    await expect(replaceData()).rejects.toThrow('encryption_missing');
+  });
+
+  it('SINK-9: a problem with the old files does not stop the start', async () => {
+    jest.mocked(getItemAsync).mockRejectedValueOnce(new Error('locked'));
+    const { context } = await openData();
+    expect(getItemAsync).toHaveBeenCalledWith('database-files-to-delete');
+    await context.database.close();
   });
 
   it('follows the time zone of the phone', () => {

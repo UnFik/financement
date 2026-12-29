@@ -16,12 +16,18 @@ export interface OpenOptions {
   newKey: () => Promise<string>;
 }
 
+export interface ReplaceOptions extends OpenOptions {
+  keyStore: KeyStore & { remove(name: string): Promise<void> };
+  deleteFile: (name: string) => Promise<void>;
+}
+
 export interface OpenedDatabase {
   database: Database;
   isEncrypted: boolean;
 }
 
 const FILE_NUMBER = 'database-file-number';
+const FILES_TO_DELETE = 'database-files-to-delete';
 const LARGEST_FILE_NUMBER = 1_000;
 const KEY_PATTERN = /^[0-9a-f]{64}$/;
 
@@ -38,18 +44,49 @@ export async function openDatabase(options: OpenOptions): Promise<OpenedDatabase
   return prepare(driver, options.migrations, false);
 }
 
-export async function startNewDatabase(options: OpenOptions): Promise<OpenedDatabase> {
+export const startNewDatabase = (options: OpenOptions): Promise<OpenedDatabase> =>
+  changeFile(options, (others) => others);
+
+export const replaceDatabase = (options: ReplaceOptions): Promise<OpenedDatabase> =>
+  changeFile(options, (others, old) => [...others, old]);
+
+export async function deleteOldFiles(options: ReplaceOptions): Promise<void> {
+  const { keyStore, deleteFile } = options;
+  const waiting = await readFilesToDelete(keyStore);
+  if (waiting.length === 0) return;
+  const current = await readFileNumber(keyStore);
+  const failed: number[] = [];
+  for (const number of waiting.filter((it) => it < current)) {
+    try {
+      await keyStore.remove(keyName(number));
+      await deleteFile(fileName(number));
+    } catch {
+      failed.push(number);
+    }
+  }
+  await saveFilesToDelete(keyStore, failed);
+}
+
+async function changeFile(
+  options: OpenOptions,
+  toDelete: (others: readonly number[], old: number) => readonly number[],
+): Promise<OpenedDatabase> {
   if (!(await hasEncryption(options.connect))) throw new DomainError('encryption_missing');
   const { connect, keyStore } = options;
-  let number = (await readFileNumber(keyStore)) + 1;
+  const old = await readFileNumber(keyStore);
+  let number = old + 1;
   while ((await readStore(keyStore, keyName(number))) || !(await isEmptyFile(connect, number))) {
     number += 1;
     if (number > LARGEST_FILE_NUMBER) throw new DomainError('database_unreadable');
   }
   const opened = await prepare(await openEncrypted(options, number), options.migrations, true);
+  const others = (await readFilesToDelete(keyStore)).filter((it) => it !== old);
   try {
+    await saveFilesToDelete(keyStore, toDelete(others, old));
     await saveStore(keyStore, FILE_NUMBER, String(number));
   } catch (error) {
+    await saveStore(keyStore, FILE_NUMBER, String(old)).catch(() => undefined);
+    await saveFilesToDelete(keyStore, others).catch(() => undefined);
     await opened.database.close();
     throw error;
   }
@@ -129,6 +166,18 @@ async function prepare(
 async function readFileNumber(keyStore: KeyStore): Promise<number> {
   const saved = await readStore(keyStore, FILE_NUMBER);
   return saved === null ? 1 : Number(saved);
+}
+
+async function readFilesToDelete(keyStore: KeyStore): Promise<number[]> {
+  const saved = await readStore(keyStore, FILES_TO_DELETE);
+  const numbers = (saved ?? '').split(',').map(Number);
+  return numbers.filter((number) => Number.isInteger(number) && number > 0);
+}
+
+async function saveFilesToDelete(keyStore: KeyStore, numbers: readonly number[]): Promise<void> {
+  const value = numbers.join(',');
+  if (value === ((await readStore(keyStore, FILES_TO_DELETE)) ?? '')) return;
+  await saveStore(keyStore, FILES_TO_DELETE, value);
 }
 
 async function readStore(keyStore: KeyStore, name: string): Promise<string | null> {

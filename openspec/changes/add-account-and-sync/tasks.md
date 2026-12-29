@@ -93,7 +93,7 @@ Keep the test page out of the product: use a separate entry file outside `mobile
 - [x] 8.7 Stop the sync when a change or a list entry has a newer format. Test: each scenario of "An app that is too old stops the sync safely" in `sync`, and the change is read after the update
 - [x] 8.8 Send the permanent removal after 30 days. Test: each scenario of the spec `trash` with two phones (CAT-6)
 - [x] 8.9 Calculate the balance date when the app reads a wallet (decision 8). Test: each scenario of "The balance date stays correct after a sync" in `sync-conflicts`, with two databases and the real server (owner decision 73)
-- [ ] 8.10 Delete the old file and its key after "Keluar dan hapus dari HP", also when the app stops in the middle (decision 17). Test: a stop at each step and then a new start, a stop before the change to the new file deletes nothing, and "Mulai baru" keeps the old file (SINK-9)
+- [x] 8.10 Delete the old file and its key after "Keluar dan hapus dari HP", also when the app stops in the middle (decision 17). Test: a stop at each step and then a new start, a stop before the change to the new file deletes nothing, and "Mulai baru" keeps the old file (SINK-9)
 - [ ] 8.11 Add the native packages of this stage and make the test build for the emulator. Test: the build reaches the server on `127.0.0.1` with `adb reverse`, airplane mode gives "no internet", and the return to the front starts a sync
 
 ## 9. Sync screens (Mobile Developer 2)
