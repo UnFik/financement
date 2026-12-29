@@ -28,7 +28,10 @@ var (
 	ErrSignInRefused   = errors.New("the email or the password is wrong")
 )
 
-const WaitNewAccounts = "too_many_accounts"
+const (
+	WaitNewAccounts = "too_many_accounts"
+	WaitPassword    = "too_many_passwords"
+)
 
 type WaitError struct {
 	Code string
@@ -40,12 +43,14 @@ func (e WaitError) Error() string {
 }
 
 type Options struct {
-	Store *store.Store
-	Now   func() time.Time
+	Store    *store.Store
+	LimitKey []byte
+	Now      func() time.Time
 }
 
 type Service struct {
 	store       *store.Store
+	limitKey    []byte
 	now         func() time.Time
 	hasher      *password.Hasher
 	newAccounts *window
@@ -66,6 +71,7 @@ type SignedIn struct {
 func New(options Options) *Service {
 	return &Service{
 		store:       options.Store,
+		limitKey:    options.LimitKey,
 		now:         options.Now,
 		hasher:      password.NewHasher(),
 		newAccounts: newWindow(newAccountsPerHour, newAccountsTimeFrame),
@@ -134,9 +140,9 @@ func (s *Service) SignIn(ctx context.Context, emailText, passwordText string) (S
 	if err != nil && !errors.Is(err, sql.ErrNoRows) {
 		return SignedIn{}, fmt.Errorf("find the account: %w", err)
 	}
-	correct, err := s.hasher.Verify(ctx, row.PasswordHash, passwordText)
+	correct, err := s.checkPassword(ctx, s.emailLimit(email.key), row.PasswordHash, passwordText)
 	if err != nil {
-		return SignedIn{}, fmt.Errorf("examine the password: %w", err)
+		return SignedIn{}, err
 	}
 	if !correct {
 		return SignedIn{}, ErrSignInRefused

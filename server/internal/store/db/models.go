@@ -13,3 +13,10 @@ type Account struct {
 	EmailProvedAt *int64
 	CreatedAt     int64
 }
+
+type PasswordLimit struct {
+	LimitKey      []byte
+	Failures      int64
+	LastFailureAt int64
+	BlockedUntil  *int64
+}

@@ -61,7 +61,7 @@ func startAPI(t *testing.T) *testAPI {
 		}
 	})
 	clock := &testClock{now: time.Date(2026, 12, 29, 8, 0, 0, 0, time.UTC)}
-	service := account.New(account.Options{Store: data, Now: clock.Now})
+	service := account.New(account.Options{Store: data, LimitKey: bytes.Repeat([]byte{3}, 32), Now: clock.Now})
 	log := &safeBuffer{}
 	server := New(service, slog.New(slog.NewJSONHandler(log, nil)))
 	return &testAPI{running: startServer(t, server, log), clock: clock, store: data, folder: folder}
