@@ -54,5 +54,11 @@ The tests of the sync start the real server, thus the check needs Go 1.27.5 in `
 - The author and the committer are always the git account of the owner.
 - Do not add `Co-authored-by` or a different sign that an agent or an AI made the commit.
 - Make one small commit for each task. Use `git add` only for your own paths.
-- Only the Tech Lead Manager pushes, after a stage passes its checks (decision 128). The repository is public. Examine the commits for secrets and personal data before each push. Do not force a push.
+- Write each commit message as `type(scope): summary` (Conventional Commits, decision 148). Use lowercase after the colon, the command form and no full stop. Do not add a body unless it is necessary.
+  - Types: `feat`, `fix`, `perf`, `refactor`, `test`, `docs`, `build`, `chore`.
+  - Scope: the part that changes, for example `budgets`, `refunds`, `sync`, `entry`, `server`, `openspec`, `repo`.
+  - Example: `feat(budgets): save a move of a limit in one transaction`.
+- Push to `develop` after each accepted part of an OpenSpec change (decision 148). Accepted means that all checks pass on a clean copy and that the Tech Lead Manager examined the part.
+- Push to `main` on GitHub only after a stage passes the tests of Quality Assurance.
+- Only the Tech Lead Manager pushes. The repository is public. Examine the commits for secrets and personal data before each push. Do not force a push.
 - Do not change branches, the history or the files of a different person without permission.
