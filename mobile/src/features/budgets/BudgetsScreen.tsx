@@ -11,6 +11,7 @@ import { t } from '@/i18n';
 import { contentWidth, gap, inset, margin, useTheme } from '@/theme';
 import { BudgetCard } from './BudgetCard';
 import { BudgetSummary } from './BudgetSummary';
+import { DoneNotice } from './DoneNotice';
 import { periodParam } from './periodParam';
 import { PeriodSwitch } from './PeriodSwitch';
 
@@ -52,9 +53,14 @@ export function BudgetsScreen() {
             <PeriodSwitch
               period={data.period}
               canGoNext={data.period.start !== data.next.start}
-              onPrevious={() => router.setParams({ period: addDays(data.period.start, -1) })}
-              onNext={() => router.setParams({ period: addDays(data.period.end, 1) })}
+              onPrevious={() =>
+                router.setParams({ period: addDays(data.period.start, -1), done: undefined })
+              }
+              onNext={() =>
+                router.setParams({ period: addDays(data.period.end, 1), done: undefined })
+              }
             />
+            <DoneNotice period={data.period} />
             {data.budgets.length === 0 ? (
               data.canChange ? (
                 <EmptyState

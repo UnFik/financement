@@ -54,6 +54,7 @@ const pages = [
   '/categories/archived',
   '/later/budget',
   '/budgets',
+  '/budgets/limit',
 ] as const satisfies readonly Href[];
 
 async function createFilledData() {
