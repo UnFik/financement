@@ -94,7 +94,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 ## 8. Server (Backend Developer)
 
 - [x] 8.1 Accept and check the new format, if the design changes it. Test: the examples of 4.1 in Go, a change of format 1 still works, and an unknown format is refused as before (SINK-4)
-- [ ] 8.2 Search the open database and the log for budget data after a full sync. Test: the scenario "Search the server" (SINK-14, PRIV-1)
+- [x] 8.2 Search the open database and the log for budget data after a full sync. Test: the scenario "Search the server" (SINK-14, PRIV-1)
 - [ ] 8.3 Run the backup and the restore with budget data. Test: after a restore, the two phones have the same limits, moves, marks, start day and refunds, as in the scenario "The server is restored" (SINK-21)
 
 ## 9. Checks of all parts together (Tech Lead Manager)

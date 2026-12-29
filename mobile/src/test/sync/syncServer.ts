@@ -6,7 +6,7 @@ import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
-import { buildServer, type ServerProgram } from './serverProgram';
+import { buildServer, goOptions, type ServerProgram } from './serverProgram';
 
 const run = promisify(execFile);
 const START_LIMIT = 20_000;
@@ -159,6 +159,21 @@ export class SyncServer {
     ]);
     this.dataFolder = target;
     await this.start();
+  }
+
+  async search(present: readonly string[], absent: readonly string[], control = '') {
+    const files = { 'server.log': this.log, ...(control && { 'control.log': control }) };
+    for (const [name, content] of Object.entries(files)) await writeFile(this.path(name), content);
+    const logs = Object.keys(files).map((name) => this.path(name));
+    const [settings, identity] = [this.path('settings.json'), this.path('private.key')];
+    const request = JSON.stringify({ settings, identity, logs, present, absent });
+    await writeFile(this.path('search.json'), request, { mode: 0o600 });
+    const env = { ...goOptions.env, FINANCEMENT_SEARCH: this.path('search.json') };
+    const test = ['test', '-count=1', '-v', '-run', '^TestSearchOfALocalServer$'];
+    return run('go', [...test, './cmd/financement-server'], { ...goOptions, env }).then(
+      ({ stdout }) => stdout,
+      (error: { stdout: string }) => error.stdout,
+    );
   }
 
   readFiles(): Buffer[] {
