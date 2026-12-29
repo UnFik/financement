@@ -43,7 +43,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 - [x] 2.2 Calculate use, amount left, excess, percentage and totals from integers. Test: each scenario with an amount in "A limit shows the used part and the amount that is left", "A percentage is only for display" and "The summary shows all limits of the period" (ANG-1, ANG-4, UANG-5, UANG-7)
 - [x] 2.3 Calculate the result of a move, the list of sources and the first selection. Test: each scenario of `budget-moves` with the amounts of the three sources, exactly sufficient, and a limit of Rp 0 (ANG-10)
 - [x] 2.4 Decide which warning comes. Test: each scenario of the first four requirements of `budget-warnings`, and a control that uses the rounded percentage fails (ANG-2, ANG-3, ANG-11)
-- [ ] 2.5 Check the amount, date and part of a refund. Test: Rp 200.000 is accepted and Rp 200.001 is refused, and each scenario of "The refunds are not more than the expense" and "The user selects the category of a refund for a split expense" (ANG-8, R-4.1)
+- [x] 2.5 Check the amount, date and part of a refund. Test: Rp 200.000 is accepted and Rp 200.001 is refused, and each scenario of "The refunds are not more than the expense" and "The user selects the category of a refund for a split expense" (ANG-8, R-4.1)
 
 ## 3. Storage on the phone (Mobile Developer)
 
