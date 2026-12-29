@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { useReducer, useRef, useState } from 'react';
+import { useReducer, useState } from 'react';
 import { Keyboard, StyleSheet, View } from 'react-native';
 import { activatedParams } from '@/components/ActivatedWallets';
 import { Button } from '@/components/Button';
@@ -17,13 +17,14 @@ import { changeEntry } from '@/domain/records/entryState';
 import type { InputProblems } from '@/domain/records/inputError';
 import { useChangeRecord } from '@/hooks/queries/useRecords';
 import { useEntrySave } from '@/hooks/useEntrySave';
+import type { ScrollReason } from '@/hooks/useFormScroll';
 import { useLeaveQuestion } from '@/hooks/useLeaveQuestion';
 import { useToday } from '@/hooks/useToday';
 import { useWalletAddition } from '@/hooks/useWalletAddition';
 import { t } from '@/i18n';
 import { margin } from '@/theme';
 import { ChangeFields } from './ChangeFields';
-import { ChangePage, type PageScroll } from './ChangePage';
+import { ChangePage } from './ChangePage';
 
 interface ChangeRecordProps {
   id: string;
@@ -36,16 +37,16 @@ interface ChangeRecordProps {
 export function ChangeRecord({ id, start, wallets, categories, feeCategory }: ChangeRecordProps) {
   const router = useRouter();
   const today = useToday();
-  const scroll = useRef<PageScroll>(null);
   const [{ form, problems }, change] = useReducer(changeEntry, { form: start, problems: {} });
   const [firstForm] = useState(form);
   const leaving = useLeaveQuestion(hasEntryInput(form, firstForm));
   const [panel, setPanel] = useState<EntryPanel | null>(null);
+  const [reveal, setReveal] = useState<ScrollReason>();
   const errors = errorTextsOf(problems, form.type);
 
   const showProblems = (found: InputProblems) => {
     change({ change: 'problems', problems: found });
-    if (found.amount) scroll.current?.scrollTo({ y: 0, animated: false });
+    setReveal({ mark: 'problem' });
   };
   const saving = useEntrySave({
     id,
@@ -81,7 +82,7 @@ export function ChangeRecord({ id, start, wallets, categories, feeCategory }: Ch
 
   return (
     <>
-      <ChangePage scrollRef={scroll}>
+      <ChangePage reason={reveal}>
         <WalletAmount
           label={t('recordEntry.amount')}
           value={form.amount}

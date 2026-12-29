@@ -54,6 +54,7 @@ function ChangeCategory({ category, otherNames }: ChangeCategoryProps) {
   return (
     <CategoryPage
       title={t('categories.change')}
+      error={change.error}
       footer={
         <>
           <Button label={t('common.save')} isBusy={change.isPending} onPress={save} />

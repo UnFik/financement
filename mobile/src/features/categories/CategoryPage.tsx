@@ -1,8 +1,9 @@
 import { useRouter } from 'expo-router';
 import type { ReactNode } from 'react';
-import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { IconButtonProps } from '@/components/IconButton';
+import { FormScroll } from '@/components/FormScroll';
 import { PageHeader } from '@/components/PageHeader';
 import { t } from '@/i18n';
 import { contentWidth, gap, inset, margin, useTheme } from '@/theme';
@@ -14,6 +15,7 @@ interface CategoryFrameProps {
 }
 
 interface CategoryPageProps extends CategoryFrameProps {
+  error?: Error | null;
   footer?: ReactNode;
 }
 
@@ -34,16 +36,13 @@ export function CategoryFrame({ title, action, children }: CategoryFrameProps) {
   );
 }
 
-export function CategoryPage({ footer, children, ...frame }: CategoryPageProps) {
+export function CategoryPage({ error, footer, children, ...frame }: CategoryPageProps) {
   return (
     <CategoryFrame {...frame}>
-      <ScrollView
-        contentContainerStyle={[categoryContent.content, styles.form]}
-        keyboardShouldPersistTaps="handled"
-      >
+      <FormScroll reason={error} contentContainerStyle={[categoryContent.content, styles.form]}>
         {children}
         {footer && <View style={styles.footer}>{footer}</View>}
-      </ScrollView>
+      </FormScroll>
     </CategoryFrame>
   );
 }

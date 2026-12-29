@@ -1,7 +1,8 @@
 import { useRouter } from 'expo-router';
 import type { ReactNode } from 'react';
-import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { FormScroll } from '@/components/FormScroll';
 import { PageHeader } from '@/components/PageHeader';
 import { t } from '@/i18n';
 import { contentWidth, gap, inset, margin, useTheme } from '@/theme';
@@ -12,6 +13,7 @@ interface WalletFrameProps {
 }
 
 interface WalletPageProps extends WalletFrameProps {
+  error?: Error | null;
   footer?: ReactNode;
 }
 
@@ -28,16 +30,13 @@ export function WalletFrame({ title, children }: WalletFrameProps) {
   );
 }
 
-export function WalletPage({ footer, children, ...frame }: WalletPageProps) {
+export function WalletPage({ error, footer, children, ...frame }: WalletPageProps) {
   return (
     <WalletFrame {...frame}>
-      <ScrollView
-        contentContainerStyle={[walletContent.content, styles.sections]}
-        keyboardShouldPersistTaps="handled"
-      >
+      <FormScroll reason={error} contentContainerStyle={[walletContent.content, styles.sections]}>
         {children}
         {footer && <View style={styles.footer}>{footer}</View>}
-      </ScrollView>
+      </FormScroll>
     </WalletFrame>
   );
 }

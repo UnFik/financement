@@ -27,6 +27,7 @@ export function FirstWalletScreen() {
       <IntroductionStep
         step={3}
         title={t('onboarding.walletTitle')}
+        error={complete.error}
         footer={
           <Button label={t('onboarding.finish')} isBusy={complete.isPending} onPress={save} />
         }

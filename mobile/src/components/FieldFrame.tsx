@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useAnnouncement } from '@/hooks/useAnnouncement';
+import { useScrollMark } from '@/hooks/useFormScroll';
 import { gap, inset, margin, useTheme } from '@/theme';
 import { AppText } from './AppText';
 import { Icon, type IconName } from './Icon';
@@ -31,6 +32,7 @@ export function FieldFrame({
   const { colors } = useTheme();
   const errorLabel = error && `${label}: ${error}`;
   useAnnouncement(errorLabel);
+  const mark = useScrollMark('problem');
   const line = error ? colors.alert : isFocused ? colors.focus : colors.line;
   return (
     <View style={styles.field}>
@@ -43,6 +45,7 @@ export function FieldFrame({
         <View style={[styles.line, { backgroundColor: line }]} />
         {error ? (
           <View
+            ref={mark}
             accessible
             accessibilityRole="alert"
             accessibilityLabel={errorLabel}

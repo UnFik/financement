@@ -1,19 +1,19 @@
 import { useRouter } from 'expo-router';
-import type { ComponentRef, ReactNode, Ref } from 'react';
-import { KeyboardAvoidingView, ScrollView, StyleSheet } from 'react-native';
+import type { ReactNode } from 'react';
+import { KeyboardAvoidingView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { FormScroll } from '@/components/FormScroll';
 import { PageHeader } from '@/components/PageHeader';
+import type { ScrollReason } from '@/hooks/useFormScroll';
 import { t } from '@/i18n';
 import { contentWidth, inset, useTheme } from '@/theme';
 
-export type PageScroll = ComponentRef<typeof ScrollView>;
-
 interface ChangePageProps {
-  scrollRef?: Ref<PageScroll>;
+  reason?: ScrollReason;
   children: ReactNode;
 }
 
-export function ChangePage({ scrollRef, children }: ChangePageProps) {
+export function ChangePage({ reason, children }: ChangePageProps) {
   const { colors } = useTheme();
   const router = useRouter();
   return (
@@ -23,13 +23,9 @@ export function ChangePage({ scrollRef, children }: ChangePageProps) {
         back={{ label: t('common.back'), onPress: () => router.back() }}
       />
       <KeyboardAvoidingView behavior="padding" style={styles.page}>
-        <ScrollView
-          ref={scrollRef}
-          contentContainerStyle={styles.content}
-          keyboardShouldPersistTaps="handled"
-        >
+        <FormScroll reason={reason} contentContainerStyle={styles.content}>
           {children}
-        </ScrollView>
+        </FormScroll>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );

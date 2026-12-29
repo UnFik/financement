@@ -38,6 +38,7 @@ export function NewWalletScreen() {
   return (
     <WalletPage
       title={t('wallets.add')}
+      error={create.error}
       footer={<Button label={t('common.save')} isBusy={create.isPending} onPress={save} />}
     >
       <WalletFields

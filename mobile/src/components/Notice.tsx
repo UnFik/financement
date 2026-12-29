@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useAnnouncement } from '@/hooks/useAnnouncement';
+import { useScrollMark } from '@/hooks/useFormScroll';
 import { gap, inset, margin, radius, touchTarget, useTheme, type ColorName } from '@/theme';
 import { AppText } from './AppText';
 import { Icon, type IconName } from './Icon';
@@ -29,12 +30,16 @@ const LOOKS: Record<NoticeKind, Look> = {
 
 export function Notice({ kind = 'info', title, text, action }: NoticeProps) {
   const { colors } = useTheme();
+  const mark = useScrollMark('problem');
   const look = LOOKS[kind];
   const isError = kind === 'error';
   const label = [title, text].filter(Boolean).join('. ');
   useAnnouncement(label, { saysFirst: isError || kind === 'success' });
   return (
-    <View style={[styles.notice, { backgroundColor: colors[look.background] }]}>
+    <View
+      ref={isError ? mark : undefined}
+      style={[styles.notice, { backgroundColor: colors[look.background] }]}
+    >
       <View
         accessible
         accessibilityRole={isError ? 'alert' : undefined}

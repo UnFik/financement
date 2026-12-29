@@ -1,7 +1,8 @@
-import { Text, type TextProps } from 'react-native';
+import type { ComponentProps } from 'react';
+import { Text } from 'react-native';
 import { textStyles, useTheme, type ColorName, type TextStyleName } from '@/theme';
 
-interface AppTextProps extends TextProps {
+interface AppTextProps extends ComponentProps<typeof Text> {
   variant?: TextStyleName;
   color?: ColorName;
 }

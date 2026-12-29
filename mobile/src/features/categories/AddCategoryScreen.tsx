@@ -38,6 +38,7 @@ export function AddCategoryScreen() {
   return (
     <CategoryPage
       title={t('categories.add')}
+      error={addition.error}
       footer={<Button label={t('common.save')} isBusy={addition.isPending} onPress={save} />}
     >
       <View style={styles.types}>

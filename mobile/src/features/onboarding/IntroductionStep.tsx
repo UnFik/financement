@@ -1,9 +1,10 @@
 import { useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
-import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
+import { FormScroll } from '@/components/FormScroll';
 import { IconButton } from '@/components/IconButton';
 import { useData } from '@/hooks/DataProvider';
 import { useSkipIntroduction } from '@/hooks/queries/useIntroduction';
@@ -14,6 +15,7 @@ interface IntroductionStepProps {
   step: 1 | 2 | 3;
   title: string;
   picture?: ReactNode;
+  error?: Error | null;
   footer: ReactNode;
   children: ReactNode;
 }
@@ -25,6 +27,7 @@ export function IntroductionStep({
   step,
   title,
   picture,
+  error,
   footer,
   children,
 }: IntroductionStepProps) {
@@ -50,11 +53,7 @@ export function IntroductionStep({
         </View>
       </SafeAreaView>
       <KeyboardAvoidingView behavior="padding" style={styles.page}>
-        <ScrollView
-          contentContainerStyle={styles.scroll}
-          keyboardShouldPersistTaps="handled"
-          bounces={false}
-        >
+        <FormScroll reason={error} contentContainerStyle={styles.scroll} bounces={false}>
           {picture && (
             <View style={[styles.picture, { backgroundColor: colors.tint }]}>{picture}</View>
           )}
@@ -65,7 +64,7 @@ export function IntroductionStep({
             {children}
             <View style={styles.footer}>{footer}</View>
           </View>
-        </ScrollView>
+        </FormScroll>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );

@@ -45,6 +45,7 @@ function ChangeWallet({ wallet }: { wallet: Wallet }) {
   return (
     <WalletPage
       title={t('wallets.change')}
+      error={change.error}
       footer={
         !wallet.isArchived && (
           <>
