@@ -235,6 +235,22 @@ Rincian teknis dari Tech Lead Manager, bisa diubah owner saat pemeriksaan MVP:
 - Kata sandi diminta sebelum menghubungkan HP baru, melepas HP, menghapus salinan di server, dan menghapus akun, karena kunci aplikasi belum ada di tahap 2.
 - HP lain diberi tahu bila ada HP yang ditambahkan atau dilepas, dan bila kode pemulihan diganti.
 
+## 29 Desember 2026: pertanyaan tahap 3, Anggaran
+
+| No. | Topik | Keputusan owner | PRD |
+|---|---|---|---|
+| 144 | Bulan gajian | Berlaku di semua halaman: Anggaran, Beranda, Transaksi, dan halaman dompet. | TGL-5, UMUM-1 |
+| 145 | Awal bulan yang tanggalnya sudah lewat | Bulan baru mulai dari tanggal yang sudah lewat itu. Contoh: pada 26 Desember awal bulan diubah dari 1 ke 25, jadi ada periode 1 sampai 24 Desember dan 25 Desember sampai 24 Januari, masing-masing dengan batas penuh. | R-2.3 |
+| 146 | Pengembalian dana untuk belanja yang dibagi | Pengguna memilih bagian yang uangnya kembali. | ANG-8, R-4.1 |
+| 147 | Hapus batas | Boleh, dengan konfirmasi, untuk periode sekarang dan berikutnya. | ANG-12 |
+
+Rincian teknis dari Tech Lead Manager, bisa diubah owner saat pemeriksaan MVP:
+
+- Bila pengembalian dana lebih besar dari belanja kategori itu di periode yang sama, angkanya ditampilkan apa adanya. Contoh: batas Rp500.000 dan uang kembali Rp200.000 menampilkan sisa Rp700.000.
+- Aturan bentrok data (nomor 141) juga berlaku untuk batas, pindah batas, awal bulan, dan pengembalian dana.
+- Total per hari di Transaksi tetap hanya menghitung pengeluaran (nomor 64). "Keluar" di Beranda berkurang oleh pengembalian dana.
+- Peringatan anggaran hanya muncul di dalam aplikasi, tanpa izin notifikasi.
+
 ## Masih terbuka
 
 Tidak ada yang menahan pembuatan kode sampai MVP di server lokal.

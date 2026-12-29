@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Disetujui owner** pada 23 Desember 2026 (draf 3), dengan rincian tambahan disetujui 24 Desember 2026. Enkripsi end-to-end ditambahkan 27 Desember 2026 (keputusan 77 sampai 81, dan 83). Diselaraskan dengan keputusan 102 sampai 143 pada 29 Desember 2026. Yang masih menunggu: AMAN-9 dan penerbit versi iPhone |
+| Status | **Disetujui owner** pada 23 Desember 2026 (draf 3), dengan rincian tambahan disetujui 24 Desember 2026. Enkripsi end-to-end ditambahkan 27 Desember 2026 (keputusan 77 sampai 81, dan 83). Diselaraskan dengan keputusan 102 sampai 147 pada 29 Desember 2026. Yang masih menunggu: AMAN-9 dan penerbit versi iPhone |
 | Tanggal | 21 Desember 2026 |
 | Penyusun | System Analysist, jawaban owner di draf 3 dimasukkan Tech Lead Manager |
 | Nama produk | Financement |
@@ -156,10 +156,11 @@ Rincian teknis: untuk dompet, kategori, dan favorit, nama dianggap sama bila han
 | ANG-5 | Transfer antardompet tidak mengurangi anggaran. |
 | ANG-6 | Memindahkan transaksi ke bulan atau kategori lain memperbarui kedua anggaran terkait. |
 | ANG-7 | Mengubah batas bulan ini tidak mengubah batas bulan yang sudah lewat. |
-| ANG-8 | Pengembalian dana untuk suatu pengeluaran mengurangi angka terpakai di kategori yang sama, dan tidak dihitung sebagai pendapatan. Dicatat dari detail pengeluaran lewat "Catat pengembalian dana", dengan jumlah dan tanggal. Jumlah semua pengembalian tidak melebihi belanja aslinya. **[Owner]** |
+| ANG-8 | Pengembalian dana untuk suatu pengeluaran mengurangi angka terpakai di kategori yang sama, dan tidak dihitung sebagai pendapatan. Dicatat dari detail pengeluaran lewat "Catat pengembalian dana", dengan jumlah dan tanggal. Jumlah semua pengembalian tidak melebihi belanja aslinya. Untuk belanja yang dibagi, pengguna memilih bagian yang uangnya kembali. **[Owner]** |
 | ANG-9 | Menambah batas untuk pos yang sudah punya batas di periode yang sama membuka "Ubah batas" beserta pemakaiannya. Tidak pernah ada dua batas untuk satu pos dalam satu periode. **[Owner]** |
 | ANG-10 | Bila satu kategori melebihi batas, tombol di halaman Anggaran bisa memindahkan batas dari kategori lain untuk periode ini saja. Ada konfirmasi, kategori sumbernya bisa diganti, dan saldo dompet serta transaksi tidak berubah. Contoh: Makan & Minum lebih Rp180.000, jadi batasnya naik dari Rp2.500.000 menjadi Rp2.680.000 dan batas Hiburan turun dari Rp1.000.000 menjadi Rp820.000. **[Owner]** Kategori sumber hanya bisa dipilih bila sisanya cukup, dan "Salin dari bulan lalu" memakai batas sebelum dipindah. **[Owner]** |
 | ANG-11 | Bila pemakaian melewati 80% hanya karena batasnya dipindahkan atau diturunkan pengguna, peringatan 80% tidak dikirim. Kategorinya tetap tampil di "Perlu ditindak", dan peringatan 100% tetap berlaku. Contoh: batas Transportasi turun dari Rp1.200.000 menjadi Rp1.020.000, jadi pemakaiannya naik dari 72% menjadi 84%. **[Owner]** Transaksi berikutnya di kategori itu juga tidak memunculkan peringatan 80% lagi di periode yang sama. **[Owner]** |
+| ANG-12 | Batas periode sekarang dan berikutnya bisa dihapus lewat "Hapus batas" dengan konfirmasi. Transaksi, saldo, dan batas lain tidak berubah. **[Owner]** |
 
 Aturan awal: sisa anggaran **tidak** otomatis pindah ke bulan berikutnya. **[Usulan]**
 
@@ -455,7 +456,7 @@ flowchart LR
 |---|---|---|---|
 | 1. Catat uang | Dompet, uang masuk dan keluar, transfer, koreksi, kategori bawaan, favorit, bagi kategori | CAT-1 sampai CAT-13, R-3.1, R-3.2, R-3.3, dan R-4.2 lulus di satu HP. Saldo pada R-4.1 benar | Semua fitur memakai catatan ini |
 | 2. Akun dan sinkronisasi | Akun opsional, cadangan, dua HP dengan data sama | SINK-1 sampai SINK-23 lulus untuk fitur yang sudah ada, dan CAT-9 diuji ulang | Risiko data hilang atau ganda diuji lebih awal |
-| 3. Anggaran | Satu batas per kategori, sisa, peringatan di aplikasi, awal bulan ikut gajian | ANG-1 sampai ANG-11, R-2.1, R-2.2, R-2.3, dan R-4.1 lulus untuk anggaran | Langsung memakai data tahap 1 |
+| 3. Anggaran | Satu batas per kategori, sisa, peringatan di aplikasi, awal bulan ikut gajian | ANG-1 sampai ANG-12, R-2.1, R-2.2, R-2.3, dan R-4.1 lulus untuk anggaran | Langsung memakai data tahap 1 |
 | 4. Tagihan | Tagihan sekali, bulanan, dan tahunan, daftar jatuh tempo, tanda bayar, pengingat, transaksi berulang | TAG-1 sampai TAG-21, R-1.1, dan R-1.2 lulus, termasuk uji HP | Pembayaran memakai catatan tahap 1 |
 | 5. Kekayaan | Target tabungan, utang manual, nilai investasi manual, total kekayaan | KAY-1 sampai KAY-8 lulus | Perlu data dompet dan cicilan |
 | 6. Laporan | Ringkasan bulan, kategori, perbandingan, tren 6 bulan | LAP-1 sampai LAP-7 dan LAP-9 lulus, juga dengan awal tanggal 25 (R-2) | Semua sumber angka pribadi sudah ada |
@@ -537,7 +538,7 @@ Bila tagihan resmi dari pemberi cicilan berbeda dengan hitungan aplikasi, penggu
 | TGL-2 | Jatuh tempo adalah tanggal saja, tanpa jam. Tanggalnya sama di WIB, WITA, dan WIT. |
 | TGL-3 | Pengingat tagihan muncul sekitar pukul 09.00 waktu setempat perangkat. **[Owner]** |
 | TGL-4 | Tagihan disebut terlambat mulai hari setelah jatuh tempo, menurut tanggal setempat. |
-| TGL-5 | Pengguna bisa memilih tanggal awal bulan untuk anggaran dan laporan pribadi. Bawaannya tanggal 1. Kata "bulan" di anggaran dan laporan pribadi berarti periode ini. Bila tanggalnya tidak ada di suatu bulan, periode mulai pada hari terakhir bulan itu. Laporan dompet bersama memakai bulan kalender, karena tanggal gajian anggotanya bisa berbeda. |
+| TGL-5 | Pengguna bisa memilih tanggal awal bulan untuk anggaran dan laporan pribadi. Bawaannya tanggal 1. Kata "bulan" di anggaran dan laporan pribadi berarti periode ini, juga di Beranda, Transaksi, dan halaman dompet. **[Owner]** Bila tanggalnya tidak ada di suatu bulan, periode mulai pada hari terakhir bulan itu. Laporan dompet bersama memakai bulan kalender, karena tanggal gajian anggotanya bisa berbeda. |
 | TGL-6 | Aplikasi tidak menggeser jatuh tempo karena akhir pekan atau hari libur. |
 
 ---
@@ -732,7 +733,7 @@ Usulan target adalah [WCAG 2.2](https://www.w3.org/TR/WCAG22/) tingkat AA. Kewaj
 | R-1.2 | Bila aplikasi tidak dibuka selama dua periode, keduanya muncul. Aturan akhir bulan mengikuti TAG-1. |
 | R-2.1 | Dengan awal tanggal 25, transaksi 24 Desember masuk periode 25 November sampai 24 Desember. Transaksi 25 Desember masuk periode berikutnya. |
 | R-2.2 | Mengubah tanggal awal tidak mengubah periode yang sudah lewat. Anggaran dan laporan pribadi memakai periode yang sama sesuai TGL-5. |
-| R-2.3 | Saat tanggal awal diubah, aplikasi menampilkan rentang periode peralihan sebelum disimpan. Setiap transaksi masuk tepat satu periode, tanpa hari yang terlewat atau dihitung dua kali. |
+| R-2.3 | Saat tanggal awal diubah, aplikasi menampilkan rentang periode peralihan sebelum disimpan. Setiap transaksi masuk tepat satu periode, tanpa hari yang terlewat atau dihitung dua kali. Bila tanggal awal yang baru sudah lewat, bulan baru mulai dari tanggal itu, dan kedua periode memakai batas penuh. **[Owner]** |
 | R-3.1 | Memilih favorit "Kopi" hanya mengisi nama. Nominal, kategori, dompet, dan tanggal tidak berubah. Pengguna masih bisa mengubah nama itu sebelum menyimpan. **[Owner]** Daftar favorit terpisah untuk pengeluaran, pemasukan, dan transfer. **[Owner]** |
 | R-3.2 | Mengubah atau menghapus favorit tidak mengubah transaksi lama. |
 | R-3.3 | Favorit tampil paling banyak dua baris di layar catat. Tombol terakhir menambah favorit baru. **[Owner]** Yang terakhir dipakai ada di depan, dan nama yang sama ditolak di daftar yang sama. **[Owner]** Rincian teknis: favorit dianggap dipakai saat namanya dipilih. |
