@@ -11,7 +11,7 @@ Alur fitur 0–8,F0   /   Umum dan Beranda,0.01   Mulai,9,03A / Beranda digulir 
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.02   Akses dan keamanan,1,04 / Buka aplikasi   ·   AMAN-3,5,False
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.02   Akses dan keamanan,2,07 / Keamanan   ·   AMAN-3 AMAN-4,8,False
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.03   Preferensi,1,05 / Pengaturan   ·   R-2 AMAN-3 AI-1 STRUK-16 UMUM-7,13,False
-Alur fitur 0–8,F0   /   Umum dan Beranda,0.03   Preferensi,2,06 / Awal periode   ·   TGL-5 R-2.1–3,6,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.03   Preferensi,2,06 / Awal bulan   ·   TGL-5 R-2.1–3,6,False
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.03   Preferensi,3,24 / Notifikasi   ·   TAG-5 KEL-13,8,False
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.03   Preferensi,4,"05A / Pengaturan, kunci sendiri   ·   AI-1 STRUK-16 UMUM-7",13,False
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.03   Preferensi,5,05B / Pengaturan digulir   ·   R-2 AMAN-3 UMUM-7,13,False
@@ -189,6 +189,31 @@ Alur fitur 0–8,F0   /   Umum dan Beranda,0.25   Pemberitahuan di HP lain,4,38C
 Alur fitur 0–8,F0   /   Umum dan Beranda,"0.26   Isian nominal di layar kecil, teks 200%",1,"39 / Nominal terlihat, 360 x 640   ·   AKSES-3 CAT-13",6,False
 Alur fitur 0–8,F0   /   Umum dan Beranda,"0.26   Isian nominal di layar kecil, teks 200%",2,39A / Digulir ke kategori dan dompet   ·   AKSES-3 CAT-13,6,False
 Alur fitur 0–8,F0   /   Umum dan Beranda,"0.26   Isian nominal di layar kecil, teks 200%",3,39B / Kategori wajib dipilih   ·   AKSES-3 CAT-13,6,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,1,40 / Dua data perlu dipilih   ·   SINK-5 ANG-8,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,2,40A / Semua jenis pilihan anggaran   ·   SINK-5 SINK-6 ANG-8 ANG-10,10,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,3,"41 / Batas, dua jumlah   ·   SINK-5 ANG-9",8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,4,41A / Batas baru di dua HP   ·   SINK-5 ANG-9,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,5,"41B / Batas, tiga jumlah   ·   SINK-5",9,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,6,41C / Batas dihapus dan diubah   ·   SINK-6 ANG-12,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,7,42 / Pindah batas dan ubah batas   ·   SINK-5 ANG-10,9,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,8,42A / Dua sumber pindah batas   ·   SINK-5 ANG-10,9,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,9,"43 / Awal bulan, dua tanggal   ·   SINK-5 R-2.3 TGL-5",9,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,10,44 / Dana kembali terlalu banyak   ·   SINK-5 ANG-8,9,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,11,"44A / Detail belanja, satu tidak dihitung   ·   SINK-5 ANG-8 AKSES-1",7,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,12,"44B / Belanja dihapus, dana kembali baru   ·   SINK-6 ANG-8",9,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,13,44C / Belanja jadi lebih kecil   ·   SINK-5 ANG-8,10,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,14,44D / Perbaiki jumlah yang kembali   ·   SINK-5 ANG-8,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,15,"45 / Anggaran, satu batas perlu dipilih   ·   SINK-5 AKSES-1",9,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,16,45A / Anggaran sesudah memilih   ·   SINK-5,10,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,17,"45B / Pengaturan, awal bulan perlu dipilih   ·   SINK-5 TGL-5",12,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,18,45C / Awal bulan sesudah memilih   ·   SINK-5 R-2.3,7,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,19,"40Z / Data perlu dipilih, teks 200%   ·   SINK-5 AKSES-3",7,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,20,"41Z / Pilih batas, teks 200%   ·   SINK-5 AKSES-3",8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.28   Beranda dan Pengaturan tahap 3,1,"46 / Beranda, dua kategori perlu ditindak   ·   UMUM-1 UMUM-3 ANG-11",12,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.28   Beranda dan Pengaturan tahap 3,2,"46A / Beranda, tidak ada yang perlu ditindak   ·   UMUM-1 UMUM-3",9,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.28   Beranda dan Pengaturan tahap 3,3,"46B / Beranda, hanya dana kembali bulan ini   ·   ANG-8 UMUM-1",8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.28   Beranda dan Pengaturan tahap 3,4,"47 / Pengaturan, sinkronisasi belum aktif   ·   SINK-8 UMUM-3 TGL-5",12,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.28   Beranda dan Pengaturan tahap 3,5,47A / Pengaturan tanpa akun   ·   UMUM-3 TGL-5,12,False
 Alur fitur 0–8,F1   /   Catat uang,1.01   Catat transaksi,1,01 / Catat transaksi   ·   CAT-2 CAT-8 CAT-12,7,True
 Alur fitur 0–8,F1   /   Catat uang,1.01   Catat transaksi,2,01A / Nominal terisi   ·   CAT-2,7,False
 Alur fitur 0–8,F1   /   Catat uang,1.01   Catat transaksi,3,01B / Favorit dipilih   ·   R-3.1 R-3.3,7,False
@@ -509,6 +534,34 @@ Alur fitur 0–8,F1   /   Catat uang,"1.29   Kartu kredit, arsip ditolak, dan ka
 Alur fitur 0–8,F1   /   Catat uang,"1.29   Kartu kredit, arsip ditolak, dan kabar dompet",20,"17H / Kartu pribadi, lebih bayar sudah disesuaikan   ·   4.4",14,False
 Alur fitur 0–8,F1   /   Catat uang,"1.29   Kartu kredit, arsip ditolak, dan kabar dompet",21,"19I / Hitungan kartu, lebih bayar sudah disesuaikan   ·   4.4",11,False
 Alur fitur 0–8,F1   /   Catat uang,"1.29   Kartu kredit, arsip ditolak, dan kabar dompet",22,"20O / Ubah dompet, kartu lebih bayar   ·   CAT-1",8,False
+Alur fitur 0–8,F1   /   Catat uang,1.30   Catat pengembalian dana,1,30 / Detail belanja   ·   ANG-8 CAT-5,6,False
+Alur fitur 0–8,F1   /   Catat uang,1.30   Catat pengembalian dana,2,30A / Formulir kosong   ·   ANG-8,7,False
+Alur fitur 0–8,F1   /   Catat uang,1.30   Catat pengembalian dana,3,30B / Isi jumlah   ·   ANG-8 CAT-13,7,False
+Alur fitur 0–8,F1   /   Catat uang,1.30   Catat pengembalian dana,4,30C / Formulir terisi   ·   ANG-8,7,False
+Alur fitur 0–8,F1   /   Catat uang,1.30   Catat pengembalian dana,5,30D / Pilih tanggal   ·   ANG-8 TGL-1,8,False
+Alur fitur 0–8,F1   /   Catat uang,1.30   Catat pengembalian dana,6,30E / Tersimpan   ·   ANG-8,10,False
+Alur fitur 0–8,F1   /   Catat uang,1.30   Catat pengembalian dana,7,30F / Dompet arsip jadi aktif   ·   ANG-8 CAT-7,10,False
+Alur fitur 0–8,F1   /   Catat uang,1.31   Pengembalian dana di Transaksi,1,31 / Transaksi   ·   ANG-8,13,False
+Alur fitur 0–8,F1   /   Catat uang,1.31   Pengembalian dana di Transaksi,2,31A / Detail pengembalian dana   ·   ANG-8 CAT-6,6,False
+Alur fitur 0–8,F1   /   Catat uang,1.31   Pengembalian dana di Transaksi,3,31B / Ubah pengembalian dana   ·   ANG-8,7,False
+Alur fitur 0–8,F1   /   Catat uang,1.31   Pengembalian dana di Transaksi,4,31C / Hapus pengembalian dana   ·   ANG-8 CAT-6,8,False
+Alur fitur 0–8,F1   /   Catat uang,1.31   Pengembalian dana di Transaksi,5,31D / Tempat sampah   ·   ANG-8 CAT-6,5,False
+Alur fitur 0–8,F1   /   Catat uang,1.31   Pengembalian dana di Transaksi,6,31E / Hasil kategori Hiburan   ·   ANG-8 CAT-5,13,False
+Alur fitur 0–8,F1   /   Catat uang,1.31   Pengembalian dana di Transaksi,7,31F / Hapus belanja dan dana kembali   ·   ANG-8 CAT-6,7,False
+Alur fitur 0–8,F1   /   Catat uang,1.31   Pengembalian dana di Transaksi,8,"31G / Tempat sampah, belanja dan dana kembali   ·   ANG-8 CAT-6",5,False
+Alur fitur 0–8,F1   /   Catat uang,1.32   Pengembalian dana yang ditolak,1,32 / Lebih dari sisa belanja   ·   ANG-8,9,False
+Alur fitur 0–8,F1   /   Catat uang,1.32   Pengembalian dana yang ditolak,2,32A / Jumlah nol   ·   ANG-8,9,False
+Alur fitur 0–8,F1   /   Catat uang,1.32   Pengembalian dana yang ditolak,3,32B / Semua sudah kembali   ·   ANG-8,9,False
+Alur fitur 0–8,F1   /   Catat uang,1.32   Pengembalian dana yang ditolak,4,32C / Belanja lebih kecil dari yang kembali   ·   ANG-8 CAT-5 CAT-13,10,False
+Alur fitur 0–8,F1   /   Catat uang,1.32   Pengembalian dana yang ditolak,5,32D / Tanggal belanja sesudah dana kembali   ·   ANG-8 CAT-5 CAT-13,9,False
+Alur fitur 0–8,F1   /   Catat uang,1.32   Pengembalian dana yang ditolak,6,32E / Pemulihan ditolak   ·   ANG-8 CAT-6,6,False
+Alur fitur 0–8,F1   /   Catat uang,1.33   Pengembalian dana untuk belanja yang dibagi,1,33 / Detail belanja yang dibagi   ·   ANG-8 R-4.1,6,False
+Alur fitur 0–8,F1   /   Catat uang,1.33   Pengembalian dana untuk belanja yang dibagi,2,33A / Pilih bagian   ·   ANG-8 R-4.1,7,False
+Alur fitur 0–8,F1   /   Catat uang,1.33   Pengembalian dana untuk belanja yang dibagi,3,33B / Jumlah untuk Rumah   ·   ANG-8 R-4.1,7,False
+Alur fitur 0–8,F1   /   Catat uang,1.33   Pengembalian dana untuk belanja yang dibagi,4,33C / Lebih dari bagiannya   ·   ANG-8 R-4.1,9,False
+Alur fitur 0–8,F1   /   Catat uang,1.33   Pengembalian dana untuk belanja yang dibagi,5,33D / Tersimpan untuk Rumah   ·   ANG-8 R-4.1,10,False
+Alur fitur 0–8,F1   /   Catat uang,1.33   Pengembalian dana untuk belanja yang dibagi,6,33E / Bagian lebih kecil dari yang kembali   ·   ANG-8 R-4.1,8,False
+Alur fitur 0–8,F1   /   Catat uang,1.33   Pengembalian dana untuk belanja yang dibagi,7,33F / Hapus bagian yang punya dana kembali   ·   ANG-8 R-4.1,8,False
 Alur fitur 0–8,F2   /   Anggaran,2.01   Atur dan salin batas,1,01 / Anggaran   ·   ANG-1 ANG-4,9,True
 Alur fitur 0–8,F2   /   Anggaran,2.01   Atur dan salin batas,2,02 / Ubah batas   ·   ANG-1 ANG-9,8,False
 Alur fitur 0–8,F2   /   Anggaran,2.01   Atur dan salin batas,3,03 / Makan & Minum   ·   ANG-1 ANG-4,9,False
@@ -546,6 +599,35 @@ Alur fitur 0–8,F2   /   Anggaran,2.08   Sesudah dipindah dari Belanja Harian,1
 Alur fitur 0–8,F2   /   Anggaran,2.08   Sesudah dipindah dari Belanja Harian,2,"02D / Ubah batas, dipindah dari Belanja Harian   ·   ANG-1 ANG-10",8,False
 Alur fitur 0–8,F2   /   Anggaran,2.08   Sesudah dipindah dari Belanja Harian,3,"04D / Belanja Harian 96%, batas dipindah   ·   ANG-2 ANG-10",8,False
 Alur fitur 0–8,F2   /   Anggaran,2.08   Sesudah dipindah dari Belanja Harian,4,"03F / Beranda, batas dipindah dari Belanja Harian   ·   ANG-10",14,False
+Alur fitur 0–8,F2   /   Anggaran,2.09   Anggaran tanpa tagihan,1,11 / Anggaran   ·   ANG-1 ANG-4 UMUM-3,10,False
+Alur fitur 0–8,F2   /   Anggaran,2.09   Anggaran tanpa tagihan,2,11A / Kategori diarsipkan   ·   ANG-1 CAT-7,10,False
+Alur fitur 0–8,F2   /   Anggaran,2.09   Anggaran tanpa tagihan,3,11B / Hanya dana kembali   ·   ANG-8,6,False
+Alur fitur 0–8,F2   /   Anggaran,2.09   Anggaran tanpa tagihan,4,"11C / Belanja Harian, hanya dana kembali   ·   ANG-8 ANG-1",7,False
+Alur fitur 0–8,F2   /   Anggaran,2.09   Anggaran tanpa tagihan,5,11D / Tidak ada kategori yang cukup   ·   ANG-10 ANG-4,10,False
+Alur fitur 0–8,F2   /   Anggaran,2.09   Anggaran tanpa tagihan,6,"11E / Makan & Minum, tidak bisa ditutup   ·   ANG-10 ANG-4",8,False
+Alur fitur 0–8,F2   /   Anggaran,2.09   Anggaran tanpa tagihan,7,11F / Total melebihi batas   ·   ANG-1 ANG-4 AKSES-1,7,False
+Alur fitur 0–8,F2   /   Anggaran,2.09   Anggaran tanpa tagihan,8,11G / Batas Rp 0 lalu ada belanja   ·   ANG-10 ANG-4,7,False
+Alur fitur 0–8,F2   /   Anggaran,2.09   Anggaran tanpa tagihan,9,11H / Periode yang sudah lewat   ·   ANG-7 ANG-12,9,False
+Alur fitur 0–8,F2   /   Anggaran,2.09   Anggaran tanpa tagihan,10,11I / Kategori di periode yang sudah lewat   ·   ANG-7 ANG-12,6,False
+Alur fitur 0–8,F2   /   Anggaran,2.10   Peringatan di aplikasi,1,12 / Hiburan 80%   ·   ANG-2 ANG-4,5,False
+Alur fitur 0–8,F2   /   Anggaran,2.10   Peringatan di aplikasi,2,12A / Hiburan 100%   ·   ANG-2 ANG-4,5,False
+Alur fitur 0–8,F2   /   Anggaran,2.10   Peringatan di aplikasi,3,12B / Makan & Minum lewat dua batas   ·   ANG-3 ANG-4,5,False
+Alur fitur 0–8,F2   /   Anggaran,2.10   Peringatan di aplikasi,4,12C / Dua kategori sekaligus   ·   ANG-2 R-4.1,5,False
+Alur fitur 0–8,F2   /   Anggaran,2.10   Peringatan di aplikasi,5,"12D / Hiburan, sesudah 80%   ·   ANG-2",8,False
+Alur fitur 0–8,F2   /   Anggaran,2.10   Peringatan di aplikasi,6,"12E / Makan & Minum, 80% terlewati   ·   ANG-3",8,False
+Alur fitur 0–8,F2   /   Anggaran,2.10   Peringatan di aplikasi,7,"12F / Transportasi, batas dipindah   ·   ANG-11",8,False
+Alur fitur 0–8,F2   /   Anggaran,2.10   Peringatan di aplikasi,8,12G / Batas diturunkan di bawah pemakaian   ·   ANG-11 ANG-2,11,False
+Alur fitur 0–8,F2   /   Anggaran,2.11   Hapus batas,1,13 / Ubah batas   ·   ANG-12 ANG-1,8,False
+Alur fitur 0–8,F2   /   Anggaran,2.11   Hapus batas,2,13A / Yakin hapus batas   ·   ANG-12 ANG-1,12,False
+Alur fitur 0–8,F2   /   Anggaran,2.11   Hapus batas,3,13B / Batas dihapus   ·   ANG-12,7,False
+Alur fitur 0–8,F2   /   Anggaran,2.11   Hapus batas,4,13C / Batas terakhir dihapus   ·   ANG-12 UMUM-3,6,False
+Alur fitur 0–8,F2   /   Anggaran,"2.12   Anggaran, teks 200%",1,"14 / Anggaran, teks 200%   ·   ANG-1 AKSES-3",10,False
+Alur fitur 0–8,F2   /   Anggaran,"2.12   Anggaran, teks 200%",2,"14A / Makan & Minum, teks 200%   ·   ANG-1 AKSES-3",8,False
+Alur fitur 0–8,F2   /   Anggaran,"2.12   Anggaran, teks 200%",3,"14B / Tambah batas, teks 200%   ·   ANG-1 AKSES-3",8,False
+Alur fitur 0–8,F2   /   Anggaran,"2.12   Anggaran, teks 200%",4,"14C / Salin batas, teks 200%   ·   ANG-7 AKSES-3",11,False
+Alur fitur 0–8,F2   /   Anggaran,"2.12   Anggaran, teks 200%",5,"14D / Pindah batas, teks 200%   ·   ANG-10 AKSES-3",11,False
+Alur fitur 0–8,F2   /   Anggaran,"2.12   Anggaran, teks 200%",6,"14E / Peringatan, teks 200%   ·   ANG-2 AKSES-3",5,False
+Alur fitur 0–8,F2   /   Anggaran,"2.12   Anggaran, teks 200%",7,"14F / Pengembalian dana, teks 200%   ·   ANG-8 AKSES-3",8,False
 Alur fitur 0–8,F3   /   Tagihan,3.01   Kelola tagihan,1,01 / Tagihan   ·   TAG-4 TAG-9,8,True
 Alur fitur 0–8,F3   /   Tagihan,3.01   Kelola tagihan,2,02 / Tambah tagihan   ·   TAG-1 TAG-7 TAG-10,9,False
 Alur fitur 0–8,F3   /   Tagihan,3.01   Kelola tagihan,3,03 / Ubah tagihan   ·   TAG-1 TAG-6 TAG-11 TAG-16,9,False
