@@ -50,6 +50,13 @@ When two phones change the same limit offline, the app SHALL keep the two versio
 - **THEN** the two phones show one limit of Rp 1.000.000 with a mark, and not Rp 1.800.000 and not two cards (ANG-9)
 - **AND** the user can select Rp 1.000.000 or Rp 800.000
 
+#### Scenario: The facts of a decision
+- **GIVEN** a decision about a limit, a move, the start day or a refund
+- **WHEN** the app shows this decision
+- **THEN** it can give the time of each change and the phone of each change
+- **AND** for two limits that two phones added, it tells that the limits are new and not changed
+- **AND** it gives the amount before the offline changes only when all versions come from the same known version, and it gives no amount in all other cases
+
 #### Scenario: The same copy on two phones
 - **GIVEN** the user copies the limits of the period before offline on the two phones
 - **WHEN** the two phones connect
@@ -91,6 +98,12 @@ All phones SHALL show the two limits of a move together, and never only one of t
 - **THEN** the two phones show "Makan & Minum" Rp 2.680.000, "Transportasi" Rp 1.020.000 and "Hiburan" Rp 1.000.000 with a mark, and not Rp 2.860.000
 - **AND** when the user selects "Hiburan" as the source, the limits are Rp 2.680.000, Rp 1.200.000 and Rp 820.000
 - **AND** the total limit is Rp 6.500.000 before and after the selection
+
+#### Scenario: Three moves from different sources
+- **GIVEN** three phones each cover the same excess of "Makan & Minum" offline from a different source
+- **WHEN** the three phones connect
+- **THEN** the app shows one question with the three sources
+- **AND** one selection ends the question, and the total limit is the same before and after the selection
 
 #### Scenario: The same move on two phones
 - **GIVEN** the two phones move Rp 180.000 offline from "Hiburan" to "Makan & Minum"

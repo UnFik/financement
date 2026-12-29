@@ -241,6 +241,7 @@ A selection must apply to the complete move, also when the connection stops afte
 | Another move | A new version of that other move, with this move in `instead_of` |
 
 - When the base is not possible now, because other moves came between, the selection takes the present state as the new base. `is_based_again` is then true, and the order uses the place of this version.
+- Three or more moves can cover the same excess: they have the same target, and they wait because of the same counted move. Then there is one question. The selection puts all other moves of this question in `instead_of`. It is one change.
 - A move in `instead_of` does not count and has no mark. Thus "Hiburan" as the source gives Rp 2.680.000, Rp 1.200.000 and Rp 820.000.
 - When two phones answer offline with different moves, a kept move is before a deleted one, then the higher `turn`, then the order of the server. The other one gets a mark while its `turn` is not lower than the `turn` of the winner. Thus the next selection ends the question. The result follows from the rule for two different selections of stage 2.
 - The panel shows a move only when the two limits are on the phone.
@@ -248,6 +249,8 @@ A selection must apply to the complete move, also when the connection stops afte
 **Measured**: 282 of 282 selections of a move in the random runs answered the question. The first version of these rules did not have `turn`, and some answers had no effect.
 
 Not used: a new version of the limits as the answer, because an answer with two changes can stop between them. Not used: a deletion of the move that loses, because two different answers could delete both moves.
+
+**Facts for the question pages.** No new data is stored. The time of an option is `deleted_at` or `updated_at` of its values. The phone is the phone of the shown version, or this phone for an edit that is not sent. A limit is new on the phones when the open versions have no version before them in common, and the phone knows all versions before them. The amount before is from the history of the versions. The app gives it only when all open versions have the same parent versions and the same amount before. An expense that is now smaller has an amount before and a phone only when the shown version made the amount smaller.
 
 ### 10. The start day is one item with its plan (D-6)
 

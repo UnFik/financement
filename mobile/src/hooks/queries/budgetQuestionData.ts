@@ -52,7 +52,6 @@ function movesAfter(
   option: MoveQuestion['options'][number],
   now: number,
 ) {
-  const rivals = question.options.filter(isMove).map(({ moveId }) => moveId);
   const moveId = isMove(option) ? option.moveId : question.id;
   const present = state.allMoves.find(({ id }) => id === moveId);
   const values = isMove(option)
@@ -61,8 +60,7 @@ function movesAfter(
         moves: state.allMoves,
         hidden: state.hidden,
         moveId,
-        rivalIds:
-          moveId === question.id ? rivals.filter((id) => id !== question.id) : [question.id],
+        rivalIds: option.replacedIds,
       })
     : present && { ...present.values, deleted_at: now };
   return state.allMoves.map((move) =>

@@ -12,9 +12,46 @@ export interface MoveConflict {
   readonly moveId: string;
   readonly rivalIds: readonly string[];
   readonly limits: readonly WaitingLimit[];
+  readonly isOneExcess: boolean;
 }
 
 const sidesOf = ({ values }: PlacedMove) => [values.source_id, values.target_id];
+
+export const replacedBy = (
+  { moveId, rivalIds, isOneExcess }: Omit<MoveConflict, 'limits'>,
+  chosenId: string,
+): readonly string[] => {
+  if (chosenId === moveId) return rivalIds;
+  return isOneExcess ? [moveId, ...rivalIds].filter((id) => id !== chosenId) : [moveId];
+};
+
+function joinExcesses(
+  conflicts: readonly MoveConflict[],
+  moves: readonly PlacedMove[],
+): MoveConflict[] {
+  const targetOf = (moveId: string) => moves.find(({ id }) => id === moveId)?.values.target_id;
+  const joined: MoveConflict[] = [];
+  for (const conflict of conflicts) {
+    const { moveId, rivalIds } = conflict;
+    const target = targetOf(moveId);
+    const isOneExcess = rivalIds.length > 0 && rivalIds.every((id) => targetOf(id) === target);
+    const found = joined.findIndex(
+      (other) =>
+        isOneExcess &&
+        other.isOneExcess &&
+        targetOf(other.moveId) === target &&
+        rivalIds.some((id) => other.rivalIds.includes(id)),
+    );
+    const first = joined[found];
+    if (!first) {
+      joined.push({ ...conflict, isOneExcess });
+      continue;
+    }
+    const all = new Set([...first.rivalIds, moveId, ...rivalIds]);
+    joined[found] = { ...first, rivalIds: [...all] };
+  }
+  return joined;
+}
 
 export function moveConflicts(
   { states, counted, marks }: MoveResult,
@@ -26,7 +63,7 @@ export function moveConflicts(
   for (const { moveId, limitIds } of marks) {
     marked.set(moveId, new Set([...(marked.get(moveId) ?? []), ...limitIds]));
   }
-  return [...marked].flatMap(([moveId, markedIds]) => {
+  const found = [...marked].flatMap(([moveId, markedIds]) => {
     const move = moves.find(({ id }) => id === moveId);
     if (!move || !sidesOf(move).every((side) => limitIds.has(side) && !hidden.has(side))) return [];
     const isRival = (other: PlacedMove) =>
@@ -45,8 +82,9 @@ export function moveConflicts(
           const { typed: amount, isDeleted } = state.waiting ?? state;
           return [{ limitId, amount, isDeleted }];
         });
-    return [{ moveId, rivalIds, limits }];
+    return [{ moveId, rivalIds, limits, isOneExcess: false }];
   });
+  return joinExcesses(found, moves);
 }
 
 export interface MoveSelection {

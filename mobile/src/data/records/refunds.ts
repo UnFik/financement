@@ -1,6 +1,7 @@
 import { toCategoryLabel, readCategoryRow } from '@/data/categories/categoryRows';
 import { todayOf, type DataContext } from '@/data/context';
 import type { Sql } from '@/data/database/types';
+import { readPhoneNames, readPhoneOfItem, type PhoneOfChange } from '@/data/sync/phoneOfItem';
 import type { CategoryLabel, WriteEffects } from '@/data/types';
 import { noEffects, writeWithWallets } from '@/data/wallets/walletEffects';
 import { DomainError } from '@/domain/errors';
@@ -35,7 +36,7 @@ export interface RefundChange {
   readonly date: LocalDate;
 }
 
-export interface ExpenseRefund {
+export interface ExpenseRefund extends PhoneOfChange {
   readonly id: string;
   readonly category: CategoryLabel;
   readonly amount: Money;
@@ -203,6 +204,7 @@ export function getExpenseRefunds(
       left.push({ category: await readLabel(sql, categoryId), amount });
     }
     const listed: ExpenseRefund[] = [];
+    const phoneOf = await readPhoneNames(sql);
     for (const row of rows) {
       const categoryId = row.category_id ?? expense.row.category_id;
       if (categoryId === null) continue;
@@ -212,6 +214,7 @@ export function getExpenseRefunds(
         amount: money(row.amount, expense.row.currency),
         date: row.local_date,
         isCounted: row.is_counted === 1,
+        ...(await readPhoneOfItem(sql, phoneOf, { type: 'refund', id: row.id })),
       });
     }
     return { canRefund: canRefund(shape, refunds), left, refunds: listed };

@@ -1,7 +1,11 @@
 import type { Sql } from '@/data/database/types';
+import { readCategoryRow, toCategoryLabel } from '@/data/categories/categoryRows';
 import { activeRefunds, readRefunds, type RefundValues } from '@/data/records/refundRows';
+import type { CategoryLabel } from '@/data/types';
 import type { LocalDate } from '@/domain/localDate';
 import { money, type Money } from '@/domain/money';
+import { changeTimeOf } from '@/domain/sync/values';
+import { readDeletingPhone, readSmallerAmount, type ExpenseChange } from './changeFacts';
 import type { ItemRef } from './outbox';
 import { readPhoneOfItem, type PhoneOf, type PhoneOfChange } from './phoneOfItem';
 import { distinct, readQuestions, type BudgetItem } from './questions';
@@ -12,6 +16,7 @@ export type RefundVersionOption = PhoneOfChange & {
   readonly amount: Money;
   readonly date: LocalDate;
   readonly isDeleted: boolean;
+  readonly time: number | null;
 };
 
 export type QuestionRefund = PhoneOfChange & {
@@ -19,6 +24,7 @@ export type QuestionRefund = PhoneOfChange & {
   readonly amount: Money;
   readonly date: LocalDate;
   readonly isCounted: boolean;
+  readonly time: number | null;
 };
 
 interface RefundedExpenseSummary {
@@ -26,6 +32,8 @@ interface RefundedExpenseSummary {
   readonly expenseId: string;
   readonly name: string;
   readonly amount: Money;
+  readonly category: CategoryLabel | null;
+  readonly time: number | null;
   readonly refunds: readonly QuestionRefund[];
 }
 
@@ -37,9 +45,11 @@ export type RefundQuestion =
       readonly shownId: string;
       readonly options: readonly RefundVersionOption[];
     }
-  | (RefundedExpenseSummary & { readonly kind: 'refunds'; readonly options: readonly never[] })
+  | (RefundedExpenseSummary &
+      ExpenseChange & { readonly kind: 'refunds'; readonly options: readonly never[] })
   | (RefundedExpenseSummary & {
       readonly kind: 'refunded_deletion';
+      readonly deletedBy: PhoneOfChange | null;
       readonly options: readonly { readonly id: string }[];
     });
 
@@ -48,13 +58,16 @@ interface Expense {
   readonly name: string;
   readonly amount: number;
   readonly currency: Money['currency'];
+  readonly category_id: string | null;
+  readonly updated_at: number;
+  readonly deleted_at: number | null;
 }
 
 const versionQuestions = (sql: Sql) => readQuestions<BudgetItem>(sql, ['refund']);
 
 const deletedExpenses = (sql: Sql) =>
   sql.all<Expense>(
-    `SELECT id, name, amount, currency FROM records
+    `SELECT id, name, amount, currency, category_id, updated_at, deleted_at FROM records
      WHERE deleted_at IS NOT NULL AND EXISTS (
        SELECT 1 FROM refunds WHERE expense_id = records.id AND refunds.deleted_at IS NULL
      ) ORDER BY local_date, id`,
@@ -62,7 +75,7 @@ const deletedExpenses = (sql: Sql) =>
 
 const overRefunded = (sql: Sql) =>
   sql.all<Expense>(
-    `SELECT id, name, amount, currency FROM records
+    `SELECT id, name, amount, currency, category_id, updated_at, deleted_at FROM records
      WHERE EXISTS (
        SELECT 1 FROM refunds
        WHERE expense_id = records.id AND refunds.deleted_at IS NULL AND is_counted = 0
@@ -75,7 +88,9 @@ export async function listRefundQuestionItems(sql: Sql): Promise<ItemRef[]> {
   return [...versions, ...expenses.map(({ id }) => ({ type: 'record' as const, id }))];
 }
 
-async function toSummary(sql: Sql, phoneOf: PhoneOf, { id, name, amount, currency }: Expense) {
+async function toSummary(sql: Sql, phoneOf: PhoneOf, expense: Expense) {
+  const { id, name, amount, currency, category_id: categoryId } = expense;
+  const category = categoryId && toCategoryLabel(await readCategoryRow(sql, categoryId));
   const refunds: QuestionRefund[] = [];
   for (const row of activeRefunds(await readRefunds(sql, id))) {
     refunds.push({
@@ -83,10 +98,18 @@ async function toSummary(sql: Sql, phoneOf: PhoneOf, { id, name, amount, currenc
       amount: money(row.amount, currency),
       date: row.local_date,
       isCounted: row.is_counted === 1,
+      time: changeTimeOf(row),
       ...(await readPhoneOfItem(sql, phoneOf, { type: 'refund', id: row.id })),
     });
   }
-  return { expenseId: id, name, amount: money(amount, currency), refunds };
+  return {
+    expenseId: id,
+    name,
+    amount: money(amount, currency),
+    category: category || null,
+    time: changeTimeOf(expense),
+    refunds,
+  };
 }
 
 function toVersionQuestion(
@@ -104,6 +127,7 @@ function toVersionQuestion(
         amount: money(values.amount),
         date: values.local_date,
         isDeleted: key === 'deleted',
+        time: changeTimeOf(values),
         ...phoneOf(phone),
       },
     ];
@@ -125,12 +149,25 @@ export async function readRefundQuestions(sql: Sql, phoneOf: PhoneOf): Promise<R
       kind: 'refunded_deletion',
       id: `deletion:${expense.id}`,
       ...summary,
+      deletedBy: await readDeletingPhone(sql, phoneOf, { type: 'record', id: expense.id }),
       options: [{ id: `keep:${ids}` }, { id: `delete:${ids}` }],
     });
   }
   for (const expense of await overRefunded(sql)) {
     const summary = await toSummary(sql, phoneOf, expense);
-    questions.push({ kind: 'refunds', id: `refunds:${expense.id}`, ...summary, options: [] });
+    const change = await readSmallerAmount(
+      sql,
+      phoneOf,
+      { type: 'record', id: expense.id },
+      expense,
+    );
+    questions.push({
+      kind: 'refunds',
+      id: `refunds:${expense.id}`,
+      ...summary,
+      ...change,
+      options: [],
+    });
   }
   return questions;
 }

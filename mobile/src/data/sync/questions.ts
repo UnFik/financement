@@ -7,12 +7,13 @@ import { isSameValue, type ItemValues } from '@/domain/sync/values';
 import { applyItem } from './applyItem';
 import { hasEachNeed, readHistory, readNeeds } from './items';
 import type { ItemRef } from './outbox';
+import { readPhoneNames } from './phoneOfItem';
 import { addVersion, prepareItem } from './prepare';
 import { removeItem } from './removal';
 import { followStageOneRules } from './settle';
 import { refreshShownNames } from './shownNames';
 import { SyncError } from './syncRequest';
-import { readState, type SyncContext } from './syncState';
+import type { SyncContext } from './syncState';
 import { allRemovals, readVersions, type KnownVersions } from './versionRows';
 
 export interface QuestionItem {
@@ -112,17 +113,6 @@ export async function listQuestionItems({
   database,
 }: Pick<DataContext, 'database'>): Promise<QuestionItem[]> {
   return (await readQuestions<QuestionItem>(database, listedTypes)).map(({ item }) => item);
-}
-
-export async function readPhoneNames(sql: Sql) {
-  const state = await readState(sql);
-  const names = await sql.all<{ id: string; name: string | null }>(
-    'SELECT phone_id AS id, name FROM sync_phones',
-  );
-  return (phone: string) => ({
-    phoneName: names.find((entry) => entry.id === phone)?.name ?? null,
-    isThisPhone: phone === state?.phone_id,
-  });
 }
 
 export async function listQuestions(context: SyncContext): Promise<Question[]> {

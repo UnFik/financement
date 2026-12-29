@@ -8,22 +8,28 @@ import type { Sql } from '@/data/database/types';
 import type { NewWarning } from '@/data/types';
 import type { WarningCause } from '@/domain/budgets/budgetWarning';
 import type { LimitValues, MoveValues, PlacedLimit } from '@/domain/budgets/budgetValues';
-import { moveConflicts, selectedMove, type MoveConflict } from '@/domain/budgets/moveChoice';
+import {
+  moveConflicts,
+  replacedBy,
+  selectedMove,
+  type MoveConflict,
+} from '@/domain/budgets/moveChoice';
 import { isReceivedAfter } from '@/domain/budgets/moveState';
 import { startOfLimit } from '@/domain/budgets/periodLimits';
 import type { LocalDate } from '@/domain/localDate';
 import { money, type Money } from '@/domain/money';
+import { changeTimeOf } from '@/domain/sync/values';
+import { commonAmountBefore, isAddedOnEachPhone } from './changeFacts';
 import type { ItemRef } from './outbox';
 import {
   distinct,
   prepareWaitingEdits,
-  readPhoneNames,
   readQuestions,
   selectVersion,
   type BudgetItem,
   type SelectionResult,
 } from './questions';
-import { readPhoneOfItem, type PhoneOf, type PhoneOfChange } from './phoneOfItem';
+import { readPhoneNames, readPhoneOfItem, type PhoneOf, type PhoneOfChange } from './phoneOfItem';
 import type { SyncContext } from './syncState';
 import {
   listRefundQuestionItems,
@@ -41,6 +47,7 @@ export interface LimitSummary {
 export interface LimitAmount extends LimitSummary, PhoneOfChange {
   readonly amount: Money;
   readonly isDeleted: boolean;
+  readonly time: number | null;
 }
 
 export interface MoveSummary {
@@ -51,11 +58,17 @@ export interface MoveSummary {
 }
 
 export type VersionOption = LimitAmount & { readonly id: string };
-export type MoveOption = MoveSummary & PhoneOfChange & { readonly id: string };
+export type MoveOption = MoveSummary &
+  PhoneOfChange & {
+    readonly id: string;
+    readonly time: number | null;
+    readonly replacedIds: readonly string[];
+  };
 
 export type StartDayOption = PhoneOfChange & {
   readonly id: string;
   readonly startDay: number;
+  readonly time: number | null;
 };
 
 export interface KeptLimitsOption {
@@ -68,6 +81,8 @@ export type BudgetQuestion =
   | (LimitSummary & {
       readonly kind: 'limit';
       readonly id: string;
+      readonly isAdded: boolean;
+      readonly previousAmount: Money | null;
       readonly shownId: string;
       readonly options: readonly VersionOption[];
     })
@@ -181,12 +196,24 @@ function toLimitQuestion(
         ...phoneOf(phone),
         amount: money(values.amount),
         isDeleted: key === 'deleted',
+        time: changeTimeOf(values),
       },
     ];
   });
   const shownKey = shown.key;
   const shownId = distinct(open).find(({ key }) => key === shownKey)?.id ?? shown.id;
-  return [{ kind: 'limit', id: item.id, shownId, options, ...summaryOf(state, item.id, present) }];
+  const before = commonAmountBefore(known);
+  return [
+    {
+      kind: 'limit',
+      id: item.id,
+      isAdded: isAddedOnEachPhone(known),
+      previousAmount: before === null ? null : money(before),
+      shownId,
+      options,
+      ...summaryOf(state, item.id, present),
+    },
+  ];
 }
 
 function toStartDayQuestion(
@@ -195,11 +222,15 @@ function toStartDayQuestion(
 ): BudgetQuestion[] {
   const { shown, open } = known.resolution;
   if (!shown) return [];
-  const options = distinct(open).map(({ id, phone, key }) => ({
-    id,
-    startDay: Number(key),
-    ...phoneOf(phone),
-  }));
+  const options = distinct(open).map(({ id, phone, key }) => {
+    const values = known.contents.get(id)?.values;
+    return {
+      id,
+      startDay: Number(key),
+      time: values ? changeTimeOf(values) : null,
+      ...phoneOf(phone),
+    };
+  });
   const shownId = options.find(({ startDay }) => startDay === Number(shown.key))?.id ?? shown.id;
   return [{ kind: 'start_day', id: startDayId(), shownId, options }];
 }
@@ -208,8 +239,9 @@ async function toMoveQuestion(
   sql: Sql,
   state: BudgetState,
   phoneOf: PhoneOf,
-  { moveId, rivalIds, limits }: MoveConflict,
+  conflict: MoveConflict,
 ): Promise<BudgetQuestion> {
+  const { moveId, rivalIds, limits } = conflict;
   const moveOption = async (id: string): Promise<MoveOption> => {
     const { values } = state.allMoves.find((move) => move.id === id)!;
     const categoryOf = (limitId: string) =>
@@ -220,6 +252,8 @@ async function toMoveQuestion(
       sourceCategoryId: categoryOf(values.source_id),
       targetCategoryId: categoryOf(values.target_id),
       amount: money(values.amount),
+      time: changeTimeOf(values),
+      replacedIds: replacedBy(conflict, id),
       ...(await readPhoneOfItem(sql, phoneOf, { type: 'move', id })),
     };
   };
@@ -233,6 +267,7 @@ async function toMoveQuestion(
       ...(await readPhoneOfItem(sql, phoneOf, { type: 'limit', id: limitId })),
       amount: money(amount),
       isDeleted,
+      time: changeTimeOf(values),
     });
   }
   if (kept.length > 0) {
@@ -258,6 +293,7 @@ async function toDuplicateQuestion(
       ...(await readPhoneOfItem(sql, phoneOf, { type: 'limit', id: limit.id })),
       amount: money(amount),
       isDeleted: false,
+      time: changeTimeOf(limit.values),
     });
   }
   return { kind: 'duplicate', id, categoryId, periodStart, shownId: options[0]!.id, options };
@@ -301,7 +337,7 @@ async function answerMove(
   const chosen = optionId.startsWith('move:') ? optionId.slice('move:'.length) : null;
   const moveId = chosen ?? id;
   const present = state.allMoves.find((move) => move.id === moveId)!.values;
-  const rivalIds = chosen === id ? conflict.rivalIds : [id];
+  const rivalIds = replacedBy(conflict, moveId);
   const selected: MoveValues | null =
     chosen === null
       ? { ...present, deleted_at: context.now() }

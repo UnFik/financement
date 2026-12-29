@@ -36,3 +36,9 @@ export function comparisonKey(type: string, values: ItemValues | null): string {
 
 export const isSameValue = (first: unknown, second: unknown) =>
   JSON.stringify(inKeyOrder(first, [])) === JSON.stringify(inKeyOrder(second, []));
+
+export function changeTimeOf(values: object): number | null {
+  const { updated_at: updated, deleted_at: deleted } = values as Record<string, unknown>;
+  const time = deleted ?? updated;
+  return typeof time === 'number' ? time : null;
+}

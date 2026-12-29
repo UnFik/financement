@@ -290,15 +290,10 @@ describe('the decision for a move', () => {
     await move(second, 'travel');
     await move(third, 'shop');
     await mustSync(second, third, first);
-    const row = { name: 'Pindah batas, Untuk Makan & Minum, 2 sumber, Pilih' };
 
     await open(first);
-    await heading('2 data perlu dipilih');
-    await fireEvent.press(screen.getAllByRole('button', row)[0]!);
-    await press('Pakai dari Belanja Harian');
-    await expectPath(/^\/account\/sync$/);
     await heading('1 data perlu dipilih');
-    await press(row.name);
+    await press('Pindah batas, Untuk Makan & Minum, 3 sumber, Pilih');
     await press('Pakai dari Belanja Harian');
     await answered();
     expect(await limitsOf(first)).toMatchObject({
