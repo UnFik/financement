@@ -1,0 +1,10 @@
+{
+  "listen": "127.0.0.1:8787",
+  "base_url": "http://127.0.0.1:8787",
+  "data_folder": "/absolute/path/financement-server/data",
+  "key_file": "/absolute/path/financement-server/keys/server.key",
+  "mail": {
+    "kind": "folder",
+    "folder": "/absolute/path/financement-server/mail"
+  }
+}

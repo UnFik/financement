@@ -1,0 +1,9 @@
+/financement-server
+/config.json
+/data/
+/keys/
+/mail/
+*.key
+*.db*
+*.eml
+*.log

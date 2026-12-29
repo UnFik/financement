@@ -1,0 +1,59 @@
+package main
+
+import (
+	"context"
+	"errors"
+	"flag"
+	"fmt"
+	"io"
+	"log/slog"
+	"os"
+	"os/signal"
+	"path/filepath"
+	"syscall"
+
+	"financement/server/internal/config"
+	"financement/server/internal/store"
+)
+
+func main() {
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	if err := run(ctx, os.Args[1:], os.Stderr); err != nil {
+		fmt.Fprintln(os.Stderr, "financement-server:", err)
+		os.Exit(1)
+	}
+}
+
+func run(ctx context.Context, arguments []string, output io.Writer) error {
+	if len(arguments) == 0 || arguments[0] != "serve" {
+		return errors.New("use: financement-server serve -config <file>")
+	}
+	flags := flag.NewFlagSet("serve", flag.ContinueOnError)
+	flags.SetOutput(output)
+	path := flags.String("config", "", "the settings file")
+	if err := flags.Parse(arguments[1:]); err != nil {
+		return err
+	}
+	settings, err := config.Read(*path)
+	if err != nil {
+		return err
+	}
+	return serve(ctx, settings, slog.New(slog.NewJSONHandler(output, nil)))
+}
+
+func serve(ctx context.Context, settings config.Settings, log *slog.Logger) (err error) {
+	keys, err := config.ReadKeys(settings.KeyFile)
+	if err != nil {
+		return err
+	}
+	data, err := store.Open(ctx, filepath.Join(settings.DataFolder, "server.db"), keys.Database)
+	if err != nil {
+		return err
+	}
+	defer func() { err = errors.Join(err, data.Close()) }()
+	log.Info("started")
+	<-ctx.Done()
+	log.Info("stopped")
+	return nil
+}
