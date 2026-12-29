@@ -89,7 +89,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 ## 7. Sync screens (Mobile Developer 2)
 
 - [ ] 7.1 Add the decision for a limit, a move, a start day and refunds. Test: each scenario of `budget-sync` with a mark, with two and three versions, and the number on "Sinkronisasi" (SINK-5, SINK-6)
-- [ ] 7.2 Change the text of the consent. Test: each scenario of "The consent includes the budgets" (PRIV-7)
+- [x] 7.2 Change the text of the consent. Test: each scenario of "The consent includes the budgets" (PRIV-7)
 
 ## 8. Server (Backend Developer)
 

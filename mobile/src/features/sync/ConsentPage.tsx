@@ -61,6 +61,7 @@ export function ConsentPage({ count, onAgree, onRefuse, onBack }: ConsentPagePro
         {[
           t('sync.consentVisibleEmail'),
           t('sync.consentVisibleSends'),
+          t('sync.consentVisibleUse'),
           t('sync.consentVisibleItems'),
           t('sync.consentVisiblePhones'),
           t('sync.consentVisibleRemoval'),

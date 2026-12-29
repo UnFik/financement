@@ -45,18 +45,18 @@ export const sync = {
   consentAi:
     'Foto struk yang dibaca AI tidak memakai kunci ini, karena AI harus melihat fotonya. Fitur itu belum ada di tahap ini.',
   consentHidden: 'Tidak terlihat oleh server',
-  consentHiddenText: 'Nominal, nama, kategori, dompet, tanggal, dan isi catatan tambahan',
+  consentHiddenText:
+    'Nominal, nama, kategori, dompet, tanggal, isi catatan tambahan, batas anggaran, awal bulan, dan pengembalian dana',
   consentNo: 'Tetap di HP ini',
   consentPurpose: 'Gunanya',
   consentPurposeText: 'Cadangan, dan bisa dibuka di HP lain',
   consentSent: 'Yang dikirim',
-  consentSentText: '%{records} pribadi dan saldonya',
+  consentSentText: '%{records} dan saldonya, batas anggaran, awal bulan, serta pengembalian dana',
   consentStop: 'Bisa dihentikan',
   consentStopText: 'Salinan di server bisa kamu hapus',
   consentStorage:
     'Salinan aktif disimpan selama sinkronisasi menyala. Setelah kamu hapus, cadangan server menyimpan salinan terkunci paling lama 30 hari.',
-  consentText:
-    'HP ini mengunci catatanmu sebelum dikirim. Server dan tim kami tidak bisa membacanya.',
+  consentText: 'HP ini mengunci datamu sebelum dikirim. Server dan tim kami tidak bisa membacanya.',
   consentTitle: 'Aktifkan sinkronisasi?',
   consentVisible: 'Tetap terlihat oleh server',
   consentVisibleEmail: 'Email, serta kapan akun dibuat dan dipakai',
@@ -66,6 +66,8 @@ export const sync = {
   consentVisiblePhones: 'Jumlah HP, dan kapan HP ditambah atau dilepas',
   consentVisibleRemoval: 'Kapan data dihapus permanen',
   consentVisibleSends: 'Waktu dan ukuran setiap kiriman, serta jumlah perubahannya',
+  consentVisibleUse:
+    'Apakah akun ini memakai anggaran atau pengembalian dana, serta jumlah perubahannya, tetapi tidak isinya',
   consentVisibleShared: 'Kalau nanti ada dompet bersama: siapa berbagi dengan siapa',
   consentYes: 'Izinkan dan sinkronkan',
   copyReplaced: 'Sinkronisasi berubah di HP lain',
