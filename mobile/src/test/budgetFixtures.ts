@@ -31,7 +31,7 @@ export async function createBudgetFixtures(driver?: Driver) {
         sourceCategoryId: category(from),
         targetCategoryId: category(to),
         amount: rupiah(whole),
-      }),
+      }).then(({ isMoved }) => isMoved),
     offer: (start = currentStart) => getCopyOffer(data, start),
     copy: (start = currentStart) => copyLimits(data, start),
     card: async (key: BuiltInCategoryKey, start = currentStart) => {

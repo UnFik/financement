@@ -40,7 +40,7 @@ describe('trash', () => {
     await saveRecord(data, fixtures.expense({ id: 'lunch', amount: rupiah(32_000) }));
     await saveRecord(data, fixtures.expense());
     const before = await numbers();
-    expect(await deleteRecord(data, 'coffee')).toEqual([]);
+    expect(await deleteRecord(data, 'coffee')).toHaveProperty('activated', []);
     expect(await numbers()).toMatchObject({
       cash: rupiah(168_000),
       totals: { moneyOut: rupiah(32_000) },
@@ -50,7 +50,7 @@ describe('trash', () => {
     expect(await listDeletedRecords(data)).toMatchObject([
       { record: { name: 'Kopi', amount: rupiah(18_000) }, deletedDate: today, daysLeft: 30 },
     ]);
-    expect(await restoreRecord(data, 'coffee')).toEqual([]);
+    expect(await restoreRecord(data, 'coffee')).toHaveProperty('activated', []);
     expect(await numbers()).toEqual(before);
     expect(await listDeletedRecords(data)).toEqual([]);
   });
@@ -179,11 +179,11 @@ describe('trash', () => {
     await fixtures.addWallet('daily', 18_000);
     await saveRecord(data, fixtures.expense({ walletId: 'daily' }));
     await archive('daily');
-    expect(await deleteRecord(data, 'coffee')).toEqual([
+    expect(await deleteRecord(data, 'coffee')).toHaveProperty('activated', [
       { id: 'daily', name: 'daily', type: 'cash', balance: rupiah(18_000) },
     ]);
     expect(await fixtures.wallet('daily')).toMatchObject({ isArchived: false });
-    expect(await restoreRecord(data, 'coffee')).toEqual([]);
+    expect(await restoreRecord(data, 'coffee')).toHaveProperty('activated', []);
     expect(await fixtures.wallet('daily')).toMatchObject({ isArchived: false });
   });
 
@@ -192,9 +192,9 @@ describe('trash', () => {
     await saveRecord(data, fixtures.income({ walletId: 'daily' }));
     await deleteRecord(data, 'salary');
     await archive('daily');
-    expect(await restoreRecord(data, 'salary')).toMatchObject([
-      { id: 'daily', balance: rupiah(50_000) },
-    ]);
+    expect(await restoreRecord(data, 'salary')).toMatchObject({
+      activated: [{ id: 'daily', balance: rupiah(50_000) }],
+    });
   });
 
   it('decision 73: a restore moves the balance date back and keeps the opening balance', async () => {

@@ -52,7 +52,7 @@ export function ChangeRecord({ id, start, wallets, categories, feeCategory }: Ch
     id,
     readForm: () => form,
     mutation: useChangeRecord(),
-    onSaved: (activated) => {
+    onSaved: ({ activated }) => {
       leaving.allowLeave();
       router.dismissTo({
         pathname: '/records/[id]',

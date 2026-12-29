@@ -1,8 +1,8 @@
 import { toCategoryLabel, readCategoryRow } from '@/data/categories/categoryRows';
 import { todayOf, type DataContext } from '@/data/context';
 import type { Sql } from '@/data/database/types';
-import type { ActivatedWallet, CategoryLabel } from '@/data/types';
-import { writeWithWallets } from '@/data/wallets/walletEffects';
+import type { CategoryLabel, WriteEffects } from '@/data/types';
+import { noEffects, writeWithWallets } from '@/data/wallets/walletEffects';
 import { DomainError } from '@/domain/errors';
 import { addDays, daysBetween, type LocalDate } from '@/domain/localDate';
 import { money, type Money } from '@/domain/money';
@@ -89,7 +89,7 @@ function writeRefund(
   context: DataContext,
   expense: SavedRecord,
   write: () => Promise<void>,
-): Promise<ActivatedWallet[]> {
+): Promise<WriteEffects> {
   const walletIds = [expense.row.wallet_id];
   return writeWithWallets(sql, context, { walletIds }, async () => {
     await write();
@@ -100,9 +100,9 @@ function writeRefund(
 export function saveRefund(
   context: DataContext,
   { id, expenseId, categoryId, amount, date }: NewRefund,
-): Promise<readonly ActivatedWallet[]> {
+): Promise<WriteEffects> {
   return context.database.write(async (sql) => {
-    if (await findRefund(sql, id)) return [];
+    if (await findRefund(sql, id)) return noEffects;
     const expense = await readExpense(sql, expenseId);
     if (expense.row.deleted_at !== null) throw new DomainError('record_not_found');
     const isSplit = expense.parts.length > 0;
@@ -131,7 +131,7 @@ export function saveRefund(
 export function changeRefund(
   context: DataContext,
   { id, amount, date }: RefundChange,
-): Promise<readonly ActivatedWallet[]> {
+): Promise<WriteEffects> {
   return context.database.write(async (sql) => {
     const before = await readRefund(sql, id);
     if (before.deleted_at !== null) throw new DomainError('refund_not_found');
@@ -151,13 +151,10 @@ export function changeRefund(
   });
 }
 
-export function deleteRefund(
-  context: DataContext,
-  id: string,
-): Promise<readonly ActivatedWallet[]> {
+export function deleteRefund(context: DataContext, id: string): Promise<WriteEffects> {
   return context.database.write(async (sql) => {
     const before = await readRefund(sql, id);
-    if (before.deleted_at !== null) return [];
+    if (before.deleted_at !== null) return noEffects;
     const expense = await readExpense(sql, before.expense_id);
     return writeRefund(sql, context, expense, () =>
       updateRefund(sql, context, before, {
@@ -168,13 +165,10 @@ export function deleteRefund(
   });
 }
 
-export function restoreRefund(
-  context: DataContext,
-  id: string,
-): Promise<readonly ActivatedWallet[]> {
+export function restoreRefund(context: DataContext, id: string): Promise<WriteEffects> {
   return context.database.write(async (sql) => {
     const before = await readRefund(sql, id);
-    if (before.deleted_date === null) return [];
+    if (before.deleted_date === null) return noEffects;
     if (before.deleted_date <= addDays(todayOf(context), -daysInTrash)) {
       throw new DomainError('refund_not_found');
     }

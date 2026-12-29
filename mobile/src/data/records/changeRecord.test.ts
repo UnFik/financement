@@ -33,7 +33,10 @@ describe('changeRecord', () => {
 
   it('CAT-5: a change of the amount changes the balance and the totals', async () => {
     await saveRecord(data, fixtures.expense());
-    expect(await change(fixtures.expense({ amount: rupiah(20_000) }))).toEqual([]);
+    expect(await change(fixtures.expense({ amount: rupiah(20_000) }))).toHaveProperty(
+      'activated',
+      [],
+    );
     expect(await fixtures.balanceOf('cash')).toEqual(rupiah(80_000));
     expect(await getPeriodTotals(data, december)).toMatchObject({ moneyOut: rupiah(20_000) });
   });
@@ -221,11 +224,11 @@ describe('changeRecord', () => {
 
     it('decision 72: is active again when it gets a balance', async () => {
       const input = fixtures.expense({ walletId: 'daily', amount: rupiah(10_000) });
-      expect(await change(input)).toEqual([
+      expect(await change(input)).toHaveProperty('activated', [
         { id: 'daily', name: 'daily', type: 'cash', balance: rupiah(8_000) },
       ]);
       expect(await fixtures.wallet('daily')).toMatchObject({ isArchived: false });
-      expect(await change(fixtures.expense({ walletId: 'daily' }))).toEqual([]);
+      expect(await change(fixtures.expense({ walletId: 'daily' }))).toHaveProperty('activated', []);
       expect(await fixtures.wallet('daily')).toMatchObject({
         isArchived: false,
         balance: rupiah(0),
@@ -233,13 +236,16 @@ describe('changeRecord', () => {
     });
 
     it('is active again when its record goes to a different wallet', async () => {
-      expect(await change(fixtures.expense())).toMatchObject([
-        { id: 'daily', balance: rupiah(18_000) },
-      ]);
+      expect(await change(fixtures.expense())).toMatchObject({
+        activated: [{ id: 'daily', balance: rupiah(18_000) }],
+      });
     });
 
     it('stays archived when only the name changes', async () => {
-      expect(await change(fixtures.expense({ walletId: 'daily', name: 'Teh' }))).toEqual([]);
+      expect(await change(fixtures.expense({ walletId: 'daily', name: 'Teh' }))).toHaveProperty(
+        'activated',
+        [],
+      );
       expect(await fixtures.wallet('daily')).toMatchObject({ isArchived: true });
     });
 

@@ -1,8 +1,8 @@
 import { todayOf, type DataContext } from '@/data/context';
 import type { Sql } from '@/data/database/types';
 import { findRemovable, removeItem } from '@/data/sync/removal';
-import type { ActivatedWallet, MoneyRecord } from '@/data/types';
-import { writeWithWallets } from '@/data/wallets/walletEffects';
+import type { MoneyRecord, WriteEffects } from '@/data/types';
+import { noEffects, writeWithWallets } from '@/data/wallets/walletEffects';
 import { DomainError } from '@/domain/errors';
 import { addDays, daysBetween, type LocalDate } from '@/domain/localDate';
 import { deleteWithExpense, restoreWithExpense } from './expenseRefunds';
@@ -28,13 +28,10 @@ async function readWithFee(sql: Sql, id: string) {
   return { row: record.row, records: fee ? [record, fee] : [record] };
 }
 
-export function deleteRecord(
-  context: DataContext,
-  id: string,
-): Promise<readonly ActivatedWallet[]> {
+export function deleteRecord(context: DataContext, id: string): Promise<WriteEffects> {
   return context.database.write(async (sql) => {
     const { row, records } = await readWithFee(sql, id);
-    if (row.deleted_at !== null) return [];
+    if (row.deleted_at !== null) return noEffects;
     const deletion = { deleted_at: context.now(), deleted_date: todayOf(context) };
     const walletIds = [row.wallet_id, row.destination_wallet_id];
     return writeWithWallets(sql, context, { walletIds }, async () => {
@@ -44,13 +41,10 @@ export function deleteRecord(
   });
 }
 
-export function restoreRecord(
-  context: DataContext,
-  id: string,
-): Promise<readonly ActivatedWallet[]> {
+export function restoreRecord(context: DataContext, id: string): Promise<WriteEffects> {
   return context.database.write(async (sql) => {
     const { row, records } = await readWithFee(sql, id);
-    if (row.deleted_date === null || row.deleted_at === null) return [];
+    if (row.deleted_date === null || row.deleted_at === null) return noEffects;
     const deletedAt = row.deleted_at;
     if (row.deleted_date <= lastExpiredDate(context)) throw new DomainError('record_not_found');
     const walletIds = [row.wallet_id, row.destination_wallet_id];

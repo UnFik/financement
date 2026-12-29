@@ -21,8 +21,8 @@ export function TrashScreen() {
   if (error) throw error;
   const restore = (id: string) =>
     mutate(id, {
-      onSuccess: (wallets) =>
-        router.dismissTo({ pathname: '/records', params: activatedParams(wallets) }),
+      onSuccess: ({ activated }) =>
+        router.dismissTo({ pathname: '/records', params: activatedParams(activated) }),
     });
   return (
     <SafeAreaView style={[styles.page, { backgroundColor: colors.canvas }]}>

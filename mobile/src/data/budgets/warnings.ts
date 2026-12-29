@@ -1,5 +1,6 @@
 import { todayOf, type DataContext } from '@/data/context';
 import type { Sql } from '@/data/database/types';
+import type { CategoryLabel, NewWarning } from '@/data/types';
 import { tagOf } from '@/domain/budgets/startDayPlan';
 import {
   noWarnings,
@@ -20,7 +21,7 @@ const percentages = { near: 80, reached: 100 } as const;
 const thresholds: readonly Threshold[] = ['near', 'reached'];
 
 interface CurrentBudget {
-  readonly categoryId: string;
+  readonly category: CategoryLabel;
   readonly limitId: string;
   readonly use: BudgetUse;
 }
@@ -31,7 +32,7 @@ async function readCurrent(sql: Sql, context: Writer): Promise<CurrentBudget[]> 
   const { current } = openPeriods(state.plan, todayOf(context));
   const budgets = await listBudgets(sql, state, current);
   return budgets.map(({ category, isInherited, limitId: shownId, use }) => ({
-    categoryId: category.id,
+    category,
     limitId: isInherited ? limitId(category.id, current.start, tagOf(state.plan)) : shownId,
     use,
   }));
@@ -57,7 +58,7 @@ async function saveWarnings(
   cause: WarningCause,
 ) {
   const before = await readWarningState(sql, limit);
-  const { state } = warningAfter(before, use.level, cause);
+  const { state, warning } = warningAfter(before, use.level, cause);
   for (const threshold of thresholds) {
     const after = state[threshold];
     if (before[threshold].status !== 'waiting' || after.status === 'waiting') continue;
@@ -74,6 +75,7 @@ async function saveWarnings(
       ],
     );
   }
+  return warning && percentages[warning];
 }
 
 export async function withBudgetWarnings<Result>(
@@ -81,16 +83,20 @@ export async function withBudgetWarnings<Result>(
   context: Writer,
   cause: WarningCause,
   write: () => Promise<Result>,
-): Promise<Result> {
+): Promise<{ result: Result; warnings: NewWarning[] }> {
   const before = await readCurrent(sql, context);
   const result = await write();
+  const warnings: NewWarning[] = [];
   for (const budget of await readCurrent(sql, context)) {
-    const old = before.find(({ categoryId }) => categoryId === budget.categoryId)?.use;
+    const { category, use } = budget;
+    const old = before.find((found) => found.category.id === category.id)?.use;
     const isCloser =
       cause === 'record'
-        ? budget.use.used.amount > (old?.used.amount ?? 0)
-        : !old || budget.use.limit.amount < old.limit.amount;
-    if (isCloser) await saveWarnings(sql, context, budget, cause);
+        ? use.used.amount > (old?.used.amount ?? 0)
+        : !old || use.limit.amount < old.limit.amount;
+    if (!isCloser) continue;
+    const threshold = await saveWarnings(sql, context, budget, cause);
+    if (threshold) warnings.push({ category, threshold, use });
   }
-  return result;
+  return { result, warnings };
 }

@@ -1,7 +1,7 @@
 import { readCategories, readCategoryRow } from '@/data/categories/categoryRows';
 import { todayOf, type DataContext } from '@/data/context';
 import type { Sql } from '@/data/database/types';
-import type { Category } from '@/data/types';
+import type { Category, NewWarning } from '@/data/types';
 import type { LimitValues } from '@/domain/budgets/budgetValues';
 import { tagOf } from '@/domain/budgets/startDayPlan';
 import { DomainError } from '@/domain/errors';
@@ -63,14 +63,17 @@ export async function writeLimit(
   await saveLimitRow(sql, context, id, before, after);
 }
 
-export async function saveLimit(context: DataContext, input: LimitInput): Promise<void> {
+export async function saveLimit(
+  context: DataContext,
+  input: LimitInput,
+): Promise<readonly NewWarning[]> {
   const { categoryId, periodStart, amount } = input;
   throwProblems({
     amount: amountProblem(amount),
     category: categoryId === null ? 'missing' : undefined,
   });
-  if (categoryId === null) return;
-  await context.database.write(async (sql) => {
+  if (categoryId === null) return [];
+  return context.database.write(async (sql) => {
     const state = await readBudgetState(sql);
     const period = openPeriod(state.plan, todayOf(context), periodStart);
     const category = await readCategoryRow(sql, categoryId);
@@ -78,13 +81,18 @@ export async function saveLimit(context: DataContext, input: LimitInput): Promis
     const shown = findShown(state, period, categoryId);
     const isThere = shown !== null && !shown.now.isDeleted;
     if (!isThere && category.archived_at !== null) throw new DomainError('category_archived');
-    if (isThere && shown.now.limit === amount.amount) return;
-    await withBudgetWarnings(sql, context, isThere ? 'limit_changed' : 'limit_added', () =>
-      writeLimit(sql, context, state, period, categoryId, {
-        amount: amount.amount,
-        isDeleted: false,
-      }),
+    if (isThere && shown.now.limit === amount.amount) return [];
+    const { warnings } = await withBudgetWarnings(
+      sql,
+      context,
+      isThere ? 'limit_changed' : 'limit_added',
+      () =>
+        writeLimit(sql, context, state, period, categoryId, {
+          amount: amount.amount,
+          isDeleted: false,
+        }),
     );
+    return warnings;
   });
 }
 
@@ -130,11 +138,14 @@ export function getCopyOffer(context: DataContext, destinationStart: LocalDate) 
   });
 }
 
-export async function copyLimits(context: DataContext, destinationStart: LocalDate): Promise<void> {
-  await context.database.write(async (sql) => {
+export function copyLimits(
+  context: DataContext,
+  destinationStart: LocalDate,
+): Promise<readonly NewWarning[]> {
+  return context.database.write(async (sql) => {
     const state = await readBudgetState(sql);
     const { to, limits } = await findCopy(sql, context, state, destinationStart);
-    await withBudgetWarnings(sql, context, 'limit_copied', async () => {
+    const { warnings } = await withBudgetWarnings(sql, context, 'limit_copied', async () => {
       for (const { category, amount } of limits) {
         await writeLimit(sql, context, state, to, category.id, {
           amount: amount.amount,
@@ -142,5 +153,6 @@ export async function copyLimits(context: DataContext, destinationStart: LocalDa
         });
       }
     });
+    return warnings;
   });
 }

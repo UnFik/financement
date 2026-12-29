@@ -98,7 +98,7 @@ describe('refunds', () => {
       expect(await balance()).toBe(400_000);
       expect(await budgets.card('shopping')).toMatchObject({ used: 1_548_000 });
 
-      expect(await refund('back', 'shoes', 100_000)).toEqual([]);
+      expect(await refund('back', 'shoes', 100_000)).toHaveProperty('activated', []);
 
       expect(await balance()).toBe(500_000);
       expect(await budgets.card('shopping')).toMatchObject({
@@ -151,9 +151,9 @@ describe('refunds', () => {
       await archiveWallet(budgets.data, 'old');
       await archiveCategory(budgets.data, budgets.category('food'));
 
-      expect(await refund('back', 'lunch', 50_000)).toMatchObject([
-        { id: 'old', balance: rupiah(50_000) },
-      ]);
+      expect(await refund('back', 'lunch', 50_000)).toMatchObject({
+        activated: [{ id: 'old', balance: rupiah(50_000) }],
+      });
 
       expect(await budgets.wallet('old')).toMatchObject({ isArchived: false });
       expect(await state('lunch')).toMatchObject({

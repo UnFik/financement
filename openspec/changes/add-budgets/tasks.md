@@ -56,7 +56,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 - [x] 3.7 Store the given and suppressed warnings. Test: a warning does not come again after the app closes and opens (ANG-2, ANG-11)
 - [x] 3.8 Change `docs/architecture.md` for the new folders, tables and periods. Test: the document agrees with `design.md`
 - [x] 3.9 Make the reads of `present_records` use an index again. The view does not permit the partial indexes of migration 001, so the balance of each wallet reads all records. Change migration 006, because no user has it. Test: with 5,000 records and 10 wallets, the query plan of the balances, the totals and the list of a month has no full scan of `records`, the time of the wallet list is not more than 1.5 times the time at commit `65dfeb9`, and all balance tests pass (PRD 4.4)
-- [ ] 3.10 Give the new warnings of a write to its caller, for the message on the page. Test: a save returns the category and the threshold of each new warning one time, a suppressed warning is not in the result, and the result is empty when nothing is new (ANG-2, ANG-3)
+- [x] 3.10 Give the new warnings of a write to its caller, for the message on the page. Test: a save returns the category and the threshold of each new warning one time, a suppressed warning is not in the result, and the result is empty when nothing is new (ANG-2, ANG-3)
 
 ## 4. Sync of the budgets (Mobile Developer)
 

@@ -32,8 +32,8 @@ export function RecordDetailScreen() {
   const detail = record && recordDetail(record);
   const remove = () =>
     deletion.mutate(id, {
-      onSuccess: (wallets) =>
-        router.replace({ pathname: '/trash', params: activatedParams(wallets) }),
+      onSuccess: ({ activated }) =>
+        router.replace({ pathname: '/trash', params: activatedParams(activated) }),
       onError: () => setIsAsking(false),
     });
   return (

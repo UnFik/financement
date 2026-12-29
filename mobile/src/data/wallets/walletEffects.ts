@@ -1,7 +1,7 @@
 import { withBudgetWarnings } from '@/data/budgets/warnings';
 import type { DataContext } from '@/data/context';
 import type { Sql } from '@/data/database/types';
-import type { ActivatedWallet } from '@/data/types';
+import type { ActivatedWallet, WriteEffects } from '@/data/types';
 import type { LocalDate } from '@/domain/localDate';
 import { OpeningDateError } from '@/domain/wallets/openingDateError';
 import { readWallet, updateWallet } from './walletRows';
@@ -18,6 +18,8 @@ interface WalletEffects {
   readonly walletIds: WalletIds;
   readonly move?: OpeningMove;
 }
+
+export const noEffects: WriteEffects = { activated: [], warnings: [] };
 
 const uniqueIds = (ids: WalletIds) => [...new Set(ids.filter((id) => typeof id === 'string'))];
 
@@ -38,9 +40,9 @@ export async function writeWithWallets(
   context: DataContext,
   { walletIds, move }: WalletEffects,
   write: () => Promise<void>,
-): Promise<ActivatedWallet[]> {
+): Promise<WriteEffects> {
   const before = await readAll(sql, walletIds);
-  await withBudgetWarnings(sql, context, 'record', write);
+  const { warnings } = await withBudgetWarnings(sql, context, 'record', write);
   const activated: ActivatedWallet[] = [];
   for (const { id, openingBalance, openingDate, balance: oldBalance, isArchived } of before) {
     if (move && openingDate > move.date && move.walletIds.includes(id)) {
@@ -57,5 +59,5 @@ export async function writeWithWallets(
     await updateWallet(sql, context, id, { archived_at: null });
     activated.push({ id, name, type, balance });
   }
-  return activated;
+  return { activated, warnings };
 }

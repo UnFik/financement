@@ -55,6 +55,80 @@ describe('budget warnings', () => {
     await budgets.addWallet('cash', 10_000_000);
   });
 
+  describe('the new warnings of a write', () => {
+    const told = async (write: ReturnType<typeof spend>) =>
+      (await write).warnings.map(({ category, threshold, use }) => [
+        category.id,
+        threshold,
+        use.percentage,
+      ]);
+    const entertainment = () => budgets.category('entertainment');
+
+    beforeEach(() => budgets.limit('entertainment', 1_000_000));
+
+    it('ANG-2: returns the category and the threshold of each new warning one time', async () => {
+      expect(await told(spend('first', 800_000))).toEqual([[entertainment(), 80, 80]]);
+      expect(await told(spend('second', 10_000))).toEqual([]);
+      expect(await told(spend('third', 190_000))).toEqual([[entertainment(), 100, 100]]);
+      expect(await told(spend('fourth', 10_000))).toEqual([]);
+    });
+
+    it('ANG-2: returns nothing when the app saves the same record again', async () => {
+      await spend('first', 800_000);
+      expect(await spend('first', 800_000)).toEqual({ activated: [], warnings: [] });
+    });
+
+    it('ANG-3: does not return a suppressed warning', async () => {
+      expect(await told(spend('first', 1_050_000))).toEqual([[entertainment(), 100, 105]]);
+    });
+
+    it('ANG-3: returns the two categories of one split expense', async () => {
+      await budgets.limit('food', 100_000);
+      const split = budgets.expense({
+        id: 'split',
+        amount: rupiah(880_000),
+        parts: [
+          { categoryId: entertainment(), amount: rupiah(800_000) },
+          { categoryId: budgets.category('food'), amount: rupiah(80_000) },
+        ],
+      });
+      const found = await told(saveRecord(budgets.data, split));
+      expect(found).toHaveLength(2);
+      expect(found).toEqual(
+        expect.arrayContaining([
+          [entertainment(), 80, 80],
+          [budgets.category('food'), 80, 80],
+        ]),
+      );
+    });
+
+    it('ANG-2: returns the warning of a change, a restore and a deleted refund', async () => {
+      await spend('first', 500_000);
+      const changed = changeRecord(budgets.data, input('first', 850_000));
+      expect(await told(changed)).toEqual([[entertainment(), 80, 85]]);
+      await saveRefund(budgets.data, {
+        id: 'back',
+        expenseId: 'first',
+        categoryId: null,
+        amount: rupiah(100_000),
+        date: parseLocalDate('2026-12-21'),
+      });
+      await spend('second', 200_000);
+      const removed = deleteRefund(budgets.data, 'back');
+      expect(await told(removed)).toEqual([[entertainment(), 100, 105]]);
+      expect(await told(deleteRecord(budgets.data, 'second'))).toEqual([]);
+      expect(await told(restoreRecord(budgets.data, 'second'))).toEqual([]);
+    });
+
+    it('ANG-11: returns the 100% warning of a lower limit, and no 80% warning', async () => {
+      await spend('first', 700_000);
+      expect(await budgets.limit('entertainment', 800_000)).toEqual([]);
+      expect(await budgets.limit('entertainment', 600_000)).toMatchObject([
+        { category: { id: entertainment() }, threshold: 100 },
+      ]);
+    });
+  });
+
   describe('one warning for each threshold', () => {
     beforeEach(() => budgets.limit('entertainment', 1_000_000));
 

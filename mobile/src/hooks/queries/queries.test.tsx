@@ -258,9 +258,9 @@ describe('queries and writes', () => {
     expect(read()).toMatchObject({ wallets: [{ id: 'cash' }], archivedWallets: [] });
     await run((write) => write.archiveWallet('cash'));
     await run((write) =>
-      expect(write.restoreRecord('coffee')).resolves.toMatchObject([
-        { id: 'cash', balance: rupiah(-25_500) },
-      ]),
+      expect(write.restoreRecord('coffee')).resolves.toMatchObject({
+        activated: [{ id: 'cash', balance: rupiah(-25_500) }],
+      }),
     );
     expect(read()).toMatchObject({ wallets: [{ id: 'cash' }], archivedWallets: [] });
   });

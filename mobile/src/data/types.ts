@@ -1,3 +1,4 @@
+import type { BudgetUse } from '@/domain/budgets/budgetUse';
 import type { LocalDate } from '@/domain/localDate';
 import type { Money } from '@/domain/money';
 import type { CategoryType, EntryType, RecordType } from '@/domain/records/recordType';
@@ -35,6 +36,17 @@ export type BuiltInCategoryKey =
 export type CategoryName =
   | { readonly builtInKey: BuiltInCategoryKey; readonly name: string | null }
   | { readonly builtInKey: null; readonly name: string };
+
+export interface NewWarning {
+  readonly category: CategoryLabel;
+  readonly threshold: 80 | 100;
+  readonly use: BudgetUse;
+}
+
+export interface WriteEffects {
+  readonly activated: readonly ActivatedWallet[];
+  readonly warnings: readonly NewWarning[];
+}
 
 export type CategoryLabel = CategoryName & {
   readonly id: string;

@@ -1,7 +1,7 @@
 import type { DataContext } from '@/data/context';
 import type { Sql } from '@/data/database/types';
-import type { ActivatedWallet, EntryInput, MoneyRecord } from '@/data/types';
-import { checkOpeningDates, writeWithWallets } from '@/data/wallets/walletEffects';
+import type { EntryInput, MoneyRecord, WriteEffects } from '@/data/types';
+import { checkOpeningDates, noEffects, writeWithWallets } from '@/data/wallets/walletEffects';
 import { DomainError } from '@/domain/errors';
 import { checkEntry } from './entryCheck';
 import { followExpense } from './expenseRefunds';
@@ -68,15 +68,15 @@ const walletIdsOf = (row: Pick<RecordRow, 'wallet_id' | 'destination_wallet_id'>
   row.destination_wallet_id,
 ];
 
-export function saveRecord(context: DataContext, input: EntryInput): Promise<void> {
+export function saveRecord(context: DataContext, input: EntryInput): Promise<WriteEffects> {
   return context.database.write(async (sql) => {
-    if (await readSavedRecord(sql, input.id)) return;
+    if (await readSavedRecord(sql, input.id)) return noEffects;
     const { values, parts, fee } = await checkEntry(sql, context, input);
     const { id, type, amount } = input;
     const row = { id, type, currency: amount.currency, transfer_id: null, ...values };
     const walletIds = walletIdsOf(values);
     if (!input.movesOpeningBalance) await checkOpeningDates(sql, walletIds, input.date);
-    await writeWithWallets(
+    return writeWithWallets(
       sql,
       context,
       { walletIds, move: { walletIds, date: input.date, keeps: 'balance' } },
@@ -97,10 +97,7 @@ async function readChangeable(sql: Sql, { id, type }: EntryInput) {
   return record;
 }
 
-export function changeRecord(
-  context: DataContext,
-  input: EntryInput,
-): Promise<readonly ActivatedWallet[]> {
+export function changeRecord(context: DataContext, input: EntryInput): Promise<WriteEffects> {
   return context.database.write(async (sql) => {
     const before = await readChangeable(sql, input);
     const { values, parts, fee } = await checkEntry(sql, context, input, before);

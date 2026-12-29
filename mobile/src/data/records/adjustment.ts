@@ -1,6 +1,7 @@
 import { todayOf, type DataContext } from '@/data/context';
-import { writeWithWallets } from '@/data/wallets/walletEffects';
+import { noEffects, writeWithWallets } from '@/data/wallets/walletEffects';
 import { readWallet } from '@/data/wallets/walletRows';
+import type { WriteEffects } from '@/data/types';
 import { DomainError } from '@/domain/errors';
 import { largestEntry, type Money } from '@/domain/money';
 import { throwProblems } from '@/domain/records/inputError';
@@ -16,18 +17,18 @@ export interface AdjustmentInput {
 export function saveAdjustment(
   context: DataContext,
   { id, walletId, shownRealBalance }: AdjustmentInput,
-): Promise<void> {
+): Promise<WriteEffects> {
   return context.database.write(async (sql) => {
-    if (await readSavedRecord(sql, id)) return;
+    if (await readSavedRecord(sql, id)) return noEffects;
     const { type, balance, isArchived } = await readWallet(sql, walletId);
     if (isArchived) throw new DomainError('wallet_archived');
     const isTooLarge = Math.abs(shownRealBalance.amount) > largestEntry.amount;
     throwProblems({ amount: isTooLarge ? 'too_large' : undefined });
     const realBalance = fromShownBalance(type, shownRealBalance);
-    if (realBalance.amount === balance.amount) return;
+    if (realBalance.amount === balance.amount) return noEffects;
     const date = todayOf(context);
     const walletIds = [walletId];
-    await writeWithWallets(
+    return writeWithWallets(
       sql,
       context,
       { walletIds, move: { walletIds, date, keeps: 'opening_balance' } },

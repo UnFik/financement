@@ -1,6 +1,7 @@
 import { todayOf, type DataContext } from '@/data/context';
 import type { Sql } from '@/data/database/types';
 import { saveHistory } from '@/data/records/history';
+import type { NewWarning } from '@/data/types';
 import type { MoveBase, MoveValues } from '@/domain/budgets/budgetValues';
 import { moveOffer } from '@/domain/budgets/moveLimit';
 import { subtractMoney, type Money } from '@/domain/money';
@@ -80,7 +81,10 @@ async function writeMove(sql: Sql, context: DataContext, state: BudgetState, aft
   await saveHistory(sql, context, { entity: 'move', id, before, after });
 }
 
-export function saveMove(context: DataContext, input: MoveInput): Promise<boolean> {
+export function saveMove(
+  context: DataContext,
+  input: MoveInput,
+): Promise<{ isMoved: boolean; warnings: readonly NewWarning[] }> {
   const { targetCategoryId, sourceCategoryId, amount } = input;
   return context.database.write(async (sql) => {
     let state = await readBudgetState(sql);
@@ -90,8 +94,8 @@ export function saveMove(context: DataContext, input: MoveInput): Promise<boolea
     const isOffered =
       offer?.amount.amount === amount.amount &&
       offer.sources.some(({ categoryId }) => categoryId === sourceCategoryId);
-    if (!isOffered) return false;
-    await withBudgetWarnings(sql, context, 'limit_moved', async () => {
+    if (!isOffered) return { isMoved: false, warnings: [] };
+    const { warnings } = await withBudgetWarnings(sql, context, 'limit_moved', async () => {
       for (const categoryId of [sourceCategoryId, targetCategoryId]) {
         state = await writeOwnLimit(sql, context, state, current, categoryId);
       }
@@ -112,6 +116,6 @@ export function saveMove(context: DataContext, input: MoveInput): Promise<boolea
         deleted_at: null,
       });
     });
-    return true;
+    return { isMoved: true, warnings };
   });
 }
