@@ -6,7 +6,7 @@ import type { PeriodBudget } from '@/data/budgets/periodBudgets';
 import { nameOfCategory } from '@/hooks/queries/categoryNames';
 import { t } from '@/i18n';
 import { gap, radius, touchTarget, useTheme } from '@/theme';
-import { BudgetBar } from './BudgetBar';
+import { BudgetBar } from '@/components/BudgetBar';
 import { amountLine, cameBackLine, isOver, percentageMark } from './budgetTexts';
 
 interface BudgetCardProps {

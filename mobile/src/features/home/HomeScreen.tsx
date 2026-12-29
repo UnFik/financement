@@ -25,6 +25,7 @@ import { contentWidth, gap, inset, margin, radius, useTheme } from '@/theme';
 import { DataWarning } from './DataWarning';
 import { FirstRecordHint } from './FirstRecordHint';
 import { MonthSummary } from './MonthSummary';
+import { NeedsAttention } from './NeedsAttention';
 import { NoRecords } from './NoRecords';
 import { PhoneNotices } from './PhoneNotices';
 import { fixedNames } from './homeTexts';
@@ -97,6 +98,7 @@ export function HomeScreen() {
                   onPress={() => router.navigate('/wallets')}
                 />
                 {sync.data && <PhoneNotices notices={sync.data.notices} />}
+                <NeedsAttention />
                 {isEmpty && (
                   <View style={[styles.wallets, { backgroundColor: colors.surface }]}>
                     {wallets.data.map(({ id, name, type, balance }) => (

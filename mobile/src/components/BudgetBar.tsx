@@ -3,7 +3,6 @@ import Svg, { Defs, Line, Pattern, Rect } from 'react-native-svg';
 import type { IconTone } from '@/components/IconTile';
 import type { BudgetUse } from '@/domain/budgets/budgetUse';
 import { useTheme, type ColorName } from '@/theme';
-import { isOver } from './budgetTexts';
 
 interface BudgetBarProps {
   use: BudgetUse;
@@ -25,7 +24,7 @@ export function BudgetBar({ use, tone }: BudgetBarProps) {
   const share = Math.min(use.percentage ?? 100, 100);
   return (
     <View aria-hidden style={[styles.track, { backgroundColor: colors.track }]}>
-      {isOver(use) ? (
+      {use.excess.amount > 0 ? (
         <Svg width="100%" height={HEIGHT}>
           <Defs>
             <Pattern

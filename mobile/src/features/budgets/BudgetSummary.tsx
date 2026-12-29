@@ -4,7 +4,7 @@ import type { BudgetUse } from '@/domain/budgets/budgetUse';
 import { formatMoney } from '@/domain/money';
 import { t } from '@/i18n';
 import { gap, margin } from '@/theme';
-import { BudgetBar } from './BudgetBar';
+import { BudgetBar } from '@/components/BudgetBar';
 import { isOver } from './budgetTexts';
 
 export function BudgetSummary({ total }: { total: BudgetUse }) {

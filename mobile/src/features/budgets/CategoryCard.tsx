@@ -8,7 +8,7 @@ import { formatMoney } from '@/domain/money';
 import { nameOfCategory } from '@/hooks/queries/categoryNames';
 import { t } from '@/i18n';
 import { gap } from '@/theme';
-import { BudgetBar } from './BudgetBar';
+import { BudgetBar } from '@/components/BudgetBar';
 import { cameBackLine, isOver } from './budgetTexts';
 
 export function CategoryCard({ budget: { category, use } }: { budget: PeriodBudget }) {
