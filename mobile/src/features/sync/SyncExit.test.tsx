@@ -109,16 +109,22 @@ it('SINK-9: a server that does not answer shows the progress and takes one tap',
   const wait = new Promise<void>((resolve) => {
     release = resolve;
   });
-  team.network.on('DELETE /v1/sessions', async (_, pass) => {
+  const isHeld = jest.fn();
+  team.network.on('POST /v1/copy/keys', async (_, pass) => {
+    isHeld();
     await wait;
     return pass();
   });
+  const sent = () => team.network.routes('POST /v1/copy/keys').length;
+  const before = sent();
   await press('Keluar dan hapus dari HP');
+  await waitFor(() => expect(isHeld).toHaveBeenCalledTimes(1), soon);
   await heading('Sedang mengeluarkan akun');
   await press('Keluar dan hapus dari HP');
   expect(deleteOld).not.toHaveBeenCalled();
   release();
   await waitFor(() => expect(deleteOld).toHaveBeenCalledTimes(1), soon);
+  expect(sent()).toBe(before + 1);
 });
 
 async function openStop(phone: Phone) {
