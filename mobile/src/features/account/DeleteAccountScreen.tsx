@@ -17,7 +17,7 @@ import { codeOf, pageProblemOf, passwordProblemOf, waitSecondsOf } from './accou
 import { AccountField } from '@/components/AccountField';
 import { AccountPage } from '@/components/AccountPage';
 import { InfoCard } from '@/components/InfoCard';
-import { recordText, recordTextInside } from './recordText';
+import { recordText, recordTextInside } from '@/components/recordText';
 import { SessionGate } from './SessionGate';
 import { useBack } from '@/hooks/useLeaveAccount';
 import { WaitPage } from '@/components/WaitPage';

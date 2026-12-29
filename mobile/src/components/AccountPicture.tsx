@@ -1,11 +1,22 @@
 import type { ReactNode } from 'react';
-import { Circle, Path, Rect } from 'react-native-svg';
+import { Circle, Rect } from 'react-native-svg';
 import type { IconName } from './Icon';
-import { iconPaths } from './iconPaths';
-import { Coin, Glyph, Phone, Picture } from './pictureParts';
-import { colors as schemes, useTheme, type ColorName } from '@/theme';
+import {
+  Badge,
+  Cloud,
+  Coin,
+  Glyph,
+  Phone,
+  Picture,
+  Sign,
+  Sparks,
+  type BadgeTone,
+} from './pictureParts';
+import { syncPictures, type SyncPictureName } from './syncPictures';
+import { colors as schemes, useTheme } from '@/theme';
 
 export type AccountPictureName =
+  | SyncPictureName
   | 'accounts'
   | 'deleted'
   | 'link'
@@ -18,6 +29,7 @@ export type AccountPictureName =
   | 'wait';
 
 const pictures: Record<AccountPictureName, () => ReactNode> = {
+  ...syncPictures,
   accounts: () => <TwoPhones badge="profile" />,
   signIn: () => <TwoPhones badge="swap" />,
   signedOut: () => <OnePhone glyph="profile" badge="signOut" tone="focus" />,
@@ -31,57 +43,11 @@ const pictures: Record<AccountPictureName, () => ReactNode> = {
 };
 
 export function AccountPicture({ name }: { name: AccountPictureName }) {
-  const { colors } = useTheme();
   return (
     <Picture>
       {pictures[name]()}
-      <Glyph
-        path="M34 146L44 146M39 141L39 151M356 152L366 152M361 147L361 157"
-        color={colors.focus}
-        width={2.5}
-      />
+      <Sparks />
     </Picture>
-  );
-}
-
-type BadgeTone = Extract<ColorName, 'alert' | 'focus' | 'late' | 'positive' | 'primary'>;
-
-interface BadgeProps {
-  x: number;
-  y: number;
-  icon: IconName;
-  tone: BadgeTone;
-}
-
-function Badge({ x, y, icon, tone }: BadgeProps) {
-  const { colors } = useTheme();
-  return (
-    <>
-      <Circle cx={x} cy={y} r={27} fill={colors[tone]} stroke={colors.tint} strokeWidth={5} />
-      <Sign x={x - 12} y={y - 12} icon={icon} color={colors.onPrimary} />
-    </>
-  );
-}
-
-interface SignProps {
-  x: number;
-  y: number;
-  icon: IconName;
-  color: string;
-  scale?: number;
-}
-
-function Sign({ x, y, icon, color, scale = 1 }: SignProps) {
-  return (
-    <Path
-      d={iconPaths[icon]}
-      transform={`translate(${x} ${y}) scale(${scale})`}
-      fill="none"
-      stroke={color}
-      strokeWidth={2.2 / scale}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
   );
 }
 
@@ -199,13 +165,7 @@ function Server({ badge, tone }: BadgedProps) {
       {[204, 218, 232].map((x) => (
         <Circle key={x} cx={x} cy={206} r={3.5} fill={colors.muted} />
       ))}
-      <Path
-        d="M274 246C256 246 246 235 246 221C246 208 256 198 270 198C275 183 288 174 303 174C322 174 335 187 337 204C350 205 358 214 358 226C358 238 349 246 337 246L274 246Z"
-        fill={colors.canvas}
-        stroke={colors.ink}
-        strokeWidth={2.5}
-        strokeLinejoin="round"
-      />
+      <Cloud x={246} y={174} />
       <Badge x={334} y={252} icon={badge} tone={tone} />
       <Badge x={176} y={264} icon="check" tone="positive" />
     </>

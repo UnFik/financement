@@ -9,12 +9,17 @@ interface TextFieldProps
     Pick<
       TextInputProps,
       | 'autoCapitalize'
+      | 'autoComplete'
+      | 'autoCorrect'
       | 'autoFocus'
+      | 'editable'
       | 'keyboardType'
       | 'maxLength'
+      | 'multiline'
       | 'onSubmitEditing'
       | 'placeholder'
       | 'returnKeyType'
+      | 'spellCheck'
     > {
   value: string;
   onChangeText: (value: string) => void;

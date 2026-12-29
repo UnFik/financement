@@ -10,6 +10,7 @@ import { recordEntry } from './recordEntry';
 import { recordHistory } from './recordHistory';
 import { settings } from './settings';
 import { start } from './start';
+import { sync } from './sync';
 import { trash } from './trash';
 import { wallets } from './wallets';
 
@@ -26,6 +27,7 @@ export const texts = {
   recordHistory,
   settings,
   start,
+  sync,
   trash,
   wallets,
 };

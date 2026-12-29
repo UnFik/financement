@@ -1,5 +1,6 @@
 import type { PropsWithChildren } from 'react';
 import { DataProvider } from '@/hooks/DataProvider';
+import { FirstStartProvider } from '@/hooks/FirstStart';
 import { SyncProvider } from '@/hooks/SyncProvider';
 import { useAppStart } from '@/hooks/useAppStart';
 import { useDayStart } from '@/hooks/useToday';
@@ -17,7 +18,9 @@ export function AppFrame({ children }: PropsWithChildren) {
   return (
     <DataProvider key={start.replaceCount} {...start.data}>
       <SyncProvider replaceData={start.replaceData}>
-        <DayStart>{children}</DayStart>
+        <FirstStartProvider>
+          <DayStart>{children}</DayStart>
+        </FirstStartProvider>
       </SyncProvider>
     </DataProvider>
   );

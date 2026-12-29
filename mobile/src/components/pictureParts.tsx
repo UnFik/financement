@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
-import { useTheme } from '@/theme';
+import { useTheme, type ColorName } from '@/theme';
+import { iconPaths, type IconName } from './iconPaths';
 
 const PICTURE_WIDTH = 440;
 const VISIBLE_PART = '0 108 400 196';
@@ -16,13 +17,20 @@ export function Picture({ children }: { children: ReactNode }) {
   );
 }
 
-export function Phone({ x, width }: { x: number; width: number }) {
+interface PhoneProps {
+  x: number;
+  y?: number;
+  width: number;
+  hasSpeaker?: boolean;
+}
+
+export function Phone({ x, y = 116, width, hasSpeaker = true }: PhoneProps) {
   const { colors } = useTheme();
   return (
     <>
       <Rect
         x={x + 1.25}
-        y={117.25}
+        y={y + 1.25}
         width={width - 2.5}
         height={227.5}
         rx={22.75}
@@ -30,7 +38,9 @@ export function Phone({ x, width }: { x: number; width: number }) {
         stroke={colors.ink}
         strokeWidth={2.5}
       />
-      <Rect x={x + width / 2 - 15} y={126} width={30} height={5} rx={2.5} fill={colors.key} />
+      {hasSpeaker && (
+        <Rect x={x + width / 2 - 15} y={y + 10} width={30} height={5} rx={2.5} fill={colors.key} />
+      )}
     </>
   );
 }
@@ -76,6 +86,78 @@ export function Glyph({ path, color, width = 2 }: { path: string; color: string;
       strokeWidth={width}
       strokeLinecap="round"
       strokeLinejoin="round"
+    />
+  );
+}
+
+export type BadgeTone = Extract<ColorName, 'alert' | 'focus' | 'late' | 'positive' | 'primary'>;
+
+interface BadgeProps {
+  x: number;
+  y: number;
+  icon: IconName;
+  tone: BadgeTone;
+}
+
+export function Badge({ x, y, icon, tone }: BadgeProps) {
+  const { colors } = useTheme();
+  return (
+    <>
+      <Circle cx={x} cy={y} r={27} fill={colors[tone]} stroke={colors.tint} strokeWidth={5} />
+      <Sign x={x - 12} y={y - 12} icon={icon} color={colors.onPrimary} />
+    </>
+  );
+}
+
+interface SignProps {
+  x: number;
+  y: number;
+  icon: IconName;
+  color: string;
+  scale?: number;
+}
+
+export function Sign({ x, y, icon, color, scale = 1 }: SignProps) {
+  return (
+    <Path
+      d={iconPaths[icon]}
+      transform={`translate(${x} ${y}) scale(${scale})`}
+      fill="none"
+      stroke={color}
+      strokeWidth={2.2 / scale}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  );
+}
+
+interface CloudProps {
+  x: number;
+  y: number;
+  isFaint?: boolean;
+}
+
+export function Cloud({ x, y, isFaint = false }: CloudProps) {
+  const { colors } = useTheme();
+  return (
+    <Path
+      d="M28 72C10 72 0 61 0 47C0 34 10 24 24 24C29 9 42 0 57 0C76 0 89 13 91 30C104 31 112 40 112 52C112 64 103 72 91 72L28 72Z"
+      transform={`translate(${x} ${y})`}
+      fill={colors.canvas}
+      stroke={colors[isFaint ? 'muted' : 'ink']}
+      strokeWidth={2.5}
+      strokeLinejoin="round"
+    />
+  );
+}
+
+export function Sparks() {
+  const { colors } = useTheme();
+  return (
+    <Glyph
+      path="M34 146L44 146M39 141L39 151M356 152L366 152M361 147L361 157"
+      color={colors.focus}
+      width={2.5}
     />
   );
 }

@@ -6,7 +6,7 @@ import { useIntroduction } from '@/hooks/queries/useIntroduction';
 import { t } from '@/i18n';
 import { AccountPage } from '@/components/AccountPage';
 import { InfoCard } from '@/components/InfoCard';
-import { recordText } from './recordText';
+import { recordText } from '@/components/recordText';
 
 export function DeletedAccount({ account }: { account: Account }) {
   const router = useRouter();
