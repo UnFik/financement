@@ -8,7 +8,7 @@ import { addDays, daysBetween, type LocalDate } from '@/domain/localDate';
 import { deleteWithExpense, restoreWithExpense } from './expenseRefunds';
 import { readRecords } from './recordReader';
 import { readFee, readSavedRecord, updateRecord } from './recordRows';
-import { deleteRefundRow, readRefunds } from './refundRows';
+import { readRefunds } from './refundRows';
 
 export interface DeletedRecord {
   readonly record: MoneyRecord;
@@ -76,19 +76,29 @@ export async function listDeletedRecords(context: DataContext): Promise<DeletedR
   });
 }
 
-async function removeExpiredRefunds(sql: Sql, lastDate: LocalDate) {
+async function removeRefunds(
+  sql: Sql,
+  context: DataContext,
+  refunds: readonly { readonly id: string }[],
+) {
+  for (const { id } of await findRemovable(sql, 'refund', refunds)) {
+    await removeItem(sql, context, { type: 'refund', id });
+  }
+}
+
+async function removeExpiredRefunds(sql: Sql, context: DataContext, lastDate: LocalDate) {
   const expired = await sql.all<{ id: string }>(
     `SELECT refunds.id FROM refunds JOIN records ON records.id = refunds.expense_id
      WHERE refunds.deleted_date <= ? AND records.deleted_at IS NOT refunds.deleted_at`,
     [lastDate],
   );
-  for (const { id } of expired) await deleteRefundRow(sql, id);
+  await removeRefunds(sql, context, expired);
 }
 
 export function removeExpiredRecords(context: DataContext): Promise<void> {
   return context.database.write(async (sql) => {
     const lastDate = lastExpiredDate(context);
-    await removeExpiredRefunds(sql, lastDate);
+    await removeExpiredRefunds(sql, context, lastDate);
     const expired = await sql.all<{ id: string }>(
       `SELECT id FROM records WHERE deleted_date <= ? AND transfer_id IS NULL
        AND NOT EXISTS (SELECT 1 FROM refunds
@@ -96,7 +106,7 @@ export function removeExpiredRecords(context: DataContext): Promise<void> {
       [lastDate],
     );
     for (const { id } of await findRemovable(sql, 'record', expired)) {
-      for (const refund of await readRefunds(sql, id)) await deleteRefundRow(sql, refund.id);
+      await removeRefunds(sql, context, await readRefunds(sql, id));
       await removeItem(sql, context, { type: 'record', id });
     }
   });

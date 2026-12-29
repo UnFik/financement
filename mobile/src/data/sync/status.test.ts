@@ -22,6 +22,7 @@ const statusOf = ({ context }: Phone) => getSyncStatus(context);
 const nothing = {
   lastSyncAt: null,
   unsentCount: 0,
+  isWarningUnsent: false,
   questions: [],
   problems: [],
   notices: [],

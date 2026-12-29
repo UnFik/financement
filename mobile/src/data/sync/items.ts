@@ -81,7 +81,89 @@ const tables = {
     name: 'favorites',
     columns: ['id', 'record_type', 'name', 'created_at', 'updated_at', 'last_used_at'],
   },
+  limit: {
+    name: 'limits',
+    columns: [
+      'id',
+      'category_id',
+      'period_start',
+      'tag',
+      'made_in',
+      'amount',
+      'moves',
+      'without',
+      'created_at',
+      'updated_at',
+      'deleted_at',
+    ],
+    json: ['moves', 'without'],
+  },
+  move: {
+    name: 'limit_moves',
+    columns: [
+      'id',
+      'source_id',
+      'target_id',
+      'amount',
+      'bases',
+      'over',
+      'instead_of',
+      'turn',
+      'is_based_again',
+      'created_at',
+      'updated_at',
+      'deleted_at',
+    ],
+    json: ['bases', 'over', 'instead_of'],
+    flags: ['is_based_again'],
+  },
+  start_day: {
+    name: 'start_day',
+    columns: ['id', 'changes', 'steps', 'updated_at'],
+    json: ['changes', 'steps'],
+  },
+  refund: {
+    name: 'refunds',
+    columns: [
+      'id',
+      'expense_id',
+      'category_id',
+      'amount',
+      'local_date',
+      'time_zone',
+      'created_at',
+      'updated_at',
+      'deleted_at',
+      'deleted_date',
+    ],
+  },
+  warning: {
+    name: 'budget_warnings',
+    columns: ['id', 'limit_id', 'threshold', 'status', 'reason', 'created_at'],
+  },
 } as const;
+
+const budgetTypes: readonly SyncedType[] = ['limit', 'move', 'start_day', 'refund', 'warning'];
+
+function fromRow(type: SyncedType, row: Row): ItemValues {
+  if (type === 'phone' || !budgetTypes.includes(type)) return row;
+  const table = tables[type];
+  const json: readonly string[] = 'json' in table ? table.json : [];
+  const flags: readonly string[] = 'flags' in table ? table.flags : [];
+  const { id, ...values } = row;
+  return Object.fromEntries(
+    Object.entries(values).map(([name, value]) => {
+      if (json.includes(name)) return [name, JSON.parse(String(value)) as unknown];
+      return [name, flags.includes(name) ? value === 1 : value];
+    }),
+  );
+}
+
+function toColumn(value: unknown): SqlValue {
+  if (typeof value === 'boolean') return Number(value);
+  if (typeof value === 'object' && value !== null) return JSON.stringify(value);
+  return (value ?? null) as SqlValue;
+}
 
 const readRows = (
   sql: Sql,
@@ -134,12 +216,14 @@ export async function readItems(
   for (const type of new Set(items.map((item) => item.type))) {
     const ids = items.filter((item) => item.type === type).map(({ id }) => id);
     const rows = await readAll(sql, type, ids);
-    for (const row of rows) found.set(keyOf({ type, id: String(row.id) }), row);
+    for (const row of rows) {
+      found.set(keyOf({ type, id: String(row.id) }), fromRow(type, row as Row));
+    }
   }
   return found;
 }
 
-function readAll(sql: Sql, type: SyncedType, ids: readonly string[]): Promise<ItemValues[]> {
+function readAll(sql: Sql, type: SyncedType, ids: readonly string[]) {
   if (type === 'phone') return readPhones(sql, ids);
   return type === 'record' ? readRecords(sql, ids) : readRows(sql, type, ids);
 }
@@ -268,7 +352,7 @@ async function writeRow(sql: Sql, type: Exclude<SyncedType, 'phone'>, values: It
   await sql.run(
     `INSERT INTO ${name} (${columns.join(', ')}) VALUES (${columns.map(() => '?').join(', ')})
      ON CONFLICT (id) DO UPDATE SET ${updates}`,
-    columns.map((column) => (values[column] ?? null) as SqlValue),
+    columns.map((column) => toColumn(values[column])),
   );
 }
 
@@ -281,6 +365,7 @@ export async function writeItem(sql: Sql, { type, id }: ItemRef, values: ItemVal
     );
     return;
   }
+  if (budgetTypes.includes(type)) return writeRow(sql, type, { ...values, id });
   if (type !== 'record') return writeRow(sql, type, values);
   const fee = (values.fee ?? null) as ItemValues | null;
   await sql.run('DELETE FROM record_parts WHERE record_id = ?', [id]);
@@ -314,12 +399,19 @@ export async function deleteItem(sql: Sql, item: ItemRef) {
 export interface PresentNeeds {
   readonly wallets: ReadonlySet<unknown>;
   readonly categories: ReadonlySet<unknown>;
+  readonly records: ReadonlySet<unknown>;
+  readonly limits: ReadonlySet<unknown>;
 }
 
 export async function readNeeds(sql: Sql): Promise<PresentNeeds> {
-  const idsOf = async (table: 'wallets' | 'categories') =>
+  const idsOf = async (table: 'wallets' | 'categories' | 'records' | 'limits') =>
     new Set((await sql.all<{ id: string }>(`SELECT id FROM ${table}`)).map(({ id }) => id));
-  return { wallets: await idsOf('wallets'), categories: await idsOf('categories') };
+  return {
+    wallets: await idsOf('wallets'),
+    categories: await idsOf('categories'),
+    records: await idsOf('records'),
+    limits: await idsOf('limits'),
+  };
 }
 
 export function hasEachNeed(values: ItemValues, present: PresentNeeds): boolean {
@@ -329,5 +421,10 @@ export function hasEachNeed(values: ItemValues, present: PresentNeeds): boolean 
   const categories = [values, fee, ...parts].map(({ category_id: id }) => id);
   const isPresent = (ids: readonly unknown[], known: ReadonlySet<unknown>) =>
     ids.every((id) => typeof id !== 'string' || known.has(id));
-  return isPresent(wallets, present.wallets) && isPresent(categories, present.categories);
+  return (
+    isPresent(wallets, present.wallets) &&
+    isPresent(categories, present.categories) &&
+    isPresent([values.expense_id], present.records) &&
+    isPresent([values.source_id, values.target_id], present.limits)
+  );
 }

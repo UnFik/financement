@@ -1,7 +1,17 @@
 import type { DataContext } from '@/data/context';
 import type { Sql } from '@/data/database/types';
 
-export type SyncedType = 'wallet' | 'category' | 'record' | 'favorite' | 'phone';
+export type SyncedType =
+  | 'wallet'
+  | 'category'
+  | 'record'
+  | 'favorite'
+  | 'phone'
+  | 'limit'
+  | 'move'
+  | 'start_day'
+  | 'refund'
+  | 'warning';
 export interface ItemRef {
   readonly type: SyncedType;
   readonly id: string;
@@ -31,13 +41,21 @@ export async function queueItem(
   );
 }
 
+export async function hasUnsentWarning(sql: Sql): Promise<boolean> {
+  const row = await sql.first(
+    `SELECT 1 FROM sync_outbox WHERE type = 'warning'
+     UNION ALL SELECT 1 FROM sync_sent WHERE state <> 'confirmed' AND type = 'warning'`,
+  );
+  return row !== null;
+}
+
 export async function countUnsent(sql: Sql): Promise<number> {
   const row = await sql.first<{ total: number }>(
     `SELECT count(*) AS total FROM (
-       SELECT type, item_id FROM sync_outbox WHERE type <> 'phone'
+       SELECT type, item_id FROM sync_outbox WHERE type NOT IN ('phone', 'warning')
        UNION
        SELECT type, item_id FROM sync_sent
-       WHERE state <> 'confirmed' AND type NOT IN ('phone', 'note')
+       WHERE state <> 'confirmed' AND type NOT IN ('phone', 'note', 'warning')
      )`,
   );
   return row?.total ?? 0;

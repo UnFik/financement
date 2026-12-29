@@ -1,6 +1,6 @@
 import type { Sql } from '@/data/database/types';
 import type { SessionEndReason } from '@/data/server/serverError';
-import { countUnsent, type ItemRef } from './outbox';
+import { countUnsent, hasUnsentWarning, type ItemRef } from './outbox';
 import type { ProblemKind } from './problems';
 import { listQuestionItems } from './questions';
 import { isOfOtherAccount } from './sessionState';
@@ -34,6 +34,7 @@ export interface SyncStatus {
   readonly state: SyncStatusState;
   readonly lastSyncAt: number | null;
   readonly unsentCount: number;
+  readonly isWarningUnsent: boolean;
   readonly questions: readonly ItemRef[];
   readonly problems: readonly SyncProblem[];
   readonly notices: readonly SyncNotice[];
@@ -50,6 +51,7 @@ export async function getSyncStatus(context: StatusContext): Promise<SyncStatus>
     state,
     lastSyncAt: (isStarted && row?.synced_at) || null,
     unsentCount: isStarted ? await countUnsent(database) : 0,
+    isWarningUnsent: isStarted && (await hasUnsentWarning(database)),
     questions: await listQuestionItems(context),
     problems: await listProblems(database),
     notices: await listNotices(database),

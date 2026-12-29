@@ -17,7 +17,8 @@ jest.mock('@/data/migrations', () => {
       local_date TEXT, created_at INTEGER, is_counted INTEGER, deleted_at INTEGER);
     CREATE TABLE limits (id TEXT, created_at INTEGER);
     CREATE TABLE limit_moves (id TEXT, created_at INTEGER);
-    CREATE TABLE start_day (changes TEXT, steps TEXT);`;
+    CREATE TABLE start_day (id TEXT, changes TEXT, steps TEXT);
+    CREATE TABLE budget_warnings (id TEXT);`;
   return {
     migrations: [...actual.slice(0, 4), `${actual[4]}\n${standIns}`],
     allMigrations: actual,
@@ -55,7 +56,7 @@ it('CAT-9: an update from stage 2 keeps the unsent changes and the open question
   expect(await first.unsent()).toBe(3);
   await driver.execute(
     `DROP VIEW present_records; DROP TABLE refunds; DROP TABLE limits;
-     DROP TABLE limit_moves; DROP TABLE start_day;`,
+     DROP TABLE limit_moves; DROP TABLE start_day; DROP TABLE budget_warnings;`,
   );
   await runMigrations(driver, allMigrations);
   expect(await first.unsent()).toBe(3);

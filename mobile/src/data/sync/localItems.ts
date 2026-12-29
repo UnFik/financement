@@ -12,7 +12,17 @@ const localItems = `
   UNION ALL
   SELECT 'favorite', id FROM favorites
   UNION ALL
-  SELECT 'record', id FROM records WHERE transfer_id IS NULL`;
+  SELECT 'record', id FROM records WHERE transfer_id IS NULL
+  UNION ALL
+  SELECT 'refund', id FROM refunds
+  UNION ALL
+  SELECT 'start_day', id FROM start_day
+  UNION ALL
+  SELECT 'limit', id FROM limits
+  UNION ALL
+  SELECT 'move', id FROM limit_moves
+  UNION ALL
+  SELECT 'warning', id FROM budget_warnings`;
 
 export const readLocalItems = (sql: Sql) => sql.all<ItemRef>(localItems);
 

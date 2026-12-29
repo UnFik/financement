@@ -1,5 +1,6 @@
 import type { DataContext } from '@/data/context';
 import type { Sql } from '@/data/database/types';
+import { recountRefunds } from '@/data/records/refundRows';
 import { isSameValue, type ItemValues } from '@/domain/sync/values';
 import { mustSendComplete } from '@/domain/sync/versions';
 import {
@@ -18,7 +19,20 @@ import { saveProblem } from './problems';
 import { requireState } from './syncState';
 import { forgetReplaced, readAllVersions, type KnownVersions } from './versionRows';
 
-const applyOrder = ['phone', 'wallet', 'category', 'favorite', 'record'];
+const applyOrder = [
+  'phone',
+  'wallet',
+  'category',
+  'favorite',
+  'record',
+  'refund',
+  'start_day',
+  'limit',
+  'move',
+  'warning',
+];
+
+const needingTypes: readonly string[] = ['record', 'refund', 'limit', 'move'];
 
 export const inApplyOrder = (first: ItemRef, second: ItemRef) =>
   applyOrder.indexOf(first.type) - applyOrder.indexOf(second.type);
@@ -63,7 +77,14 @@ export async function applyItems(
   const equal = await readEqual(sql, ready, versions);
   const applied: ItemRef[] = [];
   let needs: PresentNeeds | null = null;
-  for (const item of ready) {
+  let neededFor = '';
+  const isRemovedRefund = (item: ItemRef) =>
+    item.type === 'refund' && versions.get(keyOf(item))?.resolution.state === 'gone';
+  const ordered = [
+    ...ready.filter(isRemovedRefund),
+    ...ready.filter((item) => !isRemovedRefund(item)),
+  ];
+  for (const item of ordered) {
     const known = versions.get(keyOf(item));
     if (!known) continue;
     if (equal.has(keyOf(item))) {
@@ -71,7 +92,10 @@ export async function applyItems(
       applied.push(item);
     } else {
       equal.clear();
-      if (item.type === 'record') needs ??= await readNeeds(sql);
+      if (needingTypes.includes(item.type) && neededFor !== item.type) {
+        needs = await readNeeds(sql);
+        neededFor = item.type;
+      }
       if (!(await writeOne(sql, context, item, known, needs))) continue;
     }
     if (mustSendComplete(known.versions, known.removed, phone)) {
@@ -79,6 +103,7 @@ export async function applyItems(
     }
   }
   await removeFromInbox(sql, applied);
+  if (ready.some(({ type }) => type === 'record' || type === 'refund')) await recountRefunds(sql);
 }
 
 const readWaiting = (sql: Sql, items: readonly ItemRef[]) =>

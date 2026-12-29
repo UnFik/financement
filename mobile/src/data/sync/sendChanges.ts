@@ -59,13 +59,33 @@ export async function raiseNextNumber(sql: Sql): Promise<void> {
   if (next < lowest) await updateState(sql, { next_number: lowest });
 }
 
+const isDeletedOrSmallerRefund = `type = 'refund' AND NOT EXISTS (
+  SELECT 1 FROM refunds WHERE refunds.id = item_id AND deleted_at IS NULL AND amount >= coalesce((
+    SELECT json_extract(value_before, '$.amount') FROM change_log
+    WHERE entity = 'refund' AND entity_id = item_id AND is_sent = 0
+    ORDER BY changed_at, entry_id LIMIT 1
+  ), 0))`;
+
+const sendOrder = `CASE
+  WHEN type = 'phone' THEN 0
+  WHEN type = 'wallet' THEN 1
+  WHEN type = 'category' THEN 2
+  WHEN type = 'favorite' THEN 3
+  WHEN ${isDeletedOrSmallerRefund} THEN 4
+  WHEN type = 'record' THEN 5
+  WHEN type = 'refund' THEN 6
+  WHEN type = 'start_day' THEN 7
+  WHEN type = 'limit' THEN 8
+  WHEN type = 'move' THEN 9
+  ELSE 10
+END`;
+
 export async function prepareQueue(context: SyncContext): Promise<number> {
   return context.database.write(async (sql) => {
     await raiseNextNumber(sql);
     const rows = await sql.all<ItemRef>(
       `SELECT type, item_id AS id FROM sync_outbox WHERE is_too_large = 0
-       ORDER BY CASE type WHEN 'phone' THEN 0 WHEN 'wallet' THEN 1 WHEN 'category' THEN 2 ELSE 3 END,
-         queued_at, item_id LIMIT ?`,
+       ORDER BY ${sendOrder}, queued_at, item_id LIMIT ?`,
       [MAX_SEND],
     );
     await prepareItems(sql, context, rows);

@@ -1,5 +1,6 @@
 import { todayOf, type DataContext } from '@/data/context';
 import type { Sql } from '@/data/database/types';
+import { queueItem } from '@/data/sync/outbox';
 import type { CategoryLabel, NewWarning } from '@/data/types';
 import { tagOf } from '@/domain/budgets/startDayPlan';
 import {
@@ -62,11 +63,12 @@ async function saveWarnings(
   for (const threshold of thresholds) {
     const after = state[threshold];
     if (before[threshold].status !== 'waiting' || after.status === 'waiting') continue;
+    const id = warningId(limit, percentages[threshold]);
     await sql.run(
       `INSERT INTO budget_warnings (id, limit_id, threshold, status, reason, created_at)
        VALUES (?, ?, ?, ?, ?, ?)`,
       [
-        warningId(limit, percentages[threshold]),
+        id,
         limit,
         percentages[threshold],
         after.status,
@@ -74,6 +76,7 @@ async function saveWarnings(
         context.now(),
       ],
     );
+    await queueItem(sql, context, { type: 'warning', id });
   }
   return warning && percentages[warning];
 }

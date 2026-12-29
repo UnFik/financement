@@ -100,11 +100,6 @@ export async function updateRefund(
   });
 }
 
-export async function deleteRefundRow(sql: Sql, id: string): Promise<void> {
-  await sql.run('DELETE FROM refunds WHERE id = ?', [id]);
-  await sql.run("DELETE FROM change_log WHERE entity = 'refund' AND entity_id = ?", [id]);
-}
-
 async function refundedIds(sql: Sql): Promise<string[]> {
   const rows = await sql.all<{ id: string }>('SELECT DISTINCT expense_id AS id FROM refunds');
   return rows.map(({ id }) => id);
