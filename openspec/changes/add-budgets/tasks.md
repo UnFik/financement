@@ -4,7 +4,7 @@
 
 1. **Gate 1 (complete on 29 December 2026):** the Tech Lead Manager reviewed this change.
 2. **Gate 2 (complete on 29 December 2026):** `design.md` answers D-1 to D-9, and the Tech Lead Manager reviewed it. The owner answered Q-1, Q-2, Q-3 and Q-5, and the Tech Lead Manager decided Q-4.
-3. Sections 1 and 2 are complete. Section 3 comes next, then section 5. Section 6 starts after 3.5. Section 4 starts after section 3.
+3. Sections 1 and 2 are complete. Tasks 3.1 to 3.8 are complete. Tasks 3.9 and 3.10 come next, then section 4. Section 5 can start now, and 5.6 starts after 3.10. Section 6 starts after section 5.
 4. Section 7 starts after 4.6. Sections 9 and 10 come last.
 
 The changes `add-money-records` and `add-account-and-sync` go into the archive before this change, because the deltas of `app-navigation` and `home` need their base specs.
@@ -55,6 +55,8 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 - [x] 3.6 Save, change, delete and restore a refund, and change the balance and the totals. Test: each scenario of `refunds` with its balances, and the refund goes to the trash and back with its expense (ANG-8, CAT-6, Q-3, Q-4)
 - [x] 3.7 Store the given and suppressed warnings. Test: a warning does not come again after the app closes and opens (ANG-2, ANG-11)
 - [x] 3.8 Change `docs/architecture.md` for the new folders, tables and periods. Test: the document agrees with `design.md`
+- [ ] 3.9 Make the reads of `present_records` use an index again. The view does not permit the partial indexes of migration 001, so the balance of each wallet reads all records. Change migration 006, because no user has it. Test: with 5,000 records and 10 wallets, the query plan of the balances, the totals and the list of a month has no full scan of `records`, the time of the wallet list is not more than 1.5 times the time at commit `544a785`, and all balance tests pass (PRD 4.4)
+- [ ] 3.10 Give the new warnings of a write to its caller, for the message on the page. Test: a save returns the category and the threshold of each new warning one time, a suppressed warning is not in the result, and the result is empty when nothing is new (ANG-2, ANG-3)
 
 ## 4. Sync of the budgets (Mobile Developer)
 

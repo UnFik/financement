@@ -7,7 +7,7 @@ Lets a user record money that came back for an expense, so that the budget goes 
 ## ADDED Requirements
 
 ### Requirement: A user can record a refund from an expense
-"Detail transaksi" of an expense SHALL have "Catat pengembalian dana" with an amount and a date (ANG-8, owner decision 131). The refund SHALL go to the wallet of the expense and SHALL have the category of the expense. A transfer, its fee, an income and an adjustment SHALL NOT have this entrance. The screens are in work.
+"Detail transaksi" of an expense SHALL have "Catat pengembalian dana" with an amount and a date (ANG-8, owner decision 131). The refund SHALL go to the wallet of the expense and SHALL have the category of the expense. A transfer, its fee, an income and an adjustment SHALL NOT have this entrance.
 
 #### Scenario: A full example
 - **GIVEN** "Tunai" has Rp 400.000 after the expense "Sepatu" of Rp 300.000 in "Belanja Harian", and "Belanja Harian" is used for Rp 1.548.000 of Rp 1.800.000
@@ -126,19 +126,20 @@ For a split expense, the user SHALL select the part that the refund is for (ANG-
 
 #### Scenario: Change the parts after a refund
 - **GIVEN** the part "Rumah" of Rp 30.000 has a refund of Rp 20.000
-- **WHEN** the user removes this part or makes it Rp 10.000
-- **THEN** the app does not save the change and tells "Rp 20.000 sudah kembali untuk Rumah."
+- **WHEN** the user makes this part Rp 10.000
+- **THEN** the app does not save the change and shows "Rp 20.000 sudah kembali untuk Rumah. Isi paling sedikit Rp 20.000."
+- **AND** when the user removes this part, the app does not save the change and shows "Rumah tidak bisa dihapus. Rp 20.000 sudah kembali untuk Rumah."
 
 #### Scenario: Split an expense that has a refund
 - **GIVEN** an expense of Rp 100.000 in "Belanja Harian" without parts has a refund of Rp 40.000
 - **WHEN** the user divides the expense into "Belanja Harian" Rp 30.000 and "Rumah" Rp 70.000
-- **THEN** the app does not save the change, because no part of "Belanja Harian" can hold Rp 40.000, and it tells the reason
+- **THEN** the app does not save the change, because the part "Belanja Harian" is smaller than its refund, and shows "Rp 40.000 sudah kembali untuk Belanja Harian. Isi paling sedikit Rp 40.000."
 - **AND** the app saves "Belanja Harian" Rp 40.000 and "Rumah" Rp 60.000, and the refund is for the part "Belanja Harian"
 
 #### Scenario: Change the category of a part that has a refund
 - **GIVEN** the part "Rumah" of Rp 30.000 has a refund of Rp 20.000
 - **WHEN** the user changes the category of this part to "Hiburan"
-- **THEN** the app does not save the change and tells "Rp 20.000 sudah kembali untuk Rumah."
+- **THEN** the app does not save the change and shows "Kategori Rumah tidak bisa diganti. Rp 20.000 sudah kembali untuk Rumah."
 
 ### Requirement: A refund can be more than the use of the period
 When the refunds of a category in a period are more than its expenses, the app SHALL keep the real sum (ANG-8). The app SHALL show 0% and an empty bar, SHALL show the amount that came back in text, and SHALL show the limit minus the real sum as the left amount.
