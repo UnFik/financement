@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
-import { KeyboardAvoidingView, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
@@ -21,6 +21,7 @@ interface IntroductionStepProps {
 }
 
 const STEPS = [1, 2, 3] as const;
+const LARGE_TEXT = 1.3;
 const PICTURE_RADIUS = 36;
 
 export function IntroductionStep({
@@ -33,6 +34,8 @@ export function IntroductionStep({
 }: IntroductionStepProps) {
   const { colors } = useTheme();
   const router = useRouter();
+  const { fontScale } = useWindowDimensions();
+  const isLarge = fontScale >= LARGE_TEXT;
   const top = colors[picture ? 'tint' : 'canvas'];
   return (
     <SafeAreaView
@@ -41,16 +44,21 @@ export function IntroductionStep({
     >
       <SafeAreaView edges={['top']} style={{ backgroundColor: top }}>
         <View style={styles.header}>
-          <View style={styles.side}>
+          <View style={[styles.side, isLarge && styles.free]}>
             {step > 1 && (
               <IconButton icon="back" label={t('common.back')} onPress={() => router.back()} />
             )}
           </View>
-          <Progress step={step} />
-          <View style={[styles.side, styles.end]}>
+          {!isLarge && <Progress step={step} />}
+          <View style={[styles.side, styles.end, isLarge && styles.free]}>
             <SkipButton />
           </View>
         </View>
+        {isLarge && (
+          <View style={styles.progressLine}>
+            <Progress step={step} />
+          </View>
+        )}
       </SafeAreaView>
       <KeyboardAvoidingView behavior="padding" style={styles.page}>
         <FormScroll reason={error} contentContainerStyle={styles.scroll} bounces={false}>
@@ -122,8 +130,10 @@ const styles = StyleSheet.create({
     paddingVertical: gap.inline,
   },
   side: { flex: 1, minHeight: touchTarget, justifyContent: 'center', alignItems: 'flex-start' },
+  free: { flexBasis: 'auto' },
   end: { alignItems: 'flex-end' },
   progress: { flexDirection: 'row', alignItems: 'center', gap: gap.inline },
+  progressLine: { alignItems: 'center', paddingBottom: gap.inline },
   bar: { width: 28, borderRadius: 3 },
   scroll: { flexGrow: 1 },
   picture: {

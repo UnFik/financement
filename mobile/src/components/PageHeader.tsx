@@ -9,11 +9,18 @@ interface PageHeaderProps {
   action?: IconButtonProps;
 }
 
+const LARGEST_TITLE = 1.7;
+
 export function PageHeader({ title, back, action }: PageHeaderProps) {
   return (
     <View style={styles.header}>
       <View style={styles.side}>{back && <IconButton icon="back" {...back} />}</View>
-      <AppText variant="titlePage" accessibilityRole="header" style={styles.title}>
+      <AppText
+        variant="titlePage"
+        accessibilityRole="header"
+        maxFontSizeMultiplier={LARGEST_TITLE}
+        style={styles.title}
+      >
         {title}
       </AppText>
       <View style={styles.side}>{action && <IconButton {...action} />}</View>

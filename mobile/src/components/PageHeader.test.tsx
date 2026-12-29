@@ -28,4 +28,9 @@ describe('PageHeader', () => {
     expect(header).toHaveStyle({ flex: 1 });
     expect(screen.queryByRole('button')).toBeNull();
   });
+
+  it('AKSES-3: limits the size of the title, so a long word stays on one line', async () => {
+    await render(<PageHeader title="Pengaturan" />);
+    expect(screen.getByRole('header')).toHaveProp('maxFontSizeMultiplier', 1.7);
+  });
 });

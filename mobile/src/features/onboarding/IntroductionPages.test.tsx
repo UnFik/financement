@@ -1,8 +1,9 @@
-import { fireEvent } from '@testing-library/react-native';
+import { fireEvent, within } from '@testing-library/react-native';
 import { renderRouter, screen, testRouter } from 'expo-router/testing-library';
 import { PermissionsAndroid } from 'react-native';
 import { createTestData } from '@/test/createTestData';
 import { createWrapper } from '@/test/renderWithData';
+import { resetWindow, setWindow } from '@/test/setWindow';
 import { PrivacyScreen } from './PrivacyScreen';
 import { WelcomeScreen } from './WelcomeScreen';
 
@@ -70,5 +71,27 @@ describe('Introduction, pages 1 and 2', () => {
     await press('Lanjut');
     expect(request).not.toHaveBeenCalled();
     expect(requestMultiple).not.toHaveBeenCalled();
+  });
+});
+
+describe('the top of the introduction', () => {
+  afterEach(resetWindow);
+
+  const skipBesideProgress = () =>
+    within(screen.getByLabelText('Langkah 2 dari 3').parent!).queryByRole('button', {
+      name: 'Lewati',
+    });
+
+  it('AKSES-3: puts the progress on its own line with large text, so "Lewati" has space', async () => {
+    await setWindow({ width: 360, height: 640, fontScale: 2 });
+    await show('/onboarding/privacy');
+    expect(skipBesideProgress()).toBeNull();
+    expect(screen.getByRole('button', { name: 'Lewati' })).toBeOnTheScreen();
+  });
+
+  it('keeps the progress beside "Lewati" with the usual text size', async () => {
+    await setWindow({ width: 360, height: 640, fontScale: 1 });
+    await show('/onboarding/privacy');
+    expect(skipBesideProgress()).toBeOnTheScreen();
   });
 });
