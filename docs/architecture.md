@@ -61,6 +61,15 @@ All source code is in `mobile/src`.
 - Delete sets `deleted_at`. The app removes the row and its history permanently 30 days later (CAT-6).
 - A repository throws a `DomainError` with a code. The screen changes the code into text. An error contains no amounts and no names (PRIV-1).
 
+## Sync
+
+- `syncNow` in `data/sync` does one complete sync. Only one sync, or one change of the phone list, runs at a time for a database (`turns.ts`). A second call joins the sync that runs.
+- `startSyncSchedule` starts the sync at the correct times: at the start, in the front, 2 s after a write, when the internet comes back and each 60 s. It gets the state of the phone from `phoneSignals`. The hook that starts it calls `noteWrite` after each write and marks all queries as old in `onSynced`.
+- `getSyncStatus` gives the state for the screens. "No internet" comes only from `expo-network`. A server that does not answer is a different trouble.
+- `data/sync` throws a `SyncError` with a code and never with data. The screen changes the code into text.
+- The names that a screen shows are in the column `shown_name`. Each write calculates them again in its transaction. The column is local and is not sent.
+- The tests of the sync are in `data/sync` and use the tools in `test/sync`: the real Go server on 127.0.0.1 with a temporary folder, and two or three databases. Use a changed answer only for an error that the server cannot make.
+
 ## Encryption
 
 - The production app uses SQLCipher (AMAN-1). The key is a random value in `expo-secure-store`.

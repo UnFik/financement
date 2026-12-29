@@ -44,7 +44,7 @@ export async function forgetCopy(sql: Sql): Promise<void> {
   await sql.run('UPDATE change_log SET is_sent = 0');
 }
 
-async function isOfOtherAccount(sql: Sql, { accountId }: Session): Promise<boolean> {
+export async function isOfOtherAccount(sql: Sql, { accountId }: Session): Promise<boolean> {
   const [first] = await readSignedList(sql);
   const entry = first && decodeEntry(first.entry);
   return Boolean(entry && entry.account !== textToId(accountId));
