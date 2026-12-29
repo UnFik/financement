@@ -147,6 +147,15 @@ func (q *Queries) AddPhone(ctx context.Context, arg AddPhoneParams) error {
 	return err
 }
 
+const deleteCopy = `-- name: DeleteCopy :exec
+DELETE FROM copies WHERE account_id = ?
+`
+
+func (q *Queries) DeleteCopy(ctx context.Context, accountID []byte) error {
+	_, err := q.db.ExecContext(ctx, deleteCopy, accountID)
+	return err
+}
+
 const deleteKeyBox = `-- name: DeleteKeyBox :exec
 DELETE FROM key_boxes WHERE account_id = ? AND receiver = ?
 `
@@ -285,6 +294,38 @@ func (q *Queries) HoldPhone(ctx context.Context, arg HoldPhoneParams) (int64, er
 		return 0, err
 	}
 	return result.RowsAffected()
+}
+
+const listCopies = `-- name: ListCopies :many
+SELECT account_id, copy_id FROM copies
+`
+
+type ListCopiesRow struct {
+	AccountID []byte
+	CopyID    []byte
+}
+
+func (q *Queries) ListCopies(ctx context.Context) ([]ListCopiesRow, error) {
+	rows, err := q.db.QueryContext(ctx, listCopies)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListCopiesRow
+	for rows.Next() {
+		var i ListCopiesRow
+		if err := rows.Scan(&i.AccountID, &i.CopyID); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const listEntries = `-- name: ListEntries :many

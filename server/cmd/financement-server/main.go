@@ -85,6 +85,10 @@ func serve(ctx context.Context, settings config.Settings, log *slog.Logger) (err
 	if err := accounts.FinishRemovals(ctx); err != nil {
 		return err
 	}
+	locked := copies.New(copies.Options{Store: data, Accounts: accounts, Removals: removed, Now: time.Now})
+	if err := locked.FinishRemovals(ctx); err != nil {
+		return err
+	}
 	if err := accounts.DeleteOld(ctx); err != nil {
 		return err
 	}
@@ -98,7 +102,7 @@ func serve(ctx context.Context, settings config.Settings, log *slog.Logger) (err
 	defer work.Wait()
 	defer stopWork()
 	log.Info("started")
-	if err := httpapi.New(accounts, copies.New(copies.Options{Store: data, Accounts: accounts, Now: time.Now}), log).Serve(ctx, listener); err != nil {
+	if err := httpapi.New(accounts, locked, log).Serve(ctx, listener); err != nil {
 		return err
 	}
 	log.Info("stopped")

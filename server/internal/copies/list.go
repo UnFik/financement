@@ -8,6 +8,7 @@ import (
 
 	"financement/server/internal/account"
 	"financement/server/internal/locked"
+	"financement/server/internal/removals"
 	"financement/server/internal/store/db"
 )
 
@@ -64,6 +65,13 @@ func (s *Service) Start(ctx context.Context, session account.Session, step Step)
 		}
 		if row.EmailProvedAt == nil {
 			return ErrEmailNotProved
+		}
+		_, deleted, err := s.removals.Find(ctx, removals.Copy, copyHash(first.Copy[:]))
+		if err != nil {
+			return err
+		}
+		if deleted {
+			return ErrDeleted
 		}
 		history = locked.NewHistory(locked.ID(row.ID), first.Copy)
 		c := change{q: q, session: session, history: history, step: step}

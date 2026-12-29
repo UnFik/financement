@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"time"
 
 	"financement/server/internal/removals"
 	"financement/server/internal/store/db"
@@ -36,6 +37,10 @@ func (s *Service) Delete(ctx context.Context, session Session, permission string
 	}
 	s.report(s.mail.Send(context.WithoutCancel(ctx), deletedMessage(email, now)))
 	return nil
+}
+
+func (s *Service) TellCopyDeleted(ctx context.Context, email string, at time.Time) {
+	s.report(s.mail.Send(context.WithoutCancel(ctx), copyDeletedMessage(email, at)))
 }
 
 func (s *Service) deleteAccount(ctx context.Context, q *db.Queries, id []byte, emailKey string) error {

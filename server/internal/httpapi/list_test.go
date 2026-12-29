@@ -437,8 +437,14 @@ func changeCopy(t *testing.T, w *twoAccounts) {
 }
 
 func deleteCopy(t *testing.T, w *twoAccounts) {
-	ofSari, _ := w.startCopies(t)
+	ofSari, ofBudi := w.startCopies(t)
 	before := ofSari.keys(t, ofSari.first.user)
+	w.asBudiForSari(t, "DELETE", "/v1/copy").want(t, 403, "permission_refused")
+	mixed := signedInBody{Session: w.budi.Session, Account: w.sari.Account}
+	w.testAPI.deleteCopy(t, mixed, w.permission(t, w.sari, account.DeleteCopy, sariPassword)).want(t, 403, "permission_refused")
+	w.testAPI.deleteCopy(t, mixed, w.permission(t, mixed, account.DeleteCopy, budiPassword)).wantEmpty(t)
+	ofBudi.keysMissing(t, ofBudi.first)
+	ofSari.wantUnchanged(t, before)
 	w.testAPI.deleteAccount(t, w.budi, w.permission(t, w.budi, account.DeleteAccount, budiPassword)).wantEmpty(t)
 	ofSari.wantUnchanged(t, before)
 }

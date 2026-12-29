@@ -95,7 +95,7 @@ func startAPI(t *testing.T) *testAPI {
 		stop()
 		group.Wait()
 	})
-	api.copies = copies.New(copies.Options{Store: api.store, Accounts: api.service, Now: api.clock.Now})
+	api.copies = copies.New(copies.Options{Store: api.store, Accounts: api.service, Removals: api.removals, Now: api.clock.Now})
 	log := &safeBuffer{}
 	api.running = startServer(t, New(api.service, api.copies, slog.New(slog.NewJSONHandler(log, nil))), log)
 	return api

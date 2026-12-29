@@ -33,3 +33,6 @@ UPDATE sessions SET phone_id = ? WHERE token_hash = ? AND account_id = ?;
 
 -- name: ListPhoneSessions :many
 SELECT token_hash FROM sessions WHERE account_id = ? AND phone_id = ?;
+
+-- name: DisconnectSessions :exec
+UPDATE sessions SET phone_id = NULL WHERE account_id = ?;

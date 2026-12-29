@@ -17,6 +17,7 @@ type Kind string
 
 const (
 	Account  Kind = "account"
+	Copy     Kind = "copy"
 	Session  Kind = "session"
 	Password Kind = "password"
 )

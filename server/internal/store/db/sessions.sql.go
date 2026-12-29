@@ -51,6 +51,15 @@ func (q *Queries) ConnectSession(ctx context.Context, arg ConnectSessionParams) 
 	return err
 }
 
+const disconnectSessions = `-- name: DisconnectSessions :exec
+UPDATE sessions SET phone_id = NULL WHERE account_id = ?
+`
+
+func (q *Queries) DisconnectSessions(ctx context.Context, accountID []byte) error {
+	_, err := q.db.ExecContext(ctx, disconnectSessions, accountID)
+	return err
+}
+
 const endRemovedSession = `-- name: EndRemovedSession :exec
 DELETE FROM sessions WHERE token_hash = ?
 `

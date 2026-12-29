@@ -58,3 +58,9 @@ UPDATE joins SET used_at = ?, list_number = ?, approval = ? WHERE account_id = ?
 
 -- name: DeleteOldJoins :exec
 DELETE FROM joins WHERE expires_at <= ?;
+
+-- name: ListCopies :many
+SELECT account_id, copy_id FROM copies;
+
+-- name: DeleteCopy :exec
+DELETE FROM copies WHERE account_id = ?;

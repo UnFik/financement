@@ -117,6 +117,7 @@ type copyRoutes struct {
 func (r copyRoutes) table() []route {
 	return []route{
 		{pattern: "POST /v1/copy", data: dataCopy, session: true, handle: r.start},
+		{pattern: "DELETE /v1/copy", data: dataCopy, session: true, handle: r.delete},
 		{pattern: "GET /v1/copy/keys", data: dataCopy, session: true, handle: r.keys},
 		{pattern: "POST /v1/copy/keys", data: dataCopy, session: true, size: largeBody, handle: r.changeList},
 		{pattern: "PUT /v1/sessions/current/phone", data: dataPhone, session: true, handle: r.connect},
@@ -135,6 +136,10 @@ func (r copyRoutes) start(c *call) (answer, error) {
 	}
 	number, err := r.service.Start(c.request.Context(), c.session, step)
 	return answer{status: http.StatusCreated, body: listNumberBody{ListNumber: number}}, err
+}
+
+func (r copyRoutes) delete(c *call) (answer, error) {
+	return answer{status: http.StatusNoContent}, r.service.Delete(c.request.Context(), c.session, c.request.Header.Get(permissionHeader))
 }
 
 func (r copyRoutes) changeList(c *call) (answer, error) {

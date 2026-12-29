@@ -9,6 +9,7 @@ import (
 
 	"financement/server/internal/account"
 	"financement/server/internal/locked"
+	"financement/server/internal/removals"
 	"financement/server/internal/store"
 	"financement/server/internal/store/db"
 )
@@ -33,17 +34,19 @@ var (
 type Options struct {
 	Store    *store.Store
 	Accounts *account.Service
+	Removals *removals.List
 	Now      func() time.Time
 }
 
 type Service struct {
 	store    *store.Store
 	accounts *account.Service
+	removals *removals.List
 	now      func() time.Time
 }
 
 func New(options Options) *Service {
-	return &Service{store: options.Store, accounts: options.Accounts, now: options.Now}
+	return &Service{store: options.Store, accounts: options.Accounts, removals: options.Removals, now: options.Now}
 }
 
 func (s *Service) load(ctx context.Context, q *db.Queries, accountID []byte) (*locked.History, []db.ListEntriesRow, error) {
