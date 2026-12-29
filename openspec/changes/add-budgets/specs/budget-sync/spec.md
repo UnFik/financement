@@ -160,6 +160,38 @@ When two phones change the start day offline to different days, the app SHALL ke
 - **WHEN** the app shows this period
 - **THEN** the move changes no limit and has a mark, and the total limit is the same on the two phones
 
+#### Scenario: A move uses two limits that are not shown
+- **GIVEN** a period has two limits of "Hiburan", Rp 900.000 shown and Rp 1.000.000 not shown, two limits of "Transportasi", Rp 1.100.000 shown and Rp 1.200.000 not shown, and a move of Rp 180.000 from "Transportasi" to "Hiburan" that uses the two limits that are not shown
+- **WHEN** the user opens the questions
+- **THEN** there is one question for "Hiburan" and "Transportasi", with the options "Hiburan Rp 900.000, Transportasi Rp 1.100.000" and "Hiburan Rp 1.180.000, Transportasi Rp 1.020.000"
+- **AND** there is no other question about these limits
+
+#### Scenario: One selection for the categories of a move
+- **GIVEN** the question of the scenario "A move uses two limits that are not shown"
+- **WHEN** the user selects "Hiburan Rp 1.180.000, Transportasi Rp 1.020.000"
+- **THEN** the two categories show these amounts, the move has no mark and the app asks no more about them
+
+#### Scenario: Equal limits and a move on a limit that is not shown
+- **GIVEN** a period has two limits of Rp 1.000.000 for "Hiburan", and a move of Rp 180.000 from "Transportasi", which has one limit of Rp 1.200.000, to "Hiburan" uses the limit that is not shown
+- **WHEN** the user opens the questions
+- **THEN** there is one question with the options "Hiburan Rp 1.000.000, Transportasi Rp 1.200.000" and "Hiburan Rp 1.180.000, Transportasi Rp 1.020.000"
+
+#### Scenario: Equal limits without a move
+- **GIVEN** a period has two limits of Rp 1.000.000 for "Hiburan" and no move uses the limit that is not shown
+- **WHEN** the app shows this period
+- **THEN** there is no mark and no question
+
+#### Scenario: The connection stops during the selection for a move
+- **GIVEN** HP A selected one option for "Hiburan" and "Transportasi"
+- **WHEN** HP B receives only a part of the changes
+- **THEN** the move counts in the two categories or in neither of them
+- **AND** after HP B receives the other changes, the two phones show the amounts of the selected option
+
+#### Scenario: Two different selections for a move
+- **GIVEN** HP A and HP B are offline and select different options for "Hiburan" and "Transportasi"
+- **WHEN** the two phones connect
+- **THEN** the two phones show the same amounts, no limit is lost, and the app asks again until one selection ends the question
+
 ### Requirement: A warning is not repeated on the other phone
 A phone SHALL NOT give a warning that it knows from another phone of the account (ANG-2). Two phones that are offline at the same time can each give the same warning one time. The suppressed 80% warning of ANG-11 SHALL also apply on all phones.
 

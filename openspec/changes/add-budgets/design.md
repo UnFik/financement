@@ -288,13 +288,33 @@ When the plan does not have the tag, the limit came from a plan that lost a ques
 | "Rumah" Rp 500.000 in 1 to 31 December, new day 25 | In 1 to 24 December |
 | Prepared Rp 1.500.000 for January, new day 25 | In 25 December to 24 January |
 | 26 December, new day 25: two periods | Each has the full typed limit. The first one keeps its moves |
-| Two limits of one category come into one period | The first one of the server counts, with a mark. A selection deletes the other limit. It also writes the selected limit and its moves again, so that two different selections do not delete the two limits. Then each limit has a question to keep or to delete it, and the question about two limits waits for these answers. Equal amounts make no question |
+| Two limits of one category come into one period | The first one of the server counts, with a mark. A selection deletes the other limit. It also writes the selected limit and its moves again, so that two different selections do not delete the two limits. Then each limit has a question to keep or to delete it, and the question about two limits waits for these answers. Each option gives the amount after the selection, thus with the moves that then count. Equal typed amounts make no question, unless a move uses a limit that is not shown (below) |
 
 **The second one of two periods.** The app writes no new limits for it, because the specs forbid a limit that the user did not set, and because two phones would write them. The period takes the typed limits of the first one until it has an own row. When the user changes, deletes or moves such a limit, the app first writes the own row, with the id of the second period and the present tag. A deletion there is also an own row, so the limit does not come back. A warning uses the id that this row would have.
 
 **Moves and a new start day.** The two limits of a move have the same `period_start` and `tag`, so they always go to the same period. A move counts only when its two limits are the shown ones of their categories. When one of them lost to a second limit in the same period, the move waits with a mark. When the user selects the limit that is not in the move, the app deletes the other limit and also the move. The move did not count before this, so a stop between the two changes shows no half move.
 
 **Measured**: the last rule was missing in the first version of this design. A test with 3,863 such moves found it: without the rule, the total limit was wrong in 2,416 views. With the rule, all 25,202 checks passed. The control of the main rule, "a limit goes to the period with its first day", failed 5,094 times. It puts a prepared limit in the wrong period.
+
+**One question for the categories of a waiting move.** A question for each category cannot show a correct amount when a move uses two limits that are not shown: the move counts only after the two answers, and the second answer changes the first amount. Thus the app asks one question for a group.
+
+- **Group.** A present move that uses a limit that is not shown connects the category of its source and the category of its target. A group has the categories of one period that are connected in this way, directly or through other moves. It has no other category. A move that is deleted or replaced connects nothing.
+- **Sides.** A side has one limit for each category of the group. The first side has the shown limits. Each other side has the limits of the connected moves. Moves that use the same limit, or different categories, are in one side. A category without a move in a side has its shown limit. A limit that is in no side gets its own side, with the shown limits of the other categories.
+- **Options.** There is one option for each side. An option lists each category of the group with the amount after the selection. The app calculates this amount from the changes that the selection writes, with the same rules that show a period. The total of the group in an option is the total that the app then shows.
+- **Selection.** The app deletes each other limit of the categories of the group and each move that uses such a limit. It writes the kept limits and their moves again, as for one category.
+- **No other question.** The app asks no question about one category of a group. When one limit of these categories has a question to keep or to delete it, the group question waits.
+- **More than two sides.** Two phones make two sides. Three phones can make three or more sides, one for each different set of limits, and the app shows all of them. The shown limits can come from different phones. The first side then has limits of two phones, and each limit keeps its own phone and time.
+- **Equal options.** Two sides can have equal amounts when a move makes the hidden limits equal to the shown limits. The app shows the two options. Each one gives the same amounts.
+- **A later question.** When two moves of one side cover the same excess, only one of them counts. The question of decision 9 about these moves comes after the selection, and its answer can change the amounts again. The option gives the amounts before that second answer.
+
+**What a phone shows during a selection.** The phone that selects writes all changes in one transaction. It sends the limits before the moves (decision 16). Another phone can receive only a part of them. A move counts only when its two limits are shown, so no state has a half move.
+
+| Selected side | A part of the changes is on the other phone |
+|---|---|
+| The shown limits | The shown amounts do not change. The move waits with a mark until its deletion arrives |
+| The limits of a move | A category can show the kept limit without the move, and another category the old limit. The move waits with a mark, and the group question can show again. The total of the group can be different from the two sides. The last deletion of a shown limit makes the move count |
+
+**Two different selections offline.** Each limit then has a kept version and a deleted version. No limit is lost: the app asks for each such limit to keep it or to delete it (decision 7). After these answers, the group question or the question about two limits shows again, until one selection ends it.
 
 Not used: a new `period_start` in each row after a change of the day, because this is a change for each limit that no user made, and two phones make different ones. Not used: a number of the period (1, 2, 3), because two phones with different plans count differently.
 
@@ -399,7 +419,7 @@ Not used: five migrations, because a stop between them leaves a file that no tas
 - The order makes temporary states rare. It is not a guarantee, because an action can go into two pages. Decisions 8, 11 and 14 are correct in each state between.
 - An item whose category, expense or limit is not on the phone waits in `sync_inbox`, as a record without its wallet does now.
 - The app writes the row and the queue in one transaction (`saveHistory`). `warning` has no history, so it gets its own call.
-- The number on "Sinkronisasi" counts the questions of decision 8, 11 and 14 too. One expense with refunds is one question. A move and the limit that waits are one question.
+- The number on "Sinkronisasi" counts the questions of decision 8, 11 and 14 too. One expense with refunds is one question. A move and the limit that waits are one question. A group of decision 11 is one question.
 - "Belum terkirim" counts each limit, move, refund and start day. A warning is not in the number, because the user did not write it. It still stops "Semua sudah tersinkron" until it is sent.
 
 ### 17. A join
