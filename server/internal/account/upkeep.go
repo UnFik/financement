@@ -19,9 +19,12 @@ func (s *Service) FinishRemovals(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	newPasswords := map[string]removals.Entry{}
+	deleted, newPasswords := map[string]bool{}, map[string]removals.Entry{}
 	for _, entry := range entries {
-		if entry.Kind == removals.Password {
+		switch entry.Kind {
+		case removals.Account:
+			deleted[string(entry.Hash)] = true
+		case removals.Password:
 			newPasswords[string(entry.Hash)] = entry
 		}
 	}
@@ -31,7 +34,14 @@ func (s *Service) FinishRemovals(ctx context.Context) error {
 			return fmt.Errorf("read the accounts: %w", err)
 		}
 		for _, account := range accounts {
-			entry, changed := newPasswords[string(idHash(account.ID))]
+			hash := string(idHash(account.ID))
+			if deleted[hash] {
+				if err := s.deleteAccount(ctx, q, account.ID, account.EmailKey); err != nil {
+					return err
+				}
+				continue
+			}
+			entry, changed := newPasswords[hash]
 			if !changed || entry.At.UnixMilli() <= account.PasswordSetAt {
 				continue
 			}
@@ -72,6 +82,9 @@ func (s *Service) DeleteOld(ctx context.Context) error {
 		}
 		if err := q.DeleteOldEmailLinks(ctx, now.UnixMilli()); err != nil {
 			return fmt.Errorf("delete the old links: %w", err)
+		}
+		if err := q.DeleteOldPermissions(ctx, now.UnixMilli()); err != nil {
+			return fmt.Errorf("delete the old permissions: %w", err)
 		}
 		return nil
 	})

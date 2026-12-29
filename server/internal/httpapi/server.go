@@ -26,7 +26,7 @@ func New(service *account.Service, logger *slog.Logger) *Server {
 }
 
 func allRoutes(service *account.Service) []route {
-	return slices.Concat(accountRoutes{service: service}.table(), linkRoutes{service: service}.table(), pageRoutes())
+	return slices.Concat(accountRoutes{service: service}.table(), linkRoutes{service: service}.table(), permissionRoutes{service: service}.table(), pageRoutes())
 }
 
 func newServer(service *account.Service, routes []route, limits limits, logger *slog.Logger) *Server {

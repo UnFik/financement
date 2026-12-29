@@ -19,10 +19,11 @@ import (
 type dataType string
 
 type route struct {
-	pattern string
-	data    dataType
-	session bool
-	handle  func(*call) (answer, error)
+	pattern  string
+	data     dataType
+	session  bool
+	repeatOf string
+	handle   func(*call) (answer, error)
 }
 
 type call struct {
@@ -69,6 +70,10 @@ func (h handler) serve(item route) http.Handler {
 			entry.end(recorder.status, recorder.size)
 		}()
 		result, err := h.answer(item, recorder, request)
+		var ended account.SessionEndedError
+		if errors.As(err, &ended) && ended.Reason == item.repeatOf {
+			result, err = answer{status: http.StatusNoContent}, nil
+		}
 		if err != nil {
 			known, expected := problemOf(err)
 			if !expected {

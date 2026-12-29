@@ -9,10 +9,11 @@ import (
 )
 
 const (
-	dataAccount dataType = "account and email"
-	dataSession dataType = "session"
-	dataLink    dataType = "email link"
-	dataNone    dataType = "none"
+	dataAccount    dataType = "account and email"
+	dataSession    dataType = "session"
+	dataLink       dataType = "email link"
+	dataPermission dataType = "permission"
+	dataNone       dataType = "none"
 )
 
 type credentials struct {

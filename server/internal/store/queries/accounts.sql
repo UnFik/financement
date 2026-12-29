@@ -16,4 +16,7 @@ UPDATE accounts SET email_proved_at = ? WHERE id = ? AND email_proved_at IS NULL
 UPDATE accounts SET password_hash = ?, password_set_at = ? WHERE id = ?;
 
 -- name: ListAccounts :many
-SELECT id, password_set_at FROM accounts;
+SELECT id, email_key, password_set_at FROM accounts;
+
+-- name: DeleteAccount :exec
+DELETE FROM accounts WHERE id = ?;

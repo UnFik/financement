@@ -39,6 +39,15 @@ func (q *Queries) AddAccount(ctx context.Context, arg AddAccountParams) (int64, 
 	return result.RowsAffected()
 }
 
+const deleteAccount = `-- name: DeleteAccount :exec
+DELETE FROM accounts WHERE id = ?
+`
+
+func (q *Queries) DeleteAccount(ctx context.Context, id []byte) error {
+	_, err := q.db.ExecContext(ctx, deleteAccount, id)
+	return err
+}
+
 const getAccount = `-- name: GetAccount :one
 SELECT id, email, email_key, password_hash, password_set_at, email_proved_at, created_at FROM accounts WHERE id = ?
 `
@@ -78,11 +87,12 @@ func (q *Queries) GetAccountByEmail(ctx context.Context, emailKey string) (Accou
 }
 
 const listAccounts = `-- name: ListAccounts :many
-SELECT id, password_set_at FROM accounts
+SELECT id, email_key, password_set_at FROM accounts
 `
 
 type ListAccountsRow struct {
 	ID            []byte
+	EmailKey      string
 	PasswordSetAt int64
 }
 
@@ -95,7 +105,7 @@ func (q *Queries) ListAccounts(ctx context.Context) ([]ListAccountsRow, error) {
 	var items []ListAccountsRow
 	for rows.Next() {
 		var i ListAccountsRow
-		if err := rows.Scan(&i.ID, &i.PasswordSetAt); err != nil {
+		if err := rows.Scan(&i.ID, &i.EmailKey, &i.PasswordSetAt); err != nil {
 			return nil, err
 		}
 		items = append(items, i)

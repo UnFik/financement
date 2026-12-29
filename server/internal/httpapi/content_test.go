@@ -3,6 +3,7 @@ package httpapi
 import (
 	"bytes"
 	"context"
+	"database/sql"
 	"encoding/hex"
 	"fmt"
 	"path/filepath"
@@ -12,18 +13,35 @@ import (
 	"github.com/ncruces/go-sqlite3/driver"
 )
 
+func (a *testAPI) openDatabase(t *testing.T, name string, number byte) *sql.DB {
+	t.Helper()
+	key := hex.EncodeToString(bytes.Repeat([]byte{number}, 32))
+	database, err := driver.Open("file:"+filepath.Join(a.folder, "data", name)+"?vfs=adiantum", func(connection *sqlite3.Conn) error {
+		return connection.Exec("PRAGMA hexkey='" + key + "'; PRAGMA busy_timeout=5000;")
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() {
+		if err := database.Close(); err != nil {
+			t.Error(err)
+		}
+	})
+	return database
+}
+
+func (a *testAPI) change(t *testing.T, statement string) {
+	t.Helper()
+	if _, err := a.openDatabase(t, "server.db", 1).ExecContext(context.Background(), statement); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func (a *testAPI) databaseContent(t *testing.T) []byte {
 	t.Helper()
 	var content bytes.Buffer
 	for name, number := range map[string]byte{"server.db": 1, "removals.db": 2} {
-		key := hex.EncodeToString(bytes.Repeat([]byte{number}, 32))
-		database, err := driver.Open("file:"+filepath.Join(a.folder, "data", name)+"?vfs=adiantum", func(connection *sqlite3.Conn) error {
-			return connection.Exec("PRAGMA hexkey='" + key + "'; PRAGMA query_only=ON;")
-		})
-		if err != nil {
-			t.Fatal(err)
-		}
-		defer database.Close()
+		database := a.openDatabase(t, name, number)
 		var tables []string
 		rows, err := database.QueryContext(context.Background(), "SELECT name FROM sqlite_schema WHERE type = 'table'")
 		if err != nil {
