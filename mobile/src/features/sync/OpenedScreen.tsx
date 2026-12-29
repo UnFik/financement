@@ -7,12 +7,14 @@ import { Notice } from '@/components/Notice';
 import { PairCard } from '@/components/PairCard';
 import { recordText } from '@/components/recordText';
 import type { JoinQuestion } from '@/data/sync/join';
+import { useNamedItems } from '@/hooks/queries/useNamedItems';
 import { useJoinQuestion, useMergeRecords } from '@/hooks/queries/useSyncState';
 import { useSync } from '@/hooks/SyncProvider';
 import { useGoTo } from '@/hooks/useGoTo';
 import { useLeaveAccount } from '@/hooks/useLeaveAccount';
 import { t } from '@/i18n';
 import { gap, inset, margin, radius, useTheme } from '@/theme';
+import { MergedPage, type Merge } from './MergedPage';
 import { SyncGate, type SyncView } from './SyncGate';
 
 export function OpenedScreen() {
@@ -20,18 +22,22 @@ export function OpenedScreen() {
 }
 
 function Opened({ status: { state }, count }: SyncView) {
-  const [merged, setMerged] = useState<JoinQuestion | null>(null);
-  const { data: question, error } = useJoinQuestion();
+  const [merged, setMerged] = useState<Merge | null>(null);
+  const { data: question, error: questionError } = useJoinQuestion();
+  const { data: items, error: itemsError } = useNamedItems();
+  const error = questionError ?? itemsError;
   const isOver = state !== 'join_question' && state !== 'active';
   useGoTo(isOver ? '/account/sync' : null);
 
   if (error) throw error;
   if (isOver) return null;
   if (state === 'active') {
-    return merged ? <Merged counts={merged} count={count} /> : <JustOpened count={count} />;
+    if (!merged) return <JustOpened count={count} />;
+    return <MergedPage merge={merged} count={count} items={items ?? []} />;
   }
-  if (!question) return <Opening />;
-  return <Join question={question} onMerge={setMerged} />;
+  if (!question || !items) return <Opening />;
+  const ownIds = new Set(items.map(({ id }) => id));
+  return <Join question={question} onMerge={() => setMerged({ counts: question, ownIds })} />;
 }
 
 function Opening() {
@@ -89,7 +95,7 @@ function JustOpened({ count }: { count: number }) {
 
 interface JoinProps {
   question: JoinQuestion;
-  onMerge: (question: JoinQuestion) => void;
+  onMerge: () => void;
 }
 
 function Join({ question, onMerge }: JoinProps) {
@@ -113,7 +119,7 @@ function Join({ question, onMerge }: JoinProps) {
             label={t('sync.joinYes')}
             isBusy={merge.isPending}
             onPress={() => {
-              onMerge(question);
+              onMerge();
               merge.send(undefined, { onSuccess: () => void syncNow() });
             }}
           />
@@ -137,22 +143,6 @@ function Join({ question, onMerge }: JoinProps) {
       )}
       <InfoCard text={t('sync.joinInfo')} />
     </AccountPage>
-  );
-}
-
-function Merged({ counts, count }: { counts: JoinQuestion; count: number }) {
-  const leave = useLeaveAccount();
-  const { onPhone: own, inAccount: account } = counts;
-  const isSum = own + account === count;
-  return (
-    <AccountPage
-      header={t('sync.joinHeader')}
-      onBack={leave}
-      picture="syncDone"
-      title={count > 0 ? t('sync.joinDone', { count }) : t('sync.joinDonePlain')}
-      text={isSum && count > 0 ? t('sync.joinDoneText', { own, account }) : undefined}
-      footer={<Button label={t('sync.done')} onPress={leave} />}
-    />
   );
 }
 

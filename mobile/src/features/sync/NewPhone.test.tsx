@@ -2,6 +2,7 @@ import { encodeQR } from 'qr';
 import { checkAccount, signIn } from '@/data/server/accountRepository';
 import { checkPassword } from '@/data/sync/listSteps';
 import { approvePhone, readPhoneQr } from '@/data/sync/phones';
+import { listWallets } from '@/data/wallets/walletRepository';
 import { setInternet } from '@/test/signals';
 import { enterText } from '@/test/startApp';
 import {
@@ -26,7 +27,7 @@ jest.mock('qr', () => ({ encodeQR: jest.fn(jest.requireActual('qr').encodeQR) })
 const team = startTeam();
 const lockedTitle = 'Catatanmu masih terkunci';
 
-async function lockedPhone(ownRecords = 0) {
+async function lockedPhone(ownRecords = 0, ownWallet = 'Tunai') {
   const old = await createPhone('HP A');
   const { credentials, code } = await team.pair(async (first) => {
     const wallet = await first.addWallet('Rekening Utama', 500_000);
@@ -37,7 +38,7 @@ async function lockedPhone(ownRecords = 0) {
   await checkAccount(old.context);
   const phone = await createPhone('HP C');
   if (ownRecords > 0) {
-    const wallet = await phone.addWallet('Tunai', 80_000);
+    const wallet = await phone.addWallet(ownWallet, 80_000);
     for (let index = 1; index <= ownRecords; index += 1) {
       await phone.spend(wallet, `Gula ${index}`, 1_000);
     }
@@ -166,6 +167,35 @@ it('SINK-7: asks before it joins, sends nothing before that, and "Batal" keeps b
   await waitFor(async () => expect(await phone.unsent()).toBe(0), soon);
   await mustSync(old);
   expect(await old.names()).toEqual(['Bensin', 'Gula 1', 'Kopi Anggrek']);
+});
+
+it('SINK-7: equal names get a number after the join, and the user can change it', async () => {
+  const { old, phone, code } = await lockedPhone(1, 'Rekening Utama');
+  await openCodePage(phone);
+  await enterText('Kode pemulihan', code);
+  await press('Buka catatanku');
+  await press('Gabungkan');
+  await heading('3 catatan sudah digabung');
+  await shows(/Nama yang sama diberi angka\. Ketuk untuk menggantinya\.$/);
+  await press(/^Rekening Utama \(2\), /);
+  await heading('Ganti nama Rekening Utama (2)');
+  await enterText('Nama dompet', 'Rekening Utama');
+  await press('Simpan');
+  await shows('Dompet Rekening Utama sudah ada. Pakai nama lain.');
+  await enterText('Nama dompet', 'Rekening kedua');
+  await press('Simpan');
+  await shows('Nama sudah diganti');
+  await waitFor(() => expect(screen.queryByRole('button', { name: /^Rekening Utama/ })).toBeNull());
+  await waitFor(async () => expect(await phone.unsent()).toBe(0), soon);
+  await mustSync(old);
+  for (const { context } of [old, phone]) {
+    const wallets = await listWallets(context);
+    const found = wallets.map(({ name, balance }) => [name, balance.amount]);
+    expect(Object.fromEntries(found)).toEqual({
+      'Rekening Utama': expect.any(Number),
+      'Rekening kedua': expect.any(Number),
+    });
+  }
 });
 
 it('SINK-18: a wrong password and a cancel keep the locked copy', async () => {
