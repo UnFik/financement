@@ -46,3 +46,51 @@ Each folder has the same five files, as `.svg` (source) and `.png` (1024 x 1024)
 - At the adaptive icon scale, all shapes stay in the safe circle (radius 313 of 1024). The shapes in `icon` are 1.25 times larger.
 - Small yellow details have a low contrast in proposals 5 and 10. The main shape has a minimum contrast of 3 to 1 in all proposals.
 - Not checked: the look on a real phone, and the similarity with icons or brands of other companies.
+
+## Second round: eight proposals after a study of references
+
+29 December 2026. The owner asked for a study of design sites before the next proposals. The files are in [putaran-2](putaran-2). Compare them in [perbandingan-putaran-2.png](putaran-2/perbandingan-putaran-2.png). No file is installed in the app. All earlier proposals stay available.
+
+### What we examined
+
+| Source | What we saw | Limit |
+| --- | --- | --- |
+| [Dribbble: finance app icon logo](https://dribbble.com/search/finance-app-icon-logo) and [expense tracker app icon](https://dribbble.com/search/expense-tracker-app-icon) | 20 pictures | None |
+| [Mobbin Finance+](https://mobbin.com/finance) | 41 icons on the public page | The full library needs an account |
+| [Behance: fintech logo app icon](https://www.behance.net/search/projects/fintech%20logo%20app%20icon) | 16 project covers | Covers only |
+| [iOS Icon Gallery: finance](https://www.iosicongallery.com/categories/6015) | 24 icons | None |
+| App Store search, United States and Indonesia | 98 icons | Some icons occur two times |
+
+We do not keep copies of these pictures in the repository.
+
+### What we learned
+
+| Lesson | Example | Used in |
+| --- | --- | --- |
+| Use one large shape with one special detail | [Revolut](https://apps.apple.com/us/app/revolut-send-spend-and-save/id932493382): a letter with one gap | 11 |
+| A mascot needs only eyes and a mouth | [Mascot App Icon](https://dribbble.com/shots/27883481-Mascot-App-Icon) | 12 |
+| Do not use a pig, a wallet or a dollar sign. Many finance apps have them | [Money Manager](https://apps.apple.com/us/app/money-manager-expense-budget/id560481810) | 13 |
+| A fold gives depth without many colors | [Taxfyle](https://www.iosicongallery.com/icons/taxfyle-2018-01-26/) | 14 |
+| Put the shape on a grid | [Bird & Wallet](https://dribbble.com/shots/27650431-Bird-Wallet-App-Logo-Design) | 15 |
+| Select an object that other apps do not use frequently | [Bobby](https://www.iosicongallery.com/icons/bobby-track-subscriptions-2018-08-07/): a squirrel | 16 |
+| Put two meanings in one shape | [Kasavio](https://www.behance.net/gallery/260604571/Kasavio-App-Logo-Identity-Uygulama-Logosu-Kimlik): the letter K and a check mark | 17, 18 |
+
+### The proposals
+
+| Number | Folder | Idea |
+| --- | --- | --- |
+| 11 (recommended) | `11-koin-f` | A coin with two cuts that make the letter F |
+| 12 | `12-struk-kedip` | A receipt with a smile. The eyes are a plus sign and a minus sign |
+| 13 | `13-celengan-ayam` | A clay money bank in the shape of a chicken |
+| 14 | `14-pita-struk-f` | A paper receipt, folded into the letter F |
+| 15 | `15-lumbung` | A rice barn with a coin as the door |
+| 16 | `16-sempoa-f` | The beads of an abacus that make the letter F |
+| 17 | `17-kunci-struk` | A coin and a receipt that make a keyhole |
+| 18 | `18-f-dua-arah` | The letter F. One arm points out and one arm receives |
+
+- Each folder has only `icon.svg` and `icon.png` (1024 x 1024). The background has a light gradient.
+- At the adaptive icon scale, all shapes stay in the safe circle. The largest radius is 309 of 313.
+- The main shape has a minimum contrast of 4.3 to 1. The second color of 14 has 3.4 to 1. The thin lines of 16 are decoration.
+- At 16 pixels, 12 loses the face and 16 is not clear.
+- We removed one design from this round because it was too similar to the Figma logo.
+- Not checked: the look on a real phone, and the similarity with registered trademarks.
