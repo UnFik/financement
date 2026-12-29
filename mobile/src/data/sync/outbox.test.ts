@@ -24,7 +24,8 @@ const joinCopy = () =>
 const queued = async () =>
   (
     await data.database.all<{ type: string; item_id: string }>(
-      'SELECT type, item_id FROM sync_outbox ORDER BY type, item_id',
+      `SELECT type, item_id FROM sync_outbox
+       UNION ALL SELECT type, item_id FROM sync_sent ORDER BY type, item_id`,
     )
   ).map(({ type, item_id }) => `${type} ${item_id}`);
 
