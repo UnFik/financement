@@ -87,14 +87,15 @@ describe('the old file after "Keluar dan hapus dari HP"', () => {
     const next = await signOut(phone, database);
     expectOnlyNewFile(phone);
     expect(await notes(next.context.database)).toEqual([]);
+    const changed = phone.steps.lastIndexOf(`save ${CURRENT}`);
+    expect(phone.steps[changed - 1]).toBe(`save ${TO_DELETE}`);
     const order = [
-      `save ${TO_DELETE}`,
-      `save ${CURRENT}`,
       `${FIRST} DELETE FROM "records"`,
       `close ${FIRST}`,
       `remove ${KEY}`,
       `delete ${FIRST}`,
     ].map((name) => phone.steps.indexOf(name));
+    order.unshift(changed);
     expect(order).toEqual([...order].sort((one, other) => one - other));
     expect(order).not.toContain(-1);
     await addNote(next.context.database, 'note-new');

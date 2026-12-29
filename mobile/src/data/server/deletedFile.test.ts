@@ -121,6 +121,11 @@ describe('the old file after the deletion of the account with "delete"', () => {
     const { phone, context } = await signedInPhone(migrations);
     await remove(phone, context);
     expectNoOldFile(phone);
+    const filled = phone.steps.findIndex((step) =>
+      step.startsWith('personal-finance-2.db INSERT INTO account'),
+    );
+    const findStep = (name: string) =>
+      phone.steps.findIndex((step, index) => index >= filled && step.startsWith(name));
     const order = [
       'personal-finance-2.db INSERT INTO account',
       `save ${TO_DELETE}`,
@@ -129,7 +134,7 @@ describe('the old file after the deletion of the account with "delete"', () => {
       `close ${FIRST}`,
       `remove ${KEY}`,
       `delete ${FIRST}`,
-    ].map((name) => phone.steps.findIndex((step) => step.startsWith(name)));
+    ].map(findStep);
     expect(order).toEqual([...order].sort((one, other) => one - other));
     expect(order).not.toContain(-1);
     const next = await start(phone);

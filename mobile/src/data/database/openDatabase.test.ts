@@ -197,6 +197,6 @@ describe('startNewDatabase', () => {
     await expect(startNewDatabase({ ...options, migrations: ['broken'] })).rejects.toThrow(
       'migration_failed',
     );
-    expect(store.has('database-file-number')).toBe(false);
+    expect(store.get('database-file-number')).toBe('1');
   });
 });

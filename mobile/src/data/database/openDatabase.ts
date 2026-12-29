@@ -1,6 +1,7 @@
 import { DomainError } from '@/domain/errors';
 import { runMigrations } from '@/data/migrations/runMigrations';
 import { createDatabase } from './createDatabase';
+import { createQueue } from './queue';
 import type { Connect, Database, Driver } from './types';
 
 export interface KeyStore {
@@ -32,6 +33,9 @@ const FILE_NUMBER = 'database-file-number';
 const FILES_TO_DELETE = 'database-files-to-delete';
 const LARGEST_FILE_NUMBER = 1_000;
 const KEY_PATTERN = /^[0-9a-f]{64}$/;
+const NUMBER_PATTERN = /^[1-9]\d*$/;
+
+const fileTurns = createQueue();
 
 const fileName = (number: number) => `personal-finance-${number}.db`;
 const keyName = (number: number) => `database-key-${number}`;
@@ -47,20 +51,22 @@ export async function openDatabase(options: OpenOptions): Promise<OpenedDatabase
 }
 
 export const startNewDatabase = (options: OpenOptions): Promise<OpenedDatabase> =>
-  changeFile(options, (others) => others);
+  fileTurns.add(() => changeFile(options, (others) => others));
 
 export const replaceDatabase = (
   options: ReplaceOptions,
   fill?: FillDatabase,
-): Promise<OpenedDatabase> => changeFile(options, (others, old) => [...others, old], fill);
+): Promise<OpenedDatabase> =>
+  fileTurns.add(() => changeFile(options, (others, old) => [...others, old], fill));
 
-export async function deleteOldFiles(options: ReplaceOptions): Promise<void> {
-  const { keyStore, deleteFile } = options;
+export const deleteOldFiles = (options: ReplaceOptions): Promise<void> =>
+  fileTurns.add(() => deleteListedFiles(options));
+
+async function deleteListedFiles({ keyStore, deleteFile }: ReplaceOptions): Promise<void> {
   const waiting = await readFilesToDelete(keyStore);
-  if (waiting.length === 0) return;
   const current = await readFileNumber(keyStore);
   const failed: number[] = [];
-  for (const number of waiting.filter((it) => it < current)) {
+  for (const number of waiting.filter((it) => it !== current)) {
     try {
       await keyStore.remove(keyName(number));
       await deleteFile(fileName(number));
@@ -79,11 +85,17 @@ async function changeFile(
   if (!(await hasEncryption(options.connect))) throw new DomainError('encryption_missing');
   const { connect, keyStore } = options;
   const old = await readFileNumber(keyStore);
+  const others = (await readFilesToDelete(keyStore)).filter((it) => it !== old);
   let number = old + 1;
   while ((await readStore(keyStore, keyName(number))) || !(await isEmptyFile(connect, number))) {
     number += 1;
     if (number > LARGEST_FILE_NUMBER) throw new DomainError('database_unreadable');
   }
+  const withNew = (numbers: readonly number[]) => [...numbers, number];
+  if ((await readStore(keyStore, FILE_NUMBER)) === null) {
+    await saveStore(keyStore, FILE_NUMBER, String(old));
+  }
+  await saveFilesToDelete(keyStore, withNew(others));
   const opened = await prepare(await openEncrypted(options, number), options.migrations, true);
   try {
     await fill?.(opened.database);
@@ -91,16 +103,17 @@ async function changeFile(
     await opened.database.close();
     throw error;
   }
-  const others = (await readFilesToDelete(keyStore)).filter((it) => it !== old);
+  const left = toDelete(others, old);
   try {
-    await saveFilesToDelete(keyStore, toDelete(others, old));
+    await saveFilesToDelete(keyStore, withNew(left));
     await saveStore(keyStore, FILE_NUMBER, String(number));
   } catch (error) {
     await saveStore(keyStore, FILE_NUMBER, String(old)).catch(() => undefined);
-    await saveFilesToDelete(keyStore, others).catch(() => undefined);
+    await saveFilesToDelete(keyStore, withNew(others)).catch(() => undefined);
     await opened.database.close();
     throw error;
   }
+  await saveFilesToDelete(keyStore, left).catch(() => undefined);
   return opened;
 }
 
@@ -181,6 +194,8 @@ async function readFileNumber(keyStore: KeyStore): Promise<number> {
 
 async function readFilesToDelete(keyStore: KeyStore): Promise<number[]> {
   const saved = await readStore(keyStore, FILES_TO_DELETE);
+  const current = await readStore(keyStore, FILE_NUMBER);
+  if (current === null || !NUMBER_PATTERN.test(current)) return [];
   const numbers = (saved ?? '').split(',').map(Number);
   return numbers.filter((number) => Number.isInteger(number) && number > 0);
 }

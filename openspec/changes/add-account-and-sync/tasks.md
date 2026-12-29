@@ -100,7 +100,7 @@ Keep the test page out of the product: use a separate entry file outside `mobile
 - [x] 8.14 Delete the old file and its key when the user deletes the account and selects "delete" (decision 17). Test: a stop at each step and then a new start, the last page still opens, and "keep" deletes nothing (DATA-4, owner decision 143)
 - [x] 8.15 Decrease the number of database commands in the first sync. Now it is approximately 35 for each record. Test: the number for 5,000 records in Node before and after, at least 3 times lower, and all tests of sections 6 and 8 pass without a change of the format
 - [ ] 8.16 Find why the state goes back to "online" for approximately 14 seconds when airplane mode starts. Test: the state stays "no internet" until the connection returns (SINK-8)
-- [ ] 8.17 Delete a new database file that the app filled but did not use (decision 17). Test: a stop and an error at each step before and after the change of the file, then a new start: only the current file and its key are there, the current file is never deleted, and three failed tries leave no file (DATA-4)
+- [x] 8.17 Delete a new database file that the app filled but did not use (decision 17). Test: a stop and an error at each step before and after the change of the file, then a new start: only the current file and its key are there, the current file is never deleted, and three failed tries leave no file (DATA-4)
 
 ## 9. Sync screens (Mobile Developer 2)
 
