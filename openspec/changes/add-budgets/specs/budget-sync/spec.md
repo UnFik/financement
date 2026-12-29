@@ -55,6 +55,12 @@ When two phones change the same limit offline, the app SHALL keep the two versio
 - **WHEN** the two phones connect
 - **THEN** the two phones have the two changes, and the app does not ask
 
+#### Scenario: A deletion against a change
+- **GIVEN** "Hiburan" has a limit of Rp 1.000.000, HP A deletes it offline, and HP B changes it offline to Rp 1.200.000
+- **WHEN** the two phones connect in any order
+- **THEN** the two phones show the limit Rp 1.200.000 with a mark, and the app asks the user to keep or to delete it (SINK-6)
+- **AND** after the selection "delete", the two phones have no limit for "Hiburan" in this period
+
 #### Scenario: The list of decisions
 - **GIVEN** the record "Kopi" and the limit of "Makan & Minum" each have two versions
 - **WHEN** the user opens "Sinkronisasi"

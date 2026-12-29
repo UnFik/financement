@@ -740,6 +740,7 @@ Not used: only an id in the QR, because HP A must then trust the keys from the s
   - "Mulai baru" for a file that the app cannot read does not save this number. Thus that file stays, as in stage 1.
 - **Account deleted (owner decision 143).** The user selects "keep" or "delete" for the records on this phone. The phone stores the selection before the request. It deletes the records only after the server confirms the deletion, or answers `account_deleted` to a repeat. When the server cannot be reached, nothing is deleted. The other phones keep their records and go to `signed_out`.
   - "Delete" uses the same steps as "Keluar dan hapus dari HP": a new empty database, and then the deletion of the old file and its key. The state "account deleted" goes to the new database in the same step, so that the last page still opens after a stop.
+  - Before the app fills the new file, it saves the number of the new file in the same "to delete" list. The change to the new file removes this number from the list. After a stop or an error before the change, the next start thus deletes the new file and its key. The app never deletes the file that the key store names as the current one.
 
 ### 18. Damaged and missing changes
 

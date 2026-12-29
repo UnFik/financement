@@ -2,9 +2,9 @@
 
 ## Order
 
-1. **Gate 1:** the Tech Lead Manager reviews this change. No code starts before it.
-2. **Gate 2:** `design.md` answers D-1 to D-9, and the owner answers Q-1 to Q-5. Tasks 3.4, 3.6, 4.1 to 4.7 and 5.3 need these answers.
-3. Sections 2 and 3 start first, then section 5. Section 6 starts after 3.5. Section 4 starts after 3.5 and the answer to D-1.
+1. **Gate 1 (complete on 29 December 2026):** the Tech Lead Manager reviewed this change.
+2. **Gate 2:** `design.md` answers D-1 to D-9, and the Tech Lead Manager reviews it. Sections 3 and 4 need it. The owner answered Q-1 to Q-5.
+3. Section 2 starts first and does not need Gate 2. Section 3 comes next, then section 5. Section 6 starts after 3.5. Section 4 starts after 3.5 and the answer to D-1.
 4. Section 7 starts after 4.6. Sections 9 and 10 come last.
 
 The changes `add-money-records` and `add-account-and-sync` go into the archive before this change.
@@ -35,6 +35,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 - [ ] 1.3 Draw the pages for two versions of a limit, a move and a start day, and for refunds that are too much. Test: each scenario of the spec `budget-sync` with "(text in work)" has a text, and no text calls a limit a "catatan" (SINK-5)
 - [ ] 1.4 Draw "Anggaran" and Beranda without bills, an archived category with a limit, a use below Rp 0, and an excess that no category can cover. Test: the totals are Rp 6.500.000, 85% and Rp 992.000, and no bill is visible (UMUM-3)
 - [ ] 1.5 Write the text of the consent and the title of the page "Awal bulan". Test: the consent names limits, the start day and refunds (PRIV-7)
+- [ ] 1.6 Draw "Hapus batas" in "Ubah batas" and its confirmation. Test: the text tells that the records stay, and each scenario of "A user can delete a limit" has a screen (ANG-12)
 
 ## 2. Calculation without storage (Mobile Developer)
 
@@ -47,7 +48,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 ## 3. Storage on the phone (Mobile Developer)
 
 - [ ] 3.1 Add the new migration for limits, moves, start days, warnings and refunds. Do not change migrations 001 to 005. Test: each scenario of `local-data-safety`, from an installed `v0.1.0` and from the last database of stage 2, with a stop at each step (CAT-9)
-- [ ] 3.2 Save, change and copy a limit with its history in one transaction. Test: each scenario of `budgets` for add, change, copy, a past period and two fast taps, and a failed write leaves no part (ANG-1, ANG-7, ANG-9)
+- [ ] 3.2 Save, change, copy and delete a limit with its history in one transaction. Test: each scenario of `budgets` for add, change, copy, delete, a past period and two fast taps, and a failed write leaves no part (ANG-1, ANG-7, ANG-9, ANG-12)
 - [ ] 3.3 Save a move in one transaction. Test: a failure of the second limit changes nothing, the copy has the limits from before the move, and each scenario of "A limit from before a move stays known" (ANG-10)
 - [ ] 3.4 Save the start day and connect the limits to the periods. Test: each scenario of "The limits stay for the current period after a new start day" (R-2.2, R-2.3, Q-2)
 - [ ] 3.5 Read the budgets of a period with splits, fees, transfers, adjustments, the trash and archived categories. Test: each scenario of `budgets` for these records, and the sum of the rows of a category is its used amount (ANG-5, ANG-6, R-4.1, CAT-7)
@@ -69,7 +70,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 
 - [ ] 5.1 Add "Anggaran" with the summary, the cards, the arrows and the empty page, in place of the simple page. Test: the scenarios of `budgets` for these pages, no bill is visible, and each scenario of "The entrances of later stages open one simple page" (ANG-1, ANG-4, UMUM-3, UMUM-7)
 - [ ] 5.2 Add "Tambah batas", "Ubah batas" and "Salin dari bulan lalu". Test: the messages for an empty field, a category that already has a limit, "Batal" and two fast taps (ANG-1, ANG-7, ANG-9)
-- [ ] 5.3 If the owner says yes to Q-5, add "Hapus batas". The System Analyst first adds the requirement. Test: the new scenarios
+- [ ] 5.3 Add "Hapus batas" with its confirmation. Test: each scenario of "A user can delete a limit" (ANG-12)
 - [ ] 5.4 Add the page of a category. Test: each scenario of "The page of a category shows the records that use its budget" (ANG-1, R-4.1)
 - [ ] 5.5 Add the panel "Pindah batas" and the note. Test: each scenario of `budget-moves` with a page, and the panel shows the same amounts as the result (ANG-10)
 - [ ] 5.6 Show a warning after a save and after a sync. Test: one warning for each threshold, two categories in one split expense, and no question about a permission (ANG-2, ANG-3, ANG-11)

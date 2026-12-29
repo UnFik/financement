@@ -160,6 +160,38 @@ The app SHALL keep one limit at most for a category in one period (ANG-9). When 
 - **THEN** "Ubah batas" opens with Rp 2.500.000, "! Sudah terpakai 107%", "Rp 2.680.000 periode ini", "Lebih Rp 180.000" and "Makan & Minum sudah punya batas. Kamu mengubah batas itu."
 - **AND** the category still has one limit
 
+### Requirement: A user can delete a limit
+"Ubah batas" SHALL have "Hapus batas" for the current and the next period, with a confirmation (ANG-12, owner decision 147). The deletion SHALL change no record, no balance and no other limit. A past period SHALL NOT offer it. The app SHALL keep the deletion in the history of the limit.
+
+#### Scenario: Delete a wrong limit
+- **GIVEN** the current period has limits of Rp 1.000.000 for "Hiburan" with Rp 420.000 used and Rp 500.000 for "Rumah" with Rp 100.000 used
+- **WHEN** the user opens "Ubah batas" of "Hiburan", taps "Hapus batas" and confirms
+- **THEN** "Anggaran" shows only "Rumah", with a total limit of Rp 500.000 and "Sisa keseluruhan" Rp 400.000
+- **AND** the records of "Hiburan" and "Saldo pribadi" do not change
+
+#### Scenario: Cancel the deletion
+- **WHEN** the user taps "Hapus batas" and then "Batal"
+- **THEN** the limit does not change
+
+#### Scenario: Delete the only limit
+- **GIVEN** "Hiburan" has the only limit of the current period
+- **WHEN** the user deletes it
+- **THEN** "Anggaran" shows "Belum ada batas", and Beranda does not show "Hiburan" in "Perlu ditindak"
+
+#### Scenario: Delete a limit after a move
+- **GIVEN** a move changed "Makan & Minum" from Rp 2.500.000 to Rp 2.680.000 and "Hiburan" from Rp 1.000.000 to Rp 820.000
+- **WHEN** the user deletes the limit of "Hiburan"
+- **THEN** "Makan & Minum" still has Rp 2.680.000, and a copy to the next period has Rp 2.500.000 for "Makan & Minum" and no limit for "Hiburan"
+
+#### Scenario: Add the limit again
+- **GIVEN** "Hiburan" gave its 80% warning in this period, and the user deleted its limit
+- **WHEN** the user adds a limit of Rp 1.000.000 for "Hiburan" again with Rp 850.000 used
+- **THEN** "Hiburan" has one limit with 85%, and the app shows no second 80% warning
+
+#### Scenario: A past period
+- **WHEN** the user opens a category of a past period
+- **THEN** the page does not show "Hapus batas"
+
 ### Requirement: A changed limit does not change a past period
 A user SHALL be able to change a limit of the current period and of the next one. The app SHALL NOT change the limit of another period (ANG-7). A past period SHALL show its own limit, and the app SHALL NOT let the user change it.
 

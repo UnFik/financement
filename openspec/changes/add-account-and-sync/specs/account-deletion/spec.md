@@ -81,6 +81,7 @@ Before the deletion of the account, the user SHALL select to keep or to delete t
 - **WHEN** the app stops before the deletion on the phone is complete, and the user opens the app again
 - **THEN** the app completes the deletion, and the old database file and its key are not on the phone
 - **AND** the app tells that the account is deleted
+- **AND** no other new database file with the email or the account id stays on the phone
 
 #### Scenario: Delete the records with unsent changes
 - **GIVEN** HP A has 2 unsent changes

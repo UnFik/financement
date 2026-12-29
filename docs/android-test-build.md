@@ -68,7 +68,7 @@ To build again after a change of only the source code, add `-KeepPackages`. The 
 
 ## The local server
 
-The script sets `FINANCEMENT_TEST_BUILD=1`. With this value, `mobile/plugins/withLocalServerHttp.js` permits HTTP to `127.0.0.1` and refuses HTTP to all other addresses. Without this value, the app has no such rule, and Android 9 and later refuse all HTTP. Do not set this value for a build that users get.
+The script sets `FINANCEMENT_TEST_BUILD=1`. With this value, `mobile/plugins/withLocalServerHttp.js` permits HTTP to `127.0.0.1` and refuses HTTP to all other addresses. Without this value, a release build refuses all HTTP on all Android versions. A development build permits HTTP, because it loads the code from Metro. Do not set this value for a build that users get.
 
 To use a server on the computer, connect the phone and run `adb reverse tcp:<port> tcp:<port>`. Then the address `http://127.0.0.1:<port>` in the app goes to the computer.
 

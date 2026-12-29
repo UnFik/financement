@@ -8,12 +8,13 @@ After stages 1 and 2, a user can record money and have the same records on two p
 
 - One limit for an expense category in a period, with the used part, the amount that is left, and a clear sign for an excess.
 - "Salin dari bulan lalu" for the limits of the period before.
+- "Hapus batas" for the current and the next period, with a confirmation.
 - A move of a part of a limit to a category that is over its limit, for one period only.
 - One warning at 80% and one at 100%, in the app only, and "Perlu ditindak" on Beranda.
 - A start day of the month from 1 to 31, with a transition period that the app shows before the save.
 - "Catat pengembalian dana" on an expense: the money comes back, the budget goes down, and it is not income.
 - Sync of limits, moves, the start day, refunds and given warnings, with a question when two phones made different changes.
-- **Changes of the behaviour of stages 1 and 2:** "Anggaran" and "Awal bulan" open the real pages, Beranda has "Perlu ditindak", "Keluar" goes down by a refund, and the month of Beranda, "Transaksi" and a wallet follows the start day (question Q-1).
+- **Changes of the behaviour of stages 1 and 2:** "Anggaran" and "Awal bulan" open the real pages, Beranda has "Perlu ditindak", "Keluar" goes down by a refund, and the month of Beranda, "Transaksi" and a wallet follows the start day (owner decision 144).
 - **An app of stage 2 stops its sync** when another phone sends the first budget data. It asks for an update and keeps all its data.
 
 ## Capabilities
@@ -42,7 +43,7 @@ This change is row 3 of the table in PRD section 3 (line 458), with sections 2.2
 
 | Result in stage 3 | Codes |
 |---|---|
-| Complete | ANG-1 to ANG-11 |
+| Complete | ANG-1 to ANG-12 |
 | Complete for the budgets | R-2.1, R-2.2, R-2.3, R-4.1. The personal report uses the same periods in stage 6 |
 | Tested again for the new data | SINK-1 to SINK-8, SINK-14, SINK-21 (only the restore of a backup), CAT-6, CAT-7, CAT-9 |
 | One part only | UMUM-1: only the budgets that need attention. The nearest due date comes in stage 4. TGL-5: the report comes in stage 6. LAP-7: only the effect on the budget |
@@ -89,7 +90,13 @@ The pages of stage 3 do not show these parts and have no empty place for them (U
 
 ## Questions for the owner
 
-The documents do not answer these questions. The specs use the recommendation until the owner answers, except for Q-5, which adds nothing before a yes.
+The owner answered on 29 December 2026 (owner decisions 144 to 147). The Tech Lead Manager decided Q-4. All answers are the recommendation of this table:
+
+- Q-1: yes, on all pages (144).
+- Q-2: 25 December, with the full limit in the two periods (145).
+- Q-3: the user selects the part (146).
+- Q-4: the real amount. This follows from ANG-8, and the owner can change it in the check of the MVP.
+- Q-5: yes, with a confirmation, for the current and the next period (147, ANG-12). The requirement is "A user can delete a limit" in `budgets`.
 
 | No. | Question | Recommendation | Result of the recommendation | Result of the other choice | Spec |
 |---|---|---|---|---|---|
@@ -117,7 +124,7 @@ The documents do not answer these questions. The specs use the recommendation un
 
 ## Differences between the documents
 
-The Tech Lead Manager decides these points. The specs use the treatment in the last column until then.
+The Tech Lead Manager accepted the treatment in the last column for all points on 29 December 2026. Point 2 is owner decision 144.
 
 | No. | Difference | Where | Treatment |
 |---|---|---|---|
@@ -137,7 +144,7 @@ KEPUTUSAN 13 is in the reading list of this task, but it is about a credit card 
 
 ### Technical details that this change adds
 
-These points follow from a rule or keep data safe. The Tech Lead Manager can change them in the review.
+These points follow from a rule or keep data safe. The Tech Lead Manager accepted them in the review of 29 December 2026.
 
 - A new period has no limit until the user copies or adds one. This follows from main flow 4, from "Salin dari bulan lalu" in ANG-10 and from the empty page of the design.
 - The user can prepare the next period, as in the HTML prototype. A past period cannot change its limits, but a changed old record changes its use.
