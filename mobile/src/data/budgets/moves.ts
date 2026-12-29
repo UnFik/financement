@@ -9,6 +9,7 @@ import { findShown, openPeriods, readBudgetState, type BudgetState } from './bud
 import { moveId } from './ids';
 import { writeLimit } from './limits';
 import { listBudgets, type PeriodBudget } from './periodBudgets';
+import { withBudgetWarnings } from './warnings';
 
 export interface MoveInput {
   readonly targetCategoryId: string;
@@ -90,24 +91,26 @@ export function saveMove(context: DataContext, input: MoveInput): Promise<boolea
       offer?.amount.amount === amount.amount &&
       offer.sources.some(({ categoryId }) => categoryId === sourceCategoryId);
     if (!isOffered) return false;
-    for (const categoryId of [sourceCategoryId, targetCategoryId]) {
-      state = await writeOwnLimit(sql, context, state, current, categoryId);
-    }
-    const source = baseOf(state, current, sourceCategoryId);
-    const target = baseOf(state, current, targetCategoryId);
-    const now = context.now();
-    await writeMove(sql, context, state, {
-      source_id: source[0],
-      target_id: target[0],
-      amount: amount.amount,
-      bases: Object.fromEntries([source, target]),
-      over: [],
-      instead_of: [],
-      turn: 0,
-      is_based_again: false,
-      created_at: now,
-      updated_at: now,
-      deleted_at: null,
+    await withBudgetWarnings(sql, context, 'limit_moved', async () => {
+      for (const categoryId of [sourceCategoryId, targetCategoryId]) {
+        state = await writeOwnLimit(sql, context, state, current, categoryId);
+      }
+      const source = baseOf(state, current, sourceCategoryId);
+      const target = baseOf(state, current, targetCategoryId);
+      const now = context.now();
+      await writeMove(sql, context, state, {
+        source_id: source[0],
+        target_id: target[0],
+        amount: amount.amount,
+        bases: Object.fromEntries([source, target]),
+        over: [],
+        instead_of: [],
+        turn: 0,
+        is_based_again: false,
+        created_at: now,
+        updated_at: now,
+        deleted_at: null,
+      });
     });
     return true;
   });

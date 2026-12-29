@@ -1,3 +1,4 @@
+import { withBudgetWarnings } from '@/data/budgets/warnings';
 import type { DataContext } from '@/data/context';
 import type { Sql } from '@/data/database/types';
 import type { ActivatedWallet } from '@/data/types';
@@ -39,7 +40,7 @@ export async function writeWithWallets(
   write: () => Promise<void>,
 ): Promise<ActivatedWallet[]> {
   const before = await readAll(sql, walletIds);
-  await write();
+  await withBudgetWarnings(sql, context, 'record', write);
   const activated: ActivatedWallet[] = [];
   for (const { id, openingBalance, openingDate, balance: oldBalance, isArchived } of before) {
     if (move && openingDate > move.date && move.walletIds.includes(id)) {

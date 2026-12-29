@@ -20,6 +20,7 @@ import {
 } from './budgetState';
 import { limitId } from './ids';
 import { saveLimitRow } from './rows';
+import { withBudgetWarnings } from './warnings';
 
 export interface LimitInput {
   readonly categoryId: string | null;
@@ -78,10 +79,12 @@ export async function saveLimit(context: DataContext, input: LimitInput): Promis
     const isThere = shown !== null && !shown.now.isDeleted;
     if (!isThere && category.archived_at !== null) throw new DomainError('category_archived');
     if (isThere && shown.now.limit === amount.amount) return;
-    await writeLimit(sql, context, state, period, categoryId, {
-      amount: amount.amount,
-      isDeleted: false,
-    });
+    await withBudgetWarnings(sql, context, isThere ? 'limit_changed' : 'limit_added', () =>
+      writeLimit(sql, context, state, period, categoryId, {
+        amount: amount.amount,
+        isDeleted: false,
+      }),
+    );
   });
 }
 
@@ -131,11 +134,13 @@ export async function copyLimits(context: DataContext, destinationStart: LocalDa
   await context.database.write(async (sql) => {
     const state = await readBudgetState(sql);
     const { to, limits } = await findCopy(sql, context, state, destinationStart);
-    for (const { category, amount } of limits) {
-      await writeLimit(sql, context, state, to, category.id, {
-        amount: amount.amount,
-        isDeleted: false,
-      });
-    }
+    await withBudgetWarnings(sql, context, 'limit_copied', async () => {
+      for (const { category, amount } of limits) {
+        await writeLimit(sql, context, state, to, category.id, {
+          amount: amount.amount,
+          isDeleted: false,
+        });
+      }
+    });
   });
 }
