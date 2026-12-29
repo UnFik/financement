@@ -42,6 +42,7 @@ const mainRoutes = [
   '/categories/archived',
   '/categories/one',
   '/later/budget',
+  '/budgets',
 ] as const satisfies readonly Href[];
 
 async function expectPage(path: string) {

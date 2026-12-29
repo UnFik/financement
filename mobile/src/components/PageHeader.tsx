@@ -6,16 +6,20 @@ import { IconButton, type IconButtonProps } from './IconButton';
 interface PageHeaderProps {
   title: string;
   back?: { label: string; onPress: () => void };
+  lead?: IconButtonProps;
   action?: IconButtonProps;
   color?: ColorName;
 }
 
 const LARGEST_TITLE = 1.7;
 
-export function PageHeader({ title, back, action, color }: PageHeaderProps) {
+export function PageHeader({ title, back, lead, action, color }: PageHeaderProps) {
   return (
     <View style={styles.header}>
-      <View style={styles.side}>{back && <IconButton icon="back" color={color} {...back} />}</View>
+      <View style={styles.side}>
+        {back && <IconButton icon="back" color={color} {...back} />}
+        {lead && <IconButton color={color} {...lead} />}
+      </View>
       <AppText
         variant="titlePage"
         color={color}

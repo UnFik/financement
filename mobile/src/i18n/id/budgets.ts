@@ -1,0 +1,17 @@
+export const budgets = {
+  add: 'Tambah batas',
+  archived: 'Diarsipkan',
+  cameBack: '%{amount} kembali',
+  emptyText: 'Pilih kategori untuk bulan ini.',
+  emptyTitle: 'Belum ada batas',
+  excess: 'Lebih %{amount}',
+  left: 'Sisa %{amount}',
+  next: 'Periode berikutnya',
+  previous: 'Periode sebelumnya',
+  setLimit: 'Atur batas',
+  startDay: 'Awal bulan',
+  title: 'Anggaran',
+  totalExcess: '! Lebih keseluruhan',
+  totalLeft: 'Sisa keseluruhan',
+  used: 'Terpakai %{percentage}%',
+} as const;

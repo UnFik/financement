@@ -1,4 +1,5 @@
 import { account } from './account';
+import { budgets } from './budgets';
 import { builtInCategoryNames, categories } from './categories';
 import { common } from './common';
 import { dateNames, dates } from './dates';
@@ -18,6 +19,7 @@ import { wallets } from './wallets';
 
 export const texts = {
   account,
+  budgets,
   categories,
   common,
   dates,

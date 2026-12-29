@@ -33,7 +33,7 @@ const MONTH_START = 1;
 
 const menuPages = {
   home: '/',
-  budgets: '/later/budget',
+  budgets: '/budgets',
   bills: '/later/bills',
   reports: '/later/reports',
 } as const satisfies Record<MenuPage, string>;
