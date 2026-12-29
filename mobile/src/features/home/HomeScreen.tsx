@@ -16,6 +16,7 @@ import { personalBalance } from '@/domain/wallets/personalBalance';
 import { useIsSignedIn } from '@/hooks/queries/useAccount';
 import { useIntroduction } from '@/hooks/queries/useIntroduction';
 import { useHasRecords, usePeriodTotals, useRecords } from '@/hooks/queries/useRecords';
+import { useSyncStatus } from '@/hooks/queries/useSyncState';
 import { useWallets } from '@/hooks/queries/useWallets';
 import { useToday } from '@/hooks/useToday';
 import { t } from '@/i18n';
@@ -24,6 +25,7 @@ import { DataWarning } from './DataWarning';
 import { FirstRecordHint } from './FirstRecordHint';
 import { MonthSummary } from './MonthSummary';
 import { NoRecords } from './NoRecords';
+import { PhoneNotices } from './PhoneNotices';
 import { fixedNames } from './homeTexts';
 
 const MONTH_START = 1;
@@ -43,11 +45,17 @@ export function HomeScreen() {
   const hasRecords = useHasRecords();
   const introduction = useIntroduction();
   const isSignedIn = useIsSignedIn();
+  const sync = useSyncStatus();
   const totals = usePeriodTotals(periodOf(today, MONTH_START));
   const records = useRecords({ period: { start: today, end: today } }, fixedNames());
 
   const error =
-    wallets.error ?? hasRecords.error ?? introduction.error ?? totals.error ?? records.error;
+    wallets.error ??
+    hasRecords.error ??
+    introduction.error ??
+    totals.error ??
+    records.error ??
+    sync.error;
   if (error) throw error;
 
   const openRecords = () => router.navigate('/records');
@@ -80,6 +88,7 @@ export function HomeScreen() {
                   totals={isEmpty ? undefined : totals.data}
                   onPress={() => router.navigate('/wallets')}
                 />
+                {sync.data && <PhoneNotices notices={sync.data.notices} />}
                 {isEmpty && (
                   <View style={[styles.wallets, { backgroundColor: colors.surface }]}>
                     {wallets.data.map(({ id, name, type, balance }) => (

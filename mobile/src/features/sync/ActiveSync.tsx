@@ -149,6 +149,22 @@ export function ActiveSync({ status, count }: { status: SyncStatus; count: numbe
       </View>
       <View>
         <ListRow
+          title={t('sync.rowCode')}
+          detail={t('sync.rowCodeText')}
+          icon="lock"
+          tone="orange"
+          hasArrow
+          onPress={() => router.navigate('/account/sync/code')}
+        />
+        <ListRow
+          title={t('sync.rowPhones')}
+          detail={t('sync.rowPhonesText')}
+          icon="phone"
+          tone="lilac"
+          hasArrow
+          onPress={() => router.navigate('/account/sync/phones')}
+        />
+        <ListRow
           title={t('sync.rowStop')}
           detail={t('sync.rowStopText')}
           icon="server"

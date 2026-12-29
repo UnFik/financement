@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { gap, margin, touchTarget } from '@/theme';
+import { gap, margin, touchTarget, type ColorName } from '@/theme';
 import { AppText } from './AppText';
 import { IconButton, type IconButtonProps } from './IconButton';
 
@@ -7,16 +7,18 @@ interface PageHeaderProps {
   title: string;
   back?: { label: string; onPress: () => void };
   action?: IconButtonProps;
+  color?: ColorName;
 }
 
 const LARGEST_TITLE = 1.7;
 
-export function PageHeader({ title, back, action }: PageHeaderProps) {
+export function PageHeader({ title, back, action, color }: PageHeaderProps) {
   return (
     <View style={styles.header}>
-      <View style={styles.side}>{back && <IconButton icon="back" {...back} />}</View>
+      <View style={styles.side}>{back && <IconButton icon="back" color={color} {...back} />}</View>
       <AppText
         variant="titlePage"
+        color={color}
         accessibilityRole="header"
         maxFontSizeMultiplier={LARGEST_TITLE}
         style={styles.title}

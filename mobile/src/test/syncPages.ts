@@ -1,8 +1,10 @@
 import { screen, waitFor, within } from '@testing-library/react-native';
 import { choose, enterText, press, startApp } from './startApp';
 import { setInternetBeforeStart } from './signals';
-import { checkAccount } from '@/data/server/accountRepository';
-import type { Phone, Team } from './sync/phones';
+import { checkAccount, signIn } from '@/data/server/accountRepository';
+import { openWithCode } from '@/data/sync/openRecords';
+import { hasCode } from '@/data/sync/syncRequest';
+import { createPhone, type Credentials, type Phone, type Team } from './sync/phones';
 import { topPage } from './topPage';
 
 export const PASSWORD = 'hujan sore di taman kota';
@@ -27,6 +29,18 @@ export async function pairWithWallet(team: Team) {
   const phones = await team.pair((first) => first.addWallet('Rekening Utama', 500_000));
   await checkAccount(phones.first.context);
   return phones;
+}
+
+export async function opens(credentials: Credentials, code: string, name = 'HP D') {
+  const { context } = await createPhone(name);
+  await signIn(context, credentials);
+  try {
+    await openWithCode(context, { text: code, phoneName: name });
+    return true;
+  } catch (error) {
+    if (hasCode(error, 'code_not_correct')) return false;
+    throw error;
+  }
 }
 
 export const heading = (name: string | RegExp) =>

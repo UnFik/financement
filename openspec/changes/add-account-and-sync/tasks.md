@@ -100,9 +100,9 @@ Keep the test page out of the product: use a separate entry file outside `mobile
 
 - [x] 9.1 Add the consent and the first recovery code. Test: nothing is sent before the consent and before the user types the part again, and the text has the complete list of F13 (PRIV-7, SINK-2, SINK-15)
 - [x] 9.2 Add the page "Sinkronisasi" with the true state. Test: each state of the spec, also without internet (SINK-8)
-- [ ] 9.3 Add the locked new phone, the QR, the code, and the page for lost phones and a lost code. Test: each scenario of the spec `new-phone`, and the camera without permission (SINK-16, SINK-18)
+- [x] 9.3 Add the locked new phone, the QR, the code, and the page for lost phones and a lost code. Test: each scenario of the spec `new-phone`, and the camera without permission (SINK-16, SINK-18)
 - [ ] 9.4 Add the decision for conflicts of records, wallets, categories and favorites. Test: each scenario of `sync-conflicts`, with two and three versions (SINK-5, SINK-6, owner decision 141)
-- [ ] 9.5 Add the new recovery code, the list of phones, "Lepas" and the notices. Test: the password comes first, the old code stops only after the new part is correct, and each other phone shows the notice (SINK-19, SINK-23, F8, F9)
+- [x] 9.5 Add the new recovery code, the list of phones, "Lepas" and the notices. Test: the password comes first, the old code stops only after the new part is correct, and each other phone shows the notice (SINK-19, SINK-23, F8, F9)
 - [x] 9.6 Add the sign-out and the deletion of the copy. Test: the number of unsent changes is correct, and the deletion of the copy asks for the password (SINK-9, SINK-10, F10)
 - [ ] 9.7 End the introduction after the records of the account are open. Test: each scenario of the spec `onboarding`
 - [x] 9.8 Show the true state of the account and the sync in "Pengaturan". Test: each scenario of "\"Pengaturan\" shows no false state" in `app-navigation` (UMUM-3)

@@ -1,5 +1,5 @@
 import { encodeQR } from 'qr';
-import { signIn } from '@/data/server/accountRepository';
+import { checkAccount, signIn } from '@/data/server/accountRepository';
 import { checkPassword } from '@/data/sync/listSteps';
 import { approvePhone, readPhoneQr } from '@/data/sync/phones';
 import { setInternet } from '@/test/signals';
@@ -34,6 +34,7 @@ async function lockedPhone(ownRecords = 0) {
     await first.spend(wallet, 'Bensin', 30_000);
     Object.assign(old, first);
   });
+  await checkAccount(old.context);
   const phone = await createPhone('HP C');
   if (ownRecords > 0) {
     const wallet = await phone.addWallet('Tunai', 80_000);
