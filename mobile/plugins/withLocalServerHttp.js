@@ -4,14 +4,17 @@ const { AndroidConfig, withAndroidManifest, withDangerousMod } = require('expo/c
 
 const SETTING = 'FINANCEMENT_TEST_BUILD';
 const FILE = 'network_security_config';
+const DEVELOPMENT = ['debug', 'debugOptimized'];
 
-const networkRules = `<?xml version="1.0" encoding="utf-8"?>
-<network-security-config>
-  <base-config cleartextTrafficPermitted="false" />
-  <domain-config cleartextTrafficPermitted="true">
+const localServer = `  <domain-config cleartextTrafficPermitted="true">
     <domain includeSubdomains="false">127.0.0.1</domain>
   </domain-config>
-</network-security-config>
+`;
+
+const networkRules = (isHttpPermitted, exceptions = '') => `<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+  <base-config cleartextTrafficPermitted="${isHttpPermitted}" />
+${exceptions}</network-security-config>
 `;
 
 function useNetworkRules(manifest) {
@@ -20,8 +23,14 @@ function useNetworkRules(manifest) {
   return manifest;
 }
 
+async function writeRules(root, sourceSet, rules) {
+  const folder = join(root, 'app/src', sourceSet, 'res/xml');
+  await mkdir(folder, { recursive: true });
+  await writeFile(join(folder, `${FILE}.xml`), rules);
+}
+
 function withLocalServerHttp(config) {
-  if (process.env[SETTING] !== '1') return config;
+  const exceptions = process.env[SETTING] === '1' ? localServer : '';
   const withManifest = withAndroidManifest(config, (result) => {
     result.modResults = useNetworkRules(result.modResults);
     return result;
@@ -29,9 +38,9 @@ function withLocalServerHttp(config) {
   return withDangerousMod(withManifest, [
     'android',
     async (result) => {
-      const folder = join(result.modRequest.platformProjectRoot, 'app/src/main/res/xml');
-      await mkdir(folder, { recursive: true });
-      await writeFile(join(folder, `${FILE}.xml`), networkRules);
+      const root = result.modRequest.platformProjectRoot;
+      await writeRules(root, 'main', networkRules(false, exceptions));
+      for (const sourceSet of DEVELOPMENT) await writeRules(root, sourceSet, networkRules(true));
       return result;
     },
   ]);
