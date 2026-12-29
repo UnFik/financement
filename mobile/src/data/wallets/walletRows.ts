@@ -28,7 +28,18 @@ export interface WalletValues {
 }
 
 const selectWallets = `
-  SELECT id, COALESCE(shown_name, name) AS name, type, currency, opening_balance, opening_date, archived_at,
+  SELECT id, COALESCE(shown_name, name) AS name, type, currency, opening_balance, archived_at,
+    MIN(
+      opening_date,
+      COALESCE((
+        SELECT MIN(local_date) FROM records WHERE wallet_id = wallets.id AND deleted_at IS NULL
+      ), opening_date),
+      COALESCE((
+        SELECT MIN(local_date) FROM records
+        WHERE destination_wallet_id = wallets.id AND deleted_at IS NULL
+          AND destination_wallet_id IS NOT NULL
+      ), opening_date)
+    ) AS opening_date,
     opening_balance
     + COALESCE((
         SELECT SUM(CASE WHEN type IN ('income', 'adjustment') THEN amount ELSE -amount END)

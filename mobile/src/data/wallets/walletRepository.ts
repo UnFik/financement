@@ -79,9 +79,12 @@ export function changeWallet(context: DataContext, input: WalletInput): Promise<
     const isAfterFirst = firstDate !== null && input.openingDate > firstDate;
     if (isAfterFirst) problems.date = 'after_first_record';
     throwProblems(problems, isAfterFirst ? firstDate : null);
-    const { name, ...values } = toValues(input);
-    const isSameName = name === cleanName(wallet.name);
-    await updateWallet(sql, context, input.id, isSameName ? values : { ...values, name });
+    const { name, opening_date, ...values } = toValues(input);
+    await updateWallet(sql, context, input.id, {
+      ...values,
+      ...(name !== cleanName(wallet.name) && { name }),
+      ...(opening_date !== wallet.openingDate && { opening_date }),
+    });
   });
 }
 

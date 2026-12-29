@@ -125,4 +125,21 @@ describe('a record from before the opening balance', () => {
     expect(await getRecord(data, 'coffee')).toBeNull();
     expect(await fixtures.balanceOf('cash')).toEqual(rupiah(100_000));
   });
+
+  it('decision 73: compares with the first record when the stored date is later', async () => {
+    await addWallet('cash', 100_000);
+    await move(fixtures.expense({ amount: rupiah(20_000) }));
+    await data.database.run('UPDATE wallets SET opening_date = ?', [today]);
+    const before = await fixtures.wallet('cash');
+    await saveRecord(data, fixtures.expense({ id: 'tea', amount: rupiah(5_000), date: earlier }));
+    const first = fixtures.expense({ id: 'gas', date: parseLocalDate('2026-12-18') });
+    await expect(saveRecord(data, first)).rejects.toMatchObject({
+      wallets: [{ walletId: 'cash', openingDate: earlier }],
+    });
+    await saveRecord(data, { ...first, movesOpeningBalance: true });
+    expect(await fixtures.wallet('cash')).toMatchObject({ openingDate: '2026-12-18' });
+    expect((await fixtures.balanceOf('cash'))?.amount).toBe(
+      (before?.balance.amount ?? 0) - rupiah(5_000).amount,
+    );
+  });
 });

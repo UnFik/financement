@@ -204,6 +204,52 @@ describe('walletRepository', () => {
     expect(error.latestDate).toBe('2026-12-10');
   });
 
+  it.each([
+    ['an expense', { type: 'expense', name: 'Kopi' }],
+    ['an income', { type: 'income', name: 'Gaji', category_id: 'salary' }],
+    ['an adjustment', { type: 'adjustment' }],
+    ['a transfer from it', { type: 'transfer', name: 'Tarik', destination_wallet_id: 'cash' }],
+    [
+      'a transfer to it',
+      { type: 'transfer', name: 'Tarik', wallet_id: 'cash', destination_wallet_id: 'bca' },
+    ],
+  ])(
+    'decision 73: the date is never after %s, and a record in the trash does not count',
+    async (_, columns) => {
+      await createWallet(data, wallet());
+      await createWallet(data, wallet({ id: 'cash', name: 'Tunai', type: 'cash' }));
+      await data.database.run(
+        `INSERT INTO categories (id, type, name, icon, position, created_at, updated_at)
+       VALUES ('salary', 'income', 'Gaji', 'coffee', 0, 1, 1)`,
+      );
+      const dateOf = async () => (await getWallet(data, 'bca'))?.openingDate;
+      await addRecord(data, 'later', '2026-12-22', columns);
+      expect(await dateOf()).toBe(today);
+      await addRecord(data, 'first', '2026-12-10', columns);
+      expect(await dateOf()).toBe('2026-12-10');
+      expect((await getWallet(data, 'bca'))?.openingBalance).toEqual(rupiah(100_000));
+      await data.database.run(
+        "UPDATE records SET deleted_at = 1, deleted_date = '2026-12-21' WHERE id = 'first'",
+      );
+      expect(await dateOf()).toBe(today);
+    },
+  );
+
+  it('decision 73: a save without a new date keeps the stored date', async () => {
+    await createWallet(data, wallet());
+    await addRecord(data, 'first', '2026-12-10');
+    const stored = async () =>
+      (await data.database.first<{ date: string }>('SELECT opening_date AS date FROM wallets'))
+        ?.date;
+    const shown = parseLocalDate('2026-12-10');
+    await changeWallet(data, wallet({ name: 'BCA Utama', openingDate: shown }));
+    expect(await stored()).toBe(today);
+    const change = (await listHistory(data, 'wallet', 'bca')).at(-1);
+    expect(change?.valueAfter).toMatchObject({ name: 'BCA Utama', opening_date: today });
+    await changeWallet(data, wallet({ openingDate: parseLocalDate('2026-12-09') }));
+    expect(await stored()).toBe('2026-12-09');
+  });
+
   it('PRIV-1: gives an error without a name and without an amount', async () => {
     await createWallet(data, wallet());
     const second = wallet({ id: 'second', shownOpeningBalance: rupiah(1_000_000_000_000) });
