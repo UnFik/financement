@@ -91,7 +91,7 @@ Keep the test page out of the product: use a separate entry file outside `mobile
 - [x] 8.5 Join two sets of records and calculate the shown names. Test: nothing is deleted before the selection, two wallets "Tunai" become "Tunai" and "Tunai (2)" on each phone with the same balances, also when two phones add them without internet, a new name works, and all cases of `examples/names.json` are correct (SINK-7, owner decision 142)
 - [x] 8.6 Add the sign-out, the stop of the sync and the later message to the server. Test: each scenario of the spec `sync-exit` (SINK-9, SINK-10, F12)
 - [x] 8.7 Stop the sync when a change or a list entry has a newer format. Test: each scenario of "An app that is too old stops the sync safely" in `sync`, and the change is read after the update
-- [ ] 8.8 Send the permanent removal after 30 days. Test: each scenario of the spec `trash` with two phones (CAT-6)
+- [x] 8.8 Send the permanent removal after 30 days. Test: each scenario of the spec `trash` with two phones (CAT-6)
 
 ## 9. Sync screens (Mobile Developer 2)
 

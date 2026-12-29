@@ -1,6 +1,7 @@
 import type { DataContext } from '@/data/context';
 import type { Sql } from '@/data/database/types';
 import { saveHistory } from '@/data/records/history';
+import { prepareItem } from '@/data/sync/prepare';
 import { refreshFavoriteNames } from '@/data/sync/shownNames';
 import type { EntryType, Favorite } from '@/data/types';
 import { DomainError } from '@/domain/errors';
@@ -132,6 +133,7 @@ export function deleteFavorite(context: DataContext, id: string): Promise<void> 
     if (!before) return;
     await sql.run('DELETE FROM favorites WHERE id = ?', [id]);
     await saveHistory(sql, context, { entity: 'favorite', id, before, after: null });
+    await prepareItem(sql, context, { type: 'favorite', id });
     await refreshFavoriteNames(sql);
   });
 }

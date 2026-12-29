@@ -1,5 +1,6 @@
 import { todayOf, type DataContext } from '@/data/context';
 import type { Sql } from '@/data/database/types';
+import { findRemovable, removeItem } from '@/data/sync/removal';
 import type { ActivatedWallet, MoneyRecord } from '@/data/types';
 import { writeWithWallets } from '@/data/wallets/walletEffects';
 import { DomainError } from '@/domain/errors';
@@ -78,15 +79,12 @@ export async function listDeletedRecords(context: DataContext): Promise<DeletedR
 
 export function removeExpiredRecords(context: DataContext): Promise<void> {
   return context.database.write(async (sql) => {
-    const expired = 'SELECT id FROM records WHERE deleted_date <= ?';
-    const lastDate = lastExpiredDate(context);
-    await sql.run(
-      `DELETE FROM change_log WHERE entity = 'record' AND (
-         entity_id IN (${expired})
-         OR json_extract(COALESCE(value_after, value_before), '$.transfer_id') IN (${expired})
-       )`,
-      [lastDate, lastDate],
+    const expired = await sql.all<{ id: string }>(
+      'SELECT id FROM records WHERE deleted_date <= ? AND transfer_id IS NULL',
+      [lastExpiredDate(context)],
     );
-    await sql.run('DELETE FROM records WHERE deleted_date <= ?', [lastDate]);
+    for (const { id } of await findRemovable(sql, 'record', expired)) {
+      await removeItem(sql, context, { type: 'record', id });
+    }
   });
 }
