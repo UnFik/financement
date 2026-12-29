@@ -16,8 +16,12 @@ All source code is in `mobile/src`.
 | `data/server` | The requests to the sync server and their answers | `domain` |
 | `data/crypto` | The lock of the data, the key boxes and the phone list | `domain` |
 | `data/sync` | The tables of the sync, the send queue and the write of received changes | `domain` |
+| `data/budgets` | The repositories for limits, moves, the start day and warnings, and the read of one period | `domain` |
+| `data/records` | The records and the refunds, with their lists and totals | `domain` |
 | `domain` | Pure TypeScript: money, dates, periods, balances and checks. No React and no database | nothing |
 | `domain/sync` | The versions, the open questions, the size levels and the recovery code. No database and no React | nothing |
+| `domain/budgets` | The use of a limit, moves, warnings, the limits of a period and the plan of the start day | nothing |
+| `domain/refunds` | The rules of a refund and which refunds count | nothing |
 | `i18n` | The screen texts and the translate function | nothing |
 | `theme` | The design tokens and the text styles | nothing |
 | `test` | Tools for tests only | all folders |
@@ -44,7 +48,16 @@ All source code is in `mobile/src`.
 
 - A record has a local date (`YYYY-MM-DD`), an IANA time zone and the UTC time of its creation. Use the local date for days, months and lists (TGL-1).
 - Do not make a `Date` object from a local date to calculate days. Use the functions in `domain/localDate`.
-- "Month" means a period with a start day. The start day is 1 in stage 1. Use `domain/period`, so that stage 3 can change the start day (TGL-5).
+- "Month" means a period with a start day. The user can change the start day (TGL-5). The start day is 1 until then.
+- The table `start_day` keeps the history of the start day, not only the present value. A change does not move the past periods. Use `periodAt`, `periodBefore` and `periodAfter` in `domain/period` with this history. Do not calculate a period from the calendar month.
+
+## Budgets
+
+- A limit is one row for a category in a period. The user can change only the present period and the next one. A limit does not move in the table when the start day changes. `domain/budgets/periodLimits` calculates its period. When a new start day splits one period into two, the second one shows the typed limits of the first one until the user changes one.
+- A move is its own row in `limit_moves`. The app calculates the limit after the moves when it reads (`domain/budgets/moveState`).
+- The ids of a limit, a move, a warning and the start day are calculated from their contents (`data/budgets/ids.ts`), so two phones make the same item.
+- The used amount of a category is the sum of its expenses in the period, less the counted refunds with a date in the period. Only IDR counts. It is not a column.
+- A write of a record or of a limit stores its warnings in the same transaction (`withBudgetWarnings`). Each threshold of a limit has one row at most. A warning has no history.
 
 ## Database
 
@@ -57,8 +70,10 @@ All source code is in `mobile/src`.
 - A change from the server does not go through `saveHistory`, thus it does not go back into the queue. The app writes each received page in one transaction and then marks all queries as old.
 - Use the id for the order of rows with equal dates. Do not use `rowid`, because it is different on each phone.
 - Ids are UUIDs. A built-in category has the same id on each phone, so that the sync of stage 2 does not make it two times. The form makes the id of a new record when it opens. A second save with the same id does not make a second record (CAT-8).
-- The balance is not a column. The app calculates it: the opening balance plus all records that are not deleted (PRD 4.4).
-- Delete sets `deleted_at`. The app removes the row and its history permanently 30 days later (CAT-6).
+- The balance is not a column. The app calculates it: the opening balance plus all records and counted refunds that are not deleted (PRD 4.4).
+- Each sum and list of records reads the view `present_records`, not the table `records`. The view has the records that are not deleted, and the deleted ones that still have a kept refund. Only the trash and the refunds read deleted rows. A migration that builds `records` again must delete the view first and make it again.
+- The tables of the budgets are `limits`, `limit_moves`, `start_day` and `budget_warnings`. The table of the refunds is `refunds`. Its column `is_counted` comes from `recountRefunds`: each change of a refund, of its expense or of the order of the server must call it.
+- Delete sets `deleted_at`. The app removes the row and its history permanently 30 days later (CAT-6). An expense with a kept refund stays.
 - A repository throws a `DomainError` with a code. The screen changes the code into text. An error contains no amounts and no names (PRIV-1).
 
 ## Sync
