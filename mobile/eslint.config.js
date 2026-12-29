@@ -12,7 +12,7 @@ const PUSH_RULE = {
 };
 
 module.exports = defineConfig([
-  globalIgnores(['.expo/*', 'coverage/*', 'dist/*', 'expo-env.d.ts']),
+  globalIgnores(['.expo/*', '.old-app/*', 'coverage/*', 'dist/*', 'expo-env.d.ts']),
   expoConfig,
   prettierRecommended,
   {

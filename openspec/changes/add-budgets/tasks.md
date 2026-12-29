@@ -66,7 +66,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 - [x] 4.4 Add the two versions of the start day. Test: each scenario of "All phones use the same start day", and each day is in one period before and after the selection (R-2.3, SINK-5)
 - [x] 4.5 Add refunds and warnings from another phone. Test: each scenario of "No refund is lost when two phones are offline" and "A warning is not repeated on the other phone", with the same balances on the two phones, also when only the place of a refund changes after a restore (SINK-5, SINK-6, ANG-2, ANG-8)
 - [x] 4.6 Join two sets with budgets. Test: each scenario of "A join keeps the budgets of the two sides", and nothing is sent or deleted before the selection (SINK-7)
-- [ ] 4.7 Check an app of stage 2 against the new data. Test: each scenario of "An app without budgets stops the sync safely", with the code of the last commit before task 4.1 as the old app. Write its full commit number in the test and the real server (SINK-8, CAT-9)
+- [x] 4.7 Check an app of stage 2 against the new data. Test: each scenario of "An app without budgets stops the sync safely", with the code of the last commit before task 4.1 as the old app. Write its full commit number in the test and the real server (SINK-8, CAT-9)
 
 ## 5. Budget screens (Mobile Developer 2)
 

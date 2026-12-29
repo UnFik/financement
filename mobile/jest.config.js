@@ -9,6 +9,7 @@ module.exports = {
   maxWorkers: '50%',
   setupFiles: ['<rootDir>/src/test/modal.ts'],
   testTimeout: 20_000,
+  testPathIgnorePatterns: ['/node_modules/', '/\\.old-app/'],
   transformIgnorePatterns: preset.transformIgnorePatterns.map((pattern) =>
     pattern.replace(nativePackages, `${nativePackages}@noble|qr/|`),
   ),
