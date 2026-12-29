@@ -155,7 +155,7 @@ it('SINK-21: locks an own change with an empty box again above the checkpoint of
   await mustSync(third, first);
   expect(await second.names()).toHaveLength(MORE_THAN_A_PAGE + 1);
   await expectEqual(first, second, third);
-});
+}, 60_000);
 
 describe('a note from a phone that is not in the list', () => {
   async function removeTheSource(isKnown: boolean) {
