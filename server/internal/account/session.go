@@ -82,14 +82,22 @@ func (s *Service) whyEnded(ctx context.Context, sessionHash, accountID []byte) e
 }
 
 func (s *Service) Account(ctx context.Context, session Session) (Account, error) {
-	row, err := s.store.GetAccount(ctx, session.accountID)
-	if errors.Is(err, sql.ErrNoRows) {
-		return Account{}, s.whyEnded(ctx, session.hash, session.accountID)
-	}
+	row, err := s.accountRow(ctx, session)
 	if err != nil {
-		return Account{}, fmt.Errorf("read the account: %w", err)
+		return Account{}, err
 	}
 	return s.accountOf(ctx, row)
+}
+
+func (s *Service) accountRow(ctx context.Context, session Session) (db.Account, error) {
+	row, err := s.store.GetAccount(ctx, session.accountID)
+	if errors.Is(err, sql.ErrNoRows) {
+		return db.Account{}, s.whyEnded(ctx, session.hash, session.accountID)
+	}
+	if err != nil {
+		return db.Account{}, fmt.Errorf("read the account: %w", err)
+	}
+	return row, nil
 }
 
 func (s *Service) SignOutHere(ctx context.Context, session Session) error {

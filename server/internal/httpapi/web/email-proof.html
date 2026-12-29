@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bukti email - Financement</title>
+    <link rel="stylesheet" href="/web/page.css">
+    <script type="module" src="/web/email-proof.js"></script>
+  </head>
+  <body>
+    <main aria-live="polite">
+      <p class="name">Financement</p>
+      <noscript><p>Halaman ini perlu JavaScript. Nyalakan JavaScript, lalu buka tautan lagi.</p></noscript>
+      <section data-part="waiting" hidden>
+        <h1>Memeriksa tautan</h1>
+        <p>Tunggu sebentar.</p>
+      </section>
+      <section class="good" data-part="good" hidden>
+        <h1>Emailmu sudah terbukti</h1>
+        <p>Kembali ke aplikasi Financement untuk melanjutkan. Kamu bisa menutup halaman ini.</p>
+      </section>
+      <section class="bad" data-part="bad" hidden>
+        <h1>Tautan tidak berlaku</h1>
+        <p>Tautan ini salah atau sudah lewat 24 jam. Minta tautan baru di aplikasi Financement.</p>
+      </section>
+      <section class="bad" data-part="failed" hidden>
+        <h1>Belum bisa diperiksa</h1>
+        <p>Server belum bisa dihubungi. Periksa koneksimu, lalu coba lagi.</p>
+        <button class="action" id="again" type="button">Coba lagi</button>
+      </section>
+    </main>
+  </body>
+</html>

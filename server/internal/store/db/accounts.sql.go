@@ -76,3 +76,64 @@ func (q *Queries) GetAccountByEmail(ctx context.Context, emailKey string) (Accou
 	)
 	return i, err
 }
+
+const listAccounts = `-- name: ListAccounts :many
+SELECT id, password_set_at FROM accounts
+`
+
+type ListAccountsRow struct {
+	ID            []byte
+	PasswordSetAt int64
+}
+
+func (q *Queries) ListAccounts(ctx context.Context) ([]ListAccountsRow, error) {
+	rows, err := q.db.QueryContext(ctx, listAccounts)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListAccountsRow
+	for rows.Next() {
+		var i ListAccountsRow
+		if err := rows.Scan(&i.ID, &i.PasswordSetAt); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const proveEmail = `-- name: ProveEmail :exec
+UPDATE accounts SET email_proved_at = ? WHERE id = ? AND email_proved_at IS NULL
+`
+
+type ProveEmailParams struct {
+	EmailProvedAt *int64
+	ID            []byte
+}
+
+func (q *Queries) ProveEmail(ctx context.Context, arg ProveEmailParams) error {
+	_, err := q.db.ExecContext(ctx, proveEmail, arg.EmailProvedAt, arg.ID)
+	return err
+}
+
+const setPassword = `-- name: SetPassword :exec
+UPDATE accounts SET password_hash = ?, password_set_at = ? WHERE id = ?
+`
+
+type SetPasswordParams struct {
+	PasswordHash  string
+	PasswordSetAt int64
+	ID            []byte
+}
+
+func (q *Queries) SetPassword(ctx context.Context, arg SetPasswordParams) error {
+	_, err := q.db.ExecContext(ctx, setPassword, arg.PasswordHash, arg.PasswordSetAt, arg.ID)
+	return err
+}

@@ -8,3 +8,12 @@ SELECT * FROM accounts WHERE email_key = ?;
 
 -- name: GetAccount :one
 SELECT * FROM accounts WHERE id = ?;
+
+-- name: ProveEmail :exec
+UPDATE accounts SET email_proved_at = ? WHERE id = ? AND email_proved_at IS NULL;
+
+-- name: SetPassword :exec
+UPDATE accounts SET password_hash = ?, password_set_at = ? WHERE id = ?;
+
+-- name: ListAccounts :many
+SELECT id, password_set_at FROM accounts;

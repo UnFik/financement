@@ -19,6 +19,7 @@ import (
 	"financement/server/internal/config"
 	"financement/server/internal/failure"
 	"financement/server/internal/httpapi"
+	"financement/server/internal/mail"
 	"financement/server/internal/removals"
 	"financement/server/internal/store"
 )
@@ -64,10 +65,16 @@ func serve(ctx context.Context, settings config.Settings, log *slog.Logger) (err
 		return err
 	}
 	defer func() { err = errors.Join(err, removed.Close()) }()
+	letters, err := mail.OpenFolder(settings.Mail.Folder)
+	if err != nil {
+		return err
+	}
 	accounts := account.New(account.Options{
 		Store:    data,
 		Removals: removed,
 		LimitKey: keys.Limits,
+		Mail:     letters,
+		BaseURL:  settings.BaseURL,
 		Now:      time.Now,
 		Failed: func(err error) {
 			kind, code := failure.Kind(err)

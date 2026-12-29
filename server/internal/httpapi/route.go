@@ -162,6 +162,14 @@ func write(response http.ResponseWriter, result answer) {
 		response.WriteHeader(result.status)
 		return
 	}
+	if page, isFile := result.body.(file); isFile {
+		header.Set("Content-Type", page.kind)
+		header.Set("Content-Security-Policy", pagePolicy)
+		header.Set("Referrer-Policy", "no-referrer")
+		response.WriteHeader(result.status)
+		_, _ = response.Write(page.content)
+		return
+	}
 	content, err := json.Marshal(result.body)
 	if err != nil {
 		panic(err)

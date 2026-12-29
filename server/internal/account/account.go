@@ -32,6 +32,7 @@ var (
 const (
 	WaitNewAccounts = "too_many_accounts"
 	WaitPassword    = "too_many_passwords"
+	WaitLinks       = "too_many_links"
 )
 
 type WaitError struct {
@@ -47,18 +48,25 @@ type Options struct {
 	Store    *store.Store
 	Removals *removals.List
 	LimitKey []byte
+	Mail     Mailer
+	BaseURL  string
 	Now      func() time.Time
 	Failed   func(error)
 }
 
 type Service struct {
-	store       *store.Store
-	removals    *removals.List
-	limitKey    []byte
-	now         func() time.Time
-	failed      func(error)
-	hasher      *password.Hasher
-	newAccounts *window
+	store         *store.Store
+	removals      *removals.List
+	limitKey      []byte
+	now           func() time.Time
+	failed        func(error)
+	hasher        *password.Hasher
+	newAccounts   *window
+	mail          Mailer
+	baseURL       string
+	proofLinks    *window
+	resetLinks    *window
+	resetRequests chan string
 }
 
 type Account struct {
@@ -75,13 +83,18 @@ type SignedIn struct {
 
 func New(options Options) *Service {
 	return &Service{
-		store:       options.Store,
-		removals:    options.Removals,
-		limitKey:    options.LimitKey,
-		now:         options.Now,
-		failed:      options.Failed,
-		hasher:      password.NewHasher(),
-		newAccounts: newWindow(newAccountsPerHour, newAccountsTimeFrame),
+		store:         options.Store,
+		removals:      options.Removals,
+		limitKey:      options.LimitKey,
+		now:           options.Now,
+		failed:        options.Failed,
+		hasher:        password.NewHasher(),
+		newAccounts:   newWindow(newAccountsPerHour, newAccountsTimeFrame),
+		mail:          options.Mail,
+		baseURL:       options.BaseURL,
+		proofLinks:    newWindow(linksPerPeriod, linkPeriod),
+		resetLinks:    newWindow(linksPerPeriod, linkPeriod),
+		resetRequests: make(chan string, waitingRequests),
 	}
 }
 
@@ -134,6 +147,12 @@ func (s *Service) create(ctx context.Context, email email, passwordText string) 
 	})
 	if err != nil {
 		return SignedIn{}, err
+	}
+	if err := s.sendProofLink(ctx, row); err != nil {
+		var wait WaitError
+		if !errors.As(err, &wait) {
+			s.failed(err)
+		}
 	}
 	return s.signedIn(ctx, row, token)
 }

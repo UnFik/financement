@@ -11,6 +11,7 @@ import (
 	"path/filepath"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -49,12 +50,15 @@ type testAPI struct {
 	store    *store.Store
 	removals *removals.List
 	service  *account.Service
+	mail     *testMail
 	folder   string
+	failures atomic.Bool
 }
 
 func startAPI(t *testing.T) *testAPI {
 	t.Helper()
-	api := &testAPI{clock: &testClock{now: time.Date(2026, 12, 29, 8, 0, 0, 0, time.UTC)}, folder: t.TempDir()}
+	t.Parallel()
+	api := &testAPI{mail: &testMail{}, clock: &testClock{now: time.Date(2026, 12, 29, 8, 0, 0, 0, time.UTC)}, folder: t.TempDir()}
 	var err error
 	api.store, err = store.Open(context.Background(), filepath.Join(api.folder, "data", "server.db"), bytes.Repeat([]byte{1}, 32))
 	if err != nil {
@@ -73,12 +77,29 @@ func startAPI(t *testing.T) *testAPI {
 		Store:    api.store,
 		Removals: api.removals,
 		LimitKey: bytes.Repeat([]byte{3}, 32),
+		Mail:     api.mail,
+		BaseURL:  "http://127.0.0.1:8787",
 		Now:      api.clock.Now,
-		Failed:   func(err error) { t.Error(err) },
+		Failed: func(err error) {
+			if !api.failures.Load() {
+				t.Error(err)
+			}
+		},
+	})
+	work, stop := context.WithCancel(context.Background())
+	var group sync.WaitGroup
+	group.Go(func() { api.service.Work(work) })
+	t.Cleanup(func() {
+		stop()
+		group.Wait()
 	})
 	log := &safeBuffer{}
 	api.running = startServer(t, New(api.service, slog.New(slog.NewJSONHandler(log, nil))), log)
 	return api
+}
+
+func (a *testAPI) allowFailures() {
+	a.failures.Store(true)
 }
 
 type reply struct {
