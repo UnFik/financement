@@ -57,6 +57,7 @@
         }
       ],
       "@react-native-community/datetimepicker",
+      "./plugins/withTextSizeChange",
       "./plugins/withLocalServerHttp"
     ],
     "experiments": {
