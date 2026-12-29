@@ -5,6 +5,7 @@ import {
   saveLimit,
   type LimitInput,
 } from '@/data/budgets/limits';
+import { saveMove, type MoveInput } from '@/data/budgets/moves';
 import { getPeriodBudgets, listBudgetRecords } from '@/data/budgets/periodBudgets';
 import type { LocalDate } from '@/domain/localDate';
 import { useData } from '@/hooks/DataProvider';
@@ -44,4 +45,9 @@ export function useDeleteLimit() {
   return useSend((input: { categoryId: string; periodStart: LocalDate }) =>
     deleteLimit(context, input),
   );
+}
+
+export function useSaveMove() {
+  const context = useData();
+  return useSend((input: MoveInput) => saveMove(context, input));
 }

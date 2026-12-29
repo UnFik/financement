@@ -18,6 +18,7 @@ import { budgetDays } from './budgetDays';
 import { isOver } from './budgetTexts';
 import { CategoryCard } from './CategoryCard';
 import { periodParam } from './periodParam';
+import { sourceOffer } from './moveView';
 
 export function CategoryBudgetScreen() {
   const { colors } = useTheme();
@@ -38,6 +39,10 @@ export function CategoryBudgetScreen() {
   const info = () => {
     if (!data || !budget) return null;
     if (!data.canChange) return t('budgets.pastInfo');
+    const isCurrent = data.period.start === data.current.start;
+    if (isCurrent && isOver(budget.use) && !sourceOffer(data.budgets, params.categoryId)) {
+      return t('budgets.noSourceHere', { amount: formatMoney(budget.use.excess) });
+    }
     if (budget.use.cameBack.amount > 0 && !isOver(budget.use)) return t('budgets.cameBackInfo');
     return null;
   };

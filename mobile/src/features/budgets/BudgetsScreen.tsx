@@ -12,6 +12,7 @@ import { contentWidth, gap, inset, margin, useTheme } from '@/theme';
 import { BudgetCard } from './BudgetCard';
 import { BudgetSummary } from './BudgetSummary';
 import { DoneNotice } from './DoneNotice';
+import { MoveCover } from './MoveCover';
 import { periodParam } from './periodParam';
 import { PeriodSwitch } from './PeriodSwitch';
 
@@ -90,6 +91,9 @@ export function BudgetsScreen() {
                     />
                   ))}
                 </View>
+                {data.period.start === data.current.start && (
+                  <MoveCover budgets={data.budgets} period={data.period} />
+                )}
               </>
             )}
           </>

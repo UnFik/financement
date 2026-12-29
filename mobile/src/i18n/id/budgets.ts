@@ -53,4 +53,18 @@ export const budgets = {
   pastInfo: 'Periode ini sudah selesai, jadi batasnya tidak bisa diubah atau dihapus.',
   refundDetail: 'Dana kembali · %{wallet}',
   spentOf: 'Terpakai %{amount}',
+  cover: 'Tutup %{amount} dari %{name}',
+  moveChanged: 'Batas atau pemakaian sudah berubah. Periksa lagi, lalu coba pindahkan.',
+  moveConfirm: 'Pindahkan %{amount}',
+  moveFromTo: '%{before} jadi %{after}',
+  moveNewPercentage: 'Jadi %{percentage}%',
+  moveNewUse: 'Terpakai %{percentage}% · Sisa %{amount}',
+  movePeriod: '%{amount}, hanya periode %{period}',
+  moveSource: 'Sumber',
+  moveTitle: 'Pindah batas',
+  moveTotal: 'Total batas dan saldo dompet tidak berubah.',
+  moved: 'Batas dipindah',
+  noSource: 'Belum ada kategori lain yang sisanya cukup untuk menutup %{amount}.',
+  noSourceHere:
+    'Belum ada kategori lain yang sisanya cukup untuk menutup %{amount}. Kamu tetap bisa mencatat seperti biasa.',
 } as const;

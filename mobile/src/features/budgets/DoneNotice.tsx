@@ -6,7 +6,7 @@ import { useCategories } from '@/hooks/queries/useCategories';
 import { t } from '@/i18n';
 import { periodLabel } from './budgetTexts';
 
-export type Done = 'saved' | 'copied' | 'removed';
+export type Done = 'saved' | 'copied' | 'removed' | 'moved';
 
 export function DoneNotice({ period }: { period: Period }) {
   const router = useRouter();
@@ -21,6 +21,7 @@ export function DoneNotice({ period }: { period: Period }) {
   const texts = {
     saved: () => [t('budgets.saved'), t('budgets.savedText', values)] as const,
     copied: () => [t('budgets.copied'), t('budgets.copiedText', values)] as const,
+    moved: () => [t('budgets.moved'), t('budgets.moveTotal')] as const,
     removed: () =>
       [
         t('budgets.removed', { name: category ? nameOfCategory(category) : '' }),
