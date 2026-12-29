@@ -108,7 +108,55 @@ type Examples struct {
 
 func Load(t testing.TB) Examples {
 	t.Helper()
-	const inChange = "add-account-and-sync/examples/format-1.json"
+	var examples Examples
+	read(t, "add-account-and-sync/examples/format-1.json", &examples)
+	return examples
+}
+
+type Item struct {
+	Type string `json:"type"`
+	ID   string `json:"id"`
+	Item Bytes  `json:"item"`
+}
+
+type Format2Case struct {
+	Name   string   `json:"name"`
+	Send   string   `json:"send"`
+	Stage3 []string `json:"stage_3"`
+}
+
+type Format2 struct {
+	Examples
+	Types map[string]byte
+	Items []Item
+	Cases []Format2Case
+}
+
+func LoadFormat2(t testing.TB) Format2 {
+	t.Helper()
+	var file struct {
+		Types   map[string]byte   `json:"types"`
+		Items   []Item            `json:"items"`
+		Changes map[string]Change `json:"changes"`
+		Sends   map[string]Send   `json:"sends"`
+		Receive []Format2Case     `json:"receive"`
+	}
+	read(t, "add-budgets/examples/format-2.json", &file)
+	examples := Load(t)
+	examples.Changes, examples.Sends, examples.Receive, examples.Boxes = file.Changes, file.Sends, nil, map[string]Bytes{}
+	for name, change := range examples.Changes {
+		box, err := hex.DecodeString(change.Box)
+		if err != nil {
+			t.Fatal(err)
+		}
+		examples.Boxes[name], change.Box = box, name
+		examples.Changes[name] = change
+	}
+	return Format2{Examples: examples, Types: file.Types, Items: file.Items, Cases: file.Receive}
+}
+
+func read(t testing.TB, inChange string, target any) {
+	t.Helper()
 	root := filepath.Join("..", "..", "..", "openspec", "changes")
 	var paths []string
 	for _, pattern := range []string{filepath.Join(root, inChange), filepath.Join(root, "archive", "*"+inChange)} {
@@ -125,11 +173,9 @@ func Load(t testing.TB) Examples {
 	if err != nil {
 		t.Fatal(err)
 	}
-	var examples Examples
-	if err := json.Unmarshal(content, &examples); err != nil {
+	if err := json.Unmarshal(content, target); err != nil {
 		t.Fatal(err)
 	}
-	return examples
 }
 
 func (e Examples) Step(name string) locked.Step {

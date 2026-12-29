@@ -82,7 +82,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 ## 6. Changes of other screens (Mobile Developer 2)
 
 - [x] 6.1 Add "Perlu ditindak" to Beranda. Test: each scenario of ""Perlu ditindak" shows the budgets that need attention" and of "Beranda does not show the parts of later stages" (UMUM-1, UMUM-3)
-- [ ] 6.2 Add the page "Awal bulan" with the preview, and the true state in "Pengaturan". Test: each scenario of "The app shows the transition period before the save" and ""Pengaturan" shows no false state" (R-2.3, TGL-5, UMUM-3)
+- [x] 6.2 Add the page "Awal bulan" with the preview, and the true state in "Pengaturan". Test: each scenario of "The app shows the transition period before the save" and ""Pengaturan" shows no false state" (R-2.3, TGL-5, UMUM-3)
 - [ ] 6.3 Use the period on Beranda, in the filter of "Transaksi" and on the page of a wallet, in place of the fixed day 1. Test: each scenario of "All pages use the same month" and "Beranda shows the balance and the totals of the month", and a search finds no fixed start day (UMUM-1, TGL-5, Q-1)
 - [ ] 6.4 Add the refund to "Detail transaksi", "Transaksi" and the trash. Test: each scenario of `refunds` with a page, and a transfer, a fee, an income and an adjustment have no entrance (ANG-8, CAT-6)
 
@@ -93,7 +93,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 
 ## 8. Server (Backend Developer)
 
-- [ ] 8.1 Accept and check the new format, if the design changes it. Test: the examples of 4.1 in Go, a change of format 1 still works, and an unknown format is refused as before (SINK-4)
+- [x] 8.1 Accept and check the new format, if the design changes it. Test: the examples of 4.1 in Go, a change of format 1 still works, and an unknown format is refused as before (SINK-4)
 - [ ] 8.2 Search the open database and the log for budget data after a full sync. Test: the scenario "Search the server" (SINK-14, PRIV-1)
 - [ ] 8.3 Run the backup and the restore with budget data. Test: after a restore, the two phones have the same limits, moves, marks, start day and refunds, as in the scenario "The server is restored" (SINK-21)
 
