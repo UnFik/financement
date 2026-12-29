@@ -69,6 +69,15 @@ CREATE TABLE budget_warnings (
   CHECK ((status = 'not_sent') = (reason IS NOT NULL))
 ) STRICT;
 
+DROP INDEX records_by_date;
+DROP INDEX records_by_wallet;
+DROP INDEX records_by_destination;
+CREATE INDEX records_by_date ON records (local_date, created_at, deleted_at, type, amount, id);
+CREATE INDEX records_by_wallet ON records (wallet_id, local_date, deleted_at, type, amount, id);
+CREATE INDEX records_by_destination
+  ON records (destination_wallet_id, local_date, deleted_at, amount, id)
+  WHERE destination_wallet_id IS NOT NULL;
+
 CREATE VIEW present_records AS
   SELECT * FROM records AS record
   WHERE deleted_at IS NULL
