@@ -243,6 +243,7 @@ Rincian teknis dari Tech Lead Manager, bisa diubah owner saat pemeriksaan MVP:
 | 145 | Awal bulan yang tanggalnya sudah lewat | Bulan baru mulai dari tanggal yang sudah lewat itu. Contoh: pada 26 Desember awal bulan diubah dari 1 ke 25, jadi ada periode 1 sampai 24 Desember dan 25 Desember sampai 24 Januari, masing-masing dengan batas penuh. | R-2.3 |
 | 146 | Pengembalian dana untuk belanja yang dibagi | Pengguna memilih bagian yang uangnya kembali. | ANG-8, R-4.1 |
 | 147 | Hapus batas | Boleh, dengan konfirmasi, untuk periode sekarang dan berikutnya. | ANG-12 |
+| 148 | Push dan pesan commit | Setiap bagian OpenSpec yang lulus tes dan tinjauan langsung di-push ke cabang `develop`. `main` diisi setelah satu tahap lulus uji QA. Pesan commit memakai Conventional Commits, `tipe(lingkup): ringkasan`. Melengkapi nomor 128. | - |
 
 Rincian teknis dari Tech Lead Manager, bisa diubah owner saat pemeriksaan MVP:
 
