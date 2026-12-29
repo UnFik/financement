@@ -16,6 +16,7 @@ import { amountProblem } from '@/domain/records/entryAmount';
 import { hasEntryInput, type EntryForm, type WalletSide } from '@/domain/records/entryForm';
 import { changeEntry } from '@/domain/records/entryState';
 import type { InputProblems } from '@/domain/records/inputError';
+import type { ExpenseRefund } from '@/data/records/refunds';
 import { useChangeRecord } from '@/hooks/queries/useRecords';
 import { useEntrySave } from '@/hooks/useEntrySave';
 import type { ScrollReason } from '@/hooks/useFormScroll';
@@ -26,6 +27,7 @@ import { t } from '@/i18n';
 import { margin } from '@/theme';
 import { ChangeFields } from './ChangeFields';
 import { ChangePage } from './ChangePage';
+import { keptParts, refundBlocks } from './refundChange';
 
 interface ChangeRecordProps {
   id: string;
@@ -33,9 +35,17 @@ interface ChangeRecordProps {
   wallets: readonly WalletOption[];
   categories: readonly CategoryOption[];
   feeCategory: string;
+  refunds: readonly ExpenseRefund[];
 }
 
-export function ChangeRecord({ id, start, wallets, categories, feeCategory }: ChangeRecordProps) {
+export function ChangeRecord({
+  id,
+  start,
+  wallets,
+  categories,
+  feeCategory,
+  refunds,
+}: ChangeRecordProps) {
   const router = useRouter();
   const today = useToday();
   const [{ form, problems }, change] = useReducer(changeEntry, { form: start, problems: {} });
@@ -43,7 +53,15 @@ export function ChangeRecord({ id, start, wallets, categories, feeCategory }: Ch
   const leaving = useLeaveQuestion(hasEntryInput(form, firstForm));
   const [panel, setPanel] = useState<EntryPanel | null>(null);
   const [reveal, setReveal] = useState<ScrollReason>();
-  const errors = errorTextsOf(problems, form.type);
+  const blocks = refundBlocks(start, form, refunds, today);
+  const found = errorTextsOf(problems, form.type);
+  const errors = {
+    ...found,
+    amount: blocks.amount ?? found.amount,
+    category: blocks.category ?? found.category,
+    date: blocks.date ?? found.date,
+  };
+  const isBlocked = Object.keys(blocks).length > 0;
 
   const showProblems = (found: InputProblems) => {
     change({ change: 'problems', problems: found });
@@ -107,6 +125,7 @@ export function ChangeRecord({ id, start, wallets, categories, feeCategory }: Ch
           <Button
             label={t('recordHistory.saveChange')}
             isBusy={saving.isSaving}
+            isDisabled={isBlocked}
             onPress={() => {
               Keyboard.dismiss();
               saving.save();
@@ -123,6 +142,7 @@ export function ChangeRecord({ id, start, wallets, categories, feeCategory }: Ch
         onChange={change}
         onAddWallet={addWallet}
         onSplit={openSplit}
+        kept={keptParts(refunds)}
         onClose={() => setPanel(null)}
       />
       <EntrySaveSheets

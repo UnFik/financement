@@ -33,7 +33,14 @@ export interface SplitPart {
   readonly amount: Money;
 }
 
+interface KeptPart {
+  readonly categoryId: string;
+  readonly name: string;
+  readonly amount: Money;
+}
+
 interface EditorProps {
+  kept?: readonly KeptPart[];
   amount: Money;
   parts: readonly SplitPart[];
   categories: readonly CategoryOption[];
@@ -67,7 +74,14 @@ export function SplitEditor({ isOpen, ...editor }: SplitEditorProps) {
   );
 }
 
-function Editor({ amount, parts: savedParts, categories, onSave, onClose }: EditorProps) {
+function Editor({
+  amount,
+  parts: savedParts,
+  categories,
+  kept = [],
+  onSave,
+  onClose,
+}: EditorProps) {
   const { colors } = useTheme();
   const [parts, setParts] = useState(savedParts);
   const [panel, setPanel] = useState<Panel>({ use: 'add' });
@@ -75,6 +89,10 @@ function Editor({ amount, parts: savedParts, categories, onSave, onClose }: Edit
   const [isRefused, setIsRefused] = useState(false);
   const rest = restOf(amount, parts);
   const problem = problemOf(parts, rest);
+  const [refusal, setRefusal] = useState<string | null>(null);
+  const low = lowPartOf(kept, parts);
+  const warning = refusal ?? (low && keptText('recordHistory.refundPartKept', low));
+  const keptOf = (categoryId: string) => kept.find((part) => part.categoryId === categoryId);
 
   const choiceOf = (id: string) =>
     categoryChoice(
@@ -88,14 +106,27 @@ function Editor({ amount, parts: savedParts, categories, onSave, onClose }: Edit
     setParts(next);
     setIsPanelOpen(false);
     setIsRefused(false);
+    setRefusal(null);
   };
   const openPanel = (next: Panel) => {
     setPanel(next);
     setIsPanelOpen(true);
   };
   const closePanel = () => setIsPanelOpen(false);
-  const changeCategory = (from: string, categoryId: string) =>
+  const changeCategory = (from: string, categoryId: string) => {
+    const held = keptOf(from);
+    if (held && categoryId !== from) {
+      setRefusal(keptText('recordHistory.refundCategoryKept', held));
+      setIsPanelOpen(false);
+      return;
+    }
     change(parts.map((part) => (part.categoryId === from ? { ...part, categoryId } : part)));
+  };
+  const deletePart = (deleted: SplitPart) => {
+    const held = keptOf(deleted.categoryId);
+    if (held) setRefusal(keptText('recordHistory.refundPartRemoved', held));
+    else change(parts.filter((other) => other !== deleted));
+  };
   const addCategory = (categoryId: string) => {
     change([...parts, { categoryId, amount: zeroMoney }]);
     openPanel({ use: 'amount', categoryId });
@@ -120,9 +151,10 @@ function Editor({ amount, parts: savedParts, categories, onSave, onClose }: Edit
             choice={choiceOf(part.categoryId)}
             onChangeCategory={() => openPanel({ use: 'change', categoryId: part.categoryId })}
             onChangeAmount={() => openPanel({ use: 'amount', categoryId: part.categoryId })}
-            onDelete={() => change(parts.filter((other) => other !== part))}
+            onDelete={() => deletePart(part)}
           />
         ))}
+        {warning && <Notice kind="warning" text={warning} />}
         <View style={styles.button}>
           <Button
             label={t('recordEntry.splitAdd')}
@@ -134,7 +166,7 @@ function Editor({ amount, parts: savedParts, categories, onSave, onClose }: Edit
       <View style={styles.footer}>
         {isRefused && problem && <Notice kind="error" text={problem} />}
         <View style={styles.button}>
-          <Button label={t('common.save')} onPress={save} />
+          <Button label={t('common.save')} isDisabled={low !== undefined} onPress={save} />
         </View>
       </View>
       <Sheet
@@ -341,6 +373,23 @@ function PartCategory({ current, parts, categories, onSelect }: PartCategoryProp
       onSelect={onSelect}
     />
   );
+}
+
+function lowPartOf(kept: readonly KeptPart[], parts: readonly SplitPart[]) {
+  return kept.find((held) => {
+    const part = parts.find(({ categoryId }) => categoryId === held.categoryId);
+    return part ? part.amount.amount < held.amount.amount : parts.length >= FEWEST_PARTS;
+  });
+}
+
+function keptText(
+  key:
+    | 'recordHistory.refundPartKept'
+    | 'recordHistory.refundPartRemoved'
+    | 'recordHistory.refundCategoryKept',
+  { name, amount }: KeptPart,
+) {
+  return t(key, { name, amount: formatMoney(amount) });
 }
 
 function restOf(amount: Money, parts: readonly SplitPart[]) {

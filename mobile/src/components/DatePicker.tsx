@@ -15,6 +15,7 @@ interface CalendarProps {
   text?: string;
   value: LocalDate;
   today: LocalDate;
+  earliest?: LocalDate;
   latest?: LocalDate;
   onSelect: (date: LocalDate) => void;
 }
@@ -45,13 +46,14 @@ function Calendar({
   text = t('recordEntry.dateText'),
   value,
   today,
+  earliest,
   latest = today,
   onSelect,
 }: CalendarProps) {
   const last = earlier(latest, today);
   const [draft, setDraft] = useState(value);
   const [month, setMonth] = useState(() => firstOfMonth(earlier(value, last)));
-  const chosen = earlier(draft, last);
+  const chosen = earliest && draft < earliest ? earliest : earlier(draft, last);
   const previousMonth = moveMonth(month, -1);
   const nextMonth = moveMonth(month, 1);
   const monthName = formatDate(partsOf(month), 'monthYear');
@@ -69,11 +71,15 @@ function Calendar({
       </View>
       <View style={styles.calendar}>
         <View style={styles.month}>
-          <IconButton
-            icon="back"
-            label={t('recordEntry.datePreviousMonth')}
-            onPress={() => setMonth(previousMonth)}
-          />
+          <View style={styles.side}>
+            {(!earliest || month > earliest) && (
+              <IconButton
+                icon="back"
+                label={t('recordEntry.datePreviousMonth')}
+                onPress={() => setMonth(previousMonth)}
+              />
+            )}
+          </View>
           <AppText variant="titleItem" accessibilityLiveRegion="polite" style={styles.monthName}>
             {monthName}
           </AppText>
@@ -111,7 +117,7 @@ function Calendar({
                     date={date}
                     isToday={date === today}
                     isSelected={date === chosen}
-                    isDisabled={date > last}
+                    isDisabled={date > last || (earliest !== undefined && date < earliest)}
                     onPress={() => setDraft(date)}
                   />
                 )}

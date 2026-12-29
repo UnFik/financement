@@ -10,27 +10,41 @@ import { ConfirmSheet } from '@/components/ConfirmSheet';
 import { PageHeader } from '@/components/PageHeader';
 import { Receipt } from '@/components/Receipt';
 import { SaveFailed } from '@/components/SaveFailed';
+import { sumMoney } from '@/domain/money';
+import { useExpenseRefunds } from '@/hooks/queries/useRefunds';
 import { useDeleteRecord, useRecord } from '@/hooks/queries/useRecords';
 import { t } from '@/i18n';
-import { contentWidth, inset, margin, useTheme } from '@/theme';
+import { contentWidth, gap, inset, margin, useTheme } from '@/theme';
 import { deleteQuestion } from './deleteQuestion';
 import { recordDetail } from './recordDetail';
 import { RecordMissing } from './RecordMissing';
+import { RefundList } from './RefundList';
+import { RefundSaved } from './RefundSaved';
 
 export function RecordDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { colors } = useTheme();
   const router = useRouter();
   const { data: record, error } = useRecord(id);
+  const refunds = useExpenseRefunds(id);
   const deletion = useDeleteRecord();
   const [isAsking, setIsAsking] = useState(false);
 
   if (error) throw error;
+  if (refunds.error) throw refunds.error;
   if (record === undefined || (record === null && deletion.isSuccess)) return null;
   if (record?.kind === 'fee') {
     return <Redirect href={{ pathname: '/records/[id]', params: { id: record.transferId } }} />;
   }
   const detail = record && recordDetail(record);
+  const listed = refunds.data?.refunds ?? [];
+  const refunded =
+    record && listed.length > 0
+      ? sumMoney(
+          listed.filter(({ isCounted }) => isCounted).map(({ amount }) => amount),
+          record.amount.currency,
+        )
+      : undefined;
   const remove = () =>
     deletion.mutate(id, {
       onSuccess: ({ activated, warnings }) =>
@@ -59,6 +73,7 @@ export function RecordDetailScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         {detail ? (
           <>
+            <RefundSaved wallet={record.wallet.name} refunds={listed} />
             <ActivatedWallets />
             <BudgetWarnings />
             <Receipt
@@ -71,6 +86,9 @@ export function RecordDetailScreen() {
               <AppText variant="detailCaption" color="muted" style={styles.note}>
                 {detail.note}
               </AppText>
+            )}
+            {refunds.data && refunded && (
+              <RefundList data={refunds.data} total={refunded} isSplit={record.kind === 'split'} />
             )}
             <View style={styles.footer}>
               {record.kind === 'adjustment' ? (
@@ -91,6 +109,15 @@ export function RecordDetailScreen() {
                   }
                 />
               )}
+              {refunds.data?.canRefund && (
+                <Button
+                  label={t('recordHistory.refundAdd')}
+                  variant="second"
+                  onPress={() =>
+                    router.navigate({ pathname: '/records/[id]/refund', params: { id } })
+                  }
+                />
+              )}
             </View>
           </>
         ) : (
@@ -101,7 +128,7 @@ export function RecordDetailScreen() {
         <ConfirmSheet
           isOpen={isAsking}
           icon="delete"
-          {...deleteQuestion(record)}
+          {...deleteQuestion(record, refunded)}
           confirmLabel={t('common.delete')}
           cancelLabel={t('common.cancel')}
           isDanger
@@ -127,5 +154,5 @@ const styles = StyleSheet.create({
     paddingVertical: inset.row,
   },
   note: { textAlign: 'center' },
-  footer: { marginTop: 'auto' },
+  footer: { marginTop: 'auto', gap: gap.inline },
 });

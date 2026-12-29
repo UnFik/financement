@@ -2,7 +2,8 @@ import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Line, Svg } from 'react-native-svg';
 import { gap, inset, margin, radius, useTheme } from '@/theme';
 import { AppText } from './AppText';
-import { IconTile } from './IconTile';
+import type { IconName } from './Icon';
+import { IconTile, type IconTone } from './IconTile';
 import { recordName, recordPicture, type RowRecord } from './RecordRow';
 
 export interface ReceiptValue {
@@ -12,6 +13,7 @@ export interface ReceiptValue {
 
 interface ReceiptProps {
   record: RowRecord;
+  picture?: { icon: IconName; tone: IconTone };
   amount: string;
   type: string;
   values: readonly ReceiptValue[];
@@ -22,10 +24,10 @@ const CIRCLE = 76;
 const NOTCH = 22;
 const LARGE_TEXT = 1.3;
 
-export function Receipt({ record, amount, type, values, open }: ReceiptProps) {
+export function Receipt({ record, picture, amount, type, values, open }: ReceiptProps) {
   const { colors } = useTheme();
   const { fontScale } = useWindowDimensions();
-  const { icon, tone } = recordPicture(record);
+  const { icon, tone } = picture ?? recordPicture(record);
   const isLarge = fontScale >= LARGE_TEXT;
   const canvas = { backgroundColor: colors.canvas };
   const content = (

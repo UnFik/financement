@@ -1,6 +1,8 @@
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { IconTile } from '@/components/IconTile';
+import type { IconName } from '@/components/Icon';
+import type { IconTone } from '@/components/IconTile';
 import { recordName, recordPicture } from '@/components/RecordRow';
 import type { DeletedRecord } from '@/data/records/trash';
 import { partsOf, type LocalDate } from '@/domain/localDate';
@@ -9,21 +11,30 @@ import { formatDay, t } from '@/i18n';
 import { gap, inset, margin, radius, touchTarget, useTheme } from '@/theme';
 
 interface TrashRowProps {
-  deleted: DeletedRecord;
-  today: LocalDate;
+  icon: IconName;
+  tone: IconTone;
+  name: string;
+  detail: string;
+  days: number;
   isDisabled: boolean;
   onRestore: () => void;
 }
 
 const LARGE_TEXT = 1.3;
 
-export function TrashRow({ deleted, today, isDisabled, onRestore }: TrashRowProps) {
+export function recordTrashRow(deleted: DeletedRecord, today: LocalDate) {
+  return {
+    ...recordPicture(deleted.record),
+    name: recordName(deleted.record),
+    detail: detailOf(deleted, today),
+    days: deleted.daysLeft,
+  };
+}
+
+export function TrashRow({ icon, tone, name, detail, days, isDisabled, onRestore }: TrashRowProps) {
   const { colors } = useTheme();
   const { fontScale } = useWindowDimensions();
-  const { icon, tone } = recordPicture(deleted.record);
-  const name = recordName(deleted.record);
-  const detail = detailOf(deleted, today);
-  const daysLeft = t('trash.daysLeft', { count: deleted.daysLeft });
+  const daysLeft = t('trash.daysLeft', { count: days });
   const isStacked = fontScale >= LARGE_TEXT;
   return (
     <View style={[styles.row, isStacked && styles.stacked]}>

@@ -9,6 +9,7 @@ import { ListRow } from './ListRow';
 interface RowBase {
   readonly id: string;
   readonly date: LocalDate;
+  readonly createdAt?: number;
   readonly wallet: { readonly name: string };
 }
 

@@ -8,12 +8,13 @@ import { AppText } from './AppText';
 interface WalletAmountProps {
   label: string;
   value: Money;
+  text?: string;
   onChange: (value: Money) => void;
 }
 
 const CARD_HEIGHT = 140;
 
-export function WalletAmount({ label, value, onChange }: WalletAmountProps) {
+export function WalletAmount({ label, value, text, onChange }: WalletAmountProps) {
   const { colors } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
   const amount = formatMoney(value);
@@ -42,7 +43,7 @@ export function WalletAmount({ label, value, onChange }: WalletAmountProps) {
         isOpen={isOpen}
         title={label}
         value={value.amount < 0 ? zeroMoney : value}
-        textsFor={() => []}
+        textsFor={() => (text ? [text] : [])}
         onSave={(next) => {
           setIsOpen(false);
           onChange(next);

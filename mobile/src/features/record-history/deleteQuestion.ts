@@ -1,13 +1,30 @@
 import { recordName } from '@/components/RecordRow';
-import { formatMoney } from '@/domain/money';
+import { formatMoney, negateMoney, subtractMoney, type Money } from '@/domain/money';
 import { t } from '@/i18n';
 import type { OwnRecord } from './recordDetail';
 
-export function deleteQuestion(record: OwnRecord) {
+export function deleteQuestion(record: OwnRecord, refunded?: Money) {
   return {
     question: questionOf(record),
-    effect: t('recordHistory.deleteRestorable', { effect: effectOf(record) }),
+    effect:
+      refunded && refunded.amount > 0
+        ? refundedEffect(record, refunded)
+        : t('recordHistory.deleteRestorable', { effect: effectOf(record) }),
   };
+}
+
+function refundedEffect({ amount, wallet: { name } }: OwnRecord, refunded: Money): string {
+  const net = subtractMoney(amount, refunded);
+  const balance =
+    net.amount === 0
+      ? t('recordHistory.refundWithExpenseSame', { wallet: name })
+      : t(
+          net.amount > 0
+            ? 'recordHistory.refundWithExpenseAdds'
+            : 'recordHistory.refundWithExpenseTakes',
+          { wallet: name, amount: formatMoney(net.amount > 0 ? net : negateMoney(net)) },
+        );
+  return t('recordHistory.refundWithExpense', { amount: formatMoney(refunded), balance });
 }
 
 function questionOf(record: OwnRecord): string {

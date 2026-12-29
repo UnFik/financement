@@ -2,6 +2,7 @@ import { Redirect, useLocalSearchParams } from 'expo-router';
 import { categoryOption, feeCategoryName } from '@/hooks/queries/categoryNames';
 import { useCategories } from '@/hooks/queries/useCategories';
 import { useRecord } from '@/hooks/queries/useRecords';
+import { useExpenseRefunds } from '@/hooks/queries/useRefunds';
 import { useArchivedWallets, useWallets } from '@/hooks/queries/useWallets';
 import { formOf, type ChangeableRecord } from './changeForm';
 import { ChangePage } from './ChangePage';
@@ -33,10 +34,13 @@ function ChangeableForm({ record }: { record: ChangeableRecord }) {
   const wallets = useWallets();
   const archivedWallets = useArchivedWallets();
   const categories = useCategories();
-  for (const { error } of [wallets, archivedWallets, categories]) {
+  const refunds = useExpenseRefunds(record.id);
+  for (const { error } of [wallets, archivedWallets, categories, refunds]) {
     if (error) throw error;
   }
-  if (!wallets.data || !archivedWallets.data || !categories.data) return null;
+  if (!wallets.data || !archivedWallets.data || !categories.data || refunds.data === undefined) {
+    return null;
+  }
 
   const start = formOf(record);
   const walletIds = [start.walletIds[start.type], start.destinationWalletId];
@@ -54,6 +58,7 @@ function ChangeableForm({ record }: { record: ChangeableRecord }) {
         ...categories.data.archived.filter(({ id }) => categoryIds.includes(id)),
       ].map(categoryOption)}
       feeCategory={feeCategoryName(categories.data)}
+      refunds={refunds.data?.refunds ?? []}
     />
   );
 }

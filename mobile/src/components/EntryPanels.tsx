@@ -3,7 +3,7 @@ import { zeroMoney } from '@/domain/money';
 import type { EntryForm, EntryFormAction, WalletSide } from '@/domain/records/entryForm';
 import { CategoryPanel, type CategoryOption } from './CategoryPanel';
 import { DatePicker } from './DatePicker';
-import { SplitEditor } from './SplitEditor';
+import { SplitEditor, type SplitEditorProps } from './SplitEditor';
 import { WalletPicker, type WalletOption } from './WalletPicker';
 
 export type EntryPanel = 'category' | 'split' | 'wallet' | 'destination' | 'date';
@@ -14,6 +14,7 @@ interface EntryPanelsProps {
   today: LocalDate;
   wallets: readonly WalletOption[];
   categories: readonly CategoryOption[];
+  kept?: SplitEditorProps['kept'];
   onChange: (action: EntryFormAction) => void;
   onAddWallet: (side: WalletSide) => void;
   onSplit: () => void;
@@ -26,6 +27,7 @@ export function EntryPanels({
   today,
   wallets,
   categories,
+  kept,
   onChange,
   onAddWallet,
   onSplit,
@@ -63,6 +65,7 @@ export function EntryPanels({
             amount={form.amount}
             parts={categoryId ? [{ categoryId, amount: zeroMoney }] : form.parts}
             categories={categories}
+            kept={kept}
             onSave={(parts) => save({ change: 'parts', parts })}
             onClose={onClose}
           />

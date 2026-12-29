@@ -9,6 +9,7 @@ export type NoticeKind = 'info' | 'warning' | 'error' | 'success';
 
 interface NoticeProps {
   kind?: NoticeKind;
+  icon?: IconName;
   title?: string;
   text: string;
   action?: { label: string; onPress: () => void };
@@ -28,7 +29,7 @@ const LOOKS: Record<NoticeKind, Look> = {
   success: { background: 'primary', icon: 'check', iconColor: 'onPrimary', text: 'onPrimary' },
 };
 
-export function Notice({ kind = 'info', title, text, action }: NoticeProps) {
+export function Notice({ kind = 'info', icon, title, text, action }: NoticeProps) {
   const { colors } = useTheme();
   const mark = useScrollMark('problem');
   const look = LOOKS[kind];
@@ -47,7 +48,7 @@ export function Notice({ kind = 'info', title, text, action }: NoticeProps) {
         accessibilityLabel={label}
         style={styles.message}
       >
-        <Icon name={look.icon} color={look.iconColor} />
+        <Icon name={icon ?? look.icon} color={look.iconColor} />
         <View style={styles.texts}>
           {title && (
             <AppText variant="bodyLabel" color={look.text}>

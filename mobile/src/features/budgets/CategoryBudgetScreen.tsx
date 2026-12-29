@@ -97,7 +97,12 @@ export function CategoryBudgetScreen() {
                 title={item.value.name}
                 detail={t('budgets.refundDetail', { wallet: item.value.wallet.name })}
                 amount={formatMoney(item.value.shownAmount, 'always')}
-                onPress={() => openRecord(item.value.expenseId)}
+                onPress={() =>
+                  router.navigate({
+                    pathname: '/records/[id]/refunds/[refundId]',
+                    params: { id: item.value.expenseId, refundId: item.value.id },
+                  })
+                }
               />
             )
           }

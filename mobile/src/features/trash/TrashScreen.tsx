@@ -5,56 +5,98 @@ import { ActivatedWallets, activatedParams } from '@/components/ActivatedWallets
 import { BudgetWarnings, warnedParams } from '@/components/BudgetWarnings';
 import { AppText } from '@/components/AppText';
 import { EmptyState } from '@/components/EmptyState';
+import { Notice } from '@/components/Notice';
 import { PageHeader } from '@/components/PageHeader';
 import { SaveFailed } from '@/components/SaveFailed';
+import type { DeletedRefund } from '@/data/records/refunds';
+import type { WriteEffects } from '@/data/types';
+import { formatMoney } from '@/domain/money';
+import { RefundError } from '@/domain/refunds/refundErrors';
 import { useDeletedRecords, useRestoreRecord } from '@/hooks/queries/useRecords';
+import { useDeletedRefunds, useRestoreRefund } from '@/hooks/queries/useRefunds';
 import { useToday } from '@/hooks/useToday';
 import { t } from '@/i18n';
 import { contentWidth, gap, inset, margin, useTheme } from '@/theme';
-import { TrashRow } from './TrashRow';
+import { recordTrashRow, TrashRow } from './TrashRow';
 
 export function TrashScreen() {
   const { colors } = useTheme();
   const router = useRouter();
-  const { data: records, error } = useDeletedRecords();
-  const { mutate, reset, isPending, variables, error: restoreError } = useRestoreRecord();
+  const records = useDeletedRecords();
+  const refunds = useDeletedRefunds();
+  const record = useRestoreRecord();
+  const refund = useRestoreRefund();
   const today = useToday();
+  const error = records.error ?? refunds.error;
   if (error) throw error;
-  const restore = (id: string) =>
-    mutate(id, {
-      onSuccess: ({ activated, warnings }) =>
-        router.dismissTo({
-          pathname: '/records',
-          params: { ...activatedParams(activated), ...warnedParams(warnings) },
-        }),
+
+  const onSuccess = ({ activated, warnings }: WriteEffects) =>
+    router.dismissTo({
+      pathname: '/records',
+      params: { ...activatedParams(activated), ...warnedParams(warnings) },
     });
+  const restoreRecord = (id: string) => {
+    refund.reset();
+    record.mutate(id, { onSuccess });
+  };
+  const restoreRefund = (id: string) => {
+    record.reset();
+    refund.mutate(id, { onSuccess });
+  };
+  const isPending = record.isPending || refund.isPending;
+  const refusal =
+    refund.error instanceof RefundError
+      ? refusalOf(
+          refund.error,
+          refunds.data?.find(({ id }) => id === refund.variables),
+        )
+      : undefined;
+
+  const rows =
+    records.data && refunds.data
+      ? [
+          ...refunds.data.map((deleted) => ({
+            key: deleted.id,
+            deletedDate: deleted.deletedDate,
+            icon: 'back' as const,
+            tone: 'mint' as const,
+            name: deleted.name,
+            detail: t('trash.refund', { amount: formatMoney(deleted.amount, 'always') }),
+            days: deleted.daysLeft,
+            onRestore: () => restoreRefund(deleted.id),
+          })),
+          ...records.data.map((deleted) => ({
+            key: deleted.record.id,
+            deletedDate: deleted.deletedDate,
+            ...recordTrashRow(deleted, today),
+            onRestore: () => restoreRecord(deleted.record.id),
+          })),
+        ].sort((a, b) => b.deletedDate.localeCompare(a.deletedDate))
+      : undefined;
+
   return (
     <SafeAreaView style={[styles.page, { backgroundColor: colors.canvas }]}>
       <PageHeader
         title={t('trash.title')}
         back={{ label: t('common.back'), onPress: () => router.back() }}
       />
-      {records && (
+      {rows && (
         <FlatList
-          data={records}
-          keyExtractor={({ record }) => record.id}
-          renderItem={({ item }) => (
-            <TrashRow
-              deleted={item}
-              today={today}
-              isDisabled={isPending}
-              onRestore={() => restore(item.record.id)}
-            />
+          data={rows}
+          keyExtractor={({ key }) => key}
+          renderItem={({ item: { key, deletedDate, ...row } }) => (
+            <TrashRow {...row} isDisabled={isPending} />
           )}
           ListHeaderComponent={
             <View style={styles.header}>
               <ActivatedWallets />
               <BudgetWarnings />
-              {records.length > 0 && (
+              {rows.length > 0 && (
                 <AppText variant="detailMuted" color="muted" style={styles.text}>
                   {t('trash.text')}
                 </AppText>
               )}
+              {refusal && <Notice kind="warning" text={refusal} />}
             </View>
           }
           ListEmptyComponent={
@@ -72,12 +114,27 @@ export function TrashScreen() {
         />
       )}
       <SaveFailed
-        error={restoreError}
-        onRetry={() => variables && restore(variables)}
-        onClose={reset}
+        error={record.error}
+        onRetry={() => record.variables && restoreRecord(record.variables)}
+        onClose={record.reset}
+      />
+      <SaveFailed
+        error={refund.error instanceof RefundError ? null : refund.error}
+        onRetry={() => refund.variables && restoreRefund(refund.variables)}
+        onClose={refund.reset}
       />
     </SafeAreaView>
   );
+}
+
+function refusalOf({ problems }: RefundError, deleted?: DeletedRefund) {
+  const name = deleted?.name ?? '';
+  const [first] = problems;
+  if (first?.problem === 'more_than_left') {
+    return t('trash.refundRefusedLeft', { name, amount: formatMoney(first.maximum) });
+  }
+  if (first?.field === 'category') return t('trash.refundRefusedPart', { name });
+  return t('trash.refundRefusedDate', { name });
 }
 
 const styles = StyleSheet.create({
