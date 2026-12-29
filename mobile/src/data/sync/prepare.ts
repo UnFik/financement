@@ -4,12 +4,25 @@ import { MAX_REMOVES } from '@/data/crypto/header';
 import { fitsInChange } from '@/data/crypto/send';
 import type { Sql } from '@/data/database/types';
 import { parentsOfEdit } from '@/domain/sync/versions';
-import { comparisonKey, type ItemValues } from '@/domain/sync/values';
-import { deleteHistory, readHistory, readItem, type ItemContent } from './items';
-import type { ItemRef } from './outbox';
+import { comparisonKey } from '@/domain/sync/values';
+import {
+  deleteHistory,
+  readHistories,
+  readItems,
+  type HistoryPart,
+  type HistoryRequest,
+  type ItemContent,
+} from './items';
+import { keyOf, type ItemRef } from './outbox';
 import { saveProblem } from './problems';
 import { requireState, updateState } from './syncState';
-import { allRemovals, closeByRemoval, readVersions, saveVersion } from './versionRows';
+import {
+  allRemovals,
+  closeByRemoval,
+  readAllVersions,
+  saveVersion,
+  type KnownVersions,
+} from './versionRows';
 
 type Preparing = Pick<DataContext, 'now' | 'newId'>;
 
@@ -21,79 +34,174 @@ interface NewSent {
   readonly content: object;
 }
 
-const removeFromQueue = (sql: Sql, { type, id }: ItemRef) =>
-  sql.run('DELETE FROM sync_outbox WHERE type = ? AND item_id = ?', [type, id]);
-
-async function addSent(sql: Sql, { type, id, change, removes = [], content }: NewSent) {
-  const { next_number: number } = await requireState(sql);
-  await sql.run(
-    `INSERT INTO sync_sent (number, change_id, type, item_id, removes, state, content)
-     VALUES (?, ?, ?, ?, ?, 'ready', ?)`,
-    [number, change, type, id, JSON.stringify(removes), JSON.stringify(content)],
-  );
-  await updateState(sql, { next_number: number + 1 });
-  return number;
+interface SendStart {
+  readonly phone: string;
+  readonly seen: readonly { phone: string; number: number }[];
 }
 
-export async function prepareItem(sql: Sql, context: Preparing, item: ItemRef): Promise<void> {
-  const queued = await sql.first<{ is_complete: number; is_too_large: number }>(
-    'SELECT is_complete, is_too_large FROM sync_outbox WHERE type = ? AND item_id = ?',
-    [item.type, item.id],
+class Preparation {
+  private start: SendStart | null = null;
+  private next: number | null = null;
+  private readonly entries: string[] = [];
+  private readonly sent: ItemRef[] = [];
+  private readonly finished: ItemRef[] = [];
+
+  constructor(private readonly sql: Sql) {}
+
+  async readStart(): Promise<SendStart> {
+    if (this.start) return this.start;
+    const { phone_id: phone, next_number: next } = await requireState(this.sql);
+    this.next = next;
+    this.start = { phone, seen: await readSeen(this.sql) };
+    return this.start;
+  }
+
+  async addSent({ type, id, change, removes = [], content }: NewSent): Promise<number> {
+    await this.readStart();
+    const number = this.next ?? 1;
+    this.next = number + 1;
+    await this.sql.run(
+      `INSERT INTO sync_sent (number, change_id, type, item_id, removes, state, content)
+       VALUES (?, ?, ?, ?, ?, 'ready', ?)`,
+      [number, change, type, id, JSON.stringify(removes), JSON.stringify(content)],
+    );
+    return number;
+  }
+
+  markSent(item: ItemRef, history: readonly HistoryPart[]) {
+    this.sent.push(item);
+    this.finished.push(item);
+    this.entries.push(...history.map(({ entry_id: id }) => id));
+  }
+
+  markFinished(item: ItemRef) {
+    this.finished.push(item);
+  }
+
+  async save(): Promise<void> {
+    const { sql } = this;
+    if (this.next !== null) await updateState(sql, { next_number: this.next });
+    if (this.entries.length > 0) {
+      await sql.run(
+        `UPDATE change_log SET is_sent = 1 WHERE entry_id IN (SELECT value FROM json_each(?))`,
+        [JSON.stringify(this.entries)],
+      );
+    }
+    if (this.sent.length > 0) {
+      await sql.run('DELETE FROM sync_problems WHERE id IN (SELECT value FROM json_each(?))', [
+        JSON.stringify(this.sent.map((item) => `item:${keyOf(item)}`)),
+      ]);
+    }
+    if (this.finished.length > 0) {
+      await sql.run(
+        `DELETE FROM sync_outbox WHERE (type, item_id) IN (
+           SELECT json_extract(value, '$.type'), json_extract(value, '$.id') FROM json_each(?)
+         )`,
+        [JSON.stringify(this.finished)],
+      );
+    }
+  }
+}
+
+export const prepareItem = (sql: Sql, context: Preparing, item: ItemRef): Promise<void> =>
+  prepareItems(sql, context, [item]);
+
+export async function prepareItems(
+  sql: Sql,
+  context: Preparing,
+  items: readonly ItemRef[],
+): Promise<void> {
+  if (items.length === 0) return;
+  const asked = await readAsked(sql, items);
+  const queued = items.filter((item) => asked.has(keyOf(item)));
+  if (queued.length === 0) return;
+  const present = await readItems(sql, queued);
+  const versions = await readAllVersions(sql, queued);
+  const waiting = queued.flatMap((item): Waiting[] => {
+    const known = versions.get(keyOf(item));
+    if (!known) return [];
+    const values = present.get(keyOf(item)) ?? null;
+    const isComplete = asked.get(keyOf(item)) === true || known.resolution.state === 'gone';
+    return [{ item, values, known, isComplete, onlyUnsent: !isComplete }];
+  });
+  const histories = await readHistories(
+    sql,
+    waiting.filter(({ values }) => values !== null),
   );
-  if (!queued || queued.is_too_large) return;
-  const values = await readItem(sql, item);
-  if (values) await prepareValues(sql, context, item, values, queued.is_complete === 1);
-  else await prepareRemoval(sql, context, item);
+  const preparation = new Preparation(sql);
+  for (const one of waiting) {
+    const { values } = one;
+    if (values) {
+      const history = histories.get(keyOf(one.item)) ?? [];
+      await prepareValues(sql, context, preparation, one, { values, history });
+    } else await prepareRemoval(sql, context, preparation, one);
+  }
+  await preparation.save();
+}
+
+async function readAsked(sql: Sql, items: readonly ItemRef[]) {
+  const rows = await sql.all<ItemRef & { is_complete: number }>(
+    `SELECT type, item_id AS id, is_complete FROM sync_outbox
+     WHERE is_too_large = 0 AND (type, item_id) IN (
+       SELECT json_extract(value, '$.type'), json_extract(value, '$.id') FROM json_each(?)
+     )`,
+    [JSON.stringify(items)],
+  );
+  return new Map(rows.map((row) => [keyOf(row), row.is_complete === 1]));
+}
+
+interface Waiting extends HistoryRequest {
+  readonly known: KnownVersions;
+  readonly isComplete: boolean;
 }
 
 async function prepareValues(
   sql: Sql,
   context: Preparing,
-  item: ItemRef,
-  values: ItemValues,
-  isAsked: boolean,
+  preparation: Preparation,
+  { item, known: { versions, resolution }, isComplete }: Waiting,
+  content: ItemContent,
 ) {
-  const { versions, resolution } = await readVersions(sql, item);
-  const { shown, open, state, isQuestion } = resolution;
-  const isComplete = isAsked || state === 'gone';
-  const history = await readHistory(sql, item, values, !isComplete);
-  const isKnown = shown?.key === comparisonKey(item.type, values);
-  if (isKnown && !isComplete && history.length === 0) return removeFromQueue(sql, item);
+  const { shown, open, isQuestion } = resolution;
+  const isKnown = shown?.key === comparisonKey(item.type, content.values);
+  if (isKnown && !isComplete && content.history.length === 0) return preparation.markFinished(item);
   const parents = new Set(isQuestion ? parentsOfEdit(resolution) : open.map(({ id }) => id));
   if (isComplete && !isQuestion) allRemovals(versions).forEach((id) => parents.add(id));
-  await addVersion(sql, context, item, { values, history }, [...parents]);
+  await addPrepared(sql, context, preparation, item, content, [...parents]);
 }
 
 export async function addVersion(
   sql: Sql,
   context: Preparing,
   item: ItemRef,
+  content: ItemContent,
+  parents: readonly string[],
+): Promise<void> {
+  const preparation = new Preparation(sql);
+  await addPrepared(sql, context, preparation, item, content, parents);
+  await preparation.save();
+}
+
+async function addPrepared(
+  sql: Sql,
+  context: Preparing,
+  preparation: Preparation,
+  item: ItemRef,
   { values, history }: ItemContent,
   parents: readonly string[],
 ): Promise<void> {
   const change = context.newId();
-  const { phone_id: phone } = await requireState(sql);
-  const content = {
-    type: item.type,
-    id: item.id,
-    parents,
-    seen: await readSeen(sql),
-    values,
-    history,
-  };
+  const { phone, seen } = await preparation.readStart();
+  const content = { type: item.type, id: item.id, parents, seen, values, history };
   if (!fitsInChange(content as Content)) {
     await sql.run('UPDATE sync_outbox SET is_too_large = 1 WHERE type = ? AND item_id = ?', [
       item.type,
       item.id,
     ]);
-    await saveProblem(sql, context, {
-      id: `item:${item.type}/${item.id}`,
-      kind: 'too_large',
-      item,
-    });
+    await saveProblem(sql, context, { id: `item:${keyOf(item)}`, kind: 'too_large', item });
     return;
   }
-  const number = await addSent(sql, { type: item.type, id: item.id, change, content });
+  const number = await preparation.addSent({ type: item.type, id: item.id, change, content });
   await saveVersion(sql, {
     id: change,
     item,
@@ -104,33 +212,37 @@ export async function addVersion(
     values,
     history,
   });
-  await sql.run(
-    `UPDATE change_log SET is_sent = 1
-     WHERE entry_id IN (SELECT json_extract(value, '$.entry_id') FROM json_each(?))`,
-    [JSON.stringify(history.map(({ entry_id }) => ({ entry_id })))],
-  );
-  await sql.run('DELETE FROM sync_problems WHERE id = ?', [`item:${item.type}/${item.id}`]);
-  await removeFromQueue(sql, item);
+  preparation.markSent(item, history);
 }
 
-async function prepareRemoval(sql: Sql, context: Preparing, item: ItemRef) {
-  const { versions, removed, resolution } = await readVersions(sql, item);
+async function prepareRemoval(
+  sql: Sql,
+  context: Preparing,
+  preparation: Preparation,
+  { item, known: { versions, removed, resolution } }: Waiting,
+) {
   const known = versions.filter(({ kind }) => kind !== 'removed');
   const removals = new Set(allRemovals(versions));
   const ids = new Set(known.flatMap(({ id, parents }) => [id, ...parents]));
   const left = [...ids].filter((id) => !removed.has(id) && !removals.has(id));
   await deleteHistory(sql, item);
-  if (left.length === 0) return removeFromQueue(sql, item);
+  if (left.length === 0) return preparation.markFinished(item);
   const removes = left.slice(0, MAX_REMOVES);
   const parents = resolution.open.filter(({ kind }) => kind === 'deleted').map(({ id }) => id);
   const change = context.newId();
-  const { phone_id: phone } = await requireState(sql);
+  const { phone, seen } = await preparation.readStart();
   const empty = { values: null, history: [] };
-  const content = { type: item.type, id: item.id, parents, seen: await readSeen(sql), ...empty };
-  const number = await addSent(sql, { type: item.type, id: item.id, change, removes, content });
+  const content = { type: item.type, id: item.id, parents, seen, ...empty };
+  const number = await preparation.addSent({
+    type: item.type,
+    id: item.id,
+    change,
+    removes,
+    content,
+  });
   await saveVersion(sql, { id: change, item, phone, number, place: null, parents, ...empty });
   await closeByRemoval(sql, { id: change, phone, removes });
-  if (left.length === removes.length) await removeFromQueue(sql, item);
+  if (left.length === removes.length) preparation.markFinished(item);
 }
 
 export interface ChainPoint {
@@ -145,9 +257,11 @@ export async function addNote(
   { closes = [], ends = [] }: { closes?: readonly string[]; ends?: readonly ChainPoint[] },
 ): Promise<void> {
   const id = context.newId();
-  const { phone_id: phone } = await requireState(sql);
-  const content = { type: 'note', id, parents: [], seen: await readSeen(sql), closes, ends };
-  await addSent(sql, { type: 'note', id, change: id, content });
+  const preparation = new Preparation(sql);
+  const { phone, seen } = await preparation.readStart();
+  const content = { type: 'note', id, parents: [], seen, closes, ends };
+  await preparation.addSent({ type: 'note', id, change: id, content });
+  await preparation.save();
   await saveNote(sql, { id, phone, closes, ends });
 }
 

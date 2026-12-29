@@ -1,8 +1,9 @@
 import type { Sql } from '@/data/database/types';
 import { resolveVersions, type Resolution, type Version } from '@/domain/sync/versions';
 import { comparisonKey, type ItemValues } from '@/domain/sync/values';
+import { groupBy } from './groupBy';
 import type { ItemContent } from './items';
-import type { ItemRef } from './outbox';
+import { keyOf, type ItemRef } from './outbox';
 
 interface VersionRow {
   change_id: string;
@@ -31,18 +32,44 @@ export interface NewVersion extends ItemContent {
   readonly parents: readonly string[];
 }
 
-export async function readVersions(sql: Sql, { type, id }: ItemRef): Promise<KnownVersions> {
-  const rows = await sql.all<VersionRow>(
-    `SELECT change_id, phone_id, number, place, parents, kind, is_only_use, content
-     FROM sync_versions WHERE type = ? AND item_id = ?`,
-    [type, id],
+const askedItems = `json_each(?) AS asked CROSS JOIN sync_versions AS version
+  ON version.type = json_extract(asked.value, '$.type')
+  AND version.item_id = json_extract(asked.value, '$.id')`;
+
+export async function readAllVersions(
+  sql: Sql,
+  items: readonly ItemRef[],
+): Promise<ReadonlyMap<string, KnownVersions>> {
+  const asked = JSON.stringify(items);
+  const rows = await sql.all<VersionRow & { type: ItemRef['type']; item_id: string }>(
+    `SELECT version.* FROM ${askedItems} ORDER BY version.rowid`,
+    [asked],
   );
   const closed = await sql.all<{ change_id: string }>(
-    `SELECT DISTINCT change_id FROM sync_closed WHERE kind = 'removal' AND change_id IN (
-       SELECT change_id FROM sync_versions WHERE type = ? AND item_id = ?
-     )`,
-    [type, id],
+    `SELECT DISTINCT version.change_id FROM ${askedItems}
+     WHERE EXISTS (SELECT 1 FROM sync_closed
+       WHERE kind = 'removal' AND sync_closed.change_id = version.change_id)`,
+    [asked],
   );
+  const removed = new Set(closed.map(({ change_id }) => change_id));
+  const byItem = groupBy(rows, ({ type, item_id: id }) => keyOf({ type, id }));
+  return new Map(
+    items.map((item) => {
+      const key = keyOf(item);
+      return [key, toKnown(item, byItem.get(key) ?? [], removed)];
+    }),
+  );
+}
+
+export async function readVersions(sql: Sql, item: ItemRef): Promise<KnownVersions> {
+  return (await readAllVersions(sql, [item])).get(keyOf(item)) ?? toKnown(item, [], new Set());
+}
+
+function toKnown(
+  { type }: ItemRef,
+  rows: readonly VersionRow[],
+  allRemoved: ReadonlySet<string>,
+): KnownVersions {
   const contents = new Map<string, ItemContent>();
   const versions = rows.map((row): Version => {
     const content = row.content === null ? null : (JSON.parse(row.content) as ItemContent);
@@ -58,8 +85,19 @@ export async function readVersions(sql: Sql, { type, id }: ItemRef): Promise<Kno
       key: content ? comparisonKey(type, content.values) : row.kind,
     };
   });
-  const removed = new Set(closed.map(({ change_id }) => change_id));
+  const removed = new Set(versions.map(({ id }) => id).filter((id) => allRemoved.has(id)));
   return { versions, removed, contents, resolution: resolveVersions(versions, removed) };
+}
+
+export async function savePlaces(
+  sql: Sql,
+  places: ReadonlyMap<string, number | null>,
+): Promise<void> {
+  await sql.run(
+    `UPDATE sync_versions SET place = json_extract(placed.value, '$[1]')
+     FROM json_each(?) AS placed WHERE change_id = json_extract(placed.value, '$[0]')`,
+    [JSON.stringify([...places])],
+  );
 }
 
 function kindOf(values: ItemValues | null): Version['kind'] {

@@ -5,7 +5,7 @@ import type { HistoryEntity } from '@/data/types';
 import type { Version } from '@/domain/sync/versions';
 import { isSameValue, type ItemValues } from '@/domain/sync/values';
 import { applyItem } from './applyItem';
-import { hasEachNeed, readHistory } from './items';
+import { hasEachNeed, readHistory, readNeeds } from './items';
 import type { ItemRef } from './outbox';
 import { addVersion, prepareItem } from './prepare';
 import { removeItem } from './removal';
@@ -170,7 +170,8 @@ async function selectValues(
   chosen: Version,
 ): Promise<SelectionResult> {
   const found = contents.get(chosen.id)?.values;
-  if (!found || !(await hasEachNeed(sql, item, found))) return 'not_ready';
+  if (!found) return 'not_ready';
+  if (item.type === 'record' && !hasEachNeed(found, await readNeeds(sql))) return 'not_ready';
   const values = { ...found, updated_at: context.now() };
   for (const { id, key } of distinct(open)) {
     const other = contents.get(id)?.values;

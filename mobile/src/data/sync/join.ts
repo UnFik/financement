@@ -1,8 +1,8 @@
 import type { Sql } from '@/data/database/types';
 import { comparisonKey, type ItemValues } from '@/domain/sync/values';
-import { readHistory, readItem } from './items';
+import { readHistory, readItems } from './items';
 import { readLocalItems, savePhoneName } from './localItems';
-import { queueItem, type ItemRef } from './outbox';
+import { inGroups, keyOf, queueItem, type ItemRef } from './outbox';
 import { addVersion } from './prepare';
 import { raiseNextNumber } from './sendChanges';
 import { followStageOneRules, retryInbox } from './settle';
@@ -10,7 +10,7 @@ import { refreshShownNames } from './shownNames';
 import { SyncError } from './syncRequest';
 import { readState, updateState, type SyncContext } from './syncState';
 import { takeTurn } from './turns';
-import { readVersions } from './versionRows';
+import { readAllVersions } from './versionRows';
 
 export interface JoinQuestion {
   readonly onPhone: number;
@@ -43,13 +43,18 @@ interface OwnItem {
 
 async function compareItems(sql: Sql): Promise<OwnItem[]> {
   const compared: OwnItem[] = [];
-  for (const item of await readLocalItems(sql)) {
-    const values = await readItem(sql, item);
-    if (!values) continue;
-    const { versions, resolution } = await readVersions(sql, item);
-    const key = comparisonKey(item.type, values);
-    const isEqual = resolution.open.some((version) => version.key === key);
-    compared.push({ item, values, isKnown: versions.length > 0, isEqual });
+  const all = await readLocalItems(sql);
+  for (const items of inGroups(all)) {
+    const present = await readItems(sql, items);
+    const known = await readAllVersions(sql, items);
+    for (const item of items) {
+      const values = present.get(keyOf(item));
+      const found = known.get(keyOf(item));
+      if (!values || !found) continue;
+      const key = comparisonKey(item.type, values);
+      const isEqual = found.resolution.open.some((version) => version.key === key);
+      compared.push({ item, values, isKnown: found.versions.length > 0, isEqual });
+    }
   }
   return compared;
 }

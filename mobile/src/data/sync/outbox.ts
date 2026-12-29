@@ -7,6 +7,15 @@ export interface ItemRef {
   readonly id: string;
 }
 
+export const keyOf = ({ type, id }: ItemRef) => `${type}/${id}`;
+
+const GROUP_SIZE = 100;
+
+export const inGroups = <Item>(items: readonly Item[]): Item[][] =>
+  Array.from({ length: Math.ceil(items.length / GROUP_SIZE) }, (_, index) =>
+    items.slice(index * GROUP_SIZE, (index + 1) * GROUP_SIZE),
+  );
+
 export async function queueItem(
   sql: Sql,
   { now }: Pick<DataContext, 'now'>,

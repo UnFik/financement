@@ -12,12 +12,12 @@ import type { Send } from '@/data/crypto/send';
 import type { Sql } from '@/data/database/types';
 import type { Session } from '@/data/server/sendRequest';
 import type { ItemValues } from '@/domain/sync/values';
-import { applyItem, inApplyOrder } from './applyItem';
+import { applyItems, inApplyOrder } from './applyItem';
 import { fromBase64 } from './base64';
 import type { HistoryPart } from './items';
 import { refreshList } from './listSync';
-import type { ItemRef } from './outbox';
-import { prepareItem, saveNote, type ChainPoint } from './prepare';
+import { keyOf, type ItemRef } from './outbox';
+import { prepareItems, saveNote, type ChainPoint } from './prepare';
 import { numberProblem, readKept, saveProblem, type ProblemKind } from './problems';
 import { refreshShownNames } from './shownNames';
 import { toPage, type IncomingChange, type OwnAnswer, type PageAnswer } from './syncAnswers';
@@ -29,7 +29,7 @@ import {
   type CopyAccess,
   type SyncContext,
 } from './syncState';
-import { closeByRemoval, saveVersion } from './versionRows';
+import { closeByRemoval, savePlaces, saveVersion } from './versionRows';
 
 const PAGE_SIZE = 100;
 const HASH_SIZE = 32;
@@ -149,7 +149,7 @@ export async function takeChanges(
     sends,
   });
   return database.write(async (sql) => {
-    for (const change of own) await placeOwn(sql, change);
+    const ownItems = await placeOwn(sql, own);
     const touched = new Map<string, ItemRef>();
     const damaged: number[] = [];
     const accepted: { change: Accepted; place: number }[] = [];
@@ -163,15 +163,12 @@ export async function takeChanges(
       const { type, id } = change.content;
       if (type !== 'note') touched.set(`${type}/${id}`, { type, id });
     }
-    for (const change of own) await addOwnItem(sql, change, touched);
-    const items = [...touched.values()].sort(inApplyOrder);
-    for (const item of items) await prepareItem(sql, context, item);
+    for (const item of ownItems) touched.set(keyOf(item), item);
+    await prepareItems(sql, context, [...touched.values()].sort(inApplyOrder));
     for (const { change, place } of accepted) {
       await takeAccepted(sql, context, access, change, place, touched);
     }
-    for (const item of [...touched.values()].sort(inApplyOrder)) {
-      await applyItem(sql, context, item);
-    }
+    await applyItems(sql, context, [...touched.values()].sort(inApplyOrder));
     if ((await requireState(sql)).is_joined === 1) {
       await refreshShownNames(sql, context.builtInNames);
     }
@@ -189,23 +186,28 @@ export async function takeChanges(
 
 type Accepted = Extract<ReceivedChange, { code: 'accept' }>;
 
-async function placeOwn(sql: Sql, { header, boxHash, place }: IncomingChange) {
-  const change = decodeHeader(fromBase64(header))?.change ?? '';
-  const sent = await sql.first<{ header: string; box_hash: string }>(
-    'SELECT header, box_hash FROM sync_sent WHERE change_id = ?',
-    [change],
+async function placeOwn(sql: Sql, own: readonly IncomingChange[]): Promise<ItemRef[]> {
+  if (own.length === 0) return [];
+  const changes = own.map(({ header }) => decodeHeader(fromBase64(header))?.change ?? '');
+  const ids = JSON.stringify(changes);
+  const rows = await sql.all<{ id: string; header: string; box_hash: string }>(
+    `SELECT change_id AS id, header, box_hash FROM sync_sent
+     WHERE change_id IN (SELECT value FROM json_each(?))`,
+    [ids],
   );
-  if (sent?.header !== header || sent.box_hash !== boxHash) throw new SyncError('list_problem');
-  await sql.run('UPDATE sync_versions SET place = ? WHERE change_id = ?', [place, change]);
-}
-
-async function addOwnItem(sql: Sql, { header }: IncomingChange, touched: Map<string, ItemRef>) {
-  const change = decodeHeader(fromBase64(header))?.change ?? '';
-  const item = await sql.first<ItemRef>(
-    'SELECT type, item_id AS id FROM sync_versions WHERE change_id = ?',
-    [change],
+  const sent = new Map(rows.map((row) => [row.id, row]));
+  for (const [index, { header, boxHash }] of own.entries()) {
+    const row = sent.get(changes[index] ?? '');
+    if (row?.header !== header || row.box_hash !== boxHash) throw new SyncError('list_problem');
+  }
+  await savePlaces(sql, new Map(own.map(({ place }, index) => [changes[index] ?? '', place])));
+  const items = await sql.all<ItemRef & { change: string }>(
+    `SELECT change_id AS "change", type, item_id AS id FROM sync_versions
+     WHERE change_id IN (SELECT value FROM json_each(?))`,
+    [ids],
   );
-  if (item) touched.set(`${item.type}/${item.id}`, item);
+  const itemOf = new Map(items.map(({ change, type, id }) => [change, { type, id }]));
+  return changes.flatMap((change) => itemOf.get(change) ?? []);
 }
 
 async function saveLink(sql: Sql, { phone, number, change, previous, hash }: ChainLink) {

@@ -4,9 +4,9 @@ import { lastCheckpoint } from '@/data/crypto/checkpoints';
 import type { Sql } from '@/data/database/types';
 import type { Session } from '@/data/server/sendRequest';
 import { readWallets, updateWallet } from '@/data/wallets/walletRows';
-import { applyItem, inApplyOrder } from './applyItem';
-import { queueItem, type ItemRef } from './outbox';
-import { addNote, prepareItem } from './prepare';
+import { applyItems, inApplyOrder } from './applyItem';
+import { inGroups, queueItem, type ItemRef } from './outbox';
+import { addNote, prepareItem, prepareItems } from './prepare';
 import { numberProblem, saveProblem } from './problems';
 import { askRepairs, isStillListed, takeKept } from './receivePages';
 import { refreshShownNames } from './shownNames';
@@ -39,9 +39,9 @@ export async function settle(context: SyncContext, session: Session): Promise<vo
 
 export async function retryInbox(sql: Sql, context: SyncContext): Promise<void> {
   const items = await sql.all<ItemRef>('SELECT type, item_id AS id FROM sync_inbox');
-  for (const item of items.sort(inApplyOrder)) {
-    await prepareItem(sql, context, item);
-    await applyItem(sql, context, item);
+  for (const group of inGroups(items.sort(inApplyOrder))) {
+    await prepareItems(sql, context, group);
+    await applyItems(sql, context, group);
   }
 }
 

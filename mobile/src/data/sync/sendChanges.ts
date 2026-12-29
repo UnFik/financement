@@ -13,7 +13,7 @@ import type { Sql } from '@/data/database/types';
 import type { Session } from '@/data/server/sendRequest';
 import { fromBase64, toBase64 } from './base64';
 import { queueItem, type ItemRef } from './outbox';
-import { addNote, prepareItem } from './prepare';
+import { addNote, prepareItem, prepareItems } from './prepare';
 import { isPresent } from './sessionState';
 import { toPlaces, type OwnAnswer } from './syncAnswers';
 import { sendSyncRequest, SyncError } from './syncRequest';
@@ -25,6 +25,7 @@ import {
   type CopyAccess,
   type SyncContext,
 } from './syncState';
+import { savePlaces } from './versionRows';
 
 const LARGEST_SEND = 1_300_000;
 
@@ -67,7 +68,7 @@ export async function prepareQueue(context: SyncContext): Promise<number> {
          queued_at, item_id LIMIT ?`,
       [MAX_SEND],
     );
-    for (const row of rows) await prepareItem(sql, context, row);
+    await prepareItems(sql, context, rows);
     return rows.length;
   });
 }
@@ -234,20 +235,18 @@ async function confirm(
   rows: readonly SentRow[],
   places: readonly number[],
 ) {
-  for (const [index, { number, change_id: id }] of rows.entries()) {
-    await sql.run(
-      `UPDATE sync_sent SET state = 'confirmed', confirmed_at = ?,
-         box = CASE WHEN EXISTS (
-           SELECT 1 FROM sync_closed WHERE change_id = sync_sent.change_id AND kind = 'removal'
-         ) THEN '' ELSE box END
-       WHERE number = ?`,
-      [now(), number],
-    );
-    await sql.run('UPDATE sync_versions SET place = ? WHERE change_id = ?', [
-      places[index] ?? null,
-      id,
-    ]);
-  }
+  await sql.run(
+    `UPDATE sync_sent SET state = 'confirmed', confirmed_at = ?,
+       box = CASE WHEN EXISTS (
+         SELECT 1 FROM sync_closed WHERE change_id = sync_sent.change_id AND kind = 'removal'
+       ) THEN '' ELSE box END
+     WHERE number IN (SELECT value FROM json_each(?))`,
+    [now(), JSON.stringify(rows.map(({ number }) => number))],
+  );
+  await savePlaces(
+    sql,
+    new Map(rows.map(({ change_id: id }, index) => [id, places[index] ?? null])),
+  );
 }
 
 export async function sendLocked(context: SyncContext, session: Session): Promise<boolean> {

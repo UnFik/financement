@@ -1,6 +1,7 @@
 import type { Sql, SqlValue } from '@/data/database/types';
 import { isSameValue, type ItemValues } from '@/domain/sync/values';
-import type { ItemRef, SyncedType } from './outbox';
+import { groupBy } from './groupBy';
+import { keyOf, type ItemRef, type SyncedType } from './outbox';
 
 export interface HistoryPart {
   readonly entry_id: string;
@@ -16,6 +17,7 @@ export interface ItemContent {
 }
 
 interface LogRow {
+  key: string;
   entry_id: string;
   entity_id: string;
   changed_at: number;
@@ -81,36 +83,99 @@ const tables = {
   },
 } as const;
 
-const readRow = (sql: Sql, type: Exclude<SyncedType, 'phone'>, id: string, by = 'id') =>
-  sql.first<Row>(
-    `SELECT ${tables[type].columns.join(', ')} FROM ${tables[type].name} WHERE ${by} = ?`,
-    [id],
+const readRows = (
+  sql: Sql,
+  type: Exclude<SyncedType, 'phone'>,
+  ids: readonly string[],
+  by = 'id',
+) =>
+  sql.all<Row>(
+    `SELECT ${tables[type].columns.join(', ')} FROM ${tables[type].name}
+     WHERE ${by} IN (SELECT value FROM json_each(?))`,
+    [JSON.stringify(ids)],
   );
 
-export async function readItem(sql: Sql, { type, id }: ItemRef): Promise<ItemValues | null> {
-  if (type === 'phone') {
-    return sql.first<Row>('SELECT phone_id AS id, name FROM sync_phones WHERE phone_id = ?', [id]);
-  }
-  const row = await readRow(sql, type, id);
-  if (!row || type !== 'record') return row;
-  if (row.type === 'transfer') return { ...row, fee: await readRow(sql, type, id, 'transfer_id') };
-  const parts = await sql.all<Row>(
-    'SELECT category_id, amount FROM record_parts WHERE record_id = ? ORDER BY position',
-    [id],
+const readPhones = (sql: Sql, ids: readonly string[]) =>
+  sql.all<Row>(
+    `SELECT phone_id AS id, name FROM sync_phones
+     WHERE phone_id IN (SELECT value FROM json_each(?))`,
+    [JSON.stringify(ids)],
   );
-  return parts.length > 0 ? { ...row, parts } : row;
+
+async function readRecords(sql: Sql, ids: readonly string[]): Promise<ItemValues[]> {
+  const rows = await readRows(sql, 'record', ids);
+  const idsOf = (isTransfer: boolean) =>
+    rows.filter(({ type }) => (type === 'transfer') === isTransfer).map(({ id }) => String(id));
+  const [transfers, others] = [idsOf(true), idsOf(false)];
+  const fees = transfers.length > 0 ? await readRows(sql, 'record', transfers, 'transfer_id') : [];
+  const feeOf = new Map(fees.map((fee) => [fee.transfer_id, fee]));
+  const allParts =
+    others.length > 0
+      ? await sql.all<Row>(
+          `SELECT record_id, category_id, amount FROM record_parts
+           WHERE record_id IN (SELECT value FROM json_each(?)) ORDER BY record_id, position`,
+          [JSON.stringify(others)],
+        )
+      : [];
+  const partsOf = groupBy(allParts, ({ record_id: id }) => id);
+  return rows.map((row) => {
+    if (row.type === 'transfer') return { ...row, fee: feeOf.get(row.id ?? null) ?? null };
+    const parts = partsOf.get(row.id ?? null);
+    if (!parts) return row;
+    return { ...row, parts: parts.map(({ category_id, amount }) => ({ category_id, amount })) };
+  });
 }
 
-const readLog = (sql: Sql, { type, id }: ItemRef, onlyUnsent: boolean) =>
+export async function readItems(
+  sql: Sql,
+  items: readonly ItemRef[],
+): Promise<ReadonlyMap<string, ItemValues>> {
+  const found = new Map<string, ItemValues>();
+  for (const type of new Set(items.map((item) => item.type))) {
+    const ids = items.filter((item) => item.type === type).map(({ id }) => id);
+    const rows = await readAll(sql, type, ids);
+    for (const row of rows) found.set(keyOf({ type, id: String(row.id) }), row);
+  }
+  return found;
+}
+
+function readAll(sql: Sql, type: SyncedType, ids: readonly string[]): Promise<ItemValues[]> {
+  if (type === 'phone') return readPhones(sql, ids);
+  return type === 'record' ? readRecords(sql, ids) : readRows(sql, type, ids);
+}
+
+export const readItem = async (sql: Sql, item: ItemRef): Promise<ItemValues | null> =>
+  (await readItems(sql, [item])).get(keyOf(item)) ?? null;
+
+export interface HistoryRequest {
+  readonly item: ItemRef;
+  readonly values: ItemValues | null;
+  readonly onlyUnsent: boolean;
+}
+
+const readLogs = (sql: Sql, requests: readonly HistoryRequest[]) =>
   sql.all<LogRow>(
-    `SELECT entry_id, entity_id, changed_at, value_before, value_after FROM change_log
-     WHERE ${onlyUnsent ? 'is_sent = 0 AND' : ''} id IN (
-       SELECT id FROM change_log WHERE entity = ? AND entity_id = ?
+    `WITH asked AS MATERIALIZED (
+       SELECT json_extract(value, '$.type') AS type, json_extract(value, '$.id') AS item_id,
+         json_extract(value, '$.most') AS most FROM json_each(?)
+     ), found AS (
+       SELECT asked.type, item_id, log.id, most FROM asked CROSS JOIN change_log log
+         ON log.entity = asked.type AND log.entity_id = item_id
        UNION
-       SELECT id FROM change_log WHERE entity = 'record' AND ? = 'record'
-         AND json_extract(COALESCE(value_after, value_before), '$.transfer_id') = ?
-     ) ORDER BY changed_at, entry_id`,
-    [type, id, type, id],
+       SELECT asked.type, item_id, log.id, most FROM asked CROSS JOIN change_log log
+         ON log.entity = 'record'
+         AND json_extract(COALESCE(log.value_after, log.value_before), '$.transfer_id') = item_id
+         WHERE asked.type = 'record'
+     )
+     SELECT found.type || '/' || found.item_id AS "key", entry_id, entity_id, changed_at,
+       value_before, value_after
+     FROM found CROSS JOIN change_log log ON log.id = found.id
+     WHERE is_sent <= most ORDER BY changed_at, entry_id`,
+    [
+      JSON.stringify(
+        requests.map(({ item, onlyUnsent }) => ({ ...item, most: onlyUnsent ? 0 : 1 })),
+      ),
+    ],
   );
 
 const toValues = (text: string | null) => (text === null ? null : (JSON.parse(text) as ItemValues));
@@ -135,13 +200,10 @@ function nextValues(
   return next ? next.before : presentValues(values, item, entity);
 }
 
-export async function readHistory(
-  sql: Sql,
-  item: ItemRef,
-  values: ItemValues | null,
-  onlyUnsent: boolean,
-): Promise<HistoryPart[]> {
-  const rows = await readLog(sql, item, onlyUnsent);
+function toHistory(
+  rows: readonly LogRow[],
+  { item, values }: Omit<HistoryRequest, 'onlyUnsent'>,
+): HistoryPart[] {
   const history = rows.map(({ entry_id, entity_id, changed_at, value_before }) => ({
     entry_id,
     ...(entity_id !== item.id && { item: entity_id }),
@@ -154,6 +216,27 @@ export async function readHistory(
     return isKnown ? part : { ...part, after };
   });
 }
+
+export async function readHistories(
+  sql: Sql,
+  requests: readonly HistoryRequest[],
+): Promise<ReadonlyMap<string, HistoryPart[]>> {
+  const rows = groupBy(await readLogs(sql, requests), ({ key }) => key);
+  return new Map(
+    requests.map((request) => {
+      const key = keyOf(request.item);
+      return [key, toHistory(rows.get(key) ?? [], request)];
+    }),
+  );
+}
+
+export const readHistory = async (
+  sql: Sql,
+  item: ItemRef,
+  values: ItemValues | null,
+  onlyUnsent: boolean,
+): Promise<HistoryPart[]> =>
+  (await readHistories(sql, [{ item, values, onlyUnsent }])).get(keyOf(item)) ?? [];
 
 export async function writeHistory(
   sql: Sql,
@@ -228,20 +311,23 @@ export async function deleteItem(sql: Sql, item: ItemRef) {
   await sql.run(`DELETE FROM ${tables[item.type].name} WHERE id = ?`, [item.id]);
 }
 
-export async function hasEachNeed(sql: Sql, { type }: ItemRef, values: ItemValues) {
-  if (type !== 'record') return true;
+export interface PresentNeeds {
+  readonly wallets: ReadonlySet<unknown>;
+  readonly categories: ReadonlySet<unknown>;
+}
+
+export async function readNeeds(sql: Sql): Promise<PresentNeeds> {
+  const idsOf = async (table: 'wallets' | 'categories') =>
+    new Set((await sql.all<{ id: string }>(`SELECT id FROM ${table}`)).map(({ id }) => id));
+  return { wallets: await idsOf('wallets'), categories: await idsOf('categories') };
+}
+
+export function hasEachNeed(values: ItemValues, present: PresentNeeds): boolean {
   const parts = (values.parts ?? []) as readonly ItemValues[];
   const fee = (values.fee ?? {}) as ItemValues;
   const wallets = [values.wallet_id, values.destination_wallet_id, fee.wallet_id];
   const categories = [values, fee, ...parts].map(({ category_id: id }) => id);
-  return (await hasAll(sql, 'wallets', wallets)) && hasAll(sql, 'categories', categories);
-}
-
-async function hasAll(sql: Sql, table: 'wallets' | 'categories', ids: readonly unknown[]) {
-  const needed = [...new Set(ids.filter((id) => typeof id === 'string'))];
-  const row = await sql.first<{ total: number }>(
-    `SELECT count(*) AS total FROM ${table} WHERE id IN (SELECT value FROM json_each(?))`,
-    [JSON.stringify(needed)],
-  );
-  return row?.total === needed.length;
+  const isPresent = (ids: readonly unknown[], known: ReadonlySet<unknown>) =>
+    ids.every((id) => typeof id !== 'string' || known.has(id));
+  return isPresent(wallets, present.wallets) && isPresent(categories, present.categories);
 }
