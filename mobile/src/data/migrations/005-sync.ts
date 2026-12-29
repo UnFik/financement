@@ -18,7 +18,6 @@ CREATE TABLE sync_state (
   generation TEXT,
   last_place INTEGER NOT NULL DEFAULT 0,
   next_number INTEGER NOT NULL DEFAULT 1,
-  last_hash TEXT,
   synced_at INTEGER,
   CHECK (is_joined = 0 OR copy_id IS NOT NULL)
 ) STRICT;

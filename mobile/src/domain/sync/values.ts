@@ -19,3 +19,6 @@ export function comparisonKey(type: string, values: ItemValues | null): string {
   const ignored = type === 'category' ? [...alwaysIgnored, 'created_at'] : alwaysIgnored;
   return JSON.stringify(inKeyOrder(values, ignored));
 }
+
+export const isSameValue = (first: unknown, second: unknown) =>
+  JSON.stringify(inKeyOrder(first, [])) === JSON.stringify(inKeyOrder(second, []));

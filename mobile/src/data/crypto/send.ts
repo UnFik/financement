@@ -24,7 +24,8 @@ export type Send = {
 export type NewChange = { id: string; content: Content; removes?: string[] };
 
 type Access = { own: CopyIdentity; list: readonly ListEntry[]; dataKeys: DataKeys; phone: string };
-type Locking = Pick<Header, 'change' | 'item' | 'removes'> & { packed: Bytes; nonce?: Bytes };
+type Locking = Pick<Header, 'change' | 'item' | 'removes'> &
+  ({ packed: Bytes; nonce?: Bytes } | { boxHash: Bytes });
 
 export const MAX_SEND = 100;
 
@@ -74,11 +75,16 @@ export async function lockAgain(
   if (start < 0) return { code: 'ok', changes: [] };
 
   const open: Locking[] = [];
-  for (const { header, box, fields } of chain.slice(start)) {
+  for (const { header, box, boxHash, fields } of chain.slice(start)) {
+    const { change, item, removes } = fields;
+    if (box.length === 0) {
+      open.push({ change, item, removes, boxHash });
+      continue;
+    }
     const key = deriveKey(requireKey(dataKeys, fields.key), own.copy, 'changes');
     const packed = await openBox(box, key, header);
     if (!packed) return { code: 'box_bad' };
-    open.push({ change: fields.change, item: fields.item, removes: fields.removes, packed });
+    open.push({ change, item, removes, packed });
   }
   const { number, previous } = chain[start]!.fields;
   return {
@@ -97,7 +103,8 @@ export async function lockChain(
   const key = deriveKey(requireKey(dataKeys, newest.key), own.copy, 'changes');
   const locked: LockedChange[] = [];
   let { number, hash: previous } = last;
-  for (const { packed, nonce, change, item, removes } of changes) {
+  for (const content of changes) {
+    const { change, item, removes } = content;
     number += 1;
     const header = encodeHeader({
       format: FORMAT,
@@ -113,8 +120,11 @@ export async function lockChain(
       listHash: newest.hash,
       removes,
     });
-    const box = await sealBox(packed, key, header, nonce);
-    const boxHash = await hashBox(box);
+    const isEmpty = 'boxHash' in content;
+    const box = isEmpty
+      ? new Uint8Array(0)
+      : await sealBox(content.packed, key, header, content.nonce);
+    const boxHash = isEmpty ? content.boxHash : await hashBox(box);
     locked.push({ header, box, boxHash });
     previous = changeHash(header, boxHash);
   }

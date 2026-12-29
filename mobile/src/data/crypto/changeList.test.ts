@@ -228,6 +228,32 @@ describe('the replacement of the data key', () => {
     expect(codesOf(await receive(access.list, [old]))).toEqual(['after_close', 'after_close']);
   });
 
+  it('SINK-19: an own change without a box keeps its id, number and box hash', async () => {
+    const { copy, own, phone, access } = await replaced(0);
+    const [first, second, third] = own;
+    const emptied = [first!, { ...second!, box: new Uint8Array(0) }, third!];
+    const again = accepted(await lockAgain(access, emptied)).changes;
+    expect(again.map(({ box }) => box.length > 0)).toEqual([true, false, true]);
+    expect(again[1]!.boxHash).toEqual(second!.boxHash);
+    const before = decodeHeader(second!.header)!;
+    const { change, item, number, key } = decodeHeader(again[1]!.header)!;
+    expect({ change, item, number, key }).toEqual({
+      change: before.change,
+      item: before.item,
+      number: 2,
+      key: 2,
+    });
+    const receive = newReceiver({ ...copy, dataKeys: access.dataKeys });
+    const sends = [sendOf(copy, phone, again)];
+    expect(codesOf(await receive(access.list, sends))).toEqual(['accept', 'missing', 'accept']);
+  });
+
+  it('SINK-19: a present box that does not open is not sent again', async () => {
+    const { own, access } = await replaced(0);
+    const damaged = own.map((change) => ({ ...change, box: new Uint8Array(256) }));
+    expect(await lockAgain(access, damaged)).toEqual({ code: 'box_bad' });
+  });
+
   it('SINK-19: own changes at or below the checkpoint keep their bytes', async () => {
     const { own, access } = await replaced(3);
     expect(await lockAgain(access, own)).toEqual({ code: 'ok', changes: [] });
