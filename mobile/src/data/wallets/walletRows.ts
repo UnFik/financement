@@ -1,6 +1,7 @@
 import type { DataContext } from '@/data/context';
 import type { Sql, SqlValue } from '@/data/database/types';
 import { saveHistory } from '@/data/records/history';
+import { countedRefunds } from '@/data/records/refundSql';
 import { refreshWalletNames } from '@/data/sync/shownNames';
 import type { Wallet } from '@/data/types';
 import { DomainError } from '@/domain/errors';
@@ -32,23 +33,24 @@ const selectWallets = `
     MIN(
       opening_date,
       COALESCE((
-        SELECT MIN(local_date) FROM records WHERE wallet_id = wallets.id AND deleted_at IS NULL
+        SELECT MIN(local_date) FROM present_records WHERE wallet_id = wallets.id
       ), opening_date),
       COALESCE((
-        SELECT MIN(local_date) FROM records
-        WHERE destination_wallet_id = wallets.id AND deleted_at IS NULL
-          AND destination_wallet_id IS NOT NULL
+        SELECT MIN(local_date) FROM present_records
+        WHERE destination_wallet_id = wallets.id AND destination_wallet_id IS NOT NULL
       ), opening_date)
     ) AS opening_date,
     opening_balance
     + COALESCE((
         SELECT SUM(CASE WHEN type IN ('income', 'adjustment') THEN amount ELSE -amount END)
-        FROM records WHERE wallet_id = wallets.id AND deleted_at IS NULL
+        FROM present_records WHERE wallet_id = wallets.id
       ), 0)
     + COALESCE((
-        SELECT SUM(amount) FROM records
-        WHERE destination_wallet_id = wallets.id AND deleted_at IS NULL
-          AND destination_wallet_id IS NOT NULL
+        SELECT SUM(amount) FROM present_records
+        WHERE destination_wallet_id = wallets.id AND destination_wallet_id IS NOT NULL
+      ), 0)
+    + COALESCE((
+        SELECT SUM(amount) FROM ${countedRefunds} WHERE wallet_id = wallets.id
       ), 0) AS balance
   FROM wallets`;
 

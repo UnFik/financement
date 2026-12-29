@@ -17,8 +17,7 @@ export interface JoinQuestion {
   readonly inAccount: number;
 }
 
-const countOnPhone =
-  'SELECT count(*) FROM records WHERE deleted_at IS NULL AND transfer_id IS NULL';
+const countOnPhone = 'SELECT count(*) FROM present_records WHERE transfer_id IS NULL';
 
 const countInAccount = `
   SELECT count(DISTINCT item_id) FROM sync_versions

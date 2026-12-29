@@ -52,8 +52,8 @@ async function problemsOf(
 
 export async function readFirstRecordDate(sql: Sql, walletId: string): Promise<LocalDate | null> {
   const row = await sql.first<{ date: LocalDate | null }>(
-    `SELECT MIN(local_date) AS date FROM records
-     WHERE deleted_at IS NULL AND (wallet_id = ? OR destination_wallet_id = ?)`,
+    `SELECT MIN(local_date) AS date FROM present_records
+     WHERE wallet_id = ? OR destination_wallet_id = ?`,
     [walletId, walletId],
   );
   return row?.date ?? null;

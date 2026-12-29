@@ -1,5 +1,6 @@
 import type { DataContext } from '@/data/context';
 import type { Sql, SqlValue } from '@/data/database/types';
+import { countedRefunds } from '@/data/records/refundSql';
 import type { Wallet } from '@/data/types';
 import type { LocalDate } from '@/domain/localDate';
 import { money, type Money } from '@/domain/money';
@@ -30,13 +31,18 @@ export async function readMovement(
        COALESCE(SUM(CASE WHEN wallet_id = ? AND type IN ('expense', 'transfer') THEN amount END), 0)
          AS money_out,
        COALESCE(SUM(CASE WHEN type = 'adjustment' THEN amount END), 0) AS adjustments
-     FROM records
-     WHERE deleted_at IS NULL AND (wallet_id = ? OR destination_wallet_id = ?) AND ${condition}`,
+     FROM present_records
+     WHERE (wallet_id = ? OR destination_wallet_id = ?) AND ${condition}`,
     [id, id, id, id, ...params],
+  );
+  const refunded = await sql.first<{ total: number }>(
+    `SELECT COALESCE(SUM(amount), 0) AS total FROM ${countedRefunds}
+     WHERE wallet_id = ? AND ${condition}`,
+    [id, ...params],
   );
   return {
     moneyIn: money(row?.money_in ?? 0, currency),
-    moneyOut: money(row?.money_out ?? 0, currency),
+    moneyOut: money((row?.money_out ?? 0) - (refunded?.total ?? 0), currency),
     adjustments: money(row?.adjustments ?? 0, currency),
   };
 }

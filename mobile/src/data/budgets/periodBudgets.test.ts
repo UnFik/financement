@@ -50,12 +50,13 @@ describe('budgets of a period', () => {
     };
   };
   const rowsOf = async (key: BuiltInCategoryKey, start = currentStart) =>
-    (await listBudgetRecords(budgets.data, budgets.category(key), start)).map(
+    (await listBudgetRecords(budgets.data, budgets.category(key), start)).records.map(
       ({ shownAmount }) => shownAmount.amount / 100,
     );
   const sumMatches = async (start = currentStart) => {
     for (const { category, use } of (await budgets.read(start)).budgets) {
-      const rows = await listBudgetRecords(budgets.data, category.id, start);
+      const { records, refunds } = await listBudgetRecords(budgets.data, category.id, start);
+      const rows = [...records, ...refunds];
       const sum = rows.reduce((total, { shownAmount }) => total - shownAmount.amount, 0);
       expect(sum).toBe(use.used.amount);
     }

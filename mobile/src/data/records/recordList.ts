@@ -1,10 +1,11 @@
 import type { DataContext } from '@/data/context';
-import type { SqlValue } from '@/data/database/types';
+import type { Sql, SqlValue } from '@/data/database/types';
 import type { MoneyRecord } from '@/data/types';
 import type { LocalDate } from '@/domain/localDate';
 import { negateMoney, sumMoney, type Money } from '@/domain/money';
 import type { Period } from '@/domain/period';
 import { nameContains } from '@/domain/records/names';
+import { readListedRefunds, type ListedRefund } from './listedRefunds';
 import { readRecords } from './recordReader';
 
 export interface RecordFilter {
@@ -13,6 +14,8 @@ export interface RecordFilter {
   readonly walletId?: string | null;
   readonly categoryId?: string | null;
 }
+
+export type { ListedRefund };
 
 export interface FixedNames {
   readonly fee: string;
@@ -28,6 +31,7 @@ export interface RecordDay {
   readonly date: LocalDate;
   readonly total: Money | null;
   readonly records: readonly ListedRecord[];
+  readonly refunds: readonly ListedRefund[];
 }
 
 export interface RecordList {
@@ -59,27 +63,59 @@ function totalOf(records: readonly ListedRecord[]): Money | null {
   return expenses.length > 0 ? sumMoney(expenses.map(({ shownAmount }) => shownAmount)) : null;
 }
 
-function toDays(records: readonly ListedRecord[]): RecordDay[] {
-  const days = new Map<LocalDate, ListedRecord[]>();
-  for (const listed of records) {
-    const { date } = listed.record;
-    const day = days.get(date);
-    if (day) day.push(listed);
-    else days.set(date, [listed]);
+function toDays(records: readonly ListedRecord[], refunds: readonly ListedRefund[]): RecordDay[] {
+  const days = new Map<LocalDate, { records: ListedRecord[]; refunds: ListedRefund[] }>();
+  const dayOf = (date: LocalDate) => {
+    const day = days.get(date) ?? { records: [], refunds: [] };
+    days.set(date, day);
+    return day;
+  };
+  for (const listed of records) dayOf(listed.record.date).records.push(listed);
+  for (const refund of refunds) dayOf(refund.date).refunds.push(refund);
+  return [...days]
+    .sort(([first], [second]) => (first < second ? 1 : -1))
+    .map(([date, day]) => ({ date, total: totalOf(day.records), ...day }));
+}
+
+function filterTotal(
+  records: readonly ListedRecord[],
+  refunds: readonly ListedRefund[],
+): Money | null {
+  const expenses = totalOf(records);
+  const amounts = refunds.map(({ shownAmount }) => shownAmount);
+  if (expenses) amounts.push(expenses);
+  return amounts.length > 0 ? sumMoney(amounts) : null;
+}
+
+async function findRefunds(
+  sql: Sql,
+  { search = '', period = null, walletId = null, categoryId = null }: RecordFilter,
+) {
+  const conditions = ['TRUE'];
+  const params: SqlValue[] = [];
+  if (period) {
+    conditions.push('refund.local_date BETWEEN ? AND ?');
+    params.push(period.start, period.end);
   }
-  return Array.from(days, ([date, dayRecords]) => ({
-    date,
-    total: totalOf(dayRecords),
-    records: dayRecords,
-  }));
+  if (walletId !== null) {
+    conditions.push('refund.wallet_id = ?');
+    params.push(walletId);
+  }
+  if (categoryId !== null) {
+    conditions.push('refund.category_id = ?');
+    params.push(categoryId);
+  }
+  const refunds = await readListedRefunds(sql, conditions.join(' AND '), params);
+  return refunds.filter(({ name }) => nameContains(name, search));
 }
 
 export async function listRecords(
   { database }: DataContext,
-  { search = '', period = null, walletId = null, categoryId = null }: RecordFilter,
+  filter: RecordFilter,
   fixedNames: FixedNames,
 ): Promise<RecordList> {
-  const conditions = ['r.deleted_at IS NULL'];
+  const { search = '', period = null, walletId = null, categoryId = null } = filter;
+  const conditions = ['EXISTS (SELECT 1 FROM present_records AS shown WHERE shown.id = r.id)'];
   const params: SqlValue[] = [];
   if (period) {
     conditions.push('r.local_date BETWEEN ? AND ?');
@@ -97,5 +133,10 @@ export async function listRecords(
   const records = (await readRecords(database, conditions.join(' AND '), params))
     .filter((record) => nameContains(nameOf(record, fixedNames), search))
     .map((record) => toListed(record, categoryId));
-  return { count: records.length, total: totalOf(records), days: toDays(records) };
+  const refunds = await findRefunds(database, filter);
+  return {
+    count: records.length + refunds.length,
+    total: filterTotal(records, refunds),
+    days: toDays(records, refunds),
+  };
 }

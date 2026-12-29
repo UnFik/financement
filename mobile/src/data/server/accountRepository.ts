@@ -67,7 +67,7 @@ export async function getAccount({ database }: DataContext): Promise<Account | n
 
 export async function countRecords({ database }: DataContext): Promise<number> {
   const row = await database.first<{ total: number }>(
-    'SELECT count(*) AS total FROM records WHERE deleted_at IS NULL AND transfer_id IS NULL',
+    'SELECT count(*) AS total FROM present_records WHERE transfer_id IS NULL',
   );
   return row?.total ?? 0;
 }

@@ -1,8 +1,10 @@
 import { readCategories } from '@/data/categories/categoryRows';
 import { todayOf, type DataContext } from '@/data/context';
 import type { Sql } from '@/data/database/types';
+import { readListedRefunds, type ListedRefund } from '@/data/records/listedRefunds';
 import { toListed, type ListedRecord } from '@/data/records/recordList';
 import { readRecords } from '@/data/records/recordReader';
+import { countedRefunds } from '@/data/records/refundSql';
 import type { Category } from '@/data/types';
 import { budgetUse, totalUse, usedByCategory, type BudgetUse } from '@/domain/budgets/budgetUse';
 import type { MoveMark } from '@/domain/budgets/moveState';
@@ -31,20 +33,23 @@ export interface PeriodBudgets {
   readonly duplicates: readonly string[];
 }
 
+export interface BudgetRecords {
+  readonly records: readonly ListedRecord[];
+  readonly refunds: readonly ListedRefund[];
+}
+
 async function readUsed(sql: Sql, { start, end }: Period) {
   const expenses = await sql.all<{ category_id: string; amount: number }>(
     `SELECT COALESCE(part.category_id, record.category_id) AS category_id,
        COALESCE(part.amount, record.amount) AS amount
-     FROM records AS record LEFT JOIN record_parts AS part ON part.record_id = record.id
-     WHERE record.deleted_at IS NULL AND record.type = 'expense' AND record.currency = ?
+     FROM present_records AS record LEFT JOIN record_parts AS part ON part.record_id = record.id
+     WHERE record.type = 'expense' AND record.currency = ?
        AND record.local_date BETWEEN ? AND ?`,
     [zeroMoney.currency, start, end],
   );
   const refunds = await sql.all<{ category_id: string; amount: number }>(
-    `SELECT COALESCE(refund.category_id, record.category_id) AS category_id, refund.amount
-     FROM refunds AS refund JOIN records AS record ON record.id = refund.expense_id
-     WHERE refund.deleted_at IS NULL AND refund.is_counted = 1 AND record.currency = ?
-       AND refund.local_date BETWEEN ? AND ?`,
+    `SELECT category_id, amount FROM ${countedRefunds}
+     WHERE currency = ? AND local_date BETWEEN ? AND ?`,
     [zeroMoney.currency, start, end],
   );
   const toPart = (row: { category_id: string; amount: number }) => ({
@@ -96,18 +101,24 @@ export async function listBudgetRecords(
   context: DataContext,
   categoryId: string,
   periodStart?: LocalDate,
-): Promise<ListedRecord[]> {
+): Promise<BudgetRecords> {
   return context.database.write(async (sql) => {
     const { changes } = await readPlan(sql);
     const { start, end } = periodAt(periodStart ?? todayOf(context), changes);
     const records = await readRecords(
       sql,
-      `r.deleted_at IS NULL AND r.type = 'expense' AND r.currency = ?
+      `EXISTS (SELECT 1 FROM present_records AS shown WHERE shown.id = r.id)
+       AND r.type = 'expense' AND r.currency = ?
        AND r.local_date BETWEEN ? AND ?
        AND (r.category_id = ? OR r.id IN (
          SELECT record_id FROM record_parts WHERE category_id = ?))`,
       [zeroMoney.currency, start, end, categoryId, categoryId],
     );
-    return records.map((record) => toListed(record, categoryId));
+    const refunds = await readListedRefunds(
+      sql,
+      'refund.category_id = ? AND refund.currency = ? AND refund.local_date BETWEEN ? AND ?',
+      [categoryId, zeroMoney.currency, start, end],
+    );
+    return { records: records.map((record) => toListed(record, categoryId)), refunds };
   });
 }

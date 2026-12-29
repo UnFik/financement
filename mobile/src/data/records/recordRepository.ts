@@ -4,6 +4,7 @@ import type { ActivatedWallet, EntryInput, MoneyRecord } from '@/data/types';
 import { checkOpeningDates, writeWithWallets } from '@/data/wallets/walletEffects';
 import { DomainError } from '@/domain/errors';
 import { checkEntry } from './entryCheck';
+import { followExpense } from './expenseRefunds';
 import { readRecords } from './recordReader';
 import {
   insertRecord,
@@ -115,6 +116,7 @@ export function changeRecord(
       async () => {
         await updateRecord(sql, context, before, values, parts);
         await changeFee(sql, context, { ...before.row, ...values }, fee);
+        await followExpense(sql, context, before);
       },
     );
   });
@@ -124,5 +126,6 @@ export async function getRecord(
   { database }: DataContext,
   id: string,
 ): Promise<MoneyRecord | null> {
-  return (await readRecords(database, 'r.id = ? AND r.deleted_at IS NULL', [id]))[0] ?? null;
+  const condition = 'r.id = ? AND EXISTS (SELECT 1 FROM present_records AS p WHERE p.id = r.id)';
+  return (await readRecords(database, condition, [id]))[0] ?? null;
 }

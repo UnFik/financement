@@ -11,8 +11,8 @@ export async function getDefaultWallets(context: DataContext): Promise<DefaultWa
   const activeIds = (await listWallets(context)).map(({ id }) => id);
   const lastRecordOf = (type: EntryType) =>
     context.database.first<{ wallet_id: string; destination_wallet_id: string | null }>(
-      `SELECT wallet_id, destination_wallet_id FROM records
-       WHERE type = ? AND transfer_id IS NULL AND deleted_at IS NULL
+      `SELECT wallet_id, destination_wallet_id FROM present_records
+       WHERE type = ? AND transfer_id IS NULL
        ORDER BY created_at DESC, id DESC LIMIT 1`,
       [type],
     );

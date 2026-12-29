@@ -5,8 +5,10 @@ import type { ActivatedWallet, MoneyRecord } from '@/data/types';
 import { writeWithWallets } from '@/data/wallets/walletEffects';
 import { DomainError } from '@/domain/errors';
 import { addDays, daysBetween, type LocalDate } from '@/domain/localDate';
+import { deleteWithExpense, restoreWithExpense } from './expenseRefunds';
 import { readRecords } from './recordReader';
 import { readFee, readSavedRecord, updateRecord } from './recordRows';
+import { deleteRefundRow, readRefunds } from './refundRows';
 
 export interface DeletedRecord {
   readonly record: MoneyRecord;
@@ -37,6 +39,7 @@ export function deleteRecord(
     const walletIds = [row.wallet_id, row.destination_wallet_id];
     return writeWithWallets(sql, context, { walletIds }, async () => {
       for (const record of records) await updateRecord(sql, context, record, deletion);
+      await deleteWithExpense(sql, context, id, deletion);
     });
   });
 }
@@ -47,7 +50,8 @@ export function restoreRecord(
 ): Promise<readonly ActivatedWallet[]> {
   return context.database.write(async (sql) => {
     const { row, records } = await readWithFee(sql, id);
-    if (row.deleted_date === null) return [];
+    if (row.deleted_date === null || row.deleted_at === null) return [];
+    const deletedAt = row.deleted_at;
     if (row.deleted_date <= lastExpiredDate(context)) throw new DomainError('record_not_found');
     const walletIds = [row.wallet_id, row.destination_wallet_id];
     const move = { walletIds, date: row.local_date, keeps: 'opening_balance' } as const;
@@ -55,6 +59,7 @@ export function restoreRecord(
       for (const record of records) {
         await updateRecord(sql, context, record, { deleted_at: null, deleted_date: null });
       }
+      await restoreWithExpense(sql, context, id, deletedAt);
     });
   });
 }
@@ -77,13 +82,27 @@ export async function listDeletedRecords(context: DataContext): Promise<DeletedR
   });
 }
 
+async function removeExpiredRefunds(sql: Sql, lastDate: LocalDate) {
+  const expired = await sql.all<{ id: string }>(
+    `SELECT refunds.id FROM refunds JOIN records ON records.id = refunds.expense_id
+     WHERE refunds.deleted_date <= ? AND records.deleted_at IS NOT refunds.deleted_at`,
+    [lastDate],
+  );
+  for (const { id } of expired) await deleteRefundRow(sql, id);
+}
+
 export function removeExpiredRecords(context: DataContext): Promise<void> {
   return context.database.write(async (sql) => {
+    const lastDate = lastExpiredDate(context);
+    await removeExpiredRefunds(sql, lastDate);
     const expired = await sql.all<{ id: string }>(
-      'SELECT id FROM records WHERE deleted_date <= ? AND transfer_id IS NULL',
-      [lastExpiredDate(context)],
+      `SELECT id FROM records WHERE deleted_date <= ? AND transfer_id IS NULL
+       AND NOT EXISTS (SELECT 1 FROM refunds
+         WHERE expense_id = records.id AND refunds.deleted_at IS NULL)`,
+      [lastDate],
     );
     for (const { id } of await findRemovable(sql, 'record', expired)) {
+      for (const refund of await readRefunds(sql, id)) await deleteRefundRow(sql, refund.id);
       await removeItem(sql, context, { type: 'record', id });
     }
   });
