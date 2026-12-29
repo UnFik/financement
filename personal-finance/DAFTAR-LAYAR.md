@@ -32,7 +32,7 @@ PRD disetujui owner pada 23 Desember 2026. Data contoh saja. Status [ADA] = suda
 - HP baru: catatan masih terkunci, tampilkan QR, pindai QR dari HP lama, ketik kode pemulihan, kode salah, tanpa internet (SINK-16)
 - Atur ulang kata sandi menjelaskan bahwa hanya akun yang pulih (SINK-17); semua HP dan kode hilang, coba lagi atau mulai baru (SINK-18)
 - Sinkronisasi bermasalah: server belum terhubung (SINK-8), data ditolak (SINK-20), perubahan dari HP lain hilang (SINK-21), dihentikan dari HP lain (SINK-10)
-- Tombol Sinkronkan sekarang (SINK-8); HP di akunmu dan melepas HP (E-1 di tinjauan enkripsi, belum ada kode PRD); tunggu 15 menit setelah 5 kali salah (AMAN-4)
+- Tombol Sinkronkan sekarang (SINK-8); HP di akunmu dan melepas HP (SINK-23); tunggu 15 menit setelah 5 kali salah (AMAN-4)
 - Ekspor data + peringatan data sensitif (DATA-1, DATA-3)
 - Hapus akun / hapus data di HP, dengan konfirmasi ulang; kunci API ikut terhapus dari HP (DATA-4, DATA-6, AI-5)
 
@@ -181,10 +181,25 @@ Gambar terang dan gelap serta pintu masuk tiap layar ada di `figcraft/tahap-2/LA
 - Hubungkan HP baru dari HP lama, baris 0.18 (SINK-16): 33 70058, 33A 70085, 33B 70115, 33C 70166, 33D 70206, 33E 70267
 - Semua HP dan kode hilang, baris 0.19 (SINK-18): 34 70325, 34A 70371, 34B 70430, 34C 70473, 34D 70528
 - Kode pemulihan baru, baris 0.20 (SINK-19, AMAN-4): 35 70584, 35A 70622, 35B 70714, 35C 70808, 35D 70846, 35E 70935, 35F 71001
-- HP di akunmu, baris 0.21 (E-1, AMAN-4, SINK-16): 36 71059, 36A 71098, 36B 71150, 36C 71187, 36D 71229, 36E 71284
+- HP di akunmu, baris 0.21 (SINK-23, AMAN-4, SINK-16): 36 71059, 36A 71098, 36B 71150, 36C 71187, 36D 71229, 36E 71284
 - Sinkronisasi bermasalah, baris 0.22 (SINK-8, SINK-20, SINK-21, SINK-10): 37 71313, 37A 71402, 37B 71489, 37C 71576
-- Teks 200%, baris 0.23 (SINK-2, SINK-14, PRIV-7, SINK-8, AMAN-4, SINK-15, SINK-16, SINK-18, E-1): 10Z 71636, 11Z 71679, 25Z 71712, 31Z 71730, 31Y 71774, 32Z 71796, 32Y 71821, 34Z 71843, 36Z 71861
+- Teks 200%, baris 0.23 (SINK-2, SINK-14, PRIV-7, SINK-8, AMAN-4, SINK-15, SINK-16, SINK-18, SINK-23): 10Z 71636, 11Z 71679, 25Z 71712, 31Z 71730, 31Y 71774, 32Z 71796, 32Y 71821, 34Z 71843, 36Z 71861
 - Layar lama yang disesuaikan, persetujuan dan status (SINK-2, SINK-8, SINK-14, PRIV-7): 10 2507, 11 2527, 11A 15093, 11B 15154, 11C 15236
 - Layar lama yang disesuaikan, akun (AMAN-4, SINK-9, SINK-16, SINK-22): 08 2463, 08B 31043, 09 2486, 09A 14343, 09B 14440, 25 2846, 15C 28741
 - Layar lama yang disesuaikan, atur ulang kata sandi (SINK-17): 09C 29129, 09E 29305, 09F 29393, 09J 31232, 10H 29582, 10J 29758, 10K 29846, 10T 39469
-- Menunggu keputusan: lama cadangan server (10 dan 10Z menulis 30 hari, usulan rancangan server), melepas satu HP (36A sampai 36D), lama tautan bukti email dan QR.
+- Nilai yang diputuskan sesudah tinjauan: cadangan server paling lama 30 hari, tautan bukti email 24 jam, QR 5 menit, dan melepas satu HP masuk tahap 2 (keputusan 140).
+
+## Tambahan 29 Desember 2026: tahap 2 sesudah tinjauan
+Lima puluh layar baru. Layar yang diubah dan pintu masuknya ada di `figcraft/tahap-2/LAYAR-TAHAP-2.md`.
+- Sinkronisasi, baris 0.05 (SINK-7, CAT-1): 14A 72085, 14B 72170, 14C 72260
+- Keluar dan hentikan sinkronisasi, baris 0.06 (SINK-10, AMAN-4): 16A 72345, 16B 72439
+- Hapus akun dan data, baris 0.08 (DATA-4, AMAN-4, UMUM-5): 19A 72537, 19B 72574, 19C 72615, 19D 72653, 19E 72747, 20A 72878, 19F 72931, 19G 72973, 20B 73067, 20C 73105, 20D 73158, 20E 73211
+- Hubungkan HP baru dari HP lama, baris 0.18 (SINK-16, AMAN-4): 33F 73264, 33G 73358
+- Semua HP dan kode hilang, baris 0.19 (SINK-18, AMAN-4): 34E 73452
+- HP di akunmu, baris 0.21 (SINK-23, AMAN-4, SINK-19): 36K 73584, 36F 73674, 36G 73768, 36H 73862, 36I 73903, 36J 73992, 36N 74147, 36L 74220, 36M 74272
+- Teks 200%, baris 0.23 (SINK-5, DATA-4): 12Z 74376, 19Z 74413
+- Data yang perlu dipilih, baris 0.24 (SINK-5, SINK-6, AKSES-1): 11D 74476, 11E 74537, 11F 74596, 12A 74654, 12B 74701, 12C 74752, 12D 74803, 12E 74848, 12F 74892, 12G 74937, 12H 74982, 13A 75027
+- Pemberitahuan di HP lain, baris 0.25 (SINK-23, PRIV-1): 38 75073, 38A 75155, 38B 75237, 38C 75319
+- Isian nominal di layar kecil, teks 200%, baris 0.26 (AKSES-3, CAT-13): 39 75403, 39A 75457, 39B 75516
+- Layar yang diubah: 10 2507, 14 2614, 15B 28692, 16 2659, 19 2726, 20 2746, 32A 69583, 33C 70166, 34A 70371, 36 71059, 36A 71098, 36B 71150, 36C 71187, 36D 71229, 36E 71284, 10Z 71636, 36Z 71861
+- Usulan ikon aplikasi dan gambar pembuka, belum dipasang: `ikon/perbandingan-ikon.png`

@@ -269,7 +269,7 @@
 0.05   Sinkronisasi,11 / Sinkronisasi   ·   SINK-8 UMUM-7,Control,Pengaturan/Baris/Buka,15 / Keluar akun   ·   SINK-9,0.06   Keluar dan hentikan sinkronisasi
 0.05   Sinkronisasi,11 / Sinkronisasi   ·   SINK-8 UMUM-7,Control,Action/Button,"11A / Sedang mengirim   ·   SINK-4, SINK-8",0.05   Sinkronisasi
 0.05   Sinkronisasi,11 / Sinkronisasi   ·   SINK-8 UMUM-7,Control,Pengaturan/Baris/Buka,35 / Kode pemulihan   ·   SINK-19,0.20   Kode pemulihan baru
-0.05   Sinkronisasi,11 / Sinkronisasi   ·   SINK-8 UMUM-7,Control,Pengaturan/Baris/Buka,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
+0.05   Sinkronisasi,11 / Sinkronisasi   ·   SINK-8 UMUM-7,Control,Pengaturan/Baris/Buka,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,0.21   HP di akunmu
 0.05   Sinkronisasi,"11A / Sedang mengirim   ·   SINK-4, SINK-8",Right,"11A / Sedang mengirim   ·   SINK-4, SINK-8","11B / Ada yang perlu dipilih   ·   SINK-5, SINK-6",0.05   Sinkronisasi
 0.05   Sinkronisasi,"11A / Sedang mengirim   ·   SINK-4, SINK-8",Left,"11A / Sedang mengirim   ·   SINK-4, SINK-8",11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
 0.05   Sinkronisasi,"11A / Sedang mengirim   ·   SINK-4, SINK-8",Status,Hening/Status/Entry,11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
@@ -279,7 +279,7 @@
 0.05   Sinkronisasi,"11A / Sedang mengirim   ·   SINK-4, SINK-8",Control,Pengaturan/Baris/Buka,15 / Keluar akun   ·   SINK-9,0.06   Keluar dan hentikan sinkronisasi
 0.05   Sinkronisasi,"11A / Sedang mengirim   ·   SINK-4, SINK-8",Control,Action/Button,11C / Semua tersinkron   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
 0.05   Sinkronisasi,"11A / Sedang mengirim   ·   SINK-4, SINK-8",Control,Pengaturan/Baris/Buka,35 / Kode pemulihan   ·   SINK-19,0.20   Kode pemulihan baru
-0.05   Sinkronisasi,"11A / Sedang mengirim   ·   SINK-4, SINK-8",Control,Pengaturan/Baris/Buka,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
+0.05   Sinkronisasi,"11A / Sedang mengirim   ·   SINK-4, SINK-8",Control,Pengaturan/Baris/Buka,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,0.21   HP di akunmu
 0.05   Sinkronisasi,"11B / Ada yang perlu dipilih   ·   SINK-5, SINK-6",Right,"11B / Ada yang perlu dipilih   ·   SINK-5, SINK-6",11C / Semua tersinkron   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
 0.05   Sinkronisasi,"11B / Ada yang perlu dipilih   ·   SINK-5, SINK-6",Left,"11B / Ada yang perlu dipilih   ·   SINK-5, SINK-6","11A / Sedang mengirim   ·   SINK-4, SINK-8",0.05   Sinkronisasi
 0.05   Sinkronisasi,"11B / Ada yang perlu dipilih   ·   SINK-5, SINK-6",Status,Hening/Status/Entry,"11A / Sedang mengirim   ·   SINK-4, SINK-8",0.05   Sinkronisasi
@@ -291,7 +291,7 @@
 0.05   Sinkronisasi,"11B / Ada yang perlu dipilih   ·   SINK-5, SINK-6",Control,Pengaturan/Baris/Buka,"15A / Keluar akun, semua terkirim   ·   SINK-9",0.06   Keluar dan hentikan sinkronisasi
 0.05   Sinkronisasi,"11B / Ada yang perlu dipilih   ·   SINK-5, SINK-6",Control,Action/Button,"11A / Sedang mengirim   ·   SINK-4, SINK-8",0.05   Sinkronisasi
 0.05   Sinkronisasi,"11B / Ada yang perlu dipilih   ·   SINK-5, SINK-6",Control,Pengaturan/Baris/Buka,35 / Kode pemulihan   ·   SINK-19,0.20   Kode pemulihan baru
-0.05   Sinkronisasi,"11B / Ada yang perlu dipilih   ·   SINK-5, SINK-6",Control,Pengaturan/Baris/Buka,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
+0.05   Sinkronisasi,"11B / Ada yang perlu dipilih   ·   SINK-5, SINK-6",Control,Pengaturan/Baris/Buka,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,0.21   HP di akunmu
 0.05   Sinkronisasi,11C / Semua tersinkron   ·   SINK-8 UMUM-7,Right,11C / Semua tersinkron   ·   SINK-8 UMUM-7,12 / Pilih versi   ·   SINK-5,0.05   Sinkronisasi
 0.05   Sinkronisasi,11C / Semua tersinkron   ·   SINK-8 UMUM-7,Left,11C / Semua tersinkron   ·   SINK-8 UMUM-7,"11B / Ada yang perlu dipilih   ·   SINK-5, SINK-6",0.05   Sinkronisasi
 0.05   Sinkronisasi,11C / Semua tersinkron   ·   SINK-8 UMUM-7,Status,Hening/Status/Entry,"11B / Ada yang perlu dipilih   ·   SINK-5, SINK-6",0.05   Sinkronisasi
@@ -301,7 +301,7 @@
 0.05   Sinkronisasi,11C / Semua tersinkron   ·   SINK-8 UMUM-7,Control,Pengaturan/Baris/Buka,"15A / Keluar akun, semua terkirim   ·   SINK-9",0.06   Keluar dan hentikan sinkronisasi
 0.05   Sinkronisasi,11C / Semua tersinkron   ·   SINK-8 UMUM-7,Control,Action/Button,"11A / Sedang mengirim   ·   SINK-4, SINK-8",0.05   Sinkronisasi
 0.05   Sinkronisasi,11C / Semua tersinkron   ·   SINK-8 UMUM-7,Control,Pengaturan/Baris/Buka,35 / Kode pemulihan   ·   SINK-19,0.20   Kode pemulihan baru
-0.05   Sinkronisasi,11C / Semua tersinkron   ·   SINK-8 UMUM-7,Control,Pengaturan/Baris/Buka,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
+0.05   Sinkronisasi,11C / Semua tersinkron   ·   SINK-8 UMUM-7,Control,Pengaturan/Baris/Buka,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,0.21   HP di akunmu
 0.05   Sinkronisasi,12 / Pilih versi   ·   SINK-5,Right,12 / Pilih versi   ·   SINK-5,13 / Catatan dihapus   ·   SINK-6,0.05   Sinkronisasi
 0.05   Sinkronisasi,12 / Pilih versi   ·   SINK-5,Left,12 / Pilih versi   ·   SINK-5,11C / Semua tersinkron   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
 0.05   Sinkronisasi,12 / Pilih versi   ·   SINK-5,Status,Hening/Status/Entry,11C / Semua tersinkron   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
@@ -316,27 +316,47 @@
 0.05   Sinkronisasi,13 / Catatan dihapus   ·   SINK-6,Title,Pengaturan,14 / Gabungkan data?   ·   SINK-7,0.05   Sinkronisasi
 0.05   Sinkronisasi,13 / Catatan dihapus   ·   SINK-6,Control,Action/Button,11C / Semua tersinkron   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
 0.05   Sinkronisasi,13 / Catatan dihapus   ·   SINK-6,Control,Action/Button,11C / Semua tersinkron   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
-0.05   Sinkronisasi,14 / Gabungkan data?   ·   SINK-7,Right,14 / Gabungkan data?   ·   SINK-7,15 / Keluar akun   ·   SINK-9,0.06   Keluar dan hentikan sinkronisasi
 0.05   Sinkronisasi,14 / Gabungkan data?   ·   SINK-7,Left,14 / Gabungkan data?   ·   SINK-7,13 / Catatan dihapus   ·   SINK-6,0.05   Sinkronisasi
+0.05   Sinkronisasi,14 / Gabungkan data?   ·   SINK-7,Right,14 / Gabungkan data?   ·   SINK-7,14A / Data sudah digabung   ·   SINK-7,0.05   Sinkronisasi
 0.05   Sinkronisasi,14 / Gabungkan data?   ·   SINK-7,Status,Hening/Status/Entry,13 / Catatan dihapus   ·   SINK-6,0.05   Sinkronisasi
 0.05   Sinkronisasi,14 / Gabungkan data?   ·   SINK-7,Back,Back,10 / Aktifkan sinkronisasi?   ·   SINK-2 SINK-14 PRIV-7,0.05   Sinkronisasi
-0.05   Sinkronisasi,14 / Gabungkan data?   ·   SINK-7,Title,Pengaturan,15 / Keluar akun   ·   SINK-9,0.06   Keluar dan hentikan sinkronisasi
-0.05   Sinkronisasi,14 / Gabungkan data?   ·   SINK-7,Control,Action/Button,"11A / Sedang mengirim   ·   SINK-4, SINK-8",0.05   Sinkronisasi
+0.05   Sinkronisasi,14 / Gabungkan data?   ·   SINK-7,Title,Pengaturan,14A / Data sudah digabung   ·   SINK-7,0.05   Sinkronisasi
+0.05   Sinkronisasi,14 / Gabungkan data?   ·   SINK-7,Control,Action/Button,14A / Data sudah digabung   ·   SINK-7,0.05   Sinkronisasi
 0.05   Sinkronisasi,14 / Gabungkan data?   ·   SINK-7,Control,Action/Button,05 / Pengaturan   ·   R-2 AMAN-3 AI-1 STRUK-16 UMUM-7,0.03   Preferensi
+0.05   Sinkronisasi,14A / Data sudah digabung   ·   SINK-7,Left,14A / Data sudah digabung   ·   SINK-7,14 / Gabungkan data?   ·   SINK-7,0.05   Sinkronisasi
+0.05   Sinkronisasi,14A / Data sudah digabung   ·   SINK-7,Right,14A / Data sudah digabung   ·   SINK-7,14B / Ganti nama Tunai (2)   ·   SINK-7 CAT-1,0.05   Sinkronisasi
+0.05   Sinkronisasi,14A / Data sudah digabung   ·   SINK-7,Status,Hening/Status/Entry,14 / Gabungkan data?   ·   SINK-7,0.05   Sinkronisasi
+0.05   Sinkronisasi,14A / Data sudah digabung   ·   SINK-7,Back,Back,11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
+0.05   Sinkronisasi,14A / Data sudah digabung   ·   SINK-7,Title,Pengaturan,14B / Ganti nama Tunai (2)   ·   SINK-7 CAT-1,0.05   Sinkronisasi
+0.05   Sinkronisasi,14A / Data sudah digabung   ·   SINK-7,Control,Pengaturan/Baris/Buka,14B / Ganti nama Tunai (2)   ·   SINK-7 CAT-1,0.05   Sinkronisasi
+0.05   Sinkronisasi,14A / Data sudah digabung   ·   SINK-7,Control,Action/Button,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.05   Sinkronisasi,14B / Ganti nama Tunai (2)   ·   SINK-7 CAT-1,Left,14B / Ganti nama Tunai (2)   ·   SINK-7 CAT-1,14A / Data sudah digabung   ·   SINK-7,0.05   Sinkronisasi
+0.05   Sinkronisasi,14B / Ganti nama Tunai (2)   ·   SINK-7 CAT-1,Right,14B / Ganti nama Tunai (2)   ·   SINK-7 CAT-1,14C / Nama sudah diganti   ·   SINK-7,0.05   Sinkronisasi
+0.05   Sinkronisasi,14B / Ganti nama Tunai (2)   ·   SINK-7 CAT-1,Status,Hening/Status/Entry,14A / Data sudah digabung   ·   SINK-7,0.05   Sinkronisasi
+0.05   Sinkronisasi,14B / Ganti nama Tunai (2)   ·   SINK-7 CAT-1,Back,Back,14A / Data sudah digabung   ·   SINK-7,0.05   Sinkronisasi
+0.05   Sinkronisasi,14B / Ganti nama Tunai (2)   ·   SINK-7 CAT-1,Title,Pengaturan,14C / Nama sudah diganti   ·   SINK-7,0.05   Sinkronisasi
+0.05   Sinkronisasi,14B / Ganti nama Tunai (2)   ·   SINK-7 CAT-1,Control,Action/Button,14C / Nama sudah diganti   ·   SINK-7,0.05   Sinkronisasi
+0.05   Sinkronisasi,14B / Ganti nama Tunai (2)   ·   SINK-7 CAT-1,Control,Action/Button,14A / Data sudah digabung   ·   SINK-7,0.05   Sinkronisasi
+0.05   Sinkronisasi,14C / Nama sudah diganti   ·   SINK-7,Left,14C / Nama sudah diganti   ·   SINK-7,14B / Ganti nama Tunai (2)   ·   SINK-7 CAT-1,0.05   Sinkronisasi
+0.05   Sinkronisasi,14C / Nama sudah diganti   ·   SINK-7,Right,14C / Nama sudah diganti   ·   SINK-7,15 / Keluar akun   ·   SINK-9,0.06   Keluar dan hentikan sinkronisasi
+0.05   Sinkronisasi,14C / Nama sudah diganti   ·   SINK-7,Status,Hening/Status/Entry,14B / Ganti nama Tunai (2)   ·   SINK-7 CAT-1,0.05   Sinkronisasi
+0.05   Sinkronisasi,14C / Nama sudah diganti   ·   SINK-7,Back,Back,14A / Data sudah digabung   ·   SINK-7,0.05   Sinkronisasi
+0.05   Sinkronisasi,14C / Nama sudah diganti   ·   SINK-7,Title,Pengaturan,15 / Keluar akun   ·   SINK-9,0.06   Keluar dan hentikan sinkronisasi
+0.05   Sinkronisasi,14C / Nama sudah diganti   ·   SINK-7,Control,Action/Button,03 / Beranda   ·   UMUM-1,0.01   Mulai
 0.06   Keluar dan hentikan sinkronisasi,15 / Keluar akun   ·   SINK-9,Right,15 / Keluar akun   ·   SINK-9,"15A / Keluar akun, semua terkirim   ·   SINK-9",0.06   Keluar dan hentikan sinkronisasi
-0.06   Keluar dan hentikan sinkronisasi,15 / Keluar akun   ·   SINK-9,Left,15 / Keluar akun   ·   SINK-9,14 / Gabungkan data?   ·   SINK-7,0.05   Sinkronisasi
-0.06   Keluar dan hentikan sinkronisasi,15 / Keluar akun   ·   SINK-9,Status,Hening/Status/Entry,14 / Gabungkan data?   ·   SINK-7,0.05   Sinkronisasi
+0.06   Keluar dan hentikan sinkronisasi,15 / Keluar akun   ·   SINK-9,Left,15 / Keluar akun   ·   SINK-9,14C / Nama sudah diganti   ·   SINK-7,0.05   Sinkronisasi
+0.06   Keluar dan hentikan sinkronisasi,15 / Keluar akun   ·   SINK-9,Status,Hening/Status/Entry,14C / Nama sudah diganti   ·   SINK-7,0.05   Sinkronisasi
 0.06   Keluar dan hentikan sinkronisasi,15 / Keluar akun   ·   SINK-9,Back,Back,11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
 0.06   Keluar dan hentikan sinkronisasi,15 / Keluar akun   ·   SINK-9,Title,Pengaturan,"15A / Keluar akun, semua terkirim   ·   SINK-9",0.06   Keluar dan hentikan sinkronisasi
 0.06   Keluar dan hentikan sinkronisasi,15 / Keluar akun   ·   SINK-9,Control,Action/Button,03 / Beranda   ·   UMUM-1,0.01   Mulai
 0.06   Keluar dan hentikan sinkronisasi,15 / Keluar akun   ·   SINK-9,Control,Action/Button,15B / Keluar dan hapus data HP   ·   SINK-9,0.06   Keluar dan hentikan sinkronisasi
 0.06   Keluar dan hentikan sinkronisasi,15 / Keluar akun   ·   SINK-9,Control,Action/Button,11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
-0.06   Keluar dan hentikan sinkronisasi,16 / Hentikan sinkronisasi   ·   SINK-10,Right,16 / Hentikan sinkronisasi   ·   SINK-10,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,0.07   Informasi dan ekspor
 0.06   Keluar dan hentikan sinkronisasi,16 / Hentikan sinkronisasi   ·   SINK-10,Left,16 / Hentikan sinkronisasi   ·   SINK-10,"15C / Keluar dan hapus data HP, semua terkirim   ·   SINK-9",0.06   Keluar dan hentikan sinkronisasi
+0.06   Keluar dan hentikan sinkronisasi,16 / Hentikan sinkronisasi   ·   SINK-10,Right,16 / Hentikan sinkronisasi   ·   SINK-10,16A / Kata sandi sebelum berhenti   ·   SINK-10 AMAN-4,0.06   Keluar dan hentikan sinkronisasi
 0.06   Keluar dan hentikan sinkronisasi,16 / Hentikan sinkronisasi   ·   SINK-10,Status,Hening/Status/Entry,"15C / Keluar dan hapus data HP, semua terkirim   ·   SINK-9",0.06   Keluar dan hentikan sinkronisasi
 0.06   Keluar dan hentikan sinkronisasi,16 / Hentikan sinkronisasi   ·   SINK-10,Back,Back,11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
-0.06   Keluar dan hentikan sinkronisasi,16 / Hentikan sinkronisasi   ·   SINK-10,Title,Pengaturan,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,0.07   Informasi dan ekspor
-0.06   Keluar dan hentikan sinkronisasi,16 / Hentikan sinkronisasi   ·   SINK-10,Control,Action/Button,05 / Pengaturan   ·   R-2 AMAN-3 AI-1 STRUK-16 UMUM-7,0.03   Preferensi
+0.06   Keluar dan hentikan sinkronisasi,16 / Hentikan sinkronisasi   ·   SINK-10,Title,Pengaturan,16A / Kata sandi sebelum berhenti   ·   SINK-10 AMAN-4,0.06   Keluar dan hentikan sinkronisasi
+0.06   Keluar dan hentikan sinkronisasi,16 / Hentikan sinkronisasi   ·   SINK-10,Control,Action/Button,16A / Kata sandi sebelum berhenti   ·   SINK-10 AMAN-4,0.06   Keluar dan hentikan sinkronisasi
 0.06   Keluar dan hentikan sinkronisasi,16 / Hentikan sinkronisasi   ·   SINK-10,Control,Action/Button,11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
 0.06   Keluar dan hentikan sinkronisasi,"15A / Keluar akun, semua terkirim   ·   SINK-9",Right,"15A / Keluar akun, semua terkirim   ·   SINK-9",15B / Keluar dan hapus data HP   ·   SINK-9,0.06   Keluar dan hentikan sinkronisasi
 0.06   Keluar dan hentikan sinkronisasi,"15A / Keluar akun, semua terkirim   ·   SINK-9",Left,"15A / Keluar akun, semua terkirim   ·   SINK-9",15 / Keluar akun   ·   SINK-9,0.06   Keluar dan hentikan sinkronisasi
@@ -360,38 +380,50 @@
 0.06   Keluar dan hentikan sinkronisasi,"15C / Keluar dan hapus data HP, semua terkirim   ·   SINK-9",Title,Pengaturan,16 / Hentikan sinkronisasi   ·   SINK-10,0.06   Keluar dan hentikan sinkronisasi
 0.06   Keluar dan hentikan sinkronisasi,"15C / Keluar dan hapus data HP, semua terkirim   ·   SINK-9",Control,Action/Button,"15A / Keluar akun, semua terkirim   ·   SINK-9",0.06   Keluar dan hentikan sinkronisasi
 0.06   Keluar dan hentikan sinkronisasi,"15C / Keluar dan hapus data HP, semua terkirim   ·   SINK-9",Control,Action/Danger,01 / Selamat datang   ·   UMUM-2,0.01   Mulai
+0.06   Keluar dan hentikan sinkronisasi,16A / Kata sandi sebelum berhenti   ·   SINK-10 AMAN-4,Left,16A / Kata sandi sebelum berhenti   ·   SINK-10 AMAN-4,16 / Hentikan sinkronisasi   ·   SINK-10,0.06   Keluar dan hentikan sinkronisasi
+0.06   Keluar dan hentikan sinkronisasi,16A / Kata sandi sebelum berhenti   ·   SINK-10 AMAN-4,Right,16A / Kata sandi sebelum berhenti   ·   SINK-10 AMAN-4,16B / Belum bisa dihentikan   ·   SINK-10,0.06   Keluar dan hentikan sinkronisasi
+0.06   Keluar dan hentikan sinkronisasi,16A / Kata sandi sebelum berhenti   ·   SINK-10 AMAN-4,Status,Hening/Status/Entry,16 / Hentikan sinkronisasi   ·   SINK-10,0.06   Keluar dan hentikan sinkronisasi
+0.06   Keluar dan hentikan sinkronisasi,16A / Kata sandi sebelum berhenti   ·   SINK-10 AMAN-4,Back,Back,16 / Hentikan sinkronisasi   ·   SINK-10,0.06   Keluar dan hentikan sinkronisasi
+0.06   Keluar dan hentikan sinkronisasi,16A / Kata sandi sebelum berhenti   ·   SINK-10 AMAN-4,Title,Pengaturan,16B / Belum bisa dihentikan   ·   SINK-10,0.06   Keluar dan hentikan sinkronisasi
+0.06   Keluar dan hentikan sinkronisasi,16A / Kata sandi sebelum berhenti   ·   SINK-10 AMAN-4,Control,Action/Button,05 / Pengaturan   ·   R-2 AMAN-3 AI-1 STRUK-16 UMUM-7,0.03   Preferensi
+0.06   Keluar dan hentikan sinkronisasi,16A / Kata sandi sebelum berhenti   ·   SINK-10 AMAN-4,Control,Action/Button,11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
+0.06   Keluar dan hentikan sinkronisasi,16B / Belum bisa dihentikan   ·   SINK-10,Left,16B / Belum bisa dihentikan   ·   SINK-10,16A / Kata sandi sebelum berhenti   ·   SINK-10 AMAN-4,0.06   Keluar dan hentikan sinkronisasi
+0.06   Keluar dan hentikan sinkronisasi,16B / Belum bisa dihentikan   ·   SINK-10,Right,16B / Belum bisa dihentikan   ·   SINK-10,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,0.07   Informasi dan ekspor
+0.06   Keluar dan hentikan sinkronisasi,16B / Belum bisa dihentikan   ·   SINK-10,Status,Hening/Status/Entry,16A / Kata sandi sebelum berhenti   ·   SINK-10 AMAN-4,0.06   Keluar dan hentikan sinkronisasi
+0.06   Keluar dan hentikan sinkronisasi,16B / Belum bisa dihentikan   ·   SINK-10,Back,Back,16 / Hentikan sinkronisasi   ·   SINK-10,0.06   Keluar dan hentikan sinkronisasi
+0.06   Keluar dan hentikan sinkronisasi,16B / Belum bisa dihentikan   ·   SINK-10,Title,Pengaturan,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,0.07   Informasi dan ekspor
+0.06   Keluar dan hentikan sinkronisasi,16B / Belum bisa dihentikan   ·   SINK-10,Control,Action/Button,16A / Kata sandi sebelum berhenti   ·   SINK-10 AMAN-4,0.06   Keluar dan hentikan sinkronisasi
+0.06   Keluar dan hentikan sinkronisasi,16B / Belum bisa dihentikan   ·   SINK-10,Control,Action/Button,11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
 0.07   Informasi dan ekspor,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,Right,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,18 / Ekspor data   ·   DATA-1 DATA-3,0.07   Informasi dan ekspor
-0.07   Informasi dan ekspor,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,Left,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,16 / Hentikan sinkronisasi   ·   SINK-10,0.06   Keluar dan hentikan sinkronisasi
-0.07   Informasi dan ekspor,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,Status,Hening/Status/Entry,16 / Hentikan sinkronisasi   ·   SINK-10,0.06   Keluar dan hentikan sinkronisasi
+0.07   Informasi dan ekspor,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,Left,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,16B / Belum bisa dihentikan   ·   SINK-10,0.06   Keluar dan hentikan sinkronisasi
+0.07   Informasi dan ekspor,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,Status,Hening/Status/Entry,16B / Belum bisa dihentikan   ·   SINK-10,0.06   Keluar dan hentikan sinkronisasi
 0.07   Informasi dan ekspor,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,Back,Back,05 / Pengaturan   ·   R-2 AMAN-3 AI-1 STRUK-16 UMUM-7,0.03   Preferensi
 0.07   Informasi dan ekspor,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,Title,Pengaturan,18 / Ekspor data   ·   DATA-1 DATA-3,0.07   Informasi dan ekspor
 0.07   Informasi dan ekspor,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,Control,Pengaturan/Baris/Buka,18 / Ekspor data   ·   DATA-1 DATA-3,0.07   Informasi dan ekspor
 0.07   Informasi dan ekspor,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,Control,Pengaturan/Baris/Buka,21 / Data di HP   ·   DATA-6 AI-5,0.08   Hapus akun dan data
-0.07   Informasi dan ekspor,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,Control,Pengaturan/Baris/Buka,19 / Hapus akun   ·   DATA-4,0.08   Hapus akun dan data
-0.07   Informasi dan ekspor,18 / Ekspor data   ·   DATA-1 DATA-3,Right,18 / Ekspor data   ·   DATA-1 DATA-3,19 / Hapus akun   ·   DATA-4,0.08   Hapus akun dan data
+0.07   Informasi dan ekspor,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,Control,Pengaturan/Baris/Buka,19 / Hapus akun   ·   DATA-4 DATA-5,0.08   Hapus akun dan data
+0.07   Informasi dan ekspor,18 / Ekspor data   ·   DATA-1 DATA-3,Right,18 / Ekspor data   ·   DATA-1 DATA-3,19 / Hapus akun   ·   DATA-4 DATA-5,0.08   Hapus akun dan data
 0.07   Informasi dan ekspor,18 / Ekspor data   ·   DATA-1 DATA-3,Left,18 / Ekspor data   ·   DATA-1 DATA-3,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,0.07   Informasi dan ekspor
 0.07   Informasi dan ekspor,18 / Ekspor data   ·   DATA-1 DATA-3,Status,Hening/Status/Entry,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,0.07   Informasi dan ekspor
 0.07   Informasi dan ekspor,18 / Ekspor data   ·   DATA-1 DATA-3,Back,Back,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,0.07   Informasi dan ekspor
-0.07   Informasi dan ekspor,18 / Ekspor data   ·   DATA-1 DATA-3,Title,Pengaturan,19 / Hapus akun   ·   DATA-4,0.08   Hapus akun dan data
+0.07   Informasi dan ekspor,18 / Ekspor data   ·   DATA-1 DATA-3,Title,Pengaturan,19 / Hapus akun   ·   DATA-4 DATA-5,0.08   Hapus akun dan data
 0.07   Informasi dan ekspor,18 / Ekspor data   ·   DATA-1 DATA-3,Control,Action/Button,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,0.07   Informasi dan ekspor
-0.08   Hapus akun dan data,19 / Hapus akun   ·   DATA-4,Right,19 / Hapus akun   ·   DATA-4,20 / Konfirmasi ulang   ·   DATA-4,0.08   Hapus akun dan data
-0.08   Hapus akun dan data,19 / Hapus akun   ·   DATA-4,Left,19 / Hapus akun   ·   DATA-4,18 / Ekspor data   ·   DATA-1 DATA-3,0.07   Informasi dan ekspor
-0.08   Hapus akun dan data,19 / Hapus akun   ·   DATA-4,Status,Hening/Status/Entry,18 / Ekspor data   ·   DATA-1 DATA-3,0.07   Informasi dan ekspor
-0.08   Hapus akun dan data,19 / Hapus akun   ·   DATA-4,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
-0.08   Hapus akun dan data,19 / Hapus akun   ·   DATA-4,Title,Pengaturan,20 / Konfirmasi ulang   ·   DATA-4,0.08   Hapus akun dan data
-0.08   Hapus akun dan data,19 / Hapus akun   ·   DATA-4,Control,Action/Button,20 / Konfirmasi ulang   ·   DATA-4,0.08   Hapus akun dan data
-0.08   Hapus akun dan data,19 / Hapus akun   ·   DATA-4,Control,Action/Button,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,0.07   Informasi dan ekspor
-0.08   Hapus akun dan data,20 / Konfirmasi ulang   ·   DATA-4,Right,20 / Konfirmasi ulang   ·   DATA-4,21 / Data di HP   ·   DATA-6 AI-5,0.08   Hapus akun dan data
-0.08   Hapus akun dan data,20 / Konfirmasi ulang   ·   DATA-4,Left,20 / Konfirmasi ulang   ·   DATA-4,19 / Hapus akun   ·   DATA-4,0.08   Hapus akun dan data
-0.08   Hapus akun dan data,20 / Konfirmasi ulang   ·   DATA-4,Status,Hening/Status/Entry,19 / Hapus akun   ·   DATA-4,0.08   Hapus akun dan data
-0.08   Hapus akun dan data,20 / Konfirmasi ulang   ·   DATA-4,Back,Back,19 / Hapus akun   ·   DATA-4,0.08   Hapus akun dan data
-0.08   Hapus akun dan data,20 / Konfirmasi ulang   ·   DATA-4,Title,Pengaturan,21 / Data di HP   ·   DATA-6 AI-5,0.08   Hapus akun dan data
-0.08   Hapus akun dan data,20 / Konfirmasi ulang   ·   DATA-4,Control,Action/Button,19 / Hapus akun   ·   DATA-4,0.08   Hapus akun dan data
-0.08   Hapus akun dan data,20 / Konfirmasi ulang   ·   DATA-4,Control,Action/Danger,21 / Data di HP   ·   DATA-6 AI-5,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19 / Hapus akun   ·   DATA-4 DATA-5,Right,19 / Hapus akun   ·   DATA-4 DATA-5,19A / Pilih untuk catatan di HP ini   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19 / Hapus akun   ·   DATA-4 DATA-5,Back,Back,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,0.07   Informasi dan ekspor
+0.08   Hapus akun dan data,19 / Hapus akun   ·   DATA-4 DATA-5,Title,Pengaturan,19A / Pilih untuk catatan di HP ini   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19 / Hapus akun   ·   DATA-4 DATA-5,Control,Action/Button,19A / Pilih untuk catatan di HP ini   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19 / Hapus akun   ·   DATA-4 DATA-5,Control,Action/Button,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,0.07   Informasi dan ekspor
+0.08   Hapus akun dan data,"20 / Konfirmasi ulang, catatan disimpan   ·   DATA-4",Left,"20 / Konfirmasi ulang, catatan disimpan   ·   DATA-4",19E / Kata sandi salah   ·   DATA-4 AMAN-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,"20 / Konfirmasi ulang, catatan disimpan   ·   DATA-4",Right,"20 / Konfirmasi ulang, catatan disimpan   ·   DATA-4",20A / Akun sudah dihapus   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,"20 / Konfirmasi ulang, catatan disimpan   ·   DATA-4",Status,Hening/Status/Entry,19E / Kata sandi salah   ·   DATA-4 AMAN-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,"20 / Konfirmasi ulang, catatan disimpan   ·   DATA-4",Back,Back,19D / Kata sandi sebelum hapus akun   ·   DATA-4 AMAN-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,"20 / Konfirmasi ulang, catatan disimpan   ·   DATA-4",Title,Pengaturan,20A / Akun sudah dihapus   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,"20 / Konfirmasi ulang, catatan disimpan   ·   DATA-4",Control,Action/Danger,20A / Akun sudah dihapus   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,"20 / Konfirmasi ulang, catatan disimpan   ·   DATA-4",Control,Action/Button,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,0.07   Informasi dan ekspor
 0.08   Hapus akun dan data,21 / Data di HP   ·   DATA-6 AI-5,Right,21 / Data di HP   ·   DATA-6 AI-5,22 / Hapus data lokal   ·   DATA-6 AI-5,0.08   Hapus akun dan data
-0.08   Hapus akun dan data,21 / Data di HP   ·   DATA-6 AI-5,Left,21 / Data di HP   ·   DATA-6 AI-5,20 / Konfirmasi ulang   ·   DATA-4,0.08   Hapus akun dan data
-0.08   Hapus akun dan data,21 / Data di HP   ·   DATA-6 AI-5,Status,Hening/Status/Entry,20 / Konfirmasi ulang   ·   DATA-4,0.08   Hapus akun dan data
-0.08   Hapus akun dan data,21 / Data di HP   ·   DATA-6 AI-5,Back,Back,20 / Konfirmasi ulang   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,21 / Data di HP   ·   DATA-6 AI-5,Left,21 / Data di HP   ·   DATA-6 AI-5,20E / HP lain diberi tahu   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,21 / Data di HP   ·   DATA-6 AI-5,Status,Hening/Status/Entry,20E / HP lain diberi tahu   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,21 / Data di HP   ·   DATA-6 AI-5,Back,Back,"20 / Konfirmasi ulang, catatan disimpan   ·   DATA-4",0.08   Hapus akun dan data
 0.08   Hapus akun dan data,21 / Data di HP   ·   DATA-6 AI-5,Title,Pengaturan,22 / Hapus data lokal   ·   DATA-6 AI-5,0.08   Hapus akun dan data
 0.08   Hapus akun dan data,21 / Data di HP   ·   DATA-6 AI-5,Control,Action/Button,22 / Hapus data lokal   ·   DATA-6 AI-5,0.08   Hapus akun dan data
 0.08   Hapus akun dan data,21 / Data di HP   ·   DATA-6 AI-5,Control,Action/Button,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,0.07   Informasi dan ekspor
@@ -411,6 +443,94 @@
 0.08   Hapus akun dan data,23 / Semua perangkat   ·   AMAN-4,Control,Sheet/Scrim,07 / Keamanan   ·   AMAN-3 AMAN-4,0.02   Akses dan keamanan
 0.08   Hapus akun dan data,23 / Semua perangkat   ·   AMAN-4,Control,Action/Danger,09 / Masuk   ·   AMAN-4 SINK-11,0.04   Akun dan akses masuk
 0.08   Hapus akun dan data,23 / Semua perangkat   ·   AMAN-4,Control,Action/Button,07 / Keamanan   ·   AMAN-3 AMAN-4,0.02   Akses dan keamanan
+0.08   Hapus akun dan data,19A / Pilih untuk catatan di HP ini   ·   DATA-4,Left,19A / Pilih untuk catatan di HP ini   ·   DATA-4,19 / Hapus akun   ·   DATA-4 DATA-5,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19A / Pilih untuk catatan di HP ini   ·   DATA-4,Right,19A / Pilih untuk catatan di HP ini   ·   DATA-4,19B / Belum memilih   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19A / Pilih untuk catatan di HP ini   ·   DATA-4,Status,Hening/Status/Entry,19 / Hapus akun   ·   DATA-4 DATA-5,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19A / Pilih untuk catatan di HP ini   ·   DATA-4,Back,Back,19 / Hapus akun   ·   DATA-4 DATA-5,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19A / Pilih untuk catatan di HP ini   ·   DATA-4,Title,Pengaturan,19B / Belum memilih   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19A / Pilih untuk catatan di HP ini   ·   DATA-4,Control,Bersama/Pilihan/Biasa,19C / Simpan catatan di HP ini   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19A / Pilih untuk catatan di HP ini   ·   DATA-4,Control,Bersama/Pilihan/Biasa,19F / Hapus catatan di HP ini juga   ·   DATA-4 UMUM-5,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19A / Pilih untuk catatan di HP ini   ·   DATA-4,Control,Action/Button,19B / Belum memilih   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19A / Pilih untuk catatan di HP ini   ·   DATA-4,Control,Action/Button,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,0.07   Informasi dan ekspor
+0.08   Hapus akun dan data,19B / Belum memilih   ·   DATA-4,Left,19B / Belum memilih   ·   DATA-4,19A / Pilih untuk catatan di HP ini   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19B / Belum memilih   ·   DATA-4,Right,19B / Belum memilih   ·   DATA-4,19C / Simpan catatan di HP ini   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19B / Belum memilih   ·   DATA-4,Status,Hening/Status/Entry,19A / Pilih untuk catatan di HP ini   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19B / Belum memilih   ·   DATA-4,Back,Back,19 / Hapus akun   ·   DATA-4 DATA-5,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19B / Belum memilih   ·   DATA-4,Title,Pengaturan,19C / Simpan catatan di HP ini   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19B / Belum memilih   ·   DATA-4,Control,Bersama/Pilihan/Biasa,19C / Simpan catatan di HP ini   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19B / Belum memilih   ·   DATA-4,Control,Bersama/Pilihan/Biasa,19F / Hapus catatan di HP ini juga   ·   DATA-4 UMUM-5,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19B / Belum memilih   ·   DATA-4,Control,Action/Button,19B / Belum memilih   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19B / Belum memilih   ·   DATA-4,Control,Action/Button,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,0.07   Informasi dan ekspor
+0.08   Hapus akun dan data,19C / Simpan catatan di HP ini   ·   DATA-4,Left,19C / Simpan catatan di HP ini   ·   DATA-4,19B / Belum memilih   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19C / Simpan catatan di HP ini   ·   DATA-4,Right,19C / Simpan catatan di HP ini   ·   DATA-4,19D / Kata sandi sebelum hapus akun   ·   DATA-4 AMAN-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19C / Simpan catatan di HP ini   ·   DATA-4,Status,Hening/Status/Entry,19B / Belum memilih   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19C / Simpan catatan di HP ini   ·   DATA-4,Back,Back,19A / Pilih untuk catatan di HP ini   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19C / Simpan catatan di HP ini   ·   DATA-4,Title,Pengaturan,19D / Kata sandi sebelum hapus akun   ·   DATA-4 AMAN-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19C / Simpan catatan di HP ini   ·   DATA-4,Control,Bersama/Pilihan/Aktif,19C / Simpan catatan di HP ini   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19C / Simpan catatan di HP ini   ·   DATA-4,Control,Bersama/Pilihan/Biasa,19F / Hapus catatan di HP ini juga   ·   DATA-4 UMUM-5,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19C / Simpan catatan di HP ini   ·   DATA-4,Control,Action/Button,19D / Kata sandi sebelum hapus akun   ·   DATA-4 AMAN-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19C / Simpan catatan di HP ini   ·   DATA-4,Control,Action/Button,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,0.07   Informasi dan ekspor
+0.08   Hapus akun dan data,19D / Kata sandi sebelum hapus akun   ·   DATA-4 AMAN-4,Left,19D / Kata sandi sebelum hapus akun   ·   DATA-4 AMAN-4,19C / Simpan catatan di HP ini   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19D / Kata sandi sebelum hapus akun   ·   DATA-4 AMAN-4,Right,19D / Kata sandi sebelum hapus akun   ·   DATA-4 AMAN-4,19E / Kata sandi salah   ·   DATA-4 AMAN-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19D / Kata sandi sebelum hapus akun   ·   DATA-4 AMAN-4,Status,Hening/Status/Entry,19C / Simpan catatan di HP ini   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19D / Kata sandi sebelum hapus akun   ·   DATA-4 AMAN-4,Back,Back,19C / Simpan catatan di HP ini   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19D / Kata sandi sebelum hapus akun   ·   DATA-4 AMAN-4,Title,Pengaturan,19E / Kata sandi salah   ·   DATA-4 AMAN-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19D / Kata sandi sebelum hapus akun   ·   DATA-4 AMAN-4,Control,Action/Button,"20 / Konfirmasi ulang, catatan disimpan   ·   DATA-4",0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19D / Kata sandi sebelum hapus akun   ·   DATA-4 AMAN-4,Control,Action/Button,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,0.07   Informasi dan ekspor
+0.08   Hapus akun dan data,19E / Kata sandi salah   ·   DATA-4 AMAN-4,Left,19E / Kata sandi salah   ·   DATA-4 AMAN-4,19D / Kata sandi sebelum hapus akun   ·   DATA-4 AMAN-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19E / Kata sandi salah   ·   DATA-4 AMAN-4,Right,19E / Kata sandi salah   ·   DATA-4 AMAN-4,"20 / Konfirmasi ulang, catatan disimpan   ·   DATA-4",0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19E / Kata sandi salah   ·   DATA-4 AMAN-4,Status,Hening/Status/Entry,19D / Kata sandi sebelum hapus akun   ·   DATA-4 AMAN-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19E / Kata sandi salah   ·   DATA-4 AMAN-4,Back,Back,19D / Kata sandi sebelum hapus akun   ·   DATA-4 AMAN-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19E / Kata sandi salah   ·   DATA-4 AMAN-4,Title,Pengaturan,"20 / Konfirmasi ulang, catatan disimpan   ·   DATA-4",0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19E / Kata sandi salah   ·   DATA-4 AMAN-4,Control,Action/Button,"20 / Konfirmasi ulang, catatan disimpan   ·   DATA-4",0.08   Hapus akun dan data
+0.08   Hapus akun dan data,20A / Akun sudah dihapus   ·   DATA-4,Left,20A / Akun sudah dihapus   ·   DATA-4,"20 / Konfirmasi ulang, catatan disimpan   ·   DATA-4",0.08   Hapus akun dan data
+0.08   Hapus akun dan data,20A / Akun sudah dihapus   ·   DATA-4,Right,20A / Akun sudah dihapus   ·   DATA-4,19F / Hapus catatan di HP ini juga   ·   DATA-4 UMUM-5,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,20A / Akun sudah dihapus   ·   DATA-4,Status,Hening/Status/Entry,"20 / Konfirmasi ulang, catatan disimpan   ·   DATA-4",0.08   Hapus akun dan data
+0.08   Hapus akun dan data,20A / Akun sudah dihapus   ·   DATA-4,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.08   Hapus akun dan data,20A / Akun sudah dihapus   ·   DATA-4,Title,Pengaturan,19F / Hapus catatan di HP ini juga   ·   DATA-4 UMUM-5,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,20A / Akun sudah dihapus   ·   DATA-4,Control,Action/Button,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.08   Hapus akun dan data,19F / Hapus catatan di HP ini juga   ·   DATA-4 UMUM-5,Left,19F / Hapus catatan di HP ini juga   ·   DATA-4 UMUM-5,20A / Akun sudah dihapus   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19F / Hapus catatan di HP ini juga   ·   DATA-4 UMUM-5,Right,19F / Hapus catatan di HP ini juga   ·   DATA-4 UMUM-5,19G / Kata sandi sebelum hapus semuanya   ·   DATA-4 AMAN-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19F / Hapus catatan di HP ini juga   ·   DATA-4 UMUM-5,Status,Hening/Status/Entry,20A / Akun sudah dihapus   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19F / Hapus catatan di HP ini juga   ·   DATA-4 UMUM-5,Back,Back,19A / Pilih untuk catatan di HP ini   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19F / Hapus catatan di HP ini juga   ·   DATA-4 UMUM-5,Title,Pengaturan,19G / Kata sandi sebelum hapus semuanya   ·   DATA-4 AMAN-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19F / Hapus catatan di HP ini juga   ·   DATA-4 UMUM-5,Control,Bersama/Pilihan/Biasa,19C / Simpan catatan di HP ini   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19F / Hapus catatan di HP ini juga   ·   DATA-4 UMUM-5,Control,Bersama/Pilihan/Aktif,19F / Hapus catatan di HP ini juga   ·   DATA-4 UMUM-5,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19F / Hapus catatan di HP ini juga   ·   DATA-4 UMUM-5,Control,Action/Button,19G / Kata sandi sebelum hapus semuanya   ·   DATA-4 AMAN-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19F / Hapus catatan di HP ini juga   ·   DATA-4 UMUM-5,Control,Action/Button,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,0.07   Informasi dan ekspor
+0.08   Hapus akun dan data,19G / Kata sandi sebelum hapus semuanya   ·   DATA-4 AMAN-4,Left,19G / Kata sandi sebelum hapus semuanya   ·   DATA-4 AMAN-4,19F / Hapus catatan di HP ini juga   ·   DATA-4 UMUM-5,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19G / Kata sandi sebelum hapus semuanya   ·   DATA-4 AMAN-4,Right,19G / Kata sandi sebelum hapus semuanya   ·   DATA-4 AMAN-4,"20B / Konfirmasi ulang, catatan dihapus   ·   DATA-4",0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19G / Kata sandi sebelum hapus semuanya   ·   DATA-4 AMAN-4,Status,Hening/Status/Entry,19F / Hapus catatan di HP ini juga   ·   DATA-4 UMUM-5,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19G / Kata sandi sebelum hapus semuanya   ·   DATA-4 AMAN-4,Back,Back,19F / Hapus catatan di HP ini juga   ·   DATA-4 UMUM-5,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19G / Kata sandi sebelum hapus semuanya   ·   DATA-4 AMAN-4,Title,Pengaturan,"20B / Konfirmasi ulang, catatan dihapus   ·   DATA-4",0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19G / Kata sandi sebelum hapus semuanya   ·   DATA-4 AMAN-4,Control,Action/Button,"20B / Konfirmasi ulang, catatan dihapus   ·   DATA-4",0.08   Hapus akun dan data
+0.08   Hapus akun dan data,19G / Kata sandi sebelum hapus semuanya   ·   DATA-4 AMAN-4,Control,Action/Button,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,0.07   Informasi dan ekspor
+0.08   Hapus akun dan data,"20B / Konfirmasi ulang, catatan dihapus   ·   DATA-4",Left,"20B / Konfirmasi ulang, catatan dihapus   ·   DATA-4",19G / Kata sandi sebelum hapus semuanya   ·   DATA-4 AMAN-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,"20B / Konfirmasi ulang, catatan dihapus   ·   DATA-4",Right,"20B / Konfirmasi ulang, catatan dihapus   ·   DATA-4",20C / Akun dan catatan sudah dihapus   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,"20B / Konfirmasi ulang, catatan dihapus   ·   DATA-4",Status,Hening/Status/Entry,19G / Kata sandi sebelum hapus semuanya   ·   DATA-4 AMAN-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,"20B / Konfirmasi ulang, catatan dihapus   ·   DATA-4",Back,Back,19G / Kata sandi sebelum hapus semuanya   ·   DATA-4 AMAN-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,"20B / Konfirmasi ulang, catatan dihapus   ·   DATA-4",Title,Pengaturan,20C / Akun dan catatan sudah dihapus   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,"20B / Konfirmasi ulang, catatan dihapus   ·   DATA-4",Control,Action/Danger,20C / Akun dan catatan sudah dihapus   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,"20B / Konfirmasi ulang, catatan dihapus   ·   DATA-4",Control,Action/Button,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,0.07   Informasi dan ekspor
+0.08   Hapus akun dan data,20C / Akun dan catatan sudah dihapus   ·   DATA-4,Left,20C / Akun dan catatan sudah dihapus   ·   DATA-4,"20B / Konfirmasi ulang, catatan dihapus   ·   DATA-4",0.08   Hapus akun dan data
+0.08   Hapus akun dan data,20C / Akun dan catatan sudah dihapus   ·   DATA-4,Right,20C / Akun dan catatan sudah dihapus   ·   DATA-4,20D / Belum ada yang dihapus   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,20C / Akun dan catatan sudah dihapus   ·   DATA-4,Status,Hening/Status/Entry,"20B / Konfirmasi ulang, catatan dihapus   ·   DATA-4",0.08   Hapus akun dan data
+0.08   Hapus akun dan data,20C / Akun dan catatan sudah dihapus   ·   DATA-4,Back,Back,01 / Selamat datang   ·   UMUM-2,0.01   Mulai
+0.08   Hapus akun dan data,20C / Akun dan catatan sudah dihapus   ·   DATA-4,Title,Pengaturan,20D / Belum ada yang dihapus   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,20C / Akun dan catatan sudah dihapus   ·   DATA-4,Control,Action/Button,01 / Selamat datang   ·   UMUM-2,0.01   Mulai
+0.08   Hapus akun dan data,20D / Belum ada yang dihapus   ·   DATA-4,Left,20D / Belum ada yang dihapus   ·   DATA-4,20C / Akun dan catatan sudah dihapus   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,20D / Belum ada yang dihapus   ·   DATA-4,Right,20D / Belum ada yang dihapus   ·   DATA-4,20E / HP lain diberi tahu   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,20D / Belum ada yang dihapus   ·   DATA-4,Status,Hening/Status/Entry,20C / Akun dan catatan sudah dihapus   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,20D / Belum ada yang dihapus   ·   DATA-4,Back,Back,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,0.07   Informasi dan ekspor
+0.08   Hapus akun dan data,20D / Belum ada yang dihapus   ·   DATA-4,Title,Pengaturan,20E / HP lain diberi tahu   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,20D / Belum ada yang dihapus   ·   DATA-4,Control,Action/Button,"20 / Konfirmasi ulang, catatan disimpan   ·   DATA-4",0.08   Hapus akun dan data
+0.08   Hapus akun dan data,20D / Belum ada yang dihapus   ·   DATA-4,Control,Action/Button,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,0.07   Informasi dan ekspor
+0.08   Hapus akun dan data,20E / HP lain diberi tahu   ·   DATA-4,Left,20E / HP lain diberi tahu   ·   DATA-4,20D / Belum ada yang dihapus   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,20E / HP lain diberi tahu   ·   DATA-4,Right,20E / HP lain diberi tahu   ·   DATA-4,21 / Data di HP   ·   DATA-6 AI-5,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,20E / HP lain diberi tahu   ·   DATA-4,Status,Hening/Status/Entry,20D / Belum ada yang dihapus   ·   DATA-4,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,20E / HP lain diberi tahu   ·   DATA-4,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.08   Hapus akun dan data,20E / HP lain diberi tahu   ·   DATA-4,Title,Pengaturan,21 / Data di HP   ·   DATA-6 AI-5,0.08   Hapus akun dan data
+0.08   Hapus akun dan data,20E / HP lain diberi tahu   ·   DATA-4,Control,Action/Button,03 / Beranda   ·   UMUM-1,0.01   Mulai
 0.09   Fitur AI,26 / Fitur AI   ·   AI-1 AI-2,Right,26 / Fitur AI   ·   AI-1 AI-2,"26A / Fitur AI, kunci sendiri   ·   AI-3 AI-5",0.09   Fitur AI
 0.09   Fitur AI,26 / Fitur AI   ·   AI-1 AI-2,Left,26 / Fitur AI   ·   AI-1 AI-2,23 / Semua perangkat   ·   AMAN-4,0.08   Hapus akun dan data
 0.09   Fitur AI,26 / Fitur AI   ·   AI-1 AI-2,Status,Hening/Status/Entry,23 / Semua perangkat   ·   AMAN-4,0.08   Hapus akun dan data
@@ -843,9 +963,9 @@
 0.17   HP baru masih terkunci,32H / Catatanmu sudah terbuka   ·   SINK-16 SINK-7,Control,Action/Button,14 / Gabungkan data?   ·   SINK-7,0.05   Sinkronisasi
 0.18   Hubungkan HP baru dari HP lama,33 / Pindai QR di HP baru   ·   SINK-16,Control,33 / Pindai QR di HP baru   ·   SINK-16,33C / Buka catatan di Redmi 13?   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
 0.18   Hubungkan HP baru dari HP lama,33 / Pindai QR di HP baru   ·   SINK-16,Right,33 / Pindai QR di HP baru   ·   SINK-16,33A / Kamera belum diizinkan   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
-0.18   Hubungkan HP baru dari HP lama,33 / Pindai QR di HP baru   ·   SINK-16,Left,33 / Pindai QR di HP baru   ·   SINK-16,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
-0.18   Hubungkan HP baru dari HP lama,33 / Pindai QR di HP baru   ·   SINK-16,Status,Hening/Status/Entry,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
-0.18   Hubungkan HP baru dari HP lama,33 / Pindai QR di HP baru   ·   SINK-16,Back,Back,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
+0.18   Hubungkan HP baru dari HP lama,33 / Pindai QR di HP baru   ·   SINK-16,Left,33 / Pindai QR di HP baru   ·   SINK-16,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,0.21   HP di akunmu
+0.18   Hubungkan HP baru dari HP lama,33 / Pindai QR di HP baru   ·   SINK-16,Status,Hening/Status/Entry,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,0.21   HP di akunmu
+0.18   Hubungkan HP baru dari HP lama,33 / Pindai QR di HP baru   ·   SINK-16,Back,Back,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,0.21   HP di akunmu
 0.18   Hubungkan HP baru dari HP lama,33 / Pindai QR di HP baru   ·   SINK-16,Title,Pengaturan,33A / Kamera belum diizinkan   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
 0.18   Hubungkan HP baru dari HP lama,33A / Kamera belum diizinkan   ·   SINK-16,Right,33A / Kamera belum diizinkan   ·   SINK-16,33B / QR tidak cocok   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
 0.18   Hubungkan HP baru dari HP lama,33A / Kamera belum diizinkan   ·   SINK-16,Left,33A / Kamera belum diizinkan   ·   SINK-16,33 / Pindai QR di HP baru   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
@@ -853,34 +973,47 @@
 0.18   Hubungkan HP baru dari HP lama,33A / Kamera belum diizinkan   ·   SINK-16,Back,Back,33 / Pindai QR di HP baru   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
 0.18   Hubungkan HP baru dari HP lama,33A / Kamera belum diizinkan   ·   SINK-16,Title,Pengaturan,33B / QR tidak cocok   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
 0.18   Hubungkan HP baru dari HP lama,33A / Kamera belum diizinkan   ·   SINK-16,Control,Action/Button,33 / Pindai QR di HP baru   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
-0.18   Hubungkan HP baru dari HP lama,33A / Kamera belum diizinkan   ·   SINK-16,Control,Action/Button,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
+0.18   Hubungkan HP baru dari HP lama,33A / Kamera belum diizinkan   ·   SINK-16,Control,Action/Button,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,0.21   HP di akunmu
 0.18   Hubungkan HP baru dari HP lama,33B / QR tidak cocok   ·   SINK-16,Right,33B / QR tidak cocok   ·   SINK-16,33C / Buka catatan di Redmi 13?   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
 0.18   Hubungkan HP baru dari HP lama,33B / QR tidak cocok   ·   SINK-16,Left,33B / QR tidak cocok   ·   SINK-16,33A / Kamera belum diizinkan   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
 0.18   Hubungkan HP baru dari HP lama,33B / QR tidak cocok   ·   SINK-16,Status,Hening/Status/Entry,33A / Kamera belum diizinkan   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
 0.18   Hubungkan HP baru dari HP lama,33B / QR tidak cocok   ·   SINK-16,Back,Back,33 / Pindai QR di HP baru   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
 0.18   Hubungkan HP baru dari HP lama,33B / QR tidak cocok   ·   SINK-16,Title,Pengaturan,33C / Buka catatan di Redmi 13?   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
 0.18   Hubungkan HP baru dari HP lama,33B / QR tidak cocok   ·   SINK-16,Control,Action/Button,33 / Pindai QR di HP baru   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
-0.18   Hubungkan HP baru dari HP lama,33B / QR tidak cocok   ·   SINK-16,Control,Action/Button,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
-0.18   Hubungkan HP baru dari HP lama,33C / Buka catatan di Redmi 13?   ·   SINK-16,Right,33C / Buka catatan di Redmi 13?   ·   SINK-16,33D / Redmi 13 terhubung   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33B / QR tidak cocok   ·   SINK-16,Control,Action/Button,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,0.21   HP di akunmu
 0.18   Hubungkan HP baru dari HP lama,33C / Buka catatan di Redmi 13?   ·   SINK-16,Left,33C / Buka catatan di Redmi 13?   ·   SINK-16,33B / QR tidak cocok   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33C / Buka catatan di Redmi 13?   ·   SINK-16,Right,33C / Buka catatan di Redmi 13?   ·   SINK-16,33F / Kata sandi sebelum membuka   ·   SINK-16 AMAN-4,0.18   Hubungkan HP baru dari HP lama
 0.18   Hubungkan HP baru dari HP lama,33C / Buka catatan di Redmi 13?   ·   SINK-16,Status,Hening/Status/Entry,33B / QR tidak cocok   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
 0.18   Hubungkan HP baru dari HP lama,33C / Buka catatan di Redmi 13?   ·   SINK-16,Back,Back,33 / Pindai QR di HP baru   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
-0.18   Hubungkan HP baru dari HP lama,33C / Buka catatan di Redmi 13?   ·   SINK-16,Title,Pengaturan,33D / Redmi 13 terhubung   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
-0.18   Hubungkan HP baru dari HP lama,33C / Buka catatan di Redmi 13?   ·   SINK-16,Control,Action/Button,33D / Redmi 13 terhubung   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
-0.18   Hubungkan HP baru dari HP lama,33C / Buka catatan di Redmi 13?   ·   SINK-16,Control,Action/Button,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
+0.18   Hubungkan HP baru dari HP lama,33C / Buka catatan di Redmi 13?   ·   SINK-16,Title,Pengaturan,33F / Kata sandi sebelum membuka   ·   SINK-16 AMAN-4,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33C / Buka catatan di Redmi 13?   ·   SINK-16,Control,Action/Button,33F / Kata sandi sebelum membuka   ·   SINK-16 AMAN-4,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33C / Buka catatan di Redmi 13?   ·   SINK-16,Control,Action/Button,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,0.21   HP di akunmu
 0.18   Hubungkan HP baru dari HP lama,33D / Redmi 13 terhubung   ·   SINK-16,Right,33D / Redmi 13 terhubung   ·   SINK-16,33E / HP baru belum terhubung   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
-0.18   Hubungkan HP baru dari HP lama,33D / Redmi 13 terhubung   ·   SINK-16,Left,33D / Redmi 13 terhubung   ·   SINK-16,33C / Buka catatan di Redmi 13?   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
-0.18   Hubungkan HP baru dari HP lama,33D / Redmi 13 terhubung   ·   SINK-16,Status,Hening/Status/Entry,33C / Buka catatan di Redmi 13?   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33D / Redmi 13 terhubung   ·   SINK-16,Left,33D / Redmi 13 terhubung   ·   SINK-16,33G / Kata sandi salah   ·   SINK-16 AMAN-4,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33D / Redmi 13 terhubung   ·   SINK-16,Status,Hening/Status/Entry,33G / Kata sandi salah   ·   SINK-16 AMAN-4,0.18   Hubungkan HP baru dari HP lama
 0.18   Hubungkan HP baru dari HP lama,33D / Redmi 13 terhubung   ·   SINK-16,Back,Back,33C / Buka catatan di Redmi 13?   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
 0.18   Hubungkan HP baru dari HP lama,33D / Redmi 13 terhubung   ·   SINK-16,Title,Pengaturan,33E / HP baru belum terhubung   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
-0.18   Hubungkan HP baru dari HP lama,33D / Redmi 13 terhubung   ·   SINK-16,Control,Action/Button,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
+0.18   Hubungkan HP baru dari HP lama,33D / Redmi 13 terhubung   ·   SINK-16,Control,Action/Button,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,0.21   HP di akunmu
 0.18   Hubungkan HP baru dari HP lama,33E / HP baru belum terhubung   ·   SINK-16,Right,33E / HP baru belum terhubung   ·   SINK-16,34 / HP dan kode hilang   ·   SINK-18,0.19   Semua HP dan kode hilang
 0.18   Hubungkan HP baru dari HP lama,33E / HP baru belum terhubung   ·   SINK-16,Left,33E / HP baru belum terhubung   ·   SINK-16,33D / Redmi 13 terhubung   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
 0.18   Hubungkan HP baru dari HP lama,33E / HP baru belum terhubung   ·   SINK-16,Status,Hening/Status/Entry,33D / Redmi 13 terhubung   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
 0.18   Hubungkan HP baru dari HP lama,33E / HP baru belum terhubung   ·   SINK-16,Back,Back,33C / Buka catatan di Redmi 13?   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
 0.18   Hubungkan HP baru dari HP lama,33E / HP baru belum terhubung   ·   SINK-16,Title,Pengaturan,34 / HP dan kode hilang   ·   SINK-18,0.19   Semua HP dan kode hilang
 0.18   Hubungkan HP baru dari HP lama,33E / HP baru belum terhubung   ·   SINK-16,Control,Action/Button,33 / Pindai QR di HP baru   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
-0.18   Hubungkan HP baru dari HP lama,33E / HP baru belum terhubung   ·   SINK-16,Control,Action/Button,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
+0.18   Hubungkan HP baru dari HP lama,33E / HP baru belum terhubung   ·   SINK-16,Control,Action/Button,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,0.21   HP di akunmu
+0.18   Hubungkan HP baru dari HP lama,33F / Kata sandi sebelum membuka   ·   SINK-16 AMAN-4,Left,33F / Kata sandi sebelum membuka   ·   SINK-16 AMAN-4,33C / Buka catatan di Redmi 13?   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33F / Kata sandi sebelum membuka   ·   SINK-16 AMAN-4,Right,33F / Kata sandi sebelum membuka   ·   SINK-16 AMAN-4,33G / Kata sandi salah   ·   SINK-16 AMAN-4,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33F / Kata sandi sebelum membuka   ·   SINK-16 AMAN-4,Status,Hening/Status/Entry,33C / Buka catatan di Redmi 13?   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33F / Kata sandi sebelum membuka   ·   SINK-16 AMAN-4,Back,Back,33C / Buka catatan di Redmi 13?   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33F / Kata sandi sebelum membuka   ·   SINK-16 AMAN-4,Title,Pengaturan,33G / Kata sandi salah   ·   SINK-16 AMAN-4,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33F / Kata sandi sebelum membuka   ·   SINK-16 AMAN-4,Control,Action/Button,33D / Redmi 13 terhubung   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33F / Kata sandi sebelum membuka   ·   SINK-16 AMAN-4,Control,Action/Button,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,0.21   HP di akunmu
+0.18   Hubungkan HP baru dari HP lama,33G / Kata sandi salah   ·   SINK-16 AMAN-4,Left,33G / Kata sandi salah   ·   SINK-16 AMAN-4,33F / Kata sandi sebelum membuka   ·   SINK-16 AMAN-4,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33G / Kata sandi salah   ·   SINK-16 AMAN-4,Right,33G / Kata sandi salah   ·   SINK-16 AMAN-4,33D / Redmi 13 terhubung   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33G / Kata sandi salah   ·   SINK-16 AMAN-4,Status,Hening/Status/Entry,33F / Kata sandi sebelum membuka   ·   SINK-16 AMAN-4,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33G / Kata sandi salah   ·   SINK-16 AMAN-4,Back,Back,33F / Kata sandi sebelum membuka   ·   SINK-16 AMAN-4,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33G / Kata sandi salah   ·   SINK-16 AMAN-4,Title,Pengaturan,33D / Redmi 13 terhubung   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.18   Hubungkan HP baru dari HP lama,33G / Kata sandi salah   ·   SINK-16 AMAN-4,Control,Action/Button,33D / Redmi 13 terhubung   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
 0.19   Semua HP dan kode hilang,34 / HP dan kode hilang   ·   SINK-18,Right,34 / HP dan kode hilang   ·   SINK-18,34A / Hapus salinan terkunci?   ·   SINK-18,0.19   Semua HP dan kode hilang
 0.19   Semua HP dan kode hilang,34 / HP dan kode hilang   ·   SINK-18,Left,34 / HP dan kode hilang   ·   SINK-18,32 / Catatanmu masih terkunci   ·   SINK-16,0.17   HP baru masih terkunci
 0.19   Semua HP dan kode hilang,34 / HP dan kode hilang   ·   SINK-18,Status,Hening/Status/Entry,32 / Catatanmu masih terkunci   ·   SINK-16,0.17   HP baru masih terkunci
@@ -888,18 +1021,18 @@
 0.19   Semua HP dan kode hilang,34 / HP dan kode hilang   ·   SINK-18,Title,Pengaturan,34A / Hapus salinan terkunci?   ·   SINK-18,0.19   Semua HP dan kode hilang
 0.19   Semua HP dan kode hilang,34 / HP dan kode hilang   ·   SINK-18,Control,Action/Button,32 / Catatanmu masih terkunci   ·   SINK-16,0.17   HP baru masih terkunci
 0.19   Semua HP dan kode hilang,34 / HP dan kode hilang   ·   SINK-18,Control,Action/Button,34A / Hapus salinan terkunci?   ·   SINK-18,0.19   Semua HP dan kode hilang
-0.19   Semua HP dan kode hilang,34A / Hapus salinan terkunci?   ·   SINK-18,Right,34A / Hapus salinan terkunci?   ·   SINK-18,34B / Belum bisa mulai baru   ·   SINK-18,0.19   Semua HP dan kode hilang
 0.19   Semua HP dan kode hilang,34A / Hapus salinan terkunci?   ·   SINK-18,Left,34A / Hapus salinan terkunci?   ·   SINK-18,34 / HP dan kode hilang   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34A / Hapus salinan terkunci?   ·   SINK-18,Right,34A / Hapus salinan terkunci?   ·   SINK-18,34E / Kata sandi sebelum mulai baru   ·   SINK-18 AMAN-4,0.19   Semua HP dan kode hilang
 0.19   Semua HP dan kode hilang,34A / Hapus salinan terkunci?   ·   SINK-18,Status,Hening/Status/Entry,34 / HP dan kode hilang   ·   SINK-18,0.19   Semua HP dan kode hilang
 0.19   Semua HP dan kode hilang,34A / Hapus salinan terkunci?   ·   SINK-18,Back,Back,34 / HP dan kode hilang   ·   SINK-18,0.19   Semua HP dan kode hilang
-0.19   Semua HP dan kode hilang,34A / Hapus salinan terkunci?   ·   SINK-18,Title,Pengaturan,34B / Belum bisa mulai baru   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34A / Hapus salinan terkunci?   ·   SINK-18,Title,Pengaturan,34E / Kata sandi sebelum mulai baru   ·   SINK-18 AMAN-4,0.19   Semua HP dan kode hilang
 0.19   Semua HP dan kode hilang,34A / Hapus salinan terkunci?   ·   SINK-18,Control,Action/Button,32 / Catatanmu masih terkunci   ·   SINK-16,0.17   HP baru masih terkunci
 0.19   Semua HP dan kode hilang,34A / Hapus salinan terkunci?   ·   SINK-18,Control,Action/Button,34A / Hapus salinan terkunci?   ·   SINK-18,0.19   Semua HP dan kode hilang
-0.19   Semua HP dan kode hilang,34A / Hapus salinan terkunci?   ·   SINK-18,Control,Action/Danger,34C / Akunmu siap dimulai lagi   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34A / Hapus salinan terkunci?   ·   SINK-18,Control,Action/Danger,34E / Kata sandi sebelum mulai baru   ·   SINK-18 AMAN-4,0.19   Semua HP dan kode hilang
 0.19   Semua HP dan kode hilang,34A / Hapus salinan terkunci?   ·   SINK-18,Control,Action/Button,34 / HP dan kode hilang   ·   SINK-18,0.19   Semua HP dan kode hilang
 0.19   Semua HP dan kode hilang,34B / Belum bisa mulai baru   ·   SINK-18,Right,34B / Belum bisa mulai baru   ·   SINK-18,34C / Akunmu siap dimulai lagi   ·   SINK-18,0.19   Semua HP dan kode hilang
-0.19   Semua HP dan kode hilang,34B / Belum bisa mulai baru   ·   SINK-18,Left,34B / Belum bisa mulai baru   ·   SINK-18,34A / Hapus salinan terkunci?   ·   SINK-18,0.19   Semua HP dan kode hilang
-0.19   Semua HP dan kode hilang,34B / Belum bisa mulai baru   ·   SINK-18,Status,Hening/Status/Entry,34A / Hapus salinan terkunci?   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34B / Belum bisa mulai baru   ·   SINK-18,Left,34B / Belum bisa mulai baru   ·   SINK-18,34E / Kata sandi sebelum mulai baru   ·   SINK-18 AMAN-4,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34B / Belum bisa mulai baru   ·   SINK-18,Status,Hening/Status/Entry,34E / Kata sandi sebelum mulai baru   ·   SINK-18 AMAN-4,0.19   Semua HP dan kode hilang
 0.19   Semua HP dan kode hilang,34B / Belum bisa mulai baru   ·   SINK-18,Back,Back,34A / Hapus salinan terkunci?   ·   SINK-18,0.19   Semua HP dan kode hilang
 0.19   Semua HP dan kode hilang,34B / Belum bisa mulai baru   ·   SINK-18,Title,Pengaturan,34C / Akunmu siap dimulai lagi   ·   SINK-18,0.19   Semua HP dan kode hilang
 0.19   Semua HP dan kode hilang,34B / Belum bisa mulai baru   ·   SINK-18,Control,Action/Button,34C / Akunmu siap dimulai lagi   ·   SINK-18,0.19   Semua HP dan kode hilang
@@ -918,6 +1051,13 @@
 0.19   Semua HP dan kode hilang,34D / HP lama diberi tahu   ·   SINK-18,Title,Pengaturan,35 / Kode pemulihan   ·   SINK-19,0.20   Kode pemulihan baru
 0.19   Semua HP dan kode hilang,34D / HP lama diberi tahu   ·   SINK-18,Control,Action/Button,32 / Catatanmu masih terkunci   ·   SINK-16,0.17   HP baru masih terkunci
 0.19   Semua HP dan kode hilang,34D / HP lama diberi tahu   ·   SINK-18,Control,Action/Button,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.19   Semua HP dan kode hilang,34E / Kata sandi sebelum mulai baru   ·   SINK-18 AMAN-4,Left,34E / Kata sandi sebelum mulai baru   ·   SINK-18 AMAN-4,34A / Hapus salinan terkunci?   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34E / Kata sandi sebelum mulai baru   ·   SINK-18 AMAN-4,Right,34E / Kata sandi sebelum mulai baru   ·   SINK-18 AMAN-4,34B / Belum bisa mulai baru   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34E / Kata sandi sebelum mulai baru   ·   SINK-18 AMAN-4,Status,Hening/Status/Entry,34A / Hapus salinan terkunci?   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34E / Kata sandi sebelum mulai baru   ·   SINK-18 AMAN-4,Back,Back,34 / HP dan kode hilang   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34E / Kata sandi sebelum mulai baru   ·   SINK-18 AMAN-4,Title,Pengaturan,34B / Belum bisa mulai baru   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34E / Kata sandi sebelum mulai baru   ·   SINK-18 AMAN-4,Control,Action/Danger,34C / Akunmu siap dimulai lagi   ·   SINK-18,0.19   Semua HP dan kode hilang
+0.19   Semua HP dan kode hilang,34E / Kata sandi sebelum mulai baru   ·   SINK-18 AMAN-4,Control,Action/Button,34 / HP dan kode hilang   ·   SINK-18,0.19   Semua HP dan kode hilang
 0.20   Kode pemulihan baru,35 / Kode pemulihan   ·   SINK-19,Right,35 / Kode pemulihan   ·   SINK-19,35A / Masukkan kata sandi   ·   SINK-19 AMAN-4,0.20   Kode pemulihan baru
 0.20   Kode pemulihan baru,35 / Kode pemulihan   ·   SINK-19,Left,35 / Kode pemulihan   ·   SINK-19,11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
 0.20   Kode pemulihan baru,35 / Kode pemulihan   ·   SINK-19,Status,Hening/Status/Entry,11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
@@ -956,61 +1096,121 @@
 0.20   Kode pemulihan baru,35E / Kode baru sudah berlaku   ·   SINK-19,Back,Back,35D / Ketik ulang kode baru   ·   SINK-19,0.20   Kode pemulihan baru
 0.20   Kode pemulihan baru,35E / Kode baru sudah berlaku   ·   SINK-19,Title,Pengaturan,35F / Kode belum diganti   ·   SINK-19,0.20   Kode pemulihan baru
 0.20   Kode pemulihan baru,35E / Kode baru sudah berlaku   ·   SINK-19,Control,Action/Button,11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
-0.20   Kode pemulihan baru,35E / Kode baru sudah berlaku   ·   SINK-19,Control,Action/Button,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
-0.20   Kode pemulihan baru,35F / Kode belum diganti   ·   SINK-19,Right,35F / Kode belum diganti   ·   SINK-19,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
+0.20   Kode pemulihan baru,35E / Kode baru sudah berlaku   ·   SINK-19,Control,Action/Button,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,0.21   HP di akunmu
+0.20   Kode pemulihan baru,35F / Kode belum diganti   ·   SINK-19,Right,35F / Kode belum diganti   ·   SINK-19,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,0.21   HP di akunmu
 0.20   Kode pemulihan baru,35F / Kode belum diganti   ·   SINK-19,Left,35F / Kode belum diganti   ·   SINK-19,35E / Kode baru sudah berlaku   ·   SINK-19,0.20   Kode pemulihan baru
 0.20   Kode pemulihan baru,35F / Kode belum diganti   ·   SINK-19,Status,Hening/Status/Entry,35E / Kode baru sudah berlaku   ·   SINK-19,0.20   Kode pemulihan baru
 0.20   Kode pemulihan baru,35F / Kode belum diganti   ·   SINK-19,Back,Back,35D / Ketik ulang kode baru   ·   SINK-19,0.20   Kode pemulihan baru
-0.20   Kode pemulihan baru,35F / Kode belum diganti   ·   SINK-19,Title,Pengaturan,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
+0.20   Kode pemulihan baru,35F / Kode belum diganti   ·   SINK-19,Title,Pengaturan,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,0.21   HP di akunmu
 0.20   Kode pemulihan baru,35F / Kode belum diganti   ·   SINK-19,Control,Action/Button,35C / Simpan kode baru   ·   SINK-19,0.20   Kode pemulihan baru
 0.20   Kode pemulihan baru,35F / Kode belum diganti   ·   SINK-19,Control,Action/Button,11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
-0.21   HP di akunmu,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,Right,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,36A / Lepas Redmi 13?   ·   E-1,0.21   HP di akunmu
-0.21   HP di akunmu,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,Left,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
-0.21   HP di akunmu,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,Status,Hening/Status/Entry,11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
-0.21   HP di akunmu,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,Back,Back,11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
-0.21   HP di akunmu,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,Title,Pengaturan,36A / Lepas Redmi 13?   ·   E-1,0.21   HP di akunmu
-0.21   HP di akunmu,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,Control,Akun/HP,36A / Lepas Redmi 13?   ·   E-1,0.21   HP di akunmu
-0.21   HP di akunmu,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,Control,Akun/HP,36A / Lepas Redmi 13?   ·   E-1,0.21   HP di akunmu
-0.21   HP di akunmu,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,Control,Action/Button,33 / Pindai QR di HP baru   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
-0.21   HP di akunmu,36A / Lepas Redmi 13?   ·   E-1,Right,36A / Lepas Redmi 13?   ·   E-1,36B / Redmi 13 sudah dilepas   ·   E-1,0.21   HP di akunmu
-0.21   HP di akunmu,36A / Lepas Redmi 13?   ·   E-1,Left,36A / Lepas Redmi 13?   ·   E-1,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
-0.21   HP di akunmu,36A / Lepas Redmi 13?   ·   E-1,Status,Hening/Status/Entry,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
-0.21   HP di akunmu,36A / Lepas Redmi 13?   ·   E-1,Back,Back,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
-0.21   HP di akunmu,36A / Lepas Redmi 13?   ·   E-1,Title,Pengaturan,36B / Redmi 13 sudah dilepas   ·   E-1,0.21   HP di akunmu
-0.21   HP di akunmu,36A / Lepas Redmi 13?   ·   E-1,Control,Akun/HP,36A / Lepas Redmi 13?   ·   E-1,0.21   HP di akunmu
-0.21   HP di akunmu,36A / Lepas Redmi 13?   ·   E-1,Control,Akun/HP,36A / Lepas Redmi 13?   ·   E-1,0.21   HP di akunmu
-0.21   HP di akunmu,36A / Lepas Redmi 13?   ·   E-1,Control,Action/Button,33 / Pindai QR di HP baru   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
-0.21   HP di akunmu,36A / Lepas Redmi 13?   ·   E-1,Control,Action/Danger,36B / Redmi 13 sudah dilepas   ·   E-1,0.21   HP di akunmu
-0.21   HP di akunmu,36A / Lepas Redmi 13?   ·   E-1,Control,Action/Button,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
-0.21   HP di akunmu,36B / Redmi 13 sudah dilepas   ·   E-1,Right,36B / Redmi 13 sudah dilepas   ·   E-1,36C / Redmi 13 belum dilepas   ·   E-1,0.21   HP di akunmu
-0.21   HP di akunmu,36B / Redmi 13 sudah dilepas   ·   E-1,Left,36B / Redmi 13 sudah dilepas   ·   E-1,36A / Lepas Redmi 13?   ·   E-1,0.21   HP di akunmu
-0.21   HP di akunmu,36B / Redmi 13 sudah dilepas   ·   E-1,Status,Hening/Status/Entry,36A / Lepas Redmi 13?   ·   E-1,0.21   HP di akunmu
-0.21   HP di akunmu,36B / Redmi 13 sudah dilepas   ·   E-1,Back,Back,36A / Lepas Redmi 13?   ·   E-1,0.21   HP di akunmu
-0.21   HP di akunmu,36B / Redmi 13 sudah dilepas   ·   E-1,Title,Pengaturan,36C / Redmi 13 belum dilepas   ·   E-1,0.21   HP di akunmu
-0.21   HP di akunmu,36B / Redmi 13 sudah dilepas   ·   E-1,Control,Akun/HP,36A / Lepas Redmi 13?   ·   E-1,0.21   HP di akunmu
-0.21   HP di akunmu,36B / Redmi 13 sudah dilepas   ·   E-1,Control,Action/Button,33 / Pindai QR di HP baru   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
-0.21   HP di akunmu,36C / Redmi 13 belum dilepas   ·   E-1,Right,36C / Redmi 13 belum dilepas   ·   E-1,36D / Di HP yang dilepas   ·   E-1,0.21   HP di akunmu
-0.21   HP di akunmu,36C / Redmi 13 belum dilepas   ·   E-1,Left,36C / Redmi 13 belum dilepas   ·   E-1,36B / Redmi 13 sudah dilepas   ·   E-1,0.21   HP di akunmu
-0.21   HP di akunmu,36C / Redmi 13 belum dilepas   ·   E-1,Status,Hening/Status/Entry,36B / Redmi 13 sudah dilepas   ·   E-1,0.21   HP di akunmu
-0.21   HP di akunmu,36C / Redmi 13 belum dilepas   ·   E-1,Back,Back,36A / Lepas Redmi 13?   ·   E-1,0.21   HP di akunmu
-0.21   HP di akunmu,36C / Redmi 13 belum dilepas   ·   E-1,Title,Pengaturan,36D / Di HP yang dilepas   ·   E-1,0.21   HP di akunmu
-0.21   HP di akunmu,36C / Redmi 13 belum dilepas   ·   E-1,Control,Akun/HP,36A / Lepas Redmi 13?   ·   E-1,0.21   HP di akunmu
-0.21   HP di akunmu,36C / Redmi 13 belum dilepas   ·   E-1,Control,Akun/HP,36A / Lepas Redmi 13?   ·   E-1,0.21   HP di akunmu
-0.21   HP di akunmu,36C / Redmi 13 belum dilepas   ·   E-1,Control,Action/Button,36A / Lepas Redmi 13?   ·   E-1,0.21   HP di akunmu
-0.21   HP di akunmu,36D / Di HP yang dilepas   ·   E-1,Right,36D / Di HP yang dilepas   ·   E-1,36E / Hanya satu HP   ·   E-1 SINK-16,0.21   HP di akunmu
-0.21   HP di akunmu,36D / Di HP yang dilepas   ·   E-1,Left,36D / Di HP yang dilepas   ·   E-1,36C / Redmi 13 belum dilepas   ·   E-1,0.21   HP di akunmu
-0.21   HP di akunmu,36D / Di HP yang dilepas   ·   E-1,Status,Hening/Status/Entry,36C / Redmi 13 belum dilepas   ·   E-1,0.21   HP di akunmu
-0.21   HP di akunmu,36D / Di HP yang dilepas   ·   E-1,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
-0.21   HP di akunmu,36D / Di HP yang dilepas   ·   E-1,Title,Pengaturan,36E / Hanya satu HP   ·   E-1 SINK-16,0.21   HP di akunmu
-0.21   HP di akunmu,36D / Di HP yang dilepas   ·   E-1,Control,Action/Button,09 / Masuk   ·   AMAN-4 SINK-11,0.04   Akun dan akses masuk
-0.21   HP di akunmu,36D / Di HP yang dilepas   ·   E-1,Control,Action/Button,03 / Beranda   ·   UMUM-1,0.01   Mulai
-0.21   HP di akunmu,36E / Hanya satu HP   ·   E-1 SINK-16,Right,36E / Hanya satu HP   ·   E-1 SINK-16,37 / Server belum terhubung   ·   SINK-8,0.22   Sinkronisasi bermasalah
-0.21   HP di akunmu,36E / Hanya satu HP   ·   E-1 SINK-16,Left,36E / Hanya satu HP   ·   E-1 SINK-16,36D / Di HP yang dilepas   ·   E-1,0.21   HP di akunmu
-0.21   HP di akunmu,36E / Hanya satu HP   ·   E-1 SINK-16,Status,Hening/Status/Entry,36D / Di HP yang dilepas   ·   E-1,0.21   HP di akunmu
-0.21   HP di akunmu,36E / Hanya satu HP   ·   E-1 SINK-16,Back,Back,11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
-0.21   HP di akunmu,36E / Hanya satu HP   ·   E-1 SINK-16,Title,Pengaturan,37 / Server belum terhubung   ·   SINK-8,0.22   Sinkronisasi bermasalah
-0.21   HP di akunmu,36E / Hanya satu HP   ·   E-1 SINK-16,Control,Action/Button,33 / Pindai QR di HP baru   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
-0.21   HP di akunmu,36E / Hanya satu HP   ·   E-1 SINK-16,Control,Action/Button,35 / Kode pemulihan   ·   SINK-19,0.20   Kode pemulihan baru
+0.21   HP di akunmu,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,Right,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,36K / Dua HP bernama sama   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,Back,Back,11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
+0.21   HP di akunmu,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,Title,Pengaturan,36K / Dua HP bernama sama   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,Control,Akun/HP,36A / Lepas Redmi 13?   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,Control,Akun/HP,36A / Lepas Redmi 13?   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,Control,Action/Button,33 / Pindai QR di HP baru   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.21   HP di akunmu,36A / Lepas Redmi 13?   ·   SINK-23,Left,36A / Lepas Redmi 13?   ·   SINK-23,36K / Dua HP bernama sama   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36A / Lepas Redmi 13?   ·   SINK-23,Right,36A / Lepas Redmi 13?   ·   SINK-23,36F / Kata sandi sebelum melepas   ·   SINK-23 AMAN-4,0.21   HP di akunmu
+0.21   HP di akunmu,36A / Lepas Redmi 13?   ·   SINK-23,Status,Hening/Status/Entry,36K / Dua HP bernama sama   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36A / Lepas Redmi 13?   ·   SINK-23,Back,Back,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,0.21   HP di akunmu
+0.21   HP di akunmu,36A / Lepas Redmi 13?   ·   SINK-23,Title,Pengaturan,36F / Kata sandi sebelum melepas   ·   SINK-23 AMAN-4,0.21   HP di akunmu
+0.21   HP di akunmu,36A / Lepas Redmi 13?   ·   SINK-23,Control,Akun/HP,36A / Lepas Redmi 13?   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36A / Lepas Redmi 13?   ·   SINK-23,Control,Akun/HP,36A / Lepas Redmi 13?   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36A / Lepas Redmi 13?   ·   SINK-23,Control,Action/Button,33 / Pindai QR di HP baru   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.21   HP di akunmu,36A / Lepas Redmi 13?   ·   SINK-23,Control,Action/Button,36F / Kata sandi sebelum melepas   ·   SINK-23 AMAN-4,0.21   HP di akunmu
+0.21   HP di akunmu,36A / Lepas Redmi 13?   ·   SINK-23,Control,Action/Button,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,0.21   HP di akunmu
+0.21   HP di akunmu,36B / Redmi 13 sudah dilepas   ·   SINK-23,Left,36B / Redmi 13 sudah dilepas   ·   SINK-23,36J / Kode belum cocok   ·   SINK-23 SINK-19,0.21   HP di akunmu
+0.21   HP di akunmu,36B / Redmi 13 sudah dilepas   ·   SINK-23,Right,36B / Redmi 13 sudah dilepas   ·   SINK-23,36N / Daftar setelah dilepas   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36B / Redmi 13 sudah dilepas   ·   SINK-23,Status,Hening/Status/Entry,36J / Kode belum cocok   ·   SINK-23 SINK-19,0.21   HP di akunmu
+0.21   HP di akunmu,36B / Redmi 13 sudah dilepas   ·   SINK-23,Back,Back,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,0.21   HP di akunmu
+0.21   HP di akunmu,36B / Redmi 13 sudah dilepas   ·   SINK-23,Title,Pengaturan,36N / Daftar setelah dilepas   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36B / Redmi 13 sudah dilepas   ·   SINK-23,Control,Action/Button,36N / Daftar setelah dilepas   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36C / Redmi 13 belum dilepas   ·   SINK-23,Left,36C / Redmi 13 belum dilepas   ·   SINK-23,36N / Daftar setelah dilepas   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36C / Redmi 13 belum dilepas   ·   SINK-23,Right,36C / Redmi 13 belum dilepas   ·   SINK-23,36L / Sambungan terputus   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36C / Redmi 13 belum dilepas   ·   SINK-23,Status,Hening/Status/Entry,36N / Daftar setelah dilepas   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36C / Redmi 13 belum dilepas   ·   SINK-23,Back,Back,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,0.21   HP di akunmu
+0.21   HP di akunmu,36C / Redmi 13 belum dilepas   ·   SINK-23,Title,Pengaturan,36L / Sambungan terputus   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36C / Redmi 13 belum dilepas   ·   SINK-23,Control,Akun/HP,36A / Lepas Redmi 13?   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36C / Redmi 13 belum dilepas   ·   SINK-23,Control,Akun/HP,36A / Lepas Redmi 13?   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36C / Redmi 13 belum dilepas   ·   SINK-23,Control,Action/Button,36F / Kata sandi sebelum melepas   ·   SINK-23 AMAN-4,0.21   HP di akunmu
+0.21   HP di akunmu,36D / Di HP yang dilepas   ·   SINK-23,Right,36D / Di HP yang dilepas   ·   SINK-23,36E / Hanya satu HP   ·   SINK-23 SINK-16,0.21   HP di akunmu
+0.21   HP di akunmu,36D / Di HP yang dilepas   ·   SINK-23,Left,36D / Di HP yang dilepas   ·   SINK-23,36M / Sudah dilepas dari HP lain   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36D / Di HP yang dilepas   ·   SINK-23,Status,Hening/Status/Entry,36M / Sudah dilepas dari HP lain   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36D / Di HP yang dilepas   ·   SINK-23,Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.21   HP di akunmu,36D / Di HP yang dilepas   ·   SINK-23,Title,Pengaturan,36E / Hanya satu HP   ·   SINK-23 SINK-16,0.21   HP di akunmu
+0.21   HP di akunmu,36D / Di HP yang dilepas   ·   SINK-23,Control,Action/Button,09 / Masuk   ·   AMAN-4 SINK-11,0.04   Akun dan akses masuk
+0.21   HP di akunmu,36D / Di HP yang dilepas   ·   SINK-23,Control,Action/Button,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.21   HP di akunmu,36E / Hanya satu HP   ·   SINK-23 SINK-16,Right,36E / Hanya satu HP   ·   SINK-23 SINK-16,37 / Server belum terhubung   ·   SINK-8,0.22   Sinkronisasi bermasalah
+0.21   HP di akunmu,36E / Hanya satu HP   ·   SINK-23 SINK-16,Left,36E / Hanya satu HP   ·   SINK-23 SINK-16,36D / Di HP yang dilepas   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36E / Hanya satu HP   ·   SINK-23 SINK-16,Status,Hening/Status/Entry,36D / Di HP yang dilepas   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36E / Hanya satu HP   ·   SINK-23 SINK-16,Back,Back,11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
+0.21   HP di akunmu,36E / Hanya satu HP   ·   SINK-23 SINK-16,Title,Pengaturan,37 / Server belum terhubung   ·   SINK-8,0.22   Sinkronisasi bermasalah
+0.21   HP di akunmu,36E / Hanya satu HP   ·   SINK-23 SINK-16,Control,Action/Button,33 / Pindai QR di HP baru   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.21   HP di akunmu,36E / Hanya satu HP   ·   SINK-23 SINK-16,Control,Action/Button,35 / Kode pemulihan   ·   SINK-19,0.20   Kode pemulihan baru
+0.21   HP di akunmu,36K / Dua HP bernama sama   ·   SINK-23,Left,36K / Dua HP bernama sama   ·   SINK-23,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,0.21   HP di akunmu
+0.21   HP di akunmu,36K / Dua HP bernama sama   ·   SINK-23,Right,36K / Dua HP bernama sama   ·   SINK-23,36A / Lepas Redmi 13?   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36K / Dua HP bernama sama   ·   SINK-23,Status,Hening/Status/Entry,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,0.21   HP di akunmu
+0.21   HP di akunmu,36K / Dua HP bernama sama   ·   SINK-23,Back,Back,11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
+0.21   HP di akunmu,36K / Dua HP bernama sama   ·   SINK-23,Title,Pengaturan,36A / Lepas Redmi 13?   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36K / Dua HP bernama sama   ·   SINK-23,Control,Akun/HP,36A / Lepas Redmi 13?   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36K / Dua HP bernama sama   ·   SINK-23,Control,Akun/HP,36A / Lepas Redmi 13?   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36K / Dua HP bernama sama   ·   SINK-23,Control,Action/Button,33 / Pindai QR di HP baru   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.21   HP di akunmu,36F / Kata sandi sebelum melepas   ·   SINK-23 AMAN-4,Left,36F / Kata sandi sebelum melepas   ·   SINK-23 AMAN-4,36A / Lepas Redmi 13?   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36F / Kata sandi sebelum melepas   ·   SINK-23 AMAN-4,Right,36F / Kata sandi sebelum melepas   ·   SINK-23 AMAN-4,36G / Kata sandi salah   ·   SINK-23 AMAN-4,0.21   HP di akunmu
+0.21   HP di akunmu,36F / Kata sandi sebelum melepas   ·   SINK-23 AMAN-4,Status,Hening/Status/Entry,36A / Lepas Redmi 13?   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36F / Kata sandi sebelum melepas   ·   SINK-23 AMAN-4,Back,Back,36A / Lepas Redmi 13?   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36F / Kata sandi sebelum melepas   ·   SINK-23 AMAN-4,Title,Pengaturan,36G / Kata sandi salah   ·   SINK-23 AMAN-4,0.21   HP di akunmu
+0.21   HP di akunmu,36F / Kata sandi sebelum melepas   ·   SINK-23 AMAN-4,Control,Action/Button,36H / Simpan kode baru   ·   SINK-23 SINK-19,0.21   HP di akunmu
+0.21   HP di akunmu,36F / Kata sandi sebelum melepas   ·   SINK-23 AMAN-4,Control,Action/Button,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,0.21   HP di akunmu
+0.21   HP di akunmu,36G / Kata sandi salah   ·   SINK-23 AMAN-4,Left,36G / Kata sandi salah   ·   SINK-23 AMAN-4,36F / Kata sandi sebelum melepas   ·   SINK-23 AMAN-4,0.21   HP di akunmu
+0.21   HP di akunmu,36G / Kata sandi salah   ·   SINK-23 AMAN-4,Right,36G / Kata sandi salah   ·   SINK-23 AMAN-4,36H / Simpan kode baru   ·   SINK-23 SINK-19,0.21   HP di akunmu
+0.21   HP di akunmu,36G / Kata sandi salah   ·   SINK-23 AMAN-4,Status,Hening/Status/Entry,36F / Kata sandi sebelum melepas   ·   SINK-23 AMAN-4,0.21   HP di akunmu
+0.21   HP di akunmu,36G / Kata sandi salah   ·   SINK-23 AMAN-4,Back,Back,36F / Kata sandi sebelum melepas   ·   SINK-23 AMAN-4,0.21   HP di akunmu
+0.21   HP di akunmu,36G / Kata sandi salah   ·   SINK-23 AMAN-4,Title,Pengaturan,36H / Simpan kode baru   ·   SINK-23 SINK-19,0.21   HP di akunmu
+0.21   HP di akunmu,36G / Kata sandi salah   ·   SINK-23 AMAN-4,Control,Action/Button,36H / Simpan kode baru   ·   SINK-23 SINK-19,0.21   HP di akunmu
+0.21   HP di akunmu,36H / Simpan kode baru   ·   SINK-23 SINK-19,Left,36H / Simpan kode baru   ·   SINK-23 SINK-19,36G / Kata sandi salah   ·   SINK-23 AMAN-4,0.21   HP di akunmu
+0.21   HP di akunmu,36H / Simpan kode baru   ·   SINK-23 SINK-19,Right,36H / Simpan kode baru   ·   SINK-23 SINK-19,36I / Ketik ulang sebagian   ·   SINK-23 SINK-19,0.21   HP di akunmu
+0.21   HP di akunmu,36H / Simpan kode baru   ·   SINK-23 SINK-19,Status,Hening/Status/Entry,36G / Kata sandi salah   ·   SINK-23 AMAN-4,0.21   HP di akunmu
+0.21   HP di akunmu,36H / Simpan kode baru   ·   SINK-23 SINK-19,Back,Back,36F / Kata sandi sebelum melepas   ·   SINK-23 AMAN-4,0.21   HP di akunmu
+0.21   HP di akunmu,36H / Simpan kode baru   ·   SINK-23 SINK-19,Title,Pengaturan,36I / Ketik ulang sebagian   ·   SINK-23 SINK-19,0.21   HP di akunmu
+0.21   HP di akunmu,36H / Simpan kode baru   ·   SINK-23 SINK-19,Control,Action/Button,36I / Ketik ulang sebagian   ·   SINK-23 SINK-19,0.21   HP di akunmu
+0.21   HP di akunmu,36H / Simpan kode baru   ·   SINK-23 SINK-19,Control,Action/Button,36H / Simpan kode baru   ·   SINK-23 SINK-19,0.21   HP di akunmu
+0.21   HP di akunmu,36I / Ketik ulang sebagian   ·   SINK-23 SINK-19,Left,36I / Ketik ulang sebagian   ·   SINK-23 SINK-19,36H / Simpan kode baru   ·   SINK-23 SINK-19,0.21   HP di akunmu
+0.21   HP di akunmu,36I / Ketik ulang sebagian   ·   SINK-23 SINK-19,Right,36I / Ketik ulang sebagian   ·   SINK-23 SINK-19,36J / Kode belum cocok   ·   SINK-23 SINK-19,0.21   HP di akunmu
+0.21   HP di akunmu,36I / Ketik ulang sebagian   ·   SINK-23 SINK-19,Status,Hening/Status/Entry,36H / Simpan kode baru   ·   SINK-23 SINK-19,0.21   HP di akunmu
+0.21   HP di akunmu,36I / Ketik ulang sebagian   ·   SINK-23 SINK-19,Back,Back,36H / Simpan kode baru   ·   SINK-23 SINK-19,0.21   HP di akunmu
+0.21   HP di akunmu,36I / Ketik ulang sebagian   ·   SINK-23 SINK-19,Title,Pengaturan,36J / Kode belum cocok   ·   SINK-23 SINK-19,0.21   HP di akunmu
+0.21   HP di akunmu,36I / Ketik ulang sebagian   ·   SINK-23 SINK-19,Control,Action/Danger,36B / Redmi 13 sudah dilepas   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36I / Ketik ulang sebagian   ·   SINK-23 SINK-19,Control,Action/Button,36H / Simpan kode baru   ·   SINK-23 SINK-19,0.21   HP di akunmu
+0.21   HP di akunmu,36J / Kode belum cocok   ·   SINK-23 SINK-19,Left,36J / Kode belum cocok   ·   SINK-23 SINK-19,36I / Ketik ulang sebagian   ·   SINK-23 SINK-19,0.21   HP di akunmu
+0.21   HP di akunmu,36J / Kode belum cocok   ·   SINK-23 SINK-19,Right,36J / Kode belum cocok   ·   SINK-23 SINK-19,36B / Redmi 13 sudah dilepas   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36J / Kode belum cocok   ·   SINK-23 SINK-19,Status,Hening/Status/Entry,36I / Ketik ulang sebagian   ·   SINK-23 SINK-19,0.21   HP di akunmu
+0.21   HP di akunmu,36J / Kode belum cocok   ·   SINK-23 SINK-19,Back,Back,36H / Simpan kode baru   ·   SINK-23 SINK-19,0.21   HP di akunmu
+0.21   HP di akunmu,36J / Kode belum cocok   ·   SINK-23 SINK-19,Title,Pengaturan,36B / Redmi 13 sudah dilepas   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36J / Kode belum cocok   ·   SINK-23 SINK-19,Control,Action/Danger,36B / Redmi 13 sudah dilepas   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36J / Kode belum cocok   ·   SINK-23 SINK-19,Control,Action/Button,36H / Simpan kode baru   ·   SINK-23 SINK-19,0.21   HP di akunmu
+0.21   HP di akunmu,36N / Daftar setelah dilepas   ·   SINK-23,Left,36N / Daftar setelah dilepas   ·   SINK-23,36B / Redmi 13 sudah dilepas   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36N / Daftar setelah dilepas   ·   SINK-23,Right,36N / Daftar setelah dilepas   ·   SINK-23,36C / Redmi 13 belum dilepas   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36N / Daftar setelah dilepas   ·   SINK-23,Status,Hening/Status/Entry,36B / Redmi 13 sudah dilepas   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36N / Daftar setelah dilepas   ·   SINK-23,Back,Back,11 / Sinkronisasi   ·   SINK-8 UMUM-7,0.05   Sinkronisasi
+0.21   HP di akunmu,36N / Daftar setelah dilepas   ·   SINK-23,Title,Pengaturan,36C / Redmi 13 belum dilepas   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36N / Daftar setelah dilepas   ·   SINK-23,Control,Akun/HP,36A / Lepas Redmi 13?   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36N / Daftar setelah dilepas   ·   SINK-23,Control,Action/Button,33 / Pindai QR di HP baru   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.21   HP di akunmu,36L / Sambungan terputus   ·   SINK-23,Left,36L / Sambungan terputus   ·   SINK-23,36C / Redmi 13 belum dilepas   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36L / Sambungan terputus   ·   SINK-23,Right,36L / Sambungan terputus   ·   SINK-23,36M / Sudah dilepas dari HP lain   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36L / Sambungan terputus   ·   SINK-23,Status,Hening/Status/Entry,36C / Redmi 13 belum dilepas   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36L / Sambungan terputus   ·   SINK-23,Back,Back,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,0.21   HP di akunmu
+0.21   HP di akunmu,36L / Sambungan terputus   ·   SINK-23,Title,Pengaturan,36M / Sudah dilepas dari HP lain   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36L / Sambungan terputus   ·   SINK-23,Control,Action/Button,36F / Kata sandi sebelum melepas   ·   SINK-23 AMAN-4,0.21   HP di akunmu
+0.21   HP di akunmu,36L / Sambungan terputus   ·   SINK-23,Control,Action/Button,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,0.21   HP di akunmu
+0.21   HP di akunmu,36M / Sudah dilepas dari HP lain   ·   SINK-23,Left,36M / Sudah dilepas dari HP lain   ·   SINK-23,36L / Sambungan terputus   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36M / Sudah dilepas dari HP lain   ·   SINK-23,Right,36M / Sudah dilepas dari HP lain   ·   SINK-23,36D / Di HP yang dilepas   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36M / Sudah dilepas dari HP lain   ·   SINK-23,Status,Hening/Status/Entry,36L / Sambungan terputus   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36M / Sudah dilepas dari HP lain   ·   SINK-23,Back,Back,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,0.21   HP di akunmu
+0.21   HP di akunmu,36M / Sudah dilepas dari HP lain   ·   SINK-23,Title,Pengaturan,36D / Di HP yang dilepas   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36M / Sudah dilepas dari HP lain   ·   SINK-23,Control,Action/Button,36N / Daftar setelah dilepas   ·   SINK-23,0.21   HP di akunmu
+0.21   HP di akunmu,36M / Sudah dilepas dari HP lain   ·   SINK-23,Control,Action/Button,35A / Masukkan kata sandi   ·   SINK-19 AMAN-4,0.20   Kode pemulihan baru
 0.22   Sinkronisasi bermasalah,37 / Server belum terhubung   ·   SINK-8,Right,37 / Server belum terhubung   ·   SINK-8,37A / Ada data yang ditolak   ·   SINK-20,0.22   Sinkronisasi bermasalah
 0.22   Sinkronisasi bermasalah,37 / Server belum terhubung   ·   SINK-8,Left,37 / Server belum terhubung   ·   SINK-8,03 / Beranda   ·   UMUM-1,0.01   Mulai
 0.22   Sinkronisasi bermasalah,37 / Server belum terhubung   ·   SINK-8,Status,Hening/Status/Entry,03 / Beranda   ·   UMUM-1,0.01   Mulai
@@ -1018,7 +1218,7 @@
 0.22   Sinkronisasi bermasalah,37 / Server belum terhubung   ·   SINK-8,Title,Pengaturan,37A / Ada data yang ditolak   ·   SINK-20,0.22   Sinkronisasi bermasalah
 0.22   Sinkronisasi bermasalah,37 / Server belum terhubung   ·   SINK-8,Control,Action/Button,"11A / Sedang mengirim   ·   SINK-4, SINK-8",0.05   Sinkronisasi
 0.22   Sinkronisasi bermasalah,37 / Server belum terhubung   ·   SINK-8,Control,Pengaturan/Baris/Buka,35 / Kode pemulihan   ·   SINK-19,0.20   Kode pemulihan baru
-0.22   Sinkronisasi bermasalah,37 / Server belum terhubung   ·   SINK-8,Control,Pengaturan/Baris/Buka,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
+0.22   Sinkronisasi bermasalah,37 / Server belum terhubung   ·   SINK-8,Control,Pengaturan/Baris/Buka,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,0.21   HP di akunmu
 0.22   Sinkronisasi bermasalah,37 / Server belum terhubung   ·   SINK-8,Control,Pengaturan/Baris/Buka,16 / Hentikan sinkronisasi   ·   SINK-10,0.06   Keluar dan hentikan sinkronisasi
 0.22   Sinkronisasi bermasalah,37 / Server belum terhubung   ·   SINK-8,Control,Pengaturan/Baris/Buka,15 / Keluar akun   ·   SINK-9,0.06   Keluar dan hentikan sinkronisasi
 0.22   Sinkronisasi bermasalah,37A / Ada data yang ditolak   ·   SINK-20,Right,37A / Ada data yang ditolak   ·   SINK-20,37B / Sebagian belum diterima   ·   SINK-21,0.22   Sinkronisasi bermasalah
@@ -1028,7 +1228,7 @@
 0.22   Sinkronisasi bermasalah,37A / Ada data yang ditolak   ·   SINK-20,Title,Pengaturan,37B / Sebagian belum diterima   ·   SINK-21,0.22   Sinkronisasi bermasalah
 0.22   Sinkronisasi bermasalah,37A / Ada data yang ditolak   ·   SINK-20,Control,Action/Button,"11A / Sedang mengirim   ·   SINK-4, SINK-8",0.05   Sinkronisasi
 0.22   Sinkronisasi bermasalah,37A / Ada data yang ditolak   ·   SINK-20,Control,Pengaturan/Baris/Buka,35 / Kode pemulihan   ·   SINK-19,0.20   Kode pemulihan baru
-0.22   Sinkronisasi bermasalah,37A / Ada data yang ditolak   ·   SINK-20,Control,Pengaturan/Baris/Buka,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
+0.22   Sinkronisasi bermasalah,37A / Ada data yang ditolak   ·   SINK-20,Control,Pengaturan/Baris/Buka,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,0.21   HP di akunmu
 0.22   Sinkronisasi bermasalah,37A / Ada data yang ditolak   ·   SINK-20,Control,Pengaturan/Baris/Buka,16 / Hentikan sinkronisasi   ·   SINK-10,0.06   Keluar dan hentikan sinkronisasi
 0.22   Sinkronisasi bermasalah,37A / Ada data yang ditolak   ·   SINK-20,Control,Pengaturan/Baris/Buka,15 / Keluar akun   ·   SINK-9,0.06   Keluar dan hentikan sinkronisasi
 0.22   Sinkronisasi bermasalah,37B / Sebagian belum diterima   ·   SINK-21,Right,37B / Sebagian belum diterima   ·   SINK-21,37C / Dihentikan dari HP lain   ·   SINK-10,0.22   Sinkronisasi bermasalah
@@ -1038,7 +1238,7 @@
 0.22   Sinkronisasi bermasalah,37B / Sebagian belum diterima   ·   SINK-21,Title,Pengaturan,37C / Dihentikan dari HP lain   ·   SINK-10,0.22   Sinkronisasi bermasalah
 0.22   Sinkronisasi bermasalah,37B / Sebagian belum diterima   ·   SINK-21,Control,Action/Button,"11A / Sedang mengirim   ·   SINK-4, SINK-8",0.05   Sinkronisasi
 0.22   Sinkronisasi bermasalah,37B / Sebagian belum diterima   ·   SINK-21,Control,Pengaturan/Baris/Buka,35 / Kode pemulihan   ·   SINK-19,0.20   Kode pemulihan baru
-0.22   Sinkronisasi bermasalah,37B / Sebagian belum diterima   ·   SINK-21,Control,Pengaturan/Baris/Buka,36 / HP di akunmu   ·   E-1 AMAN-4 SINK-16,0.21   HP di akunmu
+0.22   Sinkronisasi bermasalah,37B / Sebagian belum diterima   ·   SINK-21,Control,Pengaturan/Baris/Buka,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,0.21   HP di akunmu
 0.22   Sinkronisasi bermasalah,37B / Sebagian belum diterima   ·   SINK-21,Control,Pengaturan/Baris/Buka,16 / Hentikan sinkronisasi   ·   SINK-10,0.06   Keluar dan hentikan sinkronisasi
 0.22   Sinkronisasi bermasalah,37B / Sebagian belum diterima   ·   SINK-21,Control,Pengaturan/Baris/Buka,15 / Keluar akun   ·   SINK-9,0.06   Keluar dan hentikan sinkronisasi
 0.22   Sinkronisasi bermasalah,37C / Dihentikan dari HP lain   ·   SINK-10,Right,37C / Dihentikan dari HP lain   ·   SINK-10,"10Z / Aktifkan sinkronisasi, teks 200%   ·   SINK-2 SINK-14 PRIV-7",0.23   Teks 200%
@@ -1049,8 +1249,6 @@
 0.22   Sinkronisasi bermasalah,37C / Dihentikan dari HP lain   ·   SINK-10,Control,Action/Button,10 / Aktifkan sinkronisasi?   ·   SINK-2 SINK-14 PRIV-7,0.05   Sinkronisasi
 0.22   Sinkronisasi bermasalah,37C / Dihentikan dari HP lain   ·   SINK-10,Control,Action/Button,03 / Beranda   ·   UMUM-1,0.01   Mulai
 0.23   Teks 200%,"10Z / Aktifkan sinkronisasi, teks 200%   ·   SINK-2 SINK-14 PRIV-7",Right,"10Z / Aktifkan sinkronisasi, teks 200%   ·   SINK-2 SINK-14 PRIV-7","11Z / Sinkronisasi, teks 200%   ·   SINK-8",0.23   Teks 200%
-0.23   Teks 200%,"10Z / Aktifkan sinkronisasi, teks 200%   ·   SINK-2 SINK-14 PRIV-7",Left,"10Z / Aktifkan sinkronisasi, teks 200%   ·   SINK-2 SINK-14 PRIV-7",03 / Beranda   ·   UMUM-1,0.01   Mulai
-0.23   Teks 200%,"10Z / Aktifkan sinkronisasi, teks 200%   ·   SINK-2 SINK-14 PRIV-7",Status,Hening/Status/Entry,03 / Beranda   ·   UMUM-1,0.01   Mulai
 0.23   Teks 200%,"10Z / Aktifkan sinkronisasi, teks 200%   ·   SINK-2 SINK-14 PRIV-7",Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
 0.23   Teks 200%,"10Z / Aktifkan sinkronisasi, teks 200%   ·   SINK-2 SINK-14 PRIV-7",Title,Title,"11Z / Sinkronisasi, teks 200%   ·   SINK-8",0.23   Teks 200%
 0.23   Teks 200%,"10Z / Aktifkan sinkronisasi, teks 200%   ·   SINK-2 SINK-14 PRIV-7",Control,Teks 200%/Tombol,"31Z / Simpan kode, teks 200%   ·   SINK-15",0.23   Teks 200%
@@ -1062,7 +1260,7 @@
 0.23   Teks 200%,"11Z / Sinkronisasi, teks 200%   ·   SINK-8",Title,Title,"25Z / Login dibatasi, teks 200%   ·   AMAN-4",0.23   Teks 200%
 0.23   Teks 200%,"11Z / Sinkronisasi, teks 200%   ·   SINK-8",Control,Teks 200%/Tombol,"11A / Sedang mengirim   ·   SINK-4, SINK-8",0.05   Sinkronisasi
 0.23   Teks 200%,"11Z / Sinkronisasi, teks 200%   ·   SINK-8",Control,Teks 200%/Baris,35 / Kode pemulihan   ·   SINK-19,0.20   Kode pemulihan baru
-0.23   Teks 200%,"11Z / Sinkronisasi, teks 200%   ·   SINK-8",Control,Teks 200%/Baris,"36Z / HP di akunmu, teks 200%   ·   E-1 SINK-16",0.23   Teks 200%
+0.23   Teks 200%,"11Z / Sinkronisasi, teks 200%   ·   SINK-8",Control,Teks 200%/Baris,"36Z / HP di akunmu, teks 200%   ·   SINK-23 SINK-16",0.23   Teks 200%
 0.23   Teks 200%,"25Z / Login dibatasi, teks 200%   ·   AMAN-4",Right,"25Z / Login dibatasi, teks 200%   ·   AMAN-4","31Z / Simpan kode, teks 200%   ·   SINK-15",0.23   Teks 200%
 0.23   Teks 200%,"25Z / Login dibatasi, teks 200%   ·   AMAN-4",Left,"25Z / Login dibatasi, teks 200%   ·   AMAN-4","11Z / Sinkronisasi, teks 200%   ·   SINK-8",0.23   Teks 200%
 0.23   Teks 200%,"25Z / Login dibatasi, teks 200%   ·   AMAN-4",Status,Hening/Status/Entry,"11Z / Sinkronisasi, teks 200%   ·   SINK-8",0.23   Teks 200%
@@ -1099,19 +1297,178 @@
 0.23   Teks 200%,"32Y / Ketik kode, teks 200%   ·   SINK-16",Title,Title,"34Z / Hapus salinan, teks 200%   ·   SINK-18",0.23   Teks 200%
 0.23   Teks 200%,"32Y / Ketik kode, teks 200%   ·   SINK-16",Control,Teks 200%/Tombol,32G / Membuka catatanmu   ·   SINK-16,0.17   HP baru masih terkunci
 0.23   Teks 200%,"32Y / Ketik kode, teks 200%   ·   SINK-16",Control,Teks 200%/Tombol,32A / Pindai QR ini   ·   SINK-16,0.17   HP baru masih terkunci
-0.23   Teks 200%,"34Z / Hapus salinan, teks 200%   ·   SINK-18",Right,"34Z / Hapus salinan, teks 200%   ·   SINK-18","36Z / HP di akunmu, teks 200%   ·   E-1 SINK-16",0.23   Teks 200%
 0.23   Teks 200%,"34Z / Hapus salinan, teks 200%   ·   SINK-18",Left,"34Z / Hapus salinan, teks 200%   ·   SINK-18","32Y / Ketik kode, teks 200%   ·   SINK-16",0.23   Teks 200%
+0.23   Teks 200%,"34Z / Hapus salinan, teks 200%   ·   SINK-18",Right,"34Z / Hapus salinan, teks 200%   ·   SINK-18","12Z / Pilih versi, teks 200%   ·   SINK-5",0.23   Teks 200%
 0.23   Teks 200%,"34Z / Hapus salinan, teks 200%   ·   SINK-18",Status,Hening/Status/Entry,"32Y / Ketik kode, teks 200%   ·   SINK-16",0.23   Teks 200%
 0.23   Teks 200%,"34Z / Hapus salinan, teks 200%   ·   SINK-18",Back,Back,34 / HP dan kode hilang   ·   SINK-18,0.19   Semua HP dan kode hilang
-0.23   Teks 200%,"34Z / Hapus salinan, teks 200%   ·   SINK-18",Title,Title,"36Z / HP di akunmu, teks 200%   ·   E-1 SINK-16",0.23   Teks 200%
+0.23   Teks 200%,"34Z / Hapus salinan, teks 200%   ·   SINK-18",Title,Title,"12Z / Pilih versi, teks 200%   ·   SINK-5",0.23   Teks 200%
 0.23   Teks 200%,"34Z / Hapus salinan, teks 200%   ·   SINK-18",Control,Teks 200%/Tombol,34C / Akunmu siap dimulai lagi   ·   SINK-18,0.19   Semua HP dan kode hilang
 0.23   Teks 200%,"34Z / Hapus salinan, teks 200%   ·   SINK-18",Control,Teks 200%/Tombol,34 / HP dan kode hilang   ·   SINK-18,0.19   Semua HP dan kode hilang
-0.23   Teks 200%,"36Z / HP di akunmu, teks 200%   ·   E-1 SINK-16",Left,"36Z / HP di akunmu, teks 200%   ·   E-1 SINK-16","34Z / Hapus salinan, teks 200%   ·   SINK-18",0.23   Teks 200%
-0.23   Teks 200%,"36Z / HP di akunmu, teks 200%   ·   E-1 SINK-16",Status,Hening/Status/Entry,"34Z / Hapus salinan, teks 200%   ·   SINK-18",0.23   Teks 200%
-0.23   Teks 200%,"36Z / HP di akunmu, teks 200%   ·   E-1 SINK-16",Back,Back,"11Z / Sinkronisasi, teks 200%   ·   SINK-8",0.23   Teks 200%
-0.23   Teks 200%,"36Z / HP di akunmu, teks 200%   ·   E-1 SINK-16",Control,Teks 200%/HP,36A / Lepas Redmi 13?   ·   E-1,0.21   HP di akunmu
-0.23   Teks 200%,"36Z / HP di akunmu, teks 200%   ·   E-1 SINK-16",Control,Teks 200%/HP,36A / Lepas Redmi 13?   ·   E-1,0.21   HP di akunmu
-0.23   Teks 200%,"36Z / HP di akunmu, teks 200%   ·   E-1 SINK-16",Control,Teks 200%/Tombol,33 / Pindai QR di HP baru   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.23   Teks 200%,"36Z / HP di akunmu, teks 200%   ·   SINK-23 SINK-16",Left,"36Z / HP di akunmu, teks 200%   ·   SINK-23 SINK-16","19Z / Catatan di HP ini, teks 200%   ·   DATA-4",0.23   Teks 200%
+0.23   Teks 200%,"36Z / HP di akunmu, teks 200%   ·   SINK-23 SINK-16",Right,"36Z / HP di akunmu, teks 200%   ·   SINK-23 SINK-16",11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,0.24   Data yang perlu dipilih
+0.23   Teks 200%,"36Z / HP di akunmu, teks 200%   ·   SINK-23 SINK-16",Status,Hening/Status/Entry,"19Z / Catatan di HP ini, teks 200%   ·   DATA-4",0.23   Teks 200%
+0.23   Teks 200%,"36Z / HP di akunmu, teks 200%   ·   SINK-23 SINK-16",Back,Back,"11Z / Sinkronisasi, teks 200%   ·   SINK-8",0.23   Teks 200%
+0.23   Teks 200%,"36Z / HP di akunmu, teks 200%   ·   SINK-23 SINK-16",Title,Title,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,0.24   Data yang perlu dipilih
+0.23   Teks 200%,"36Z / HP di akunmu, teks 200%   ·   SINK-23 SINK-16",Control,Teks 200%/HP,36A / Lepas Redmi 13?   ·   SINK-23,0.21   HP di akunmu
+0.23   Teks 200%,"36Z / HP di akunmu, teks 200%   ·   SINK-23 SINK-16",Control,Teks 200%/HP,36A / Lepas Redmi 13?   ·   SINK-23,0.21   HP di akunmu
+0.23   Teks 200%,"36Z / HP di akunmu, teks 200%   ·   SINK-23 SINK-16",Control,Teks 200%/Tombol,33 / Pindai QR di HP baru   ·   SINK-16,0.18   Hubungkan HP baru dari HP lama
+0.23   Teks 200%,"12Z / Pilih versi, teks 200%   ·   SINK-5",Left,"12Z / Pilih versi, teks 200%   ·   SINK-5","34Z / Hapus salinan, teks 200%   ·   SINK-18",0.23   Teks 200%
+0.23   Teks 200%,"12Z / Pilih versi, teks 200%   ·   SINK-5",Right,"12Z / Pilih versi, teks 200%   ·   SINK-5","19Z / Catatan di HP ini, teks 200%   ·   DATA-4",0.23   Teks 200%
+0.23   Teks 200%,"12Z / Pilih versi, teks 200%   ·   SINK-5",Status,Hening/Status/Entry,"34Z / Hapus salinan, teks 200%   ·   SINK-18",0.23   Teks 200%
+0.23   Teks 200%,"12Z / Pilih versi, teks 200%   ·   SINK-5",Back,Back,"11B / Ada yang perlu dipilih   ·   SINK-5, SINK-6",0.05   Sinkronisasi
+0.23   Teks 200%,"12Z / Pilih versi, teks 200%   ·   SINK-5",Title,Title,"19Z / Catatan di HP ini, teks 200%   ·   DATA-4",0.23   Teks 200%
+0.23   Teks 200%,"12Z / Pilih versi, teks 200%   ·   SINK-5",Control,Teks 200%/Tombol,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,0.24   Data yang perlu dipilih
+0.23   Teks 200%,"19Z / Catatan di HP ini, teks 200%   ·   DATA-4",Left,"19Z / Catatan di HP ini, teks 200%   ·   DATA-4","12Z / Pilih versi, teks 200%   ·   SINK-5",0.23   Teks 200%
+0.23   Teks 200%,"19Z / Catatan di HP ini, teks 200%   ·   DATA-4",Right,"19Z / Catatan di HP ini, teks 200%   ·   DATA-4","36Z / HP di akunmu, teks 200%   ·   SINK-23 SINK-16",0.23   Teks 200%
+0.23   Teks 200%,"19Z / Catatan di HP ini, teks 200%   ·   DATA-4",Status,Hening/Status/Entry,"12Z / Pilih versi, teks 200%   ·   SINK-5",0.23   Teks 200%
+0.23   Teks 200%,"19Z / Catatan di HP ini, teks 200%   ·   DATA-4",Back,Back,19 / Hapus akun   ·   DATA-4 DATA-5,0.08   Hapus akun dan data
+0.23   Teks 200%,"19Z / Catatan di HP ini, teks 200%   ·   DATA-4",Title,Title,"36Z / HP di akunmu, teks 200%   ·   SINK-23 SINK-16",0.23   Teks 200%
+0.23   Teks 200%,"19Z / Catatan di HP ini, teks 200%   ·   DATA-4",Control,Teks 200%/Tombol,19G / Kata sandi sebelum hapus semuanya   ·   DATA-4 AMAN-4,0.08   Hapus akun dan data
+0.23   Teks 200%,"19Z / Catatan di HP ini, teks 200%   ·   DATA-4",Control,Teks 200%/Tombol,17 / Tentang data   ·   DATA-1 DATA-4 DATA-6,0.07   Informasi dan ekspor
+0.24   Data yang perlu dipilih,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,Right,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,11E / Tanda di Transaksi   ·   SINK-5 SINK-6 AKSES-1,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,Left,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,"11B / Ada yang perlu dipilih   ·   SINK-5, SINK-6",0.05   Sinkronisasi
+0.24   Data yang perlu dipilih,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,Status,Hening/Status/Entry,"11B / Ada yang perlu dipilih   ·   SINK-5, SINK-6",0.05   Sinkronisasi
+0.24   Data yang perlu dipilih,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,Back,Back,"11B / Ada yang perlu dipilih   ·   SINK-5, SINK-6",0.05   Sinkronisasi
+0.24   Data yang perlu dipilih,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,Title,Pengaturan,11E / Tanda di Transaksi   ·   SINK-5 SINK-6 AKSES-1,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,Control,Pengaturan/Baris/Buka,12E / Tiga versi catatan   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,Control,Pengaturan/Baris/Buka,12A / Saldo awal dompet   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,Control,Pengaturan/Baris/Buka,12B / Nama kategori   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,Control,Pengaturan/Baris/Buka,12D / Nama favorit   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,Control,Pengaturan/Baris/Buka,12G / Dua perubahan dan satu hapus   ·   SINK-6,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,11E / Tanda di Transaksi   ·   SINK-5 SINK-6 AKSES-1,Left,11E / Tanda di Transaksi   ·   SINK-5 SINK-6 AKSES-1,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,11E / Tanda di Transaksi   ·   SINK-5 SINK-6 AKSES-1,Right,11E / Tanda di Transaksi   ·   SINK-5 SINK-6 AKSES-1,11F / Tanda di Dompet   ·   SINK-5 AKSES-1,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,11E / Tanda di Transaksi   ·   SINK-5 SINK-6 AKSES-1,Status,Hening/Status/Entry,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,11E / Tanda di Transaksi   ·   SINK-5 SINK-6 AKSES-1,Back,Back,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,11E / Tanda di Transaksi   ·   SINK-5 SINK-6 AKSES-1,Title,Pengaturan,11F / Tanda di Dompet   ·   SINK-5 AKSES-1,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,11E / Tanda di Transaksi   ·   SINK-5 SINK-6 AKSES-1,Control,Riwayat/Baris/Perlu dipilih,12E / Tiga versi catatan   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,11E / Tanda di Transaksi   ·   SINK-5 SINK-6 AKSES-1,Control,Riwayat/Baris/Perlu dipilih,12G / Dua perubahan dan satu hapus   ·   SINK-6,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,11F / Tanda di Dompet   ·   SINK-5 AKSES-1,Left,11F / Tanda di Dompet   ·   SINK-5 AKSES-1,11E / Tanda di Transaksi   ·   SINK-5 SINK-6 AKSES-1,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,11F / Tanda di Dompet   ·   SINK-5 AKSES-1,Right,11F / Tanda di Dompet   ·   SINK-5 AKSES-1,12A / Saldo awal dompet   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,11F / Tanda di Dompet   ·   SINK-5 AKSES-1,Status,Hening/Status/Entry,11E / Tanda di Transaksi   ·   SINK-5 SINK-6 AKSES-1,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,11F / Tanda di Dompet   ·   SINK-5 AKSES-1,Back,Back,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,11F / Tanda di Dompet   ·   SINK-5 AKSES-1,Title,Pengaturan,12A / Saldo awal dompet   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,11F / Tanda di Dompet   ·   SINK-5 AKSES-1,Control,Riwayat/Baris/Perlu dipilih,12A / Saldo awal dompet   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12A / Saldo awal dompet   ·   SINK-5,Left,12A / Saldo awal dompet   ·   SINK-5,11F / Tanda di Dompet   ·   SINK-5 AKSES-1,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12A / Saldo awal dompet   ·   SINK-5,Right,12A / Saldo awal dompet   ·   SINK-5,12B / Nama kategori   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12A / Saldo awal dompet   ·   SINK-5,Status,Hening/Status/Entry,11F / Tanda di Dompet   ·   SINK-5 AKSES-1,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12A / Saldo awal dompet   ·   SINK-5,Back,Back,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12A / Saldo awal dompet   ·   SINK-5,Title,Pengaturan,12B / Nama kategori   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12A / Saldo awal dompet   ·   SINK-5,Control,Action/Button,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12A / Saldo awal dompet   ·   SINK-5,Control,Action/Button,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12B / Nama kategori   ·   SINK-5,Left,12B / Nama kategori   ·   SINK-5,12A / Saldo awal dompet   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12B / Nama kategori   ·   SINK-5,Right,12B / Nama kategori   ·   SINK-5,12C / Nama baru atau arsip   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12B / Nama kategori   ·   SINK-5,Status,Hening/Status/Entry,12A / Saldo awal dompet   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12B / Nama kategori   ·   SINK-5,Back,Back,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12B / Nama kategori   ·   SINK-5,Title,Pengaturan,12C / Nama baru atau arsip   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12B / Nama kategori   ·   SINK-5,Control,Action/Button,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12B / Nama kategori   ·   SINK-5,Control,Action/Button,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12C / Nama baru atau arsip   ·   SINK-5,Left,12C / Nama baru atau arsip   ·   SINK-5,12B / Nama kategori   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12C / Nama baru atau arsip   ·   SINK-5,Right,12C / Nama baru atau arsip   ·   SINK-5,12D / Nama favorit   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12C / Nama baru atau arsip   ·   SINK-5,Status,Hening/Status/Entry,12B / Nama kategori   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12C / Nama baru atau arsip   ·   SINK-5,Back,Back,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12C / Nama baru atau arsip   ·   SINK-5,Title,Pengaturan,12D / Nama favorit   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12C / Nama baru atau arsip   ·   SINK-5,Control,Action/Button,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12C / Nama baru atau arsip   ·   SINK-5,Control,Action/Button,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12D / Nama favorit   ·   SINK-5,Left,12D / Nama favorit   ·   SINK-5,12C / Nama baru atau arsip   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12D / Nama favorit   ·   SINK-5,Right,12D / Nama favorit   ·   SINK-5,12E / Tiga versi catatan   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12D / Nama favorit   ·   SINK-5,Status,Hening/Status/Entry,12C / Nama baru atau arsip   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12D / Nama favorit   ·   SINK-5,Back,Back,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12D / Nama favorit   ·   SINK-5,Title,Pengaturan,12E / Tiga versi catatan   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12D / Nama favorit   ·   SINK-5,Control,Action/Button,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12D / Nama favorit   ·   SINK-5,Control,Action/Button,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12E / Tiga versi catatan   ·   SINK-5,Left,12E / Tiga versi catatan   ·   SINK-5,12D / Nama favorit   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12E / Tiga versi catatan   ·   SINK-5,Right,12E / Tiga versi catatan   ·   SINK-5,12F / Satu versi dipilih   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12E / Tiga versi catatan   ·   SINK-5,Status,Hening/Status/Entry,12D / Nama favorit   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12E / Tiga versi catatan   ·   SINK-5,Back,Back,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12E / Tiga versi catatan   ·   SINK-5,Title,Pengaturan,12F / Satu versi dipilih   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12E / Tiga versi catatan   ·   SINK-5,Control,Bersama/Pilihan/Biasa,12F / Satu versi dipilih   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12E / Tiga versi catatan   ·   SINK-5,Control,Bersama/Pilihan/Biasa,12F / Satu versi dipilih   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12E / Tiga versi catatan   ·   SINK-5,Control,Bersama/Pilihan/Biasa,12F / Satu versi dipilih   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12E / Tiga versi catatan   ·   SINK-5,Control,Action/Button,12F / Satu versi dipilih   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12F / Satu versi dipilih   ·   SINK-5,Left,12F / Satu versi dipilih   ·   SINK-5,12E / Tiga versi catatan   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12F / Satu versi dipilih   ·   SINK-5,Right,12F / Satu versi dipilih   ·   SINK-5,12G / Dua perubahan dan satu hapus   ·   SINK-6,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12F / Satu versi dipilih   ·   SINK-5,Status,Hening/Status/Entry,12E / Tiga versi catatan   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12F / Satu versi dipilih   ·   SINK-5,Back,Back,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12F / Satu versi dipilih   ·   SINK-5,Title,Pengaturan,12G / Dua perubahan dan satu hapus   ·   SINK-6,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12F / Satu versi dipilih   ·   SINK-5,Control,Bersama/Pilihan/Biasa,12F / Satu versi dipilih   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12F / Satu versi dipilih   ·   SINK-5,Control,Bersama/Pilihan/Biasa,12F / Satu versi dipilih   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12F / Satu versi dipilih   ·   SINK-5,Control,Bersama/Pilihan/Aktif,12F / Satu versi dipilih   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12F / Satu versi dipilih   ·   SINK-5,Control,Action/Button,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12G / Dua perubahan dan satu hapus   ·   SINK-6,Left,12G / Dua perubahan dan satu hapus   ·   SINK-6,12F / Satu versi dipilih   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12G / Dua perubahan dan satu hapus   ·   SINK-6,Right,12G / Dua perubahan dan satu hapus   ·   SINK-6,12H / Tiga versi dompet   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12G / Dua perubahan dan satu hapus   ·   SINK-6,Status,Hening/Status/Entry,12F / Satu versi dipilih   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12G / Dua perubahan dan satu hapus   ·   SINK-6,Back,Back,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12G / Dua perubahan dan satu hapus   ·   SINK-6,Title,Pengaturan,12H / Tiga versi dompet   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12G / Dua perubahan dan satu hapus   ·   SINK-6,Control,Action/Button,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12H / Tiga versi dompet   ·   SINK-5,Left,12H / Tiga versi dompet   ·   SINK-5,12G / Dua perubahan dan satu hapus   ·   SINK-6,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12H / Tiga versi dompet   ·   SINK-5,Right,12H / Tiga versi dompet   ·   SINK-5,13A / Favorit dihapus dan diubah   ·   SINK-6,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12H / Tiga versi dompet   ·   SINK-5,Status,Hening/Status/Entry,12G / Dua perubahan dan satu hapus   ·   SINK-6,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12H / Tiga versi dompet   ·   SINK-5,Back,Back,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12H / Tiga versi dompet   ·   SINK-5,Title,Pengaturan,13A / Favorit dihapus dan diubah   ·   SINK-6,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,12H / Tiga versi dompet   ·   SINK-5,Control,Action/Button,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,13A / Favorit dihapus dan diubah   ·   SINK-6,Left,13A / Favorit dihapus dan diubah   ·   SINK-6,12H / Tiga versi dompet   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,13A / Favorit dihapus dan diubah   ·   SINK-6,Right,13A / Favorit dihapus dan diubah   ·   SINK-6,38 / HP ditambahkan   ·   SINK-23 PRIV-1,0.25   Pemberitahuan di HP lain
+0.24   Data yang perlu dipilih,13A / Favorit dihapus dan diubah   ·   SINK-6,Status,Hening/Status/Entry,12H / Tiga versi dompet   ·   SINK-5,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,13A / Favorit dihapus dan diubah   ·   SINK-6,Back,Back,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,13A / Favorit dihapus dan diubah   ·   SINK-6,Title,Pengaturan,38 / HP ditambahkan   ·   SINK-23 PRIV-1,0.25   Pemberitahuan di HP lain
+0.24   Data yang perlu dipilih,13A / Favorit dihapus dan diubah   ·   SINK-6,Control,Action/Button,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,0.24   Data yang perlu dipilih
+0.24   Data yang perlu dipilih,13A / Favorit dihapus dan diubah   ·   SINK-6,Control,Action/Button,11D / Lima data perlu dipilih   ·   SINK-5 SINK-6,0.24   Data yang perlu dipilih
+0.25   Pemberitahuan di HP lain,38 / HP ditambahkan   ·   SINK-23 PRIV-1,Right,38 / HP ditambahkan   ·   SINK-23 PRIV-1,38A / HP dilepas dan kode diganti   ·   SINK-23 PRIV-1,0.25   Pemberitahuan di HP lain
+0.25   Pemberitahuan di HP lain,38 / HP ditambahkan   ·   SINK-23 PRIV-1,Left,38 / HP ditambahkan   ·   SINK-23 PRIV-1,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.25   Pemberitahuan di HP lain,38 / HP ditambahkan   ·   SINK-23 PRIV-1,Status,Hening/Status/Entry,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.25   Pemberitahuan di HP lain,38 / HP ditambahkan   ·   SINK-23 PRIV-1,Title,Pengaturan,38A / HP dilepas dan kode diganti   ·   SINK-23 PRIV-1,0.25   Pemberitahuan di HP lain
+0.25   Pemberitahuan di HP lain,38 / HP ditambahkan   ·   SINK-23 PRIV-1,Control,Beranda/Glance,16D / Dompet tahap 1   ·   CAT-1,1.25   Kelola dan arsipkan dompet
+0.25   Pemberitahuan di HP lain,38 / HP ditambahkan   ·   SINK-23 PRIV-1,Control,Buka,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,0.21   HP di akunmu
+0.25   Pemberitahuan di HP lain,38 / HP ditambahkan   ·   SINK-23 PRIV-1,Control,Tutup,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.25   Pemberitahuan di HP lain,38 / HP ditambahkan   ·   SINK-23 PRIV-1,Control,Beranda/Agenda section,"11B / Transaksi, semua jenis   ·   CAT-4 CAT-5 4.3",1.17   Detail tiap jenis
+0.25   Pemberitahuan di HP lain,38 / HP ditambahkan   ·   SINK-23 PRIV-1,Control,List/Row,"11B / Transaksi, semua jenis   ·   CAT-4 CAT-5 4.3",1.17   Detail tiap jenis
+0.25   Pemberitahuan di HP lain,38 / HP ditambahkan   ·   SINK-23 PRIV-1,Control,List/Row,"11B / Transaksi, semua jenis   ·   CAT-4 CAT-5 4.3",1.17   Detail tiap jenis
+0.25   Pemberitahuan di HP lain,38 / HP ditambahkan   ·   SINK-23 PRIV-1,Title,Shell/Header action,05F / Pengaturan tahap 1   ·   UMUM-7,0.13   Pengaturan dan bagian tahap berikutnya
+0.25   Pemberitahuan di HP lain,38A / HP dilepas dan kode diganti   ·   SINK-23 PRIV-1,Left,38A / HP dilepas dan kode diganti   ·   SINK-23 PRIV-1,38 / HP ditambahkan   ·   SINK-23 PRIV-1,0.25   Pemberitahuan di HP lain
+0.25   Pemberitahuan di HP lain,38A / HP dilepas dan kode diganti   ·   SINK-23 PRIV-1,Right,38A / HP dilepas dan kode diganti   ·   SINK-23 PRIV-1,38B / Kode pemulihan diganti   ·   SINK-23 PRIV-1,0.25   Pemberitahuan di HP lain
+0.25   Pemberitahuan di HP lain,38A / HP dilepas dan kode diganti   ·   SINK-23 PRIV-1,Status,Hening/Status/Entry,38 / HP ditambahkan   ·   SINK-23 PRIV-1,0.25   Pemberitahuan di HP lain
+0.25   Pemberitahuan di HP lain,38A / HP dilepas dan kode diganti   ·   SINK-23 PRIV-1,Title,Pengaturan,38B / Kode pemulihan diganti   ·   SINK-23 PRIV-1,0.25   Pemberitahuan di HP lain
+0.25   Pemberitahuan di HP lain,38A / HP dilepas dan kode diganti   ·   SINK-23 PRIV-1,Control,Beranda/Glance,16D / Dompet tahap 1   ·   CAT-1,1.25   Kelola dan arsipkan dompet
+0.25   Pemberitahuan di HP lain,38A / HP dilepas dan kode diganti   ·   SINK-23 PRIV-1,Control,Buka,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,0.21   HP di akunmu
+0.25   Pemberitahuan di HP lain,38A / HP dilepas dan kode diganti   ·   SINK-23 PRIV-1,Control,Tutup,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.25   Pemberitahuan di HP lain,38A / HP dilepas dan kode diganti   ·   SINK-23 PRIV-1,Control,Beranda/Agenda section,"11B / Transaksi, semua jenis   ·   CAT-4 CAT-5 4.3",1.17   Detail tiap jenis
+0.25   Pemberitahuan di HP lain,38A / HP dilepas dan kode diganti   ·   SINK-23 PRIV-1,Control,List/Row,"11B / Transaksi, semua jenis   ·   CAT-4 CAT-5 4.3",1.17   Detail tiap jenis
+0.25   Pemberitahuan di HP lain,38A / HP dilepas dan kode diganti   ·   SINK-23 PRIV-1,Control,List/Row,"11B / Transaksi, semua jenis   ·   CAT-4 CAT-5 4.3",1.17   Detail tiap jenis
+0.25   Pemberitahuan di HP lain,38A / HP dilepas dan kode diganti   ·   SINK-23 PRIV-1,Title,Shell/Header action,05F / Pengaturan tahap 1   ·   UMUM-7,0.13   Pengaturan dan bagian tahap berikutnya
+0.25   Pemberitahuan di HP lain,38B / Kode pemulihan diganti   ·   SINK-23 PRIV-1,Left,38B / Kode pemulihan diganti   ·   SINK-23 PRIV-1,38A / HP dilepas dan kode diganti   ·   SINK-23 PRIV-1,0.25   Pemberitahuan di HP lain
+0.25   Pemberitahuan di HP lain,38B / Kode pemulihan diganti   ·   SINK-23 PRIV-1,Right,38B / Kode pemulihan diganti   ·   SINK-23 PRIV-1,38C / HP keluar sendiri   ·   SINK-23 PRIV-1,0.25   Pemberitahuan di HP lain
+0.25   Pemberitahuan di HP lain,38B / Kode pemulihan diganti   ·   SINK-23 PRIV-1,Status,Hening/Status/Entry,38A / HP dilepas dan kode diganti   ·   SINK-23 PRIV-1,0.25   Pemberitahuan di HP lain
+0.25   Pemberitahuan di HP lain,38B / Kode pemulihan diganti   ·   SINK-23 PRIV-1,Title,Pengaturan,38C / HP keluar sendiri   ·   SINK-23 PRIV-1,0.25   Pemberitahuan di HP lain
+0.25   Pemberitahuan di HP lain,38B / Kode pemulihan diganti   ·   SINK-23 PRIV-1,Control,Beranda/Glance,16D / Dompet tahap 1   ·   CAT-1,1.25   Kelola dan arsipkan dompet
+0.25   Pemberitahuan di HP lain,38B / Kode pemulihan diganti   ·   SINK-23 PRIV-1,Control,Buka,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,0.21   HP di akunmu
+0.25   Pemberitahuan di HP lain,38B / Kode pemulihan diganti   ·   SINK-23 PRIV-1,Control,Tutup,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.25   Pemberitahuan di HP lain,38B / Kode pemulihan diganti   ·   SINK-23 PRIV-1,Control,Beranda/Agenda section,"11B / Transaksi, semua jenis   ·   CAT-4 CAT-5 4.3",1.17   Detail tiap jenis
+0.25   Pemberitahuan di HP lain,38B / Kode pemulihan diganti   ·   SINK-23 PRIV-1,Control,List/Row,"11B / Transaksi, semua jenis   ·   CAT-4 CAT-5 4.3",1.17   Detail tiap jenis
+0.25   Pemberitahuan di HP lain,38B / Kode pemulihan diganti   ·   SINK-23 PRIV-1,Control,List/Row,"11B / Transaksi, semua jenis   ·   CAT-4 CAT-5 4.3",1.17   Detail tiap jenis
+0.25   Pemberitahuan di HP lain,38B / Kode pemulihan diganti   ·   SINK-23 PRIV-1,Title,Shell/Header action,05F / Pengaturan tahap 1   ·   UMUM-7,0.13   Pengaturan dan bagian tahap berikutnya
+0.25   Pemberitahuan di HP lain,38C / HP keluar sendiri   ·   SINK-23 PRIV-1,Left,38C / HP keluar sendiri   ·   SINK-23 PRIV-1,38B / Kode pemulihan diganti   ·   SINK-23 PRIV-1,0.25   Pemberitahuan di HP lain
+0.25   Pemberitahuan di HP lain,38C / HP keluar sendiri   ·   SINK-23 PRIV-1,Right,38C / HP keluar sendiri   ·   SINK-23 PRIV-1,"39 / Nominal terlihat, 360 x 640   ·   AKSES-3 CAT-13","0.26   Isian nominal di layar kecil, teks 200%"
+0.25   Pemberitahuan di HP lain,38C / HP keluar sendiri   ·   SINK-23 PRIV-1,Status,Hening/Status/Entry,38B / Kode pemulihan diganti   ·   SINK-23 PRIV-1,0.25   Pemberitahuan di HP lain
+0.25   Pemberitahuan di HP lain,38C / HP keluar sendiri   ·   SINK-23 PRIV-1,Title,Pengaturan,"39 / Nominal terlihat, 360 x 640   ·   AKSES-3 CAT-13","0.26   Isian nominal di layar kecil, teks 200%"
+0.25   Pemberitahuan di HP lain,38C / HP keluar sendiri   ·   SINK-23 PRIV-1,Control,Beranda/Glance,16D / Dompet tahap 1   ·   CAT-1,1.25   Kelola dan arsipkan dompet
+0.25   Pemberitahuan di HP lain,38C / HP keluar sendiri   ·   SINK-23 PRIV-1,Control,Buka,36 / HP di akunmu   ·   SINK-23 AMAN-4 SINK-16,0.21   HP di akunmu
+0.25   Pemberitahuan di HP lain,38C / HP keluar sendiri   ·   SINK-23 PRIV-1,Control,Tutup,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.25   Pemberitahuan di HP lain,38C / HP keluar sendiri   ·   SINK-23 PRIV-1,Control,Beranda/Agenda section,"11B / Transaksi, semua jenis   ·   CAT-4 CAT-5 4.3",1.17   Detail tiap jenis
+0.25   Pemberitahuan di HP lain,38C / HP keluar sendiri   ·   SINK-23 PRIV-1,Control,List/Row,"11B / Transaksi, semua jenis   ·   CAT-4 CAT-5 4.3",1.17   Detail tiap jenis
+0.25   Pemberitahuan di HP lain,38C / HP keluar sendiri   ·   SINK-23 PRIV-1,Control,List/Row,"11B / Transaksi, semua jenis   ·   CAT-4 CAT-5 4.3",1.17   Detail tiap jenis
+0.25   Pemberitahuan di HP lain,38C / HP keluar sendiri   ·   SINK-23 PRIV-1,Title,Shell/Header action,05F / Pengaturan tahap 1   ·   UMUM-7,0.13   Pengaturan dan bagian tahap berikutnya
+"0.26   Isian nominal di layar kecil, teks 200%","39 / Nominal terlihat, 360 x 640   ·   AKSES-3 CAT-13",Right,"39 / Nominal terlihat, 360 x 640   ·   AKSES-3 CAT-13",39A / Digulir ke kategori dan dompet   ·   AKSES-3 CAT-13,"0.26   Isian nominal di layar kecil, teks 200%"
+"0.26   Isian nominal di layar kecil, teks 200%","39 / Nominal terlihat, 360 x 640   ·   AKSES-3 CAT-13",Left,"39 / Nominal terlihat, 360 x 640   ·   AKSES-3 CAT-13",01C / Siap disimpan   ·   CAT-8 CAT-11 CAT-13,1.01   Catat transaksi
+"0.26   Isian nominal di layar kecil, teks 200%","39 / Nominal terlihat, 360 x 640   ·   AKSES-3 CAT-13",Control,Teks 200%/Nama 360,39A / Digulir ke kategori dan dompet   ·   AKSES-3 CAT-13,"0.26   Isian nominal di layar kecil, teks 200%"
+"0.26   Isian nominal di layar kecil, teks 200%","39 / Nominal terlihat, 360 x 640   ·   AKSES-3 CAT-13",Title,Teks 200%/Kepala catat 360,01C / Siap disimpan   ·   CAT-8 CAT-11 CAT-13,1.01   Catat transaksi
+"0.26   Isian nominal di layar kecil, teks 200%","39 / Nominal terlihat, 360 x 640   ·   AKSES-3 CAT-13",Control,Teks 200%/Papan angka 360,39B / Kategori wajib dipilih   ·   AKSES-3 CAT-13,"0.26   Isian nominal di layar kecil, teks 200%"
+"0.26   Isian nominal di layar kecil, teks 200%",39A / Digulir ke kategori dan dompet   ·   AKSES-3 CAT-13,Left,39A / Digulir ke kategori dan dompet   ·   AKSES-3 CAT-13,"39 / Nominal terlihat, 360 x 640   ·   AKSES-3 CAT-13","0.26   Isian nominal di layar kecil, teks 200%"
+"0.26   Isian nominal di layar kecil, teks 200%",39A / Digulir ke kategori dan dompet   ·   AKSES-3 CAT-13,Right,39A / Digulir ke kategori dan dompet   ·   AKSES-3 CAT-13,39B / Kategori wajib dipilih   ·   AKSES-3 CAT-13,"0.26   Isian nominal di layar kecil, teks 200%"
+"0.26   Isian nominal di layar kecil, teks 200%",39A / Digulir ke kategori dan dompet   ·   AKSES-3 CAT-13,Control,Teks 200%/Pilihan catat 360,11G / Pilih kategori saringan   ·   CAT-5,1.21   Saringan transaksi
+"0.26   Isian nominal di layar kecil, teks 200%",39A / Digulir ke kategori dan dompet   ·   AKSES-3 CAT-13,Title,Teks 200%/Kepala catat 360,"39 / Nominal terlihat, 360 x 640   ·   AKSES-3 CAT-13","0.26   Isian nominal di layar kecil, teks 200%"
+"0.26   Isian nominal di layar kecil, teks 200%",39A / Digulir ke kategori dan dompet   ·   AKSES-3 CAT-13,Control,Teks 200%/Papan angka 360,39B / Kategori wajib dipilih   ·   AKSES-3 CAT-13,"0.26   Isian nominal di layar kecil, teks 200%"
+"0.26   Isian nominal di layar kecil, teks 200%",39B / Kategori wajib dipilih   ·   AKSES-3 CAT-13,Left,39B / Kategori wajib dipilih   ·   AKSES-3 CAT-13,39A / Digulir ke kategori dan dompet   ·   AKSES-3 CAT-13,"0.26   Isian nominal di layar kecil, teks 200%"
+"0.26   Isian nominal di layar kecil, teks 200%",39B / Kategori wajib dipilih   ·   AKSES-3 CAT-13,Title,Teks 200%/Kepala catat 360,39A / Digulir ke kategori dan dompet   ·   AKSES-3 CAT-13,"0.26   Isian nominal di layar kecil, teks 200%"
 1.01   Catat transaksi,01 / Catat transaksi   ·   CAT-2 CAT-8 CAT-12,Right,01 / Catat transaksi   ·   CAT-2 CAT-8 CAT-12,01A / Nominal terisi   ·   CAT-2,1.01   Catat transaksi
 1.01   Catat transaksi,01 / Catat transaksi   ·   CAT-2 CAT-8 CAT-12,Left,01 / Catat transaksi   ·   CAT-2 CAT-8 CAT-12,27H / Kunci baru gagal   ·   AI-3 AI-4,0.10   Kunci API sendiri
 1.01   Catat transaksi,01 / Catat transaksi   ·   CAT-2 CAT-8 CAT-12,Status,Hening/Status/Entry,27H / Kunci baru gagal   ·   AI-3 AI-4,0.10   Kunci API sendiri
@@ -1156,10 +1513,10 @@
 1.01   Catat transaksi,01C / Siap disimpan   ·   CAT-8 CAT-11 CAT-13,Left,01C / Siap disimpan   ·   CAT-8 CAT-11 CAT-13,01B / Favorit dipilih   ·   R-3.1 R-3.3,1.01   Catat transaksi
 1.01   Catat transaksi,01C / Siap disimpan   ·   CAT-8 CAT-11 CAT-13,Right,01C / Siap disimpan   ·   CAT-8 CAT-11 CAT-13,01D / Ketik nama   ·   CAT-11,1.01   Catat transaksi
 1.01   Catat transaksi,01C / Siap disimpan   ·   CAT-8 CAT-11 CAT-13,Status,Hening/Status/Entry,01B / Favorit dipilih   ·   R-3.1 R-3.3,1.01   Catat transaksi
-1.01   Catat transaksi,01C / Siap disimpan   ·   CAT-8 CAT-11 CAT-13,Title,Tutup,03 / Beranda   ·   UMUM-1,0.01   Mulai
-1.01   Catat transaksi,01C / Siap disimpan   ·   CAT-8 CAT-11 CAT-13,Control,Ganti jenis catatan,01E / Pilih jenis catatan   ·   CAT-12,1.01   Catat transaksi
+1.01   Catat transaksi,01C / Siap disimpan   ·   CAT-8 CAT-11 CAT-13,Title,Tutup,01AR / Buang isian ini?   ·   AKSES-6 CAT-2,1.01   Catat transaksi
+1.01   Catat transaksi,01C / Siap disimpan   ·   CAT-8 CAT-11 CAT-13,Title,Ganti jenis catatan,01E / Pilih jenis catatan   ·   CAT-12,1.01   Catat transaksi
 1.01   Catat transaksi,01C / Siap disimpan   ·   CAT-8 CAT-11 CAT-13,Title,Daftar favorit,07 / Favorit   ·   R-3.1,1.03   Favorit
-1.01   Catat transaksi,01C / Siap disimpan   ·   CAT-8 CAT-11 CAT-13,Control,Foto struk,01 / Izin foto struk   ·   STRUK-9 STRUK-13,7.01   Ambil dan periksa foto
+1.01   Catat transaksi,01C / Siap disimpan   ·   CAT-8 CAT-11 CAT-13,Title,Foto struk,01 / Izin foto struk   ·   STRUK-9 STRUK-13,7.01   Ambil dan periksa foto
 1.01   Catat transaksi,01C / Siap disimpan   ·   CAT-8 CAT-11 CAT-13,Control,Tanggal dan dompet pribadi,01Z / Pilih tanggal   ·   CAT-5,1.14   Pilih tanggal
 1.01   Catat transaksi,01C / Siap disimpan   ·   CAT-8 CAT-11 CAT-13,Control,Catat/Name,01D / Ketik nama   ·   CAT-11,1.01   Catat transaksi
 1.01   Catat transaksi,01C / Siap disimpan   ·   CAT-8 CAT-11 CAT-13,Control,Tambah favorit,07A / Tambah favorit   ·   R-3.3,1.03   Favorit
@@ -2538,11 +2895,11 @@
 1.17   Detail tiap jenis,12F / Detail transfer tanpa biaya   ·   CAT-3 CAT-4,Title,Pengaturan,14E / Hapus transfer tanpa biaya   ·   CAT-4 CAT-6,1.17   Detail tiap jenis
 1.17   Detail tiap jenis,12F / Detail transfer tanpa biaya   ·   CAT-3 CAT-4,Control,Shell/Header action,14E / Hapus transfer tanpa biaya   ·   CAT-4 CAT-6,1.17   Detail tiap jenis
 1.17   Detail tiap jenis,12F / Detail transfer tanpa biaya   ·   CAT-3 CAT-4,Control,Action/Button,13Y / Ubah transfer tanpa biaya   ·   CAT-3 CAT-4 CAT-5,1.19   Ubah transfer
-1.17   Detail tiap jenis,14E / Hapus transfer tanpa biaya   ·   CAT-4 CAT-6,Right,14E / Hapus transfer tanpa biaya   ·   CAT-4 CAT-6,01 / Anggaran   ·   ANG-1 ANG-4,2.01   Atur dan salin batas
+1.17   Detail tiap jenis,14E / Hapus transfer tanpa biaya   ·   CAT-4 CAT-6,Right,14E / Hapus transfer tanpa biaya   ·   CAT-4 CAT-6,01AR / Buang isian ini?   ·   AKSES-6 CAT-2,1.01   Catat transaksi
 1.17   Detail tiap jenis,14E / Hapus transfer tanpa biaya   ·   CAT-4 CAT-6,Left,14E / Hapus transfer tanpa biaya   ·   CAT-4 CAT-6,12F / Detail transfer tanpa biaya   ·   CAT-3 CAT-4,1.17   Detail tiap jenis
 1.17   Detail tiap jenis,14E / Hapus transfer tanpa biaya   ·   CAT-4 CAT-6,Status,Hening/Status/Entry,12F / Detail transfer tanpa biaya   ·   CAT-3 CAT-4,1.17   Detail tiap jenis
 1.17   Detail tiap jenis,14E / Hapus transfer tanpa biaya   ·   CAT-4 CAT-6,Back,Back,"11B / Transaksi, semua jenis   ·   CAT-4 CAT-5 4.3",1.17   Detail tiap jenis
-1.17   Detail tiap jenis,14E / Hapus transfer tanpa biaya   ·   CAT-4 CAT-6,Title,Pengaturan,01 / Anggaran   ·   ANG-1 ANG-4,2.01   Atur dan salin batas
+1.17   Detail tiap jenis,14E / Hapus transfer tanpa biaya   ·   CAT-4 CAT-6,Title,Pengaturan,01AR / Buang isian ini?   ·   AKSES-6 CAT-2,1.01   Catat transaksi
 1.17   Detail tiap jenis,14E / Hapus transfer tanpa biaya   ·   CAT-4 CAT-6,Control,Sheet/Scrim,12F / Detail transfer tanpa biaya   ·   CAT-3 CAT-4,1.17   Detail tiap jenis
 1.17   Detail tiap jenis,14E / Hapus transfer tanpa biaya   ·   CAT-4 CAT-6,Control,Hapus,"15A / Tempat sampah, semua jenis   ·   CAT-6",1.17   Detail tiap jenis
 1.17   Detail tiap jenis,14E / Hapus transfer tanpa biaya   ·   CAT-4 CAT-6,Control,Batal,12F / Detail transfer tanpa biaya   ·   CAT-3 CAT-4,1.17   Detail tiap jenis
@@ -4046,11 +4403,13 @@
 "1.29   Kartu kredit, arsip ditolak, dan kabar dompet","17H / Kartu pribadi, lebih bayar sudah disesuaikan   ·   4.4",Control,Dompet/Action,21B / Sesuaikan saldo kartu kredit   ·   4.4,"1.29   Kartu kredit, arsip ditolak, dan kabar dompet"
 "1.29   Kartu kredit, arsip ditolak, dan kabar dompet","17H / Kartu pribadi, lebih bayar sudah disesuaikan   ·   4.4",Control,Dompet/Action,20K / Ubah dompet kartu kredit   ·   CAT-1,"1.29   Kartu kredit, arsip ditolak, dan kabar dompet"
 "1.29   Kartu kredit, arsip ditolak, dan kabar dompet","17H / Kartu pribadi, lebih bayar sudah disesuaikan   ·   4.4",Control,Dompet/Balance/Kartu kredit,"19I / Hitungan kartu, lebih bayar sudah disesuaikan   ·   4.4","1.29   Kartu kredit, arsip ditolak, dan kabar dompet"
+"1.29   Kartu kredit, arsip ditolak, dan kabar dompet","17H / Kartu pribadi, lebih bayar sudah disesuaikan   ·   4.4",Control,List/Row,"12G / Detail penyesuaian, kartu lebih bayar   ·   4.4 CAT-6",1.17   Detail tiap jenis
 "1.29   Kartu kredit, arsip ditolak, dan kabar dompet","19I / Hitungan kartu, lebih bayar sudah disesuaikan   ·   4.4",Right,"19I / Hitungan kartu, lebih bayar sudah disesuaikan   ·   4.4","20O / Ubah dompet, kartu lebih bayar   ·   CAT-1","1.29   Kartu kredit, arsip ditolak, dan kabar dompet"
 "1.29   Kartu kredit, arsip ditolak, dan kabar dompet","19I / Hitungan kartu, lebih bayar sudah disesuaikan   ·   4.4",Left,"19I / Hitungan kartu, lebih bayar sudah disesuaikan   ·   4.4","17H / Kartu pribadi, lebih bayar sudah disesuaikan   ·   4.4","1.29   Kartu kredit, arsip ditolak, dan kabar dompet"
 "1.29   Kartu kredit, arsip ditolak, dan kabar dompet","19I / Hitungan kartu, lebih bayar sudah disesuaikan   ·   4.4",Status,Hening/Status/Entry,"17H / Kartu pribadi, lebih bayar sudah disesuaikan   ·   4.4","1.29   Kartu kredit, arsip ditolak, dan kabar dompet"
 "1.29   Kartu kredit, arsip ditolak, dan kabar dompet","19I / Hitungan kartu, lebih bayar sudah disesuaikan   ·   4.4",Back,Back,"17H / Kartu pribadi, lebih bayar sudah disesuaikan   ·   4.4","1.29   Kartu kredit, arsip ditolak, dan kabar dompet"
 "1.29   Kartu kredit, arsip ditolak, dan kabar dompet","19I / Hitungan kartu, lebih bayar sudah disesuaikan   ·   4.4",Title,Pengaturan,"20O / Ubah dompet, kartu lebih bayar   ·   CAT-1","1.29   Kartu kredit, arsip ditolak, dan kabar dompet"
+"1.29   Kartu kredit, arsip ditolak, dan kabar dompet","19I / Hitungan kartu, lebih bayar sudah disesuaikan   ·   4.4",Control,List/Row,"12G / Detail penyesuaian, kartu lebih bayar   ·   4.4 CAT-6",1.17   Detail tiap jenis
 "1.29   Kartu kredit, arsip ditolak, dan kabar dompet","20O / Ubah dompet, kartu lebih bayar   ·   CAT-1",Right,"20O / Ubah dompet, kartu lebih bayar   ·   CAT-1","19G / Hitungan saldo Uang harian, belum ada catatan   ·   4.4",1.28   Ubah dompet dan hitungan saldo
 "1.29   Kartu kredit, arsip ditolak, dan kabar dompet","20O / Ubah dompet, kartu lebih bayar   ·   CAT-1",Left,"20O / Ubah dompet, kartu lebih bayar   ·   CAT-1","19I / Hitungan kartu, lebih bayar sudah disesuaikan   ·   4.4","1.29   Kartu kredit, arsip ditolak, dan kabar dompet"
 "1.29   Kartu kredit, arsip ditolak, dan kabar dompet","20O / Ubah dompet, kartu lebih bayar   ·   CAT-1",Status,Hening/Status/Entry,"19I / Hitungan kartu, lebih bayar sudah disesuaikan   ·   4.4","1.29   Kartu kredit, arsip ditolak, dan kabar dompet"
@@ -4059,10 +4418,10 @@
 "1.29   Kartu kredit, arsip ditolak, dan kabar dompet","20O / Ubah dompet, kartu lebih bayar   ·   CAT-1",Control,Action/Button,"17G / Kartu pribadi, lebih bayar   ·   CAT-1","1.29   Kartu kredit, arsip ditolak, dan kabar dompet"
 "1.29   Kartu kredit, arsip ditolak, dan kabar dompet","20O / Ubah dompet, kartu lebih bayar   ·   CAT-1",Control,Action/Button,"20N / Kartu lebih bayar, belum bisa diarsipkan   ·   CAT-1","1.29   Kartu kredit, arsip ditolak, dan kabar dompet"
 2.01   Atur dan salin batas,01 / Anggaran   ·   ANG-1 ANG-4,Right,01 / Anggaran   ·   ANG-1 ANG-4,01A / Anggaran digulir   ·   ANG-1 TAG-12,2.04   Pos dari tagihan
-2.01   Atur dan salin batas,01 / Anggaran   ·   ANG-1 ANG-4,Left,01 / Anggaran   ·   ANG-1 ANG-4,14E / Hapus transfer tanpa biaya   ·   CAT-4 CAT-6,1.17   Detail tiap jenis
-2.01   Atur dan salin batas,01 / Anggaran   ·   ANG-1 ANG-4,Status,Hening/Status/Budget,14E / Hapus transfer tanpa biaya   ·   CAT-4 CAT-6,1.17   Detail tiap jenis
-2.01   Atur dan salin batas,01 / Anggaran   ·   ANG-1 ANG-4,Title,Judul,01A / Anggaran digulir   ·   ANG-1 TAG-12,2.04   Pos dari tagihan
-2.01   Atur dan salin batas,01 / Anggaran   ·   ANG-1 ANG-4,Title,Target/Right,01B / Tambah batas   ·   ANG-1 ANG-9,2.01   Atur dan salin batas
+2.01   Atur dan salin batas,01 / Anggaran   ·   ANG-1 ANG-4,Left,01 / Anggaran   ·   ANG-1 ANG-4,"12G / Detail penyesuaian, kartu lebih bayar   ·   4.4 CAT-6",1.17   Detail tiap jenis
+2.01   Atur dan salin batas,01 / Anggaran   ·   ANG-1 ANG-4,Control,Hening/Status/Budget,"12G / Detail penyesuaian, kartu lebih bayar   ·   4.4 CAT-6",1.17   Detail tiap jenis
+2.01   Atur dan salin batas,01 / Anggaran   ·   ANG-1 ANG-4,Control,Judul,01A / Anggaran digulir   ·   ANG-1 TAG-12,2.04   Pos dari tagihan
+2.01   Atur dan salin batas,01 / Anggaran   ·   ANG-1 ANG-4,Control,Target/Right,01B / Tambah batas   ·   ANG-1 ANG-9,2.01   Atur dan salin batas
 2.01   Atur dan salin batas,01 / Anggaran   ·   ANG-1 ANG-4,Control,Kartu Makan & Minum melebihi,03 / Makan & Minum   ·   ANG-1 ANG-4,2.01   Atur dan salin batas
 2.01   Atur dan salin batas,01 / Anggaran   ·   ANG-1 ANG-4,Control,Kartu Belanja Harian,04 / Batas 80%   ·   ANG-2,2.02   Peringatan batas
 2.01   Atur dan salin batas,01 / Anggaran   ·   ANG-1 ANG-4,Control,Hening/Coverage,01C / Pindah batas dari Hiburan   ·   ANG-10,2.05   Pindah batas
