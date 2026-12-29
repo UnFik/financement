@@ -12,7 +12,9 @@ export interface BudgetState extends MoveResult {
   readonly plan: StartDayPlan;
   readonly limits: readonly PlacedLimit[];
   readonly allMoves: readonly PlacedMove[];
+  readonly hidden: ReadonlySet<string>;
   inPeriod(period: Period): PeriodLimits;
+  periods(): readonly Period[];
 }
 
 export async function readBudgetState(sql: Sql): Promise<BudgetState> {
@@ -20,11 +22,13 @@ export async function readBudgetState(sql: Sql): Promise<BudgetState> {
   const limits = await readLimits(sql);
   const allMoves = await readMoves(sql);
   const inPeriod = (period: Period) => limitsInPeriod(limits, plan, period);
-  const starts = new Set(limits.map(({ values }) => startOfLimit(values, plan)));
-  const hidden = new Set(
-    [...starts].flatMap((start) => [...inPeriod(periodAt(start, plan.changes)).hidden]),
-  );
-  return { plan, limits, allMoves, inPeriod, ...applyMoves(limits, allMoves, hidden) };
+  const periods = () =>
+    [...new Set(limits.map(({ values }) => startOfLimit(values, plan)))]
+      .sort()
+      .map((start) => periodAt(start, plan.changes));
+  const hidden = new Set(periods().flatMap((period) => [...inPeriod(period).hidden]));
+  const result = applyMoves(limits, allMoves, hidden);
+  return { plan, limits, allMoves, hidden, inPeriod, periods, ...result };
 }
 
 export function openPeriods({ changes }: StartDayPlan, today: LocalDate) {

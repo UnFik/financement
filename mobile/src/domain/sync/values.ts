@@ -20,9 +20,15 @@ function inKeyOrder(value: unknown, ignored: readonly string[]): unknown {
   );
 }
 
+function selectedDayKey(values: ItemValues): string {
+  const changes = values.changes as readonly { readonly start_day: number }[];
+  return String(changes.at(-1)?.start_day ?? 1);
+}
+
 export function comparisonKey(type: string, values: ItemValues | null): string {
   if (values === null) return 'removed';
   if (typeof values.deleted_at === 'number') return 'deleted';
+  if (type === 'start_day') return selectedDayKey(values);
   const ignored = [...alwaysIgnored, ...(ignoredByType[type] ?? [])];
   return JSON.stringify(inKeyOrder(values, ignored));
 }

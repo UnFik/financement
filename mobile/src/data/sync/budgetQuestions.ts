@@ -1,9 +1,11 @@
-import { readBudgetState, type BudgetState } from '@/data/budgets/budgetState';
+import { knownMoves, readBudgetState, type BudgetState } from '@/data/budgets/budgetState';
+import { startDayId } from '@/data/budgets/ids';
 import { writeMove } from '@/data/budgets/moves';
+import { saveLimitRow } from '@/data/budgets/rows';
 import { withBudgetWarnings } from '@/data/budgets/warnings';
 import type { Sql } from '@/data/database/types';
 import type { NewWarning } from '@/data/types';
-import type { LimitValues, MoveValues } from '@/domain/budgets/budgetValues';
+import type { LimitValues, MoveValues, PlacedLimit } from '@/domain/budgets/budgetValues';
 import { moveConflicts, selectedMove, type MoveConflict } from '@/domain/budgets/moveChoice';
 import { startOfLimit } from '@/domain/budgets/periodLimits';
 import type { LocalDate } from '@/domain/localDate';
@@ -15,7 +17,7 @@ import {
   readPhoneNames,
   readQuestions,
   selectVersion,
-  type LimitItem,
+  type BudgetItem,
   type SelectionResult,
 } from './questions';
 import type { SyncContext } from './syncState';
@@ -47,6 +49,11 @@ export interface MoveSummary {
 export type VersionOption = LimitAmount & { readonly id: string };
 export type MoveOption = MoveSummary & PhoneOfChange & { readonly id: string };
 
+export type StartDayOption = PhoneOfChange & {
+  readonly id: string;
+  readonly startDay: number;
+};
+
 export interface KeptLimitsOption {
   readonly id: string;
   readonly limits: readonly LimitAmount[];
@@ -59,6 +66,20 @@ export type BudgetQuestion =
       readonly shownId: string;
       readonly options: readonly VersionOption[];
     })
+  | {
+      readonly kind: 'start_day';
+      readonly id: string;
+      readonly shownId: string;
+      readonly options: readonly StartDayOption[];
+    }
+  | {
+      readonly kind: 'duplicate';
+      readonly id: string;
+      readonly categoryId: string;
+      readonly periodStart: LocalDate;
+      readonly shownId: string;
+      readonly options: readonly VersionOption[];
+    }
   | {
       readonly kind: 'move';
       readonly id: string;
@@ -79,20 +100,51 @@ export interface BudgetAnswerResult {
 type PhoneOf = (phone: string) => PhoneOfChange;
 
 const conflictsOf = (state: BudgetState) =>
-  moveConflicts(state, state.allMoves, new Set(state.limits.map(({ id }) => id)));
+  moveConflicts(state, state.allMoves, new Set(state.limits.map(({ id }) => id)), state.hidden);
 
-const limitQuestions = (sql: Sql) => readQuestions<LimitItem>(sql, ['limit']);
+const versionQuestions = (sql: Sql) => readQuestions<BudgetItem>(sql, ['start_day', 'limit']);
 
-async function findConflicts(sql: Sql) {
-  if (!(await sql.first('SELECT id FROM limit_moves LIMIT 1'))) return null;
+interface Duplicate {
+  readonly id: string;
+  readonly categoryId: string;
+  readonly periodStart: LocalDate;
+  readonly limits: readonly PlacedLimit[];
+}
+
+function duplicatesOf(state: BudgetState): Duplicate[] {
+  return state.periods().flatMap((period) => {
+    const { own, duplicates } = state.inPeriod(period);
+    return duplicates.map((categoryId) => ({
+      id: `duplicate:${period.start}:${categoryId}`,
+      categoryId,
+      periodStart: period.start,
+      limits: own.filter(
+        ({ values }) => values.category_id === categoryId && values.deleted_at === null,
+      ),
+    }));
+  });
+}
+
+async function findOfState(sql: Sql) {
+  const hasCause = await sql.first(
+    'SELECT id FROM limit_moves UNION ALL SELECT id FROM start_day LIMIT 1',
+  );
+  if (!hasCause) return null;
   const state = await readBudgetState(sql);
-  return { state, conflicts: conflictsOf(state) };
+  return { state, conflicts: conflictsOf(state), duplicates: duplicatesOf(state) };
 }
 
 export async function listBudgetQuestionItems(sql: Sql): Promise<ItemRef[]> {
-  const limits = (await limitQuestions(sql)).map(({ item }) => item);
-  const conflicts = (await findConflicts(sql))?.conflicts ?? [];
-  return [...limits, ...conflicts.map(({ moveId }) => ({ type: 'move' as const, id: moveId }))];
+  const versions = (await versionQuestions(sql)).map(({ item }) => item);
+  const found = await findOfState(sql);
+  return [
+    ...versions,
+    ...(found?.duplicates ?? []).map(({ limits }) => ({
+      type: 'limit' as const,
+      id: limits[0]!.id,
+    })),
+    ...(found?.conflicts ?? []).map(({ moveId }) => ({ type: 'move' as const, id: moveId })),
+  ];
 }
 
 function summaryOf(state: BudgetState, limitId: string, values: LimitValues): LimitSummary {
@@ -106,7 +158,7 @@ function summaryOf(state: BudgetState, limitId: string, values: LimitValues): Li
 function toLimitQuestion(
   state: BudgetState,
   phoneOf: PhoneOf,
-  { item, known }: { item: LimitItem; known: KnownVersions },
+  { item, known }: { item: BudgetItem; known: KnownVersions },
 ): BudgetQuestion[] {
   const { shown, open } = known.resolution;
   const present = shown && (known.contents.get(shown.id)?.values as LimitValues | null);
@@ -127,6 +179,21 @@ function toLimitQuestion(
   const shownKey = shown.key;
   const shownId = distinct(open).find(({ key }) => key === shownKey)?.id ?? shown.id;
   return [{ kind: 'limit', id: item.id, shownId, options, ...summaryOf(state, item.id, present) }];
+}
+
+function toStartDayQuestion(
+  phoneOf: PhoneOf,
+  { known }: { known: KnownVersions },
+): BudgetQuestion[] {
+  const { shown, open } = known.resolution;
+  if (!shown) return [];
+  const options = distinct(open).map(({ id, phone, key }) => ({
+    id,
+    startDay: Number(key),
+    ...phoneOf(phone),
+  }));
+  const shownId = options.find(({ startDay }) => startDay === Number(shown.key))?.id ?? shown.id;
+  return [{ kind: 'start_day', id: startDayId(), shownId, options }];
 }
 
 async function readPhoneOfItem(sql: Sql, phoneOf: PhoneOf, item: ItemRef) {
@@ -176,13 +243,41 @@ async function toMoveQuestion(
   return { kind: 'move', id: moveId, options };
 }
 
+async function toDuplicateQuestion(
+  sql: Sql,
+  phoneOf: PhoneOf,
+  { id, categoryId, periodStart, limits }: Duplicate,
+): Promise<BudgetQuestion> {
+  const options: VersionOption[] = [];
+  for (const limit of limits) {
+    const { amount } = limit.values;
+    options.push({
+      id: `${limit.id}:${amount}`,
+      limitId: limit.id,
+      categoryId,
+      periodStart,
+      ...(await readPhoneOfItem(sql, phoneOf, { type: 'limit', id: limit.id })),
+      amount: money(amount),
+      isDeleted: false,
+    });
+  }
+  return { kind: 'duplicate', id, categoryId, periodStart, shownId: options[0]!.id, options };
+}
+
 async function readBudgetQuestions(sql: Sql): Promise<BudgetQuestion[]> {
-  const limits = await limitQuestions(sql);
-  const found = await findConflicts(sql);
-  if (limits.length === 0 && !found?.conflicts.length) return [];
+  const versions = await versionQuestions(sql);
+  const found = await findOfState(sql);
+  if (versions.length === 0 && !found?.conflicts.length && !found?.duplicates.length) return [];
   const state = found?.state ?? (await readBudgetState(sql));
   const phoneOf = await readPhoneNames(sql);
-  const questions = limits.flatMap((question) => toLimitQuestion(state, phoneOf, question));
+  const questions = versions.flatMap((question) =>
+    question.item.type === 'start_day'
+      ? toStartDayQuestion(phoneOf, question)
+      : toLimitQuestion(state, phoneOf, question),
+  );
+  for (const duplicate of found?.duplicates ?? []) {
+    questions.push(await toDuplicateQuestion(sql, phoneOf, duplicate));
+  }
   for (const conflict of found?.conflicts ?? []) {
     questions.push(await toMoveQuestion(sql, state, phoneOf, conflict));
   }
@@ -211,12 +306,39 @@ async function answerMove(
       : selectedMove({
           limits: state.limits,
           moves: state.allMoves,
-          hidden: new Set(),
+          hidden: state.hidden,
           moveId,
           rivalIds,
         });
   if (!selected) return;
   await writeMove(sql, context, state, moveId, { ...selected, updated_at: context.now() });
+}
+
+async function keepOneLimit(
+  sql: Sql,
+  context: SyncContext,
+  { id, optionId }: BudgetAnswer,
+): Promise<void> {
+  const state = await readBudgetState(sql);
+  const { limits } = duplicatesOf(state).find((duplicate) => duplicate.id === id)!;
+  const others = limits.filter((limit) => `${limit.id}:${limit.values.amount}` !== optionId);
+  const lost = new Set(others.map((limit) => limit.id));
+  const now = context.now();
+  for (const limit of others) {
+    const counted = state.states.get(limit.id)?.moves ?? [];
+    await saveLimitRow(sql, context, limit.id, limit.values, {
+      ...limit.values,
+      moves: counted,
+      without: knownMoves(state, limit.id).filter((move) => !counted.includes(move)),
+      updated_at: now,
+      deleted_at: now,
+    });
+  }
+  for (const { id: moveId, values } of state.allMoves) {
+    const usesLost = lost.has(values.source_id) || lost.has(values.target_id);
+    if (!usesLost || values.deleted_at !== null) continue;
+    await writeMove(sql, context, state, moveId, { ...values, updated_at: now, deleted_at: now });
+  }
 }
 
 export function chooseBudgetAnswer(
@@ -235,13 +357,17 @@ export function chooseBudgetAnswer(
     const { result, warnings } = await withBudgetWarnings(
       sql,
       context,
-      question.kind === 'limit' ? 'limit_changed' : 'limit_moved',
+      question.kind === 'move' ? 'limit_moved' : 'limit_changed',
       async (): Promise<SelectionResult> => {
         if (question.kind === 'move') {
           await answerMove(sql, context, answer);
           return 'saved';
         }
-        const item = { type: 'limit' as const, id };
+        if (question.kind === 'duplicate') {
+          await keepOneLimit(sql, context, answer);
+          return 'saved';
+        }
+        const item = { type: question.kind, id };
         return selectVersion(sql, context, { item, versionId: optionId, seen });
       },
     );

@@ -80,7 +80,10 @@ export async function decisionCount({ context }: Phone) {
 }
 
 export function describeOptions(phone: Phone, question: BudgetQuestion) {
-  if (question.kind === 'limit') {
+  if (question.kind === 'start_day') {
+    return question.options.map(({ startDay }) => `day ${startDay}`);
+  }
+  if (question.kind === 'limit' || question.kind === 'duplicate') {
     return question.options.map(({ amount, isDeleted, isThisPhone }) => {
       const value = isDeleted ? 'deleted' : String(whole(amount.amount));
       return `${value} ${isThisPhone ? 'this' : 'other'}`;

@@ -36,12 +36,12 @@ export interface Question {
   readonly differences: readonly string[];
 }
 
-export interface LimitItem {
-  readonly type: 'limit';
+export interface BudgetItem {
+  readonly type: 'limit' | 'start_day';
   readonly id: string;
 }
 
-type ChoosableItem = QuestionItem | LimitItem;
+type ChoosableItem = QuestionItem | BudgetItem;
 
 export interface Selection {
   readonly item: ChoosableItem;

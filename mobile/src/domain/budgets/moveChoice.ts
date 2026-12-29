@@ -20,6 +20,7 @@ export function moveConflicts(
   { states, counted, marks }: MoveResult,
   moves: readonly PlacedMove[],
   limitIds: ReadonlySet<string>,
+  hidden: ReadonlySet<string>,
 ): MoveConflict[] {
   const marked = new Map<string, Set<string>>();
   for (const { moveId, limitIds } of marks) {
@@ -27,7 +28,7 @@ export function moveConflicts(
   }
   return [...marked].flatMap(([moveId, markedIds]) => {
     const move = moves.find(({ id }) => id === moveId);
-    if (!move || !sidesOf(move).every((side) => limitIds.has(side))) return [];
+    if (!move || !sidesOf(move).every((side) => limitIds.has(side) && !hidden.has(side))) return [];
     const isRival = (other: PlacedMove) =>
       other.id !== moveId &&
       counted.includes(other.id) &&
