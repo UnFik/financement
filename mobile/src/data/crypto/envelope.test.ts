@@ -190,6 +190,7 @@ describe('an empty box', () => {
     const [first] = await lock(copy, phone, NO_CHANGE);
     const [bad] = await lockChain({ own, list, dataKeys, phone: phone.id }, endOf([first!]), [
       {
+        format: 1,
         change: newId(),
         item: '1'.repeat(64),
         removes: [idOf(first!)],

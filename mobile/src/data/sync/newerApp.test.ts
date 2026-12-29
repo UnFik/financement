@@ -4,7 +4,7 @@ import { checkPassword } from './listSteps';
 import { listPhones } from './phones';
 import { saveNewCode, prepareNewCode } from './newCode';
 
-const mockApp = { format: 1 };
+const mockApp = { format: 2 };
 
 jest.mock('expo-crypto', () => jest.requireActual('@/data/crypto/webCrypto'));
 jest.mock('@/data/crypto/header', () => {
@@ -12,15 +12,28 @@ jest.mock('@/data/crypto/header', () => {
   return Object.defineProperty({ ...header }, 'FORMAT', { get: () => mockApp.format });
 });
 
+jest.mock('@/data/crypto/content', () => {
+  const content =
+    jest.requireActual<typeof import('@/data/crypto/content')>('@/data/crypto/content');
+  const isNewer = () => mockApp.format === 3;
+  return {
+    ...content,
+    formatOf: (type: Parameters<typeof content.formatOf>[0]) =>
+      isNewer() ? 3 : content.formatOf(type),
+    hasFormat: (...[value, format]: Parameters<typeof content.hasFormat>) =>
+      format === 3 ? isNewer() : content.hasFormat(value, format),
+  };
+});
+
 const team = startTeam();
-const NEWER = 2;
+const NEWER = 3;
 
 async function withNewApp<Result>(task: () => Promise<Result>): Promise<Result> {
   mockApp.format = NEWER;
   try {
     return await task();
   } finally {
-    mockApp.format = 1;
+    mockApp.format = 2;
   }
 }
 

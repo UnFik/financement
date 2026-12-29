@@ -1,6 +1,6 @@
 import { toHex, ZERO_HASH, type Bytes } from './bytes';
 import { checkpointsOf, closingCheckpoint, hasPhone } from './checkpoints';
-import { type Content, itemNumber, unpackContent } from './content';
+import { type Content, hasFormat, itemNumber, unpackContent } from './content';
 import { changeHash, decodeHeader, FORMAT, type Header } from './header';
 import { requireKey } from './keyBox';
 import { type CopyIdentity, type DataKeys, deriveKey, isSigned } from './keys';
@@ -242,6 +242,7 @@ async function checkContents(
       if (!packed) return { code: 'box_bad', link, header };
       const content = unpackContent(packed);
       if (!content) return { code: 'content_bad', link, header };
+      if (!hasFormat(content, header.format)) return { code: 'content_bad', link, header };
       if (itemNumber(itemsKey, content) !== header.item)
         return { code: 'item_wrong', link, header };
       return { code: 'accept', link, header, content };

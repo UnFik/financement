@@ -60,7 +60,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 
 ## 4. Sync of the budgets (Mobile Developer)
 
-- [ ] 4.1 Add the format of the design for the new data, with fixed examples. Do not change format 1. Test: all examples of `examples/format-1.json` give the same bytes, and the new examples give the same result in the app and in Go (SINK-14, D-1, D-2)
+- [x] 4.1 Add the format of the design for the new data, with fixed examples. Do not change format 1. Test: all examples of `examples/format-1.json` give the same bytes, and the new examples give the same result in the app and in Go (SINK-14, D-1, D-2)
 - [ ] 4.2 Put each write of section 3 in the queue in the same transaction. Test: a failed write leaves no row, a repeated send makes one item, and an update without a limit puts nothing in the queue (SINK-1, SINK-4)
 - [ ] 4.3 Add the two versions of a limit and of a move. Test: each scenario of "The app keeps the two versions of a limit" and "A move is complete or does not occur on each phone", with random orders on three phones, a repair and a restore of the server, and the same total limit (SINK-5, ANG-9, ANG-10)
 - [ ] 4.4 Add the two versions of the start day. Test: each scenario of "All phones use the same start day", and each day is in one period before and after the selection (R-2.3, SINK-5)

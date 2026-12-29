@@ -16,7 +16,7 @@ import { applyItems, inApplyOrder } from './applyItem';
 import { fromBase64 } from './base64';
 import type { HistoryPart } from './items';
 import { refreshList } from './listSync';
-import { keyOf, type ItemRef } from './outbox';
+import { keyOf, type ItemRef, type SyncedType } from './outbox';
 import { prepareItems, saveNote, type ChainPoint } from './prepare';
 import { numberProblem, readKept, saveProblem, type ProblemKind } from './problems';
 import { refreshShownNames } from './shownNames';
@@ -161,7 +161,7 @@ export async function takeChanges(
     }
     for (const { change } of accepted) {
       const { type, id } = change.content;
-      if (type !== 'note') touched.set(`${type}/${id}`, { type, id });
+      if (type !== 'note') touched.set(`${type}/${id}`, { type: type as SyncedType, id });
     }
     for (const item of ownItems) touched.set(keyOf(item), item);
     await prepareItems(sql, context, [...touched.values()].sort(inApplyOrder));
@@ -300,7 +300,7 @@ async function takeAccepted(
   if (type === 'phone' && (id !== link.phone || !newest)) return;
   await saveVersion(sql, {
     id: link.change,
-    item: { type, id },
+    item: { type: type as SyncedType, id },
     phone: link.phone,
     number: link.number,
     place,

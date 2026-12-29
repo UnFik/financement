@@ -305,7 +305,7 @@ export function formatCases(examples: FormatExamples): FormatCase[] {
       const [locked] = await lockChain(
         { own, list: listOf(fields.listNumber), dataKeys, phone: fields.phone },
         { number: fields.number - 1, hash: fields.previous },
-        [{ change: fields.change, item: fields.item, removes: fields.removes, packed, nonce }],
+        [{ ...fields, packed, nonce }],
       );
       same(toHex(locked!.header), header);
       same(toHex(locked!.box), examples.boxes[box]);

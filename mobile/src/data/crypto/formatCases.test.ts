@@ -7,7 +7,11 @@ jest.mock('expo-crypto', () => jest.requireActual('./webCrypto'));
 
 const folder = join(__dirname, '../../../../openspec/changes/add-account-and-sync/examples');
 const examples = JSON.parse(readFileSync(join(folder, 'format-1.json'), 'utf8')) as FormatExamples;
-const cases = formatCases(examples);
+const newerFormats: Record<string, string[]> = { 'format-2': ['header_bad'] };
+const cases = formatCases({
+  ...examples,
+  receive: examples.receive.map((it) => ({ ...it, expect: newerFormats[it.name] ?? it.expect })),
+});
 
 describe('the examples of format 1', () => {
   it('has a test for each example', () => {

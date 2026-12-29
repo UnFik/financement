@@ -16,11 +16,27 @@ import {
   type Bytes,
 } from './bytes';
 
-const ITEM_TYPES = { wallet: 1, category: 2, record: 3, favorite: 4, phone: 5, note: 6 } as const;
+const ITEM_TYPES = {
+  wallet: 1,
+  category: 2,
+  record: 3,
+  favorite: 4,
+  phone: 5,
+  note: 6,
+  limit: 7,
+  move: 8,
+  start_day: 9,
+  refund: 10,
+  warning: 11,
+} as const;
 const LENGTH_BYTES = 4;
 
 export type ItemType = keyof typeof ITEM_TYPES;
 export type Content = { type: ItemType; id: string; [field: string]: unknown };
+
+export const formatOf = (type: ItemType) => (ITEM_TYPES[type] <= ITEM_TYPES.note ? 1 : 2);
+
+export const hasFormat = ({ type }: Content, format: number) => format === formatOf(type);
 
 export function itemNumber(itemsKey: Bytes, { type, id }: Pick<Content, 'type' | 'id'>) {
   return toHex(hmac(sha256, itemsKey, join(label('item'), u8(ITEM_TYPES[type]), idToBytes(id))));

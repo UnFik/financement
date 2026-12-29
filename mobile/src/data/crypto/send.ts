@@ -6,8 +6,8 @@ import {
   hasPhone,
   lastCheckpoint,
 } from './checkpoints';
-import { type Content, itemNumber, packContent } from './content';
-import { changeHash, decodeHeader, encodeHeader, FORMAT, type Header } from './header';
+import { type Content, formatOf, itemNumber, packContent } from './content';
+import { changeHash, decodeHeader, encodeHeader, type Header } from './header';
 import { requireKey } from './keyBox';
 import { type CopyIdentity, type DataKeys, deriveKey, type PhoneKeys, sign } from './keys';
 import { hashBox, openBox, sealBox } from './native';
@@ -24,7 +24,7 @@ export type Send = {
 export type NewChange = { id: string; content: Content; removes?: string[] };
 
 type Access = { own: CopyIdentity; list: readonly ListEntry[]; dataKeys: DataKeys; phone: string };
-type Locking = Pick<Header, 'change' | 'item' | 'removes'> &
+type Locking = Pick<Header, 'change' | 'item' | 'removes' | 'format'> &
   ({ packed: Bytes; nonce?: Bytes } | { boxHash: Bytes });
 
 export const MAX_SEND = 100;
@@ -46,7 +46,8 @@ export async function lockChanges(
     changes.map(({ id, content, removes = [] }) => {
       const packed = packContent(content);
       if (!packed) throw new RangeError('The content is too large');
-      return { change: id, item: itemNumber(itemsKey, content), removes, packed };
+      const item = itemNumber(itemsKey, content);
+      return { format: formatOf(content.type), change: id, item, removes, packed };
     }),
   );
 }
@@ -76,15 +77,15 @@ export async function lockAgain(
 
   const open: Locking[] = [];
   for (const { header, box, boxHash, fields } of chain.slice(start)) {
-    const { change, item, removes } = fields;
+    const { format, change, item, removes } = fields;
     if (box.length === 0) {
-      open.push({ change, item, removes, boxHash });
+      open.push({ format, change, item, removes, boxHash });
       continue;
     }
     const key = deriveKey(requireKey(dataKeys, fields.key), own.copy, 'changes');
     const packed = await openBox(box, key, header);
     if (!packed) return { code: 'box_bad' };
-    open.push({ change, item, removes, packed });
+    open.push({ format, change, item, removes, packed });
   }
   const { number, previous } = chain[start]!.fields;
   return {
@@ -104,10 +105,10 @@ export async function lockChain(
   const locked: LockedChange[] = [];
   let { number, hash: previous } = last;
   for (const content of changes) {
-    const { change, item, removes } = content;
+    const { format, change, item, removes } = content;
     number += 1;
     const header = encodeHeader({
-      format: FORMAT,
+      format,
       account: own.account,
       copy: own.copy,
       change,
