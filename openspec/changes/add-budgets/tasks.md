@@ -51,7 +51,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 - [x] 3.2 Save, change, copy and delete a limit with its history in one transaction. Test: each scenario of `budgets` for add, change, copy, delete, a past period and two fast taps, and a failed write leaves no part (ANG-1, ANG-7, ANG-9, ANG-12)
 - [x] 3.3 Save a move in one transaction. Test: a failure of the second limit changes nothing, the copy has the limits from before the move, and each scenario of "A limit from before a move stays known" (ANG-10)
 - [x] 3.4 Save the start day and connect the limits to the periods. Test: each scenario of "The limits stay for the current period after a new start day" (R-2.2, R-2.3, Q-2)
-- [ ] 3.5 Read the budgets of a period with splits, fees, transfers, adjustments, the trash and archived categories. Test: each scenario of `budgets` for these records, and the sum of the rows of a category is its used amount (ANG-5, ANG-6, R-4.1, CAT-7)
+- [x] 3.5 Read the budgets of a period with splits, fees, transfers, adjustments, the trash and archived categories. Test: each scenario of `budgets` for these records, and the sum of the rows of a category is its used amount (ANG-5, ANG-6, R-4.1, CAT-7)
 - [ ] 3.6 Save, change, delete and restore a refund, and change the balance and the totals. Test: each scenario of `refunds` with its balances, and the refund goes to the trash and back with its expense (ANG-8, CAT-6, Q-3, Q-4)
 - [ ] 3.7 Store the given and suppressed warnings. Test: a warning does not come again after the app closes and opens (ANG-2, ANG-11)
 - [ ] 3.8 Change `docs/architecture.md` for the new folders, tables and periods. Test: the document agrees with `design.md`

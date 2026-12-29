@@ -1,6 +1,8 @@
 import { readCategories } from '@/data/categories/categoryRows';
 import { todayOf, type DataContext } from '@/data/context';
 import type { Sql } from '@/data/database/types';
+import { toListed, type ListedRecord } from '@/data/records/recordList';
+import { readRecords } from '@/data/records/recordReader';
 import type { Category } from '@/data/types';
 import { budgetUse, totalUse, usedByCategory, type BudgetUse } from '@/domain/budgets/budgetUse';
 import type { MoveMark } from '@/domain/budgets/moveState';
@@ -8,6 +10,7 @@ import type { LocalDate } from '@/domain/localDate';
 import { money, zeroMoney, type Money } from '@/domain/money';
 import { periodAt, type Period } from '@/domain/period';
 import { findShown, openPeriods, readBudgetState, type BudgetState } from './budgetState';
+import { readPlan } from './rows';
 
 export interface PeriodBudget {
   readonly limitId: string;
@@ -86,5 +89,25 @@ export function getPeriodBudgets(
       marks: state.marks,
       duplicates: state.inPeriod(period).duplicates,
     };
+  });
+}
+
+export async function listBudgetRecords(
+  context: DataContext,
+  categoryId: string,
+  periodStart?: LocalDate,
+): Promise<ListedRecord[]> {
+  return context.database.write(async (sql) => {
+    const { changes } = await readPlan(sql);
+    const { start, end } = periodAt(periodStart ?? todayOf(context), changes);
+    const records = await readRecords(
+      sql,
+      `r.deleted_at IS NULL AND r.type = 'expense' AND r.currency = ?
+       AND r.local_date BETWEEN ? AND ?
+       AND (r.category_id = ? OR r.id IN (
+         SELECT record_id FROM record_parts WHERE category_id = ?))`,
+      [zeroMoney.currency, start, end, categoryId, categoryId],
+    );
+    return records.map((record) => toListed(record, categoryId));
   });
 }

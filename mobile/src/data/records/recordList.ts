@@ -45,7 +45,7 @@ function nameOf(record: MoneyRecord, fixedNames: FixedNames): string {
   return record.name;
 }
 
-function toListed(record: MoneyRecord, categoryId: string | null): ListedRecord {
+export function toListed(record: MoneyRecord, categoryId: string | null): ListedRecord {
   const part =
     record.kind === 'split'
       ? record.parts.find(({ category }) => category.id === categoryId)
