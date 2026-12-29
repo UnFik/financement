@@ -135,14 +135,14 @@ The foundation tests the rules for currencies, decimals, the rupiah format and r
 
 ## 7. Phone tests (Quality Assurance, sample data only)
 
-- [ ] 7.1 phone test: use all parts in airplane mode, close the app immediately after a save and open it again (CAT-9)
-- [ ] 7.2 phone test: tap "Simpan" two times quickly on a slow phone (CAT-8)
+- [x] 7.1 phone test: use all parts in airplane mode, close the app immediately after a save and open it again (CAT-9)
+- [x] 7.2 phone test: tap "Simpan" two times quickly on a slow phone (CAT-8)
 - [ ] 7.3 phone test: set the text to 200% and use each screen in light and in dark (AKSES-2, AKSES-3)
 - [ ] 7.4 phone test: save, change and delete a record with TalkBack or VoiceOver (AKSES-5)
 - [ ] 7.5 phone test: set the phone to grey colours and read the lists, the filters and the errors (AKSES-1)
-- [ ] 7.6 phone test: change the time zone from Jakarta to Jayapura near midnight (TGL-1)
+- [x] 7.6 phone test: change the time zone from Jakarta to Jayapura near midnight (TGL-1)
 - [ ] 7.7 phone test: compare the same sample data on Android and on iPhone (UMUM-4)
-- [ ] 7.8 phone test: read the network traffic of a version with SQLCipher, and look for an amount or a name in the device log (PRD 5.1, PRIV-1, AMAN-1)
+- [x] 7.8 phone test: read the network traffic of a version with SQLCipher, and look for an amount or a name in the device log (PRD 5.1, PRIV-1, AMAN-1)
 
 ## 8. Fixes from the practice review (Tech Lead Manager)
 
@@ -167,3 +167,19 @@ The foundation tests the rules for currencies, decimals, the rupiah format and r
 - [x] 9.7 Show "Belum ada transaksi bulan ini." when there are older records. Test: a new user still sees the first text (UMUM-3)
 - [x] 9.8 Show "Lebih bayar tercatat" for an overpaid card. Test: "Sesuaikan saldo" and the detail show Rp 50.000 without a minus sign (CAT-10)
 - [x] 9.9 Show the amount of an adjustment of a card without a sign in the detail. Test: a higher and a lower debt show the amount and the words, and the row keeps its sign (PRD 4.4)
+
+## 10. Fixes from the QA test on the emulator (Mobile Developer 2)
+
+`tahap-1/uji-emulator/HASIL.md` in the product folder has the steps and the pictures of QA-5 to QA-13 and D-1.
+
+- [ ] 10.1 Calculate each key of the keypad from the newest value and not from the last drawn value (D-1). Test: many key presses in one batch, before the screen draws again, give all digits, and the limit of the amount stays (CAT-2)
+- [ ] 10.2 Keep the entry form usable with 200% text on a screen of 360 x 640 dp (QA-5). Test: the amount, the name, the category and the wallet can come into view, and "Simpan" stays available (AKSES-3)
+- [ ] 10.3 Bring the first field with an error into view after "Simpan" (QA-6). Test: a missing category is visible above the keypad, also for a transfer and a split (CAT-2, AKSES-5)
+- [ ] 10.4 Put the detail of a section heading on the next line when there is no space (QA-7). Test: "Hari ini" stays on one line with 200% text (AKSES-3)
+- [ ] 10.5 Show the entry form after the clock of the phone goes back (QA-8). Test: the form opens after a step back of 8 minutes and of 5 hours, and it shows new data (CAT-1)
+- [ ] 10.6 Keep the buttons of the bottom sheet above the navigation buttons of Android 8 (QA-10). Test: the sheet uses the safe area of the window that it is in
+- [ ] 10.7 Put the filters of "Transaksi" in one row with the margin of the page (QA-11). Test: the picture `12-beranda-transaksi-tukar-terang.png` and the screen agree at 360 dp
+- [ ] 10.8 Do not divide a word when there is space on the next line with 200% text (QA-12). Test: "Lewati", "Pengeluaran", "Dompetmu" and "Pengaturan" stay complete on a screen of 360 dp, or the text becomes smaller only as much as necessary (AKSES-3)
+- [ ] 10.9 Keep the input when the text size of the phone changes (QA-9). Test: on the emulator, the form and its input stay after a change of the text size (AKSES-6)
+
+QA-13 (start picture) waits for the selection of the app icon by the owner.
