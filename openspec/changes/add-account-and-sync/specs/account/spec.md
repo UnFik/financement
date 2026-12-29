@@ -41,7 +41,12 @@ The app SHALL make an account with an email and a password (SINK-11). The new ac
 - **GIVEN** "sari@example.com" has an account
 - **WHEN** a person tries to make an account with "Sari@example.com" and a different password
 - **THEN** the server makes no second account, and the password and the data of the first account do not change
-- **AND** the text of the answer waits for question Q-7 of the proposal
+- **AND** the page tells directly that this email has an account and offers "Masuk" (text in work)
+
+#### Scenario: Many new accounts from one address
+- **GIVEN** 10 new accounts were made from one network address in the last hour
+- **WHEN** a tester makes one more account from this address
+- **THEN** the server makes no account, and the app tells the user to try again later (text in work) and keeps the email
 
 #### Scenario: Make an account without internet
 - **GIVEN** the phone is in airplane mode
@@ -94,7 +99,7 @@ A user SHALL be able to sign in with the email and the password (SINK-11). For a
 - **AND** the 12 records stay available
 
 ### Requirement: Five wrong passwords start a wait of 15 minutes
-After 5 wrong passwords for one email, the server SHALL refuse the next attempt until 15 minutes have passed (AMAN-4). The rule SHALL be the same for an email without an account. The records on the phone SHALL stay available. Question Q-8 of the proposal tells which points are open.
+After 5 wrong passwords for one email, the server SHALL refuse the next attempt until 15 minutes have passed (AMAN-4). The rule SHALL be the same for an email without an account. The records on the phone SHALL stay available. A reset of the password by email SHALL end the wait. A phone that is signed in SHALL stay signed in.
 
 #### Scenario: The sixth attempt
 - **GIVEN** a person entered 5 wrong passwords for "sari@example.com"
@@ -106,6 +111,11 @@ After 5 wrong passwords for one email, the server SHALL refuse the next attempt 
 - **GIVEN** 15 minutes have passed since the fifth wrong password
 - **WHEN** the user enters the correct password
 - **THEN** the user is signed in
+
+#### Scenario: A reset during the wait
+- **GIVEN** the wait for "sari@example.com" started 2 minutes ago
+- **WHEN** the user makes a new password with the reset link and signs in with it
+- **THEN** the user is signed in without the rest of the wait
 
 #### Scenario: Four wrong passwords
 - **GIVEN** a person entered 4 wrong passwords
@@ -131,7 +141,7 @@ The app SHALL NOT ask for a bank PIN, an OTP, a bank password or a complete card
 - **AND** the four pages show "Kami tidak pernah meminta PIN, OTP, atau kata sandi bankmu."
 
 ### Requirement: The sync waits for the proof of the email
-The sync SHALL start only after the user opens the proof link in the email (SINK-22). The account and the records on the phone SHALL work before that. The server SHALL obey this rule, not only the app.
+The sync SHALL start only after the user opens the proof link in the email (SINK-22). The link SHALL be valid for 24 hours, and the user SHALL be able to ask for a new one. The account and the records on the phone SHALL work before that. The server SHALL obey this rule, not only the app.
 
 #### Scenario: Use the app before the proof
 - **GIVEN** the user made an account and did not open the link
@@ -144,6 +154,21 @@ The sync SHALL start only after the user opens the proof link in the email (SINK
 - **WHEN** the user opens the link on the phone or on a different device
 - **THEN** the email is proved, and the app lets the user start the sync
 - **AND** nothing is sent before the consent and the recovery code are complete
+
+#### Scenario: The link is too old
+- **GIVEN** one proof link is 23 hours old, and another one is 25 hours old
+- **WHEN** the user opens each link
+- **THEN** the first link proves the email, and the second one shows "Tautan tidak berlaku" and proves nothing
+
+#### Scenario: Ask for a new link
+- **GIVEN** the email is not proved, and the first link is lost or too old
+- **WHEN** the user asks for a new link in the app
+- **THEN** the local email capture has a new email, the app shows "Tautan dikirim lagi", and the new link proves the email
+
+#### Scenario: Ask for a new link without internet
+- **GIVEN** the phone is in airplane mode
+- **WHEN** the user asks for a new link
+- **THEN** the app tells that the email is not sent and that this step needs internet (text in work)
 
 #### Scenario: Open the link two times
 - **GIVEN** the user opened the link

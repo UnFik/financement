@@ -26,15 +26,25 @@ After the sign-in on a new phone, the app SHALL explain that the records of the 
 - **THEN** HP B shows its own 13 records, and no record goes to the account
 
 ### Requirement: An old phone opens the records with a QR
-The old phone SHALL be able to open the records on the new phone with a scan of the QR on the new phone (SINK-16). The two phones SHALL use the same account. A QR SHALL work one time and only for a short time.
+The old phone SHALL be able to open the records on the new phone with a scan of the QR on the new phone (SINK-16). The two phones SHALL use the same account. After the scan, the old phone SHALL ask for the password of the account before it gives access. A QR SHALL work one time and for 5 minutes.
 
 #### Scenario: Scan the QR
 - **GIVEN** HP A can open the 40 records, HP B shows a QR, and the two phones have internet
-- **WHEN** the user scans the QR of HP B with HP A and confirms
+- **WHEN** the user scans the QR of HP B with HP A, confirms and enters the correct password
 - **THEN** HP B shows the same 40 records and the same balances as HP A
 
+#### Scenario: Wrong password after the scan
+- **GIVEN** the user scanned the QR of HP B with HP A
+- **WHEN** the user enters a wrong password
+- **THEN** HP A tells it, and HP B stays locked
+
+#### Scenario: The user does not confirm
+- **GIVEN** the user scanned the QR of HP B with HP A, and HP A shows the name of HP B
+- **WHEN** the user goes back without the password
+- **THEN** HP B stays locked and gets no access
+
 #### Scenario: The QR is too old or was used
-- **WHEN** the user scans a QR after its time, or scans a used QR again
+- **WHEN** the user scans a QR that is older than 5 minutes, or scans a used QR again
 - **THEN** no phone gets access, HP A tells that the QR is not valid (text in work), and HP B can make a new QR
 
 #### Scenario: A QR of a different account
@@ -79,7 +89,7 @@ The user SHALL be able to open the records on a new phone with the recovery code
 - **THEN** HP B tells that this step needs internet and does not tell that the code is wrong (text in work)
 
 ### Requirement: The app asks before it joins two sets of records
-When the phone already has other records, the app SHALL show the number of records on the phone and in the account after the records of the account are open (SINK-7, SINK-16). The user SHALL select "Gabungkan" or "Batal". The app SHALL delete and send nothing before the selection. Question Q-2 of the proposal contains the rule for equal names.
+When the phone already has other records, the app SHALL show the number of records on the phone and in the account after the records of the account are open (SINK-7, SINK-16). The user SHALL select "Gabungkan" or "Batal". The app SHALL delete and send nothing before the selection. The rule for equal names is in the spec `sync`.
 
 #### Scenario: See the two numbers
 - **GIVEN** the phone has 12 records, and the account has 40 different records
@@ -87,10 +97,16 @@ When the phone already has other records, the app SHALL show the number of recor
 - **THEN** the page shows "Gabungkan catatan?", "HP ini dan akunmu sama-sama berisi catatan. Belum ada yang dihapus.", "Di HP ini" with "12 catatan" and "Di akun" with "40 catatan"
 
 #### Scenario: Join
-- **GIVEN** this page is open, and no wallet, category or favorite has the same name in the two sets, except the built-in categories
+- **GIVEN** this page is open
 - **WHEN** the user taps "Gabungkan"
 - **THEN** each phone of the account has the 52 records one time
 - **AND** each wallet has the same balance as before, and each built-in category is there one time
+
+#### Scenario: Join two wallets with the same name
+- **GIVEN** "Tunai" on the phone has Rp 80.000, and a different "Tunai" in the account has Rp 100.000
+- **WHEN** the user taps "Gabungkan"
+- **THEN** each phone of the account has two wallets, "Tunai" and "Tunai (2)", one with Rp 80.000 and one with Rp 100.000
+- **AND** each record stays in its own wallet
 
 #### Scenario: Cancel
 - **GIVEN** this page is open
@@ -118,7 +134,7 @@ When the phone already has other records, the app SHALL show the number of recor
 - **THEN** the page "Gabungkan catatan?" shows 12 and 40, and no record of Sari is sent before "Gabungkan"
 
 ### Requirement: A user who lost all phones and the code gets an honest explanation
-The app SHALL explain that nobody, also not the team, can open the old records when all phones and the recovery code are lost (SINK-18). The user SHALL be able to try again later or start new in the same account.
+The app SHALL explain that nobody, also not the team, can open the old records when all phones and the recovery code are lost (SINK-18). The user SHALL be able to try again later or start new in the same account. A new start SHALL need the password of the account, because it deletes the locked copy.
 
 #### Scenario: Try again later
 - **GIVEN** the records are locked, and the user has no old phone and no code
@@ -127,8 +143,13 @@ The app SHALL explain that nobody, also not the team, can open the old records w
 
 #### Scenario: Start new
 - **GIVEN** the account has 40 locked records
-- **WHEN** the user selects to start new, reads that the locked copy is deleted permanently, and confirms
+- **WHEN** the user selects to start new, reads that the locked copy is deleted permanently, confirms and enters the correct password
 - **THEN** the server deletes the locked copy, the account stays, and the first start of the sync begins with the consent and a new recovery code
+- **AND** the local email capture has one email about the deletion of the copy, without a record
+
+#### Scenario: Wrong password for the new start
+- **WHEN** the user confirms the new start and enters a wrong password
+- **THEN** the server still has the locked copy, and the correct recovery code still opens it
 
 #### Scenario: Do not confirm
 - **WHEN** the user cancels the confirmation

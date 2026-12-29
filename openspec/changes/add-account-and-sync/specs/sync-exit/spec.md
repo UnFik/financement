@@ -7,7 +7,7 @@ Lets a user leave the account or stop the sync, with a clear choice about the da
 ## ADDED Requirements
 
 ### Requirement: A sign-out tells about unsent changes
-Before a sign-out with unsent changes, the app SHALL warn the user and SHALL show their number (SINK-9). The user SHALL select to keep or to delete the personal data on this phone. The copy on the server SHALL stay.
+Before a sign-out with unsent changes, the app SHALL warn the user and SHALL show their number (SINK-9). The user SHALL select to keep or to delete the personal data on this phone. The copy on the server SHALL stay. A sign-out without internet SHALL be complete on the phone immediately. The phone MAY then send one message later that ends its session on the server. This message SHALL NOT contain a record or a change.
 
 #### Scenario: Two unsent changes
 - **GIVEN** 2 changes are not sent
@@ -27,7 +27,20 @@ Before a sign-out with unsent changes, the app SHALL warn the user and SHALL sho
 #### Scenario: Sign out without internet
 - **GIVEN** the phone is in airplane mode, and 2 changes are not sent
 - **WHEN** the user taps "Keluar dan simpan di HP"
-- **THEN** the phone is signed out and keeps its records, and it sends nothing when the internet comes back
+- **THEN** the phone is signed out immediately and keeps its records and the 2 changes
+- **AND** when the internet comes back, the phone sends one message that ends its session, and a tester who reads it finds no record and no change
+- **AND** the server does not have the 2 changes, and it refuses the old session after this message
+
+#### Scenario: Sign out and delete without internet
+- **GIVEN** the phone is in airplane mode
+- **WHEN** the user completes "Keluar dan hapus dari HP"
+- **THEN** the phone immediately has no wallet, no record and no key of the account
+- **AND** when the internet comes back, the phone sends only the message that ends its session
+
+#### Scenario: The later message gets no answer
+- **GIVEN** the user signed out without internet, and the server does not answer when the internet comes back
+- **WHEN** the server works again
+- **THEN** the phone sends the same message again until the server answers, and the app shows no error about it
 
 ### Requirement: A user can keep the data on the phone after a sign-out
 "Keluar dan simpan di HP" SHALL keep all records and unsent changes on the phone (SINK-9).
@@ -58,13 +71,18 @@ Before a sign-out with unsent changes, the app SHALL warn the user and SHALL sho
 - **THEN** the phone deletes nothing, and the user is still signed in
 
 ### Requirement: A user can stop the sync and delete the server copy
-A user SHALL be able to stop the sync and to delete the personal data on the server (SINK-10). The records on each phone SHALL stay. The account SHALL stay.
+A user SHALL be able to stop the sync and to delete the personal data on the server (SINK-10). The app SHALL ask for the password of the account before the deletion, and the server SHALL refuse a deletion without this check. The records on each phone SHALL stay. The account SHALL stay. After the deletion, the server SHALL send an email that tells it.
 
 #### Scenario: Stop the sync
 - **GIVEN** HP A has 40 records and an active sync
-- **WHEN** the user taps "Hentikan sinkronisasi", reads "Hapus salinan di server?" and "Data pribadi di HP ini tetap ada, tetapi tidak disinkronkan lagi.", and taps "Hentikan dan hapus salinan"
+- **WHEN** the user taps "Hentikan sinkronisasi", reads "Hapus salinan di server?" and "Data pribadi di HP ini tetap ada, tetapi tidak disinkronkan lagi.", taps "Hentikan dan hapus salinan" and enters the correct password
 - **THEN** HP A still has the 40 records with the same balances, and the user is still signed in
 - **AND** the active server database has no synced data of this account
+- **AND** the local email capture has one email with the action and the time, and without a record
+
+#### Scenario: Wrong password
+- **WHEN** the user enters a wrong password for the stop of the sync
+- **THEN** the app tells it, the sync stays active, and the server copy stays
 
 #### Scenario: Record after the stop
 - **GIVEN** the user stopped the sync
@@ -89,4 +107,4 @@ A user SHALL be able to stop the sync and to delete the personal data on the ser
 #### Scenario: Data in the server backup
 - **GIVEN** the server has a backup from before the stop
 - **WHEN** the user reads the page before the confirmation
-- **THEN** it tells that locked data stays in the backup and for how long (text in work). The time waits for question Q-5 of the proposal
+- **THEN** it tells that locked data stays in the backup for 30 days at most (text in work)

@@ -33,7 +33,7 @@ The consent SHALL tell the purpose, the types of data, the storage time and the 
 - **WHEN** the consent page opens
 - **THEN** it shows "Yang dikirim" with "40 catatan pribadi dan saldonya", "Gunanya" with "Cadangan, dan bisa dibuka di HP lain", and "Bisa dihentikan" with "Salinan di server bisa kamu hapus"
 - **AND** it tells that the records are locked on the phone and that the server cannot read them (text in work)
-- **AND** it tells the storage time of the active copy and of the server backup (text in work). The backup time waits for question Q-5 of the proposal
+- **AND** it tells the storage time of the active copy and of the server backup. For the backup, it tells that locked data can stay for 30 days at most after a deletion (text in work)
 
 #### Scenario: Large text
 - **GIVEN** the phone uses text of 200%
@@ -41,15 +41,21 @@ The consent SHALL tell the purpose, the types of data, the storage time and the 
 - **THEN** the user can read all text and use the two buttons (AKSES-3)
 
 ### Requirement: The consent tells what the server can see
-The consent SHALL tell that the server can see the email, the sync times, the number and size of the data, and who shares a wallet with whom (PRIV-7). It SHALL tell that AI receipt photos do not use end-to-end encryption, because the AI must see the photo. The text SHALL NOT suggest that shared wallets or receipt photos are available in this stage (UMUM-3).
+The consent SHALL name each type of data about the user that the server can see (PRIV-7). The complete list is in the scenario "Read what stays visible". The consent SHALL also tell what the server cannot see. It SHALL tell that AI receipt photos do not use end-to-end encryption, because the AI must see the photo. The text SHALL NOT suggest that shared wallets or receipt photos are available in this stage (UMUM-3).
 
 #### Scenario: Read what stays visible
 - **WHEN** the user reads the consent page
-- **THEN** it names each of these items (text in work)
+- **THEN** it tells in plain words (text in work) that the server can see the email, and when the account was made and used
+- **AND** the time and the size of each send, and the number of changes in it
+- **AND** a fixed random number for each item, which shows how often the item changes, on which phone, and its approximate size
+- **AND** the number of phones, and when a phone was added or removed
+- **AND** when an item was removed permanently, and when the keys or the recovery code were replaced
+- **AND** who shares a wallet with whom
+- **AND** it tells that the server cannot see an amount, a name, a category, a wallet, a date of a record or a note
 - **AND** it does not tell that the server sees nothing
 
 #### Scenario: Compare the text with the server
-- **GIVEN** HP A and HP B synced the sample data
+- **GIVEN** HP A and HP B synced the sample data, the user changed "Kopi" 3 times, removed one record permanently, removed HP C and replaced the recovery code
 - **WHEN** a tester makes a list of all data about the user that the server can read
 - **THEN** each type on the list is in the consent text
 

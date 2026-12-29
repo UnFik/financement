@@ -1,0 +1,279 @@
+{
+ "about": "Fixed examples for the shown names. design.md, decision 24, has the rule. The order of the items has no effect.",
+ "longest_name": 50,
+ "cases": [
+  {
+   "name": "Two wallets with one name",
+   "items": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "name": "Tunai",
+     "created_at": 2000,
+     "built_in": false
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000002",
+     "name": "Tunai",
+     "created_at": 1000,
+     "built_in": false
+    }
+   ],
+   "shown": {
+    "00000000-0000-4000-8000-000000000002": "Tunai",
+    "00000000-0000-4000-8000-000000000001": "Tunai (2)"
+   }
+  },
+  {
+   "name": "Small and large letters are the same name",
+   "items": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "name": "Tunai",
+     "created_at": 1000,
+     "built_in": false
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000002",
+     "name": "TUNAI",
+     "created_at": 2000,
+     "built_in": false
+    }
+   ],
+   "shown": {
+    "00000000-0000-4000-8000-000000000001": "Tunai",
+    "00000000-0000-4000-8000-000000000002": "TUNAI (2)"
+   }
+  },
+  {
+   "name": "The name with the number is in use",
+   "items": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "name": "Tunai",
+     "created_at": 1000,
+     "built_in": false
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000002",
+     "name": "Tunai",
+     "created_at": 2000,
+     "built_in": false
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000003",
+     "name": "Tunai (2)",
+     "created_at": 3000,
+     "built_in": false
+    }
+   ],
+   "shown": {
+    "00000000-0000-4000-8000-000000000001": "Tunai",
+    "00000000-0000-4000-8000-000000000003": "Tunai (2)",
+    "00000000-0000-4000-8000-000000000002": "Tunai (3)"
+   }
+  },
+  {
+   "name": "The number does not come two times",
+   "items": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "name": "Tunai (2)",
+     "created_at": 1000,
+     "built_in": false
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000002",
+     "name": "Tunai (2)",
+     "created_at": 2000,
+     "built_in": false
+    }
+   ],
+   "shown": {
+    "00000000-0000-4000-8000-000000000001": "Tunai (2)",
+    "00000000-0000-4000-8000-000000000002": "Tunai (3)"
+   }
+  },
+  {
+   "name": "The same time",
+   "items": [
+    {
+     "id": "00000000-0000-4000-8000-000000000002",
+     "name": "Tunai",
+     "created_at": 1000,
+     "built_in": false
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "name": "Tunai",
+     "created_at": 1000,
+     "built_in": false
+    }
+   ],
+   "shown": {
+    "00000000-0000-4000-8000-000000000001": "Tunai",
+    "00000000-0000-4000-8000-000000000002": "Tunai (2)"
+   }
+  },
+  {
+   "name": "A built-in category comes first",
+   "items": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "name": "Makan",
+     "created_at": 1000,
+     "built_in": false
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000002",
+     "name": "Makan",
+     "created_at": 9000,
+     "built_in": true
+    }
+   ],
+   "shown": {
+    "00000000-0000-4000-8000-000000000002": "Makan",
+    "00000000-0000-4000-8000-000000000001": "Makan (2)"
+   }
+  },
+  {
+   "name": "A name of 50 characters stays in the limit",
+   "items": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "created_at": 1000,
+     "built_in": false
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000002",
+     "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "created_at": 2000,
+     "built_in": false
+    }
+   ],
+   "shown": {
+    "00000000-0000-4000-8000-000000000001": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "00000000-0000-4000-8000-000000000002": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (2)"
+   }
+  },
+  {
+   "name": "No space before the number after the cut",
+   "items": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa b cd",
+     "created_at": 1000,
+     "built_in": false
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000002",
+     "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa b cd",
+     "created_at": 2000,
+     "built_in": false
+    }
+   ],
+   "shown": {
+    "00000000-0000-4000-8000-000000000001": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa b cd",
+    "00000000-0000-4000-8000-000000000002": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (2)"
+   }
+  },
+  {
+   "name": "Ten items",
+   "items": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "name": "Kas",
+     "created_at": 0,
+     "built_in": false
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000002",
+     "name": "Kas",
+     "created_at": 1,
+     "built_in": false
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000003",
+     "name": "Kas",
+     "created_at": 2,
+     "built_in": false
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000004",
+     "name": "Kas",
+     "created_at": 3,
+     "built_in": false
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000005",
+     "name": "Kas",
+     "created_at": 4,
+     "built_in": false
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000006",
+     "name": "Kas",
+     "created_at": 5,
+     "built_in": false
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000007",
+     "name": "Kas",
+     "created_at": 6,
+     "built_in": false
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000008",
+     "name": "Kas",
+     "created_at": 7,
+     "built_in": false
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000009",
+     "name": "Kas",
+     "created_at": 8,
+     "built_in": false
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000010",
+     "name": "Kas",
+     "created_at": 10,
+     "built_in": false
+    }
+   ],
+   "shown": {
+    "00000000-0000-4000-8000-000000000001": "Kas",
+    "00000000-0000-4000-8000-000000000002": "Kas (2)",
+    "00000000-0000-4000-8000-000000000003": "Kas (3)",
+    "00000000-0000-4000-8000-000000000004": "Kas (4)",
+    "00000000-0000-4000-8000-000000000005": "Kas (5)",
+    "00000000-0000-4000-8000-000000000006": "Kas (6)",
+    "00000000-0000-4000-8000-000000000007": "Kas (7)",
+    "00000000-0000-4000-8000-000000000008": "Kas (8)",
+    "00000000-0000-4000-8000-000000000009": "Kas (9)",
+    "00000000-0000-4000-8000-000000000010": "Kas (10)"
+   }
+  },
+  {
+   "name": "The first item has a new name",
+   "items": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "name": "Tunai",
+     "created_at": 2000,
+     "built_in": false
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000002",
+     "name": "Dompet lama",
+     "created_at": 1000,
+     "built_in": false
+    }
+   ],
+   "shown": {
+    "00000000-0000-4000-8000-000000000002": "Dompet lama",
+    "00000000-0000-4000-8000-000000000001": "Tunai"
+   }
+  }
+ ]
+}

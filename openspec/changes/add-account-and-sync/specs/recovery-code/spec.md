@@ -47,15 +47,28 @@ The app SHALL send the first record only after the user types the requested part
 - **THEN** the page shows 40 records that wait and shows no error state, and the app sends them when the internet comes back
 
 ### Requirement: A phone with the records can make a new code
-A phone that can open the records SHALL be able to make a new recovery code after the user enters the account password (SINK-19). The old code SHALL be invalid immediately. In this stage the password is the only check, because the app lock does not exist.
+A phone that can open the records SHALL be able to make a new recovery code after the user enters the account password (SINK-19). The user SHALL type the requested part of the new code. The old code SHALL be invalid immediately after this step, and SHALL work until then. In this stage the password is the only check, because the app lock does not exist.
 
 #### Scenario: Make a new code
 - **GIVEN** HP A can open the records and has internet
 - **WHEN** the user selects a new recovery code and enters the correct password
-- **THEN** the app shows a new code that is different from the old one and asks the user to store it (screen in work)
+- **THEN** the app shows a new code that is different from the old one, asks the user to store it and then asks for a part of it
+- **AND** after the correct part, the app shows "Kode baru sudah berlaku"
+
+#### Scenario: Wrong part of the new code
+- **GIVEN** the app asks for a part of the new code
+- **WHEN** the user types a wrong part
+- **THEN** the app tells that the part is not correct (text in work) and lets the user see the new code again
+- **AND** the old code still works, and the new code opens nothing
+
+#### Scenario: Stop before the user types the part
+- **GIVEN** the app shows the new code
+- **WHEN** the user goes back, closes the app, or waits longer than 10 minutes
+- **THEN** the old code still works, the new code opens nothing, and the app does not tell the user to keep the new code
+- **AND** a new try asks for the password again
 
 #### Scenario: The old code after the change
-- **GIVEN** the user made a new code
+- **GIVEN** the user made a new code and typed the requested part correctly
 - **WHEN** a person signs in on a new phone and enters the old code, and then the new code
 - **THEN** the old code opens nothing, and the new code opens the records
 
@@ -63,11 +76,12 @@ A phone that can open the records SHALL be able to make a new recovery code afte
 - **GIVEN** HP A and HP B can open the records
 - **WHEN** the user makes a new code on HP A and then saves "Kopi" of Rp 20.000
 - **THEN** HP B gets "Kopi" without a QR and without a code
+- **AND** HP B tells that the recovery code was replaced (SINK-23)
 
 #### Scenario: Wrong password
 - **WHEN** the user enters a wrong password
 - **THEN** the app shows no new code, and the old code still works
-- **AND** the attempt counts for the limit of AMAN-4
+- **AND** the attempt counts for the limit of this phone in the spec `server-access`
 
 #### Scenario: No internet
 - **GIVEN** HP A is in airplane mode

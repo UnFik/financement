@@ -3,7 +3,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: The app works without internet
-A user SHALL be able to use all parts of the app that exist without internet, except the steps that need the server (CAT-9, SINK-1). These steps are the account, the start and the stop of the sync, and the access for a new phone. With an active sync, no record SHALL be lost or double when the internet comes back. The app SHALL NOT show a network error on a page that does not need the server.
+A user SHALL be able to use all parts of the app that exist without internet, except the steps that need the server (CAT-9, SINK-1). These steps are the account, the start and the stop of the sync, the access for a new phone, the removal of a phone and a new recovery code. With an active sync, no record SHALL be lost or double when the internet comes back. The app SHALL NOT show a network error on a page that does not need the server.
 
 #### Scenario: Record without internet
 - **GIVEN** the app is open, the phone is in airplane mode, and "Tunai" has Rp 100.000

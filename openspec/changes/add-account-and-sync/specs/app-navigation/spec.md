@@ -19,10 +19,11 @@ Each part of this change SHALL have an entrance on a page (UMUM-7). The way to s
 - **THEN** the page "Sinkronisasi" opens
 - **AND** when the sync is active, the page has "Hentikan sinkronisasi" with "Salinan di server dihapus" and "Keluar akun" with "Salinan di server tetap ada"
 
-#### Scenario: Entrance of the QR scan and the new recovery code
+#### Scenario: Entrance of the phones and the new recovery code
 - **GIVEN** the phone can open the records of the account
 - **WHEN** the user opens "Sinkronisasi"
-- **THEN** the page has an entrance for the scan of a new phone and an entrance for a new recovery code (screen in work)
+- **THEN** the page has the rows "Kode pemulihan" and "HP di akunmu"
+- **AND** "HP di akunmu" has "Hubungkan HP baru" for the scan of the QR, and "Lepas" for each other phone (SINK-23)
 
 #### Scenario: Entrance of the security and the data page
 - **GIVEN** the user is signed in
@@ -77,6 +78,6 @@ In the test version, an entrance of a later stage SHALL stay visible and SHALL o
 - **THEN** the card shows "sari@example.com" and "Sinkronisasi aktif"
 
 #### Scenario: Signed in, but the sync is not active
-- **GIVEN** the user is signed in, and the email is not proved, the consent is not given, the recovery code is not complete, the records are locked or the user stopped the sync
+- **GIVEN** the user is signed in, and the email is not proved, the consent is not given, the recovery code is not complete, the records are locked, this phone was removed or the user stopped the sync
 - **WHEN** the user opens "Pengaturan"
 - **THEN** the card shows the email, does not show "Sinkronisasi aktif", and tells that there is no active sync (text in work)
