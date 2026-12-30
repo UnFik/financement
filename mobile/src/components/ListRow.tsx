@@ -5,6 +5,7 @@ import { AppText } from './AppText';
 import { Icon, type IconName } from './Icon';
 import { IconTile, type IconTone } from './IconTile';
 import { Mark } from './Mark';
+import { isLargeText } from '@/components/largeText';
 
 interface ListRowProps {
   title: string;
@@ -21,8 +22,6 @@ interface ListRowProps {
   accessibilityLabel?: string;
   onPress?: () => void;
 }
-
-const LARGE_TEXT = 1.3;
 
 export function ListRow({
   title,
@@ -44,7 +43,7 @@ export function ListRow({
   const line = [detail, detailAmount].filter(Boolean).join(' · ');
   const label =
     accessibilityLabel ?? [title, mark ?? line, amount, action].filter(Boolean).join(', ');
-  const isStacked = fontScale >= LARGE_TEXT;
+  const isStacked = isLargeText(fontScale);
 
   const content = (
     <>

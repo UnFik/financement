@@ -7,6 +7,7 @@ import { t } from '@/i18n';
 import { gap } from '@/theme';
 import { EntryChoice } from './EntryChoice';
 import { FieldError } from './FieldError';
+import { isLargeText } from '@/components/largeText';
 
 interface FeeAndWalletsProps {
   amount: Money;
@@ -23,8 +24,6 @@ interface FeeAndWalletsProps {
   onSwap: () => void;
 }
 
-const LARGE_TEXT = 1.3;
-
 export function FeeAndWallets({
   amount,
   fee,
@@ -40,7 +39,7 @@ export function FeeAndWallets({
   onSwap,
 }: FeeAndWalletsProps) {
   const { fontScale } = useWindowDimensions();
-  const isStacked = fontScale >= LARGE_TEXT;
+  const isStacked = isLargeText(fontScale);
   const noWallet = t('recordEntry.walletTitle');
   return (
     <View>

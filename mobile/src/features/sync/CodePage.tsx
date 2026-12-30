@@ -6,6 +6,7 @@ import { Button } from '@/components/Button';
 import { InfoCard } from '@/components/InfoCard';
 import { t } from '@/i18n';
 import { gap, margin, radius, useTheme } from '@/theme';
+import { isLargeText } from '@/components/largeText';
 
 interface CodePageProps {
   title: string;
@@ -38,12 +39,10 @@ export function CodePage({ title, text, info, code, extra, onSaved, onBack }: Co
   );
 }
 
-const LARGE_TEXT = 1.3;
-
 function CodeGroups({ code }: { code: string }) {
   const { colors } = useTheme();
   const { fontScale } = useWindowDimensions();
-  const width = fontScale >= LARGE_TEXT ? '48%' : '23%';
+  const width = isLargeText(fontScale) ? '48%' : '23%';
   return (
     <View style={[styles.card, { backgroundColor: colors.surface }]}>
       {code.split(' ').map((symbols, index) => (

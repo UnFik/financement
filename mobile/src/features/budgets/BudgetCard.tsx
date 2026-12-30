@@ -9,14 +9,13 @@ import { t } from '@/i18n';
 import { gap, radius, touchTarget, useTheme } from '@/theme';
 import { BudgetBar } from '@/components/BudgetBar';
 import { amountLine, cameBackLine, isOver, percentageMark } from './budgetTexts';
+import { isLargeText } from '@/components/largeText';
 
 interface BudgetCardProps {
   budget: PeriodBudget;
   isWaiting: boolean;
   onPress: () => void;
 }
-
-const LARGE_TEXT = 1.3;
 
 export function BudgetCard({ budget: { category, use }, isWaiting, onPress }: BudgetCardProps) {
   const { colors } = useTheme();
@@ -39,7 +38,7 @@ export function BudgetCard({ budget: { category, use }, isWaiting, onPress }: Bu
       onPress={onPress}
       style={({ pressed }) => [
         styles.card,
-        fontScale >= LARGE_TEXT ? styles.wide : styles.half,
+        isLargeText(fontScale) ? styles.wide : styles.half,
         { backgroundColor: colors[pressed ? 'key' : 'surface'] },
       ]}
     >

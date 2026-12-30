@@ -9,6 +9,7 @@ import { partsOf, type LocalDate } from '@/domain/localDate';
 import { formatMoney, negateMoney } from '@/domain/money';
 import { formatDay, t } from '@/i18n';
 import { gap, inset, margin, radius, touchTarget, useTheme } from '@/theme';
+import { isLargeText } from '@/components/largeText';
 
 interface TrashRowProps {
   icon: IconName;
@@ -19,8 +20,6 @@ interface TrashRowProps {
   isDisabled: boolean;
   onRestore: () => void;
 }
-
-const LARGE_TEXT = 1.3;
 
 export function recordTrashRow(deleted: DeletedRecord, today: LocalDate) {
   return {
@@ -35,7 +34,7 @@ export function TrashRow({ icon, tone, name, detail, days, isDisabled, onRestore
   const { colors } = useTheme();
   const { fontScale } = useWindowDimensions();
   const daysLeft = t('trash.daysLeft', { count: days });
-  const isStacked = fontScale >= LARGE_TEXT;
+  const isStacked = isLargeText(fontScale);
   return (
     <View style={[styles.row, isStacked && styles.stacked]}>
       <View

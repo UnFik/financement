@@ -3,6 +3,7 @@ import { AppText } from '@/components/AppText';
 import { Icon, type IconName } from '@/components/Icon';
 import { t } from '@/i18n';
 import { gap, margin, radius, touchTarget, useTheme } from '@/theme';
+import { isLargeText } from '@/components/largeText';
 
 interface WalletActionsProps {
   onAdjust: () => void;
@@ -15,12 +16,10 @@ interface ActionProps {
   onPress: () => void;
 }
 
-const LARGE_TEXT = 1.3;
-
 export function WalletActions({ onAdjust, onChange }: WalletActionsProps) {
   const { fontScale } = useWindowDimensions();
   return (
-    <View style={[styles.actions, fontScale < LARGE_TEXT && styles.sideBySide]}>
+    <View style={[styles.actions, !isLargeText(fontScale) && styles.sideBySide]}>
       <Action label={t('wallets.adjust')} icon="adjust" onPress={onAdjust} />
       <Action label={t('wallets.change')} icon="edit" onPress={onChange} />
     </View>

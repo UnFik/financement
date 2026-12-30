@@ -19,8 +19,7 @@ import { BudgetCards } from './BudgetCards';
 import { budgetPage, type BudgetAction } from './budgetViews';
 import { chosenLimit } from './chosenLimit';
 import { VersionPhones } from './VersionPhones';
-
-const LARGE_TEXT = 1.3;
+import { isLargeText } from '@/components/largeText';
 const atProblem = { mark: 'problem' } as const;
 
 const problemTexts = {
@@ -42,7 +41,7 @@ export function BudgetQuestionPage({
   const { from } = useLocalSearchParams<{ from?: string }>();
   const { fontScale } = useWindowDimensions();
   const changeTime = useChangeTime();
-  const page = budgetPage(question, data, fontScale >= LARGE_TEXT, (time) => changeTime(time).text);
+  const page = budgetPage(question, data, isLargeText(fontScale), (time) => changeTime(time).text);
   const choice = useChooseBudgetAnswer();
   const deletion = useDeleteRefund();
   const [selectedId, setSelectedId] = useState<string | undefined>(page.firstRadio);

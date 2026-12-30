@@ -10,6 +10,7 @@ import { useData } from '@/hooks/DataProvider';
 import { useSkipIntroduction } from '@/hooks/queries/useIntroduction';
 import { t } from '@/i18n';
 import { contentWidth, gap, inset, margin, touchTarget, useTheme } from '@/theme';
+import { isLargeText } from '@/components/largeText';
 
 interface IntroductionStepProps {
   step: 1 | 2 | 3;
@@ -21,7 +22,6 @@ interface IntroductionStepProps {
 }
 
 const STEPS = [1, 2, 3] as const;
-const LARGE_TEXT = 1.3;
 const PICTURE_RADIUS = 36;
 
 export function IntroductionStep({
@@ -35,7 +35,7 @@ export function IntroductionStep({
   const { colors } = useTheme();
   const router = useRouter();
   const { fontScale } = useWindowDimensions();
-  const isLarge = fontScale >= LARGE_TEXT;
+  const isLarge = isLargeText(fontScale);
   const top = colors[picture ? 'tint' : 'canvas'];
   return (
     <SafeAreaView

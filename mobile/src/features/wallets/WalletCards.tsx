@@ -11,6 +11,7 @@ import type { Waiting } from '@/hooks/queries/useQuestions';
 import { t } from '@/i18n';
 import { colors as schemes, gap, inset, margin, radius, useTheme } from '@/theme';
 import { walletColors } from './walletColors';
+import { isLargeText } from '@/components/largeText';
 
 interface WalletCardsProps {
   wallets: readonly Wallet[];
@@ -20,8 +21,6 @@ interface WalletCardsProps {
 }
 
 const CARD_HEIGHT = 132;
-const LARGE_TEXT = 1.3;
-
 export function WalletCards({ wallets, waiting, onOpen, onAdd }: WalletCardsProps) {
   const { colors } = useTheme();
   return (
@@ -83,7 +82,7 @@ export function WalletCards({ wallets, waiting, onOpen, onAdd }: WalletCardsProp
 
 function Cell({ children }: { children: ReactNode }) {
   const { fontScale } = useWindowDimensions();
-  return <View style={fontScale >= LARGE_TEXT ? styles.full : styles.half}>{children}</View>;
+  return <View style={isLargeText(fontScale) ? styles.full : styles.half}>{children}</View>;
 }
 
 const styles = StyleSheet.create({

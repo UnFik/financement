@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { AppText } from '@/components/AppText';
+import { isLargeText } from '@/components/largeText';
 import { isCalendarMonth, periodLabel } from '@/components/periodNames';
 import { formatMoney, money, negateMoney, type Money } from '@/domain/money';
 import type { Period } from '@/domain/period';
@@ -13,12 +14,10 @@ interface MonthSummaryProps {
   onPress: () => void;
 }
 
-const LARGE_TEXT = 1.3;
-
 export function MonthSummary({ balance, totals, period, onPress }: MonthSummaryProps) {
   const { colors } = useTheme();
   const { fontScale } = useWindowDimensions();
-  const isStacked = fontScale >= LARGE_TEXT;
+  const isStacked = isLargeText(fontScale);
   const isBelowZero = totals !== undefined && totals.moneyOut.amount < 0;
   const cameBack = isBelowZero
     ? t('home.cameBack', { amount: formatMoney(negateMoney(totals.moneyOut)) })

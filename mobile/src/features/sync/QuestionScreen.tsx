@@ -27,8 +27,7 @@ import {
 } from './questionTexts';
 import { showQuestion, type ShownQuestion, type ShownVersion } from './questionVersions';
 import { VersionPhones } from './VersionPhones';
-
-const LARGE_TEXT = 1.3;
+import { isLargeText } from '@/components/largeText';
 const atProblem = { mark: 'problem' } as const;
 
 export function QuestionScreen() {
@@ -75,7 +74,7 @@ function QuestionPage({ shown }: { shown: ShownQuestion }) {
   const [selectedId, setSelectedId] = useState<string>();
   const [savedId, setSavedId] = useState<string>();
   const [result, setResult] = useState<Problem | null>(null);
-  const isList = versions.length > 2 || fontScale >= LARGE_TEXT;
+  const isList = versions.length > 2 || isLargeText(fontScale);
   const selected = versions.find(({ id }) => id === selectedId);
   const problem = choice.error
     ? hasCode(choice.error, 'too_large')

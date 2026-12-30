@@ -1,13 +1,12 @@
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { gap, margin, radius, useTheme } from '@/theme';
 import { AppText } from './AppText';
+import { isLargeText } from '@/components/largeText';
 
 interface PairValue {
   readonly label: string;
   readonly value: string;
 }
-
-const LARGE_TEXT = 1.3;
 
 interface PairCardProps {
   background?: 'surface' | 'canvas';
@@ -17,7 +16,7 @@ interface PairCardProps {
 export function PairCard({ background = 'surface', values }: PairCardProps) {
   const { colors } = useTheme();
   const { fontScale } = useWindowDimensions();
-  const isStacked = fontScale >= LARGE_TEXT;
+  const isStacked = isLargeText(fontScale);
   return (
     <View style={[styles.card, { backgroundColor: colors[background] }, !isStacked && styles.row]}>
       {values.map(({ label, value }, index) => (

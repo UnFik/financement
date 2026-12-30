@@ -11,10 +11,9 @@ import { nameOfCategory } from '@/hooks/queries/categoryNames';
 import { usePeriodBudgets } from '@/hooks/queries/useBudgets';
 import { t } from '@/i18n';
 import { gap, margin, radius, touchTarget, useTheme } from '@/theme';
+import { isLargeText } from '@/components/largeText';
 
 type PeriodBudget = NonNullable<ReturnType<typeof usePeriodBudgets>['data']>['budgets'][number];
-
-const LARGE_TEXT = 1.3;
 
 const rank = ({ use }: PeriodBudget) => use.percentage ?? Number.MAX_SAFE_INTEGER;
 
@@ -74,7 +73,7 @@ function AttentionRow({ budget, onPress }: { budget: PeriodBudget; onPress: () =
     >
       <IconTile name={icon} tone={categoryIconTones[icon]} />
       <View style={styles.texts}>
-        <View style={fontScale < LARGE_TEXT && styles.line}>
+        <View style={!isLargeText(fontScale) && styles.line}>
           <AppText variant="bodyLead" style={styles.name}>
             {name}
           </AppText>
