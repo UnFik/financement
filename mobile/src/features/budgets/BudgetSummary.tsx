@@ -20,7 +20,7 @@ export function BudgetSummary({ total }: { total: BudgetUse }) {
   return (
     <View
       accessible
-      accessibilityLabel={[title, amount, used, limit].filter(Boolean).join(', ')}
+      accessibilityLabel={[title, amount, used, sum].filter(Boolean).join(', ')}
       style={styles.summary}
     >
       <AppText color={isExcess ? 'alert' : 'muted'}>{title}</AppText>
