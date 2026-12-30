@@ -3,6 +3,7 @@ import type { Sql } from '@/data/database/types';
 import { saveHistory } from '@/data/records/history';
 import type { NewWarning } from '@/data/types';
 import type { MoveBase, MoveValues } from '@/domain/budgets/budgetValues';
+import { moveConflicts } from '@/domain/budgets/moveChoice';
 import { moveOffer } from '@/domain/budgets/moveLimit';
 import { subtractMoney, type Money } from '@/domain/money';
 import type { Period } from '@/domain/period';
@@ -50,6 +51,15 @@ function baseOf(state: BudgetState, period: Period, categoryId: string): [string
     is_deleted: now.isDeleted,
   };
   return [limit.id, base];
+}
+
+function waitingMovesInto(state: BudgetState, targetId: string): string[] {
+  const limitIds = new Set(state.limits.map(({ id }) => id));
+  return moveConflicts(state, state.allMoves, limitIds, state.hidden)
+    .filter(({ moveId, rivalIds }) => !rivalIds.length && !state.counted.includes(moveId))
+    .map(({ moveId }) => moveId)
+    .filter((id) => state.allMoves.find((move) => move.id === id)?.values.target_id === targetId)
+    .sort();
 }
 
 export async function writeMove(
@@ -121,7 +131,9 @@ export function saveMove(
         updated_at: now,
         deleted_at: null,
       };
-      await writeMove(sql, context, state, moveId(move), move);
+      const id = moveId(move);
+      const waiting = waitingMovesInto(state, target[0]).filter((other) => other !== id);
+      await writeMove(sql, context, state, id, { ...move, instead_of: waiting });
     });
     return { isMoved: true, warnings };
   });
