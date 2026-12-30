@@ -176,10 +176,11 @@ export function budgetRow(question: BudgetQuestion, data: Questions): BudgetRow 
     case 'move': {
       const moves = question.options.filter(isMove);
       const name = categoryName(data, moves[0]?.targetCategoryId ?? '');
+      const sources = new Set(moves.map(({ sourceCategoryId }) => sourceCategoryId));
       return {
         question,
         title: t('syncBudgets.move'),
-        detail: t(moves.length > 1 ? 'syncBudgets.rowSources' : 'syncBudgets.rowChoices', {
+        detail: t(sources.size > 1 ? 'syncBudgets.rowSources' : 'syncBudgets.rowChoices', {
           name,
           count: question.options.length,
         }),

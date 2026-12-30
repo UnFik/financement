@@ -1,7 +1,7 @@
 import type { MoveOption } from '@/data/sync/budgetQuestions';
 import { rupiah } from '@/domain/money';
 import type { Questions } from '@/hooks/queries/useQuestions';
-import { budgetPage } from './budgetViews';
+import { budgetPage, budgetRow } from './budgetViews';
 
 const moveOf = (id: string, amount: number, time: number): MoveOption => ({
   id: `move:${id}`,
@@ -46,6 +46,13 @@ function pageOf(options: readonly MoveOption[], used: readonly string[]) {
   );
 }
 
+const rowOf = (options: readonly MoveOption[]) =>
+  plain(
+    budgetRow({ kind: 'move', id: 'waiting', options }, {
+      categories: [{ id: 'food', builtInKey: null, name: 'Makan' }],
+    } as unknown as Questions).detail,
+  );
+
 const plain = (text: string) => text.replaceAll('\u00a0', ' ');
 const buttons = (page: ReturnType<typeof pageOf>) =>
   page.choices().map(({ label }) => plain(label));
@@ -83,5 +90,19 @@ describe('two moves from one source', () => {
       ['Belum dipakai', false],
       ['Dipakai sekarang', true],
     ]);
+  });
+});
+
+describe('the row of a question about moves', () => {
+  it('SINK-5: counts versions when all moves have one source', () => {
+    expect(rowOf([moveOf('waiting', 180_000, 1), moveOf('counted', 10_000, 2)])).toBe(
+      'Untuk Makan, 2 versi',
+    );
+  });
+
+  it('SINK-5: counts sources when the moves have different sources', () => {
+    const other = { ...moveOf('counted', 10_000, 2), sourceCategoryId: 'home' };
+
+    expect(rowOf([moveOf('waiting', 180_000, 1), other])).toBe('Untuk Makan, 2 sumber');
   });
 });
