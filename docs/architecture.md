@@ -4,7 +4,7 @@ This document gives the rules that each developer must obey in `mobile`. The spe
 
 ## Folders and layers
 
-All source code is in `mobile/src`.
+All source code of the app is in `mobile/src`. The one exception is the local module in `mobile/modules/reminders`.
 
 | Folder | Contents | Can import from |
 |---|---|---|
@@ -18,10 +18,14 @@ All source code is in `mobile/src`.
 | `data/sync` | The tables of the sync, the send queue and the write of received changes | `domain` |
 | `data/budgets` | The repositories for limits, moves, the start day and warnings, and the read of one period | `domain` |
 | `data/records` | The records and the refunds, with their lists and totals | `domain` |
+| `data/bills` | The bills, their due dates and payments, the counted payments and the automatic archive | `domain` |
+| `data/routines` | The schedules of regular records, their skips and confirmations | `domain` |
 | `domain` | Pure TypeScript: money, dates, periods, balances and checks. No React and no database | nothing |
 | `domain/sync` | The versions, the open questions, the size levels and the recovery code. No database and no React | nothing |
 | `domain/budgets` | The use of a limit, moves, warnings, the limits of a period and the plan of the start day | nothing |
 | `domain/refunds` | The rules of a refund and which refunds count | nothing |
+| `domain/bills` | The dates, amounts and counted payments of bills, the part of the bills in a limit and the periods of a schedule | nothing |
+| `domain/reminders` | The plan of the reminders | nothing |
 | `i18n` | The screen texts and the translate function | nothing |
 | `theme` | The design tokens and the text styles | nothing |
 | `test` | Tools for tests only | all folders |
@@ -56,8 +60,23 @@ All source code is in `mobile/src`.
 - A limit is one row for a category in a period. The user can change only the present period and the next one. A limit does not move in the table when the start day changes. `domain/budgets/periodLimits` calculates its period. When a new start day splits one period into two, the second one shows the typed limits of the first one until the user changes one.
 - A move is its own row in `limit_moves`. The app calculates the limit after the moves when it reads (`domain/budgets/moveState`).
 - The ids of a limit, a move, a warning and the start day are calculated from their contents (`data/budgets/ids.ts`), so two phones make the same item.
-- The used amount of a category is the sum of its expenses in the period, less the counted refunds with a date in the period. Only IDR counts. It is not a column.
+- The used amount of a category is the sum of its expenses in the period, less the counted refunds with a date in the period. A payment of a bill uses the period of its due date, and all other records use their own date. Only IDR counts. It is not a column.
+- A limit has a part of the user and a part of the bills. The rows of `limits` and `limit_moves` have only the part of the user. The part of the bills is calculated for each read (`domain/bills/billLimits`). A limit without a part of the user has no typed value (`rule.typed` is `null`).
+- A move can use only a category with a part of the user. It cannot give the money of the unpaid bills.
+- A category whose limit and use come only from bills gives a warning only when the use is higher than the limit. "Perlu ditindak" uses the same rule.
 - A write of a record or of a limit stores its warnings in the same transaction (`withBudgetWarnings`). Each threshold of a limit has one row at most. A warning has no history.
+
+## Bills and regular records
+
+- A due date is not a row. The app calculates all due dates from the terms of the bill. The name of a due date is its key, a year and a month, and not its date.
+- The tables are `bills`, `bill_dues`, `bill_payments`, `routines` and `routine_periods`. `bill_dues` has only the changes and the skips of one due date. `routine_periods` has only the skips. The terms are one JSON text in the row of the bill or the schedule.
+- A payment is a link between a due date and an ordinary record. One transaction writes the two. "Paid" is not a column. It comes from the records.
+- A bill or a schedule is not deleted. A stop sets `stopped_from` or `stopped_on`, and `listBills` and `listRoutines` also give the stopped ones.
+- `settleBills` calculates the columns `is_counted` and `due_date` of the payments. Each write of a bill, a due date, a payment or a record of a payment must call it, and the sync calls it after each group.
+- `settleArchives` calculates the column `categories.auto_archived`. It runs after each write of a record, a wallet or a bill, after each sync and on a new day. For the user, a category is archived when `archived_at` or `auto_archived` is set (`isArchivedRow`). Do not test only `archived_at`.
+- A period of a schedule that waits is not stored. The record of a confirmation has an id that is calculated from the schedule and the key, so two phones make one record.
+- The changes of bills and schedules have rows in `change_log`. The sync does not send them yet. Format 3 of `design.md` adds this.
+- The reminders use the local module `mobile/modules/reminders` (Android). `domain/reminders` calculates the full plan for it. No code of the app sends this plan yet (task 5.3). The plan has ids and days only, with no name and no amount. On a different system the module is not available.
 
 ## Database
 
@@ -71,7 +90,7 @@ All source code is in `mobile/src`.
 - Use the id for the order of rows with equal dates. Do not use `rowid`, because it is different on each phone.
 - Ids are UUIDs. A built-in category has the same id on each phone, so that the sync of stage 2 does not make it two times. The form makes the id of a new record when it opens. A second save with the same id does not make a second record (CAT-8).
 - The balance is not a column. The app calculates it: the opening balance plus all records and counted refunds that are not deleted (PRD 4.4).
-- Each sum and list of records reads the view `present_records`, not the table `records`. The view has the records that are not deleted, and the deleted ones that still have a kept refund. Only the trash and the refunds read deleted rows. A migration that builds `records` again must delete the view first and make it again.
+- Do not read the table `records` for a sum or a list. Each sum reads the view `present_records`. The list and the detail of "Transaksi", the page of a wallet, the page of a category and the number of records before a join read the view `listed_records`. `listed_records` has the records that are not deleted, and the deleted ones that still have a kept refund. `present_records` also removes a payment that does not count, and the fee of its transfer. Only the trash and the refunds read deleted rows. A migration that builds `records` again must delete the two views first and make them again.
 - The tables of the budgets are `limits`, `limit_moves`, `start_day` and `budget_warnings`. The table of the refunds is `refunds`. Its column `is_counted` comes from `recountRefunds`: each change of a refund, of its expense or of the order of the server must call it.
 - Delete sets `deleted_at`. The app removes the row and its history permanently 30 days later (CAT-6). An expense with a kept refund stays.
 - A repository throws a `DomainError` with a code. The screen changes the code into text. An error contains no amounts and no names (PRIV-1).
