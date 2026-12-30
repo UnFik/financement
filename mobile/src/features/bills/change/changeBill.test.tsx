@@ -278,6 +278,42 @@ describe('the scope of a change', () => {
     expect((await app.dueOf('2027-01'))?.date).toBe('2027-01-25');
   });
 
+  it('Move the date back: day 25 after a move to 28 gives day 25 again', async () => {
+    const app = await createApp(internet);
+    await app.open();
+    await openChange();
+    await selectDay(28);
+    await press('Lanjut');
+    await press('Periode ini saja');
+    await expectPath(/^\/bills\/internet$/);
+    expect(await screen.findByLabelText(/^Setelah itu, Kembali ke tanggal 25/)).toBeOnTheScreen();
+
+    await openChange();
+    await selectDay(25);
+    await press('Lanjut');
+    await press('Periode ini saja');
+
+    await expectPath(/^\/bills\/internet$/);
+    expect(await screen.findByLabelText('Jatuh tempo, 25 Des 2026')).toBeOnTheScreen();
+    expect((await app.dueOf('2026-12'))?.date).toBe('2026-12-25');
+    expect((await app.dueOf('2027-01'))?.date).toBe('2027-01-25');
+    expect(screen.queryByText('Kembali ke tanggal 25')).toBeNull();
+  });
+
+  it('A change that cannot be for one period: "Tahunan" offers only this period and later', async () => {
+    const app = await createApp(internet);
+    await app.open();
+    await openChange();
+
+    await press(/^Jadwal/);
+    await choose(/^Tahunan/);
+    await press(/^Pakai /);
+    await press('Lanjut');
+
+    expect(await screen.findByRole('button', { name: 'Ini dan seterusnya' })).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Periode ini saja' })).toBeNull();
+  });
+
   it('changes nothing when the panel closes', async () => {
     const app = await createApp(internet);
     await app.open();

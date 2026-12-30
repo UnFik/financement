@@ -1,7 +1,8 @@
-import { screen } from '@testing-library/react-native';
+import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { saveBill, skipBillDue, stopBill, type NewBill } from '@/data/bills/bills';
 import { payBillDue } from '@/data/bills/payments';
 import { builtInIcons } from '@/data/categories/builtInCategories';
+import type { MonthKey } from '@/domain/bills/billValues';
 import { parseLocalDate } from '@/domain/localDate';
 import { rupiah } from '@/domain/money';
 import { press, startApp } from '@/test/startApp';
@@ -118,5 +119,127 @@ describe('the page of a bill', () => {
 
     expect(await screen.findByText('Riwayat pembayaran')).toBeOnTheScreen();
     expect(await screen.findByLabelText('25 Des, 21 Des · Tunai, Rp 350.000')).toBeOnTheScreen();
+  });
+});
+
+const motorcycle: NewBill = {
+  ...electricity,
+  id: 'motorcycle',
+  name: 'Cicilan motor',
+  amount: rupiah(620_000),
+  budget: { type: 'new', categoryId: 'motorcycle-category' },
+  schedule: { kind: 'monthly', day: 31 },
+  payments: 12,
+};
+
+const service: NewBill = {
+  ...electricity,
+  id: 'service',
+  name: 'Servis motor',
+  budget: { type: 'new', categoryId: 'service-category' },
+  schedule: { kind: 'once', date: parseLocalDate('2026-12-23') },
+};
+
+const INSTALLMENT_KEYS: readonly MonthKey[] = [
+  '2026-12',
+  '2027-01',
+  '2027-02',
+  '2027-03',
+  '2027-04',
+  '2027-05',
+  '2027-06',
+  '2027-07',
+  '2027-08',
+  '2027-09',
+  '2027-10',
+  '2027-11',
+];
+
+async function payAll(data: Awaited<ReturnType<typeof createBills>>) {
+  for (const key of INSTALLMENT_KEYS) {
+    await payBillDue(data, {
+      billId: 'motorcycle',
+      key,
+      recordId: `motorcycle-${key}`,
+      walletId: 'cash',
+      cardWalletId: null,
+      amount: rupiah(620_000),
+      total: null,
+    });
+  }
+}
+
+describe('a finished bill stays on the page', () => {
+  it('takes the skip of a one-time bill back', async () => {
+    const data = await createBills(service);
+    await skipBillDue(data, { billId: 'service', key: '2026-12' });
+    await startApp(data, '/bills');
+
+    expect(await screen.findByText('Selesai')).toBeOnTheScreen();
+    await press('Servis motor');
+    await press(/^Batal lewati Servis motor 23 Desember 2026/);
+
+    expect(await screen.findByLabelText('Jatuh tempo, 23 Des 2026')).toBeOnTheScreen();
+    await press('Kembali');
+
+    expect(await screen.findByLabelText(/^Servis motor, 23 Des/)).toBeOnTheScreen();
+    expect(screen.queryByText('Selesai')).toBeNull();
+  });
+
+  it('opens an installment after its last payment', async () => {
+    const data = await createBills(motorcycle);
+    await payAll(data);
+    await startApp(data, '/bills');
+
+    expect(await screen.findByText('Selesai')).toBeOnTheScreen();
+    await press('Cicilan motor');
+
+    const buttons = await screen.findAllByRole('button', { name: 'Batalkan tanda bayar' });
+    expect(buttons).toHaveLength(12);
+    await fireEvent.press(buttons[0]!);
+    await press('Batalkan tanda bayar');
+
+    await waitFor(() =>
+      expect(screen.getAllByRole('button', { name: 'Batalkan tanda bayar' })).toHaveLength(11),
+    );
+  });
+
+  it('does not take a bill that repeats', async () => {
+    const data = await createBills(internet);
+    await payBillDue(data, {
+      billId: 'internet',
+      key: '2026-12',
+      recordId: 'internet-payment',
+      walletId: 'cash',
+      cardWalletId: null,
+      amount: rupiah(350_000),
+      total: null,
+    });
+    await startApp(data, '/bills');
+
+    expect(await screen.findByLabelText(/^Internet, 25 Jan/)).toBeOnTheScreen();
+    expect(screen.queryByText('Selesai')).toBeNull();
+  });
+
+  it('comes after "Dihentikan", from the latest due date to the oldest', async () => {
+    const older: NewBill = {
+      ...service,
+      id: 'tax',
+      name: 'Pajak motor',
+      budget: { type: 'new', categoryId: 'tax-category' },
+      schedule: { kind: 'once', date: parseLocalDate('2026-12-22') },
+    };
+    const data = await createBills(older, internet, service);
+    await stopBill(data, 'internet');
+    await skipBillDue(data, { billId: 'internet', key: '2026-12' });
+    await skipBillDue(data, { billId: 'tax', key: '2026-12' });
+    await skipBillDue(data, { billId: 'service', key: '2026-12' });
+    await startApp(data, '/bills');
+
+    await screen.findByText('Selesai');
+    const shown = screen
+      .getAllByText(/^(Dihentikan|Selesai|Internet|Servis motor|Pajak motor)$/)
+      .map(({ props }) => props.children as string);
+    expect(shown).toEqual(['Dihentikan', 'Internet', 'Selesai', 'Servis motor', 'Pajak motor']);
   });
 });

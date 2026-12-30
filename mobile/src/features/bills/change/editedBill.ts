@@ -64,11 +64,8 @@ export const changesLaterDates = (start: BillDraft, draft: BillDraft) =>
   draft.payments !== start.payments;
 
 function dateFor({ date }: DueState, start: BillSchedule, next: BillSchedule): LocalDate {
-  if (start.kind === 'once' || next.kind === 'once') return date;
-  if (next.kind === 'monthly') {
-    return start.day === next.day ? date : dayInMonth(monthOf(date), next.day);
-  }
-  if (start.kind === 'yearly' && start.month === next.month && start.day === next.day) return date;
+  if (next === start || start.kind === 'once' || next.kind === 'once') return date;
+  if (next.kind === 'monthly') return dayInMonth(monthOf(date), next.day);
   const month = String(next.month).padStart(2, '0');
   return dayInMonth(`${partsOf(date).year}-${month}` as MonthKey, next.day);
 }

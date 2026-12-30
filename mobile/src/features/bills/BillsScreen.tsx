@@ -113,19 +113,25 @@ export function BillsScreen() {
                 ))}
               </View>
             )}
-            {groups.stopped.length > 0 && (
-              <View style={styles.group}>
-                <SectionHeading title={t('bills.stopped')} />
-                {groups.stopped.map(({ bill, name }) => (
-                  <ListRow
-                    key={bill.id}
-                    {...iconOf(bill.values.terms.at(-1)!.category_id)}
-                    title={name}
-                    hasArrow
-                    onPress={() => open(bill.id)}
-                  />
-                ))}
-              </View>
+            {[
+              { title: t('bills.stopped'), bills: groups.stopped },
+              { title: t('bills.finished'), bills: groups.finished },
+            ].map(
+              (group) =>
+                group.bills.length > 0 && (
+                  <View key={group.title} style={styles.group}>
+                    <SectionHeading title={group.title} />
+                    {group.bills.map(({ bill, name }) => (
+                      <ListRow
+                        key={bill.id}
+                        {...iconOf(bill.values.terms.at(-1)!.category_id)}
+                        title={name}
+                        hasArrow
+                        onPress={() => open(bill.id)}
+                      />
+                    ))}
+                  </View>
+                ),
             )}
             <InfoCard
               icon="bell"

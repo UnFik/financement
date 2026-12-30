@@ -13,6 +13,7 @@ export const bills = {
   emptyText: 'Tambahkan tanggal jatuh tempo pertama.',
   emptyTitle: 'Belum ada tagihan',
   estimate: 'Perkiraan',
+  finished: 'Selesai',
   fixedAmount: 'Tetap',
   historyEmptyText: 'Catat setelah kamu membayar.',
   historyEmptyTitle: 'Belum ada pembayaran',

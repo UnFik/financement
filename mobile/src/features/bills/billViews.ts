@@ -2,6 +2,7 @@ import { upcomingDues, lateDues } from '@/domain/bills/billList';
 import type { BillData } from '@/domain/bills/billDues';
 import { dueStates, type DueState } from '@/domain/bills/dueStates';
 import type { MonthKey } from '@/domain/bills/billValues';
+import { dateOfKey, termAt } from '@/domain/bills/schedule';
 import { addDays, type LocalDate } from '@/domain/localDate';
 import { sumMoney, type Money } from '@/domain/money';
 import type { StartDayHistory } from '@/domain/period';
@@ -13,7 +14,7 @@ export interface BillRow {
   readonly due: DueState;
 }
 
-export interface StoppedBill {
+export interface EndedBill {
   readonly bill: BillData;
   readonly name: string;
 }
@@ -21,7 +22,8 @@ export interface StoppedBill {
 export interface BillGroups {
   readonly late: readonly BillRow[];
   readonly upcoming: readonly BillRow[];
-  readonly stopped: readonly StoppedBill[];
+  readonly stopped: readonly EndedBill[];
+  readonly finished: readonly EndedBill[];
   readonly unpaid: Money;
 }
 
@@ -43,19 +45,26 @@ export function billGroups(
 ): BillGroups {
   const late: BillRow[] = [];
   const upcoming: BillRow[] = [];
-  const stopped: StoppedBill[] = [];
+  const stopped: EndedBill[] = [];
+  const finished: (EndedBill & { readonly lastDate: LocalDate })[] = [];
   for (const bill of bills) {
     const states = statesOf(bill, today);
-    late.push(...lateDues(states, today).map((due) => ({ bill, due })));
-    upcoming.push(...upcomingDues(bill, today, history).map((due) => ({ bill, due })));
-    if (bill.values.stopped_from !== null && !states.some(isOpen)) {
-      stopped.push({ bill, name: billName(bill) });
+    const overdue = lateDues(states, today);
+    const next = upcomingDues(bill, today, history);
+    late.push(...overdue.map((due) => ({ bill, due })));
+    upcoming.push(...next.map((due) => ({ bill, due })));
+    const ended = { bill, name: billName(bill) };
+    if (bill.values.stopped_from !== null) {
+      if (!states.some(isOpen)) stopped.push(ended);
+    } else if (overdue.length === 0 && next.length === 0) {
+      finished.push({ ...ended, lastDate: states.at(-1)!.date });
     }
   }
+  finished.sort((first, second) => second.lastDate.localeCompare(first.lastDate));
   late.sort(byDate);
   upcoming.sort(byDate);
   const unpaid = sumMoney([...late, ...upcoming].flatMap(({ due }) => due.left ?? []));
-  return { late, upcoming, stopped, unpaid };
+  return { late, upcoming, stopped, finished, unpaid };
 }
 
 export function shownDue(
@@ -79,9 +88,6 @@ export function dueAfterMovedDate(
   due: DueState,
   today: LocalDate,
 ): DueState | undefined {
-  const isMoved = bill.changes.some(
-    ({ due_key, date }) => due_key === due.key && date !== undefined,
-  );
-  if (!isMoved) return undefined;
+  if (due.date === dateOfKey(termAt(bill.values.terms, due.key), due.key)) return undefined;
   return statesOf(bill, today).find((state) => state.date > due.date && isOpen(state));
 }
