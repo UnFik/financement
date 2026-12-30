@@ -134,3 +134,8 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 - [ ] 11.6 phone test (two emulators or two apps): run the scenarios of `bill-sync` (SINK-5)
 - [ ] 11.7 phone test (emulator): use each new screen with 200% text, in light and in dark, and measure "Tagihan" and "Anggaran" with 50 bills and three years of history (AKSES-2, AKSES-3)
 - [ ] 11.8 phone test (real phone): one reminder on a phone of a manufacturer that saves battery, and TalkBack on "Tagihan" and the payment (F-11, AKSES-4)
+
+## 12. Corrections after the review of sections 5 to 8
+
+- [ ] 12.1 Show "Hapus tambahan" and its texts for an addition (Mobile Developer 2). Test: "Remove the addition" with the page, the question and the result, also with 200% text (TAG-11, ANG-12)
+- [ ] 12.2 Divide "not asked" from "refused" on "Pengaturan", "Tagihan" and "Notifikasi" (Mobile Developer 2). Test: the three scenarios of "A phone that did not ask can ask from "Notifikasi"" (TAG-5, TAG-9)

@@ -375,7 +375,7 @@ The page of Android about these messages permits them for an app that uses alarm
 ### 17. The notification and its permission (D-1)
 
 - The title is "Pengingat tagihan" and the text is "Ada tagihan yang akan jatuh tempo.", on the locked screen and also when the phone is open. The module does not know an amount or a name, so it cannot show one.
-- A tap opens "Tagihan" with the link `financement://`. If the app has a lock later, it comes first.
+- A tap opens "Tagihan" with the link `financement://bills`. If the app has a lock later, it comes first.
 - One channel, "Tagihan", with the default importance. The vibration follows the channel, and the app adds no permission for it.
 - New permissions: `POST_NOTIFICATIONS` and `RECEIVE_BOOT_COMPLETED`. The app asks for the first one after the save of the first bill with a reminder (L-11). A refusal changes nothing else.
 - The state on the page comes from Android (`areNotificationsEnabled` and the channel), not from an own memory.
@@ -467,6 +467,12 @@ After the review of sections 4 to 7, the Tech Lead Manager added points 10 to 14
 12. The schedule in "Ubah tagihan" shows the date that waits, also when the user moved it (`bills`).
 13. A restore of a regular record takes the skip of its period away, as for a payment (`recurring-records`).
 14. The names of "Sudah dibayar" and "Batalkan tanda bayar" for a screen reader contain the bill and its date (`bills`, AKSES-4).
+
+After the review of sections 5 to 8, the Tech Lead Manager added points 15 to 17.
+
+15. "Hapus batas" on an addition said that the limit was gone, but the part of the bills stays. The page now says "Hapus tambahan" (`bill-budgets`).
+16. A phone that did not ask for the permission is different from a phone where the user refused. The app remembers only that it asked. The state itself still comes from Android (`bill-reminders`).
+17. The rows of "Tagihan" are the same with and without the permission (`bill-reminders`).
 
 ## Open Questions
 

@@ -56,7 +56,7 @@ When the selected category has a limit of the user, the app SHALL ask with "Dari
 - **THEN** the limit of "Rumah" is Rp 485.000 from the bill, and after a limit of Rp 1.000.000 for "Rumah" it is Rp 1.485.000 with "Tambah batas" or Rp 1.000.000 with "Tetap"
 
 ### Requirement: An amount that the user adds goes on top of the bills
-When a category has a limit only from bills and the app did not ask about "Tambah batas", an amount that the user types SHALL be an addition to these bills (TAG-11, ANG-9). The page SHALL show "Batas tambahan", "Dari tagihan", "Tambahanmu" and "Batas jadi". After the answer "Tetap", the user SHALL type the full limit.
+When a category has a limit only from bills and the app did not ask about "Tambah batas", an amount that the user types SHALL be an addition to these bills (TAG-11, ANG-9). The page SHALL show "Batas tambahan", "Dari tagihan", "Tambahanmu" and "Batas jadi". After the answer "Tetap", the user SHALL type the full limit. For an addition, the page SHALL say "Hapus tambahan" and not "Hapus batas".
 
 #### Scenario: Add an amount to a budget with only a bill
 - **GIVEN** "Listrik" has a limit of Rp 485.000 only from its bill, and it is over this limit by Rp 40.000
@@ -71,8 +71,9 @@ When a category has a limit only from bills and the app did not ask about "Tamba
 
 #### Scenario: Remove the addition
 - **GIVEN** the limit is Rp 525.000 with an addition of Rp 40.000
-- **WHEN** the user taps "Hapus batas"
-- **THEN** the limit is Rp 485.000 from the bill
+- **WHEN** the user taps "Hapus tambahan"
+- **THEN** the app asks "Hapus tambahan Listrik?" and says "Batas kembali ke Rp 485.000 dari tagihan."
+- **AND** after the confirmation, the limit is Rp 485.000 from the bill, and the app shows "Tambahan Listrik dihapus" and "Batas dari tagihan tetap Rp 485.000"
 
 ### Requirement: An unpaid bill is not used money
 Before the payment, the budget SHALL show "Terpakai Rp 0", "! Belum dibayar" and the due date for the bill. After the payment, the paid amount SHALL be used and the date of the payment SHALL show (TAG-12). "Anggaran" SHALL show these budgets in the section "Dari tagihan" with their total limit, and the summary SHALL include them.

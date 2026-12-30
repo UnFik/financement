@@ -107,7 +107,7 @@ When the permission is refused, the list of due dates SHALL stay complete, and "
 #### Scenario: Refuse the permission
 - **GIVEN** the three bills of 19, 25 and 31 December 2026
 - **WHEN** the user refuses the permission
-- **THEN** "Tagihan" shows the text, and "Listrik" with "! Terlambat 2 hari", "Internet" with "25 Des, 4 hari lagi" and "Cicilan motor" with "31 Des, 10 hari lagi"
+- **THEN** "Tagihan" shows the text, and the same rows as with the permission: "Listrik" with "! Terlambat 2 hari · 19 Des", "Internet" with "25 Des · Langganan bulanan" and "Cicilan motor" with "31 Des · Cicilan 4 dari 12"
 
 #### Scenario: The first question
 - **GIVEN** a new app on Android 13 or higher
@@ -123,6 +123,24 @@ When the permission is refused, the list of due dates SHALL stay complete, and "
 - **GIVEN** the permission was given
 - **WHEN** the user turns the notifications off in the settings of the phone and opens "Tagihan"
 - **THEN** the page shows "Notifikasi mati"
+
+### Requirement: A phone that did not ask can ask from "Notifikasi"
+On Android 13 or higher, before the first question of this phone, "Pengaturan" SHALL show "Belum diizinkan" and not "Tidak diizinkan". "Tagihan" SHALL show "Notifikasi mati" only when an open bill has a reminder, for example after a sync. "Notifikasi" SHALL then have the button "Izinkan notifikasi", which opens the question of Android. After a refusal, the button SHALL be "Buka pengaturan HP" (TAG-5).
+
+#### Scenario: A new phone without bills
+- **GIVEN** a new app on Android 13 or higher that did not ask, and no bill with a reminder
+- **WHEN** the user opens "Pengaturan" and "Tagihan"
+- **THEN** "Pengaturan" shows "Belum diizinkan", and "Tagihan" does not show "Notifikasi mati"
+
+#### Scenario: Bills come from a different phone
+- **GIVEN** HP B did not ask, and a sync gives it "Cicilan motor" with a reminder
+- **WHEN** the user opens "Tagihan", then "Notifikasi", taps "Izinkan notifikasi" and gives the permission
+- **THEN** "Notifikasi mati" was on "Tagihan" and goes away, and the reminder of "Cicilan motor" comes on HP B
+
+#### Scenario: Refuse from "Notifikasi"
+- **GIVEN** the same phone
+- **WHEN** the user taps "Izinkan notifikasi" and refuses
+- **THEN** the page shows "Notifikasi mati" and the button "Buka pengaturan HP", and the app does not ask again after the next bill
 
 ### Requirement: "Notifikasi" shows the state of the reminders
 The page "Notifikasi" SHALL let the user turn the reminders of all bills on and off with the row "Tagihan", and SHALL show the example of the locked screen with "Nominal tidak ditampilkan di layar terkunci." It SHALL NOT show a row of a later stage, such as the shared wallet (UMUM-3).
