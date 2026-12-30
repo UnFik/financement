@@ -115,3 +115,13 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 - [x] 10.6 phone test (two emulators or two apps): run the scenarios of `budget-sync` for a limit, a move and a start day (SINK-5)
 - [x] 10.7 phone test (emulator): use each new screen with 200% text, in light and in dark (AKSES-2, AKSES-3)
 - [ ] 10.8 phone test (real phone): TalkBack on "Anggaran", the move and "Awal bulan" (AKSES-4)
+
+## 11. Corrections after the phone test
+
+`tahap-2-3/uji-emulator/HASIL.md` in the product folder has the steps and the pictures of QA-22 to QA-27.
+
+- [ ] 11.1 Accept a move from a category that already had a move, and show only states that a phone made (QA-25, Mobile Developer). Test: the two scenarios "The source already had a move", with each selection, and the random test of three phones contains this case (ANG-10, SINK-5)
+- [ ] 11.2 Count the phones and not the versions, and show the state in use as an option (QA-22, Mobile Developer). Test: "One phone makes two of the moves", with each selection (ANG-10, SINK-5)
+- [ ] 11.3 Show the periods of a start day from the state before the change (QA-23, Mobile Developer). Test: "The change is after the new day" and "Two different days" (R-2.3)
+- [ ] 11.4 Do not divide the word "Pengembalian" in the title with 200% text (QA-27, Mobile Developer 2). Test: the word stays complete at 360 dp (AKSES-3)
+- [ ] 11.5 phone test (emulator): examine 11.1 to 11.4 on a new build (Quality Assurance)

@@ -128,8 +128,13 @@ Keep the test page out of the product: use a separate entry file outside `mobile
 
 ## 12. Phone tests (Quality Assurance, sample data only)
 
-- [ ] 12.1 phone test (emulator): make an account, prove the email, start the sync and open the records on a second app with the recovery code
+- [x] 12.1 phone test (emulator): make an account, prove the email, start the sync and open the records on a second app with the recovery code
 - [x] 12.2 phone test (emulator): stop the app during a send and use airplane mode (SINK-3, SINK-4)
 - [x] 12.3 phone test (emulator): update an installed `v0.1.0` and compare the records (CAT-9)
 - [x] 12.4 phone test (emulator): use each new screen with 200% text, in light and in dark (AKSES-2, AKSES-3)
 - [ ] 12.5 phone test (real phone): the QR, the camera permission, TalkBack, and the first sync of 5,000 records
+
+## 13. Corrections after the phone test
+
+- [ ] 13.1 Do not show "Semua sudah tersinkron" while the app reads the list of questions (QA-26, Mobile Developer 2). Test: "The list of questions is not ready"
+- [ ] 13.2 phone test (emulator): open "Sinkronisasi" with one question (Quality Assurance)

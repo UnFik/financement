@@ -204,6 +204,11 @@ The page "Sinkronisasi" SHALL show the number and the list of the records, walle
 - **WHEN** the user goes back without a selection
 - **THEN** the two versions stay, the record keeps its mark, and the user can continue to record
 
+#### Scenario: The list of questions is not ready
+- **GIVEN** one item waits for a selection
+- **WHEN** the user opens "Sinkronisasi", and the app still reads the list
+- **THEN** the page does not show "Semua sudah tersinkron", and then it shows the number 1
+
 #### Scenario: No item waits
 - **WHEN** the user completed all decisions and the sync
 - **THEN** the page shows "Semua sudah tersinkron", and no item has a mark

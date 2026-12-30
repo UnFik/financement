@@ -121,6 +121,23 @@ All phones SHALL show the two limits of a move together, and never only one of t
 - **THEN** the two phones show Rp 2.680.000 and Rp 820.000, and "Hiburan" has a mark
 - **AND** when the user selects Rp 900.000, the two phones show "Makan & Minum" Rp 2.500.000 and "Hiburan" Rp 900.000
 
+#### Scenario: The source already had a move
+- **GIVEN** the two phones know a move of Rp 100.000 from "Hiburan" to "Transportasi", so that "Hiburan" is Rp 900.000 and "Transportasi" is Rp 1.300.000
+- **WHEN** HP A moves Rp 180.000 offline from "Hiburan" to "Makan & Minum" (Rp 2.500.000), HP B changes "Hiburan" offline to Rp 800.000, and HP A connects first
+- **THEN** the two phones show "Makan & Minum" Rp 2.680.000 and "Hiburan" Rp 720.000 with a mark
+- **AND** the question has only these two states: Rp 2.680.000 and Rp 720.000, or Rp 2.500.000 and Rp 800.000
+- **AND** "Transportasi" is Rp 1.300.000 before and after each selection
+
+#### Scenario: The source already had a move, and its change arrives first
+- **GIVEN** the same changes
+- **WHEN** HP B connects first and then HP A connects
+- **THEN** the two phones show Rp 2.500.000 and Rp 800.000 with a mark, and the question has the same two states
+
+#### Scenario: One phone makes two of the moves
+- **GIVEN** two phones make three moves for "Makan & Minum" offline, and one phone made two of them
+- **WHEN** the two phones connect and the user opens the question
+- **THEN** the text says two phones, one option has the amounts that the phones use now with "Dipakai sekarang", and one selection ends the question
+
 #### Scenario: Two different answers about a move
 - **GIVEN** the two phones have the question about the move of HP A and the limit of Rp 900.000 of HP B
 - **WHEN** the user selects the move on one phone and Rp 900.000 on the other phone, both offline, and the two phones connect in any order
@@ -134,6 +151,12 @@ When two phones change the start day offline to different days, the app SHALL ke
 - **WHEN** HP B connects first and then HP A connects
 - **THEN** the two phones show the transition period 1 to 27 December and the next period 28 December to 27 January, with a mark on "Awal bulan"
 - **AND** after the selection of 25, the two phones show 1 to 24 December and 25 December to 24 January, without a mark
+
+#### Scenario: The change is after the new day
+- **GIVEN** the start day is 1, and on 30 December 2026 HP A changes it offline to 25 and HP B changes it offline to 28
+- **WHEN** the two phones connect and the user opens the question
+- **THEN** the option 25 shows 1 to 24 December and then 25 December to 24 January
+- **AND** the option 28 shows 1 to 27 December and then 28 December to 27 January, on the two phones
 
 #### Scenario: The same day
 - **GIVEN** the two phones change the start day offline from 1 to 25 on 21 December 2026
