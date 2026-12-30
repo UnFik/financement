@@ -28,6 +28,7 @@ import {
 import { useCategories } from '@/hooks/queries/useCategories';
 import { t } from '@/i18n';
 import { contentWidth, gap, inset, margin, useTheme } from '@/theme';
+import { AdditionCard } from './AdditionCard';
 import { CopySheet } from './CopySheet';
 import { periodParam } from './periodParam';
 import { SpentCard, SpentWithoutLimit } from './SpentCard';
@@ -67,6 +68,10 @@ export function LimitScreen() {
     ...(records.data?.refunds ?? []).map(({ shownAmount }) => shownAmount),
   ]);
   const spent = money(-used.amount);
+  const billed = sumMoney(
+    (shown?.dues ?? []).flatMap((due) => (due.addsToLimit && due.amount ? [due.amount] : [])),
+  );
+  const isAddition = billed.amount > 0;
   const problems = saving.error instanceof InputError ? saving.error.problems : {};
   const title = t(own ? 'budgets.edit' : 'budgets.add');
   const icon = category && isCategoryIconName(category.icon) ? category.icon : 'category';
@@ -121,7 +126,11 @@ export function LimitScreen() {
           contentContainerStyle={styles.content}
           keyboardShouldPersistTaps="handled"
         >
-          <WalletAmount label={t('budgets.amountLabel')} value={amount} onChange={setTyped} />
+          <WalletAmount
+            label={t(isAddition ? 'budgets.additionLabel' : 'budgets.amountLabel')}
+            value={amount}
+            onChange={setTyped}
+          />
           {problems.amount && <Notice kind="error" text={t('budgets.amountMissing')} />}
           <View>
             <SelectField
@@ -144,7 +153,9 @@ export function LimitScreen() {
           {own && !params.category && category && (
             <Notice text={t('budgets.alreadyLimited', { name: nameOfCategory(category) })} />
           )}
-          {shown ? (
+          {isAddition ? (
+            <AdditionCard billed={billed} added={amount} />
+          ) : shown ? (
             <SpentCard use={shown.use} />
           ) : (
             spent.amount > 0 && <SpentWithoutLimit used={spent} />

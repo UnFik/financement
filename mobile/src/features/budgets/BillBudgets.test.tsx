@@ -1,6 +1,7 @@
 import { fireEvent, screen, within } from '@testing-library/react-native';
 import { changeBillDue, saveBill, type NewBill } from '@/data/bills/bills';
 import { payBillDue } from '@/data/bills/payments';
+import { saveLimit } from '@/data/budgets/limits';
 import { saveStartDay } from '@/data/budgets/startDay';
 import { builtInIcons } from '@/data/categories/builtInCategories';
 import { saveRecord } from '@/data/records/recordRepository';
@@ -9,7 +10,7 @@ import type { MonthKey } from '@/domain/bills/billValues';
 import { parseLocalDate } from '@/domain/localDate';
 import { rupiah } from '@/domain/money';
 import type { BudgetFixtures } from '@/test/budgetFixtures';
-import { expectPath, press, refreshApp, startApp } from '@/test/startApp';
+import { expectPath, press, pressKeys, refreshApp, startApp } from '@/test/startApp';
 import { createBudgetApp, spend } from '@/test/startBudgets';
 import { topPage } from '@/test/topPage';
 
@@ -499,5 +500,99 @@ describe('warnings with bills', () => {
 
     expect(await screen.findByText('Hari ini')).toBeOnTheScreen();
     expect(screen.queryByText('Perlu ditindak')).toBeNull();
+  });
+});
+
+describe('an amount on top of the bills', () => {
+  const changing: NewBill = { ...electricity, isChanging: true };
+  const limitPage = (fixtures: BudgetFixtures, categoryId: string, period = '2026-11-25') =>
+    startApp(fixtures.data, `/budgets/limit?period=${period}&category=${categoryId}`);
+
+  async function addedToElectricity(bill: NewBill = electricity) {
+    const fixtures = await setUp();
+    await add(fixtures, bill);
+    await saveLimit(fixtures.data, {
+      categoryId: 'electricity-category',
+      periodStart: parseLocalDate('2026-11-25'),
+      amount: rupiah(40_000),
+    });
+    return fixtures;
+  }
+
+  const rows = (...values: readonly (readonly [string, string])[]) => {
+    for (const [name, amount] of values) {
+      expect(
+        screen.getByLabelText(new RegExp(`^${name}, Rp.${amount.replace('.', '\\.')}$`)),
+      ).toBeOnTheScreen();
+    }
+  };
+
+  it('adds an amount to a budget with only a bill', async () => {
+    const fixtures = await setUp();
+    await add(fixtures, electricity);
+    await pay(fixtures, 'electricity', '2026-12', 485_000);
+    await saveRecord(
+      fixtures.data,
+      fixtures.expense({
+        id: 'lamp',
+        amount: rupiah(40_000),
+        categoryId: 'electricity-category',
+        date: parseLocalDate('2026-12-20'),
+        name: 'Lampu',
+      }),
+    );
+    await categoryPage(fixtures, 'electricity-category');
+
+    await press('Tambah batas');
+    expect(await screen.findByRole('header', { name: 'Tambah batas' })).toBeOnTheScreen();
+    await press(/^Batas tambahan, /);
+    await pressKeys('4', '0', '000');
+    await press('Simpan');
+
+    rows(['Dari tagihan', '485.000'], ['Tambahanmu', '40.000'], ['Batas jadi', '525.000']);
+    expect(screen.queryByText(/periode ini$/)).toBeNull();
+
+    await press('Simpan batas');
+
+    await expectPath(/^\/budgets$/);
+    await fireEvent.press(await label('Listrik, 100%, Sisa Rp.0'));
+
+    expect(await screen.findByText('dari Rp 525.000')).toBeOnTheScreen();
+    expect(screen.queryByText(/Melebihi batas/)).toBeNull();
+  });
+
+  it('keeps the addition when the changing bill gets its amount', async () => {
+    const fixtures = await addedToElectricity(changing);
+    await pay(fixtures, 'electricity', '2026-12', 512_000, { total: 512_000 });
+    await limitPage(fixtures, 'electricity-category');
+
+    expect(await label('Batas tambahan, Rp.40\\.000')).toBeOnTheScreen();
+    rows(['Dari tagihan', '512.000'], ['Tambahanmu', '40.000'], ['Batas jadi', '552.000']);
+  });
+
+  it('removes the addition with "Hapus batas"', async () => {
+    const fixtures = await addedToElectricity();
+    await limitPage(fixtures, 'electricity-category');
+    expect(await label('Batas tambahan, Rp.40\\.000')).toBeOnTheScreen();
+
+    await press('Hapus batas');
+    expect(await screen.findByText('Hapus batas Listrik?')).toBeOnTheScreen();
+    await fireEvent.press(
+      within(topPage()).getAllByRole('button', { name: 'Hapus batas' }).at(-1)!,
+    );
+
+    await expectPath(/^\/budgets$/);
+    expect(await screen.findByText('Batas Rp 485.000')).toBeOnTheScreen();
+  });
+
+  it('asks for the full limit after "Tetap"', async () => {
+    const fixtures = await setUp();
+    await limit(fixtures, 'house', 1_000_000);
+    await add(fixtures, { ...inHouse(fixtures), addsToLimit: false });
+    await limitPage(fixtures, fixtures.category('house'));
+
+    expect(await label('Batas, Rp.1\\.000\\.000')).toBeOnTheScreen();
+    expect(screen.queryByText('Tambahanmu')).toBeNull();
+    expect(screen.queryByText('Batas jadi')).toBeNull();
   });
 });

@@ -17,6 +17,9 @@ export const budgets = {
 
   alreadyLimited: '%{name} sudah punya batas. Kamu mengubah batas itu.',
   amountLabel: 'Batas',
+  additionLabel: 'Batas tambahan',
+  yourAddition: 'Tambahanmu',
+  limitBecomes: 'Batas jadi',
   amountMissing: 'Isi batas dengan angka lebih dari 0.',
   categoryLabel: 'Kategori',
   categoryMissing: 'Pilih kategori.',
