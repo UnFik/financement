@@ -13,6 +13,8 @@ import {
 } from '@/data/bills/bills';
 import { payBillDue, type NewPayment } from '@/data/bills/payments';
 import type { BuiltInNames } from '@/data/categories/builtInCategories';
+import { deleteRecord } from '@/data/records/trash';
+import type { WriteEffects } from '@/data/types';
 import { useData } from '@/hooks/DataProvider';
 import { useRead } from './useRead';
 import { useSend } from './useSend';
@@ -49,7 +51,20 @@ export function useStopBill() {
   return useSend((billId: string) => stopBill(context, billId));
 }
 
-export function usePayBillDue() {
+export function usePayBillDue(onPaid?: (effects: WriteEffects) => void) {
   const context = useData();
-  return useSend((input: NewPayment) => payBillDue(context, input));
+  return useSend(async (input: NewPayment) => {
+    const effects = await payBillDue(context, input);
+    onPaid?.(effects);
+    return effects;
+  });
+}
+
+export function useTakeBillPaymentBack(onTakenBack: (effects: WriteEffects) => void) {
+  const context = useData();
+  return useSend(async (recordId: string) => {
+    const effects = await deleteRecord(context, recordId);
+    onTakenBack(effects);
+    return effects;
+  });
 }

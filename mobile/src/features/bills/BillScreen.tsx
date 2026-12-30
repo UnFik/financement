@@ -1,6 +1,8 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { ActivatedWallets } from '@/components/ActivatedWallets';
+import { BudgetWarnings } from '@/components/BudgetWarnings';
 import { Button } from '@/components/Button';
 import { InfoCard } from '@/components/InfoCard';
 import { ListRow } from '@/components/ListRow';
@@ -89,6 +91,8 @@ export function BillScreen() {
       <PageHeader title={name} back={{ label: t('common.back'), onPress: () => router.back() }} />
       {bill && (
         <ScrollView style={styles.page} contentContainerStyle={styles.content}>
+          <ActivatedWallets />
+          <BudgetWarnings />
           {hasEnded ? (
             <BillCard
               name={name}

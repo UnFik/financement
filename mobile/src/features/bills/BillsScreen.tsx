@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { AmountText } from '@/components/AmountText';
 import { AppText } from '@/components/AppText';
+import { BudgetWarnings } from '@/components/BudgetWarnings';
 import { BottomMenu, type MenuPage } from '@/components/BottomMenu';
 import { EmptyState } from '@/components/EmptyState';
 import { InfoCard } from '@/components/InfoCard';
@@ -62,6 +63,7 @@ export function BillsScreen() {
         }
       />
       <ScrollView style={styles.page} contentContainerStyle={styles.content}>
+        <BudgetWarnings />
         {data?.bills.length === 0 && (
           <EmptyState
             title={t('bills.emptyTitle')}
