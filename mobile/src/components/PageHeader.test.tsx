@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { PageHeader } from './PageHeader';
+import { gap, margin, touchTarget } from '@/theme';
 
 describe('PageHeader', () => {
   it('AKSES-5: has a name for the back button and for the action', async () => {
@@ -29,8 +30,13 @@ describe('PageHeader', () => {
     expect(screen.queryByRole('button')).toBeNull();
   });
 
-  it('AKSES-3: limits the size of the title, so a long word stays on one line', async () => {
-    await render(<PageHeader title="Pengaturan" />);
-    expect(screen.getByRole('header')).toHaveProp('maxFontSizeMultiplier', 1.7);
+  it('AKSES-3: keeps the word "Pengembalian" complete at 360 dp', async () => {
+    const wordWidthAtScaleOne = 131.8;
+    const titleWidth = 360 - 2 * margin.button - 2 * touchTarget - 2 * gap.inline;
+    await render(
+      <PageHeader title="Pengembalian dana" back={{ label: 'Kembali', onPress() {} }} />,
+    );
+    const { maxFontSizeMultiplier } = screen.getByRole('header').props;
+    expect(wordWidthAtScaleOne * maxFontSizeMultiplier).toBeLessThan(titleWidth);
   });
 });

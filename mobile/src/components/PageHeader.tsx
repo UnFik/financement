@@ -11,7 +11,7 @@ interface PageHeaderProps {
   color?: ColorName;
 }
 
-const LARGEST_TITLE = 1.7;
+const LARGEST_TITLE = 1.5;
 
 export function PageHeader({ title, back, lead, action, color }: PageHeaderProps) {
   return (
