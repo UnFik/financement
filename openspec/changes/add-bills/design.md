@@ -243,7 +243,7 @@ A period waits when its date is today or before, it is not after `stopped_on`, i
 - A skip is a `routine_period` item with a calculated id.
 - After a deletion of the record, the period waits again. A new confirmation brings back the same id. After the 30 days of the trash, the app sends the record as complete, as `prepareValues` already does for a removed item.
 - A change of the schedule adds a term from the first key whose old date did not come yet. Waiting periods and confirmed records do not change.
-- An archived wallet at the confirmation: the app refuses, and the text tells the user to activate the wallet or to change the schedule.
+- An archived wallet at the confirmation: the app refuses, and the text tells the user to activate the wallet: "Dompet ini diarsipkan. Aktifkan lagi dulu." A change of the schedule does not help, because a waiting period keeps its wallet. "Lewati periode ini" stays possible.
 - The question of stage 1 for a date before the first balance of a wallet stays the same.
 
 ### 9. A limit has a part of the user and a part of the bills (D-13)

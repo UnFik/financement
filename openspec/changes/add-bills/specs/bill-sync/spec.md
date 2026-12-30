@@ -35,7 +35,7 @@ When two phones pay the same due date offline, the app SHALL keep the two paymen
 #### Scenario: The same bill
 - **GIVEN** "Rekening Utama" has Rp 5.000.000, and HP A and HP B each pay "Listrik" Rp 485.000 of 19 December offline
 - **WHEN** HP B connects first and then HP A connects
-- **THEN** the two phones show "Rekening Utama" Rp 4.515.000, one payment that counts and a mark on "Listrik" (text in work)
+- **THEN** the two phones show "Rekening Utama" Rp 4.515.000, one payment that counts and a mark on "Listrik" with "Dibayar di dua HP. Pilih pembayaran yang dipakai."
 
 #### Scenario: Select one
 - **WHEN** the user keeps the payment of HP A
@@ -64,10 +64,16 @@ When two phones make different changes of the same bill or schedule offline, the
 - **WHEN** the two connect in any order
 - **THEN** 25 December is Rp 375.000 and 25 January 2027 is Rp 400.000 on the two phones, and the app asks nothing
 
+#### Scenario: Two versions of one schedule
+- **GIVEN** "Gaji" is Rp 5.000.000 on day 25. From 25 January 2027, HP A changes it offline to Rp 5.250.000, and HP B to Rp 5.500.000
+- **WHEN** HP B connects first and then HP A connects
+- **THEN** the two phones use Rp 5.500.000 with a mark, and the app asks "Mana yang benar?" with "Gaji Rp 5.000.000 diubah di dua HP saat tanpa internet. Keduanya untuk 25 Jan dan seterusnya."
+
 #### Scenario: Pay and skip
 - **GIVEN** HP A pays "Listrik" of 19 December, and HP B skips it offline
 - **WHEN** the two connect in any order
-- **THEN** the record of Rp 485.000 is on the two phones, and the app asks which one is correct (text in work)
+- **THEN** the record of Rp 485.000 is on the two phones, and the app asks "Listrik 19 Des dibayar?"
+- **AND** "Ya, pakai pembayaran" removes the skip, and "Tidak, lewati" moves the record to the trash
 
 #### Scenario: Pay and stop
 - **GIVEN** HP A pays "Listrik" of 19 December, and HP B stops the bill offline
@@ -90,12 +96,13 @@ The same period of the same schedule SHALL be one item on all phones. When two p
 #### Scenario: Two different amounts
 - **GIVEN** "Rekening Utama" has Rp 1.000.000, HP A confirms 25 December offline with Rp 4.750.000 and HP B with Rp 5.000.000
 - **WHEN** HP B connects first and then HP A connects
-- **THEN** the two phones have one income that counts, a balance of Rp 6.000.000 and a mark, and the app asks which amount is correct (text in work)
+- **THEN** the two phones have one income that counts, a balance of Rp 6.000.000 and a mark, and the app asks "Gajinya berapa?"
 
 #### Scenario: Confirm and skip
 - **GIVEN** HP A confirms 25 December, and HP B skips it offline
 - **WHEN** the two connect in any order
-- **THEN** the income is on the two phones, and the app asks which one is correct (text in work)
+- **THEN** the income is on the two phones, and the app asks "Gaji 25 Des sudah masuk?"
+- **AND** "Ya, pakai catatannya" removes the skip, and "Tidak, lewati" moves the record to the trash
 
 #### Scenario: Confirm and stop
 - **GIVEN** HP A confirms 25 December, and HP B stops the schedule offline on 26 December

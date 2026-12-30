@@ -29,7 +29,7 @@ Records the payment of one due date one time, and takes the payment back without
 - **THEN** the bill is paid and has its record, or it is not paid and has no record
 
 ### Requirement: A payment of a changing bill asks for the amount
-For a bill with "Berubah", the app SHALL let the user type the amount of this due date before the record (TAG-18). It SHALL show the last amount or the estimate as a start value. The typed amount SHALL be the amount of this due date and the last amount for the next one. The design has no screen for this input (screen in work).
+For a bill with "Berubah", the app SHALL let the user type the amount of this due date before the record (TAG-18). It SHALL show the last amount or the estimate as a start value. The typed amount SHALL be the amount of this due date and the last amount for the next one.
 
 #### Scenario: A higher amount
 - **GIVEN** the last amount of "Listrik" is Rp 485.000
@@ -43,10 +43,10 @@ For a bill with "Berubah", the app SHALL let the user type the amount of this du
 
 #### Scenario: No amount
 - **WHEN** the user leaves Rp 0 and taps "Catat pembayaran"
-- **THEN** the app saves nothing and asks for an amount (text in work)
+- **THEN** the app saves nothing and shows "Isi nominal yang dibayar."
 
 ### Requirement: A partial payment shows the amount that is left
-A user SHALL be able to pay a part of a due date. The app SHALL show the amount that is left, and the bill SHALL NOT be paid until the sum of its payments is equal to its amount (TAG-8). Each part SHALL be one record. A part SHALL NOT be more than the amount that is left.
+A user SHALL be able to pay a part of a due date with "Bayar sebagian" on the page of the bill. The app SHALL show the amount that is left, and the bill SHALL NOT be paid until the sum of its payments is equal to its amount (TAG-8). Each part SHALL be one record. A part SHALL NOT be more than the amount that is left.
 
 #### Scenario: Pay Rp 300.000 of Rp 620.000
 - **GIVEN** installment 4 of "Cicilan motor" is Rp 620.000
@@ -66,7 +66,7 @@ A user SHALL be able to pay a part of a due date. The app SHALL show the amount 
 #### Scenario: More than the rest
 - **GIVEN** Rp 320.000 is left
 - **WHEN** the user types Rp 320.001
-- **THEN** the app does not save the payment and keeps the input (text in work)
+- **THEN** the app does not save the payment, keeps the input and shows "Isi paling banyak Rp 320.000."
 
 ### Requirement: A user can take a payment back
 "Batalkan tanda bayar" SHALL ask for a confirmation. It SHALL give the bill its state from before the payment and SHALL move the record of the payment to the trash, so that the balance, the budget and the totals go back (TAG-3). When one due date has more than one payment, the app SHALL take back only the payment that the user selected.
@@ -97,7 +97,7 @@ A deletion of the record of a payment in "Transaksi" SHALL have the same result 
 #### Scenario: The due date is paid again
 - **GIVEN** the user deleted the payment and paid "Listrik" of 19 December again
 - **WHEN** the user restores the first record
-- **THEN** the app refuses, "Listrik" has one payment, and the record stays in the trash (text in work)
+- **THEN** the app refuses, "Listrik" has one payment, the record stays in the trash, and the app shows "Belum dipulihkan. Listrik 19 Des sudah dibayar dengan catatan lain."
 
 #### Scenario: A lower amount
 - **GIVEN** installment 4 is paid with Rp 620.000
@@ -110,7 +110,7 @@ A deletion of the record of a payment in "Transaksi" SHALL have the same result 
 - **THEN** the bill shows "Lunas · dibayar 20 Des"
 
 ### Requirement: The payment of a credit card bill is a transfer
-A bill with "Kartu kredit, tanpa pos" SHALL have a schedule and a reminder but no budget (TAG-15). Its payment SHALL make one transfer from the selected wallet to a credit card wallet, and no expense (CAT-10). The design has no screen for the selection of the card (screen in work).
+A bill with "Kartu kredit, tanpa pos" SHALL have a schedule and a reminder but no budget (TAG-15). Its payment SHALL make one transfer from the selected wallet to a credit card wallet, and no expense (CAT-10). The user SHALL select the card with "Ke kartu kredit". Without a card wallet, the app SHALL show "Belum ada kartu" and the way to add one.
 
 #### Scenario: Pay the card
 - **GIVEN** "Rekening Utama" has Rp 5.000.000, "Kartu pribadi" has an owed amount of Rp 500.000, and "Keluar" is Rp 500.000

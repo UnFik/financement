@@ -22,7 +22,7 @@ Shows what the user must pay, what is late and what comes next, and lets the use
 #### Scenario: A necessary field is empty
 - **GIVEN** the form has "Tetap" and Rp 0, or no name
 - **WHEN** the user taps "Simpan"
-- **THEN** the app saves nothing, keeps the other input and shows which field is not complete (text in work)
+- **THEN** the app saves nothing, keeps the other input and shows which field is not complete: "Isi nama tagihannya." or "Isi nominal tagihannya."
 
 #### Scenario: Two fast taps
 - **WHEN** the user taps "Simpan" two times quickly
@@ -100,7 +100,7 @@ A bill SHALL be late from the day after its due date, by the local date (TGL-4).
 - **GIVEN** "Listrik" Rp 485.000 of 19 December 2026 is late
 - **WHEN** the user taps "Lewati periode ini"
 - **THEN** no bill is late, the next date is 19 January 2027, and no balance and no record changes
-- **AND** the history shows that 19 December was skipped (text in work)
+- **AND** the history shows that 19 December was skipped: "Dilewati, tidak ada yang dicatat"
 
 #### Scenario: A part is already paid
 - **GIVEN** the user paid Rp 300.000 of a bill of Rp 620.000

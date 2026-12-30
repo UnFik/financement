@@ -23,7 +23,7 @@ A bill without a selected budget SHALL make an expense category with the name of
 #### Scenario: The name is already a category
 - **GIVEN** the category "Internet" exists, active or archived
 - **WHEN** the user adds a bill "Internet" with a new budget
-- **THEN** the app makes no second category "Internet" and asks for a different name or a different budget (text in work)
+- **THEN** the app makes no second category "Internet" and asks for a different name or a different budget: "Kategori Internet sudah ada. Ganti nama atau pilih pos lain."
 
 ### Requirement: A budget with only bills has the sum of its bills as its limit
 When a category has no limit of the user in a period, its limit SHALL be the sum of the bills that are due in this period (TAG-11). A new, changed, skipped or stopped bill SHALL update this sum. A past period SHALL keep its sum, except for a payment, a skip or a change of its own due date.
@@ -145,7 +145,7 @@ The app SHALL archive a category that a one-time bill made, after its budget per
 - **THEN** "Transportasi" stays active
 
 ### Requirement: "Kategori" shows which categories come from a bill
-"Kategori" SHALL show a category that a bill made after the built-in categories, with "Dari tagihan". The user SHALL be able to use it for an ordinary expense. The app SHALL NOT let the user archive a category that an active bill uses (text in work).
+"Kategori" SHALL show a category that a bill made after the built-in categories, with "Dari tagihan". The user SHALL be able to use it for an ordinary expense. The app SHALL NOT let the user archive a category that an active bill uses.
 
 #### Scenario: The mark
 - **GIVEN** the bill "Listrik" made its category
@@ -155,7 +155,7 @@ The app SHALL archive a category that a one-time bill made, after its budget per
 #### Scenario: Archive a category in use
 - **GIVEN** the bill "Listrik" is active
 - **WHEN** the user tries to archive the category "Listrik"
-- **THEN** the category stays active, and the app tells that a bill uses it (text in work)
+- **THEN** the category stays active, and the app tells that a bill uses it: "Listrik dipakai tagihan yang masih aktif. Hentikan tagihannya atau pindahkan ke pos lain dulu."
 
 ### Requirement: The money of an unpaid bill is not a source for a move
 In "Tutup … dari …", the app SHALL take the unpaid amount of the bills away from the amount that a category can give (ANG-10, TAG-12). A move SHALL NOT change the amount of a bill. A category without a limit of the user SHALL NOT be a source or a target of a move. When such a category is over its limit, its page SHALL offer "Tambah batas" in place of the move.

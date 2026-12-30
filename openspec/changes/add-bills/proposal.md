@@ -219,7 +219,7 @@ The last column tells what the specs use. The owner decided 1 and 2 (decision 14
 
 ### Screens and texts that are missing
 
-The design team draws them (decision 129). The specs mark them with "(text in work)" or "(screen in work)": the amount of a changing bill at the payment; "Bayar sebagian" for a bill that is not an installment; the card for a credit card bill; the result of a skip in the history; errors of the form and of a payment that is too large; a refused restore; a bill that uses a category; a paid installment 12 of 12; the note about the full installment; two payments or two versions of a bill; the category and the second wallet of a regular record; the change of the amount, the skip and the stop of a regular record; two amounts, or a confirmation and a skip, of one period on two phones; the bill in the consent; "Notifikasi" without the permission in "Pengaturan".
+Complete on 30 December 2026: the design team drew them (decision 129), the specs have the texts, and `LAYAR-TAHAP-4.md` connects each scenario with its screen. They were: the amount of a changing bill at the payment; "Bayar sebagian" for a bill that is not an installment; the card for a credit card bill; the result of a skip in the history; errors of the form and of a payment that is too large; a refused restore; a bill that uses a category; a paid installment 12 of 12; the note about the full installment; two payments or two versions of a bill; the category and the second wallet of a regular record; the change of the amount, the skip and the stop of a regular record; two amounts, or a confirmation and a skip, of one period on two phones; the bill in the consent; "Notifikasi" without the permission in "Pengaturan".
 
 ## Impact
 

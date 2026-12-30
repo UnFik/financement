@@ -7,7 +7,7 @@ Prepares a salary or a regular transfer on its day, and changes a balance only a
 ## ADDED Requirements
 
 ### Requirement: A user can make a schedule for a regular record
-"Transaksi rutin" SHALL let the user save a schedule with "Nominal", "Jenis", "Nama", "Jadwal" and "Dompet" for an income or a transfer (R-1). An income SHALL also have a category, and a transfer SHALL have two different wallets, as in stage 1. The design does not show these two fields (screen in work). A schedule SHALL be monthly.
+"Transaksi rutin" SHALL let the user save a schedule with "Nominal", "Jenis", "Nama", "Jadwal" and "Dompet" for an income or a transfer (R-1). An income SHALL also have a category, and a transfer SHALL have two different wallets, as in stage 1. The labels SHALL be "Kategori", "Dari dompet" and "Ke dompet". A schedule SHALL be monthly.
 
 #### Scenario: A salary
 - **WHEN** the user saves "Gaji" with "Pemasukan", Rp 5.000.000, "Setiap tanggal 25" and "Rekening Utama"
@@ -49,7 +49,7 @@ On its day, a schedule SHALL give one period with the state "Menunggu". A balanc
 - **THEN** the balance goes back, and 25 December waits again and can make one record
 
 ### Requirement: A user can change the amount at the confirmation
-The confirmation SHALL show the amount of the period, and the user SHALL be able to change it before the record is made (decision 151; screen in work). The new amount SHALL apply only to this record. The schedule and the other periods SHALL keep their amount. The amount SHALL be more than Rp 0 and SHALL follow the limits of an amount in stage 1.
+The confirmation SHALL show the amount of the period, and the user SHALL be able to change it before the record is made (decision 151). The page SHALL tell "Perubahan nominal hanya untuk periode ini." The new amount SHALL apply only to this record. The schedule and the other periods SHALL keep their amount. The amount SHALL be more than Rp 0 and SHALL follow the limits of an amount in stage 1.
 
 #### Scenario: A lower salary
 - **GIVEN** "Gaji" Rp 5.000.000 waits for 25 October and 25 November 2026, and "Rekening Utama" has Rp 1.000.000
@@ -66,7 +66,7 @@ The confirmation SHALL show the amount of the period, and the user SHALL be able
 - **THEN** the app makes no record and shows what is wrong next to the amount
 
 ### Requirement: A user can skip one period
-"Lewati periode ini" SHALL close only the selected period without a record (decision 151; screen in work). No balance, total or budget SHALL change. The period SHALL NOT wait again. The other periods and the schedule SHALL NOT change.
+"Lewati periode ini" SHALL close only the selected period without a record (decision 151). One tap SHALL be sufficient, and the app SHALL show the result: "Gaji 25 Okt dilewati" and "Tidak ada catatan. Saldo tetap." No balance, total or budget SHALL change. The period SHALL NOT wait again. The other periods and the schedule SHALL NOT change.
 
 #### Scenario: The salary did not come
 - **GIVEN** "Gaji" Rp 5.000.000 waits for 25 October and 25 November 2026
@@ -79,7 +79,7 @@ The confirmation SHALL show the amount of the period, and the user SHALL be able
 - **THEN** 25 December waits with Rp 5.000.000, and 25 November does not wait
 
 ### Requirement: A user can stop a schedule
-"Hentikan jadwal" SHALL ask for a confirmation (decision 151; screen in work). After the confirmation, no new period SHALL come. A period that already waits SHALL stay until the user confirms or skips it. The confirmed records SHALL stay.
+"Hentikan jadwal" SHALL ask for a confirmation (decision 151), and the confirmation SHALL name the periods that still wait: "Tidak ada periode baru. 25 Nov tetap menunggu, dan catatan lama tetap ada." After the confirmation, no new period SHALL come. A period that already waits SHALL stay until the user confirms or skips it. The confirmed records SHALL stay.
 
 #### Scenario: Stop "Gaji"
 - **GIVEN** today is 21 December 2026, 25 October is confirmed, and 25 November waits

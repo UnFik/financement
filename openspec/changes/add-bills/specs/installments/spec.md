@@ -29,7 +29,7 @@ A monthly bill with "Jumlah pembayaran" SHALL have exactly this number of due da
 - **THEN** 11 are paid, 1 is open, and the due date is 31 August 2027 again
 
 ### Requirement: An installment uses its budget with the full amount
-A payment of an installment SHALL use its budget with the full amount (TAG-13). In stage 4 the app has no debts, thus "Keluar" SHALL also count the full amount, as the PRD tells for an installment without its debt (PRD 2.4). The page SHALL explain this in simple words (text in work). The app SHALL NOT show an interest or a principal that the user did not give.
+A payment of an installment SHALL use its budget with the full amount (TAG-13). In stage 4 the app has no debts, thus "Keluar" SHALL also count the full amount, as the PRD tells for an installment without its debt (PRD 2.4). The page SHALL explain this with "Cicilan dihitung penuh: Rp 620.000 masuk anggaran dan Keluar.", with the amount of the installment. The app SHALL NOT show an interest or a principal that the user did not give.
 
 #### Scenario: The full amount in the budget
 - **GIVEN** the budget "Cicilan motor" has a limit of Rp 620.000 for its due period

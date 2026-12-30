@@ -67,7 +67,7 @@ In the test version, an entrance of a later stage SHALL stay visible and SHALL o
 
 #### Scenario: The state of the notifications
 - **WHEN** the phone gives the permission for notifications, and then the user takes it away in the settings of the phone
-- **THEN** "Notifikasi" shows "Diizinkan", and then it does not show "Diizinkan" (text in work)
+- **THEN** "Notifikasi" shows "Diizinkan", and then it shows "Tidak diizinkan"
 
 #### Scenario: Regular records wait
 - **GIVEN** two periods of "Gaji" wait for a confirmation

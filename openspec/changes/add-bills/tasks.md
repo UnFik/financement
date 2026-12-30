@@ -30,14 +30,14 @@ A change outside your folders needs a message to the owner of the folder.
 
 Use sample data only. The amounts of a scenario go into the test without a change.
 
-## 1. Screens in work (UI/UX Designer 2)
+## 1. Screens (UI/UX Designer 2)
 
-- [ ] 1.1 Draw the amount of a changing bill at the payment, a partial payment, the confirmation of "Batalkan tanda bayar", the selection of the card and the state without a card. Test: each scenario of `bill-payments` with "in work" has a screen and a text (TAG-3, TAG-8, TAG-15, TAG-18)
-- [ ] 1.2 Draw the skip in the history, a due date without "Lewati periode ini", the state "Tagihan dihentikan" and the first date after a change. Test: each scenario of `bills` with "in work" has a text (TAG-4, TAG-6, TAG-16)
-- [ ] 1.3 Draw the regular records: the category, the two wallets, the waiting periods, a different amount, the skip, the stop and an archived wallet. Test: each scenario of `recurring-records` has a screen (R-1, R-1.1, R-1.2)
-- [ ] 1.4 Draw the limit from bills on "Anggaran" and on the page of a category, "Masih ditagih", and a category with only bills over its limit. Test: the page offers "Tambah batas" and no move (TAG-11, TAG-12, ANG-10)
-- [ ] 1.5 Draw the questions for two versions of a bill and of a schedule, for a payment and a skip, and for two payments, and the text of the consent. Test: each scenario of `bill-sync` with a question has a text (SINK-5, SINK-6, PRIV-7)
-- [ ] 1.6 Draw "Notifikasi" with the permission given, refused and turned off, and with the switch off. Test: no text promises an exact time (TAG-9, TAG-17, UMUM-3)
+- [x] 1.1 Draw the amount of a changing bill at the payment, a partial payment, the confirmation of "Batalkan tanda bayar", the selection of the card and the state without a card. Test: each scenario of `bill-payments` has a screen and a text (TAG-3, TAG-8, TAG-15, TAG-18)
+- [x] 1.2 Draw the skip in the history, a due date without "Lewati periode ini", the state "Tagihan dihentikan" and the first date after a change. Test: each scenario of `bills` has a text (TAG-4, TAG-6, TAG-16)
+- [x] 1.3 Draw the regular records: the category, the two wallets, the waiting periods, a different amount, the skip, the stop and an archived wallet. Test: each scenario of `recurring-records` has a screen (R-1, R-1.1, R-1.2)
+- [x] 1.4 Draw the limit from bills on "Anggaran" and on the page of a category, "Masih ditagih", and a category with only bills over its limit. Test: the page offers "Tambah batas" and no move (TAG-11, TAG-12, ANG-10)
+- [x] 1.5 Draw the questions for two versions of a bill and of a schedule, for a payment and a skip, and for two payments, and the text of the consent. Test: each scenario of `bill-sync` with a question has a text (SINK-5, SINK-6, PRIV-7)
+- [x] 1.6 Draw "Notifikasi" with the permission given, refused and turned off, and with the switch off. Test: no text promises an exact time (TAG-9, TAG-17, UMUM-3)
 
 ## 2. Calculation without storage (Mobile Developer 2)
 
