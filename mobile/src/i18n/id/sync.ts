@@ -46,12 +46,13 @@ export const sync = {
     'Foto struk yang dibaca AI tidak memakai kunci ini, karena AI harus melihat fotonya. Fitur itu belum ada di tahap ini.',
   consentHidden: 'Tidak terlihat oleh server',
   consentHiddenText:
-    'Nominal, nama, kategori, dompet, tanggal, isi catatan tambahan, batas anggaran, awal bulan, dan pengembalian dana',
+    'Nominal, nama, kategori, dompet, tanggal, isi catatan tambahan, batas anggaran, awal bulan, dana kembali, tagihan, pembayaran, dan transaksi rutin',
   consentNo: 'Tetap di HP ini',
   consentPurpose: 'Gunanya',
   consentPurposeText: 'Cadangan, dan bisa dibuka di HP lain',
   consentSent: 'Yang dikirim',
-  consentSentText: '%{records} dan saldonya, batas anggaran, awal bulan, serta pengembalian dana',
+  consentSentText:
+    '%{records} dan saldonya, batas anggaran, awal bulan, dana kembali, tagihan, dan transaksi rutin',
   consentStop: 'Bisa dihentikan',
   consentStopText: 'Salinan di server bisa kamu hapus',
   consentStorage:
@@ -67,7 +68,7 @@ export const sync = {
   consentVisibleRemoval: 'Kapan data dihapus permanen',
   consentVisibleSends: 'Waktu dan ukuran setiap kiriman, serta jumlah perubahannya',
   consentVisibleUse:
-    'Apakah akun ini memakai anggaran atau pengembalian dana, serta jumlah perubahannya, tetapi tidak isinya',
+    'Apakah akun ini memakai anggaran, dana kembali, tagihan, atau transaksi rutin, serta jumlah perubahannya, bukan isinya',
   consentVisibleShared: 'Kalau nanti ada dompet bersama: siapa berbagi dengan siapa',
   consentYes: 'Izinkan dan sinkronkan',
   copyReplaced: 'Sinkronisasi berubah di HP lain',

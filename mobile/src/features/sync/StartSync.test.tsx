@@ -1,7 +1,10 @@
 import { randomUUID } from 'node:crypto';
+import { payBillDue } from '@/data/bills/payments';
 import { getStartDay, saveStartDay } from '@/data/budgets/startDay';
 import { todayOf } from '@/data/context';
 import { saveRefund } from '@/data/records/refunds';
+import type { MonthKey } from '@/domain/bills/billValues';
+import { parseLocalDate } from '@/domain/localDate';
 import { rupiah } from '@/domain/money';
 import {
   heading,
@@ -15,6 +18,7 @@ import {
   typeGroups,
   waitFor,
 } from '@/test/syncPages';
+import { addBill, addRoutine, billIds, electricity } from '@/test/sync/bills';
 import { setInternet } from '@/test/signals';
 import { limitsOf, setLimit } from '@/test/sync/budgets';
 import { createPhone, startTeam, type Phone } from '@/test/sync/phones';
@@ -51,6 +55,19 @@ async function phoneWithBudgets() {
   return phone;
 }
 
+async function phoneWithBills() {
+  const phone = await createPhone('HP A');
+  phone.context.setNow('2026-12-01');
+  const walletId = await phone.addWallet('Rekening Utama', 2_000_000, {
+    type: 'bank',
+    openingDate: parseLocalDate('2026-10-01'),
+  });
+  await addBill(phone, electricity);
+  await addRoutine(phone, walletId);
+  await signUp(team, phone);
+  return { ...phone, walletId };
+}
+
 const sentCount = () =>
   team.network.routes().filter((route) => !/^GET \/v1\/(account|copy)/.test(route)).length;
 
@@ -77,7 +94,7 @@ it('PRIV-7: the consent lists all that the server sees', async () => {
   }
   expect(
     screen.getByLabelText(
-      'Yang dikirim, 2 catatan dan saldonya, batas anggaran, awal bulan, serta pengembalian dana',
+      'Yang dikirim, 2 catatan dan saldonya, batas anggaran, awal bulan, dana kembali, tagihan, dan transaksi rutin',
     ),
   ).toBeOnTheScreen();
 });
@@ -86,17 +103,17 @@ it('PRIV-7, sync-consent "Read the consent": names the limits, the start day and
   await openConsent(await phoneWithBudgets());
   expect(
     screen.getByLabelText(
-      'Yang dikirim, 40 catatan dan saldonya, batas anggaran, awal bulan, serta pengembalian dana',
+      'Yang dikirim, 40 catatan dan saldonya, batas anggaran, awal bulan, dana kembali, tagihan, dan transaksi rutin',
     ),
   ).toBeOnTheScreen();
   expect(
     screen.getByText(
-      'Nominal, nama, kategori, dompet, tanggal, isi catatan tambahan, batas anggaran, awal bulan, dan pengembalian dana',
+      'Nominal, nama, kategori, dompet, tanggal, isi catatan tambahan, batas anggaran, awal bulan, dana kembali, tagihan, pembayaran, dan transaksi rutin',
     ),
   ).toBeOnTheScreen();
   expect(
     screen.getByText(
-      'Apakah akun ini memakai anggaran atau pengembalian dana, serta jumlah perubahannya, tetapi tidak isinya',
+      'Apakah akun ini memakai anggaran, dana kembali, tagihan, atau transaksi rutin, serta jumlah perubahannya, bukan isinya',
     ),
   ).toBeOnTheScreen();
 });
@@ -112,6 +129,40 @@ it('PRIV-7, sync-consent "Refuse the consent": sends nothing, and the budgets wo
   expect(await limitsOf(phone)).toEqual({ food: 2_500_000 });
   expect(await getStartDay(phone.context)).toBe(25);
   expect(await phone.count('refunds WHERE deleted_at IS NULL')).toBe(1);
+});
+
+it('add-bills sync-consent "Read the consent": names the bills and the regular records', async () => {
+  const phone = await phoneWithBills();
+  await openConsent(phone);
+  expect(
+    screen.getByLabelText(/^Yang dikirim, .*, tagihan, dan transaksi rutin$/),
+  ).toBeOnTheScreen();
+  expect(screen.getByText(/tagihan, pembayaran, dan transaksi rutin$/)).toBeOnTheScreen();
+  expect(
+    screen.getByText(/tagihan, atau transaksi rutin, serta jumlah perubahannya, bukan isinya$/),
+  ).toBeOnTheScreen();
+});
+
+it('add-bills sync-consent "Refuse the consent": sends no bill, and the bills work', async () => {
+  const phone = await phoneWithBills();
+  const before = sentCount();
+  await openConsent(phone);
+  await press('Tetap di HP ini');
+  await waitFor(() => expect(screen).toHavePathname('/'));
+  await payBillDue(phone.context, {
+    billId: billIds.electricity,
+    key: '2026-12' as MonthKey,
+    walletId: phone.walletId,
+    cardWalletId: null,
+    amount: rupiah(485_000),
+    total: null,
+    recordId: randomUUID(),
+  });
+  expect(sentCount()).toBe(before);
+  expect(await phone.state()).toBeNull();
+  expect(await phone.count('bills')).toBe(1);
+  expect(await phone.count('bill_payments')).toBe(1);
+  expect(await phone.count('routines')).toBe(1);
 });
 
 it('SINK-2, SINK-15: sends nothing before the consent and the typed part', async () => {
