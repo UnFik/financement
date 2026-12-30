@@ -132,6 +132,8 @@ const expenseLook = (category: CategoryLabel | null): Look =>
 
 export type TimeText = (time: number) => string;
 
+export type DateOfTime = (time: number) => LocalDate;
+
 const phoneAndTime = (phone: string, time: number | null, timeText: TimeText) =>
   time === null ? phone : `${phone}, ${timeText(time)}`;
 
@@ -415,15 +417,20 @@ function startDayPage(
   question: QuestionOf<'start_day'>,
   data: Questions,
   timeText: TimeText,
+  dateOf: DateOfTime,
 ): BudgetPageView {
   const { shownId } = question;
   const options = thisPhoneFirst(question.options);
   const { history, today } = data.budget;
-  const periodsOf = (day: number) => {
-    const preview = previewStartDay(history, day, today);
+  const changedOn = ({ time }: (typeof options)[number]) => (time === null ? today : dateOf(time));
+  const [firstChange = today] = options.map(changedOn).sort();
+  const before = history.filter(({ from }) => from <= firstChange);
+  const periodsOf = (option: (typeof options)[number]) => {
+    const date = changedOn(option);
+    const preview = previewStartDay(before, option.startDay, date);
     if (preview) return preview;
-    const transition = periodAt(today, history);
-    return { transition, next: periodAfter(transition, history) };
+    const transition = periodAt(date, before);
+    return { transition, next: periodAfter(transition, before) };
   };
   const shown = options.find(({ id }) => id === shownId);
   return {
@@ -432,7 +439,7 @@ function startDayPage(
     text: t('syncBudgets.startText', { phones: numberText(options.length) }),
     info: t('syncBudgets.startInfo', { day: shown?.startDay ?? 1 }),
     cards: options.map((option) => {
-      const { transition, next } = periodsOf(option.startDay);
+      const { transition, next } = periodsOf(option);
       return {
         id: option.id,
         title: t('settings.startDayValue', { day: option.startDay }),
@@ -759,6 +766,7 @@ export function budgetPage(
   data: Questions,
   isLargeText: boolean,
   timeText: TimeText,
+  dateOf: DateOfTime,
 ): BudgetPageView {
   switch (question.kind) {
     case 'limit':
@@ -769,7 +777,7 @@ export function budgetPage(
     case 'group':
       return groupPage(question, data, timeText);
     case 'start_day':
-      return startDayPage(question, data, timeText);
+      return startDayPage(question, data, timeText, dateOf);
     case 'refund':
       return refundPage(question, data, isLargeText, timeText);
     case 'refunds':

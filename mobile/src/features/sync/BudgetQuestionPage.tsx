@@ -9,6 +9,8 @@ import { ListRow } from '@/components/ListRow';
 import { Notice } from '@/components/Notice';
 import type { BudgetQuestion } from '@/data/sync/budgetQuestions';
 import { hasCode } from '@/data/sync/syncRequest';
+import { localDateAt } from '@/domain/localDate';
+import { useData } from '@/hooks/DataProvider';
 import { useChooseBudgetAnswer, type Questions } from '@/hooks/queries/useQuestions';
 import { useDeleteRefund } from '@/hooks/queries/useRefunds';
 import { useChangeTime } from '@/hooks/useChangeTime';
@@ -44,7 +46,14 @@ export function BudgetQuestionPage({
   const { fontScale } = useWindowDimensions();
   const changeTime = useChangeTime();
   const isLarge = isLargeText(fontScale);
-  const page = budgetPage(question, data, isLarge, (time) => changeTime(time).text);
+  const { timeZone } = useData();
+  const page = budgetPage(
+    question,
+    data,
+    isLarge,
+    (time) => changeTime(time).text,
+    (time) => localDateAt(time, timeZone()),
+  );
   const choice = useChooseBudgetAnswer();
   const deletion = useDeleteRefund();
   const [selectedId, setSelectedId] = useState<string | undefined>(page.firstRadio);

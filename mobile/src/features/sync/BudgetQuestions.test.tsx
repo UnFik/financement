@@ -373,6 +373,20 @@ describe('the decision for a start day', () => {
     expect(await decisionsOf(first)).toEqual([]);
   });
 
+  it('SINK-5: two different days show the periods of the change after the first new day', async () => {
+    const { first, second } = await budgetPair(team);
+    at('2026-12-21', first, second);
+    await saveStartDay(first.context, 25);
+    await saveStartDay(second.context, 28);
+    await syncInOrder(second, first);
+    at('2026-12-30', first);
+
+    await open(first);
+    await openRow(/^Awal bulan, Tanggal 25 atau 28, Pilih$/);
+    await card(/^Tanggal 25, .*Peralihan 1–24 Des, Berikutnya 25 Des – 24 Jan$/);
+    await card(/^Tanggal 28, .*Peralihan 1–27 Des, Berikutnya 28 Des – 27 Jan$/);
+  });
+
   it('SINK-5: two different days have a mark on Awal bulan', async () => {
     const { first, second } = await budgetPair(team);
     await saveStartDay(first.context, 25);
