@@ -31,6 +31,8 @@ export const billPayment = {
   alreadyPaid: 'Sudah dibayar',
   leftAfter: 'Sisa setelah ini',
   takeBack: 'Batalkan tanda bayar',
+  takeBackLabel: 'Batalkan tanda bayar %{name} %{date}',
+  paidLabel: 'Sudah dibayar %{name} %{date}',
   takeBackQuestion: 'Batalkan pembayaran?',
   takeBackExpense: '%{name} kembali belum dibayar. Pengeluaran %{amount} ikut dibatalkan.',
   takeBackTransfer: '%{name} kembali belum dibayar. Transfer %{amount} ikut dibatalkan.',

@@ -11,6 +11,7 @@ import { billInput, type BillDraft } from '@/features/bills/form/billDraft';
 export interface EditedBill {
   readonly due: DueState;
   readonly start: BillDraft;
+  readonly waitingDate: LocalDate;
   readonly smallestPayments: number;
 }
 
@@ -42,8 +43,12 @@ export function editedBill(
   const states = statesOf(bill, today);
   const due = shownDue(bill, key, today) ?? states.at(-1)!;
   const { categoryId } = due;
+  const waiting = due.isPaid
+    ? states.find(({ isPaid, isSkipped }) => !isPaid && !isSkipped)
+    : undefined;
   return {
     due,
+    waitingDate: waiting?.date ?? due.date,
     smallestPayments: Math.max(1, smallestPaymentCount(states)),
     start: {
       name: due.name,

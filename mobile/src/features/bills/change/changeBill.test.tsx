@@ -1,7 +1,14 @@
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import { AccessibilityInfo } from 'react-native';
-import { listBills, saveBill, skipBillDue, stopBill, type NewBill } from '@/data/bills/bills';
+import {
+  changeBillDue,
+  listBills,
+  saveBill,
+  skipBillDue,
+  stopBill,
+  type NewBill,
+} from '@/data/bills/bills';
 import { payBillDue } from '@/data/bills/payments';
 import { saveStartDay } from '@/data/budgets/startDay';
 import { builtInIcons } from '@/data/categories/builtInCategories';
@@ -189,7 +196,7 @@ describe('"Batal lewati"', () => {
     await press(TAKE_BACK);
     await screen.findByLabelText(RESTORED);
 
-    await press('Sudah dibayar');
+    await press(/^Sudah dibayar /);
     await screen.findByLabelText('Dari dompet, Tunai');
     await press('Catat pembayaran');
 
@@ -287,6 +294,45 @@ describe('the scope of a change', () => {
 
     expect(await screen.findByLabelText('Jatuh tempo, 28 Des 2026')).toBeOnTheScreen();
     expect((await app.dueOf('2027-01'))?.date).toBe('2027-01-25');
+  });
+
+  it('Open the change of a moved date: shows 28 December until a different schedule', async () => {
+    const app = await createApp(internet);
+    await app.open();
+    await openChange();
+    await selectDay(28);
+    await press('Lanjut');
+    await press('Periode ini saja');
+    await expectPath(/^\/bills\/internet$/);
+    await screen.findByLabelText('Jatuh tempo, 28 Des 2026');
+
+    await openChange();
+
+    expect(screen.getByLabelText('Jadwal · berikutnya 28 Des, Tanggal 25')).toBeOnTheScreen();
+    await selectDay(27);
+    expect(screen.getByLabelText('Jadwal · berikutnya 27 Des, Tanggal 27')).toBeOnTheScreen();
+  });
+
+  it('shows the moved date of a bill that is due at the end of a month', async () => {
+    const app = await createApp({ ...internet, schedule: { kind: 'monthly', day: 31 } });
+    await changeBillDue(
+      app.data,
+      {
+        billId: 'internet',
+        key: '2026-12',
+        name: 'Internet',
+        amount: rupiah(350_000),
+        budget: { type: 'existing', categoryId: 'internet-category' },
+        addsToLimit: false,
+        reminder: 1,
+        date: parseLocalDate('2026-12-28'),
+      },
+      builtInIcons,
+    );
+    await app.open();
+    await openChange();
+
+    expect(screen.getByLabelText('Jadwal · berikutnya 28 Des, Tanggal 31')).toBeOnTheScreen();
   });
 
   it('Move the date back: day 25 after a move to 28 gives day 25 again', async () => {

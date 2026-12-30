@@ -194,14 +194,16 @@ describe('a finished bill stays on the page', () => {
     expect(await screen.findByText('Selesai')).toBeOnTheScreen();
     await press('Cicilan motor');
 
-    const buttons = await screen.findAllByRole('button', { name: 'Batalkan tanda bayar' });
+    const buttons = await screen.findAllByRole('button', { name: /^Batalkan tanda bayar / });
     expect(buttons).toHaveLength(12);
+    expect(screen.queryByRole('button', { name: 'Ubah tagihan' })).toBeNull();
     await fireEvent.press(buttons[0]!);
     await press('Batalkan tanda bayar');
 
     await waitFor(() =>
-      expect(screen.getAllByRole('button', { name: 'Batalkan tanda bayar' })).toHaveLength(11),
+      expect(screen.getAllByRole('button', { name: /^Batalkan tanda bayar / })).toHaveLength(11),
     );
+    expect(screen.getByRole('button', { name: 'Ubah tagihan' })).toBeOnTheScreen();
   });
 
   it('does not take a bill that repeats', async () => {

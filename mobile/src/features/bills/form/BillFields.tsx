@@ -8,6 +8,7 @@ import { SelectField } from '@/components/SelectField';
 import { TextField } from '@/components/TextField';
 import type { PeriodBudgets } from '@/data/budgets/periodBudgets';
 import type { Category } from '@/data/types';
+import { dayInMonth, monthOf } from '@/domain/bills/schedule';
 import { partsOf, type LocalDate } from '@/domain/localDate';
 import { formatMoney, type Money } from '@/domain/money';
 import { periodAt, type StartDayHistory } from '@/domain/period';
@@ -20,7 +21,7 @@ import { useCategories } from '@/hooks/queries/useCategories';
 import { useClock } from '@/hooks/useClock';
 import { formatDateRange, formatDay, t } from '@/i18n';
 import { AmountPanel } from './AmountPanel';
-import { firstDueDate, reminderOf, type BillDraft, type DraftBudget } from './billDraft';
+import { reminderOf, type BillDraft, type DraftBudget } from './billDraft';
 import { amountField, scheduleField } from './fieldTexts';
 import { LimitQuestion } from './LimitQuestion';
 import { PaymentsPanel } from './PaymentsPanel';
@@ -175,9 +176,10 @@ export function BillFields({
   const amountShown = amountField(isEstimateHidden ? { ...draft, amount: null } : draft);
   const scheduleShown = scheduleField(schedule, dueDate, today);
   const isShortMonth = schedule.kind === 'monthly' && schedule.day >= 29;
+  const isMoved = isShortMonth && dueDate !== dayInMonth(monthOf(dueDate), schedule.day);
   const scheduleLabel =
-    isEdit && schedule.kind !== 'once' && !isShortMonth
-      ? t('billChange.nextDate', { date: dayText(firstDueDate(schedule, today)) })
+    isEdit && schedule.kind !== 'once' && (!isShortMonth || isMoved)
+      ? t('billChange.nextDate', { date: dayText(dueDate) })
       : scheduleShown.label;
 
   return (

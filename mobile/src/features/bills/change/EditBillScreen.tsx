@@ -71,7 +71,7 @@ function EditForm({ bill, dueKey, today, history }: EditFormProps) {
   const problem = checked ?? (failed.error instanceof InputError ? failed.error : null);
   const isSaving = changing.isPending || changingDue.isPending;
   const isUnchangedSchedule = draft.schedule === start.schedule;
-  const dueDate = isUnchangedSchedule ? due.date : firstDueDate(draft.schedule, today);
+  const dueDate = isUnchangedSchedule ? edited.waitingDate : firstDueDate(draft.schedule, today);
 
   const change = (patch: Partial<BillDraft>) => {
     changing.reset();

@@ -12,6 +12,7 @@ import type { BillPayment } from '@/domain/bills/billDues';
 import { formatMoney, money } from '@/domain/money';
 import type { BillRow } from '@/features/bills/billViews';
 import { dayText } from '@/features/bills/billTexts';
+import { longDayText } from '@/features/bills/change/longDayText';
 import { useTakeBillPaymentBack } from '@/hooks/queries/useBills';
 import { useToday } from '@/hooks/useToday';
 import { t } from '@/i18n';
@@ -50,7 +51,16 @@ export function PaidRow({ due, title, detail, amount }: PaidRowProps) {
     <View>
       <ListRow title={title} detail={detail} amount={amount} icon="check" />
       <View style={styles.action}>
-        <Button label={t('billPayment.takeBack')} variant="text" isCompact onPress={start} />
+        <Button
+          label={t('billPayment.takeBack')}
+          accessibilityLabel={t('billPayment.takeBackLabel', {
+            name: due.name,
+            date: longDayText(due.date),
+          })}
+          variant="text"
+          isCompact
+          onPress={start}
+        />
       </View>
       <ChoiceSheet
         isOpen={isChoosing}

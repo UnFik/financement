@@ -91,7 +91,7 @@ async function createMotorcycle(paid: number, today = '2026-12-21', startDay = 1
 }
 
 async function payOnPage() {
-  await press('Sudah dibayar');
+  await press(/^Sudah dibayar /);
   await screen.findByLabelText('Dari dompet, Rekening Utama');
   await press('Catat pembayaran');
   await waitFor(() => expect(screen.queryByText('Catat pembayaran Cicilan motor?')).toBeNull());
@@ -164,10 +164,10 @@ describe('the page of an installment', () => {
     await open();
     await screen.findByText('12 lunas, 0 belum');
 
-    const takeBack = () => screen.findAllByRole('button', { name: 'Batalkan tanda bayar' });
+    const takeBack = () => screen.findAllByRole('button', { name: /^Batalkan tanda bayar / });
     await fireEvent.press((await takeBack())[0]!);
     await screen.findByText(/^Cicilan motor kembali belum dibayar/);
-    await fireEvent.press((await takeBack())[1]!);
+    await press('Batalkan tanda bayar');
 
     expect(await screen.findByText('11 lunas, 1 belum')).toBeOnTheScreen();
     expect(screen.getByLabelText('Jatuh tempo, 31 Agu 2027')).toBeOnTheScreen();

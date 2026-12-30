@@ -149,17 +149,17 @@ describe.each(['light', 'dark'] as const)('a state of a bill without colour, %s'
     await startApp(data, '/bills');
 
     expect(await screen.findByLabelText(/^Listrik, .*Rp\s485\.000$/)).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: 'Sudah dibayar' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: /^Sudah dibayar / })).toBeEnabled();
     expect(problems()).toEqual([]);
 
     await press(/^Listrik, /);
 
     expect(await screen.findByRole('button', { name: 'Lewati periode ini' })).toBeEnabled();
-    expect(screen.getByRole('button', { name: 'Sudah dibayar' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: /^Sudah dibayar / })).toBeEnabled();
     expect(screen.getAllByText(/Rp\s485\.000/).length).toBeGreaterThan(0);
     expect(problems()).toEqual([]);
 
-    await press('Sudah dibayar');
+    await press(/^Sudah dibayar /);
 
     expect(await screen.findByLabelText(/^Dari dompet/)).toBeOnTheScreen();
     expect(problems()).toEqual([]);

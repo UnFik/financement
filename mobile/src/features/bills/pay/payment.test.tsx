@@ -110,7 +110,7 @@ const sheetIsClosed = () =>
   waitFor(() => expect(screen.queryByText('Catat pembayaran Listrik?')).toBeNull());
 
 async function takeBackNewest() {
-  const [newest] = await screen.findAllByRole('button', { name: 'Batalkan tanda bayar' });
+  const [newest] = await screen.findAllByRole('button', { name: /^Batalkan tanda bayar / });
   await fireEvent.press(newest!);
 }
 
@@ -128,7 +128,7 @@ describe('"Sudah dibayar"', () => {
     await setWindow({ fontScale: 2 });
     await open('2026-12');
 
-    await press('Sudah dibayar');
+    await press(/^Sudah dibayar /);
     expect(await screen.findByText('Catat pembayaran Listrik?')).toBeOnTheScreen();
     expect(screen.getByText('Rp 485.000 dihitung di periode 1–31 Des.')).toBeOnTheScreen();
     expect(screen.getByLabelText('Dari dompet, Rekening Utama')).toBeOnTheScreen();
@@ -151,7 +151,7 @@ describe('"Sudah dibayar"', () => {
     const { balanceOf, recordIds, open } = await createApp(electricity);
     await open('2026-12');
 
-    await press('Sudah dibayar');
+    await press(/^Sudah dibayar /);
     await screen.findByLabelText('Dari dompet, Rekening Utama');
     await pressTogether('Catat pembayaran', 'Catat pembayaran');
 
@@ -167,7 +167,7 @@ describe('"Sudah dibayar"', () => {
     const { recordIds, open } = await createApp(electricity);
     await open('2026-12');
 
-    await press('Sudah dibayar');
+    await press(/^Sudah dibayar /);
     await press('Batal');
 
     await sheetIsClosed();
@@ -196,7 +196,7 @@ describe('"Sudah dibayar"', () => {
     data.setNow(`2026-12-21${AFTERNOON}`);
     await startApp(data, '/bills/electricity?key=2026-12');
 
-    await press('Sudah dibayar');
+    await press(/^Sudah dibayar /);
     await screen.findByLabelText('Dari dompet, Rekening Utama');
     await press('Catat pembayaran');
 
@@ -208,7 +208,7 @@ describe('"Sudah dibayar"', () => {
     const { data } = await createApp(electricity);
     await startApp(data, '/bills');
 
-    await press('Sudah dibayar');
+    await press(/^Sudah dibayar /);
     expect(await screen.findByText('Catat pembayaran Listrik?')).toBeOnTheScreen();
     await press('Batal');
     await press(/^Listrik, Terlambat/);
@@ -228,7 +228,7 @@ describe('the amount of a changing bill', () => {
     await pay('2026-11', 'november', 485_000, '2026-11-19');
     await open('2026-12');
 
-    await press('Sudah dibayar');
+    await press(/^Sudah dibayar /);
     expect(await screen.findByText('Ubah nominalnya kalau tagihannya berbeda.')).toBeOnTheScreen();
     await press('Nominal, Rp 485.000');
     expect(await screen.findByText('Nominal terakhir Rp 485.000.')).toBeOnTheScreen();
@@ -247,7 +247,7 @@ describe('the amount of a changing bill', () => {
     const { balanceOf, recordIds, open } = await createApp(water);
     await open('2026-12');
 
-    await press('Sudah dibayar');
+    await press(/^Sudah dibayar /);
     expect(await screen.findByText('Isi nominal sesuai tagihan bulan ini.')).toBeOnTheScreen();
     await screen.findByLabelText('Dari dompet, Rekening Utama');
     await press('Catat pembayaran');
@@ -345,7 +345,7 @@ describe('"Batalkan tanda bayar"', () => {
     await pay('2026-12', 'december', 485_000);
     await open('2026-12');
 
-    await press('Batalkan tanda bayar');
+    await press(/^Batalkan tanda bayar /);
     expect(
       await screen.findByText(
         'Listrik kembali belum dibayar. Pengeluaran Rp 485.000 ikut dibatalkan.',
@@ -389,11 +389,37 @@ describe('"Batalkan tanda bayar"', () => {
     await pay('2026-12', 'december', 485_000);
     await open('2026-12');
 
-    await press('Batalkan tanda bayar');
+    await press(/^Batalkan tanda bayar /);
     await press('Kembali');
 
     expect(screen.getByText('Lunas · dibayar 21 Des')).toBeOnTheScreen();
     expect(await balanceOf('main')).toEqual(balance(4_515_000));
+  });
+});
+
+describe('the buttons of a payment with a screen reader', () => {
+  it('names the bill and its date on the two buttons', async () => {
+    const { open } = await createApp(electricity);
+    await open('2026-12');
+
+    await press('Sudah dibayar Listrik 19 Desember 2026');
+    await screen.findByLabelText('Dari dompet, Rekening Utama');
+    await press('Catat pembayaran');
+
+    expect(
+      await screen.findByRole('button', {
+        name: 'Batalkan tanda bayar Listrik 19 Desember 2026',
+      }),
+    ).toBeOnTheScreen();
+  });
+
+  it('names the bill and its date on the button of the list', async () => {
+    const { data } = await createApp(electricity);
+    await startApp(data, '/bills');
+
+    expect(
+      await screen.findByRole('button', { name: 'Sudah dibayar Listrik 19 Desember 2026' }),
+    ).toBeOnTheScreen();
   });
 });
 
@@ -463,7 +489,7 @@ describe('a credit card bill', () => {
     await saveRecord(data, expense({ id: 'shop', amount: rupiah(500_000), walletId: 'card' }));
     await open('2026-12');
 
-    await press('Sudah dibayar');
+    await press(/^Sudah dibayar /);
     expect(
       await screen.findByText('Dicatat sebagai transfer, bukan pengeluaran.'),
     ).toBeOnTheScreen();
@@ -487,7 +513,7 @@ describe('a credit card bill', () => {
     const { open } = await createApp(cardBill);
     await open('2026-12');
 
-    await press('Sudah dibayar');
+    await press(/^Sudah dibayar /);
 
     expect(await screen.findByText('Tambah kartunya dulu supaya bisa dicatat.')).toBeOnTheScreen();
     expect(screen.getByLabelText('Ke kartu kredit, Belum ada kartu')).toBeOnTheScreen();
@@ -557,7 +583,7 @@ describe('the app stops during the payment', () => {
     const stopping = createStoppingDriver();
     const app = await createApp(electricity, '2026-12-01', stopping.driver);
     await app.open('2026-12');
-    await press('Sudah dibayar');
+    await press(/^Sudah dibayar /);
     await screen.findByLabelText('Dari dompet, Rekening Utama');
 
     stopping.stopAt(source);
@@ -573,7 +599,7 @@ describe('the app stops during the payment', () => {
   it('shows a paid bill with its record after a stop that follows the save', async () => {
     const app = await createApp(electricity);
     await app.open('2026-12');
-    await press('Sudah dibayar');
+    await press(/^Sudah dibayar /);
     await screen.findByLabelText('Dari dompet, Rekening Utama');
     await press('Catat pembayaran');
     await waitFor(() => expect(screen.queryByText('Catat pembayaran Listrik?')).toBeNull());
