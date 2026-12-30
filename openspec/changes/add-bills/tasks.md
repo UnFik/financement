@@ -72,15 +72,15 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 - [x] 4.3 Apply bills, due dates and payments from another phone. Test: a stop after each change never shows a payment without its record, and the random test of three phones with its controls gives equal phones (D-9, D-10)
 - [x] 4.4 Add the two versions of a bill and the calculated questions. Test: each scenario of "Different changes of one bill ask the user" and "Two offline payments of one due date do not count two times", with one answer that ends the question on the two phones (SINK-5, SINK-6, D-11)
 - [x] 4.5 Add regular records from another phone. Test: each scenario of "One period of a regular record is recorded once on two phones", in two time zones (R-1.1, D-12)
-- [ ] 4.6 Join two sets with bills. Test: each scenario of "A join makes no bill double or lost", and nothing is sent before the selection (SINK-7)
-- [ ] 4.7 Check an app of stage 3 against the new data. Test: each scenario of "An app without bills stops the sync safely", with the code of the last commit before task 4.1 as the old app. Write its full commit number in the test (SINK-8, D-15)
+- [x] 4.6 Join two sets with bills. Test: each scenario of "A join makes no bill double or lost", and nothing is sent before the selection (SINK-7)
+- [x] 4.7 Check an app of stage 3 against the new data. Test: each scenario of "An app without bills stops the sync safely", with the code of the last commit before task 4.1 as the old app. Write its full commit number in the test (SINK-8, D-15)
 
 ## 5. Reminders on Android (Mobile Developer)
 
 - [ ] 5.1 Make the module `mobile/modules/reminders` with one receiver. Test: the manifest of the built app has the receiver and the two permissions, has no permission for exact alarms or vibration, and the size and the start of the app are measured before and after
 - [x] 5.2 Add the plan, the single alarm and the five reasons to run. Test: JUnit with a fixed clock for "After a restart", "A different time zone", "The phone was off", three bills on one day, a day after the due date, and no reminder two times (TAG-9, D-1 to D-4)
-- [ ] 5.3 Send the plan at the start, after each write and after each sync. Test: each scenario of "A closed due date gives no reminder" and "Each phone gives its own reminders", and a new bill with a passed time gives nothing (D-6, L-12)
-- [ ] 5.4 Add the state of the permission, the request, the channel and the tap. Test: a refusal changes no bill, and the notification has only the two texts of the spec (TAG-9, PRIV-1)
+- [x] 5.3 Send the plan at the start, after each write and after each sync. Test: each scenario of "A closed due date gives no reminder" and "Each phone gives its own reminders", and a new bill with a passed time gives nothing (D-6, L-12)
+- [x] 5.4 Add the state of the permission, the request, the channel and the tap. Test: a refusal changes no bill, and the notification has only the two texts of the spec (TAG-9, PRIV-1)
 
 ## 6. Screens of bills (Mobile Developer 2)
 
