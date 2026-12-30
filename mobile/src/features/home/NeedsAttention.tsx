@@ -8,14 +8,22 @@ import { IconTile } from '@/components/IconTile';
 import { SectionHeading } from '@/components/SectionHeading';
 import type { PeriodBudget } from '@/data/budgets/periodBudgets';
 import { budgetsThatNeedAction } from '@/domain/bills/billLimits';
+import { daysBetween, partsOf, type LocalDate } from '@/domain/localDate';
 import { formatMoney } from '@/domain/money';
 import { nameOfCategory } from '@/hooks/queries/categoryNames';
 import { usePeriodBudgets } from '@/hooks/queries/useBudgets';
-import { t } from '@/i18n';
+import { formatDay, t } from '@/i18n';
 import { gap, margin, radius, touchTarget, useTheme } from '@/theme';
 import { isLargeText } from '@/components/largeText';
+import { BillDueRow } from './BillDueRow';
+import type { HomeDue } from './homeBills';
 
-export function NeedsAttention() {
+interface NeedsAttentionProps {
+  late: readonly HomeDue[];
+  today: LocalDate;
+}
+
+export function NeedsAttention({ late, today }: NeedsAttentionProps) {
   const router = useRouter();
   const { data, error } = usePeriodBudgets();
   if (error) throw error;
@@ -24,14 +32,28 @@ export function NeedsAttention() {
   const rows = budgetsThatNeedAction(budgets.map(({ rule }) => rule)).map(({ categoryId }) =>
     budgets.find(({ category }) => category.id === categoryId)!,
   );
-  if (rows.length === 0) return null;
+  const count = late.length + rows.length;
+  if (count === 0) return null;
+  const lateLine = ({ due }: HomeDue) =>
+    t('home.lateLine', {
+      days: daysBetween(due.date, today),
+      date: formatDay(partsOf(due.date), partsOf(today), 'dayMonth'),
+    });
   return (
     <View>
       <SectionHeading
         title={t('home.needsAttention')}
-        detail={String(rows.length)}
-        onPress={() => router.navigate('/budgets')}
+        detail={String(count)}
+        onPress={() => router.navigate(rows.length > 0 ? '/budgets' : '/bills')}
       />
+      {late.map((item) => (
+        <BillDueRow
+          key={`${item.billId} ${item.due.key}`}
+          item={item}
+          detail={lateLine(item)}
+          isLate
+        />
+      ))}
       {rows.map((budget) => (
         <AttentionRow
           key={budget.category.id}

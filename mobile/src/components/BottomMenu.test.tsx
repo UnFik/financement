@@ -1,6 +1,9 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { Dimensions, StyleSheet } from 'react-native';
+import { useBillsBadge } from '@/hooks/useBillDues';
 import { BottomMenu, type MenuPage } from './BottomMenu';
+
+jest.mock('@/hooks/useBillDues', () => ({ useBillsBadge: jest.fn() }));
 
 const labels = {
   home: 'Beranda',
@@ -15,15 +18,10 @@ const onAdd = jest.fn();
 const window = Dimensions.get('window');
 const setFontScale = (fontScale: number) => Dimensions.set({ window: { ...window, fontScale } });
 
-const menu = (current?: MenuPage, count = 0) => (
-  <BottomMenu
-    current={current}
-    labels={labels}
-    billsBadge={{ count, label: `${count} terlambat` }}
-    onSelect={onSelect}
-    onAdd={onAdd}
-  />
-);
+const menu = (current?: MenuPage, count = 0) => {
+  jest.mocked(useBillsBadge).mockReturnValue({ count, label: `${count} terlambat` });
+  return <BottomMenu current={current} labels={labels} onSelect={onSelect} onAdd={onAdd} />;
+};
 
 describe('BottomMenu', () => {
   beforeEach(() => jest.clearAllMocks());

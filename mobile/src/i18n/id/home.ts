@@ -21,4 +21,10 @@ export const home = {
   settings: 'Pengaturan',
   title: 'Beranda',
   today: 'Hari ini',
+  coming: 'Akan datang',
+  dueCount: '%{number} jatuh tempo',
+  lateBills: '%{number} terlambat',
+  lateLine: '! Terlambat %{days} hari · %{date}',
+  weekDay: '%{weekday} %{day}',
+  weekToday: 'hari ini',
 } as const;

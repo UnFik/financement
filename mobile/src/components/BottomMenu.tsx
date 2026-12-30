@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useBillsBadge } from '@/hooks/useBillDues';
 import { gap, radius, textStyles, touchTarget, useTheme } from '@/theme';
 import { AppText } from './AppText';
 import { Icon } from './Icon';
@@ -11,7 +12,6 @@ export type { MenuPage } from './MenuGlyph';
 interface BottomMenuProps {
   current?: MenuPage;
   labels: Record<MenuPage | 'add', string>;
-  billsBadge?: { count: number; label: string };
   onSelect: (page: MenuPage) => void;
   onAdd: () => void;
 }
@@ -20,7 +20,8 @@ const LARGEST_BADGE = 9;
 const LARGEST_LABEL_SCALE = 1.8;
 const LARGEST_BADGE_SCALE = 16 / textStyles.navigationLabel.fontSize;
 
-export function BottomMenu({ current, labels, billsBadge, onSelect, onAdd }: BottomMenuProps) {
+export function BottomMenu({ current, labels, onSelect, onAdd }: BottomMenuProps) {
+  const billsBadge = useBillsBadge();
   const { colors } = useTheme();
   const isLarge = isLargeText(useWindowDimensions().fontScale);
   const tab = (page: MenuPage) => (

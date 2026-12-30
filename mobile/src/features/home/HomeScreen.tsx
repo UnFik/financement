@@ -22,14 +22,18 @@ import { useSyncStatus } from '@/hooks/queries/useSyncState';
 import { useWallets } from '@/hooks/queries/useWallets';
 import { useToday } from '@/hooks/useToday';
 import { useWaiting } from '@/hooks/queries/useQuestions';
+import { useBillDues } from '@/hooks/useBillDues';
 import { t } from '@/i18n';
 import { contentWidth, gap, inset, margin, radius, useTheme } from '@/theme';
+import { ComingBills } from './ComingBills';
 import { DataWarning } from './DataWarning';
 import { FirstRecordHint } from './FirstRecordHint';
 import { MonthSummary } from './MonthSummary';
 import { NeedsAttention } from './NeedsAttention';
 import { NoRecords } from './NoRecords';
 import { PhoneNotices } from './PhoneNotices';
+import { WeekRow } from './WeekRow';
+import { homeBills } from './homeBills';
 import { fixedNames } from './homeTexts';
 
 const menuPages = {
@@ -52,6 +56,7 @@ export function HomeScreen() {
   const current = useCurrentPeriod(today);
   const totals = usePeriodTotals(current.period);
   const records = useRecords({ period: { start: today, end: today } }, fixedNames());
+  const billDues = useBillDues();
 
   const error =
     wallets.error ??
@@ -60,6 +65,7 @@ export function HomeScreen() {
     current.error ??
     totals.error ??
     records.error ??
+    billDues.error ??
     sync.error;
   if (error) throw error;
 
@@ -67,6 +73,10 @@ export function HomeScreen() {
   const isReady = wallets.data && introduction.data && totals.data && records.data;
   const day = records.data?.days.find(({ date }) => date === today);
   const isEmpty = hasRecords.data === false;
+  const bills =
+    billDues.bills && billDues.history
+      ? homeBills(billDues.bills, today, billDues.history)
+      : undefined;
   return (
     <SafeAreaView
       edges={['top', 'left', 'right']}
@@ -104,9 +114,10 @@ export function HomeScreen() {
                   period={current.period}
                   onPress={() => router.navigate('/wallets')}
                 />
+                {bills?.week && <WeekRow days={bills.week} today={today} />}
                 <BudgetWarnings />
                 {sync.data && <PhoneNotices notices={sync.data.notices} />}
-                <NeedsAttention />
+                {bills && <NeedsAttention late={bills.late} today={today} />}
                 {isEmpty && (
                   <View style={[styles.wallets, { backgroundColor: colors.surface }]}>
                     {wallets.data.map(({ id, name, type, balance }) => (
@@ -137,6 +148,9 @@ export function HomeScreen() {
                   />
                 )}
               </View>
+            }
+            ListFooterComponent={
+              bills && <ComingBills items={bills.coming} total={bills.comingTotal} today={today} />
             }
             ListEmptyComponent={
               isEmpty ? undefined : (
