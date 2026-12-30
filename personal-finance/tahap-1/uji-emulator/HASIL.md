@@ -1,8 +1,8 @@
 # Hasil uji emulator, tahap 1
 
-**Ringkas (uji ulang 29 Desember 2026, commit `1c1cf33`): tahap 1 belum siap di-push.** Perbaikan QA-5 sampai QA-9 dan QA-11 lulus. Penyebab lama D-1 sudah beres, tetapi nominal **biaya transfer** masih salah saat diketik cepat di layar kecil, karena papan angkanya bergeser (QA-14, tinggi). Tombol Simpan di panel itu juga masih tertutup (QA-10). Dari 12 tugas uji HP: **6 lulus, 2 sebagian, 4 belum diuji, 0 gagal**. Rincian ada di **bagian 8**.
+**Ringkas (uji ulang kedua, commit `e39a3c4`): tahap 1 siap di-push.** QA-14, QA-10 dan QA-12 beres. QA-15 dan QA-16 sebagian beres. Ada tiga cacat baru, semuanya Rendah (QA-17 sampai QA-19). Pembaruan aplikasi tidak mengubah data contoh. Dari 12 tugas uji HP: **7 lulus, 2 sebagian, 3 belum diuji, 0 gagal**. Semua ini hasil emulator, belum HP asli. Rincian ada di **bagian 9**.
 
-Bagian 1 sampai 7 adalah hasil uji pertama dan tidak diubah.
+Bagian 1 sampai 8 adalah hasil uji sebelumnya dan tidak diubah.
 
 - **Tanggal:** 28 Desember 2026
 - **Versi aplikasi:** APK uji rilis dari commit `fc0b2fd`
@@ -279,3 +279,134 @@ Sesudah itu cukup uji ulang tabel 8.3, panel nominal pada 100%, 130% dan 200%, d
 ### 8.9 Keadaan emulator
 
 Jam, zona waktu, ukuran huruf, ukuran layar, mode gelap dan hemat baterai sudah dikembalikan. Emulator masih menyala dan bebas dipakai. Data contoh uji ini masih ada di aplikasi.
+
+## 9. Uji ulang kedua sesudah perbaikan QA-10, 12, 14, 15 dan 16
+
+### 9.1 Yang diuji
+
+- **APK:** `personal-finance-1.0.0-test-e39a3c4-x86_64.apk`, SHA-256 `5cdf74312ae3b8f9a2a5d57b714f5c780783afdb3d5f4e415db520fb7d8f33af`. Berkas yang terpasang sudah dicocokkan.
+- **Alat:** emulator Android 8.0 (`qa-api26`), tiga tombol navigasi. Ukuran: 360 x 640 dp pada 100%, 130%, 200%, dan 360 x 800 dp pada 200%. Hanya data contoh. Kode tidak diubah.
+- **Gangguan alat:** emulator sempat mati sekali di tengah uji (penyebab tidak diketahui). Sesudah dinyalakan lagi, APK terpasang dan data masih sama (203).
+
+### 9.2 Pembaruan di atas aplikasi lama
+
+Saat tugas mulai, emulator sudah berisi `e39a3c4`. Karena itu keadaan lama disiapkan ulang: database sebelum migrasi 006 (tulisan `1c1cf33`) dikembalikan, APK `1c1cf33` dipasang, keadaan dicatat, lalu `e39a3c4` dipasang di atasnya tanpa menghapus data.
+
+| Yang dibandingkan | Sebelum | Sesudah |
+|---|---|---|
+| Saldo pribadi | −Rp 2.000.240.985.076 | sama |
+| Masuk / Keluar | Rp 5.000.000 / Rp 2.000.247.085.076 | sama |
+| Dompet | 3: Tunai −Rp 2.000.246.932.576, Rekening Utama Rp 5.947.500, Tabungan Liburan Keluarga Besar Rp 0 | sama |
+| Catatan Desember | 12 | 12 |
+| Tempat sampah | 1 (Tarik tunai Rp 500.002.500) | sama |
+| Berkas database | 282.624 byte | 376.832 byte (tabel baru) |
+
+**Lulus.** Tanggal pasang pertama tidak berubah. Bukti: 200, 201, 202.
+
+### 9.3 QA-14: mengetik 123456789 cepat, lalu Simpan
+
+Ketukan memakai letak tombol saat panel baru dibuka. Tiap kotak 8 kali: 4 tanpa jeda, 4 berjeda 0,2 detik.
+
+| Panel | 640, 100% | 640, 130% | 640, 200% | 800, 200% |
+|---|---:|---:|---:|---:|
+| Biaya transfer | 8/8 | 8/8 | 8/8 | 8/8 |
+| Bagi kategori | 8/8 | 8/8 | 8/8 | 8/8 |
+| Saldo awal | 8/8 | 8/8 | 8/8 | 8/8 |
+| Ubah biaya (saat mengubah transfer) | 8/8 | 8/8 | 8/8 | 8/8 |
+
+**Beres: 128 dari 128 benar.** Tombol 1, 9, hapus dan Simpan tidak bergeser sama sekali pada 1, 2, 7 dan 12 angka.
+
+### 9.4 QA-10: tombol Simpan
+
+| Ukuran | Tinggi Simpan | Jarak ke tombol navigasi |
+|---|---:|---:|
+| 360 x 640, 100% | 57,5 dp | 16 dp |
+| 360 x 640, 130% | 65,5 dp | 16 dp |
+| 360 x 640, 200% | 82,5 dp | 16 dp |
+| 360 x 800, 200% | 82,5 dp | 16 dp |
+
+Berlaku di keempat panel nominal, tanpa digulir. Nominal 12 angka utuh. Panel bukan nominal (tanggal, kategori, pilih dompet, jenis dompet, saring bulan, saring dompet, saring kategori) pada keempat ukuran: 28 dari 28, tombol terbawah 28 dp di atas navigasi sesudah digulir sampai ujung. Panel "dompet masih punya saldo" pada 200% juga aman sesudah digulir.
+
+**Beres.** Bukti: 21x-*, 25x-*, 26x-pesan-tidak-kosong-*.
+
+### 9.5 Status cacat lama
+
+| Nomor | Status | Yang terukur | Bukti |
+|---|---|---|---|
+| QA-10 | **Beres** | Lihat 9.4. | 21x, 25x |
+| QA-12 | **Beres** | Perkenalan langkah 3 pada 200%, terang dan gelap: "Dompet pertama", "Tunai", "Rekening bank", "Dompet digital", "Kartu kredit" utuh. Contoh isian "Misalnya Ua..." dipotong titik-titik (pengamatan). | 27x |
+| QA-14 | **Beres** | Lihat 9.3. | 21x |
+| QA-15 | **Sebagian (Rendah)** | Langkah asli (dompet panjang dan "Makan & Minum"): kedua nama terbaca sesudah baris digeser, pada 100%, 130% dan 200%. Nama lengkap tersedia untuk pembaca layar. **Sisa:** 360 x 640, 100%, hanya dompet yang dipilih: tertulis "Tabung..." (terlihat dua kali). | 26x-saring-ujung-*, 26x-saring-dompet-panjang-640-100 |
+| QA-16 | **Sebagian (Rendah)** | Rp 999.999.999.999 satu baris pada 100% dan 200% di Beranda, Transaksi, judul hari, Catatan tersimpan, kepala struk, kartu dompet, pilih dompet, saldo pribadi dan pesan dompet tidak kosong. Baris biaya struk utuh pada 100%. **Masih pecah dua baris:** Tempat sampah pada 130% dan 200% (bahkan "Rp 500.00/2.500" pada 130%), dan baris "Biaya transfer" di struk pada 200% ("Rp 999.999.999/.999"). Semua angka tetap ada. | 26x-tempat-sampah-640-130 dan 200, 26x-struk-biaya-bawah-640-200 |
+
+### 9.6 Cacat baru
+
+#### QA-17. "Hapus biaya" tidak terlihat saat panel ubah biaya dibuka (Rendah)
+- **Langkah:** ubah transfer yang punya biaya, ketuk Biaya transfer.
+- **Diharapkan:** "Hapus biaya" terlihat.
+- **Nyata:** tidak terlihat pada keempat ukuran. Sekali geser ke atas di bagian atas panel memunculkannya. Cara lain: hapus semua angka lalu Simpan.
+- **Penyebab (dari kode):** `components/AmountSheet.tsx` bergulir otomatis sampai nominal, sedangkan tombol itu ada di bawah nominal.
+- **Bukti:** 21x-ubah-buka-640-100, 22x-ubah-biaya-digeser-*.
+
+#### QA-18. "Rp 0" terpotong setengah saat panel nominal dibuka dengan teks besar (Rendah)
+- **Langkah:** 360 x 640 dp, teks 200%. Buka bagi kategori, biaya transfer atau saldo awal.
+- **Diharapkan:** nominal utuh.
+- **Nyata:** bagian bawah "Rp 0" tertutup batas papan angka. Masih begitu sesudah 20 detik, dan juga untuk satu angka ("Rp 5"). Terulang pada beberapa kali buka.
+- **Terjadi pada:** bagi kategori 640 (130% dan 200%) dan 800 (200%), biaya transfer 640 dan 800 (200%), saldo awal 640 (200%). Tidak terjadi pada ubah biaya yang sudah berisi.
+- **Yang menolong:** menggeser bagian atas panel menampilkan "Rp 0" utuh. Pada "Rp 500", "Rp 5.000" dan "Rp 25.000" nominal sudah utuh tanpa digeser.
+- **Dugaan sumber:** `components/AmountSheet.tsx`, gulir otomatis berhenti sebelum ujung. Area gulir ini baru ada sejak perbaikan ini. Tidak diuji ulang di APK lama.
+- **Bukti:** 21x-bagi-buka-640-200, 21x-biaya-buka-800-200, 31x-qa18-*.
+
+#### QA-19. Nama pecah di tengah kata pada 130% bila nominalnya sangat besar (Rendah)
+- **Langkah:** 360 x 640 dp, teks 130%. Buka Beranda atau Transaksi yang berisi catatan Rp 999.999.999.999.
+- **Diharapkan:** kata utuh.
+- **Nyata:** "Jumb/o", "Dom/pet", "transf/er", "Reke/ning". Nominalnya sendiri utuh satu baris. Pada 100% dan 200% katanya utuh.
+- **Dugaan sumber:** efek samping perbaikan QA-16, nominal mengambil hampir seluruh lebar baris. Hanya diuji dengan 12 angka.
+- **Bukti:** 26x-beranda-besar-640-130, 26x-daftar-besar-640-130.
+
+### 9.7 Status terbaru 12 tugas uji HP
+
+| Tugas | Status | Keterangan |
+|---|---|---|
+| 9.1 Expo Go | **Belum diuji** | Yang dipasang adalah APK. |
+| 9.2 Database terkunci | **Lulus** | Kepala berkas database masih terenkripsi. Pemeriksaan penuh dari uji sebelumnya. |
+| 9.3 Layar pembuka tanpa kilat putih | **Sebagian** | Sekitar 40 gambar dalam 70 detik. Terang: putih lalu Beranda terang. Gelap (mode gelap sistem dan hemat baterai): gelap lalu Beranda gelap, tanpa bingkai putih atau abu-abu. Kilat di bawah 1 sampai 2 detik bisa terlewat. Dengan hemat baterai saja, pembuka tetap putih (D-5). |
+| 9.4 Perkenalan pada 200% | **Lulus** | Langkah 3 diulang untuk QA-12. |
+| 7.1 Mode pesawat dan tutup paksa | **Lulus** | Hasil 28 Desember, tidak diulang. |
+| 7.2 Simpan diketuk dua kali | **Lulus** | Hasil uji sebelumnya, tidak diulang. |
+| 7.3 Huruf 200%, terang dan gelap | **Lulus di emulator, dengan catatan** | Panel nominal kini bisa dipakai, juga saat gelap (biaya, bagi, saldo awal). Catatan: QA-16, QA-18, dan judul serta penjelasan panel baru terlihat sesudah digeser (22x-judul-640-200). Tidak semua layar gelap diulang. |
+| 7.4 TalkBack atau VoiceOver | **Belum diuji** | Butuh HP asli. |
+| 7.5 Warna abu-abu | **Sebagian** | Gambar layar diubah ke abu-abu di komputer, karena tangkapan layar tidak ikut mode Monokrom emulator. Saringan terpilih punya centang dan garis, pilihan terpilih punya bulatan isi, pengeluaran punya tanda "−", kesalahan ditulis dengan kalimat. Perlu dilihat di HP asli. |
+| 7.6 Jakarta ke Jayapura | **Lulus** | Hasil 28 Desember, tidak diulang. |
+| 7.7 Android dibanding iPhone | **Belum diuji** | Butuh iPhone. |
+| 7.8 Jaringan dan log | **Lulus** | Di APK ini: penghitung jaringan aplikasi 0 sejak emulator dinyalakan lagi, tidak ada sambungan terbuka, log tidak berisi nama contoh atau nominal "Rp". |
+
+Bukti 9.3, 7.3 dan 7.5: 28x-gelap-*, 29x-abu-*, 29x-pembuka-*. Garis merah pada gambar gelap berasal dari hemat baterai Android, bukan aplikasi.
+
+### 9.8 Alur utama dan saldo
+
+360 x 640 dp, 100%. Angka di kepala Beranda dicocokkan sesudah tiap langkah.
+
+| Langkah | Saldo pribadi | Masuk | Keluar | Hasil |
+|---|---:|---:|---:|---|
+| Pengeluaran 25.500 | −Rp 2.000.241.010.576 | Rp 5.000.000 | Rp 2.000.247.110.576 | Lulus |
+| Pemasukan 1.000.000 | −Rp 2.000.240.010.576 | Rp 6.000.000 | Rp 2.000.247.110.576 | Lulus |
+| Transfer 50.000, biaya 2.500 | −Rp 2.000.240.013.076 | Rp 6.000.000 | Rp 2.000.247.113.076 | Lulus |
+| Bagi 70.000 dan 30.000 | −Rp 2.000.240.113.076 | Rp 6.000.000 | Rp 2.000.247.213.076 | Lulus |
+| Ubah 25.500 jadi 20.000 | −Rp 2.000.240.107.576 | Rp 6.000.000 | Rp 2.000.247.207.576 | Lulus |
+| Hapus catatan bagi | −Rp 2.000.240.007.576 | Rp 6.000.000 | Rp 2.000.247.107.576 | Lulus |
+| Pulihkan catatan bagi | −Rp 2.000.240.107.576 | Rp 6.000.000 | Rp 2.000.247.207.576 | Lulus |
+
+Dompet: Tunai turun Rp 70.000 dan Rekening Utama naik Rp 947.500, sesuai hitungan. Log crash tidak berisi crash Financement. Yang ada berasal dari sistem dan alat uji. Bukti: 300, 301, 302.
+
+### 9.9 Kesimpulan
+
+**Tahap 1 siap di-push.** Tidak ada lagi cacat Tinggi atau Sedang yang terlihat, pembaruan menjaga data, alur utama cocok, dan tidak ada crash aplikasi.
+
+**Boleh menyusul (semua Rendah):** sisa QA-15, sisa QA-16, QA-17, QA-18, QA-19. QA-13 menunggu logo dari pemilik.
+
+**Belum terbukti:** HP Android asli (termasuk mengetik cepat dengan jari), TalkBack, iPhone, navigasi gerakan, warna abu-abu di layar HP, kilat singkat saat aplikasi dibuka, dan Expo Go.
+
+### 9.10 Keadaan emulator
+
+Ukuran layar 360 x 640 dp, teks 100%, mode gelap, hemat baterai dan Monokrom sudah dikembalikan. Emulator masih menyala. Data contoh tambahan masih ada: dompet "Dompet Besar", catatan "Jumbo" dan transfer "Biayabesar", serta "Raksasa" di tempat sampah.
