@@ -13,6 +13,7 @@ interface OpeningBalanceQuestionProps {
   date: LocalDate;
   today: LocalDate;
   isBusy?: boolean;
+  cancelLabel?: string;
   onMove: () => void;
   onChangeDate: () => void;
   onClose: () => void;
@@ -24,6 +25,7 @@ export function OpeningBalanceQuestion({
   date,
   today,
   isBusy,
+  cancelLabel = t('recordEntry.openingChangeDate'),
   onMove,
   onChangeDate,
   onClose,
@@ -36,7 +38,7 @@ export function OpeningBalanceQuestion({
       question={t('recordEntry.openingTitle')}
       effect={t('recordEntry.openingText', { wallets: openingsOf(wallets, today), date: day })}
       confirmLabel={t('recordEntry.openingMove', { date: day })}
-      cancelLabel={t('recordEntry.openingChangeDate')}
+      cancelLabel={cancelLabel}
       isBusy={isBusy}
       onConfirm={onMove}
       onCancel={onChangeDate}

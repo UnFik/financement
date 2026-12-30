@@ -13,6 +13,7 @@ import { laterStage } from './laterStage';
 import { onboarding } from './onboarding';
 import { recordEntry } from './recordEntry';
 import { recordHistory } from './recordHistory';
+import { routines } from './routines';
 import { settings } from './settings';
 import { start } from './start';
 import { sync } from './sync';
@@ -37,6 +38,7 @@ export const texts = {
   onboarding,
   recordEntry,
   recordHistory,
+  routines,
   settings,
   start,
   sync,
