@@ -50,6 +50,7 @@ CREATE TABLE routine_periods (
   id TEXT PRIMARY KEY NOT NULL,
   routine_id TEXT NOT NULL REFERENCES routines (id),
   period_key TEXT NOT NULL CHECK (period_key IS strftime('%Y-%m', period_key || '-01')),
+  is_skipped INTEGER NOT NULL CHECK (is_skipped IN (0, 1)),
   created_at INTEGER NOT NULL,
   updated_at INTEGER NOT NULL,
   UNIQUE (routine_id, period_key)
