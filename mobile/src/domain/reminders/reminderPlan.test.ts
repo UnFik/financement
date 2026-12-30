@@ -78,10 +78,10 @@ const payment = (amount: number, isInTrash = false): BillPayment => ({
   firstPlace: null,
 });
 
-const plan = (bills: BillData[], now: ReminderMoment, waiting: readonly string[] = []) =>
-  reminderPlan({ bills, now, waiting: new Set(waiting), toId });
-const days = (bill: BillData, now = morning('2026-12-21'), waiting: readonly string[] = []) =>
-  plan([bill], now, waiting)
+const plan = (bills: BillData[], now: ReminderMoment, planned: readonly string[] = []) =>
+  reminderPlan({ bills, now, planned: new Set(planned), toId });
+const days = (bill: BillData, now = morning('2026-12-21'), planned: readonly string[] = []) =>
+  plan([bill], now, planned)
     .slice(0, 2)
     .map(({ remindOn }) => remindOn);
 const idOf = (bill: string, key: MonthKey, remindOn: LocalDate) =>
@@ -166,7 +166,7 @@ describe('plan of the reminders', () => {
     expect(first!.id).toMatch(/^[0-9a-f]{64}$/);
   });
 
-  it('D-6: keeps a passed reminder only when it was in the plan and was not shown', () => {
+  it('D-6: keeps a passed reminder only when it was in the plan', () => {
     const now = late('2026-12-22');
     const id = idOf('internet', '2026-12', '2026-12-22');
 
@@ -174,6 +174,27 @@ describe('plan of the reminders', () => {
     expect(days(internet, now, [id])[0]).toBe('2026-12-22');
     expect(days(internet, morning('2026-12-22'))[0]).toBe('2026-12-22');
     expect(days(internet, morning('2026-12-26'), [id])[0]).toBe('2027-01-22');
+  });
+
+  it('D-6: keeps a planned reminder through its due date and not after it', () => {
+    const id = idOf('internet', '2026-12', '2026-12-22');
+    const first = (today: LocalDate) => plan([internet], late(today), [id])[0]!.id;
+
+    expect(
+      ['2026-12-22', '2026-12-23', '2026-12-25'].map((day) => first(day as LocalDate)),
+    ).toEqual([id, id, id]);
+    expect(first('2026-12-26')).not.toBe(id);
+  });
+
+  it.each([
+    ['paid', { payments: [payment(350_000)] }],
+    ['skipped', { changes: [change({ is_skipped: true })] }],
+    ['moved', { changes: [change({ date: '2026-12-28' })] }],
+  ])('D-6: removes a planned reminder when its date is %s', (_, rest) => {
+    const id = idOf('internet', '2026-12', '2026-12-22');
+    const ids = plan([{ ...internet, ...rest }], late('2026-12-23'), [id]).map((item) => item.id);
+
+    expect(ids).not.toContain(id);
   });
 
   it('TAG-9: a paid date has no reminder, and a part keeps it', () => {

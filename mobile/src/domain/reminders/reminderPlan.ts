@@ -30,7 +30,7 @@ export interface Reminder {
 export interface ReminderPlanInput {
   readonly bills: readonly BillData[];
   readonly now: ReminderMoment;
-  readonly waiting: ReadonlySet<string>;
+  readonly planned: ReadonlySet<string>;
   readonly toId: (text: string) => string;
 }
 
@@ -54,7 +54,7 @@ export function defaultOnceReminder(dueDate: LocalDate, now: ReminderMoment): Re
 export function reminderPlan({
   bills,
   now,
-  waiting,
+  planned,
   toId,
 }: ReminderPlanInput): readonly Reminder[] {
   const last = addDays(now.today, PLAN_DAYS);
@@ -63,7 +63,7 @@ export function reminderPlan({
       if (due.reminder === null || due.isPaid || due.isSkipped || due.date < now.today) return [];
       const remindOn = addDays(due.date, -due.reminder);
       const id = toId(JSON.stringify([bill.id, due.key, remindOn]));
-      const isLate = hasPassed(remindOn, now) && !waiting.has(id);
+      const isLate = hasPassed(remindOn, now) && !planned.has(id);
       return remindOn > last || isLate ? [] : [{ id, remindOn, dueOn: due.date }];
     }),
   );
