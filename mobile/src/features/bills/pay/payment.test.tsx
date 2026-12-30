@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { listBills, saveBill, type NewBill } from '@/data/bills/bills';
 import { payBillDue } from '@/data/bills/payments';
 import { builtInIcons } from '@/data/categories/builtInCategories';
+import type { Driver } from '@/data/database/types';
 import { changeRecord, getRecord, saveRecord } from '@/data/records/recordRepository';
 import { getPeriodTotals } from '@/data/records/recordTotals';
 import { deleteRecord, listDeletedRecords, restoreRecord } from '@/data/records/trash';
@@ -11,6 +12,7 @@ import type { MonthKey } from '@/domain/bills/billValues';
 import { parseLocalDate } from '@/domain/localDate';
 import { rupiah } from '@/domain/money';
 import { createBudgetFixtures } from '@/test/budgetFixtures';
+import { createNodeDriver } from '@/test/nodeDriver';
 import { pressTogether } from '@/test/pressTogether';
 import { resetWindow, setWindow } from '@/test/setWindow';
 import { choose, enterText, press, pressKeys, refreshApp, startApp } from '@/test/startApp';
@@ -57,8 +59,8 @@ const cardBill: NewBill = {
   budget: { type: 'none' },
 };
 
-async function createApp(bill: NewBill, addedOn = '2026-12-01') {
-  const fixtures = await createBudgetFixtures();
+async function createApp(bill: NewBill, addedOn = '2026-12-01', driver?: Driver) {
+  const fixtures = await createBudgetFixtures(driver);
   const { data } = fixtures;
   await completeIntroduction(data, {
     id: 'main',
@@ -514,5 +516,71 @@ describe('"Riwayat pembayaran"', () => {
       'Cicilan ke-2, 31 Okt, Rp 620.000',
       'Cicilan ke-1, 30 Sep, Rp 620.000',
     ]);
+  });
+});
+
+function createStoppingDriver() {
+  const base = createNodeDriver();
+  let stopAt: RegExp | null = null;
+  let hasStopped = false;
+  const step = (source: string) => {
+    if (!stopAt?.test(source)) return Promise.resolve();
+    stopAt = null;
+    hasStopped = true;
+    return Promise.reject(new Error('disk I/O error'));
+  };
+  const driver: Driver = {
+    execute: (source) => step(source).then(() => base.execute(source)),
+    run: (source, params) => step(source).then(() => base.run(source, params)),
+    first: <Row,>(source: string, params?: Parameters<Driver['first']>[1]) =>
+      step(source).then(() => base.first<Row>(source, params)),
+    all: <Row,>(source: string, params?: Parameters<Driver['all']>[1]) =>
+      step(source).then(() => base.all<Row>(source, params)),
+    close: base.close,
+  };
+  return {
+    driver,
+    stopAt: (source: RegExp) => {
+      stopAt = source;
+    },
+    hasStopped: () => hasStopped,
+  };
+}
+
+describe('the app stops during the payment', () => {
+  it.each([
+    ['the record', /^INSERT INTO records/],
+    ['the payment', /^INSERT INTO bill_payments/],
+    ['the budget mark', /^UPDATE bill_payments/],
+    ['the end', /^COMMIT/],
+  ])('shows an open bill without a record after a stop at %s', async (_step, source) => {
+    const stopping = createStoppingDriver();
+    const app = await createApp(electricity, '2026-12-01', stopping.driver);
+    await app.open('2026-12');
+    await press('Sudah dibayar');
+    await screen.findByLabelText('Dari dompet, Rekening Utama');
+
+    stopping.stopAt(source);
+    await press('Catat pembayaran');
+    await waitFor(() => expect(stopping.hasStopped()).toBe(true));
+    await screen.unmount();
+    await app.open('2026-12');
+
+    expect(await screen.findByText('! Terlambat 2 hari')).toBeOnTheScreen();
+    expect(await app.rows('SELECT id FROM records')).toHaveLength(0);
+  });
+
+  it('shows a paid bill with its record after a stop that follows the save', async () => {
+    const app = await createApp(electricity);
+    await app.open('2026-12');
+    await press('Sudah dibayar');
+    await screen.findByLabelText('Dari dompet, Rekening Utama');
+    await press('Catat pembayaran');
+    await waitFor(() => expect(screen.queryByText('Catat pembayaran Listrik?')).toBeNull());
+    await screen.unmount();
+    await app.open('2026-12');
+
+    expect(await screen.findByText('Lunas · dibayar 21 Des')).toBeOnTheScreen();
+    expect(await app.rows('SELECT id FROM records')).toHaveLength(1);
   });
 });

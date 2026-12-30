@@ -122,24 +122,22 @@ export function BillScreen() {
               amount={dayText(next.date, today)}
             />
           )}
-          {isOpen && (
+          {(isOpen || !isStopped) && (
             <View style={styles.actions}>
-              <PayButtons bill={bill} due={due} />
-              <SkipButton bill={bill} due={due} />
-            </View>
-          )}
-          {!isStopped && (
-            <View style={styles.actions}>
-              <Button
-                label={t('bills.change')}
-                variant="second"
-                onPress={() =>
-                  router.navigate({
-                    pathname: '/bills/[id]/edit',
-                    params: due ? { id, key: due.key } : { id },
-                  })
-                }
-              />
+              {isOpen && <PayButtons bill={bill} due={due} />}
+              {!isStopped && (
+                <Button
+                  label={t('bills.change')}
+                  variant="second"
+                  onPress={() =>
+                    router.navigate({
+                      pathname: '/bills/[id]/edit',
+                      params: due ? { id, key: due.key } : { id },
+                    })
+                  }
+                />
+              )}
+              {isOpen && <SkipButton bill={bill} due={due} />}
             </View>
           )}
           <BillHistory bill={bill} current={due} dues={history} today={today} />

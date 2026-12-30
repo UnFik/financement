@@ -1,10 +1,10 @@
-import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { router } from 'expo-router';
 import { AccessibilityInfo } from 'react-native';
 import { listBills, saveBill, skipBillDue, stopBill, type NewBill } from '@/data/bills/bills';
 import { payBillDue } from '@/data/bills/payments';
 import { saveStartDay } from '@/data/budgets/startDay';
 import { builtInIcons } from '@/data/categories/builtInCategories';
-import { listCategories } from '@/data/categories/categoryRepository';
 import type { MonthKey } from '@/domain/bills/billValues';
 import { parseLocalDate } from '@/domain/localDate';
 import { rupiah } from '@/domain/money';
@@ -101,6 +101,17 @@ const TAKE_BACK = 'Batal lewati Listrik 19 Desember 2026, Rp 485.000';
 const RESTORED = 'Listrik 19 Desember 2026 batal dilewati. Belum dibayar, Rp 485.000. Saldo tetap.';
 
 describe('"Lewati periode ini"', () => {
+  it('comes below "Ubah tagihan"', async () => {
+    const app = await createApp(electricity);
+    await app.open();
+    await screen.findByText('! Terlambat 2 hari');
+
+    const names = screen
+      .getAllByText(/^(Sudah dibayar|Ubah tagihan|Lewati periode ini)$/)
+      .map(({ props }) => props.children as string);
+    expect(names).toEqual(['Sudah dibayar', 'Ubah tagihan', 'Lewati periode ini']);
+  });
+
   it('skips "Listrik" without a record', async () => {
     const app = await createApp(electricity);
     await app.open();
@@ -426,27 +437,21 @@ describe('"Hentikan tagihan"', () => {
     expect(await app.dueOf('2027-01')).toBeUndefined();
   });
 
-  it('keeps the budget and the three payments', async () => {
+  it('The budget and the history stay on "Kategori" and "Transaksi"', async () => {
     const app = await createApp(electricity, { addedOn: '2026-10-01' });
-    await app.pay('2026-10', 485_000, '2026-11-01');
-    await app.pay('2026-11', 485_000, '2026-11-19');
+    await app.pay('2026-10', 485_000, '2026-12-05');
+    await app.pay('2026-11', 485_000, '2026-12-12');
     await app.pay('2026-12', 485_000, '2026-12-19');
     await app.open('2027-01');
     await stopOnPage();
-
     await press('Hentikan tagihan');
-
     await expectPath(/^\/bills\/electricity$/);
-    expect(await app.records()).toHaveLength(3);
-    const { expense } = await listCategories(app.data);
-    expect(expense.map(({ id }) => id)).toContain('electricity-category');
-    for (const [due, paid] of [
-      ['19 Okt', '1 Nov'],
-      ['19 Nov', '19 Nov'],
-      ['19 Des', '19 Des'],
-    ]) {
-      expect(await screen.findByLabelText(`${due}, ${paid} · Tunai, Rp 485.000`)).toBeOnTheScreen();
-    }
+
+    await act(async () => router.navigate('/categories'));
+    expect(await screen.findByRole('button', { name: /^Listrik/ })).toBeOnTheScreen();
+
+    await act(async () => router.navigate('/records'));
+    expect(await screen.findAllByLabelText(/^Listrik, .*Rp\s485\.000/)).toHaveLength(3);
   });
 
   it('keeps the bill after "Kembali"', async () => {
