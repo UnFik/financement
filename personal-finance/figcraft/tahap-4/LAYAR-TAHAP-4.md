@@ -1,12 +1,12 @@
 # Layar tahap 4 di fitur-1-3.figcraft
 
-Dibuat 30 Desember 2026 untuk tugas 1.1 sampai 1.6 dari perubahan `add-bills`, sesuai keputusan 149 sampai 155. Berkas utama tetap satu: `figcraft/fitur-1-3.figcraft`. Satu nomor berlaku untuk terang dan gelap: versi gelap memakai mode variabel Semantic = Dark. Gambar di folder ini adalah ekspor dari berkas itu, dengan nama `-terang.png` dan `-gelap.png`. Data contoh saja.
+Dibuat 30 Desember 2026 untuk tugas 1.1 sampai 1.7 dari perubahan `add-bills`, sesuai keputusan 149 sampai 155 dan 157. Berkas utama tetap satu: `figcraft/fitur-1-3.figcraft`. Satu nomor berlaku untuk terang dan gelap: versi gelap memakai mode variabel Semantic = Dark. Gambar di folder ini adalah ekspor dari berkas itu, dengan nama `-terang.png` dan `-gelap.png`. Data contoh saja.
 
 Masuk dan Keluar berisi nomor layar dari tautan ketuk, tanpa tautan di bilah status dan judul. Angka dalam kurung adalah nomor bagian lain. "keadaan saja" berarti tidak ada tombol biasa yang menuju ke sana.
 
 ## Ringkasan
 
-79 layar baru di 11 bagian: 3.16 sampai 3.20, 2.13, 1.34 sampai 1.36, 0.29, dan 0.30. Huruf Z di akhir nomor berarti teks 200%. Pilihan beberapa batas dari tahap 3 ada di `figcraft/tahap-3/LAYAR-TAHAP-3.md`.
+96 layar baru di 13 bagian: 3.16 sampai 3.21, 2.13, 1.34 sampai 1.37, 0.29, dan 0.30. Huruf Z di akhir nomor berarti teks 200%. Pilihan beberapa batas dari tahap 3 ada di `figcraft/tahap-3/LAYAR-TAHAP-3.md`.
 
 ## Skenario dan teks pastinya
 
@@ -44,8 +44,39 @@ Setiap kutipan dicocokkan dengan isi layar di berkas desain.
 | 1.5 | bill-sync: Confirm and skip | 59E, 59EZ | "Gaji 25 Des sudah masuk?", "Ya, pakai catatannya", "Tidak, lewati" |
 | 1.5 | sync-consent: Read the consent | 2507, 71636 | "40 catatan dan saldonya, batas anggaran, awal bulan, dana kembali, tagihan, dan transaksi rutin", "Apakah akun ini memakai anggaran, dana kembali, tagihan, atau transaksi rutin, serta jumlah perubahannya, bukan isinya", "Nominal, nama, kategori, dompet, tanggal, isi catatan tambahan, batas anggaran, awal bulan, dana kembali, tagihan, pembayaran, dan transaksi rutin" |
 | 1.6 | app-navigation: The state of the notifications | 60, 60A, 60B, 60AZ | "Tidak diizinkan", "Menunggu izin dari HP", "Buka pengaturan HP", "Nonaktif", "Tidak ada pengingat. Pilihan di setiap tagihan tetap tersimpan." |
+| 1.7 | bills: Take the skip of "Listrik" back, sebelum | 53, 53Z | "Dilewati, tidak ada yang dicatat", "Batal lewati" |
+| 1.7 | bills: Take the skip of "Listrik" back, sesudah | 61, 61Z | "Listrik 19 Des batal dilewati", "Belum dibayar. Saldo tetap.", "Terlambat 2 hari", "Rp 485.000" |
+| 1.7 | bills: Pay after the skip was taken back | 61C, 61CZ | "dibayar 21 Des", "19 Jan 2027", "Rp 485.000" |
+| 1.7 | bills: A later date is already paid | 61A, 61AZ | "Listrik 19 Des batal dilewati", "Belum dibayar. Saldo tetap.", "Terlambat 2 hari", "19 Jan 2027" |
+| 1.7 | bills: Two fast taps | 61, 61Z | "Listrik 19 Des batal dilewati", "Belum dibayar. Saldo tetap." |
+| 1.7 | bills: The date is after the stop | 61B, 61BZ | "Tagihan dihentikan", "19 Jan 2027", "Dilewati, tidak ada yang dicatat" |
+| 1.7 | recurring-records: The salary came late, sebelum | 62, 62Z | "Periode yang dilewati", "25 Okt", "Dilewati, tidak ada yang dicatat", "Batal lewati" |
+| 1.7 | recurring-records: The salary came late, sesudah | 62A, 62AZ | "Gaji 25 Okt batal dilewati", "Menunggu lagi. Saldo tetap." |
+| 1.7 | recurring-records: The salary came late, keduanya menunggu | 09 (3144) | "Belum masuk saldo", "Rp 10.000.000", "2 periode menunggu konfirmasimu" |
+| 1.7 | recurring-records: Confirm after the skip was taken back | 62C, 62CZ | "Gaji 25 Okt dicatat", "Rp 5.000.000 masuk saldo.", "Konfirmasi 25 Nov" |
+| 1.7 | recurring-records: jadwal sudah dihentikan | 62B, 62BZ | "Jadwal dihentikan", "Periode yang dilewati", "Batal lewati" |
 
-## 79 layar baru
+## Batal lewati (tugas 1.7)
+
+Pengguna mengetuk "Batal lewati" satu kali. Tidak ada pertanyaan sebelumnya. Nama tombol ini berbeda dari "Batal", yang menutup panel.
+
+Teks untuk pembaca layar tidak terlihat di gambar:
+
+| Bagian | Tagihan | Transaksi rutin |
+| --- | --- | --- |
+| Baris | "19 Desember 2026, dilewati, tidak ada yang dicatat" | "25 Oktober 2026, dilewati, tidak ada yang dicatat" |
+| Tombol | "Batal lewati Listrik 19 Desember 2026, Rp 485.000" | "Batal lewati Gaji 25 Oktober 2026, Rp 5.000.000" |
+| Hasil | "Listrik 19 Desember 2026 batal dilewati. Belum dibayar, Rp 485.000. Saldo tetap." | "Gaji 25 Oktober 2026 batal dilewati. Menunggu konfirmasi lagi, Rp 5.000.000. Saldo tetap." |
+
+- **Yang hilang sesudah ketukan:** baris yang dilewati. Kalau tidak ada lagi periode yang dilewati, judul "Periode yang dilewati" ikut hilang.
+- **Fokus pembaca layar:** pindah ke pemberitahuan hasil, karena tombolnya sudah tidak ada.
+- **Belum jatuh tempo:** teks hasilnya sama. Status di kartu lalu menyebut sisa harinya, bukan "Terlambat".
+- **Dua ketukan cepat:** ketukan kedua tidak mengubah apa pun, jadi layarnya sama dengan 61.
+- **Tagihan yang dihentikan:** tombol tetap ada untuk tanggal sebelum tagihan dihentikan (19 Des di 53B dan 61B). Tanggal sesudahnya tidak punya tombol (19 Jan 2027 di 61B). Hasil dari 53B dan 61B adalah 53A dengan pemberitahuan dari 61.
+- **Komponen baru:** "Riwayat/Baris/Dilewati, batal lewati" dengan tombol 114 x 48, serta dua bentuk 200%: baris itu dan pemberitahuan.
+- **Teks 200% di 360 x 640:** layar 53Z, 53BZ, dan 61Z sampai 62CZ selebar 360. Gambarnya menunjukkan seluruh isi yang digulir. Setiap tombol muat utuh dalam tinggi 640.
+
+## 96 layar baru
 
 ### 0.29 Tagihan dan gaji yang perlu dipilih
 
@@ -89,25 +120,38 @@ Setiap kutipan dicocokkan dengan isi layar di berkas desain.
 
 | Node | Layar | Kode PRD | Masuk dari | Keluar ke |
 | --- | --- | --- | --- | --- |
-| 84107 | 57 / Konfirmasi Gaji 25 Okt | R-1.1, R-1.2 | 09 (1.04), 57A, 57C, 57D, 57E, 58B (1.36) | 09 (1.04), 58 (1.36), 57A, 57C, 57E |
+| 84107 | 57 / Konfirmasi Gaji 25 Okt | R-1.1, R-1.2 | 09 (1.04), 57A, 57C, 57D, 57E, 58B (1.36), 62C (1.37) | 09 (1.04), 58 (1.36), 57A, 57C, 57E |
 | 84189 | 57A / Nominal Gaji 25 Okt | R-1.1 | 57, 57B, 57D | 57, 58 (1.36) |
 | 84286 | 57B / Konfirmasi Gaji, nominal diganti | R-1.1 | keadaan saja | 57A, 58 (1.36), 09 (1.04), 57C, 57E |
 | 84368 | 57C / Gaji 25 Okt sudah dicatat | R-1.1 | 57, 57B, 57Z | 05 (0.03), 57, 58 (1.36) |
 | 84421 | 57D / Konfirmasi Gaji, nominal kosong | R-1.1 | keadaan saja | 57, 58 (1.36), 09 (1.04), 57A, 57E |
-| 84507 | 57E / Gaji 25 Okt dilewati | R-1.1 | 57, 57B, 57D, 57F, 57Z, 57DZ | 05 (0.03), 57, 58 (1.36) |
+| 84507 | 57E / Gaji 25 Okt dilewati | R-1.1 | 57, 57B, 57D, 57F, 57Z, 57DZ | 05 (0.03), 57, 58 (1.36), 62 (1.37) |
 | 84560 | 57F / Dompetnya diarsipkan | R-1.1, CAT-1 | keadaan saja | 09 (1.04), 58 (1.36), 16 (1.07), 57E |
 | 84644 | 57G / Konfirmasi transfer 26 Des | R-1.1, CAT-3 | keadaan saja | 56C (1.34) |
-| 84709 | 57Z / Konfirmasi Gaji, teks 200% | R-1.1, AKSES-3 | keadaan saja | 09 (1.04), 57C, 57E |
+| 84709 | 57Z / Konfirmasi Gaji, teks 200% | R-1.1, AKSES-3 | 62CZ (1.37) | 09 (1.04), 57C, 57E |
 | 84737 | 57DZ / Nominal kosong, teks 200% | R-1.1, AKSES-3 | keadaan saja | 09 (1.04), 57E |
 
 ### 1.36 Hentikan jadwal
 
 | Node | Layar | Kode PRD | Masuk dari | Keluar ke |
 | --- | --- | --- | --- | --- |
-| 84769 | 58 / Ubah jadwal Gaji | R-1, R-1.1 | 09 (1.04), 56C (1.34), 57 (1.35), 57A (1.35), 57B (1.35), 57C (1.35), 57D (1.35), 57E (1.35), 57F (1.35), 58A, 58AZ | 09 (1.04), 58A |
-| 84842 | 58A / Hentikan Gaji | R-1.1 | 58 | 58, 58B |
+| 84769 | 58 / Ubah jadwal Gaji | R-1, R-1.1 | 09 (1.04), 56C (1.34), 57 (1.35), 57A (1.35), 57B (1.35), 57C (1.35), 57D (1.35), 57E (1.35), 57F (1.35), 58A, 58AZ, 62C (1.37), 62CZ (1.37) | 09 (1.04), 58A |
+| 84842 | 58A / Hentikan Gaji | R-1.1 | 58, 62 (1.37), 62A (1.37) | 58, 58B |
 | 84904 | 58B / Gaji dihentikan | R-1.1 | 58A, 58AZ | 05 (0.03), 57 (1.35), 56 (1.34) |
-| 84944 | 58AZ / Hentikan Gaji, teks 200% | R-1.1, AKSES-3 | keadaan saja | 58, 58B |
+| 84944 | 58AZ / Hentikan Gaji, teks 200% | R-1.1, AKSES-3 | 62Z (1.37), 62AZ (1.37) | 58, 58B |
+
+### 1.37 Batal lewati periode rutin
+
+| Node | Layar | Kode PRD | Masuk dari | Keluar ke |
+| --- | --- | --- | --- | --- |
+| 86049 | 62 / Ubah jadwal Gaji, 25 Okt dilewati | R-1.1 | 57E (1.35) | 09 (1.04), 62A, 58A (1.36) |
+| 86134 | 62A / Gaji 25 Okt batal dilewati | R-1.1 | 62 | 09 (1.04), 58A (1.36) |
+| 86212 | 62B / Jadwal dihentikan, 25 Okt dilewati | R-1.1 | keadaan saja | 09 (1.04) |
+| 86257 | 62C / Gaji 25 Okt dicatat sesudahnya | R-1.1 | keadaan saja | 05 (0.03), 58 (1.36), 57 (1.35) |
+| 86310 | 62Z / Ubah jadwal, 25 Okt dilewati, teks 200% | R-1.1, AKSES-3 | keadaan saja | 09 (1.04), 62AZ, 58AZ (1.36) |
+| 86356 | 62AZ / Gaji batal dilewati, teks 200% | R-1.1, AKSES-3 | 62Z | 09 (1.04), 58AZ (1.36) |
+| 86399 | 62BZ / Jadwal dihentikan, teks 200% | R-1.1, AKSES-3 | keadaan saja | 09 (1.04) |
+| 86421 | 62CZ / Gaji dicatat sesudahnya, teks 200% | R-1.1, AKSES-3 | keadaan saja | 05 (0.03), 57Z (1.35), 58 (1.36) |
 
 ### 2.13 Batas dari tagihan
 
@@ -159,13 +203,13 @@ Setiap kutipan dicocokkan dengan isi layar di berkas desain.
 
 | Node | Layar | Kode PRD | Masuk dari | Keluar ke |
 | --- | --- | --- | --- | --- |
-| 82629 | 53 / Listrik, 19 Des dilewati | TAG-4 | 12 (3.03) | 01 (3.01), 07 (3.02), 03 (3.01) |
-| 82680 | 53A / Listrik dihentikan, masih terlambat | TAG-16, TAG-4 | 03C (3.05) | 01 (3.01), 07 (3.02), 53B |
-| 82715 | 53B / Tagihan dihentikan | TAG-16 | 53A | 01 (3.01) |
+| 82629 | 53 / Listrik, 19 Des dilewati | TAG-4 | 12 (3.03), 61 (3.21), 61A (3.21) | 01 (3.01), 07 (3.02), 03 (3.01), 61 (3.21) |
+| 82680 | 53A / Listrik dihentikan, masih terlambat | TAG-16, TAG-4 | 03C (3.05), 53B, 61B (3.21), 53BZ (3.21), 61BZ (3.21) | 01 (3.01), 07 (3.02), 53B |
+| 82715 | 53B / Tagihan dihentikan | TAG-16 | 53A | 01 (3.01), 53A |
 | 82769 | 53C / Internet, tanggal periode ini diubah | TAG-6 | keadaan saja | 01 (3.01), 07A (3.02), 03 (3.01) |
 | 82813 | 53D / Pembayaran tidak bisa dipulihkan | TAG-3, CAT-6 | keadaan saja | 15 (1.06) |
 | 82848 | 53E / Cicilan motor, 12 dari 12 lunas | TAG-7 | keadaan saja | 01 (3.01) |
-| 82922 | 53Z / Listrik, dilewati, teks 200% | TAG-4, AKSES-3 | keadaan saja | 01 (3.01), 07 (3.02), 03 (3.01) |
+| 82922 | 53Z / Listrik, dilewati, teks 200% | TAG-4, AKSES-3 | 61Z (3.21), 61AZ (3.21) | 01 (3.01), 07 (3.02), 03 (3.01), 61Z (3.21) |
 
 ### 3.20 Isian tagihan yang perlu diperbaiki
 
@@ -181,6 +225,20 @@ Setiap kutipan dicocokkan dengan isi layar di berkas desain.
 | 83423 | 54BZ / Nama sudah jadi kategori, teks 200% | TAG-10, AKSES-3 | keadaan saja | 01 (3.01) |
 | 83461 | 54EZ / Kategori dipakai tagihan, teks 200% | TAG-20, AKSES-3 | keadaan saja | 22AD (1.23) |
 
+### 3.21 Batal lewati tagihan
+
+| Node | Layar | Kode PRD | Masuk dari | Keluar ke |
+| --- | --- | --- | --- | --- |
+| 85693 | 61 / Listrik 19 Des batal dilewati | TAG-4, TAG-16 | 53 (3.19) | 01 (3.01), 07 (3.02), 03 (3.01), 53 (3.19) |
+| 85743 | 61A / Batal dilewati, 19 Jan sudah dibayar | TAG-4 | keadaan saja | 01 (3.01), 07 (3.02), 03 (3.01), 53 (3.19) |
+| 85800 | 61B / Dihentikan, 19 Jan tanpa tombol | TAG-16, TAG-4 | keadaan saja | 01 (3.01), 53A (3.19) |
+| 85856 | 61C / Dibayar sesudah batal dilewati | TAG-4, TAG-2 | keadaan saja | 01 (3.01), 03 (3.01) |
+| 85904 | 53BZ / Tagihan dihentikan, teks 200% | TAG-16, AKSES-3 | keadaan saja | 01 (3.01), 53A (3.19) |
+| 85932 | 61Z / Batal dilewati, teks 200% | TAG-4, AKSES-3 | 53Z (3.19) | 01 (3.01), 07 (3.02), 03 (3.01), 53Z (3.19) |
+| 85962 | 61AZ / 19 Jan sudah dibayar, teks 200% | TAG-4, AKSES-3 | keadaan saja | 01 (3.01), 07 (3.02), 03 (3.01), 53Z (3.19) |
+| 85995 | 61BZ / 19 Jan tanpa tombol, teks 200% | TAG-16, AKSES-3 | keadaan saja | 01 (3.01), 53A (3.19) |
+| 86023 | 61CZ / Dibayar sesudahnya, teks 200% | TAG-4, AKSES-3 | keadaan saja | 01 (3.01), 03 (3.01) |
+
 ## Layar lama yang diubah
 
 | Node | Perubahan |
@@ -192,9 +250,10 @@ Setiap kutipan dicocokkan dengan isi layar di berkas desain.
 | 3806 | Daftar tagihan: teks pengingat |
 | 2276, 37091, 39846, 40102 | Beranda: Keluar Rp 6.128.000 |
 | 4128 | Layar terkunci: 09.00, Selasa 22 Desember |
+| 82629, 82715, 82922 | 53, 53B, 53Z: tombol "Batal lewati" di baris 19 Des (tugas 1.7) |
 | 2507, 71636 | Persetujuan sinkronisasi: tagihan dan transaksi rutin |
 
-Empat tautan lama juga diarahkan ke layar baru: 3173 ke 57, 3175 ke 58, 4168 ke 53, dan 22584 ke 53A.
+Empat tautan lama juga diarahkan ke layar baru: 3173 ke 57, 3175 ke 58, 4168 ke 53, dan 22584 ke 53A. "Atur jadwal" di 57E sekarang ke 62.
 
 ## Gambar
 
@@ -217,10 +276,16 @@ Empat tautan lama juga diarahkan ke layar baru: 3173 ke 57, 3175 ke 58, 4168 ke 
 | 25-notifikasi | 60, 60A, 60B, 60AZ |
 | 26-layar-lama-1 | 2822, 3952, 22116, 28050, 3806, 2276 |
 | 26-layar-lama-2 | 2507, 71636 |
+| 27-batal-lewati-tagihan | 61, 61A, 61B, 61C |
+| 27-batal-lewati-tagihan-200 | 53BZ, 61Z, 61AZ, 61BZ, 61CZ |
+| 28-batal-lewati-rutin | 62, 62A, 62B, 62C |
+| 28-batal-lewati-rutin-200 | 62Z, 62AZ, 62BZ, 62CZ |
 
 ## Perbedaan dan hal yang belum diatur spesifikasi
 
-- **Mengembalikan periode yang dilewati:** spesifikasi tidak punya caranya, jadi tidak ada tombolnya.
+- **Periode yang dilewati:** bisa dikembalikan dengan "Batal lewati" (keputusan 157). Sebelumnya dokumen ini menyebut tidak ada tombolnya.
+- **Halaman jadwal yang sudah dihentikan (62B):** spesifikasi meminta tombolnya tetap ada, tetapi tidak menyebut jalan ke halaman ini. Di 58B jadwal itu sudah tidak ada di daftar. Perlu keputusan.
+- **"Halaman jadwal":** untuk jadwal yang masih jalan, ini adalah "Ubah jadwal" (62). Tidak ada halaman baru.
 - **Menghapus tagihan:** tidak ada (keputusan 154). Yang ada hanya "Hentikan tagihan".
 - **Pintu masuk "Bayar sebagian":** spesifikasi tidak menyebut tempatnya. Tombolnya digambar di detail tagihan.
 - **Melewati periode rutin:** spesifikasi tidak meminta konfirmasi, jadi tidak digambar.
@@ -234,7 +299,7 @@ Empat tautan lama juga diarahkan ke layar baru: 3173 ke 57, 3175 ke 58, 4168 ke 
 ## Tidak digambar
 
 - Dua versi satu jadwal rutin. Pakai bentuk 59B.
-- Teks 200% untuk layar hasil dan pemilih. Isian, pilihan antar HP, dan izin notifikasi sudah punya.
+- Teks 200% untuk layar hasil dan pemilih, kecuali hasil "Batal lewati". Isian, pilihan antar HP, dan izin notifikasi sudah punya.
 
 ## Belum diuji
 

@@ -67,6 +67,8 @@ Use **Design System** in the same file. The library has 57 sets with 215 variant
 
 **After stage 4, 30 December 2026:** The file has 933 frames: 79 new, 13 older ones changed. The accessibility audit of the whole file found no issues in Light or Dark. All 7,863 links have an existing target. The frames with a number that ends in Z show the text at 200%. A real phone, an emulator and a screen reader were not used.
 
+**After the skip that is taken back, 30 December 2026:** The file has 950 frames: 17 new, 4 older ones changed. The accessibility audit of the whole file found no issues in Light or Dark. All 7,975 links have an existing target. Nine of the new frames show the text at 200%, 360 wide. A real phone, an emulator and a screen reader were not used.
+
 | Pair | Light | Dark |
 | --- | ---: | ---: |
 | Ink on Canvas | 17.54 | 17.43 |
@@ -293,7 +295,7 @@ The other Anggaran screens are described in [Detail and form screens](#detail-an
 
 ### Stage 4 bills on 30 December 2026
 
-Eleven rows got 79 frames for the change `add-bills` (decisions 149 to 155). See the [screen table, the exact texts and the open points](figcraft/tahap-4/LAYAR-TAHAP-4.md). The same folder has the Light and Dark images.
+Thirteen rows got 96 frames for the change `add-bills` (decisions 149 to 155 and 157). See the [screen table, the exact texts and the open points](figcraft/tahap-4/LAYAR-TAHAP-4.md). The same folder has the Light and Dark images.
 
 | Row | Frames | Requirement |
 | --- | --- | --- |
@@ -302,12 +304,14 @@ Eleven rows got 79 frames for the change `add-bills` (decisions 149 to 155). See
 | 1.34 | 56 to 56AZ form of a regular record | R-1, R-1.1, CAT-3, AKSES-3 |
 | 1.35 | 57 to 57DZ confirm or skip a period | R-1.1, R-1.2, CAT-1, CAT-3, AKSES-3 |
 | 1.36 | 58 to 58AZ stop a schedule | R-1, R-1.1, AKSES-3 |
+| 1.37 | 62 to 62CZ a skipped period that is taken back | R-1.1, AKSES-3 |
 | 2.13 | 55 to 55Z limits from bills | ANG-10, TAG-11, TAG-12, ANG-9, TAG-8, AKSES-3 |
 | 3.16 | 50A to 50FZ amount at the payment | TAG-18, TAG-2, AKSES-3 |
 | 3.17 | 51 to 51CZ partial payment of each bill | TAG-8, TAG-4, AKSES-3 |
 | 3.18 | 52 to 52Z payment of a credit card bill | TAG-15, CAT-10, AKSES-3 |
 | 3.19 | 53 to 53Z skipped, stopped and finished bills | TAG-4, TAG-16, TAG-6, TAG-3, CAT-6, TAG-7, AKSES-3 |
 | 3.20 | 54 to 54EZ errors of the bill form | TAG-1, TAG-6, TAG-10, TAG-11, TAG-20, CAT-7, AKSES-3 |
+| 3.21 | 61 to 61CZ a skip of a bill that is taken back | TAG-4, TAG-16, TAG-2, AKSES-3 |
 
 - **Amount at the payment (07, 50 to 50F):** the row **Nominal** opens the keypad. Start with the last amount or the estimate. Without one, show **Isi nominal**.
 - **Partial payment (51 to 51C):** every bill can have it. The rest is the maximum, and the error repeats that amount.
@@ -316,6 +320,7 @@ Eleven rows got 79 frames for the change `add-bills` (decisions 149 to 155). See
 - **Bill limits (55 to 55D):** money for bills cannot move to a different category. Offer **Tambah batas** only.
 - **Regular record (57 to 58B):** a new amount is for one period only. The wallet of a waiting period cannot change, thus its row has no arrow.
 - **Two phones (59 to 59G):** name the amount, the phone and the time of each version. Show which one the app uses now.
+- **Skip that is taken back (53, 53B, 61 to 61C, 62 to 62C):** the skipped row has the button **Batal lewati**, 114 × 48. One tap does it, with no question. Then show the notice and move the focus of the screen reader to it. A due date after the stop of the bill has no button. A row without this button uses the usual row component.
 - **Notifications (60 to 60B):** say that the phone must give the permission. Never promise an exact time.
 
 ### Tagihan

@@ -613,6 +613,14 @@ Alur fitur 0–8,F1   /   Catat uang,1.36   Hentikan jadwal,1,58 / Ubah jadwal G
 Alur fitur 0–8,F1   /   Catat uang,1.36   Hentikan jadwal,2,58A / Hentikan Gaji   ·   R-1.1,10,False
 Alur fitur 0–8,F1   /   Catat uang,1.36   Hentikan jadwal,3,58B / Gaji dihentikan   ·   R-1.1,9,False
 Alur fitur 0–8,F1   /   Catat uang,1.36   Hentikan jadwal,4,"58AZ / Hentikan Gaji, teks 200%   ·   R-1.1 AKSES-3",6,False
+Alur fitur 0–8,F1   /   Catat uang,1.37   Batal lewati periode rutin,1,"62 / Ubah jadwal Gaji, 25 Okt dilewati   ·   R-1.1",12,False
+Alur fitur 0–8,F1   /   Catat uang,1.37   Batal lewati periode rutin,2,62A / Gaji 25 Okt batal dilewati   ·   R-1.1,11,False
+Alur fitur 0–8,F1   /   Catat uang,1.37   Batal lewati periode rutin,3,"62B / Jadwal dihentikan, 25 Okt dilewati   ·   R-1.1",5,False
+Alur fitur 0–8,F1   /   Catat uang,1.37   Batal lewati periode rutin,4,62C / Gaji 25 Okt dicatat sesudahnya   ·   R-1.1,11,False
+Alur fitur 0–8,F1   /   Catat uang,1.37   Batal lewati periode rutin,5,"62Z / Ubah jadwal, 25 Okt dilewati, teks 200%   ·   R-1.1 AKSES-3",12,False
+Alur fitur 0–8,F1   /   Catat uang,1.37   Batal lewati periode rutin,6,"62AZ / Gaji batal dilewati, teks 200%   ·   R-1.1 AKSES-3",11,False
+Alur fitur 0–8,F1   /   Catat uang,1.37   Batal lewati periode rutin,7,"62BZ / Jadwal dihentikan, teks 200%   ·   R-1.1 AKSES-3",6,False
+Alur fitur 0–8,F1   /   Catat uang,1.37   Batal lewati periode rutin,8,"62CZ / Gaji dicatat sesudahnya, teks 200%   ·   R-1.1 AKSES-3",12,False
 Alur fitur 0–8,F2   /   Anggaran,2.01   Atur dan salin batas,1,01 / Anggaran   ·   ANG-1 ANG-4,9,True
 Alur fitur 0–8,F2   /   Anggaran,2.01   Atur dan salin batas,2,02 / Ubah batas   ·   ANG-1 ANG-9,8,False
 Alur fitur 0–8,F2   /   Anggaran,2.01   Atur dan salin batas,3,03 / Makan & Minum   ·   ANG-1 ANG-4,9,False
@@ -822,6 +830,15 @@ Alur fitur 0–8,F3   /   Tagihan,3.20   Isian tagihan yang perlu diperbaiki,6,5
 Alur fitur 0–8,F3   /   Tagihan,3.20   Isian tagihan yang perlu diperbaiki,7,"54Z / Nominal dan nama kosong, teks 200%   ·   TAG-1 AKSES-3",11,False
 Alur fitur 0–8,F3   /   Tagihan,3.20   Isian tagihan yang perlu diperbaiki,8,"54BZ / Nama sudah jadi kategori, teks 200%   ·   TAG-10 AKSES-3",10,False
 Alur fitur 0–8,F3   /   Tagihan,3.20   Isian tagihan yang perlu diperbaiki,9,"54EZ / Kategori dipakai tagihan, teks 200%   ·   TAG-20 AKSES-3",7,False
+Alur fitur 0–8,F3   /   Tagihan,3.21   Batal lewati tagihan,1,61 / Listrik 19 Des batal dilewati   ·   TAG-4 TAG-16,9,False
+Alur fitur 0–8,F3   /   Tagihan,3.21   Batal lewati tagihan,2,"61A / Batal dilewati, 19 Jan sudah dibayar   ·   TAG-4",10,False
+Alur fitur 0–8,F3   /   Tagihan,3.21   Batal lewati tagihan,3,"61B / Dihentikan, 19 Jan tanpa tombol   ·   TAG-16 TAG-4",7,False
+Alur fitur 0–8,F3   /   Tagihan,3.21   Batal lewati tagihan,4,61C / Dibayar sesudah batal dilewati   ·   TAG-4 TAG-2,7,False
+Alur fitur 0–8,F3   /   Tagihan,3.21   Batal lewati tagihan,5,"53BZ / Tagihan dihentikan, teks 200%   ·   TAG-16 AKSES-3",8,False
+Alur fitur 0–8,F3   /   Tagihan,3.21   Batal lewati tagihan,6,"61Z / Batal dilewati, teks 200%   ·   TAG-4 AKSES-3",10,False
+Alur fitur 0–8,F3   /   Tagihan,3.21   Batal lewati tagihan,7,"61AZ / 19 Jan sudah dibayar, teks 200%   ·   TAG-4 AKSES-3",11,False
+Alur fitur 0–8,F3   /   Tagihan,3.21   Batal lewati tagihan,8,"61BZ / 19 Jan tanpa tombol, teks 200%   ·   TAG-16 AKSES-3",8,False
+Alur fitur 0–8,F3   /   Tagihan,3.21   Batal lewati tagihan,9,"61CZ / Dibayar sesudahnya, teks 200%   ·   TAG-4 AKSES-3",8,False
 Alur fitur 0–8,F4   /   Kekayaan,4.01   Ringkasan dan saldo,1,01 / Kekayaan pribadi   ·   KAY-1 KEL-14,9,False
 Alur fitur 0–8,F4   /   Kekayaan,4.01   Ringkasan dan saldo,2,13 / Saldo dompet   ·   KAY-1,9,False
 Alur fitur 0–8,F4   /   Kekayaan,4.02   Target tabungan,1,02 / Target tabungan   ·   KAY-2,6,False

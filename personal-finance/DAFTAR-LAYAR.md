@@ -232,3 +232,9 @@ Tujuh puluh sembilan layar baru. Gambar, pintu masuk, dan teks pasti setiap sken
 - Dilewati, dihentikan, dan cicilan selesai, baris 3.19 (TAG-4, TAG-16, TAG-6, TAG-3, CAT-6, TAG-7, AKSES-3): 53 82629, 53A 82680, 53B 82715, 53C 82769, 53D 82813, 53E 82848, 53Z 82922
 - Isian tagihan yang perlu diperbaiki, baris 3.20 (TAG-1, TAG-6, TAG-10, TAG-11, TAG-20, CAT-7, AKSES-3): 54 82950, 54A 83021, 54B 83093, 54C 83165, 54D 83276, 54E 83346, 54Z 83383, 54BZ 83423, 54EZ 83461
 - Layar yang diubah: 2276, 2507, 2822, 3806, 3952, 4015, 4128, 22116, 28050, 37091, 39846, 40102, 71636
+
+## Tambahan 30 Desember 2026: batal lewati
+Tujuh belas layar baru untuk tugas 1.7 (keputusan 157). Gambar dan teksnya ada di `figcraft/tahap-4/LAYAR-TAHAP-4.md`.
+- Batal lewati periode rutin, baris 1.37 (R-1.1, AKSES-3): 62 86049, 62A 86134, 62B 86212, 62C 86257, 62Z 86310, 62AZ 86356, 62BZ 86399, 62CZ 86421
+- Batal lewati tagihan, baris 3.21 (TAG-4, TAG-16, TAG-2, AKSES-3): 61 85693, 61A 85743, 61B 85800, 61C 85856, 53BZ 85904, 61Z 85932, 61AZ 85962, 61BZ 85995, 61CZ 86023
+- Layar yang diubah: 53 82629, 53B 82715, 53Z 82922, 57E 84507 (tautannya saja)

@@ -5143,7 +5143,7 @@
 1.35   Konfirmasi dan lewati periode,57E / Gaji 25 Okt dilewati   ·   R-1.1,Control,Rincian/Baris/Buka,57 / Konfirmasi Gaji 25 Okt   ·   R-1.1 R-1.2,1.35   Konfirmasi dan lewati periode
 1.35   Konfirmasi dan lewati periode,57E / Gaji 25 Okt dilewati   ·   R-1.1,Control,Rincian/Baris/Buka,58 / Ubah jadwal Gaji   ·   R-1 R-1.1,1.36   Hentikan jadwal
 1.35   Konfirmasi dan lewati periode,57E / Gaji 25 Okt dilewati   ·   R-1.1,Control,Action/Button,57 / Konfirmasi Gaji 25 Okt   ·   R-1.1 R-1.2,1.35   Konfirmasi dan lewati periode
-1.35   Konfirmasi dan lewati periode,57E / Gaji 25 Okt dilewati   ·   R-1.1,Control,Action/Button,58 / Ubah jadwal Gaji   ·   R-1 R-1.1,1.36   Hentikan jadwal
+1.35   Konfirmasi dan lewati periode,57E / Gaji 25 Okt dilewati   ·   R-1.1,Control,Action/Button,"62 / Ubah jadwal Gaji, 25 Okt dilewati   ·   R-1.1",1.37   Batal lewati periode rutin
 1.35   Konfirmasi dan lewati periode,57F / Dompetnya diarsipkan   ·   R-1.1 CAT-1,Left,57F / Dompetnya diarsipkan   ·   R-1.1 CAT-1,57E / Gaji 25 Okt dilewati   ·   R-1.1,1.35   Konfirmasi dan lewati periode
 1.35   Konfirmasi dan lewati periode,57F / Dompetnya diarsipkan   ·   R-1.1 CAT-1,Right,57F / Dompetnya diarsipkan   ·   R-1.1 CAT-1,57G / Konfirmasi transfer 26 Des   ·   R-1.1 CAT-3,1.35   Konfirmasi dan lewati periode
 1.35   Konfirmasi dan lewati periode,57F / Dompetnya diarsipkan   ·   R-1.1 CAT-1,Status,Hening/Status/Entry,57E / Gaji 25 Okt dilewati   ·   R-1.1,1.35   Konfirmasi dan lewati periode
@@ -5203,6 +5203,57 @@
 1.36   Hentikan jadwal,"58AZ / Hentikan Gaji, teks 200%   ·   R-1.1 AKSES-3",Back,Back,58 / Ubah jadwal Gaji   ·   R-1 R-1.1,1.36   Hentikan jadwal
 1.36   Hentikan jadwal,"58AZ / Hentikan Gaji, teks 200%   ·   R-1.1 AKSES-3",Control,Teks 200%/Tombol,58B / Gaji dihentikan   ·   R-1.1,1.36   Hentikan jadwal
 1.36   Hentikan jadwal,"58AZ / Hentikan Gaji, teks 200%   ·   R-1.1 AKSES-3",Control,Teks 200%/Tombol,58 / Ubah jadwal Gaji   ·   R-1 R-1.1,1.36   Hentikan jadwal
+1.37   Batal lewati periode rutin,"62 / Ubah jadwal Gaji, 25 Okt dilewati   ·   R-1.1",Right,"62 / Ubah jadwal Gaji, 25 Okt dilewati   ·   R-1.1",62A / Gaji 25 Okt batal dilewati   ·   R-1.1,1.37   Batal lewati periode rutin
+1.37   Batal lewati periode rutin,"62 / Ubah jadwal Gaji, 25 Okt dilewati   ·   R-1.1",Back,Back,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.37   Batal lewati periode rutin,"62 / Ubah jadwal Gaji, 25 Okt dilewati   ·   R-1.1",Title,Pengaturan,62A / Gaji 25 Okt batal dilewati   ·   R-1.1,1.37   Batal lewati periode rutin
+1.37   Batal lewati periode rutin,"62 / Ubah jadwal Gaji, 25 Okt dilewati   ·   R-1.1",Control,Batal lewati,62A / Gaji 25 Okt batal dilewati   ·   R-1.1,1.37   Batal lewati periode rutin
+1.37   Batal lewati periode rutin,"62 / Ubah jadwal Gaji, 25 Okt dilewati   ·   R-1.1",Control,Action/Button,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.37   Batal lewati periode rutin,"62 / Ubah jadwal Gaji, 25 Okt dilewati   ·   R-1.1",Control,Action/Button,58A / Hentikan Gaji   ·   R-1.1,1.36   Hentikan jadwal
+1.37   Batal lewati periode rutin,62A / Gaji 25 Okt batal dilewati   ·   R-1.1,Left,62A / Gaji 25 Okt batal dilewati   ·   R-1.1,"62 / Ubah jadwal Gaji, 25 Okt dilewati   ·   R-1.1",1.37   Batal lewati periode rutin
+1.37   Batal lewati periode rutin,62A / Gaji 25 Okt batal dilewati   ·   R-1.1,Right,62A / Gaji 25 Okt batal dilewati   ·   R-1.1,"62B / Jadwal dihentikan, 25 Okt dilewati   ·   R-1.1",1.37   Batal lewati periode rutin
+1.37   Batal lewati periode rutin,62A / Gaji 25 Okt batal dilewati   ·   R-1.1,Status,Hening/Status/Entry,"62 / Ubah jadwal Gaji, 25 Okt dilewati   ·   R-1.1",1.37   Batal lewati periode rutin
+1.37   Batal lewati periode rutin,62A / Gaji 25 Okt batal dilewati   ·   R-1.1,Back,Back,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.37   Batal lewati periode rutin,62A / Gaji 25 Okt batal dilewati   ·   R-1.1,Title,Pengaturan,"62B / Jadwal dihentikan, 25 Okt dilewati   ·   R-1.1",1.37   Batal lewati periode rutin
+1.37   Batal lewati periode rutin,62A / Gaji 25 Okt batal dilewati   ·   R-1.1,Control,Action/Button,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.37   Batal lewati periode rutin,62A / Gaji 25 Okt batal dilewati   ·   R-1.1,Control,Action/Button,58A / Hentikan Gaji   ·   R-1.1,1.36   Hentikan jadwal
+1.37   Batal lewati periode rutin,"62B / Jadwal dihentikan, 25 Okt dilewati   ·   R-1.1",Left,"62B / Jadwal dihentikan, 25 Okt dilewati   ·   R-1.1",62A / Gaji 25 Okt batal dilewati   ·   R-1.1,1.37   Batal lewati periode rutin
+1.37   Batal lewati periode rutin,"62B / Jadwal dihentikan, 25 Okt dilewati   ·   R-1.1",Right,"62B / Jadwal dihentikan, 25 Okt dilewati   ·   R-1.1",62C / Gaji 25 Okt dicatat sesudahnya   ·   R-1.1,1.37   Batal lewati periode rutin
+1.37   Batal lewati periode rutin,"62B / Jadwal dihentikan, 25 Okt dilewati   ·   R-1.1",Status,Hening/Status/Entry,62A / Gaji 25 Okt batal dilewati   ·   R-1.1,1.37   Batal lewati periode rutin
+1.37   Batal lewati periode rutin,"62B / Jadwal dihentikan, 25 Okt dilewati   ·   R-1.1",Back,Back,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.37   Batal lewati periode rutin,"62B / Jadwal dihentikan, 25 Okt dilewati   ·   R-1.1",Title,Pengaturan,62C / Gaji 25 Okt dicatat sesudahnya   ·   R-1.1,1.37   Batal lewati periode rutin
+1.37   Batal lewati periode rutin,62C / Gaji 25 Okt dicatat sesudahnya   ·   R-1.1,Left,62C / Gaji 25 Okt dicatat sesudahnya   ·   R-1.1,"62B / Jadwal dihentikan, 25 Okt dilewati   ·   R-1.1",1.37   Batal lewati periode rutin
+1.37   Batal lewati periode rutin,62C / Gaji 25 Okt dicatat sesudahnya   ·   R-1.1,Right,62C / Gaji 25 Okt dicatat sesudahnya   ·   R-1.1,"62Z / Ubah jadwal, 25 Okt dilewati, teks 200%   ·   R-1.1 AKSES-3",1.37   Batal lewati periode rutin
+1.37   Batal lewati periode rutin,62C / Gaji 25 Okt dicatat sesudahnya   ·   R-1.1,Status,Hening/Status/Entry,"62B / Jadwal dihentikan, 25 Okt dilewati   ·   R-1.1",1.37   Batal lewati periode rutin
+1.37   Batal lewati periode rutin,62C / Gaji 25 Okt dicatat sesudahnya   ·   R-1.1,Back,Back,05 / Pengaturan   ·   R-2 AMAN-3 AI-1 STRUK-16 UMUM-7,0.03   Preferensi
+1.37   Batal lewati periode rutin,62C / Gaji 25 Okt dicatat sesudahnya   ·   R-1.1,Title,Pengaturan,"62Z / Ubah jadwal, 25 Okt dilewati, teks 200%   ·   R-1.1 AKSES-3",1.37   Batal lewati periode rutin
+1.37   Batal lewati periode rutin,62C / Gaji 25 Okt dicatat sesudahnya   ·   R-1.1,Control,Rincian/Baris/Buka,58 / Ubah jadwal Gaji   ·   R-1 R-1.1,1.36   Hentikan jadwal
+1.37   Batal lewati periode rutin,62C / Gaji 25 Okt dicatat sesudahnya   ·   R-1.1,Control,Action/Button,57 / Konfirmasi Gaji 25 Okt   ·   R-1.1 R-1.2,1.35   Konfirmasi dan lewati periode
+1.37   Batal lewati periode rutin,62C / Gaji 25 Okt dicatat sesudahnya   ·   R-1.1,Control,Action/Button,58 / Ubah jadwal Gaji   ·   R-1 R-1.1,1.36   Hentikan jadwal
+1.37   Batal lewati periode rutin,"62Z / Ubah jadwal, 25 Okt dilewati, teks 200%   ·   R-1.1 AKSES-3",Left,"62Z / Ubah jadwal, 25 Okt dilewati, teks 200%   ·   R-1.1 AKSES-3",62C / Gaji 25 Okt dicatat sesudahnya   ·   R-1.1,1.37   Batal lewati periode rutin
+1.37   Batal lewati periode rutin,"62Z / Ubah jadwal, 25 Okt dilewati, teks 200%   ·   R-1.1 AKSES-3",Right,"62Z / Ubah jadwal, 25 Okt dilewati, teks 200%   ·   R-1.1 AKSES-3","62AZ / Gaji batal dilewati, teks 200%   ·   R-1.1 AKSES-3",1.37   Batal lewati periode rutin
+1.37   Batal lewati periode rutin,"62Z / Ubah jadwal, 25 Okt dilewati, teks 200%   ·   R-1.1 AKSES-3",Status,Hening/Status/Entry,62C / Gaji 25 Okt dicatat sesudahnya   ·   R-1.1,1.37   Batal lewati periode rutin
+1.37   Batal lewati periode rutin,"62Z / Ubah jadwal, 25 Okt dilewati, teks 200%   ·   R-1.1 AKSES-3",Back,Back,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.37   Batal lewati periode rutin,"62Z / Ubah jadwal, 25 Okt dilewati, teks 200%   ·   R-1.1 AKSES-3",Title,Title,"62AZ / Gaji batal dilewati, teks 200%   ·   R-1.1 AKSES-3",1.37   Batal lewati periode rutin
+1.37   Batal lewati periode rutin,"62Z / Ubah jadwal, 25 Okt dilewati, teks 200%   ·   R-1.1 AKSES-3",Control,Batal lewati,"62AZ / Gaji batal dilewati, teks 200%   ·   R-1.1 AKSES-3",1.37   Batal lewati periode rutin
+1.37   Batal lewati periode rutin,"62Z / Ubah jadwal, 25 Okt dilewati, teks 200%   ·   R-1.1 AKSES-3",Control,Teks 200%/Tombol,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.37   Batal lewati periode rutin,"62Z / Ubah jadwal, 25 Okt dilewati, teks 200%   ·   R-1.1 AKSES-3",Control,Teks 200%/Tombol,"58AZ / Hentikan Gaji, teks 200%   ·   R-1.1 AKSES-3",1.36   Hentikan jadwal
+1.37   Batal lewati periode rutin,"62AZ / Gaji batal dilewati, teks 200%   ·   R-1.1 AKSES-3",Left,"62AZ / Gaji batal dilewati, teks 200%   ·   R-1.1 AKSES-3","62Z / Ubah jadwal, 25 Okt dilewati, teks 200%   ·   R-1.1 AKSES-3",1.37   Batal lewati periode rutin
+1.37   Batal lewati periode rutin,"62AZ / Gaji batal dilewati, teks 200%   ·   R-1.1 AKSES-3",Right,"62AZ / Gaji batal dilewati, teks 200%   ·   R-1.1 AKSES-3","62BZ / Jadwal dihentikan, teks 200%   ·   R-1.1 AKSES-3",1.37   Batal lewati periode rutin
+1.37   Batal lewati periode rutin,"62AZ / Gaji batal dilewati, teks 200%   ·   R-1.1 AKSES-3",Status,Hening/Status/Entry,"62Z / Ubah jadwal, 25 Okt dilewati, teks 200%   ·   R-1.1 AKSES-3",1.37   Batal lewati periode rutin
+1.37   Batal lewati periode rutin,"62AZ / Gaji batal dilewati, teks 200%   ·   R-1.1 AKSES-3",Back,Back,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.37   Batal lewati periode rutin,"62AZ / Gaji batal dilewati, teks 200%   ·   R-1.1 AKSES-3",Title,Title,"62BZ / Jadwal dihentikan, teks 200%   ·   R-1.1 AKSES-3",1.37   Batal lewati periode rutin
+1.37   Batal lewati periode rutin,"62AZ / Gaji batal dilewati, teks 200%   ·   R-1.1 AKSES-3",Control,Teks 200%/Tombol,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.37   Batal lewati periode rutin,"62AZ / Gaji batal dilewati, teks 200%   ·   R-1.1 AKSES-3",Control,Teks 200%/Tombol,"58AZ / Hentikan Gaji, teks 200%   ·   R-1.1 AKSES-3",1.36   Hentikan jadwal
+1.37   Batal lewati periode rutin,"62BZ / Jadwal dihentikan, teks 200%   ·   R-1.1 AKSES-3",Left,"62BZ / Jadwal dihentikan, teks 200%   ·   R-1.1 AKSES-3","62AZ / Gaji batal dilewati, teks 200%   ·   R-1.1 AKSES-3",1.37   Batal lewati periode rutin
+1.37   Batal lewati periode rutin,"62BZ / Jadwal dihentikan, teks 200%   ·   R-1.1 AKSES-3",Right,"62BZ / Jadwal dihentikan, teks 200%   ·   R-1.1 AKSES-3","62CZ / Gaji dicatat sesudahnya, teks 200%   ·   R-1.1 AKSES-3",1.37   Batal lewati periode rutin
+1.37   Batal lewati periode rutin,"62BZ / Jadwal dihentikan, teks 200%   ·   R-1.1 AKSES-3",Status,Hening/Status/Entry,"62AZ / Gaji batal dilewati, teks 200%   ·   R-1.1 AKSES-3",1.37   Batal lewati periode rutin
+1.37   Batal lewati periode rutin,"62BZ / Jadwal dihentikan, teks 200%   ·   R-1.1 AKSES-3",Back,Back,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.37   Batal lewati periode rutin,"62BZ / Jadwal dihentikan, teks 200%   ·   R-1.1 AKSES-3",Title,Title,"62CZ / Gaji dicatat sesudahnya, teks 200%   ·   R-1.1 AKSES-3",1.37   Batal lewati periode rutin
+1.37   Batal lewati periode rutin,"62CZ / Gaji dicatat sesudahnya, teks 200%   ·   R-1.1 AKSES-3",Left,"62CZ / Gaji dicatat sesudahnya, teks 200%   ·   R-1.1 AKSES-3","62BZ / Jadwal dihentikan, teks 200%   ·   R-1.1 AKSES-3",1.37   Batal lewati periode rutin
+1.37   Batal lewati periode rutin,"62CZ / Gaji dicatat sesudahnya, teks 200%   ·   R-1.1 AKSES-3",Status,Hening/Status/Entry,"62BZ / Jadwal dihentikan, teks 200%   ·   R-1.1 AKSES-3",1.37   Batal lewati periode rutin
+1.37   Batal lewati periode rutin,"62CZ / Gaji dicatat sesudahnya, teks 200%   ·   R-1.1 AKSES-3",Back,Back,05 / Pengaturan   ·   R-2 AMAN-3 AI-1 STRUK-16 UMUM-7,0.03   Preferensi
+1.37   Batal lewati periode rutin,"62CZ / Gaji dicatat sesudahnya, teks 200%   ·   R-1.1 AKSES-3",Control,Teks 200%/Tombol,"57Z / Konfirmasi Gaji, teks 200%   ·   R-1.1 AKSES-3",1.35   Konfirmasi dan lewati periode
+1.37   Batal lewati periode rutin,"62CZ / Gaji dicatat sesudahnya, teks 200%   ·   R-1.1 AKSES-3",Control,Teks 200%/Tombol,58 / Ubah jadwal Gaji   ·   R-1 R-1.1,1.36   Hentikan jadwal
 2.01   Atur dan salin batas,01 / Anggaran   ·   ANG-1 ANG-4,Right,01 / Anggaran   ·   ANG-1 ANG-4,01A / Anggaran digulir   ·   ANG-1 TAG-12,2.04   Pos dari tagihan
 2.01   Atur dan salin batas,01 / Anggaran   ·   ANG-1 ANG-4,Left,01 / Anggaran   ·   ANG-1 ANG-4,"12G / Detail penyesuaian, kartu lebih bayar   ·   4.4 CAT-6",1.17   Detail tiap jenis
 2.01   Atur dan salin batas,01 / Anggaran   ·   ANG-1 ANG-4,Control,Hening/Status/Budget,"12G / Detail penyesuaian, kartu lebih bayar   ·   4.4 CAT-6",1.17   Detail tiap jenis
@@ -6997,6 +7048,7 @@
 "3.19   Dilewati, dihentikan, dan cicilan selesai","53 / Listrik, 19 Des dilewati   ·   TAG-4",Title,Pengaturan,"53A / Listrik dihentikan, masih terlambat   ·   TAG-16 TAG-4","3.19   Dilewati, dihentikan, dan cicilan selesai"
 "3.19   Dilewati, dihentikan, dan cicilan selesai","53 / Listrik, 19 Des dilewati   ·   TAG-4",Control,Action/Button,07 / Sudah dibayar   ·   TAG-2 TAG-10,3.02   Pembayaran
 "3.19   Dilewati, dihentikan, dan cicilan selesai","53 / Listrik, 19 Des dilewati   ·   TAG-4",Control,Action/Button,03 / Ubah tagihan   ·   TAG-1 TAG-6 TAG-11 TAG-16,3.01   Kelola tagihan
+"3.19   Dilewati, dihentikan, dan cicilan selesai","53 / Listrik, 19 Des dilewati   ·   TAG-4",Control,Batal lewati,61 / Listrik 19 Des batal dilewati   ·   TAG-4 TAG-16,3.21   Batal lewati tagihan
 "3.19   Dilewati, dihentikan, dan cicilan selesai","53A / Listrik dihentikan, masih terlambat   ·   TAG-16 TAG-4",Left,"53A / Listrik dihentikan, masih terlambat   ·   TAG-16 TAG-4","53 / Listrik, 19 Des dilewati   ·   TAG-4","3.19   Dilewati, dihentikan, dan cicilan selesai"
 "3.19   Dilewati, dihentikan, dan cicilan selesai","53A / Listrik dihentikan, masih terlambat   ·   TAG-16 TAG-4",Right,"53A / Listrik dihentikan, masih terlambat   ·   TAG-16 TAG-4",53B / Tagihan dihentikan   ·   TAG-16,"3.19   Dilewati, dihentikan, dan cicilan selesai"
 "3.19   Dilewati, dihentikan, dan cicilan selesai","53A / Listrik dihentikan, masih terlambat   ·   TAG-16 TAG-4",Status,Hening/Status/Entry,"53 / Listrik, 19 Des dilewati   ·   TAG-4","3.19   Dilewati, dihentikan, dan cicilan selesai"
@@ -7009,6 +7061,7 @@
 "3.19   Dilewati, dihentikan, dan cicilan selesai",53B / Tagihan dihentikan   ·   TAG-16,Status,Hening/Status/Entry,"53A / Listrik dihentikan, masih terlambat   ·   TAG-16 TAG-4","3.19   Dilewati, dihentikan, dan cicilan selesai"
 "3.19   Dilewati, dihentikan, dan cicilan selesai",53B / Tagihan dihentikan   ·   TAG-16,Back,Back,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
 "3.19   Dilewati, dihentikan, dan cicilan selesai",53B / Tagihan dihentikan   ·   TAG-16,Title,Pengaturan,"53C / Internet, tanggal periode ini diubah   ·   TAG-6","3.19   Dilewati, dihentikan, dan cicilan selesai"
+"3.19   Dilewati, dihentikan, dan cicilan selesai",53B / Tagihan dihentikan   ·   TAG-16,Control,Batal lewati,"53A / Listrik dihentikan, masih terlambat   ·   TAG-16 TAG-4","3.19   Dilewati, dihentikan, dan cicilan selesai"
 "3.19   Dilewati, dihentikan, dan cicilan selesai","53C / Internet, tanggal periode ini diubah   ·   TAG-6",Left,"53C / Internet, tanggal periode ini diubah   ·   TAG-6",53B / Tagihan dihentikan   ·   TAG-16,"3.19   Dilewati, dihentikan, dan cicilan selesai"
 "3.19   Dilewati, dihentikan, dan cicilan selesai","53C / Internet, tanggal periode ini diubah   ·   TAG-6",Right,"53C / Internet, tanggal periode ini diubah   ·   TAG-6",53D / Pembayaran tidak bisa dipulihkan   ·   TAG-3 CAT-6,"3.19   Dilewati, dihentikan, dan cicilan selesai"
 "3.19   Dilewati, dihentikan, dan cicilan selesai","53C / Internet, tanggal periode ini diubah   ·   TAG-6",Status,Hening/Status/Entry,53B / Tagihan dihentikan   ·   TAG-16,"3.19   Dilewati, dihentikan, dan cicilan selesai"
@@ -7031,6 +7084,7 @@
 "3.19   Dilewati, dihentikan, dan cicilan selesai","53Z / Listrik, dilewati, teks 200%   ·   TAG-4 AKSES-3",Back,Back,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
 "3.19   Dilewati, dihentikan, dan cicilan selesai","53Z / Listrik, dilewati, teks 200%   ·   TAG-4 AKSES-3",Control,Teks 200%/Tombol,07 / Sudah dibayar   ·   TAG-2 TAG-10,3.02   Pembayaran
 "3.19   Dilewati, dihentikan, dan cicilan selesai","53Z / Listrik, dilewati, teks 200%   ·   TAG-4 AKSES-3",Control,Teks 200%/Tombol,03 / Ubah tagihan   ·   TAG-1 TAG-6 TAG-11 TAG-16,3.01   Kelola tagihan
+"3.19   Dilewati, dihentikan, dan cicilan selesai","53Z / Listrik, dilewati, teks 200%   ·   TAG-4 AKSES-3",Control,Batal lewati,"61Z / Batal dilewati, teks 200%   ·   TAG-4 AKSES-3",3.21   Batal lewati tagihan
 3.20   Isian tagihan yang perlu diperbaiki,54 / Nominal belum diisi   ·   TAG-1 TAG-6,Right,54 / Nominal belum diisi   ·   TAG-1 TAG-6,54A / Nama belum diisi   ·   TAG-1,3.20   Isian tagihan yang perlu diperbaiki
 3.20   Isian tagihan yang perlu diperbaiki,54 / Nominal belum diisi   ·   TAG-1 TAG-6,Back,Back,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
 3.20   Isian tagihan yang perlu diperbaiki,54 / Nominal belum diisi   ·   TAG-1 TAG-6,Title,Pengaturan,54A / Nama belum diisi   ·   TAG-1,3.20   Isian tagihan yang perlu diperbaiki
@@ -7093,6 +7147,64 @@
 3.20   Isian tagihan yang perlu diperbaiki,"54EZ / Kategori dipakai tagihan, teks 200%   ·   TAG-20 AKSES-3",Back,Back,"22AD / Kategori dengan tagihan, digulir   ·   CAT-7 TAG-20",1.23   Ubah dan arsipkan kategori
 3.20   Isian tagihan yang perlu diperbaiki,"54EZ / Kategori dipakai tagihan, teks 200%   ·   TAG-20 AKSES-3",Control,Teks 200%/Tombol,"22AD / Kategori dengan tagihan, digulir   ·   CAT-7 TAG-20",1.23   Ubah dan arsipkan kategori
 3.20   Isian tagihan yang perlu diperbaiki,"54EZ / Kategori dipakai tagihan, teks 200%   ·   TAG-20 AKSES-3",Control,Teks 200%/Tombol,"54EZ / Kategori dipakai tagihan, teks 200%   ·   TAG-20 AKSES-3",3.20   Isian tagihan yang perlu diperbaiki
+3.21   Batal lewati tagihan,61 / Listrik 19 Des batal dilewati   ·   TAG-4 TAG-16,Right,61 / Listrik 19 Des batal dilewati   ·   TAG-4 TAG-16,"61A / Batal dilewati, 19 Jan sudah dibayar   ·   TAG-4",3.21   Batal lewati tagihan
+3.21   Batal lewati tagihan,61 / Listrik 19 Des batal dilewati   ·   TAG-4 TAG-16,Back,Back,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.21   Batal lewati tagihan,61 / Listrik 19 Des batal dilewati   ·   TAG-4 TAG-16,Title,Pengaturan,"61A / Batal dilewati, 19 Jan sudah dibayar   ·   TAG-4",3.21   Batal lewati tagihan
+3.21   Batal lewati tagihan,61 / Listrik 19 Des batal dilewati   ·   TAG-4 TAG-16,Control,Action/Button,07 / Sudah dibayar   ·   TAG-2 TAG-10,3.02   Pembayaran
+3.21   Batal lewati tagihan,61 / Listrik 19 Des batal dilewati   ·   TAG-4 TAG-16,Control,Action/Button,03 / Ubah tagihan   ·   TAG-1 TAG-6 TAG-11 TAG-16,3.01   Kelola tagihan
+3.21   Batal lewati tagihan,61 / Listrik 19 Des batal dilewati   ·   TAG-4 TAG-16,Control,Action/Button,"53 / Listrik, 19 Des dilewati   ·   TAG-4","3.19   Dilewati, dihentikan, dan cicilan selesai"
+3.21   Batal lewati tagihan,"61A / Batal dilewati, 19 Jan sudah dibayar   ·   TAG-4",Left,"61A / Batal dilewati, 19 Jan sudah dibayar   ·   TAG-4",61 / Listrik 19 Des batal dilewati   ·   TAG-4 TAG-16,3.21   Batal lewati tagihan
+3.21   Batal lewati tagihan,"61A / Batal dilewati, 19 Jan sudah dibayar   ·   TAG-4",Right,"61A / Batal dilewati, 19 Jan sudah dibayar   ·   TAG-4","61B / Dihentikan, 19 Jan tanpa tombol   ·   TAG-16 TAG-4",3.21   Batal lewati tagihan
+3.21   Batal lewati tagihan,"61A / Batal dilewati, 19 Jan sudah dibayar   ·   TAG-4",Status,Hening/Status/Entry,61 / Listrik 19 Des batal dilewati   ·   TAG-4 TAG-16,3.21   Batal lewati tagihan
+3.21   Batal lewati tagihan,"61A / Batal dilewati, 19 Jan sudah dibayar   ·   TAG-4",Back,Back,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.21   Batal lewati tagihan,"61A / Batal dilewati, 19 Jan sudah dibayar   ·   TAG-4",Title,Pengaturan,"61B / Dihentikan, 19 Jan tanpa tombol   ·   TAG-16 TAG-4",3.21   Batal lewati tagihan
+3.21   Batal lewati tagihan,"61A / Batal dilewati, 19 Jan sudah dibayar   ·   TAG-4",Control,Action/Button,07 / Sudah dibayar   ·   TAG-2 TAG-10,3.02   Pembayaran
+3.21   Batal lewati tagihan,"61A / Batal dilewati, 19 Jan sudah dibayar   ·   TAG-4",Control,Action/Button,03 / Ubah tagihan   ·   TAG-1 TAG-6 TAG-11 TAG-16,3.01   Kelola tagihan
+3.21   Batal lewati tagihan,"61A / Batal dilewati, 19 Jan sudah dibayar   ·   TAG-4",Control,Action/Button,"53 / Listrik, 19 Des dilewati   ·   TAG-4","3.19   Dilewati, dihentikan, dan cicilan selesai"
+3.21   Batal lewati tagihan,"61B / Dihentikan, 19 Jan tanpa tombol   ·   TAG-16 TAG-4",Left,"61B / Dihentikan, 19 Jan tanpa tombol   ·   TAG-16 TAG-4","61A / Batal dilewati, 19 Jan sudah dibayar   ·   TAG-4",3.21   Batal lewati tagihan
+3.21   Batal lewati tagihan,"61B / Dihentikan, 19 Jan tanpa tombol   ·   TAG-16 TAG-4",Right,"61B / Dihentikan, 19 Jan tanpa tombol   ·   TAG-16 TAG-4",61C / Dibayar sesudah batal dilewati   ·   TAG-4 TAG-2,3.21   Batal lewati tagihan
+3.21   Batal lewati tagihan,"61B / Dihentikan, 19 Jan tanpa tombol   ·   TAG-16 TAG-4",Status,Hening/Status/Entry,"61A / Batal dilewati, 19 Jan sudah dibayar   ·   TAG-4",3.21   Batal lewati tagihan
+3.21   Batal lewati tagihan,"61B / Dihentikan, 19 Jan tanpa tombol   ·   TAG-16 TAG-4",Back,Back,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.21   Batal lewati tagihan,"61B / Dihentikan, 19 Jan tanpa tombol   ·   TAG-16 TAG-4",Title,Pengaturan,61C / Dibayar sesudah batal dilewati   ·   TAG-4 TAG-2,3.21   Batal lewati tagihan
+3.21   Batal lewati tagihan,"61B / Dihentikan, 19 Jan tanpa tombol   ·   TAG-16 TAG-4",Control,Batal lewati,"53A / Listrik dihentikan, masih terlambat   ·   TAG-16 TAG-4","3.19   Dilewati, dihentikan, dan cicilan selesai"
+3.21   Batal lewati tagihan,61C / Dibayar sesudah batal dilewati   ·   TAG-4 TAG-2,Left,61C / Dibayar sesudah batal dilewati   ·   TAG-4 TAG-2,"61B / Dihentikan, 19 Jan tanpa tombol   ·   TAG-16 TAG-4",3.21   Batal lewati tagihan
+3.21   Batal lewati tagihan,61C / Dibayar sesudah batal dilewati   ·   TAG-4 TAG-2,Right,61C / Dibayar sesudah batal dilewati   ·   TAG-4 TAG-2,"53BZ / Tagihan dihentikan, teks 200%   ·   TAG-16 AKSES-3",3.21   Batal lewati tagihan
+3.21   Batal lewati tagihan,61C / Dibayar sesudah batal dilewati   ·   TAG-4 TAG-2,Status,Hening/Status/Entry,"61B / Dihentikan, 19 Jan tanpa tombol   ·   TAG-16 TAG-4",3.21   Batal lewati tagihan
+3.21   Batal lewati tagihan,61C / Dibayar sesudah batal dilewati   ·   TAG-4 TAG-2,Back,Back,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.21   Batal lewati tagihan,61C / Dibayar sesudah batal dilewati   ·   TAG-4 TAG-2,Title,Pengaturan,"53BZ / Tagihan dihentikan, teks 200%   ·   TAG-16 AKSES-3",3.21   Batal lewati tagihan
+3.21   Batal lewati tagihan,61C / Dibayar sesudah batal dilewati   ·   TAG-4 TAG-2,Control,Action/Button,03 / Ubah tagihan   ·   TAG-1 TAG-6 TAG-11 TAG-16,3.01   Kelola tagihan
+3.21   Batal lewati tagihan,"53BZ / Tagihan dihentikan, teks 200%   ·   TAG-16 AKSES-3",Left,"53BZ / Tagihan dihentikan, teks 200%   ·   TAG-16 AKSES-3",61C / Dibayar sesudah batal dilewati   ·   TAG-4 TAG-2,3.21   Batal lewati tagihan
+3.21   Batal lewati tagihan,"53BZ / Tagihan dihentikan, teks 200%   ·   TAG-16 AKSES-3",Right,"53BZ / Tagihan dihentikan, teks 200%   ·   TAG-16 AKSES-3","61Z / Batal dilewati, teks 200%   ·   TAG-4 AKSES-3",3.21   Batal lewati tagihan
+3.21   Batal lewati tagihan,"53BZ / Tagihan dihentikan, teks 200%   ·   TAG-16 AKSES-3",Status,Hening/Status/Entry,61C / Dibayar sesudah batal dilewati   ·   TAG-4 TAG-2,3.21   Batal lewati tagihan
+3.21   Batal lewati tagihan,"53BZ / Tagihan dihentikan, teks 200%   ·   TAG-16 AKSES-3",Back,Back,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.21   Batal lewati tagihan,"53BZ / Tagihan dihentikan, teks 200%   ·   TAG-16 AKSES-3",Title,Title,"61Z / Batal dilewati, teks 200%   ·   TAG-4 AKSES-3",3.21   Batal lewati tagihan
+3.21   Batal lewati tagihan,"53BZ / Tagihan dihentikan, teks 200%   ·   TAG-16 AKSES-3",Control,Batal lewati,"53A / Listrik dihentikan, masih terlambat   ·   TAG-16 TAG-4","3.19   Dilewati, dihentikan, dan cicilan selesai"
+3.21   Batal lewati tagihan,"61Z / Batal dilewati, teks 200%   ·   TAG-4 AKSES-3",Left,"61Z / Batal dilewati, teks 200%   ·   TAG-4 AKSES-3","53BZ / Tagihan dihentikan, teks 200%   ·   TAG-16 AKSES-3",3.21   Batal lewati tagihan
+3.21   Batal lewati tagihan,"61Z / Batal dilewati, teks 200%   ·   TAG-4 AKSES-3",Right,"61Z / Batal dilewati, teks 200%   ·   TAG-4 AKSES-3","61AZ / 19 Jan sudah dibayar, teks 200%   ·   TAG-4 AKSES-3",3.21   Batal lewati tagihan
+3.21   Batal lewati tagihan,"61Z / Batal dilewati, teks 200%   ·   TAG-4 AKSES-3",Status,Hening/Status/Entry,"53BZ / Tagihan dihentikan, teks 200%   ·   TAG-16 AKSES-3",3.21   Batal lewati tagihan
+3.21   Batal lewati tagihan,"61Z / Batal dilewati, teks 200%   ·   TAG-4 AKSES-3",Back,Back,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.21   Batal lewati tagihan,"61Z / Batal dilewati, teks 200%   ·   TAG-4 AKSES-3",Title,Title,"61AZ / 19 Jan sudah dibayar, teks 200%   ·   TAG-4 AKSES-3",3.21   Batal lewati tagihan
+3.21   Batal lewati tagihan,"61Z / Batal dilewati, teks 200%   ·   TAG-4 AKSES-3",Control,Teks 200%/Tombol,07 / Sudah dibayar   ·   TAG-2 TAG-10,3.02   Pembayaran
+3.21   Batal lewati tagihan,"61Z / Batal dilewati, teks 200%   ·   TAG-4 AKSES-3",Control,Teks 200%/Tombol,03 / Ubah tagihan   ·   TAG-1 TAG-6 TAG-11 TAG-16,3.01   Kelola tagihan
+3.21   Batal lewati tagihan,"61Z / Batal dilewati, teks 200%   ·   TAG-4 AKSES-3",Control,Teks 200%/Tombol,"53Z / Listrik, dilewati, teks 200%   ·   TAG-4 AKSES-3","3.19   Dilewati, dihentikan, dan cicilan selesai"
+3.21   Batal lewati tagihan,"61AZ / 19 Jan sudah dibayar, teks 200%   ·   TAG-4 AKSES-3",Left,"61AZ / 19 Jan sudah dibayar, teks 200%   ·   TAG-4 AKSES-3","61Z / Batal dilewati, teks 200%   ·   TAG-4 AKSES-3",3.21   Batal lewati tagihan
+3.21   Batal lewati tagihan,"61AZ / 19 Jan sudah dibayar, teks 200%   ·   TAG-4 AKSES-3",Right,"61AZ / 19 Jan sudah dibayar, teks 200%   ·   TAG-4 AKSES-3","61BZ / 19 Jan tanpa tombol, teks 200%   ·   TAG-16 AKSES-3",3.21   Batal lewati tagihan
+3.21   Batal lewati tagihan,"61AZ / 19 Jan sudah dibayar, teks 200%   ·   TAG-4 AKSES-3",Status,Hening/Status/Entry,"61Z / Batal dilewati, teks 200%   ·   TAG-4 AKSES-3",3.21   Batal lewati tagihan
+3.21   Batal lewati tagihan,"61AZ / 19 Jan sudah dibayar, teks 200%   ·   TAG-4 AKSES-3",Back,Back,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.21   Batal lewati tagihan,"61AZ / 19 Jan sudah dibayar, teks 200%   ·   TAG-4 AKSES-3",Title,Title,"61BZ / 19 Jan tanpa tombol, teks 200%   ·   TAG-16 AKSES-3",3.21   Batal lewati tagihan
+3.21   Batal lewati tagihan,"61AZ / 19 Jan sudah dibayar, teks 200%   ·   TAG-4 AKSES-3",Control,Teks 200%/Tombol,07 / Sudah dibayar   ·   TAG-2 TAG-10,3.02   Pembayaran
+3.21   Batal lewati tagihan,"61AZ / 19 Jan sudah dibayar, teks 200%   ·   TAG-4 AKSES-3",Control,Teks 200%/Tombol,03 / Ubah tagihan   ·   TAG-1 TAG-6 TAG-11 TAG-16,3.01   Kelola tagihan
+3.21   Batal lewati tagihan,"61AZ / 19 Jan sudah dibayar, teks 200%   ·   TAG-4 AKSES-3",Control,Teks 200%/Tombol,"53Z / Listrik, dilewati, teks 200%   ·   TAG-4 AKSES-3","3.19   Dilewati, dihentikan, dan cicilan selesai"
+3.21   Batal lewati tagihan,"61BZ / 19 Jan tanpa tombol, teks 200%   ·   TAG-16 AKSES-3",Left,"61BZ / 19 Jan tanpa tombol, teks 200%   ·   TAG-16 AKSES-3","61AZ / 19 Jan sudah dibayar, teks 200%   ·   TAG-4 AKSES-3",3.21   Batal lewati tagihan
+3.21   Batal lewati tagihan,"61BZ / 19 Jan tanpa tombol, teks 200%   ·   TAG-16 AKSES-3",Right,"61BZ / 19 Jan tanpa tombol, teks 200%   ·   TAG-16 AKSES-3","61CZ / Dibayar sesudahnya, teks 200%   ·   TAG-4 AKSES-3",3.21   Batal lewati tagihan
+3.21   Batal lewati tagihan,"61BZ / 19 Jan tanpa tombol, teks 200%   ·   TAG-16 AKSES-3",Status,Hening/Status/Entry,"61AZ / 19 Jan sudah dibayar, teks 200%   ·   TAG-4 AKSES-3",3.21   Batal lewati tagihan
+3.21   Batal lewati tagihan,"61BZ / 19 Jan tanpa tombol, teks 200%   ·   TAG-16 AKSES-3",Back,Back,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.21   Batal lewati tagihan,"61BZ / 19 Jan tanpa tombol, teks 200%   ·   TAG-16 AKSES-3",Title,Title,"61CZ / Dibayar sesudahnya, teks 200%   ·   TAG-4 AKSES-3",3.21   Batal lewati tagihan
+3.21   Batal lewati tagihan,"61BZ / 19 Jan tanpa tombol, teks 200%   ·   TAG-16 AKSES-3",Control,Batal lewati,"53A / Listrik dihentikan, masih terlambat   ·   TAG-16 TAG-4","3.19   Dilewati, dihentikan, dan cicilan selesai"
+3.21   Batal lewati tagihan,"61CZ / Dibayar sesudahnya, teks 200%   ·   TAG-4 AKSES-3",Left,"61CZ / Dibayar sesudahnya, teks 200%   ·   TAG-4 AKSES-3","61BZ / 19 Jan tanpa tombol, teks 200%   ·   TAG-16 AKSES-3",3.21   Batal lewati tagihan
+3.21   Batal lewati tagihan,"61CZ / Dibayar sesudahnya, teks 200%   ·   TAG-4 AKSES-3",Status,Hening/Status/Entry,"61BZ / 19 Jan tanpa tombol, teks 200%   ·   TAG-16 AKSES-3",3.21   Batal lewati tagihan
+3.21   Batal lewati tagihan,"61CZ / Dibayar sesudahnya, teks 200%   ·   TAG-4 AKSES-3",Back,Back,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.21   Batal lewati tagihan,"61CZ / Dibayar sesudahnya, teks 200%   ·   TAG-4 AKSES-3",Control,Teks 200%/Tombol,03 / Ubah tagihan   ·   TAG-1 TAG-6 TAG-11 TAG-16,3.01   Kelola tagihan
 4.01   Ringkasan dan saldo,01 / Kekayaan pribadi   ·   KAY-1 KEL-14,Right,01 / Kekayaan pribadi   ·   KAY-1 KEL-14,13 / Saldo dompet   ·   KAY-1,4.01   Ringkasan dan saldo
 4.01   Ringkasan dan saldo,01 / Kekayaan pribadi   ·   KAY-1 KEL-14,Left,01 / Kekayaan pribadi   ·   KAY-1 KEL-14,09 / Riwayat   ·   UMUM-3,3.04   Kondisi kosong
 4.01   Ringkasan dan saldo,01 / Kekayaan pribadi   ·   KAY-1 KEL-14,Status,Hening/Status/Entry,09 / Riwayat   ·   UMUM-3,3.04   Kondisi kosong
