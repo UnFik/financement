@@ -38,7 +38,7 @@ export type Phone = Awaited<ReturnType<typeof createPhone>>;
 
 export async function createPhone(name: string) {
   const data = await createTestData();
-  const context: SyncContext & Pick<typeof data, 'setNow'> = {
+  const context: SyncContext & Pick<typeof data, 'setNow' | 'setTimeZone'> = {
     ...data,
     newId: randomUUID,
     builtInNames: testNames,

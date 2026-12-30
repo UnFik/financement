@@ -9,7 +9,14 @@ import { builtInIcons } from '@/data/categories/builtInCategories';
 import { confirmRoutinePeriod } from '@/data/routines/confirm';
 import { routineRecordId } from '@/data/routines/ids';
 import { readWallets } from '@/data/wallets/walletRows';
-import { changeRoutineSchedule, skipRoutinePeriod, stopRoutine } from '@/data/routines/routines';
+import {
+  changeRoutineSchedule,
+  skipRoutinePeriod,
+  stopRoutine,
+  listRoutines,
+} from '@/data/routines/routines';
+import { todayOf } from '@/data/context';
+import { waitingPeriods } from '@/domain/bills/routines';
 import type { MonthKey } from '@/domain/bills/billValues';
 import { parseLocalDate } from '@/domain/localDate';
 import { rupiah } from '@/domain/money';
@@ -258,59 +265,85 @@ describe('TAG-2, UMUM-5: two offline payments of one due date', () => {
   });
 });
 
-describe('R-1.1: a regular record with two answers', () => {
-  const confirm = (phone: Phone, amount: number) =>
-    confirmRoutinePeriod(phone.context, { ...salaryDue, amount: rupiah(amount) });
+describe.each(['Asia/Jakarta', 'America/New_York'])(
+  'R-1.1: a regular record with two answers, HP B in %s',
+  (zone) => {
+    const salaryPair = async () => {
+      const pair = await billPair(team, []);
+      pair.second.context.setTimeZone(zone);
+      return pair;
+    };
 
-  it('asks for the salary when the amounts differ', async () => {
-    const { first, second } = await billPair(team, []);
-    await confirm(first, 4_750_000);
-    await confirm(second, 5_000_000);
-    await mustSync(second, first, second);
-    const [question] = await listQuestions(first.context);
-    expect(question?.routine).toMatchObject({ name: 'Gaji', date: '2026-12-25' });
-    for (const phone of [first, second]) expect(await balanceOf(phone)).toEqual(rupiah(10_000_000));
-    const { item, shownId, versions } = question!;
-    await chooseVersion(first.context, {
-      item,
-      versionId: shownId,
-      seen: versions.map(({ id }) => id),
+    const confirm = (phone: Phone, amount: number) =>
+      confirmRoutinePeriod(phone.context, { ...salaryDue, amount: rupiah(amount) });
+
+    it('asks for the salary when the amounts differ', async () => {
+      const { first, second } = await salaryPair();
+      await confirm(first, 4_750_000);
+      await confirm(second, 5_000_000);
+      await mustSync(second, first, second);
+      const [question] = await listQuestions(first.context);
+      expect(question?.routine).toMatchObject({ name: 'Gaji', date: '2026-12-25' });
+      for (const phone of [first, second])
+        expect(await balanceOf(phone)).toEqual(rupiah(10_000_000));
+      const { item, shownId, versions } = question!;
+      await chooseVersion(first.context, {
+        item,
+        versionId: shownId,
+        seen: versions.map(({ id }) => id),
+      });
+      await expectEnded(first, second);
     });
-    await expectEnded(first, second);
-  });
 
-  it.each([
-    [true, true],
-    [false, false],
-    [true, false],
-    [false, true],
-  ])('asks about a confirmed and skipped period (%s, %s)', async (isConfirmFirst, isRecorded) => {
-    const { first, second } = await billPair(team, []);
-    await confirm(first, 5_000_000);
-    await skipRoutinePeriod(second.context, salaryDue);
-    await mustSync(...(isConfirmFirst ? [first, second, first] : [second, first, second]));
-    for (const phone of [first, second]) {
-      expect(await liveRecords(phone)).toEqual([salaryRecord]);
-    }
-    const question = await onlyQuestion(second, 'confirmed_skipped');
-    expect(question).toMatchObject({ name: 'Gaji', date: '2026-12-25' });
-    expect(
-      await chooseBillAnswer(second.context, {
-        kind: 'confirmed_skipped',
-        ...salaryDue,
-        isRecorded,
-      }),
-    ).toBe('saved');
-    await expectEnded(second, first);
-    expect(await liveRecords(first)).toEqual(isRecorded ? [salaryRecord] : []);
-  });
+    it.each([
+      [true, true],
+      [false, false],
+      [true, false],
+      [false, true],
+    ])('asks about a confirmed and skipped period (%s, %s)', async (isConfirmFirst, isRecorded) => {
+      const { first, second } = await salaryPair();
+      await confirm(first, 5_000_000);
+      await skipRoutinePeriod(second.context, salaryDue);
+      await mustSync(...(isConfirmFirst ? [first, second, first] : [second, first, second]));
+      for (const phone of [first, second]) {
+        expect(await liveRecords(phone)).toEqual([salaryRecord]);
+      }
+      const question = await onlyQuestion(second, 'confirmed_skipped');
+      expect(question).toMatchObject({ name: 'Gaji', date: '2026-12-25' });
+      expect(
+        await chooseBillAnswer(second.context, {
+          kind: 'confirmed_skipped',
+          ...salaryDue,
+          isRecorded,
+        }),
+      ).toBe('saved');
+      await expectEnded(second, first);
+      expect(await liveRecords(first)).toEqual(isRecorded ? [salaryRecord] : []);
+    });
 
-  it('confirms and stops without a question', async () => {
-    const { first, second } = await billPair(team, []);
-    await confirm(first, 5_000_000);
-    await stopRoutine(second.context, billIds.salary);
-    await mustSync(first, second);
-    await expectEnded(first, second);
-    expect(await liveRecords(second)).toEqual([salaryRecord]);
-  });
-});
+    it('confirms and stops without a question', async () => {
+      const { first, second } = await salaryPair();
+      await confirm(first, 5_000_000);
+      await stopRoutine(second.context, billIds.salary);
+      await mustSync(first, second);
+      await expectEnded(first, second);
+      expect(await liveRecords(second)).toEqual([salaryRecord]);
+    });
+
+    it('shows one waiting period and records the same salary one time', async () => {
+      const { first, second } = await salaryPair();
+      for (const phone of [first, second]) {
+        const [routine] = await listRoutines(phone.context);
+        expect(waitingPeriods(routine!, todayOf(phone.context))).toHaveLength(1);
+      }
+      await confirm(first, 5_000_000);
+      await confirm(second, 5_000_000);
+      await mustSync(second, first, second);
+      await expectEnded(first, second);
+      for (const phone of [first, second]) {
+        expect(await liveRecords(phone)).toEqual([salaryRecord]);
+        expect(await balanceOf(phone)).toEqual(rupiah(10_000_000));
+      }
+    });
+  },
+);
