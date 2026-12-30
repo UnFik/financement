@@ -1,4 +1,5 @@
 import type { Sql } from '@/data/database/types';
+import { hasDataWarning } from '@/data/settings/introduction';
 import { comparisonKey, type ItemValues } from '@/domain/sync/values';
 import { readHistory, readItems } from './items';
 import { readLocalItems, savePhoneName } from './localItems';
@@ -78,11 +79,43 @@ async function joinItems(sql: Sql, context: SyncContext, items: readonly OwnItem
   await refreshShownNames(sql, context.builtInNames);
 }
 
+const untouchedWallet = `
+  SELECT id FROM wallets WHERE NOT EXISTS (
+    SELECT 1 FROM change_log
+    WHERE entity = 'wallet' AND entity_id = wallets.id AND value_before IS NOT NULL
+  )`;
+
+const countWalletsInAccount = `
+  SELECT count(*) AS total FROM sync_versions WHERE type = 'wallet' AND kind = 'kept'`;
+
+async function findEmptyPhoneWallet(sql: Sql, items: readonly OwnItem[]): Promise<string | null> {
+  const [only, ...others] = items;
+  if (only?.item.type !== 'wallet' || others.length > 0) return null;
+  if (only.isKnown || !(await hasDataWarning(sql))) return null;
+  const wallet = await sql.first<{ id: string }>(`${untouchedWallet} AND id = ?`, [only.item.id]);
+  return wallet?.id ?? null;
+}
+
+async function removeWallet(sql: Sql, id: string) {
+  await sql.run('DELETE FROM sync_outbox WHERE type = ? AND item_id = ?', ['wallet', id]);
+  await sql.run('DELETE FROM change_log WHERE entity = ? AND entity_id = ?', ['wallet', id]);
+  await sql.run('DELETE FROM wallets WHERE id = ?', [id]);
+}
+
+async function joinEmptyPhone(sql: Sql, context: SyncContext, id: string) {
+  const account = await sql.first<{ total: number }>(countWalletsInAccount);
+  if (!account?.total) return;
+  await removeWallet(sql, id);
+  await joinItems(sql, context, []);
+}
+
 export async function settleJoin(context: SyncContext): Promise<void> {
   if ((await readState(context.database))?.is_joined !== 0) return;
   await context.database.write(async (sql) => {
     const items = await compareItems(sql);
-    if (items.every(({ isEqual }) => isEqual)) await joinItems(sql, context, items);
+    if (items.every(({ isEqual }) => isEqual)) return joinItems(sql, context, items);
+    const id = await findEmptyPhoneWallet(sql, items);
+    if (id) await joinEmptyPhone(sql, context, id);
   });
 }
 

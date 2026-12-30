@@ -56,6 +56,10 @@ export function skipIntroduction(
   });
 }
 
+export async function hasDataWarning(sql: Sql): Promise<boolean> {
+  return (await readKeys(sql)).includes(warningKey);
+}
+
 export async function removeDataWarning(sql: Sql): Promise<void> {
   await sql.run('DELETE FROM settings WHERE key = ?', [warningKey]);
 }
