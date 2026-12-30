@@ -181,6 +181,19 @@ After "Lanjut" in "Ubah tagihan", the app SHALL ask "Terapkan perubahan ke mana?
 - **WHEN** the user taps "Kembali" in the panel
 - **THEN** the bill does not change
 
+### Requirement: A stopped bill stays on the page
+"Tagihan" SHALL show a stopped bill without an open due date in the group "Dihentikan", after all other groups. A tap SHALL open its page, with its history. A stopped bill with a late due date SHALL stay in the late bills. Without a stopped bill of this type, the page SHALL NOT show this group.
+
+#### Scenario: Open a stopped bill
+- **GIVEN** the user stopped "Listrik", and then skipped 19 December 2026
+- **WHEN** the user opens "Tagihan" and taps "Listrik" in "Dihentikan"
+- **THEN** the history shows 19 December with "Batal lewati"
+
+#### Scenario: A stopped bill is still late
+- **GIVEN** the user stopped "Listrik", and 19 December 2026 is not paid
+- **WHEN** the user opens "Tagihan" on 21 December
+- **THEN** "Listrik" is in the late bills, and it is not in "Dihentikan"
+
 ### Requirement: Beranda shows the nearest due dates
 Beranda SHALL show the row of the week with a mark on each day with an unpaid bill, and "Akan datang" with the bills that are not late, their dates, the days that are left and their total (UMUM-1). It SHALL show due dates until the end of the next budget period. Without such a bill, Beranda SHALL NOT show these two parts.
 

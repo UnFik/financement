@@ -39,6 +39,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 - [x] 1.5 Draw the questions for two versions of a bill and of a schedule, for a payment and a skip, and for two payments, and the text of the consent. Test: each scenario of `bill-sync` with a question has a text (SINK-5, SINK-6, PRIV-7)
 - [x] 1.6 Draw "Notifikasi" with the permission given, refused and turned off, and with the switch off. Test: no text promises an exact time (TAG-9, TAG-17, UMUM-3)
 - [x] 1.7 Draw the entrance and the result of a skip that the user takes back, for a bill in its history and for a period of a regular record. Test: each scenario of "A user can take a skip back" and "A user can take the skip of a period back" has a screen and a text (TAG-4, R-1, decision 157)
+- [ ] 1.8 Draw the group "Dihentikan" on "Tagihan" and on "Transaksi rutin", also with 200% text. Test: each scenario of "A stopped bill stays on the page" and "A stopped schedule stays on the page" has a screen (TAG-16, R-1)
 
 ## 2. Calculation without storage (Mobile Developer 2)
 
@@ -81,12 +82,12 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 
 ## 6. Screens of bills (Mobile Developer 2)
 
-- [ ] 6.1 Add "Tagihan" with its groups, the empty page and the page of a bill. Test: each scenario of ""Tagihan" shows late bills first and then the next ones" and "The history shows the payments of a bill" (TAG-4, UMUM-3)
+- [ ] 6.1 Add "Tagihan" with its groups, the empty page and the page of a bill. Test: each scenario of ""Tagihan" shows late bills first and then the next ones" "The history shows the payments of a bill" and, after 1.8, "A stopped bill stays on the page" (TAG-4, UMUM-3)
 - [ ] 6.2 Add "Tambah tagihan" with its panels, and the question about the limit. Test: each scenario of "A user can add a bill", "The amount is fixed or changes" and "The app asks when the budget already has a limit" (TAG-10, TAG-11, TAG-18, TAG-19, TAG-21)
 - [ ] 6.3 Add "Ubah tagihan" with the scope, "Lewati periode ini", the skip that is taken back (after 1.7) and "Hentikan tagihan". Test: each scenario of these requirements (TAG-4, TAG-6, TAG-16)
 - [ ] 6.4 Add the payment with its amount, a part, the card and "Batalkan tanda bayar". Test: each scenario of `bill-payments` with a page, and two fast taps make one record (TAG-2, TAG-3, TAG-8, TAG-15)
 - [ ] 6.5 Add the page of an installment. Test: each scenario of `installments` (TAG-7, TAG-13)
-- [ ] 6.6 Add "Transaksi rutin" with its waiting and its skipped periods (after 1.7). Test: each scenario of `recurring-records` with a page (R-1)
+- [ ] 6.6 Add "Transaksi rutin" with its waiting and its skipped periods (after 1.7) and its stopped schedules (after 1.8). Test: each scenario of `recurring-records` with a page (R-1)
 - [ ] 6.7 Add "Notifikasi" and the first question about the permission. Test: each scenario of the last two requirements of `bill-reminders` (TAG-9, TAG-17)
 - [ ] 6.8 Check the pages with 200% text, in light and in dark, and with the names for the screen reader. Test: each scenario of "A state of a bill is readable without colour" (AKSES-1 to AKSES-4)
 

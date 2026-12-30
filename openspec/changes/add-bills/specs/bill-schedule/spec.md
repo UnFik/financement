@@ -84,6 +84,6 @@ When the user pays a due date in full or skips it, the next date SHALL show in "
 - **THEN** 19 January 2027 is not in the list on 24 December, and it is in the list on 25 December
 
 #### Scenario: The app was closed
-- **GIVEN** the user did not open the app from 1 December 2026 to 20 February 2027, and "Internet" is due on day 25
+- **GIVEN** the user did not open the app from 1 December 2026 to 20 February 2027, "Internet" is due on day 25, and the start day is 1
 - **WHEN** the user opens "Tagihan" on 20 February
 - **THEN** 25 December and 25 January are late with 57 and 26 days, and 25 February is in "Akan jatuh tempo"

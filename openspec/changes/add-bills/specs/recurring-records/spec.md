@@ -104,6 +104,19 @@ The page of a schedule SHALL show its skipped periods, and each one SHALL have t
 - **WHEN** the user taps "Kembali" in the panel
 - **THEN** the schedule does not change
 
+### Requirement: A stopped schedule stays on the page
+"Transaksi rutin" SHALL show each stopped schedule in the group "Dihentikan", after all other groups. A tap SHALL open its page, with its skipped periods. This group SHALL NOT change "Belum masuk saldo" or the number of waiting periods. Without a stopped schedule, the page SHALL NOT show this group.
+
+#### Scenario: Open a stopped schedule
+- **GIVEN** the user skipped "Gaji" of 25 October 2026, and then stopped the schedule
+- **WHEN** the user opens "Transaksi rutin" and taps "Gaji" in "Dihentikan"
+- **THEN** the page shows 25 October with "Batal lewati"
+
+#### Scenario: Nothing is stopped
+- **GIVEN** no schedule is stopped
+- **WHEN** the user opens "Transaksi rutin"
+- **THEN** the page has no group "Dihentikan"
+
 ### Requirement: All periods wait after a long time
 When the app was not opened for more than one period, each period SHALL wait separately (R-1.2). The oldest one SHALL be first. The days 29 to 31 SHALL use the rule of a monthly bill (TAG-1).
 
