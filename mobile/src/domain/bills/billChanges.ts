@@ -5,7 +5,11 @@ export interface DueRef {
   readonly due_key: MonthKey;
 }
 
-const startChange = (previous: DueValues | undefined, ref: DueRef, now: number): DueValues => ({
+export const startChange = (
+  previous: DueValues | undefined,
+  ref: DueRef,
+  now: number,
+): DueValues => ({
   ...(previous ?? { ...ref, is_skipped: false, created_at: now }),
   updated_at: now,
 });
