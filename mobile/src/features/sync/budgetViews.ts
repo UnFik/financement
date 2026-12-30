@@ -1,11 +1,13 @@
 import { categoryChoice } from '@/components/CategoryPanel';
 import { phoneLabel as phoneText, thisPhoneFirst } from '@/components/phoneLabel';
 import type { IconName } from '@/components/Icon';
+import { nameList } from '@/components/nameList';
 import type { IconTone } from '@/components/IconTile';
 import type {
   BudgetQuestion,
-  KeptLimitsOption,
   MoveOption,
+  QuestionMoveOption,
+  UsedMovesOption,
   VersionOption,
 } from '@/data/sync/budgetQuestions';
 import type { PhoneOfChange } from '@/data/sync/phoneOfItem';
@@ -150,7 +152,7 @@ const listOf = (values: readonly number[]) => {
   return `${head}${joint}${values.at(-1)}`;
 };
 
-const isMove = (option: MoveOption | KeptLimitsOption): option is MoveOption => 'moveId' in option;
+const isMove = (option: QuestionMoveOption): option is MoveOption => 'moveId' in option;
 
 function refundRowDetail(options: QuestionOf<'refund'>['options']) {
   if (options.some(({ isDeleted }) => isDeleted)) return t('syncBudgets.rowRefundDeleted');
@@ -182,7 +184,7 @@ export function budgetRow(question: BudgetQuestion, data: Questions): BudgetRow 
         title: t('syncBudgets.move'),
         detail: t(sources.size > 1 ? 'syncBudgets.rowSources' : 'syncBudgets.rowChoices', {
           name,
-          count: question.options.length,
+          count: sources.size > 1 ? sources.size : question.options.length,
         }),
         look: moveLook,
       };
@@ -330,15 +332,20 @@ function movePage(
 ): BudgetPageView {
   const preview = data.budget.moves.get(question.id) as MovePreview;
   const moves = question.options.filter(isMove);
-  const isSources = moves.length === question.options.length;
+  const isSources = !question.options.some((option) => 'limits' in option);
   const [first] = moves;
   const target = categoryName(data, first?.targetCategoryId ?? '');
-  const originOf = (option: MoveOption | KeptLimitsOption) =>
-    isMove(option)
-      ? option
-      : (option.limits[0] ?? { phoneName: null, isThisPhone: false, time: null });
-  const optionPhones = question.options.map(originOf);
-  const listed = isSources ? thisPhoneFirst(moves) : question.options;
+  const originsOf = (
+    option: QuestionMoveOption,
+  ): readonly (PhoneOfChange & { time: number | null })[] => {
+    if (isMove(option)) return [option];
+    if ('writtenId' in option) return option.moves;
+    return [option.limits[0] ?? { phoneName: null, isThisPhone: false, time: null }];
+  };
+  const optionPhones = question.options.flatMap(originsOf);
+  const listed = isSources
+    ? [...thisPhoneFirst(moves), ...question.options.filter((option) => !isMove(option))]
+    : question.options;
   const orderOf = (id: string) => {
     if (id === first?.targetCategoryId) return -1;
     return data.categories.findIndex((category) => category.id === id);
@@ -362,32 +369,57 @@ function movePage(
       button: t('syncBudgets.useSourceAmount', { name, value }),
     };
   };
+  const movedText = ({ amount, sourceCategoryId }: MoveOption) =>
+    t('syncBudgets.movedFrom', {
+      value: formatMoney(amount),
+      name: categoryName(data, sourceCategoryId),
+    });
+  const usedSourceNames = (option: UsedMovesOption) => {
+    const name = nameList(
+      option.moves.map(({ sourceCategoryId, amount }) => {
+        const source = categoryName(data, sourceCategoryId);
+        const isTwin = moves.filter((move) => move.sourceCategoryId === sourceCategoryId);
+        return isTwin.length > 1 ? `${source} ${formatMoney(amount)}` : source;
+      }),
+    );
+    return {
+      title: t('syncBudgets.fromSource', { name }),
+      button: t('syncBudgets.useSource', { name }),
+    };
+  };
+  const changeText = (option: QuestionMoveOption) => {
+    if (isMove(option)) return movedText(option);
+    if ('writtenId' in option) return option.moves.map(movedText).join(', ');
+    return option.limits
+      .map(({ categoryId, amount, isDeleted }) =>
+        isDeleted
+          ? t('syncBudgets.limitGone', { name: categoryName(data, categoryId) })
+          : t('syncBudgets.limitBecomes', {
+              name: categoryName(data, categoryId),
+              value: formatMoney(amount),
+            }),
+      )
+      .join(', ');
+  };
+  const titlesOf = (option: QuestionMoveOption, phone: string) => {
+    if (isSources && isMove(option)) return sourceNames(option, phone);
+    if (isSources && 'writtenId' in option) return usedSourceNames(option);
+    const isLimits = 'limits' in option;
+    return {
+      title: t(isLimits ? 'syncBudgets.changeLimit' : 'syncBudgets.move'),
+      button: t(isLimits ? 'syncBudgets.useChange' : 'syncBudgets.useMove'),
+    };
+  };
   const views = listed.map((option) => {
     const lines = preview.options.find(({ id }) => id === option.id);
-    const origin = originOf(option);
-    const phone = phoneAndTime(phoneText(optionPhones, origin), origin.time, timeText);
-    const change = isMove(option)
-      ? t('syncBudgets.movedFrom', {
-          value: formatMoney(option.amount),
-          name: categoryName(data, option.sourceCategoryId),
-        })
-      : option.limits
-          .map(({ categoryId, amount, isDeleted }) =>
-            isDeleted
-              ? t('syncBudgets.limitGone', { name: categoryName(data, categoryId) })
-              : t('syncBudgets.limitBecomes', {
-                  name: categoryName(data, categoryId),
-                  value: formatMoney(amount),
-                }),
-          )
-          .join(', ');
-    const { title, button } =
-      isSources && isMove(option)
-        ? sourceNames(option, phone)
-        : {
-            title: t(isMove(option) ? 'syncBudgets.move' : 'syncBudgets.changeLimit'),
-            button: t(isMove(option) ? 'syncBudgets.useMove' : 'syncBudgets.useChange'),
-          };
+    const phone = nameList([
+      ...new Set(
+        originsOf(option).map((origin) =>
+          phoneAndTime(phoneText(optionPhones, origin), origin.time, timeText),
+        ),
+      ),
+    ]);
+    const { title, button } = titlesOf(option, phone);
     const isUsed = option.id === usedId;
     return {
       button,
@@ -395,7 +427,7 @@ function movePage(
         id: option.id,
         title,
         state: t(isUsed ? 'syncQuestions.inUse' : 'syncQuestions.notInUse'),
-        detail: isSources ? phone : `${phone}. ${change}`,
+        detail: isSources ? phone : `${phone}. ${changeText(option)}`,
         lines: [...(lines?.lines ?? [])]
           .sort((one, other) => orderOf(one.categoryId) - orderOf(other.categoryId))
           .map(({ categoryId, amount }) => ({
@@ -414,11 +446,11 @@ function movePage(
       ? t('syncBudgets.sourceText', {
           value: formatMoney(first?.amount ?? zeroMoney),
           name: target,
-          phones: numberText(question.options.length),
+          phones: numberText(question.phoneCount),
         })
       : t('syncBudgets.moveText', {
           name: categoryName(data, kept[0]?.categoryId ?? ''),
-          phones: atStart(numberText(question.options.length)),
+          phones: atStart(numberText(question.phoneCount)),
         }),
     info: isSources
       ? t('syncBudgets.sourceInfo', { value: formatMoney(preview.total) })

@@ -243,9 +243,10 @@ describe('the facts of other decisions', () => {
     await setLimit(second, 'fun', 900_000);
     await mustSync(second, first, second);
     const { options } = await questionOf(first, 'move');
-    const times = options.flatMap((option): readonly { time: number | null }[] =>
-      'limits' in option ? option.limits : [option],
-    );
+    const times = options.flatMap((option): readonly { time: number | null }[] => {
+      if ('writtenId' in option) return option.moves;
+      return 'limits' in option ? option.limits : [option];
+    });
     expect(times.length).toBeGreaterThan(1);
     for (const { time } of times) expect(time).toBeGreaterThanOrEqual(timeOf('18:52'));
   });

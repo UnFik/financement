@@ -102,6 +102,10 @@ export function describeOptions(phone: Phone, question: BudgetQuestion) {
     });
   }
   return question.options.map((option) => {
+    if ('writtenId' in option) {
+      const sources = option.moves.map((it) => nameOf(phone, it.sourceCategoryId));
+      return `both ${sources.join(' ')}`;
+    }
     if ('limits' in option) {
       const sides = option.limits.map(({ categoryId, amount, isDeleted }) => {
         const value = isDeleted ? 'deleted' : String(whole(amount.amount));

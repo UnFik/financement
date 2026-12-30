@@ -21,15 +21,27 @@ export async function readPhoneNames(sql: Sql): Promise<PhoneOf> {
   });
 }
 
-export async function readPhoneOfItem(
-  sql: Sql,
-  phoneOf: PhoneOf,
-  item: ItemRef,
-): Promise<PhoneOfChange> {
+async function readPhoneIdOfItem(sql: Sql, item: ItemRef): Promise<string | null> {
   const isUnsent = await sql.first('SELECT 1 FROM sync_outbox WHERE type = ? AND item_id = ?', [
     item.type,
     item.id,
   ]);
   const shown = isUnsent ? null : (await readVersions(sql, item)).resolution.shown;
-  return shown ? phoneOf(shown.phone) : { phoneName: null, isThisPhone: true };
+  return shown?.phone ?? null;
+}
+
+export async function readPhoneOfItem(
+  sql: Sql,
+  phoneOf: PhoneOf,
+  item: ItemRef,
+): Promise<PhoneOfChange> {
+  const phone = await readPhoneIdOfItem(sql, item);
+  return phone === null ? { phoneName: null, isThisPhone: true } : phoneOf(phone);
+}
+
+export async function countPhonesOfItems(sql: Sql, items: readonly ItemRef[]): Promise<number> {
+  const thisPhone = (await readState(sql))?.phone_id;
+  const phones = new Set<string | undefined>();
+  for (const item of items) phones.add((await readPhoneIdOfItem(sql, item)) ?? thisPhone);
+  return phones.size;
 }

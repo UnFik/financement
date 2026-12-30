@@ -38,7 +38,7 @@ function pageOf(options: readonly MoveOption[], used: readonly string[]) {
     },
   } as unknown as Questions;
   return budgetPage(
-    { kind: 'move', id: 'waiting', options },
+    { kind: 'move', id: 'waiting', phoneCount: 2, options },
     data,
     false,
     (time) => `10.0${time}`,
@@ -48,7 +48,7 @@ function pageOf(options: readonly MoveOption[], used: readonly string[]) {
 
 const rowOf = (options: readonly MoveOption[]) =>
   plain(
-    budgetRow({ kind: 'move', id: 'waiting', options }, {
+    budgetRow({ kind: 'move', id: 'waiting', phoneCount: 2, options }, {
       categories: [{ id: 'food', builtInKey: null, name: 'Makan' }],
     } as unknown as Questions).detail,
   );

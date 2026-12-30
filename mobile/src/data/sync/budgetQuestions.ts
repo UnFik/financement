@@ -31,7 +31,13 @@ import {
   type BudgetItem,
   type SelectionResult,
 } from './questions';
-import { readPhoneNames, readPhoneOfItem, type PhoneOf, type PhoneOfChange } from './phoneOfItem';
+import {
+  countPhonesOfItems,
+  readPhoneNames,
+  readPhoneOfItem,
+  type PhoneOf,
+  type PhoneOfChange,
+} from './phoneOfItem';
 import type { SyncContext } from './syncState';
 import {
   listRefundQuestionItems,
@@ -73,6 +79,13 @@ export type StartDayOption = PhoneOfChange & {
   readonly time: number | null;
 };
 
+export interface UsedMovesOption {
+  readonly id: string;
+  readonly writtenId: string;
+  readonly moves: readonly MoveOption[];
+  readonly replacedIds: readonly string[];
+}
+
 export interface KeptLimitsOption {
   readonly id: string;
   readonly limits: readonly LimitAmount[];
@@ -112,8 +125,11 @@ export type BudgetQuestion =
   | {
       readonly kind: 'move';
       readonly id: string;
-      readonly options: readonly (MoveOption | KeptLimitsOption)[];
+      readonly phoneCount: number;
+      readonly options: readonly QuestionMoveOption[];
     };
+
+export type QuestionMoveOption = MoveOption | UsedMovesOption | KeptLimitsOption;
 
 export interface BudgetAnswer {
   readonly id: string;
@@ -327,8 +343,10 @@ async function toMoveQuestion(
       ...(await readPhoneOfItem(sql, phoneOf, { type: 'move', id })),
     };
   };
-  const options: (MoveOption | KeptLimitsOption)[] = [];
-  for (const id of [moveId, ...rivalIds]) options.push(await moveOption(id));
+  const moves: MoveOption[] = [];
+  for (const id of [moveId, ...rivalIds]) moves.push(await moveOption(id));
+  const used = conflict.isOneExcess ? usedMoves(state, moves) : null;
+  const options: QuestionMoveOption[] = used ? [...moves, used] : [...moves];
   const kept: LimitAmount[] = [];
   for (const { limitId, amount, isDeleted } of limits) {
     const { values } = state.limits.find((limit) => limit.id === limitId)!;
@@ -341,7 +359,23 @@ async function toMoveQuestion(
     });
   }
   if (kept.length > 0) options.push({ id: keptId(kept), limits: kept });
-  return { kind: 'move', id: moveId, options };
+  const phoneCount = await countPhonesOfItems(sql, [
+    ...moves.map((move) => ({ type: 'move' as const, id: move.moveId })),
+    ...kept.map((limit) => ({ type: 'limit' as const, id: limit.limitId })),
+  ]);
+  return { kind: 'move', id: moveId, phoneCount, options };
+}
+
+function usedMoves(state: BudgetState, moves: readonly MoveOption[]): UsedMovesOption | null {
+  const counted = state.counted.flatMap((id) => moves.filter((move) => move.moveId === id));
+  const last = counted.at(-1);
+  if (!last || counted.length < 2) return null;
+  return {
+    id: `used:${counted.map(({ moveId }) => moveId).join(',')}`,
+    writtenId: last.moveId,
+    moves: counted,
+    replacedIds: moves.filter((move) => !counted.includes(move)).map(({ moveId }) => moveId),
+  };
 }
 
 async function toSideLimits(
@@ -437,24 +471,24 @@ export async function listBudgetQuestions(context: SyncContext): Promise<BudgetQ
 async function answerMove(
   sql: Sql,
   context: SyncContext,
-  { id, optionId }: BudgetAnswer,
+  { id }: BudgetAnswer,
+  option: QuestionMoveOption,
 ): Promise<void> {
   const state = await readBudgetState(sql);
   const conflict = conflictsOf(state).find(({ moveId }) => moveId === id)!;
-  const chosen = optionId.startsWith('move:') ? optionId.slice('move:'.length) : null;
-  const moveId = chosen ?? id;
+  const isKeptLimits = 'limits' in option;
+  const moveId = isKeptLimits ? id : 'writtenId' in option ? option.writtenId : option.moveId;
   const present = state.allMoves.find((move) => move.id === moveId)!.values;
-  const rivalIds = replacedBy(conflict, moveId);
-  const selected: MoveValues | null =
-    chosen === null
-      ? { ...present, deleted_at: context.now() }
-      : selectedMove({
-          limits: state.limits,
-          moves: state.allMoves,
-          hidden: state.hidden,
-          moveId,
-          rivalIds,
-        });
+  const rivalIds = 'writtenId' in option ? option.replacedIds : replacedBy(conflict, moveId);
+  const selected: MoveValues | null = isKeptLimits
+    ? { ...present, deleted_at: context.now() }
+    : selectedMove({
+        limits: state.limits,
+        moves: state.allMoves,
+        hidden: state.hidden,
+        moveId,
+        rivalIds,
+      });
   if (!selected) return;
   await writeMove(sql, context, state, moveId, { ...selected, updated_at: context.now() });
 }
@@ -501,7 +535,8 @@ export function chooseBudgetAnswer(
       causeOf(question.kind),
       async (): Promise<SelectionResult> => {
         if (question.kind === 'move') {
-          await answerMove(sql, context, answer);
+          const chosen = question.options.find((option) => option.id === optionId)!;
+          await answerMove(sql, context, answer, chosen);
           return 'saved';
         }
         if (question.kind === 'duplicate') {

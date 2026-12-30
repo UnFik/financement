@@ -7,6 +7,7 @@ import {
   listBudgetQuestions,
   type BudgetQuestion,
   type MoveOption,
+  type QuestionMoveOption,
 } from '@/data/sync/budgetQuestions';
 import type { SyncContext } from '@/data/sync/syncState';
 import type { LocalDate } from '@/domain/localDate';
@@ -43,26 +44,26 @@ export interface BudgetQuestions {
   readonly expenseNames: ReadonlyMap<string, string>;
 }
 
-const isMove = (option: MoveQuestion['options'][number]): option is MoveOption =>
-  'moveId' in option;
+const isMove = (option: QuestionMoveOption): option is MoveOption => 'moveId' in option;
 
 function movesAfter(
   state: BudgetState,
   question: MoveQuestion,
-  option: MoveQuestion['options'][number],
+  option: QuestionMoveOption,
   now: number,
 ) {
-  const moveId = isMove(option) ? option.moveId : question.id;
+  const isKeptLimits = 'limits' in option;
+  const moveId = isKeptLimits ? question.id : isMove(option) ? option.moveId : option.writtenId;
   const present = state.allMoves.find(({ id }) => id === moveId);
-  const values = isMove(option)
-    ? selectedMove({
+  const values = isKeptLimits
+    ? present && { ...present.values, deleted_at: now }
+    : selectedMove({
         limits: state.limits,
         moves: state.allMoves,
         hidden: state.hidden,
         moveId,
         rivalIds: option.replacedIds,
-      })
-    : present && { ...present.values, deleted_at: now };
+      });
   return state.allMoves.map((move) =>
     move.id === moveId && values ? { ...move, values, place: null } : move,
   );
@@ -111,8 +112,9 @@ async function previewMove(
     );
     options.push({ id: option.id, lines, isUsed });
   }
+  const inUse = question.options.flatMap((option) => ('writtenId' in option ? option.moves : []));
   const unused = options.flatMap(({ id, isUsed }) =>
-    isUsed ? [] : moves.filter((move) => move.id === id),
+    isUsed ? [] : moves.filter((move) => move.id === id && !inUse.includes(move)),
   );
   return {
     period,

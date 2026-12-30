@@ -108,6 +108,28 @@ async function phonesWithExpense() {
   return { ...phones, expense };
 }
 
+describe('the decision for moves of one phone and another phone', () => {
+  it.each([
+    ['Pakai dari Hiburan dan Transportasi', 2_780_000],
+    ['Pakai dari Belanja Harian', 2_680_000],
+  ])('SINK-5: two phones, three moves, %s', async (button, food) => {
+    const { first, second, wallet } = await budgetPair(team);
+    await move(first, 'fun', 180_000);
+    await spendIn(first, wallet, 'food', 100_000);
+    await move(first, 'travel', 100_000);
+    await move(second, 'shop', 180_000);
+    await syncInOrder(first, second);
+
+    await open(second);
+    await openRow(/^Pindah batas, /);
+    await shows(/ditutup di dua HP saat tanpa internet/);
+    expect(screen.getAllByText('Dipakai sekarang')).toHaveLength(1);
+    await press(button);
+    await answered();
+    expect((await limitsOf(second)).food).toBe(food);
+  });
+});
+
 describe('the decision for a limit', () => {
   it('SINK-5: two different amounts', async () => {
     const { first, second } = await budgetPair(team);

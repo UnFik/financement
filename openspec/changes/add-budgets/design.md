@@ -243,6 +243,8 @@ A selection must apply to the complete move, also when the connection stops afte
 
 - When the base is not possible now, because other moves came between, the selection takes the present state as the new base. `is_based_again` is then true, and the order uses the place of this version.
 - Three or more moves can cover the same excess: they have the same target, and they wait because of the same counted move. Then there is one question. The selection puts all other moves of this question in `instead_of`. It is one change.
+- One phone can make two moves of the same question, for example after a new expense. When two or more moves of the question count, the question also shows them together, as the state in use. This selection is a new version of the last of them, with the moves that do not count in `instead_of`. It is one change.
+- The text of the question counts the phones that made the changes, and not the choices.
 - A move in `instead_of` does not count and has no mark. Thus "Hiburan" as the source gives Rp 2.680.000, Rp 1.200.000 and Rp 820.000.
 - When two phones answer offline with different moves, a kept move is before a deleted one, then the higher `turn`, then the order of the server. The other one gets a mark while its `turn` is not lower than the `turn` of the winner. Thus the next selection ends the question. The result follows from the rule for two different selections of stage 2.
 - The panel shows a move only when the two limits are on the phone.
