@@ -18,6 +18,8 @@ import { gap, margin } from '@/theme';
 import { BudgetCards } from './BudgetCards';
 import { budgetPage, type BudgetAction } from './budgetViews';
 import { chosenLimit } from './chosenLimit';
+import { GroupOptions } from './GroupOptions';
+import { VersionBlocks } from './VersionBlocks';
 import { VersionPhones } from './VersionPhones';
 import { isLargeText } from '@/components/largeText';
 const atProblem = { mark: 'problem' } as const;
@@ -41,20 +43,22 @@ export function BudgetQuestionPage({
   const { from } = useLocalSearchParams<{ from?: string }>();
   const { fontScale } = useWindowDimensions();
   const changeTime = useChangeTime();
-  const page = budgetPage(question, data, isLargeText(fontScale), (time) => changeTime(time).text);
+  const isLarge = isLargeText(fontScale);
+  const page = budgetPage(question, data, isLarge, (time) => changeTime(time).text);
   const choice = useChooseBudgetAnswer();
   const deletion = useDeleteRefund();
   const [selectedId, setSelectedId] = useState<string | undefined>(page.firstRadio);
   const [sent, setSent] = useState<string>();
   const [result, setResult] = useState<'changed' | 'not_ready' | null>(null);
-  const selected = page.radios?.find(({ id }) => id === selectedId)?.id;
+  const selected = (page.radios ?? page.options)?.find(({ id }) => id === selectedId)?.id;
   const choices = page.choices(selected);
   const error = choice.error ?? deletion.error;
   const problem = error ? (hasCode(error, 'too_large') ? 'tooLarge' : 'failed') : result;
   const isBusy = choice.isPending || deletion.isPending;
 
   const leave = (optionId: string) => {
-    const chosen = from === 'budgets' ? chosenLimit(question, data, optionId) : null;
+    const toBudgets = from === 'budgets' || question.kind === 'group';
+    const chosen = toBudgets ? chosenLimit(question, data, optionId) : null;
     if (chosen) {
       router.dismissTo({ pathname: '/budgets', params: chosen });
       return;
@@ -136,6 +140,15 @@ export function BudgetQuestionPage({
         />
       )}
       {page.cards && <BudgetCards cards={page.cards} />}
+      {page.options && (
+        <GroupOptions
+          label={page.title}
+          options={page.options}
+          selectedId={selected}
+          onSelect={setSelectedId}
+        />
+      )}
+      {page.blocks && <VersionBlocks blocks={page.blocks} />}
       {page.rows && (
         <View>
           {page.rows.map((row) => (
@@ -163,7 +176,10 @@ export function BudgetQuestionPage({
           ))}
         </View>
       )}
-      <InfoCard text={page.info} />
+      <InfoCard
+        text={page.info}
+        hasIcon={!isLarge || (question.kind !== 'refund' && question.kind !== 'group')}
+      />
     </AccountPage>
   );
 }

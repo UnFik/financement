@@ -50,7 +50,7 @@ const hasKey = <Keys extends object>(keys: Keys, key: string | null): key is key
 
 export const typeText = (type: ItemType) => t(typeKeys[type]);
 
-const numberText = (count: number) => {
+export const numberText = (count: number) => {
   const key = numberKeys[count - 1];
   return key ? t(key) : String(count);
 };

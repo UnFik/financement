@@ -1,5 +1,6 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { periodLabel } from '@/components/periodNames';
+import { nameList } from '@/components/nameList';
 import { Notice } from '@/components/Notice';
 import type { PeriodBudget } from '@/data/budgets/periodBudgets';
 import { formatMoney } from '@/domain/money';
@@ -9,6 +10,16 @@ import { useCategories } from '@/hooks/queries/useCategories';
 import { t } from '@/i18n';
 
 export type Done = 'saved' | 'copied' | 'removed' | 'moved';
+
+function groupText(chosen: string | undefined, budgets: readonly PeriodBudget[]) {
+  const ids = chosen?.split(',') ?? [];
+  if (ids.length < 2) return null;
+  const names = budgets
+    .filter(({ category }) => ids.includes(category.id))
+    .map(({ category }) => nameOfCategory(category))
+    .sort((one, other) => one.localeCompare(other, 'id'));
+  return nameList(names);
+}
 
 export function DoneNotice({
   period,
@@ -30,7 +41,9 @@ export function DoneNotice({
   const deleted = gone ? all.find(({ id }) => id === chosen) : undefined;
   const chosenText = deleted
     ? t('syncBudgets.limitGone', { name: nameOfCategory(deleted) })
-    : selected && `${nameOfCategory(selected.category)} ${formatMoney(selected.use.limit)}`;
+    : selected
+      ? `${nameOfCategory(selected.category)} ${formatMoney(selected.use.limit)}`
+      : groupText(chosen, budgets);
   if (chosenText) {
     return (
       <Notice

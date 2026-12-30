@@ -19,6 +19,7 @@ import { nameOfCategory } from '@/hooks/queries/categoryNames';
 import type { Questions } from '@/hooks/queries/useQuestions';
 import { formatDateRange, formatDay, t } from '@/i18n';
 import { groupPage, groupRow } from './groupQuestion';
+import { numberText } from './questionTexts';
 import type { Look } from './questionVersions';
 import type { PhoneView } from './VersionPhones';
 
@@ -59,6 +60,17 @@ export interface BudgetRadio {
   readonly look: Look;
 }
 
+export interface GroupOptionView {
+  readonly id: string;
+  readonly title: string;
+  readonly state: string;
+  readonly lines: readonly {
+    readonly label: string;
+    readonly value: string;
+    readonly detail: string;
+  }[];
+}
+
 export interface BudgetRecordRow {
   readonly key: string;
   readonly title: string;
@@ -75,24 +87,17 @@ export interface BudgetPageView {
   readonly info: string;
   readonly phones?: readonly PhoneView[];
   readonly radios?: readonly BudgetRadio[];
+  readonly options?: readonly GroupOptionView[];
+  readonly blocks?: readonly {
+    readonly id: string;
+    readonly label: string;
+    readonly value: string;
+  }[];
   readonly firstRadio?: string;
   readonly cards?: readonly BudgetCardView[];
   readonly rows?: readonly BudgetRecordRow[];
   readonly choices: (selectedId?: string) => readonly BudgetChoice[];
 }
-
-const numberKeys = [
-  'syncQuestions.numberOne',
-  'syncQuestions.numberTwo',
-  'syncQuestions.numberThree',
-  'syncQuestions.numberFour',
-  'syncQuestions.numberFive',
-] as const;
-
-const numberText = (count: number) => {
-  const key = numberKeys[count - 1];
-  return key ? t(key) : String(count);
-};
 
 const moveLook: Look = { icon: 'wallet', tone: 'lilac' };
 const startLook: Look = { icon: 'calendar', tone: 'lilac' };
@@ -145,6 +150,15 @@ const listOf = (values: readonly number[]) => {
 
 const isMove = (option: MoveOption | KeptLimitsOption): option is MoveOption => 'moveId' in option;
 
+function refundRowDetail(options: QuestionOf<'refund'>['options']) {
+  if (options.some(({ isDeleted }) => isDeleted)) return t('syncBudgets.rowRefundDeleted');
+  const amounts = new Set(options.map(({ amount }) => amount.amount));
+  const isAmountChoice = amounts.size === options.length;
+  return t(isAmountChoice ? 'syncBudgets.rowRefundAmounts' : 'syncBudgets.rowRefund', {
+    count: options.length,
+  });
+}
+
 export function budgetRow(question: BudgetQuestion, data: Questions): BudgetRow {
   switch (question.kind) {
     case 'limit':
@@ -186,9 +200,7 @@ export function budgetRow(question: BudgetQuestion, data: Questions): BudgetRow 
       return {
         question,
         title: name || t('recordHistory.refundRow'),
-        detail: question.options.some(({ isDeleted }) => isDeleted)
-          ? t('syncBudgets.rowRefundDeleted')
-          : t('syncBudgets.rowRefund', { count: question.options.length }),
+        detail: refundRowDetail(question.options),
         look: refundLook,
       };
     }
@@ -444,57 +456,109 @@ function startDayPage(
 function refundPage(
   question: QuestionOf<'refund'>,
   data: Questions,
-  isList: boolean,
+  isLarge: boolean,
   timeText: TimeText,
 ): BudgetPageView {
-  const { shownId } = question;
+  const { shownId, previousAmount } = question;
   const options = thisPhoneFirst(question.options);
-  const name = data.budget.expenseNames.get(question.expenseId) ?? '';
+  const isList = options.length > 2;
   const isDeletion = options.some(({ isDeleted }) => isDeleted);
   const amount = (value: Money) => formatMoney(value);
   const kept = options.find(({ isDeleted }) => !isDeleted);
+  const deleted = options.find(({ isDeleted }) => isDeleted);
   const shown = options.find(({ id }) => id === shownId) ?? kept;
+  const name = data.budget.expenseNames.get(question.expenseId) || t('syncBudgets.refundUnnamed');
+  const dates = new Set(options.filter(({ isDeleted }) => !isDeleted).map(({ date }) => date));
+  const phone = (option: (typeof options)[number]) => phoneText(options, option);
+  const dayOf = (option: (typeof options)[number]) => dayText(option.date, data.budget.today);
+  const extraDay = (option: (typeof options)[number]) =>
+    !option.isDeleted && dates.size > 1 ? dayOf(option) : null;
+  const stateOf = (option: (typeof options)[number]) => {
+    if (isDeletion) return t(option.isDeleted ? 'syncQuestions.notInUse' : 'syncQuestions.exists');
+    return t(option.id === shownId ? 'syncQuestions.inUse' : 'syncQuestions.notInUse');
+  };
+  const valueOf = (option: (typeof options)[number]) =>
+    option.isDeleted ? t('syncQuestions.deleted') : amount(option.amount);
   const choiceOf = (option: (typeof options)[number]): BudgetChoice => {
     const action = { type: 'answer', optionId: option.id } as const;
     if (option.isDeleted) return { label: t('syncQuestions.deleteAll'), variant: 'second', action };
-    const values = { value: amount(option.amount), phone: phoneText(options, option) };
+    const values = { value: amount(option.amount), phone: phone(option) };
     if (isDeletion) return { label: t('syncQuestions.keep', values), action };
     return {
       label: t(isList ? 'syncQuestions.use' : 'syncQuestions.useFrom', values),
       action,
     };
   };
+  const textOf = () => {
+    const phones = numberText(options.length);
+    const before = previousAmount && amount(previousAmount);
+    if (isDeletion && kept && deleted) {
+      const values = { name, changed: phone(kept), deleted: phone(deleted) };
+      return before
+        ? t('syncBudgets.refundDeletedFromText', { ...values, value: before })
+        : t('syncBudgets.refundDeletedText', values);
+    }
+    const [day] = dates;
+    const subject =
+      dates.size === 1 && kept
+        ? t('syncBudgets.refundSubject', { name, date: dayText(day!, data.budget.today) })
+        : name;
+    return before
+      ? t('syncBudgets.refundFromText', { subject, value: before, phones })
+      : t('syncBudgets.refundText', { subject, phones });
+  };
+  const info = () => {
+    if (isDeletion) {
+      return t('syncBudgets.keepRefundInfo', { value: kept ? amount(kept.amount) : '' });
+    }
+    return t('syncBudgets.refundInUse', { value: shown ? amount(shown.amount) : '' });
+  };
+  const hasPhones = !isList && !isLarge;
   return {
-    header: t('syncBudgets.headerRefund'),
+    header: t(isDeletion ? 'syncBudgets.headerRefundDeleted' : 'syncBudgets.headerRefund'),
     title: t(isDeletion ? 'syncBudgets.keepRefundTitle' : 'syncQuestions.title'),
-    text: t(isDeletion ? 'syncBudgets.refundDeletedText' : 'syncBudgets.refundText', {
-      name,
-      phones: numberText(options.length),
-    }),
-    info: isDeletion
-      ? t('syncBudgets.keepRefundInfo')
-      : t('syncQuestions.usedByAll', { value: shown ? amount(shown.amount) : '' }),
-    phones: isList
-      ? undefined
-      : options.map((option) => ({
+    text: textOf(),
+    info: info(),
+    phones: hasPhones
+      ? options.map((option) => ({
           id: option.id,
-          phone: phoneText(options, option),
+          phone: phone(option),
           caption: t('recordHistory.refundRow'),
-          value: option.isDeleted ? t('syncQuestions.deleted') : amount(option.amount),
-          others: option.isDeleted ? [] : [dayText(option.date, data.budget.today)],
+          value: valueOf(option),
+          others: [extraDay(option)].filter((it) => it !== null),
           time: option.time,
           isDeleted: option.isDeleted,
-          state: t(option.id === shownId ? 'syncQuestions.inUse' : 'syncQuestions.notInUse'),
-          isInUse: option.id === shownId,
-          look: refundLook,
-        })),
+          state: stateOf(option),
+          isInUse: isDeletion ? option.isDeleted : option.id === shownId,
+          look: option.isDeleted ? ({ icon: 'delete', tone: 'grey' } as const) : refundLook,
+        }))
+      : undefined,
+    blocks:
+      !isList && isLarge
+        ? options.map((option) => {
+            const time = option.time === null ? null : timeText(option.time);
+            const values = { phone: phone(option), time: time ?? '' };
+            return {
+              id: option.id,
+              label:
+                time === null
+                  ? phone(option)
+                  : option.isDeleted
+                    ? t('syncQuestions.phoneAndTime', values)
+                    : t('syncBudgets.phoneChangedAt', values),
+              value: [valueOf(option), extraDay(option), stateOf(option).toLowerCase()]
+                .filter(Boolean)
+                .join(', '),
+            };
+          })
+        : undefined,
     radios: isList
       ? options.map((option) => ({
           id: option.id,
           title: option.isDeleted ? t('syncQuestions.deleteAll') : amount(option.amount),
           detail: [
-            phoneAndTime(phoneText(options, option), option.time, timeText),
-            !option.isDeleted && dayText(option.date, data.budget.today),
+            phoneAndTime(phone(option), option.time, timeText),
+            !option.isDeleted && dayOf(option),
             option.id === shownId && t('syncQuestions.inUse'),
           ]
             .filter(Boolean)
@@ -503,7 +567,11 @@ function refundPage(
         }))
       : undefined,
     choices: (selectedId) =>
-      isList ? options.filter(({ id }) => id === selectedId).map(choiceOf) : options.map(choiceOf),
+      isList
+        ? options.filter(({ id }) => id === selectedId).map(choiceOf)
+        : [...options]
+            .sort((first, second) => Number(first.isDeleted) - Number(second.isDeleted))
+            .map(choiceOf),
   };
 }
 
@@ -699,11 +767,11 @@ export function budgetPage(
     case 'move':
       return movePage(question, data, timeText);
     case 'group':
-      return groupPage(question, data);
+      return groupPage(question, data, timeText);
     case 'start_day':
       return startDayPage(question, data, timeText);
     case 'refund':
-      return refundPage(question, data, isLargeText || question.options.length > 2, timeText);
+      return refundPage(question, data, isLargeText, timeText);
     case 'refunds':
       return tooMuchPage(question, data, timeText);
     case 'refunded_deletion':

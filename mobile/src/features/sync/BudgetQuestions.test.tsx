@@ -435,7 +435,8 @@ describe('the decision for a start day', () => {
 
     await open(first, '/budgets');
     await press(/^Hiburan, .*Perlu dipilih/);
-    await press(/^Pertahankan .*Hiburan Rp 980\.000/);
+    await fireEvent.press(await screen.findByRole('radio', { name: /Hiburan Rp 980\.000/ }));
+    await press(/^Pakai pilihan \d$/);
     await expectPath(/^\/budgets$/);
     await shows('Batas dipilih');
     expect(await limitsOf(first)).toEqual({ fun: 980_000, travel: 1_020_000 });

@@ -1,6 +1,6 @@
 import type { BudgetQuestion } from '@/data/sync/budgetQuestions';
 import type { Questions } from '@/hooks/queries/useQuestions';
-import { categoryOf, isAboutLimits } from './groupQuestion';
+import { categoriesOf, isAboutLimits } from './groupQuestion';
 
 export function chosenLimit(question: BudgetQuestion, data: Questions, optionId: string) {
   if (isAboutLimits(question)) {
@@ -9,7 +9,7 @@ export function chosenLimit(question: BudgetQuestion, data: Questions, optionId:
       question.options.some(({ id, isDeleted }) => id === optionId && isDeleted);
     return {
       period: question.periodStart,
-      chosen: categoryOf(question),
+      chosen: categoriesOf(question).join(','),
       ...(isGone ? { gone: '1' } : {}),
     };
   }

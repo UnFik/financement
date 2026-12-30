@@ -4,6 +4,7 @@ import { deleteLimit, saveLimit } from '@/data/budgets/limits';
 import { saveMove } from '@/data/budgets/moves';
 import { getPeriodBudgets } from '@/data/budgets/periodBudgets';
 import { readPlan } from '@/data/budgets/rows';
+import { saveStartDay } from '@/data/budgets/startDay';
 import {
   chooseBudgetAnswer,
   listBudgetQuestions,
@@ -11,6 +12,7 @@ import {
 } from '@/data/sync/budgetQuestions';
 import { getSyncStatus } from '@/data/sync/status';
 import { todayOf } from '@/data/context';
+import type { LocalDate } from '@/domain/localDate';
 import { rupiah } from '@/domain/money';
 import { mustSync, type Phone, type Team } from './phones';
 
@@ -147,4 +149,47 @@ export async function budgetPair(team: Team, limits: Partial<typeof amounts> = a
 
 export async function syncInOrder(early: Phone, late: Phone) {
   await mustSync(early, late, early);
+}
+
+export async function hiddenMove(
+  team: Team,
+  shown: Partial<typeof amounts>,
+  also: Partial<typeof amounts> = {},
+) {
+  const made = await budgetPair(team, shown);
+  const { first, second, wallet } = made;
+  for (const phone of [first, second]) phone.context.setNow('2026-12-21T10:00:00+07:00');
+  await saveStartDay(first.context, 25);
+  await saveStartDay(second.context, 28);
+  for (const phone of [first, second]) phone.context.setNow('2026-12-26T10:00:00+07:00');
+  await first.spend(wallet, 'Tiket konser', 1_180_000, {
+    id: randomUUID(),
+    categoryId: categoryOf(first, 'fun'),
+    date: '2026-12-26' as LocalDate,
+  });
+  await setLimit(first, 'fun', 1_000_000);
+  await setLimit(first, 'travel', 1_200_000);
+  await move(first, 'travel', 180_000, 'fun');
+  for (const name of names) {
+    const value = also[name];
+    if (value !== undefined) await setLimit(second, name, value);
+  }
+  if (shown.shop !== undefined) {
+    await setLimit(first, 'shop', shown.shop + 100_000);
+    await first.spend(wallet, 'Kaset', 100_000, {
+      categoryId: categoryOf(first, 'fun'),
+      date: '2026-12-26' as LocalDate,
+    });
+    await move(first, 'shop', 100_000, 'fun');
+  }
+  await mustSync(second, first, second, first);
+  const day = (await listBudgetQuestions(first.context)).find(({ kind }) => kind === 'start_day')!;
+  if (day.kind !== 'start_day') throw new Error('No start day question.');
+  await chooseBudgetAnswer(first.context, {
+    id: day.id,
+    optionId: day.options.find(({ startDay }) => startDay === 28)!.id,
+    seen: day.options.map(({ id }) => id),
+  });
+  await mustSync(first, second);
+  return made;
 }

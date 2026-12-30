@@ -8,4 +8,6 @@ export const common = {
   errorTitle: 'Halaman belum bisa dibuka',
   retry: 'Coba lagi',
   save: 'Simpan',
+  and: ' dan ',
+  andLast: ', dan ',
 } as const;

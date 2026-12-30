@@ -10,6 +10,7 @@ interface InfoCardProps {
   title?: string;
   titleColor?: ColorName;
   text: string;
+  hasIcon?: boolean;
 }
 
 export function InfoCard({
@@ -18,6 +19,7 @@ export function InfoCard({
   title,
   titleColor,
   text,
+  hasIcon = true,
 }: InfoCardProps) {
   const { colors } = useTheme();
   return (
@@ -26,7 +28,7 @@ export function InfoCard({
       accessibilityLabel={[title, text].filter(Boolean).join('. ')}
       style={[styles.card, { backgroundColor: colors[icon === 'warning' ? 'warm' : 'surface'] }]}
     >
-      <Icon name={icon} color={tone} />
+      {hasIcon && <Icon name={icon} color={tone} />}
       <View style={styles.texts}>
         {title && (
           <AppText variant="bodyLabel" color={titleColor}>

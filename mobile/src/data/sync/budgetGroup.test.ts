@@ -7,6 +7,7 @@ import {
   budgetPair,
   categoryOf,
   describeOptions,
+  hiddenMove,
   limitsOf,
   move,
   setLimit,
@@ -17,33 +18,6 @@ import { createPhone, mustSync, startTeam, type Phone } from '@/test/sync/phones
 jest.mock('expo-crypto', () => jest.requireActual('@/data/crypto/webCrypto'));
 
 const team = startTeam();
-
-async function hiddenMove(shown: { fun: number; travel: number }) {
-  const made = await budgetPair(team, shown);
-  const { first, second, wallet } = made;
-  for (const phone of [first, second]) phone.context.setNow('2026-12-21T10:00:00+07:00');
-  await saveStartDay(first.context, 25);
-  await saveStartDay(second.context, 28);
-  for (const phone of [first, second]) phone.context.setNow('2026-12-26T10:00:00+07:00');
-  await first.spend(wallet, 'Tiket konser', 1_180_000, {
-    id: randomUUID(),
-    categoryId: categoryOf(first, 'fun'),
-    date: '2026-12-26' as LocalDate,
-  });
-  await setLimit(first, 'fun', 1_000_000);
-  await setLimit(first, 'travel', 1_200_000);
-  await move(first, 'travel', 180_000, 'fun');
-  await mustSync(second, first, second);
-  const day = (await listBudgetQuestions(first.context)).find(({ kind }) => kind === 'start_day')!;
-  if (day.kind !== 'start_day') throw new Error('No start day question.');
-  await chooseBudgetAnswer(first.context, {
-    id: day.id,
-    optionId: day.options.find(({ startDay }) => startDay === 28)!.id,
-    seen: day.options.map(({ id }) => id),
-  });
-  await mustSync(first, second);
-  return made;
-}
 
 const inNameOrder = (text: string) =>
   text.startsWith('keep ')
@@ -102,7 +76,7 @@ async function expectAll(phones: readonly Phone[], limits: Record<string, number
 }
 
 it('ANG-10: asks one question for the two categories of a move', async () => {
-  const { first, second } = await hiddenMove(sides.shown);
+  const { first, second } = await hiddenMove(team, sides.shown);
 
   for (const phone of [first, second]) {
     expect(await optionsOf(phone)).toEqual(questionOfSides);
@@ -114,7 +88,7 @@ it('ANG-10: asks one question for the two categories of a move', async () => {
 it.each(['shown', 'moved'] as const)(
   'ANG-10: shows the amounts of the %s limits after one selection',
   async (side) => {
-    const { first, second } = await hiddenMove(sides.shown);
+    const { first, second } = await hiddenMove(team, sides.shown);
 
     await select(second, side);
     expect(await limitsOf(second)).toEqual(sides[side]);
@@ -126,7 +100,7 @@ it.each(['shown', 'moved'] as const)(
 );
 
 it('ANG-10: asks about equal limits when a move uses the two that are not shown', async () => {
-  const { first, second } = await hiddenMove({ fun: 1_000_000, travel: 1_200_000 });
+  const { first, second } = await hiddenMove(team, { fun: 1_000_000, travel: 1_200_000 });
 
   expect(await optionsOf(first)).toEqual([
     ['group', ['keep fun 1000000 travel 1200000', 'keep fun 1180000 travel 1020000']],
@@ -171,7 +145,7 @@ describe('a stop during a selection', () => {
       const seen: unknown[] = [];
       let total = 1;
       for (let count = 0; count < total; count += 1) {
-        const { first, second } = await hiddenMove(sides.shown);
+        const { first, second } = await hiddenMove(team, sides.shown);
         await select(first, side);
         await mustSync(first);
         total = await receive(second, count);
@@ -190,7 +164,7 @@ describe('a stop during a selection', () => {
 it.each(['HP A', 'HP B'])(
   'SINK-6: converges after two different selections, %s first',
   async (early) => {
-    const { first, second } = await hiddenMove(sides.shown);
+    const { first, second } = await hiddenMove(team, sides.shown);
     await select(first, 'shown');
     await select(second, 'moved');
     const order = early === 'HP A' ? [first, second] : [second, first];

@@ -5,7 +5,12 @@ import type { CategoryLabel } from '@/data/types';
 import type { LocalDate } from '@/domain/localDate';
 import { money, type Money } from '@/domain/money';
 import { changeTimeOf } from '@/domain/sync/values';
-import { readDeletingPhone, readSmallerAmount, type ExpenseChange } from './changeFacts';
+import {
+  commonAmountBefore,
+  readDeletingPhone,
+  readSmallerAmount,
+  type ExpenseChange,
+} from './changeFacts';
 import type { ItemRef } from './outbox';
 import { readPhoneOfItem, type PhoneOf, type PhoneOfChange } from './phoneOfItem';
 import { distinct, readQuestions, type BudgetItem } from './questions';
@@ -43,6 +48,7 @@ export type RefundQuestion =
       readonly id: string;
       readonly expenseId: string;
       readonly shownId: string;
+      readonly previousAmount: Money | null;
       readonly options: readonly RefundVersionOption[];
     }
   | (RefundedExpenseSummary &
@@ -135,7 +141,17 @@ function toVersionQuestion(
   const values = known.contents.get(shown.id)?.values as RefundValues | null | undefined;
   if (!values) return [];
   const shownId = distinct(open).find(({ key }) => key === shown.key)?.id ?? shown.id;
-  return [{ kind: 'refund', id: item.id, expenseId: values.expense_id, shownId, options }];
+  const before = commonAmountBefore(known);
+  return [
+    {
+      kind: 'refund',
+      id: item.id,
+      expenseId: values.expense_id,
+      shownId,
+      previousAmount: before === null ? null : money(before),
+      options,
+    },
+  ];
 }
 
 export async function readRefundQuestions(sql: Sql, phoneOf: PhoneOf): Promise<RefundQuestion[]> {
