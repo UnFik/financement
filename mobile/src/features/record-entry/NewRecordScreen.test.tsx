@@ -158,11 +158,13 @@ describe('new record form', () => {
 
   it('opens the camera of a later stage and keeps the input', async () => {
     await openForm();
-    await typeAmount('5', '000');
+    await typeAmount('1', '8', '000');
+    await fireEvent.changeText(nameInput(), 'Kopi');
     await press('Foto struk');
     await waitFor(() => expect(screen).toHavePathname('/later/camera'));
     await testRouter.back('/records/new');
-    expect(screen.getByLabelText('Nominal, Rp\u00a05.000')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Nominal, Rp\u00a018.000')).toBeOnTheScreen();
+    expect(nameInput()).toHaveDisplayValue('Kopi');
     await selectType('Pengeluaran', 'Pemasukan');
     expect(screen.queryByRole('button', { name: 'Foto struk' })).toBeNull();
   });

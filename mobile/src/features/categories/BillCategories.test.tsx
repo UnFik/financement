@@ -1,11 +1,13 @@
 import { screen } from '@testing-library/react-native';
 import { saveBill, stopBill, type NewBill } from '@/data/bills/bills';
+import { saveStartDay } from '@/data/budgets/startDay';
+import { saveRecord } from '@/data/records/recordRepository';
 import { payBillDue } from '@/data/bills/payments';
 import { builtInIcons } from '@/data/categories/builtInCategories';
 import { listCategories } from '@/data/categories/categoryRepository';
 import { parseLocalDate } from '@/domain/localDate';
 import { rupiah } from '@/domain/money';
-import { expectPath, press, refreshApp, startApp } from '@/test/startApp';
+import { choose, expectPath, press, refreshApp, startApp } from '@/test/startApp';
 import { createBudgetApp } from '@/test/startBudgets';
 import { nameOf } from './categoryRows';
 
@@ -137,5 +139,128 @@ describe('the budget of a one-time bill', () => {
 
     expect(await screen.findByLabelText('Servis motor, Dari tagihan')).toBeOnTheScreen();
     expect(screen.queryByText(/^Sekarang kategori biasa/)).toBeNull();
+  });
+});
+
+const noon = (date: string) => `${date}T12:00:00+07:00`;
+
+type Fixtures = Awaited<ReturnType<typeof createBudgetApp>>;
+
+async function addService(billFor: (fixtures: Fixtures) => NewBill = () => service) {
+  const fixtures = await createBudgetApp();
+  fixtures.data.setNow(noon('2026-11-01'));
+  await saveStartDay(fixtures.data, 25);
+  fixtures.data.setNow(noon('2026-12-01'));
+  await saveBill(fixtures.data, billFor(fixtures), builtInIcons);
+
+  const payOn = async (date: string) => {
+    fixtures.data.setNow(noon(date));
+    await pay(fixtures.data);
+  };
+
+  return { ...fixtures, payOn };
+}
+
+async function expectActive(name: string) {
+  expect(await screen.findByLabelText(name)).toBeOnTheScreen();
+  expect(screen.getByRole('button', { name: 'Diarsipkan, 0 kategori' })).toBeOnTheScreen();
+}
+
+describe('the automatic archive, start day 25', () => {
+  it('"Servis motor" paid in time: active on 24 December, archived on 25 December', async () => {
+    const { data, payOn } = await addService();
+    await payOn('2026-12-22');
+    data.setNow(noon('2026-12-24'));
+    await startApp(data, '/categories');
+
+    await expectActive('Servis motor, Dari tagihan');
+
+    await screen.unmount();
+    data.setNow(noon('2026-12-25'));
+    await startApp(data, '/categories');
+    await press('Diarsipkan, 1 kategori');
+    expect(
+      await screen.findByLabelText('Servis motor, Dari tagihan sekali bayar'),
+    ).toBeOnTheScreen();
+
+    await screen.unmount();
+    await startApp(data, '/records');
+    await press('Bulan, 25 Des – 24 Jan');
+    await choose(/25 Nov – 24 Des/);
+    expect(await screen.findByLabelText(/^Servis motor, /)).toBeOnTheScreen();
+  });
+
+  it('paid after the period: active until the payment, then archived', async () => {
+    const { data } = await addService();
+    data.setNow(noon('2026-12-25'));
+    await startApp(data, '/categories');
+    await expectActive('Servis motor, Dari tagihan');
+    await screen.unmount();
+
+    data.setNow(noon('2026-12-28'));
+    await startApp(data, '/bills/service?key=2026-12');
+    await press(/^Sudah dibayar /);
+    await screen.findByLabelText('Dari dompet, Tunai');
+    await press('Catat pembayaran');
+    await screen.findByText('Lunas · dibayar 28 Des');
+    await screen.unmount();
+    await startApp(data, '/categories/archived');
+
+    expect(
+      await screen.findByLabelText('Servis motor, Dari tagihan sekali bayar'),
+    ).toBeOnTheScreen();
+  });
+
+  it('stays active with a different record of Rp 40.000', async () => {
+    const { data, expense, payOn } = await addService();
+    await saveRecord(
+      data,
+      expense({
+        id: 'extra',
+        amount: rupiah(40_000),
+        categoryId: 'service-category',
+        date: parseLocalDate('2026-12-01'),
+        name: 'Oli',
+      }),
+    );
+    await payOn('2026-12-22');
+    data.setNow(noon('2026-12-25'));
+    await startApp(data, '/categories');
+
+    await expectActive('Servis motor, Dari tagihan');
+  });
+
+  it('keeps "Transportasi" active after the bill in it is paid', async () => {
+    const { data, payOn } = await addService(({ category }) => ({
+      ...service,
+      budget: { type: 'existing', categoryId: category('transport') },
+    }));
+    await payOn('2026-12-22');
+    data.setNow(noon('2026-12-25'));
+    await startApp(data, '/categories');
+
+    await expectActive('Transportasi, Aktif');
+  });
+
+  it('archives "Transportasi" by hand and keeps the history of the finished bill', async () => {
+    const fixtures = await createBudgetApp();
+    await saveBill(
+      fixtures.data,
+      { ...service, budget: { type: 'existing', categoryId: fixtures.category('transport') } },
+      builtInIcons,
+    );
+    await pay(fixtures.data);
+    await startApp(fixtures.data, '/categories');
+
+    await press('Transportasi, Aktif');
+    await press('Arsipkan kategori');
+    await press('Arsipkan');
+
+    await expectPath(/^\/categories$/);
+    expect(await archivedNames(fixtures.data)).toEqual(['Transportasi']);
+    await screen.unmount();
+    await startApp(fixtures.data, '/bills/service?key=2026-12');
+    expect(await screen.findByText(/^Lunas · dibayar/)).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: /^Batalkan tanda bayar / })).toBeOnTheScreen();
   });
 });

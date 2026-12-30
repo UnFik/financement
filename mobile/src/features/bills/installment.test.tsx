@@ -136,6 +136,27 @@ describe('the page of an installment', () => {
     expect(screen.getByText('Bayar sisa Rp 320.000')).toBeOnTheScreen();
   });
 
+  it('A lower amount: installment 4 is not paid and has the rest left', async () => {
+    const { pay, open } = await createMotorcycle(3);
+    await pay(3, '2026-12-21');
+    await open('/records/payment-4/edit');
+
+    await press(/^Nominal, /);
+    for (let digit = 0; digit < 6; digit += 1) await press('Hapus angka');
+    await pressKeys('6', '0', '0', '000', 'Simpan');
+    await press('Simpan perubahan');
+    await screen.findByText('Detail transaksi');
+    await screen.unmount();
+    await open(`${PAGE}?key=2026-12`);
+
+    expect(await screen.findByText('Bayar sisa Rp 20.000')).toBeOnTheScreen();
+    expect(screen.getByLabelText(/^Sisa cicilan ke-4 dari 12, Rp.20\.000$/)).toBeOnTheScreen();
+    expect(screen.getByText('3 lunas, 1 sebagian, 8 belum')).toBeOnTheScreen();
+    expect(
+      screen.getByLabelText(/^Cicilan ke-4, sebagian, 21 Des, Rp.600\.000$/),
+    ).toBeOnTheScreen();
+  });
+
   it('has no new due date after the last payment', async () => {
     const { open } = await createMotorcycle(11, '2027-08-31');
     await open(`${PAGE}?key=2027-08`);

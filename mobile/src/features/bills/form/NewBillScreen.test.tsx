@@ -1,4 +1,6 @@
 import { screen } from '@testing-library/react-native';
+import { saveStartDay } from '@/data/budgets/startDay';
+import { addCategory, archiveCategory } from '@/data/categories/categoryRepository';
 import { builtInCategoryNames } from '@/i18n';
 import { choose, enterText, expectPath, press, pressKeys, startApp } from '@/test/startApp';
 import { pressTogether } from '@/test/pressTogether';
@@ -252,4 +254,100 @@ describe('the panels of the schedule and the reminder', () => {
       screen.getByLabelText('Masuk penuh, tidak dibagi 12. Rp 1.200.000 di 1–31 Jan'),
     ).toBeOnTheScreen();
   });
+});
+
+describe('the scenarios of the budget of a new bill', () => {
+  const noon = (date: string) => `${date}T12:00:00+07:00`;
+
+  async function openOn(date: string, prepare?: (app: App) => Promise<unknown>) {
+    return openForm(async (app) => {
+      app.data.setNow(noon('2026-11-01'));
+      await saveStartDay(app.data, 25);
+      app.data.setNow(noon(date));
+      await prepare?.(app);
+    });
+  }
+
+  it('makes the budget of "Listrik" in the period of 19 December, and pays into it', async () => {
+    const app = await openOn('2026-12-01');
+    await typeAmount('Nominal, Tetap · Rp 0', '4', '8', '5', '000');
+    await enterText('Nama', 'Listrik');
+    await press(/^Jadwal/);
+    await choose(/^Bulanan/);
+    await choose('Tanggal 19');
+    await press('Pakai tanggal 19');
+    await press('Simpan');
+    await expectPath(/^\/bills$/);
+
+    await screen.unmount();
+    await startApp(app.data, '/budgets');
+    expect(await screen.findByText('25 Nov – 24 Des')).toBeOnTheScreen();
+    expect(screen.getByText('Batas Rp 485.000')).toBeOnTheScreen();
+
+    await screen.unmount();
+    await startApp(app.data, '/bills');
+    await press(/^Listrik, /);
+    await press(/^Sudah dibayar /);
+    await screen.findByLabelText('Dari dompet, Tunai');
+    expect(screen.getByLabelText('Pos anggaran, Listrik')).toBeOnTheScreen();
+    await press('Catat pembayaran');
+    await screen.findByText(/^Lunas · dibayar/);
+
+    await screen.unmount();
+    await startApp(app.data, '/budgets');
+    expect(
+      await screen.findByLabelText(/^Listrik, .*Terpakai Rp.485\.000, dari Rp.485\.000/),
+    ).toBeOnTheScreen();
+  });
+
+  it('puts the full yearly amount in 25 December to 24 January only', async () => {
+    const app = await openOn('2027-01-02');
+    await typeAmount('Nominal, Tetap · Rp 0', '1', '2', '0', '0', '000');
+    await enterText('Nama', 'Pajak kendaraan');
+    await press(/^Jadwal/);
+    await choose(/^Tahunan/);
+    await choose('Januari');
+    await choose('Tanggal 15');
+    await press('Pakai 15 Januari');
+
+    expect(
+      screen.getByLabelText('Masuk penuh, tidak dibagi 12. Rp 1.200.000 di 25 Des – 24 Jan'),
+    ).toBeOnTheScreen();
+    await press('Simpan');
+    await expectPath(/^\/bills$/);
+
+    await screen.unmount();
+    await startApp(app.data, '/budgets');
+    expect(await screen.findByText('Batas Rp 1.200.000')).toBeOnTheScreen();
+    await press('Periode berikutnya');
+    expect(await screen.findByText('25 Jan – 24 Feb')).toBeOnTheScreen();
+    expect(screen.getByText('Belum ada batas')).toBeOnTheScreen();
+    expect(screen.queryByText('Batas Rp 1.200.000')).toBeNull();
+    expect(screen.queryByLabelText(/^Pajak kendaraan, /)).toBeNull();
+  });
+
+  it.each(['active', 'archived'])(
+    'makes no second category "Internet" when one is %s',
+    async (state) => {
+      const app = await openForm(async ({ data }) => {
+        await addCategory(
+          data,
+          { id: 'own', type: 'expense', name: 'Internet', icon: 'other' },
+          builtInCategoryNames,
+        );
+        if (state === 'archived') await archiveCategory(data, 'own');
+      });
+      const categories = () => app.rows('SELECT id FROM categories');
+      const before = (await categories()).length;
+      await typeAmount('Nominal, Tetap · Rp 0', '3', '5', '0', '000');
+      await enterText('Nama', 'Internet');
+      await press('Simpan');
+
+      expect(
+        await screen.findByText('Kategori Internet sudah ada. Ganti nama atau pilih pos lain.'),
+      ).toBeOnTheScreen();
+      expect(await categories()).toHaveLength(before);
+      expect(await bills(app)).toHaveLength(0);
+    },
+  );
 });

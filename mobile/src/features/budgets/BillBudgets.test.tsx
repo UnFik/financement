@@ -441,6 +441,92 @@ describe('the move with bills', () => {
   });
 });
 
+describe('the next period with a limit that the user adds', () => {
+  it.each([
+    ['Tambah batas', true, 'dari Rp 1.485.000'],
+    ['Tetap', false, 'dari Rp 1.000.000'],
+  ])('uses the answer "%s"', async (_answer, addsToLimit, shown) => {
+    const fixtures = await setUp();
+    await limit(fixtures, 'house', 1_000_000);
+    await add(fixtures, { ...inHouse(fixtures), addsToLimit });
+    fixtures.data.setNow(noon(nextPeriod));
+    await categoryPage(fixtures, fixtures.category('house'));
+
+    expect(await screen.findByText('dari Rp 485.000')).toBeOnTheScreen();
+
+    await fixtures.limit('house', 1_000_000, parseLocalDate(nextPeriod));
+    await refreshApp();
+
+    expect(await screen.findByText(shown)).toBeOnTheScreen();
+  });
+
+  it('counts the payment in the kept limit', async () => {
+    const fixtures = await setUp();
+    await limit(fixtures, 'house', 1_000_000);
+    await add(fixtures, { ...inHouse(fixtures), addsToLimit: false });
+    await pay(fixtures, 'electricity', '2026-12', 485_000);
+    await categoryPage(fixtures, fixtures.category('house'));
+
+    expect(await screen.findByText('dari Rp 1.000.000')).toBeOnTheScreen();
+    expect(screen.getByText('Terpakai Rp 485.000')).toBeOnTheScreen();
+  });
+});
+
+describe('the reports and the wallet use the date of the payment', () => {
+  const home = async () => {
+    const card = await screen.findByRole('button', { name: /^Saldo pribadi/ });
+    return String(card.props.accessibilityLabel).replaceAll('\u00a0', ' ');
+  };
+
+  it('pays "Cicilan motor" before its period starts', async () => {
+    const fixtures = await setUp();
+    await add(fixtures, motorcycle);
+    await startApp(fixtures.data, '/bills/motorcycle?key=2026-12');
+    await press(/^Sudah dibayar /);
+    await screen.findByLabelText('Dari dompet, Tunai');
+    await press('Catat pembayaran');
+    await screen.findByLabelText('Cicilan ke-1, Lunas 21 Des');
+
+    await screen.unmount();
+    await startApp(fixtures.data, '/');
+    expect(await home()).toBe(
+      'Saldo pribadi Rp 9.380.000, 25 Nov – 24 Des, Masuk Rp 0, Keluar Rp 620.000',
+    );
+
+    await screen.unmount();
+    await startApp(fixtures.data, '/budgets');
+    expect(await screen.findByText('25 Nov – 24 Des')).toBeOnTheScreen();
+    expect(screen.getByText('Belum ada batas')).toBeOnTheScreen();
+    expect(screen.queryByLabelText(/^Cicilan motor, /)).toBeNull();
+    await press('Periode berikutnya');
+    expect(await label('Cicilan motor, Dibayar 21 Des, Terpakai Rp.620\\.000')).toBeOnTheScreen();
+  });
+
+  it('pays "Listrik" late on 27 December', async () => {
+    const fixtures = await setUp();
+    await add(fixtures, electricity);
+    await pay(fixtures, 'electricity', '2026-12', 485_000, { on: noon('2026-12-27') });
+    fixtures.data.setNow(noon('2026-12-28'));
+    await startApp(fixtures.data, '/');
+
+    expect(await home()).toBe(
+      'Saldo pribadi Rp 9.515.000, 25 Des – 24 Jan, Masuk Rp 0, Keluar Rp 485.000',
+    );
+  });
+
+  it('tells the period of the due date in the confirmation', async () => {
+    const fixtures = await setUp();
+    await add(fixtures, internet);
+    await startApp(fixtures.data, '/bills/internet?key=2026-12');
+
+    await press(/^Sudah dibayar /);
+
+    expect(
+      await screen.findByText('Rp 350.000 dihitung di periode 25 Des – 24 Jan.'),
+    ).toBeOnTheScreen();
+  });
+});
+
 it('copies only the limits of the user', async () => {
   const fixtures = await setUp();
   await limit(fixtures, 'house', 1_000_000);
