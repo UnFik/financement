@@ -48,6 +48,9 @@ const mainRoutes = [
   '/bills/new',
   '/bills/one',
   '/bills/one/edit',
+  '/routines',
+  '/routines/new',
+  '/routines/one',
 ] as const satisfies readonly Href[];
 
 async function expectPage(path: string) {

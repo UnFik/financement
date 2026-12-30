@@ -4,9 +4,7 @@ import { LaterScreen } from './LaterScreen';
 
 const names = {
   budget: 'Anggaran',
-  bills: 'Tagihan',
   reports: 'Laporan',
-  recurring: 'Transaksi rutin',
   import: 'Impor transaksi',
   notifications: 'Notifikasi',
   security: 'Keamanan',

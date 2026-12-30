@@ -31,4 +31,5 @@ export const settings = {
     'Berlaku untuk anggaran dan laporan pribadi. Tidak ada hari yang terlewat atau dihitung dua kali.',
   startDaySave: 'Simpan',
   title: 'Pengaturan',
+  waitingRoutines: '%{count} menunggu konfirmasi',
 } as const;

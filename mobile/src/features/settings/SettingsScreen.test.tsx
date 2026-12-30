@@ -4,16 +4,23 @@ import { renderRouter, screen, testRouter } from 'expo-router/testing-library';
 import type { PropsWithChildren } from 'react';
 import { Text } from 'react-native';
 import { addBuiltInCategories } from '@/data/categories/categoryRepository';
+import { saveRoutine } from '@/data/routines/routines';
+import { completeIntroduction } from '@/data/settings/introduction';
+import { rupiah } from '@/domain/money';
 import { DataProvider } from '@/hooks/DataProvider';
 import { createQueryClient } from '@/hooks/queryClient';
-import { createTestData } from '@/test/createTestData';
+import { createBudgetFixtures } from '@/test/budgetFixtures';
+import { createTestData, type TestData } from '@/test/createTestData';
 import { SettingsScreen } from './SettingsScreen';
 
 const Page = () => <Text>{usePathname()}</Text>;
 const row = (name: string | RegExp) => screen.findByRole('button', { name });
 
-async function show({ isEncrypted = true } = {}) {
-  const context = await createTestData();
+async function show({
+  isEncrypted = true,
+  context,
+}: { isEncrypted?: boolean; context?: TestData } = {}) {
+  context ??= await createTestData();
   await addBuiltInCategories(context);
   const client = createQueryClient(Infinity);
   const wrapper = ({ children }: PropsWithChildren) => (
@@ -28,6 +35,7 @@ async function show({ isEncrypted = true } = {}) {
       'start-day': Page,
       'categories/index': Page,
       'account/sign-in': Page,
+      'routines/index': Page,
     },
     { initialUrl: '/settings', wrapper },
   );
@@ -42,7 +50,6 @@ describe('SettingsScreen', () => {
 
   it.each([
     ['Notifikasi', 'notifications'],
-    ['Transaksi rutin', 'recurring'],
     ['Impor transaksi', 'import'],
     ['Fitur AI', 'aiFeatures'],
     ['Simpan foto struk', 'receiptPhotos'],
@@ -59,6 +66,38 @@ describe('SettingsScreen', () => {
     await show();
     await fireEvent.press(await row('Awal bulan, Tanggal 1'));
     expect(screen).toHavePathname('/start-day');
+  });
+
+  it('UMUM-7: "Transaksi rutin" shows no number and opens the real page', async () => {
+    await show();
+    await fireEvent.press(await row('Transaksi rutin'));
+    expect(screen).toHavePathname('/routines');
+  });
+
+  it('UMUM-3: "Transaksi rutin" counts the periods that wait', async () => {
+    const { data, category } = await createBudgetFixtures();
+    await completeIntroduction(data, {
+      id: 'main',
+      name: 'Rekening Utama',
+      type: 'bank',
+      shownOpeningBalance: rupiah(0),
+      openingDate: '2026-09-01',
+    });
+    data.setNow('2026-10-01T09:00:00+07:00');
+    await saveRoutine(data, {
+      id: 'salary',
+      type: 'income',
+      name: 'Gaji',
+      amount: rupiah(5_000_000),
+      day: 25,
+      categoryId: category('salary'),
+      walletId: 'main',
+      toWalletId: null,
+    });
+    data.setNow('2026-11-25T09:00:00+07:00');
+    await show({ context: data });
+
+    expect(await row('Transaksi rutin, 2 menunggu konfirmasi')).toBeOnTheScreen();
   });
 
   it('UMUM-3: shows no account and no false state', async () => {

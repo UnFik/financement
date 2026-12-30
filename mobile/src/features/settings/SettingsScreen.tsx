@@ -9,24 +9,21 @@ import { ListRow } from '@/components/ListRow';
 import { PageHeader } from '@/components/PageHeader';
 import { TestNotice } from '@/components/TestNotice';
 import type { Account } from '@/data/server/accountRepository';
+import { waitingPeriods } from '@/domain/bills/routines';
 import { selectedStartDay } from '@/domain/period';
 import { useAccount } from '@/hooks/queries/useAccount';
 import { useCategories } from '@/hooks/queries/useCategories';
 import { useWaitingBudgets } from '@/hooks/queries/budgetQuestionData';
 import { useOpenQuestion } from '@/hooks/queries/useQuestions';
+import { useRoutines } from '@/hooks/queries/useRoutines';
 import { useStartDayHistory } from '@/hooks/queries/useStartDay';
 import { useSyncStatus } from '@/hooks/queries/useSyncState';
+import { useToday } from '@/hooks/useToday';
 import { t } from '@/i18n';
 import { contentWidth, gap, inset, margin, radius, useTheme } from '@/theme';
 
 type LaterRow =
-  | 'aiFeatures'
-  | 'dataInfo'
-  | 'import'
-  | 'notifications'
-  | 'receiptPhotos'
-  | 'recurring'
-  | 'security';
+  'aiFeatures' | 'dataInfo' | 'import' | 'notifications' | 'receiptPhotos' | 'security';
 
 type AccountPagePath = '/account/data' | '/account/security';
 
@@ -56,9 +53,12 @@ export function SettingsScreen() {
   const { data: startDays, error: startDayError } = useStartDayHistory();
   const waiting = useWaitingBudgets().startDay;
   const openQuestion = useOpenQuestion();
+  const today = useToday();
+  const { data: routines = [], error: routineError } = useRoutines();
+  const waitingRecords = routines.flatMap((routine) => waitingPeriods(routine, today)).length;
   const startDayText =
     startDays && t('settings.startDayValue', { day: selectedStartDay(startDays) });
-  const error = accountError ?? syncError ?? startDayError;
+  const error = accountError ?? syncError ?? startDayError ?? routineError;
   if (error) throw error;
   const isSignedIn = account != null && account.endReason === null;
 
@@ -119,7 +119,18 @@ export function SettingsScreen() {
             hasArrow
             onPress={() => router.navigate('/categories')}
           />
-          {later('recurring', 'clock', 'orange')}
+          <ListRow
+            title={t('settings.recurring')}
+            detail={
+              waitingRecords > 0
+                ? t('settings.waitingRoutines', { count: waitingRecords })
+                : undefined
+            }
+            icon="clock"
+            tone="orange"
+            hasArrow
+            onPress={() => router.navigate('/routines')}
+          />
           {later('import', 'income', 'mint')}
         </Group>
         <Group title={t('settings.groupPhotos')}>
