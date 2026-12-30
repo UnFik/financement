@@ -12,11 +12,13 @@ interface SectionHeadingProps {
 
 export function SectionHeading({ title, detail, onPress }: SectionHeadingProps) {
   const { colors } = useTheme();
+  const label = [title, detail].filter(Boolean).join(', ');
+  const isReadAsOne = !onPress && !!detail;
   const texts = (
     <View style={styles.texts}>
       <AppText
         variant="titleSection"
-        accessibilityRole={onPress ? undefined : 'header'}
+        accessibilityRole={onPress || isReadAsOne ? undefined : 'header'}
         style={styles.title}
       >
         {title}
@@ -28,11 +30,22 @@ export function SectionHeading({ title, detail, onPress }: SectionHeadingProps) 
       )}
     </View>
   );
-  if (!onPress) return <View style={styles.heading}>{texts}</View>;
+  if (!onPress) {
+    return (
+      <View
+        accessible={isReadAsOne}
+        accessibilityRole={isReadAsOne ? 'header' : undefined}
+        accessibilityLabel={isReadAsOne ? label : undefined}
+        style={styles.heading}
+      >
+        {texts}
+      </View>
+    );
+  }
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={[title, detail].filter(Boolean).join(', ')}
+      accessibilityLabel={label}
       onPress={onPress}
       style={({ pressed }) => [styles.heading, pressed && { backgroundColor: colors.tint }]}
     >
