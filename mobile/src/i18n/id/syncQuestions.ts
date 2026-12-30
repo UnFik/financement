@@ -126,6 +126,7 @@ export const syncBudgets = {
   expenseUnknownText:
     '%{name} dihapus. Dana kembali %{value} dicatat untuk belanja itu saat tanpa internet.',
   fromSource: 'Dari %{name}',
+  fromSourceAmount: 'Dari %{name}, %{value}',
   groupAll: 'Semuanya',
   groupChoices: 'punya %{count} pilihan',
   groupInfo:
@@ -210,5 +211,7 @@ export const syncBudgets = {
   useMove: 'Pakai pindah batas',
   useOption: 'Pakai pilihan %{number}',
   useSource: 'Pakai dari %{name}',
+  useSourceAmount: 'Pakai %{value} dari %{name}',
+  useSourceOf: 'Pakai dari %{name}, %{phone}',
   useStartDay: 'Pakai tanggal %{day}',
 } as const;

@@ -12,7 +12,7 @@ import type { PhoneOfChange } from '@/data/sync/phoneOfItem';
 import type { QuestionRefund } from '@/data/sync/refundQuestions';
 import type { CategoryLabel } from '@/data/types';
 import { partsOf, type LocalDate } from '@/domain/localDate';
-import { formatMoney, sumMoney, zeroMoney, type Money } from '@/domain/money';
+import { compareMoney, formatMoney, sumMoney, zeroMoney, type Money } from '@/domain/money';
 import { periodAfter, periodAt, previewStartDay, type Period } from '@/domain/period';
 import type { MovePreview } from '@/hooks/queries/budgetQuestionData';
 import { nameOfCategory } from '@/hooks/queries/categoryNames';
@@ -342,6 +342,25 @@ function movePage(
     if (id === first?.targetCategoryId) return -1;
     return data.categories.findIndex((category) => category.id === id);
   };
+  const used = preview.options.filter(({ isUsed }) => isUsed);
+  const counted = isSources ? used.find(({ id }) => id !== `move:${question.id}`) : undefined;
+  const usedId = (counted ?? used[0])?.id;
+  const sourceNames = (option: MoveOption, phone: string) => {
+    const name = categoryName(data, option.sourceCategoryId);
+    const twins = moves.filter(
+      (move) => move !== option && move.sourceCategoryId === option.sourceCategoryId,
+    );
+    const title = t('syncBudgets.fromSource', { name });
+    if (twins.length === 0) return { title, button: t('syncBudgets.useSource', { name }) };
+    if (twins.some(({ amount }) => compareMoney(amount, option.amount) === 0)) {
+      return { title, button: t('syncBudgets.useSourceOf', { name, phone }) };
+    }
+    const value = formatMoney(option.amount);
+    return {
+      title: t('syncBudgets.fromSourceAmount', { name, value }),
+      button: t('syncBudgets.useSourceAmount', { name, value }),
+    };
+  };
   const views = listed.map((option) => {
     const lines = preview.options.find(({ id }) => id === option.id);
     const origin = originOf(option);
@@ -361,19 +380,20 @@ function movePage(
                 }),
           )
           .join(', ');
-    const source = isMove(option) ? categoryName(data, option.sourceCategoryId) : '';
-    const title = isSources
-      ? t('syncBudgets.fromSource', { name: source })
-      : t(isMove(option) ? 'syncBudgets.move' : 'syncBudgets.changeLimit');
-    const button = isSources
-      ? t('syncBudgets.useSource', { name: source })
-      : t(isMove(option) ? 'syncBudgets.useMove' : 'syncBudgets.useChange');
+    const { title, button } =
+      isSources && isMove(option)
+        ? sourceNames(option, phone)
+        : {
+            title: t(isMove(option) ? 'syncBudgets.move' : 'syncBudgets.changeLimit'),
+            button: t(isMove(option) ? 'syncBudgets.useMove' : 'syncBudgets.useChange'),
+          };
+    const isUsed = option.id === usedId;
     return {
       button,
       card: {
         id: option.id,
         title,
-        state: t(lines?.isUsed ? 'syncQuestions.inUse' : 'syncQuestions.notInUse'),
+        state: t(isUsed ? 'syncQuestions.inUse' : 'syncQuestions.notInUse'),
         detail: isSources ? phone : `${phone}. ${change}`,
         lines: [...(lines?.lines ?? [])]
           .sort((one, other) => orderOf(one.categoryId) - orderOf(other.categoryId))
@@ -381,7 +401,7 @@ function movePage(
             label: categoryName(data, categoryId),
             value: amount ? formatMoney(amount) : t('syncQuestions.deleted'),
           })),
-        isUsed: lines?.isUsed ?? false,
+        isUsed,
       },
     };
   });
