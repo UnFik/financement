@@ -418,6 +418,16 @@ describe('the row of filters', () => {
     expect(filterRow().getByRole('button', { name: /^Dompet, / })).toHaveStyle({ flexShrink: 1 });
   });
 
+  it('PRD 2.1: scrolls sideways to keep a long wallet name whole', async () => {
+    await fixtures.addWallet('Tabungan Liburan Keluarga Besar', 0, { type: 'bank' });
+    await setWindow({ width: 360, height: 640, fontScale: 1 });
+    await show();
+    await press(/^Dompet, /);
+    await fireEvent.press(screen.getByRole('radio', { name: /^Tabungan Liburan/ }));
+    await screen.findByRole('button', { name: 'Dompet, Tabungan Liburan Keluarga Besar' });
+    expect(styleOfRow().width).toBeUndefined();
+  });
+
   it('AKSES-3: keeps the full names with two active filters at 360 dp', async () => {
     await setWindow({ width: 360, height: 640, fontScale: 1 });
     await show();

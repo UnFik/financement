@@ -28,6 +28,7 @@ interface RecordFiltersProps {
 type FilterName = 'month' | 'wallet' | 'category';
 
 const FULL_ROW = 360;
+const ROW_CHARACTERS = 31;
 const ALL = 'all';
 const idOf = (value: string) => (value === ALL ? null : value);
 
@@ -53,7 +54,14 @@ export function RecordFilters({ filters, today, history, onChange }: RecordFilte
   const wallet = wallets.data?.find(({ id }) => id === walletId);
   const selected = [...expense, ...income, ...archived].find(({ id }) => id === categoryId);
   const hasActive = month !== 'current' || wallet !== undefined || selected !== undefined;
-  const isFullRow = width >= FULL_ROW * fontScale && !(wallet && selected);
+  const monthName = monthLabel(month, today, history);
+  const walletName = wallet?.name ?? t('recordHistory.walletAll');
+  const categoryName = selected ? nameOfCategory(selected) : t('recordHistory.categoryAll');
+  const walletText = wallet ? walletName : t('recordHistory.wallet');
+  const categoryText = selected ? categoryName : t('recordHistory.category');
+  const characters = monthName.length + walletText.length + categoryText.length;
+  const isFullRow =
+    width >= FULL_ROW * fontScale && !(wallet && selected) && characters <= ROW_CHARACTERS;
   const close = () => setOpen(null);
   const change = (values: Partial<Filters>) => {
     onChange({ ...filters, ...values });
@@ -79,24 +87,9 @@ export function RecordFilters({ filters, today, history, onChange }: RecordFilte
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={[styles.row, isFullRow && styles.fits]}
       >
-        {chip(
-          'month',
-          t('recordHistory.month'),
-          monthLabel(month, today, history),
-          month !== 'current',
-        )}
-        {chip(
-          'wallet',
-          t('recordHistory.wallet'),
-          wallet?.name ?? t('recordHistory.walletAll'),
-          wallet !== undefined,
-        )}
-        {chip(
-          'category',
-          t('recordHistory.category'),
-          selected ? nameOfCategory(selected) : t('recordHistory.categoryAll'),
-          selected !== undefined,
-        )}
+        {chip('month', t('recordHistory.month'), monthName, month !== 'current')}
+        {chip('wallet', t('recordHistory.wallet'), walletName, wallet !== undefined)}
+        {chip('category', t('recordHistory.category'), categoryName, selected !== undefined)}
       </ScrollView>
       {open === 'month' && (
         <MonthSheet
