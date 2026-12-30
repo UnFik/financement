@@ -14,12 +14,16 @@ import {
 import { payBillDue, type NewPayment } from '@/data/bills/payments';
 import type { BuiltInNames } from '@/data/categories/builtInCategories';
 import { deleteRecord } from '@/data/records/trash';
+import { listBillQuestionItems } from '@/data/sync/billQuestions';
 import type { WriteEffects } from '@/data/types';
 import { useData } from '@/hooks/DataProvider';
 import { useRead } from './useRead';
 import { useSend } from './useSend';
 
 export const useBills = () => useRead(['bills'], listBills);
+
+export const useBillQuestionItems = () =>
+  useRead(['billQuestionItems'], ({ database }) => listBillQuestionItems(database));
 
 export function useSaveBill(builtInNames: BuiltInNames) {
   const context = useData();

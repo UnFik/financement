@@ -7,6 +7,7 @@ import { BudgetWarnings } from '@/components/BudgetWarnings';
 import { Button } from '@/components/Button';
 import { InfoCard } from '@/components/InfoCard';
 import { ListRow } from '@/components/ListRow';
+import { Notice } from '@/components/Notice';
 import { PageHeader } from '@/components/PageHeader';
 import type { Category } from '@/data/types';
 import type { BillData } from '@/domain/bills/billDues';
@@ -30,6 +31,7 @@ import { countsText, installmentOf, titleText } from './installmentViews';
 import { RestoredNotice } from './change/RestoredNotice';
 import { SkipButton } from './change/SkipButton';
 import { PayButtons } from './pay/PayButtons';
+import { usePaymentChoice } from './usePaymentChoice';
 
 function linesOf(bill: BillData, due: DueState, today: LocalDate): readonly CardLine[] {
   const date = { label: t('bills.detailDate'), value: fullDayText(due.date) };
@@ -78,6 +80,7 @@ export function BillScreen() {
   const { id, key } = useLocalSearchParams<{ id: string; key?: MonthKey }>();
   const bills = useBills();
   const categories = useCategories();
+  const paymentChoice = usePaymentChoice(id);
   if (bills.error) throw bills.error;
   if (categories.error) throw categories.error;
 
@@ -106,6 +109,15 @@ export function BillScreen() {
       <PageHeader title={name} back={{ label: t('common.back'), onPress: () => router.back() }} />
       {bill && (
         <ScrollView style={styles.page} contentContainerStyle={styles.content}>
+          {paymentChoice.isChosen && (
+            <Notice
+              kind="success"
+              title={t('syncBills.paymentChosen')}
+              text={t('syncBills.paymentChosenText')}
+              takesFocus
+              action={{ label: t('common.close'), onPress: paymentChoice.close }}
+            />
+          )}
           <ActivatedWallets />
           <BudgetWarnings />
           <RestoredNotice bill={bill} />
@@ -136,6 +148,7 @@ export function BillScreen() {
             )
           )}
           {isLate && <InfoCard text={t(isStopped ? 'bills.stoppedNote' : 'bills.lateNote')} />}
+          {paymentChoice.isAsked && <Notice kind="warning" text={t('syncBills.billPaidTwice')} />}
           {next && (
             <ListRow
               title={t('bills.afterThis')}
@@ -162,6 +175,11 @@ export function BillScreen() {
             </View>
           )}
           <BillHistory bill={bill} current={due} dues={history} today={today} />
+          {paymentChoice.isAsked && (
+            <View style={styles.actions}>
+              <Button label={t('syncBills.headerPayment')} onPress={paymentChoice.choose} />
+            </View>
+          )}
           {isFinished && <Note text={t('bills.installmentEnded')} />}
           {!isFinished && fullAmount && (
             <Note text={t('bills.installmentFull', { amount: formatMoney(fullAmount) })} />

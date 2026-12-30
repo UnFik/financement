@@ -11,6 +11,7 @@ import { parseLocalDate } from '@/domain/localDate';
 import { rupiah } from '@/domain/money';
 import { billIds, billPair, categoryIds, internet, pay, salaryOf } from '@/test/sync/bills';
 import { mustSync, startTeam, type Phone } from '@/test/sync/phones';
+import { balanceOf } from '@/test/sync/questions';
 import { heading, openSync, press, screen, shows, waitFor } from '@/test/syncPages';
 
 jest.mock('expo-crypto', () => jest.requireActual('@/data/crypto/webCrypto'));
@@ -83,7 +84,7 @@ async function paidTwice() {
   await pay(first, wallet, { recordId: first19 });
   await pay(second, wallet, { recordId: second19 });
   await mustSync(second, first, second);
-  return { first, second };
+  return { first, second, wallet };
 }
 
 async function paidAndSkipped() {
@@ -154,6 +155,31 @@ it('bill-sync "Two versions of one schedule": asks which one is correct', async 
   await shows('Sampai kamu memilih, semua HP memakai Rp 5.500.000.');
   await press('Pakai Rp 5.250.000 dari HP ini');
   await answered(first);
+});
+
+it('bill-sync "The same bill", "Select one": marks the bill page and opens the question', async () => {
+  const { first, second, wallet } = await paidTwice();
+  const mark = 'Dibayar di dua HP. Pilih pembayaran yang dipakai.';
+  await checkAccount(first.context);
+  await openSync(first, `/bills/${billIds.electricity}`);
+  await shows(mark);
+  expect(await balanceOf(first, wallet)).toBe(4_515_000);
+  expect(await balanceOf(second, wallet)).toBe(4_515_000);
+  await press('Pilih pembayaran');
+  await heading('Pembayaran mana yang dipakai?');
+  await press('Pakai dari HP ini');
+  await heading('Listrik');
+  await shows('Pembayaran dipilih');
+  await shows('Yang lain ada di Tempat sampah.');
+  await waitFor(() => expect(screen.queryByText(mark)).toBeNull());
+  expect(screen.queryByRole('button', { name: 'Pilih pembayaran' })).toBeNull();
+  expect(await liveRecords(first)).toEqual([first19]);
+  await mustSync(first, second);
+  expect(await balanceOf(first, wallet)).toBe(4_515_000);
+  expect(await balanceOf(second, wallet)).toBe(4_515_000);
+  expect(await listBillQuestions(second.context)).toEqual([]);
+  await press('Tutup');
+  expect(screen.queryByText('Pembayaran dipilih')).toBeNull();
 });
 
 it('bill-sync "The same bill", "Select one": keeps the selected payment', async () => {

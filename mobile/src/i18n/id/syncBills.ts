@@ -1,6 +1,7 @@
 export const syncBills = {
   addsToLimit: 'Tambah batas',
   bill: 'Tagihan',
+  billPaidTwice: 'Dibayar di dua HP. Pilih pembayaran yang dipakai.',
   blockChanged: '%{phone}, diubah %{time}',
   confirmedSkippedText:
     'Satu HP mencatat %{name}, HP lain melewatinya saat tanpa internet. Kalau dilewati, catatannya pindah ke Tempat sampah.',
@@ -15,6 +16,8 @@ export const syncBills = {
   paidSkippedText:
     'Satu HP mencatat pembayaran, HP lain melewatinya saat tanpa internet. Kalau dilewati, pembayarannya pindah ke Tempat sampah.',
   payment: 'Pembayaran',
+  paymentChosen: 'Pembayaran dipilih',
+  paymentChosenText: 'Yang lain ada di Tempat sampah.',
   paymentQuestion: 'Pembayaran mana yang dipakai?',
   paymentsText:
     '%{name} %{date} dibayar di %{phones} HP saat tanpa internet. Hanya satu yang dihitung. Yang lain pindah ke Tempat sampah.',
