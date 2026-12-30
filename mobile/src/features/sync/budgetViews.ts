@@ -480,10 +480,11 @@ function startDayPage(
   const before = history.filter(({ from }) => from <= firstChange);
   const periodsOf = (option: (typeof options)[number]) => {
     const date = changedOn(option);
-    const preview = previewStartDay(before, option.startDay, date);
+    const base = option.historyBefore ?? before;
+    const preview = previewStartDay(base, option.startDay, date);
     if (preview) return preview;
-    const transition = periodAt(date, before);
-    return { transition, next: periodAfter(transition, before) };
+    const transition = periodAt(date, base);
+    return { transition, next: periodAfter(transition, base) };
   };
   const shown = options.find(({ id }) => id === shownId);
   return {

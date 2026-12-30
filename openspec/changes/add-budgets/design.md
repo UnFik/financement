@@ -270,6 +270,7 @@ Not used: a new version of the limits as the answer, because an answer with two 
 - All periods come from one version of the plan. The app never mixes `changes` of two versions. Until the selection, the version that the server received first gives all periods.
 - The question compares the selected day only. The same day with a different date of the change makes no question, and the first version gives the periods.
 - A selection writes the complete selected plan as a new version. A record keeps its `local_date`.
+- The question shows the periods of each day from the plan before the change, which the history of that version keeps. The plan in use can already have one of the two changes.
 - A plan has one step of about 120 bytes for each change of the user. A plan above the first level uses the next level of the box.
 
 **Measured**: the scenarios with 25 and 28, the same day, back to day 1, a past day (26 December to day 25) and 5,000 random runs. Each day is in exactly one period, and a period before the current one did not change.

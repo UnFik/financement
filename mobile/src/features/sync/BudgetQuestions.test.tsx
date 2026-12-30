@@ -409,6 +409,23 @@ describe('the decision for a start day', () => {
     await card(/^Tanggal 28, .*Peralihan 1–27 Des, Berikutnya 28 Des – 27 Jan$/);
   });
 
+  it.each(['first', 'second'] as const)(
+    'R-2.3: the change is after the new day, on the %s phone',
+    async (opened) => {
+      const phones = await budgetPair(team);
+      at('2026-12-30', phones.first, phones.second);
+      await saveStartDay(phones.first.context, 25);
+      await saveStartDay(phones.second.context, 28);
+      await syncInOrder(phones.second, phones.first);
+      await mustSync(phones.second);
+
+      await open(phones[opened]);
+      await openRow(/^Awal bulan, Tanggal 25 atau 28, Pilih$/);
+      await card(/^Tanggal 25, .*Peralihan 1–24 Des, Berikutnya 25 Des – 24 Jan$/);
+      await card(/^Tanggal 28, .*Peralihan 1–27 Des, Berikutnya 28 Des – 27 Jan$/);
+    },
+  );
+
   it('SINK-5: two different days have a mark on Awal bulan', async () => {
     const { first, second } = await budgetPair(team);
     await saveStartDay(first.context, 25);

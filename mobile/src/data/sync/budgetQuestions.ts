@@ -1,7 +1,7 @@
 import { budgetStateOf, readBudgetState, type BudgetState } from '@/data/budgets/budgetState';
 import { startDayId } from '@/data/budgets/ids';
 import { writeMove } from '@/data/budgets/moves';
-import { saveLimitRow } from '@/data/budgets/rows';
+import { saveLimitRow, toChanges, type StoredChange } from '@/data/budgets/rows';
 import { deleteKeptRefunds, keepRefundedExpense } from '@/data/records/trash';
 import { withBudgetWarnings } from '@/data/budgets/warnings';
 import type { Sql } from '@/data/database/types';
@@ -18,7 +18,7 @@ import { keptSide, type KeptSide } from '@/domain/budgets/keptSide';
 import { startOfLimit } from '@/domain/budgets/periodLimits';
 import { twinGroups, type TwinGroup } from '@/domain/budgets/twinGroups';
 import type { LocalDate } from '@/domain/localDate';
-import { periodAt } from '@/domain/period';
+import { periodAt, type StartDayHistory } from '@/domain/period';
 import { money, type Money } from '@/domain/money';
 import { changeTimeOf } from '@/domain/sync/values';
 import { commonAmountBefore, isAddedOnEachPhone } from './changeFacts';
@@ -44,6 +44,7 @@ import {
   readRefundQuestions,
   type RefundQuestion,
 } from './refundQuestions';
+import type { HistoryPart } from './items';
 import type { KnownVersions } from './versionRows';
 
 export interface LimitSummary {
@@ -77,6 +78,7 @@ export type StartDayOption = PhoneOfChange & {
   readonly id: string;
   readonly startDay: number;
   readonly time: number | null;
+  readonly historyBefore: StartDayHistory | null;
 };
 
 export interface UsedMovesOption {
@@ -302,6 +304,12 @@ function toLimitQuestion(
   ];
 }
 
+function historyBefore(history: readonly HistoryPart[]): StartDayHistory | null {
+  const part = history.find(({ item }) => item === undefined);
+  if (!part) return null;
+  return toChanges((part.before?.changes ?? []) as unknown as StoredChange[]);
+}
+
 function toStartDayQuestion(
   phoneOf: PhoneOf,
   { known }: { known: KnownVersions },
@@ -314,6 +322,7 @@ function toStartDayQuestion(
       id,
       startDay: Number(key),
       time: values ? changeTimeOf(values) : null,
+      historyBefore: historyBefore(known.contents.get(id)?.history ?? []),
       ...phoneOf(phone),
     };
   });

@@ -11,6 +11,7 @@ import type {
 } from '@/domain/budgets/budgetValues';
 import { emptyPlan, type PlanStep, type StartDayPlan } from '@/domain/budgets/startDayPlan';
 import type { LocalDate } from '@/domain/localDate';
+import type { StartDayHistory } from '@/domain/period';
 
 type Writer = Pick<DataContext, 'now' | 'newId'>;
 
@@ -28,7 +29,7 @@ type MoveRow = Omit<MoveValues, 'bases' | 'over' | 'instead_of' | 'is_based_agai
   is_based_again: number;
 };
 
-interface StoredChange {
+export interface StoredChange {
   start_day: number;
   from: LocalDate;
   transition_start: LocalDate;
@@ -103,17 +104,20 @@ export async function readMoves(sql: Sql): Promise<PlacedMove[]> {
   }));
 }
 
+export const toChanges = (stored: readonly StoredChange[]): StartDayHistory =>
+  stored.map((change) => ({
+    startDay: change.start_day,
+    from: change.from,
+    transitionStart: change.transition_start,
+  }));
+
 export async function readPlan(sql: Sql): Promise<StartDayPlan> {
   const row = await sql.first<{ changes: string; steps: string }>(
     'SELECT changes, steps FROM start_day',
   );
   if (!row) return emptyPlan;
   return {
-    changes: (JSON.parse(row.changes) as StoredChange[]).map((change) => ({
-      startDay: change.start_day,
-      from: change.from,
-      transitionStart: change.transition_start,
-    })),
+    changes: toChanges(JSON.parse(row.changes) as StoredChange[]),
     steps: JSON.parse(row.steps) as PlanStep[],
   };
 }
