@@ -10,6 +10,7 @@ import { readBills } from './billRows';
 type Clock = Pick<DataContext, 'now' | 'timeZone'>;
 
 const OPEN_DUES_DAYS = 3660;
+const ALL_DUES_DAYS = 36600;
 
 const duesOf = (bill: BillData, today: LocalDate) =>
   dueStates(bill, addDays(today, OPEN_DUES_DAYS));
@@ -23,6 +24,14 @@ export const billCategories = (bill: BillData, today: LocalDate): ReadonlySet<st
       .filter(({ isPaid, isSkipped }) => !isPaid && !isSkipped)
       .map(({ categoryId }) => categoryId),
   ]);
+
+export function isActiveBill(bill: BillData, today: LocalDate): boolean {
+  if (bill.values.stopped_from !== null) return false;
+  if (!isOnce(bill) && bill.values.payments === null) return true;
+  return dueStates(bill, addDays(today, ALL_DUES_DAYS)).some(
+    ({ isPaid, isSkipped }) => !isPaid && !isSkipped,
+  );
+}
 
 export function madeByBill(bills: readonly BillData[]): ReadonlyMap<string, 'bill' | 'once'> {
   return new Map(

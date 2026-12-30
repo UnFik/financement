@@ -1,4 +1,4 @@
-import { billCategories, madeByBill, settleArchives } from '@/data/bills/archive';
+import { billCategories, isActiveBill, madeByBill, settleArchives } from '@/data/bills/archive';
 import { readBills, saveBillRow } from '@/data/bills/billRows';
 import { todayOf, type DataContext } from '@/data/context';
 import type { Sql } from '@/data/database/types';
@@ -138,7 +138,7 @@ export function archiveCategory(context: DataContext, id: string): Promise<void>
     if (others.length === 0) throw new DomainError('last_active_category');
     const today = todayOf(context);
     const isInUse = (await readBills(sql)).some(
-      (bill) => bill.values.stopped_from === null && billCategories(bill, today).has(id),
+      (bill) => isActiveBill(bill, today) && billCategories(bill, today).has(id),
     );
     if (isInUse) throw new DomainError('category_in_bill');
     await updateCategory(sql, context, row, { archived_at: context.now() });

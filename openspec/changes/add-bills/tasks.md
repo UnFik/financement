@@ -63,7 +63,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 - [x] 3.7 Archive the budget of a one-time bill, and refuse the archive of a category in use. Test: each scenario of "The budget of a one-time bill archives itself" and "Archive a category in use", with a fixed clock (TAG-20, L-14, D-14)
 - [x] 3.8 Save, change, confirm, skip, take a skip back and stop a regular record. Test: each scenario of `recurring-records`, two fast taps, and a confirmation after the record was removed (R-1, R-1.1, R-1.2, D-12)
 - [x] 3.9 Change `docs/architecture.md`. Test: the document agrees with `design.md`
-- [ ] 3.10 Let the user archive the category of a finished bill. Test: "Archive the category of a finished bill", the same for a skipped one-time bill and for the last payment of an installment, and a control: 11 of 12 payments keep the refusal (L-14)
+- [x] 3.10 Let the user archive the category of a finished bill. Test: "Archive the category of a finished bill", the same for a skipped one-time bill and for the last payment of an installment, and a control: 11 of 12 payments keep the refusal (L-14)
 
 ## 4. Sync of the bills (Mobile Developer)
 

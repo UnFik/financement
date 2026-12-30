@@ -11,7 +11,7 @@ import { deleteRecord } from '@/data/records/trash';
 import { rupiah } from '@/domain/money';
 import { createTestData } from '@/test/createTestData';
 import { archiveEndedBudgets } from './archive';
-import { saveBill, stopBill, type NewBill } from './bills';
+import { saveBill, skipBillDue, stopBill, type NewBill } from './bills';
 import { payBillDue } from './payments';
 import { parseLocalDate } from '@/domain/localDate';
 
@@ -172,6 +172,62 @@ describe('the archive of a category in use', () => {
 
     await stopBill(fixtures.data, 'service');
     await archiveCategory(fixtures.data, 'service-category');
+
+    expect((await find(fixtures)).isArchived).toBe(true);
+  });
+
+  const archive = (fixtures: Fixtures) => archiveCategory(fixtures.data, 'service-category');
+  const refused = { code: 'category_in_bill' };
+
+  it('L-14: archives the category of a paid one-time bill', async () => {
+    const fixtures = await setUp();
+    await expect(archive(fixtures)).rejects.toMatchObject(refused);
+    await pay(fixtures);
+
+    await archive(fixtures);
+
+    expect((await find(fixtures)).isArchived).toBe(true);
+  });
+
+  it('L-14: keeps the category archived after the payment is taken back', async () => {
+    const fixtures = await setUp();
+    await pay(fixtures);
+    await archive(fixtures);
+
+    await deleteRecord(fixtures.data, 'service-payment');
+
+    expect((await find(fixtures)).isArchived).toBe(true);
+  });
+
+  it('L-14: archives the category of a skipped one-time bill', async () => {
+    const fixtures = await setUp();
+    await skipBillDue(fixtures.data, { billId: 'service', key: '2026-12' });
+
+    await archive(fixtures);
+
+    expect((await find(fixtures)).isArchived).toBe(true);
+  });
+
+  it('L-14: refuses at 1 of 2 payments, and archives after the last one', async () => {
+    const fixtures = await setUp({
+      ...service,
+      schedule: { kind: 'monthly', day: 23 },
+      payments: 2,
+    });
+    await pay(fixtures);
+    await expect(archive(fixtures)).rejects.toMatchObject(refused);
+
+    fixtures.data.setNow('2027-01-20');
+    await payBillDue(fixtures.data, {
+      billId: 'service',
+      key: '2027-01',
+      recordId: 'second-payment',
+      walletId: 'cash',
+      cardWalletId: null,
+      amount: rupiah(350_000),
+      total: null,
+    });
+    await archive(fixtures);
 
     expect((await find(fixtures)).isArchived).toBe(true);
   });
