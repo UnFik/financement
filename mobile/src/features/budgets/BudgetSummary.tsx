@@ -1,5 +1,6 @@
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { AppText } from '@/components/AppText';
+import { isLargeText } from '@/components/largeText';
 import type { BudgetUse } from '@/domain/budgets/budgetUse';
 import { formatMoney } from '@/domain/money';
 import { t } from '@/i18n';
@@ -8,12 +9,14 @@ import { BudgetBar } from '@/components/BudgetBar';
 import { isOver } from './budgetTexts';
 
 export function BudgetSummary({ total }: { total: BudgetUse }) {
+  const { fontScale } = useWindowDimensions();
   const isExcess = isOver(total);
   const title = t(isExcess ? 'budgets.totalExcess' : 'budgets.totalLeft');
   const amount = formatMoney(isExcess ? total.excess : total.left);
   const used =
     total.percentage === null ? null : t('budgets.used', { percentage: total.percentage });
-  const limit = formatMoney(total.limit);
+  const sum = formatMoney(total.limit);
+  const limit = isLargeText(fontScale) ? t('budgets.limitOf', { amount: sum }) : sum;
   return (
     <View
       accessible

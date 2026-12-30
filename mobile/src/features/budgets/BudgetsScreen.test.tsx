@@ -1,4 +1,5 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import * as ReactNative from 'react-native';
 import { archiveCategory } from '@/data/categories/categoryRepository';
 import { parseLocalDate } from '@/domain/localDate';
 import type { BudgetFixtures } from '@/test/budgetFixtures';
@@ -33,6 +34,18 @@ it('ANG-1, ANG-4: shows the summary of all limits and one card for each category
   expect(await card('Transportasi, 72%, Sisa Rp 340.000')).toBeOnTheScreen();
   expect(await card('Hiburan, 42%, Sisa Rp 580.000')).toBeOnTheScreen();
   expect(screen.queryByRole('button', { name: /^Kesehatan/ })).toBeNull();
+});
+
+it('ANG-1, AKSES-3: writes "dari" before the total limit with 200% text', async () => {
+  jest
+    .spyOn(jest.requireActual<typeof ReactNative>('react-native'), 'useWindowDimensions')
+    .mockReturnValue({ width: 360, height: 640, scale: 2, fontScale: 2 });
+  const fixtures = await createBudgetApp();
+  await fourBudgets(fixtures);
+  await startApp(fixtures.data, '/budgets');
+
+  expect(await screen.findByText('dari Rp 6.500.000')).toBeOnTheScreen();
+  jest.restoreAllMocks();
 });
 
 it('ANG-4: shows an excess of the total with a sign in text', async () => {
