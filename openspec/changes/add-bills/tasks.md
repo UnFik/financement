@@ -40,7 +40,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 - [x] 1.6 Draw "Notifikasi" with the permission given, refused and turned off, and with the switch off. Test: no text promises an exact time (TAG-9, TAG-17, UMUM-3)
 - [x] 1.7 Draw the entrance and the result of a skip that the user takes back, for a bill in its history and for a period of a regular record. Test: each scenario of "A user can take a skip back" and "A user can take the skip of a period back" has a screen and a text (TAG-4, R-1, decision 157)
 - [x] 1.8 Draw the group "Dihentikan" on "Tagihan" and on "Transaksi rutin", also with 200% text. Test: each scenario of "A stopped bill stays on the page" and "A stopped schedule stays on the page" has a screen (TAG-16, R-1)
-- [ ] 1.9 Draw the group "Selesai" on "Tagihan", the page of a finished one-time bill, and the panel with only "Ini dan seterusnya", also with 200% text. Test: each scenario of "A finished bill stays on the page" has a screen (TAG-7, TAG-14)
+- [ ] 1.9 Draw the group "Selesai" on "Tagihan", the page of a finished one-time bill, and the panel with only "Ini dan seterusnya", also with 200% text. Test: each scenario of "A finished bill stays on the page" has a screen (TAG-4, TAG-7)
 
 ## 2. Calculation without storage (Mobile Developer 2)
 
@@ -92,7 +92,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 - [ ] 6.6 Add "Transaksi rutin" with its waiting and its skipped periods (after 1.7) and its stopped schedules (after 1.8). Test: each scenario of `recurring-records` with a page (R-1)
 - [ ] 6.7 Add "Notifikasi" and the first question about the permission. Test: each scenario of the last two requirements of `bill-reminders` (TAG-9, TAG-17)
 - [ ] 6.8 Check the pages with 200% text, in light and in dark, and with the names for the screen reader. Test: each scenario of "A state of a bill is readable without colour" (AKSES-1 to AKSES-4)
-- [ ] 6.9 Add the group "Selesai", the date that goes back to its normal day, and the menu in two rows with large text. Test: each scenario of "A finished bill stays on the page", "Move the date back", "A change that cannot be for one period" and "The menu with the largest text" (TAG-6, TAG-14, AKSES-3)
+- [ ] 6.9 Add the group "Selesai", the date that goes back to its normal day, and the menu in two rows with large text. Test: each scenario of "A finished bill stays on the page", "Move the date back", "A change that cannot be for one period" and "The menu with the largest text" (TAG-4, TAG-6, AKSES-3)
 
 ## 7. Changes of other screens (Mobile Developer 2)
 

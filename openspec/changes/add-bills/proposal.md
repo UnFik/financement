@@ -63,7 +63,7 @@ The number counts the scenarios of the requirements in the row. One scenario can
 | TAG-1 | `bill-schedule` | A monthly bill uses the last day of a short month | 3: Day 31; Day 29 and day 30; … |
 | TAG-2 | `bill-payments`, `bill-sync` | A payment makes one record for one due date; Two offline payments of one due date do not count two times | 8: Pay "Listrik"; Two fast taps; The same bill; Select one; … |
 | TAG-3 | `bill-payments` | A user can take a payment back; A payment in "Transaksi" and the bill stay equal | 7: Take "Listrik" back; One of two parts; Delete and restore; The due date is paid again; … |
-| TAG-4 | `bills`, `bill-schedule` | A bill stays late until the user pays or skips it; A user can skip one due date; A user can take a skip back; The next date comes after a payment or a skip | 15: The due date itself; The detail of a late bill; Skip "Listrik"; The limit after the skip; … |
+| TAG-4 | `bills`, `bill-schedule` | A bill stays late until the user pays or skips it; A user can skip one due date; A user can take a skip back; A finished bill stays on the page; The next date comes after a payment or a skip | 15: The due date itself; The detail of a late bill; Skip "Listrik"; The limit after the skip; … |
 | TAG-5 | `bill-reminders` | The app works without the permission for notifications | 4: Refuse the permission; The first question; … |
 | TAG-6 | `bills` | A change of a repeated bill asks for its scope | 4: Only this period; This period and later; … |
 | TAG-7 | `installments` | An installment stops after its last payment | 4: Installment 4 of 12; Pay installment 4; … |
@@ -75,7 +75,7 @@ The number counts the scenarios of the requirements in the row. One scenario can
 | TAG-13 | `installments` | An installment uses its budget with the full amount | 2: The full amount in the budget; "Keluar" in stage 4 |
 | TAG-14 | `bill-budgets` | A new bill makes its own budget | 3: The example of the PRD; A yearly bill; … |
 | TAG-15 | `bill-payments` | The payment of a credit card bill is a transfer | 2: Pay the card; No budget |
-| TAG-16 | `bills` | A user can stop a bill | 3: Stop "Listrik"; The budget and the history stay; … |
+| TAG-16 | `bills` | A user can stop a bill; A stopped bill stays on the page | 3: Stop "Listrik"; The budget and the history stay; … |
 | TAG-17 | `bill-budgets` | A payment counts in the period of the due date | 3: Pay before the period starts; The confirmation tells the period; … |
 | TAG-18 | `bills`, `bill-payments`, `bill-budgets` | The amount is fixed or changes; A payment of a changing bill asks for the amount; A changing bill has an estimated limit | 10: Select "Berubah" with an estimate; Select "Berubah" without an estimate; A higher amount; The first amount; … |
 | TAG-19 | `bill-schedule` | A user can select one of three schedules; A yearly bill of 29 February uses 28 February in a normal year | 5: The three choices; A one-time bill; 29 February; A vehicle tax; … |
