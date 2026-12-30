@@ -6,6 +6,7 @@ import { migrations } from '.';
 import { budgetTables } from './006-budgets';
 import { readVersion, runMigrations } from './runMigrations';
 
+const upToBudgets = migrations.slice(0, 6);
 const newTables = ['limits', 'limit_moves', 'start_day', 'refunds', 'budget_warnings'];
 const newTypes = ['limit', 'move', 'start_day', 'refund', 'warning'];
 const statements = budgetTables
@@ -129,7 +130,7 @@ describe.each(Object.entries(installed))('budget tables on an app of %s', (_name
   it('CAT-9: keeps each row, index and history number and adds empty tables', async () => {
     const before = await readContents(driver);
     const indexes = await indexNames(driver);
-    await runMigrations(driver, migrations);
+    await runMigrations(driver, upToBudgets);
     const after = await readContents(driver);
     for (const [table, rows] of Object.entries(before)) {
       expect({ table, rows: after[table] }).toEqual({ table, rows });
@@ -155,12 +156,12 @@ describe.each(Object.entries(installed))('budget tables on an app of %s', (_name
     'CAT-9: changes nothing after a stop after %i statements, and then completes',
     async (count) => {
       const before = await readContents(driver);
-      await expect(runMigrations(stopAfter(driver, count), migrations)).rejects.toThrow(
+      await expect(runMigrations(stopAfter(driver, count), upToBudgets)).rejects.toThrow(
         'migration_failed',
       );
       expect(await readContents(driver)).toEqual(before);
       expect(await readVersion(driver)).toBe(5);
-      await runMigrations(driver, migrations);
+      await runMigrations(driver, upToBudgets);
       const after = await readContents(driver);
       expect(await readVersion(driver)).toBe(6);
       expect(after.records).toEqual(before.records);
@@ -174,7 +175,7 @@ describe('records that are present', () => {
   it('Q-3: keeps a deleted expense while it has a refund that is not deleted', async () => {
     const driver = createNodeDriver();
     await installed['stage 2'](driver);
-    await runMigrations(driver, migrations);
+    await runMigrations(driver, upToBudgets);
     const ids = async () =>
       (await driver.all<{ id: string }>('SELECT id FROM present_records ORDER BY id')).map(
         ({ id }) => id,
