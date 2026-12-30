@@ -145,7 +145,7 @@ The app SHALL archive a category that a one-time bill made, after its budget per
 - **THEN** "Transportasi" stays active
 
 ### Requirement: "Kategori" shows which categories come from a bill
-"Kategori" SHALL show a category that a bill made after the built-in categories, with "Dari tagihan". The user SHALL be able to use it for an ordinary expense. The app SHALL NOT let the user archive a category that an active bill uses.
+"Kategori" SHALL show a category that a bill made after the built-in categories, with "Dari tagihan". The user SHALL be able to use it for an ordinary expense. The app SHALL NOT let the user archive a category that an active bill uses. A stopped bill and a finished bill are not active.
 
 #### Scenario: The mark
 - **GIVEN** the bill "Listrik" made its category
@@ -156,6 +156,11 @@ The app SHALL archive a category that a one-time bill made, after its budget per
 - **GIVEN** the bill "Listrik" is active
 - **WHEN** the user tries to archive the category "Listrik"
 - **THEN** the category stays active, and the app tells that a bill uses it: "Listrik dipakai tagihan yang masih aktif. Hentikan tagihannya atau pindahkan ke pos lain dulu."
+
+#### Scenario: Archive the category of a finished bill
+- **GIVEN** the user put the one-time bill "Servis motor" into "Transportasi" and paid it
+- **WHEN** the user archives "Transportasi"
+- **THEN** the category is archived, and the history of "Servis motor" does not change
 
 ### Requirement: The money of an unpaid bill is not a source for a move
 In "Tutup … dari …", the app SHALL take the unpaid amount of the bills away from the amount that a category can give (ANG-10, TAG-12). A move SHALL NOT change the amount of a bill. A category without a limit of the user SHALL NOT be a source or a target of a move. When such a category is over its limit, its page SHALL offer "Tambah batas" in place of the move.

@@ -132,7 +132,7 @@ Not used:
 
 ### 3. A change of a bill: one due date, or this one and later (D-7)
 
-**"Periode ini saja"** writes one `due` item. Its id is calculated from the bill and the key, so two phones make the same item. It has only the changed fields: `name`, `date`, `amount`, `category_id`, `adds_to_limit`, `reminder`, and also `is_skipped`. The page permits only a day of the same month for a monthly bill, and a date of the same year for a yearly bill.
+**"Periode ini saja"** writes one `due` item. Its id is calculated from the bill and the key, so two phones make the same item. It has only the changed fields: `name`, `date`, `amount`, `category_id`, `adds_to_limit`, `reminder`, and also `is_skipped`. The page permits only a day of the same month for a monthly bill, and a date of the same year for a yearly bill. The item cannot hold the kind of the amount, the kind of the schedule or the number of payments, because these describe all later due dates. After a change of one of them, the panel offers only "Ini dan seterusnya". A date that is equal to the date of the term is not a moved date.
 
 **"Ini dan seterusnya"** changes the bill in one transaction:
 
@@ -299,7 +299,7 @@ It calculates this at the start of the app, on a new day, after each write and a
 
 The rule of stage 2 that one category of each type stays active must also look at `auto_archived`: the app does not set it for the last active category.
 
-"Arsipkan" is refused while a bill that is not stopped uses the category (L-14). If two phones make this state offline, the bill continues and its category stays archived. The budget page still shows it, as stage 3 does for an archived category with a limit.
+"Arsipkan" is refused while an active bill uses the category (L-14). A bill is not active when the user stopped it, or when each due date is paid or skipped and no new one can come: a one-time bill, or an installment after its last payment. The page then does not tell the user to stop a bill that is already finished. When the user takes the payment or the skip back, the bill continues and its category stays archived. If two phones make this state offline, the bill continues and its category stays archived. The budget page still shows it, as stage 3 does for an archived category with a limit.
 
 Not used: a change of `archived_at` by the app. Two phones then send two changes with different times, and one of them can come after the user activated the category again.
 
@@ -451,6 +451,13 @@ The Tech Lead Manager put points 1 to 5 into the specs on 30 December 2026.
 3. A category without a limit of the user is not a source and not a target of a move (`bill-budgets`, L-18).
 4. "Lewati periode ini" is not there for a due date with a payment (`bills`).
 5. The user can take a skip back from the history (`bills`, `recurring-records`, decision 157).
+
+After the review of tasks 3.6 to 3.9 and 6.1 to 6.4, the Tech Lead Manager added points 6 to 9.
+
+6. A change of the kind or of the number of payments cannot be for one period (`bills`).
+7. A moved date can go back to its normal day (`bills`).
+8. A finished bill had no entrance, thus the user could not take its skip or its last payment back. The group "Selesai" uses the row of "Dihentikan" (`bills`).
+9. A finished bill does not keep its category in use (`bill-budgets`).
 
 ## Open Questions
 

@@ -141,7 +141,7 @@ A skipped due date in the history of the bill SHALL have the button "Batal lewat
 - **THEN** 19 January has no button that takes the skip back
 
 ### Requirement: A change of a repeated bill asks for its scope
-After "Lanjut" in "Ubah tagihan", the app SHALL ask "Terapkan perubahan ke mana?" with "Periode ini saja" and "Ini dan seterusnya" (TAG-6). "This period" SHALL be the due date that the user opened. The payments in the history SHALL NOT change. A one-time bill SHALL NOT ask for the scope.
+After "Lanjut" in "Ubah tagihan", the app SHALL ask "Terapkan perubahan ke mana?" with "Periode ini saja" and "Ini dan seterusnya" (TAG-6). "This period" SHALL be the due date that the user opened. The payments in the history SHALL NOT change. A one-time bill SHALL NOT ask for the scope. After a change of "Tetap" or "Berubah", the kind of the schedule or the number of payments, the panel SHALL offer only "Ini dan seterusnya".
 
 #### Scenario: Only this period
 - **GIVEN** "Internet" is Rp 350.000 on day 25, and the user changes it to Rp 375.000 for 25 December 2026
@@ -158,6 +158,15 @@ After "Lanjut" in "Ubah tagihan", the app SHALL ask "Terapkan perubahan ke mana?
 - **GIVEN** "Internet" is due on 25 December 2026
 - **WHEN** the user changes the day to 28 with "Periode ini saja"
 - **THEN** the dates are 28 December 2026 and 25 January 2027
+
+#### Scenario: Move the date back
+- **GIVEN** the user moved 25 December 2026 to 28 December with "Periode ini saja"
+- **WHEN** the user selects day 25 in "Ubah tagihan" and then "Periode ini saja"
+- **THEN** the dates are 25 December 2026 and 25 January 2027, and the page does not show "Kembali ke tanggal 25"
+
+#### Scenario: A change that cannot be for one period
+- **WHEN** the user changes "Internet" from "Bulanan" to "Tahunan" and taps "Lanjut"
+- **THEN** the panel has "Ini dan seterusnya" and does not have "Periode ini saja"
 
 #### Scenario: Close the panel
 - **WHEN** the user closes the panel without a selection
@@ -193,6 +202,24 @@ After "Lanjut" in "Ubah tagihan", the app SHALL ask "Terapkan perubahan ke mana?
 - **GIVEN** the user stopped "Listrik", and 19 December 2026 is not paid
 - **WHEN** the user opens "Tagihan" on 21 December
 - **THEN** "Listrik" is in the late bills, and it is not in "Dihentikan"
+
+### Requirement: A finished bill stays on the page
+A bill is finished when it is not stopped, each of its due dates is paid or skipped, and it has no new due date. This is a one-time bill, or an installment after its last payment. "Tagihan" SHALL show it in the group "Selesai", after "Dihentikan", from the latest due date to the oldest. A tap SHALL open its page, with its history. Without a finished bill, the page SHALL NOT show this group.
+
+#### Scenario: Take the skip of a one-time bill back
+- **GIVEN** the user skipped the one-time bill "Servis motor" of 23 December 2026
+- **WHEN** the user opens "Tagihan", taps "Servis motor" in "Selesai" and then "Batal lewati"
+- **THEN** 23 December waits again, and "Servis motor" is in the list and not in "Selesai"
+
+#### Scenario: Open an installment after its last payment
+- **GIVEN** the 12 installments of "Cicilan motor" are paid
+- **WHEN** the user taps "Cicilan motor" in "Selesai"
+- **THEN** the page shows its 12 payments, and the user can take the last payment back
+
+#### Scenario: A bill that repeats
+- **GIVEN** the user paid "Internet" of 25 December 2026
+- **WHEN** the user opens "Tagihan"
+- **THEN** "Internet" is not in "Selesai"
 
 ### Requirement: Beranda shows the nearest due dates
 Beranda SHALL show the row of the week with a mark on each day with an unpaid bill, and "Akan datang" with the bills that are not late, their dates, the days that are left and their total (UMUM-1). It SHALL show due dates until the end of the next budget period. Without such a bill, Beranda SHALL NOT show these two parts.
@@ -237,3 +264,8 @@ Each state of a bill SHALL be in text and not only in colour (AKSES-1). With the
 - **GIVEN** the phone uses its largest text size
 - **WHEN** the user opens "Tagihan" and "Listrik"
 - **THEN** the full amounts are visible, and the user can reach "Sudah dibayar" and "Lewati periode ini"
+
+#### Scenario: The menu with the largest text
+- **GIVEN** the phone uses its largest text size, and one bill is late
+- **WHEN** the user opens "Tagihan"
+- **THEN** the menu shows the four full names in two rows, and the number 1 is next to "Tagihan" and covers no name
