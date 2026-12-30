@@ -252,6 +252,18 @@ Rincian teknis dari Tech Lead Manager, bisa diubah owner saat pemeriksaan MVP:
 - Total per hari di Transaksi tetap hanya menghitung pengeluaran (nomor 64). "Keluar" di Beranda berkurang oleh pengembalian dana.
 - Peringatan anggaran hanya muncul di dalam aplikasi, tanpa izin notifikasi.
 
+## 30 Desember 2026: pertanyaan tahap 4, Tagihan
+
+| No. | Topik | Keputusan owner | PRD |
+|---|---|---|---|
+| 149 | Cicilan tanpa catatan utang | Dihitung penuh sebagai uang keluar di tahap 4. Contoh: Rp620.000. Pokok dan bunga dipisah mulai tahap 5. | TAG-13 |
+| 150 | Tagihan yang dilewati | Batas dari tagihan itu hilang untuk periode itu saja. | TAG-4 |
+| 151 | Transaksi rutin yang tidak terjadi atau jumlahnya beda | Pengguna bisa mengubah jumlah saat konfirmasi, melewati satu periode, dan menghentikan jadwal. Tambahan kecil di luar PRD yang diizinkan owner. | R-1 |
+| 152 | Peringatan untuk pos yang hanya berisi tagihan | Tidak ada, kecuali pemakaiannya lewat batas. | ANG-2, TAG-12 |
+| 153 | Jenis transaksi rutin | Pemasukan dan transfer. Pengeluaran rutin memakai Tagihan. | R-1 |
+| 154 | Tagihan yang salah dibuat | Tidak bisa dihapus, hanya dihentikan. | TAG-16 |
+| 155 | Tanggal periode di Beranda | Ditampilkan bila awal bulan bukan tanggal 1. Contoh: "25 Nov – 24 Des". | UMUM-1, TGL-5 |
+
 ## Masih terbuka
 
 Tidak ada yang menahan pembuatan kode sampai MVP di server lokal.
@@ -260,5 +272,6 @@ Tidak ada yang menahan pembuatan kode sampai MVP di server lokal.
 - Badan hukum untuk versi iPhone: sebelum pengajuan ke App Store (nomor 106).
 - Akun Rumahweb dan AWS serta domain: sebelum fitur server dibagikan ke orang dekat (nomor 125).
 - Harga paket berbayar: sebelum pembayaran dibuat (nomor 115).
-- Ikon aplikasi: setelah tiga usulan siap (nomor 116).
+- Ikon aplikasi: owner memilih satu nomor dari 18 usulan (nomor 116).
+- Teks tempat sampah: "Memulihkan mengembalikan saldo." atau "Memulihkan mengembalikan saldo dan anggaran."
 - SumoPod (nomor 52 dan 113) dipastikan sebelum MVP dibagikan (nomor 130): modelnya menerima gambar, tempat foto diproses diketahui, dan hasil bacanya cukup tepat.
