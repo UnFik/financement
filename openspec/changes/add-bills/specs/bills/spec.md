@@ -94,13 +94,18 @@ A bill SHALL be late from the day after its due date, by the local date (TGL-4).
 - **THEN** only 19 January is late
 
 ### Requirement: A user can skip one due date
-"Lewati periode ini" SHALL close only the selected due date without a record (TAG-4). The bill SHALL continue with its next date. A skipped date SHALL have no reminder and SHALL add no limit. The skip SHALL stay visible in the history of the bill. The page of an installment SHALL NOT have this button, as in the design.
+"Lewati periode ini" SHALL close only the selected due date without a record (TAG-4). The bill SHALL continue with its next date. A skipped date SHALL have no reminder and SHALL add no limit. The skip SHALL stay visible in the history of the bill. The page of an installment SHALL NOT have this button, as in the design. A due date with a payment SHALL also not have it, until the user takes the payment back.
 
 #### Scenario: Skip "Listrik"
 - **GIVEN** "Listrik" Rp 485.000 of 19 December 2026 is late
 - **WHEN** the user taps "Lewati periode ini"
 - **THEN** no bill is late, the next date is 19 January 2027, and no balance and no record changes
 - **AND** the history shows that 19 December was skipped (text in work)
+
+#### Scenario: A part is already paid
+- **GIVEN** the user paid Rp 300.000 of a bill of Rp 620.000
+- **WHEN** the user opens the detail of this due date
+- **THEN** the page has no "Lewati periode ini"
 
 #### Scenario: The limit after the skip
 - **GIVEN** the budget "Listrik" has only this bill, with a limit of Rp 485.000 in 25 November to 24 December 2026

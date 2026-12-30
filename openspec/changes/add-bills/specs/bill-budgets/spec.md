@@ -26,7 +26,7 @@ A bill without a selected budget SHALL make an expense category with the name of
 - **THEN** the app makes no second category "Internet" and asks for a different name or a different budget (text in work)
 
 ### Requirement: A budget with only bills has the sum of its bills as its limit
-When a category has no limit of the user in a period, its limit SHALL be the sum of the bills that are due in this period (TAG-11). A new, changed, skipped or stopped bill SHALL update this sum. A past period SHALL keep its sum, except for a payment or a skip of its own due date.
+When a category has no limit of the user in a period, its limit SHALL be the sum of the bills that are due in this period (TAG-11). A new, changed, skipped or stopped bill SHALL update this sum. A past period SHALL keep its sum, except for a payment, a skip or a change of its own due date.
 
 #### Scenario: Two bills in one budget
 - **GIVEN** "Rumah" has no limit of the user
@@ -158,7 +158,7 @@ The app SHALL archive a category that a one-time bill made, after its budget per
 - **THEN** the category stays active, and the app tells that a bill uses it (text in work)
 
 ### Requirement: The money of an unpaid bill is not a source for a move
-In "Tutup … dari …", the app SHALL take the unpaid amount of the bills away from the amount that a category can give (ANG-10, TAG-12). A move SHALL NOT change the amount of a bill.
+In "Tutup … dari …", the app SHALL take the unpaid amount of the bills away from the amount that a category can give (ANG-10, TAG-12). A move SHALL NOT change the amount of a bill. A category without a limit of the user SHALL NOT be a source or a target of a move. When such a category is over its limit, its page SHALL offer "Tambah batas" in place of the move.
 
 #### Scenario: A budget with only an unpaid bill
 - **GIVEN** "Makan & Minum" is over its limit by Rp 180.000, and "Listrik" has "Sisa Rp 485.000" with an unpaid bill of Rp 485.000
@@ -169,6 +169,11 @@ In "Tutup … dari …", the app SHALL take the unpaid amount of the bills away 
 - **GIVEN** "Rumah" has a limit of Rp 1.485.000, no use, and an unpaid bill of Rp 485.000
 - **WHEN** the user opens the list of sources
 - **THEN** "Rumah" can give not more than Rp 1.000.000
+
+#### Scenario: A budget with only a bill is over its limit
+- **GIVEN** "Listrik" has no limit of the user, its paid bill is Rp 485.000, and the user saved another expense of Rp 40.000 in "Listrik"
+- **WHEN** the user opens the page of "Listrik"
+- **THEN** it is over its limit by Rp 40.000, and the page offers "Tambah batas" and no move
 
 ### Requirement: A new start day keeps each bill in one period
 After a change of the start day, each due date of the current and the later periods SHALL count in the period that contains it, with its payments. The app SHALL calculate the limits from bills again. No due date SHALL be lost or counted two times. Past periods SHALL NOT change (R-2.2, R-2.3).

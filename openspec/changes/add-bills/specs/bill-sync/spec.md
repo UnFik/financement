@@ -52,12 +52,17 @@ When two phones pay the same due date offline, the app SHALL keep the two paymen
 - **THEN** the two payments count, and the app asks nothing
 
 ### Requirement: Different changes of one bill ask the user
-When two phones make different changes of the same bill or schedule offline, the app SHALL keep the two versions, SHALL mark it and SHALL ask (SINK-5, SINK-6). Until the selection, all connected phones SHALL use the version that the server received first. A payment against a skip, a stop or a change SHALL never lose the payment.
+When two phones make different changes of the same bill or schedule offline, the app SHALL keep the two versions, SHALL mark it and SHALL ask (SINK-5, SINK-6). Until the selection, all connected phones SHALL use the version that the server received first. A payment against a skip, a stop or a change SHALL never lose the payment. "Periode ini saja" on one phone and "Ini dan seterusnya" on the other phone SHALL both apply without a question.
 
 #### Scenario: Two amounts
 - **GIVEN** "Internet" is Rp 350.000, HP A changes it offline to Rp 375.000 and HP B to Rp 400.000, each with "Ini dan seterusnya"
 - **WHEN** HP B connects first and then HP A connects
 - **THEN** the two phones use Rp 400.000 with a mark until the user selects one version
+
+#### Scenario: One period and all later periods
+- **GIVEN** "Internet" is Rp 350.000 on day 25. From 25 December 2026, HP A changes it offline to Rp 375.000 with "Periode ini saja", and HP B to Rp 400.000 with "Ini dan seterusnya"
+- **WHEN** the two connect in any order
+- **THEN** 25 December is Rp 375.000 and 25 January 2027 is Rp 400.000 on the two phones, and the app asks nothing
 
 #### Scenario: Pay and skip
 - **GIVEN** HP A pays "Listrik" of 19 December, and HP B skips it offline

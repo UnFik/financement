@@ -63,7 +63,7 @@ The number counts the scenarios of the requirements in the row. One scenario can
 | TAG-1 | `bill-schedule` | A monthly bill uses the last day of a short month | 3: Day 31; Day 29 and day 30; … |
 | TAG-2 | `bill-payments`, `bill-sync` | A payment makes one record for one due date; Two offline payments of one due date do not count two times | 8: Pay "Listrik"; Two fast taps; The same bill; Select one; … |
 | TAG-3 | `bill-payments` | A user can take a payment back; A payment in "Transaksi" and the bill stay equal | 7: Take "Listrik" back; One of two parts; Delete and restore; The due date is paid again; … |
-| TAG-4 | `bills`, `bill-schedule` | A bill stays late until the user pays or skips it; A user can skip one due date; The next date comes after a payment or a skip | 9: The due date itself; The detail of a late bill; Skip "Listrik"; The limit after the skip; … |
+| TAG-4 | `bills`, `bill-schedule` | A bill stays late until the user pays or skips it; A user can skip one due date; The next date comes after a payment or a skip | 10: The due date itself; The detail of a late bill; Skip "Listrik"; The limit after the skip; … |
 | TAG-5 | `bill-reminders` | The app works without the permission for notifications | 4: Refuse the permission; The first question; … |
 | TAG-6 | `bills` | A change of a repeated bill asks for its scope | 4: Only this period; This period and later; … |
 | TAG-7 | `installments` | An installment stops after its last payment | 4: Installment 4 of 12; Pay installment 4; … |
@@ -90,7 +90,7 @@ The number counts the scenarios of the requirements in the row. One scenario can
 | UMUM-1 | `bills`, `budget-warnings`, `home` | Beranda shows the nearest due dates; "Perlu ditindak" shows the budgets that need attention; Beranda does not show the parts of later stages | 12: Two bills come; A late bill is not in "Akan datang"; Two categories; After the move from "Transportasi"; … |
 | R-2.2, R-2.3 | `bill-budgets` | A new start day keeps each bill in one period | 1: From day 1 to day 25 |
 | SINK-1, SINK-2, SINK-4 | `bill-sync` | The bills are equal on all phones | 4: All parts; A repeated send; … |
-| SINK-5, SINK-6 | `bill-sync` | Different changes of one bill ask the user | 3: Two amounts; Pay and skip; … |
+| SINK-5, SINK-6 | `bill-sync` | Different changes of one bill ask the user | 4: Two amounts; One period and all later periods; Pay and skip; … |
 | SINK-7 | `bill-sync` | A join makes no bill double or lost | 1: Two bills with one name |
 | SINK-14 | `bill-sync` | The server cannot read the bills | 1: Look at the server |
 | CAT-9 | `local-data-safety`, `bill-sync` | The update to bills keeps the data of stages 1 to 3; An app without bills stops the sync safely | 7: Update from stage 3; Update with unsent changes; Only one phone has the new app; The first bill; … |
@@ -149,10 +149,11 @@ The sources have no complete answer, but the owner does not need to decide. The 
 | L-15 | Which date does a confirmed regular record have? | The date of the schedule, not the day of the confirmation | `recurring-records` |
 | L-16 | TAG-9 says "secara bawaan". Is there a setting to show the amount on the locked screen? | No. The design has none | `bill-reminders` |
 | L-17 | Does a one-time bill that was skipped archive its budget? TAG-20 says only "lunas" | No, only after a payment. The user can archive it | `bill-budgets` |
+| L-18 | Can a category that has only bills give or take money in a move? | No. A move changes only the limit of the user. The page offers "Tambah batas" (30 December 2026) | `bill-budgets` |
 
 ## Questions for the design step
 
-`design.md` must answer these questions. This change does not change format 1 or format 2.
+`design.md` answers these questions. This change does not change format 1 or format 2.
 
 | No. | Question | What the specs need |
 |---|---|---|
