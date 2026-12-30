@@ -1,5 +1,5 @@
-import { fireEvent, render, screen } from '@testing-library/react-native';
-import { placeViews } from '@/test/placeViews';
+import { render, screen } from '@testing-library/react-native';
+import * as ReactNative from 'react-native';
 import { formatMoney, largestEntry, rupiah, zeroMoney } from '@/domain/money';
 import { pressTogether } from '@/test/pressTogether';
 import { AmountSheet } from './AmountSheet';
@@ -49,6 +49,7 @@ const totalSpace = () =>
 
 describe('AmountSheet', () => {
   beforeEach(() => jest.clearAllMocks());
+  afterEach(() => jest.restoreAllMocks());
 
   it('AKSES-3: keeps the keys and "Simpan" outside the part that scrolls', async () => {
     await open();
@@ -85,23 +86,13 @@ describe('AmountSheet', () => {
     expect(onSave).toHaveBeenCalledWith(rupiah(25_000));
   });
 
-  const place = (name: string, y: number, height: number) => {
-    let node = screen.getByRole('button', { name }).parent;
-    while (node && !node.props.onLayout) node = node.parent;
-    return fireEvent(node!, 'layout', { nativeEvent: { layout: { y, height } } });
-  };
+  const window = (height: number, fontScale: number) =>
+    jest
+      .spyOn(jest.requireActual('react-native'), 'useWindowDimensions')
+      .mockReturnValue({ width: 360, height, scale: 2, fontScale });
 
-  const placeAmount = (y: number, height: number) =>
-    fireEvent(screen.getByText(formatMoney(zeroMoney)).parent!, 'layout', {
-      nativeEvent: { layout: { y, height } },
-    });
-
-  it.each([
-    { view: 300, y: 36 },
-    { view: 200, y: 120 },
-  ])('AKSES-3: shows "Hapus biaya" and the whole amount, view $view', async ({ view, y }) => {
-    const { layOut, scrollTo } = placeViews(() => undefined);
-    await render(
+  const openWithRemove = () =>
+    render(
       <AmountSheet
         isOpen
         title="Biaya transfer"
@@ -112,21 +103,55 @@ describe('AmountSheet', () => {
         onClose={jest.fn()}
       />,
     );
-    await layOut(view);
-    await placeAmount(120, 160);
-    await place('Hapus biaya', 288, 48);
 
-    expect(scrollTo).toHaveBeenLastCalledWith({ y, animated: false });
-  });
+  const isInScroll = (node: ReturnType<typeof screen.getByText> | null) => {
+    while (node) {
+      if (node.type === 'RCTScrollView') return true;
+      node = node.parent;
+    }
+    return false;
+  };
 
-  it('AKSES-3: brings the amount into view again when the content gets its size', async () => {
-    const { layOut, scrollTo, form } = placeViews(() => undefined);
-    await open();
-    await layOut(200);
-    await placeAmount(120, 160);
-    scrollTo.mockClear();
-    await fireEvent(form(), 'contentSizeChange', 360, 280);
+  it.each([
+    { height: 640, fontScale: 1 },
+    { height: 640, fontScale: 2 },
+    { height: 800, fontScale: 2 },
+  ])(
+    'AKSES-3: keeps the amount outside the part that scrolls, $height at $fontScale',
+    async ({ height, fontScale }) => {
+      window(height, fontScale);
+      await openWithRemove();
 
-    expect(scrollTo).toHaveBeenCalledWith({ y: 80, animated: false });
+      expect(isInScroll(screen.getByText(formatMoney(zeroMoney)))).toBe(false);
+      expect(isInScroll(screen.getByRole('header'))).toBe(true);
+    },
+  );
+
+  it.each([
+    { height: 640, fontScale: 1, key: 48 },
+    { height: 800, fontScale: 1.3, key: 48 },
+    { height: 800, fontScale: 1, key: 56 },
+  ])(
+    'AKSES-3: gives a key the height $key in a window of $height at $fontScale',
+    async ({ height, fontScale, key }) => {
+      window(height, fontScale);
+      await openWithRemove();
+
+      const { minHeight } = ReactNative.StyleSheet.flatten(
+        screen.getByRole('button', { name: '1' }).props.style,
+      );
+      expect(minHeight).toBe(key);
+    },
+  );
+
+  it.each([
+    { fontScale: 1, largest: undefined },
+    { fontScale: 2, largest: 1.3 },
+  ])('AKSES-3: limits the size of the amount at $fontScale', async ({ fontScale, largest }) => {
+    window(640, fontScale);
+    await openWithRemove();
+
+    const amount = screen.getByText(formatMoney(zeroMoney));
+    expect(amount.props.maxFontSizeMultiplier).toBe(largest);
   });
 });

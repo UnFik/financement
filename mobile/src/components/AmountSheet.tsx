@@ -1,5 +1,4 @@
-import { useRef } from 'react';
-import { ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { pressKey, type Money } from '@/domain/money';
 import { useNewestReducer } from '@/hooks/useNewestReducer';
 import { t } from '@/i18n';
@@ -7,7 +6,11 @@ import { gap, inset, margin } from '@/theme';
 import { AppText } from './AppText';
 import { Button } from './Button';
 import { EntryAmount, Keys } from './Keypad';
+import { isLargeText } from './largeText';
 import { Sheet } from './Sheet';
+
+const SHORT_WINDOW = 700;
+const LARGEST_AMOUNT_TEXT = 1.3;
 
 interface EntryProps {
   title: string;
@@ -38,29 +41,16 @@ export function AmountSheet({ isOpen, onClose, ...entry }: AmountSheetProps) {
 
 export function AmountEntry({ title, value, textsFor, extra, remove, onSave }: EntryProps) {
   const { state: draft, change, readNewest } = useNewestReducer(pressKey, value);
-  const scroll = useRef<ScrollViewInstance>(null);
-  const viewHeight = useRef(0);
-  const amountPlace = useRef({ top: 0, end: 0 });
-  const removeEnd = useRef(0);
-  const showAmount = () => {
-    const { top, end } = amountPlace.current;
-    const lowest = (remove ? removeEnd.current : end) - viewHeight.current;
-    const highest = Math.max(top, end - viewHeight.current);
-    scroll.current?.scrollTo({ y: Math.max(0, Math.min(lowest, highest)), animated: false });
-  };
+  const { fontScale, height } = useWindowDimensions();
+  const isLarge = isLargeText(fontScale);
+  const isCompact = isLarge || height < SHORT_WINDOW;
   const extraText = extra?.textFor(draft);
   return (
     <>
       <ScrollView
-        ref={scroll}
         style={styles.scroll}
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
-        onContentSizeChange={showAmount}
-        onLayout={({ nativeEvent }) => {
-          viewHeight.current = nativeEvent.layout.height;
-          showAmount();
-        }}
       >
         <View style={styles.texts}>
           <AppText variant="titleDialog" accessibilityRole="header" style={styles.center}>
@@ -88,31 +78,31 @@ export function AmountEntry({ title, value, textsFor, extra, remove, onSave }: E
             </View>
           )}
         </View>
-        <View
-          style={styles.amount}
-          onLayout={({ nativeEvent }) => {
-            const { y, height } = nativeEvent.layout;
-            amountPlace.current = { top: y, end: y + height };
-            showAmount();
-          }}
-        >
-          <EntryAmount value={draft} label={title} />
-        </View>
         {remove && (
-          <View
-            style={styles.remove}
-            onLayout={({ nativeEvent }) => {
-              removeEnd.current = nativeEvent.layout.y + nativeEvent.layout.height;
-              showAmount();
-            }}
-          >
-            <Button label={remove.label} variant="text" onPress={remove.onPress} />
+          <View style={styles.remove}>
+            <Button
+              label={remove.label}
+              variant="text"
+              isCompact={isCompact}
+              onPress={remove.onPress}
+            />
           </View>
         )}
       </ScrollView>
-      <View style={styles.keys}>
-        <Keys deleteLabel={t('recordEntry.deleteDigit')} onPress={change} />
-        <Button label={t('common.save')} onPress={() => onSave(readNewest())} />
+      <View style={[styles.amount, isCompact && styles.compactAmount]}>
+        <EntryAmount
+          value={draft}
+          label={title}
+          largestScale={isLarge ? LARGEST_AMOUNT_TEXT : undefined}
+        />
+      </View>
+      <View style={[styles.keys, isCompact && styles.compactKeys]}>
+        <Keys deleteLabel={t('recordEntry.deleteDigit')} isCompact={isCompact} onPress={change} />
+        <Button
+          label={t('common.save')}
+          isCompact={isCompact}
+          onPress={() => onSave(readNewest())}
+        />
       </View>
     </>
   );
@@ -124,7 +114,8 @@ const styles = StyleSheet.create({
   texts: { gap: gap.inline, paddingHorizontal: inset.page },
   center: { textAlign: 'center' },
   space: { opacity: 0 },
-  amount: { paddingHorizontal: inset.row },
+  amount: { gap: gap.stack, paddingHorizontal: inset.row, paddingTop: gap.stack },
+  compactAmount: { gap: 0, paddingTop: 0 },
   remove: { alignSelf: 'center' },
   keys: {
     gap: inset.row,
@@ -132,4 +123,5 @@ const styles = StyleSheet.create({
     paddingTop: gap.stack,
     paddingBottom: inset.row,
   },
+  compactKeys: { gap: gap.inline, paddingTop: gap.inline, paddingBottom: gap.inline },
 });
