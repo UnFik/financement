@@ -18,30 +18,34 @@ export function DoneNotice({
   budgets: readonly PeriodBudget[];
 }) {
   const router = useRouter();
-  const { done, removed, chosen } = useLocalSearchParams<{
+  const { done, removed, chosen, gone } = useLocalSearchParams<{
     done?: Done;
     removed?: string;
     chosen?: string;
+    gone?: string;
   }>();
   const { data: categories } = useCategories();
+  const all = [...(categories?.expense ?? []), ...(categories?.archived ?? [])];
   const selected = budgets.find(({ category }) => category.id === chosen);
-  if (selected) {
+  const deleted = gone ? all.find(({ id }) => id === chosen) : undefined;
+  const chosenText = deleted
+    ? t('syncBudgets.limitGone', { name: nameOfCategory(deleted) })
+    : selected && `${nameOfCategory(selected.category)} ${formatMoney(selected.use.limit)}`;
+  if (chosenText) {
     return (
       <Notice
         kind="success"
         title={t('syncBudgets.chosen')}
-        text={`${nameOfCategory(selected.category)} ${formatMoney(selected.use.limit)}`}
+        text={chosenText}
         action={{
           label: t('common.close'),
-          onPress: () => router.setParams({ chosen: undefined }),
+          onPress: () => router.setParams({ chosen: undefined, gone: undefined }),
         }}
       />
     );
   }
   if (!done) return null;
-  const category = [...(categories?.expense ?? []), ...(categories?.archived ?? [])].find(
-    ({ id }) => id === removed,
-  );
+  const category = all.find(({ id }) => id === removed);
   if (done === 'removed' && !category) return null;
   const values = { period: periodLabel(period) };
   const texts = {

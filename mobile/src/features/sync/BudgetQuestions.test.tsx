@@ -126,6 +126,18 @@ describe('the decision for a limit', () => {
     expect((await limitsOf(first)).food).toBe(3_000_000);
   });
 
+  it('SINK-5: two different amounts show the amount before and the times', async () => {
+    const { first, second } = await budgetPair(team);
+    await setLimit(first, 'food', 3_000_000);
+    await setLimit(second, 'food', 2_300_000);
+    await syncInOrder(second, first);
+
+    await open(first);
+    await openRow(/^Makan & Minum, Batas anggaran, /);
+    await shows(/Sebelumnya Rp 2\.500\.000, lalu diubah di dua HP saat tanpa internet\.$/);
+    expect(screen.getAllByText(/^Diubah .*\d\d\.\d\d$/)).toHaveLength(2);
+  });
+
   it('SINK-5: two different amounts have a mark on the budget card', async () => {
     const { first, second } = await budgetPair(team);
     await setLimit(first, 'food', 3_000_000);
@@ -166,6 +178,8 @@ describe('the decision for a limit', () => {
 
     await open(first);
     await openRow(/^Hiburan, Batas anggaran, 2 jumlah, Pilih$/);
+    await shows(/ditambah di dua HP saat tanpa internet\. Keduanya tidak dijumlahkan\.$/);
+    expect(screen.getAllByText(/^Ditambah .*\d\d\.\d\d$/)).toHaveLength(2);
     await press(/^Pakai Rp 800\.000 dari /);
     await answered();
     expect((await limitsOf(first)).fun).toBe(800_000);
@@ -182,11 +196,30 @@ describe('the decision for a limit', () => {
       await open(first);
       await openRow(/^Hiburan, Batas, diubah dan dihapus, Pilih$/);
       await heading('Pertahankan batas?');
+      await shows(
+        'Batas Hiburan Rp 1.000.000 diubah di HP lain dan dihapus di HP ini saat tanpa internet. Transaksi dan saldo tetap ada.',
+      );
+      screen.getByText('Belum dipakai');
+      expect(screen.queryByText('Tidak ada')).toBeNull();
       await press(button);
       await answered();
       expect((await limitsOf(first)).fun).toBe(button.startsWith('Hapus') ? undefined : 1_200_000);
     },
   );
+
+  it('SINK-5: a deletion chosen from the budgets says which limit is gone', async () => {
+    const { first, second } = await budgetPair(team);
+    await removeLimit(first, 'fun');
+    await setLimit(second, 'fun', 1_200_000);
+    await syncInOrder(second, first);
+
+    await open(first, '/budgets');
+    await press(/^Hiburan, .*Perlu dipilih/);
+    await press('Hapus batas di semua HP');
+    await expectPath(/^\/budgets$/);
+    await shows('Batas dipilih');
+    await shows('Hiburan dihapus');
+  });
 
   it('SINK-5: the list of decisions counts a record and a limit', async () => {
     const { first, second, wallet } = await budgetPair(team);
@@ -215,7 +248,9 @@ describe('the decision for a limit with large text', () => {
     setTextSize(2);
     await open(first);
     await openRow(/^Makan & Minum, Batas anggaran, 2 jumlah, Pilih$/);
-    await fireEvent.press(await screen.findByRole('radio', { name: /^Rp 3\.000\.000, HP ini$/ }));
+    await fireEvent.press(
+      await screen.findByRole('radio', { name: /^Rp 3\.000\.000, HP ini, .*\d\d\.\d\d$/ }),
+    );
     await press('Pakai Rp 3.000.000');
     await answered();
   });
@@ -284,6 +319,20 @@ describe('the decision for a move', () => {
     expect(screen.queryByRole('button', { name: /^Makan & Minum, .*Perlu dipilih/ })).toBeNull();
   });
 
+  it('SINK-5: a move chosen from the budgets says which limit is used', async () => {
+    const { first, second } = await budgetPair(team);
+    await move(first, 'fun');
+    await move(second, 'travel');
+    await syncInOrder(second, first);
+
+    await open(first, '/budgets');
+    await press(/^Hiburan, .*Perlu dipilih/);
+    await press('Pakai dari Hiburan');
+    await expectPath(/^\/budgets$/);
+    await shows('Batas dipilih');
+    await shows('Hiburan Rp 820.000');
+  });
+
   it('SINK-5: three moves from different sources', async () => {
     const { first, second, third } = await phonesOfThree();
     await move(first, 'fun');
@@ -294,6 +343,9 @@ describe('the decision for a move', () => {
     await open(first);
     await heading('1 data perlu dipilih');
     await press('Pindah batas, Untuk Makan & Minum, 3 sumber, Pilih');
+    await card(/^Dari Hiburan, [^,]+, HP ini, [^,]*\d\d\.\d\d, /);
+    await card(/^Dari Transportasi, /);
+    await card(/^Dari Belanja Harian, /);
     await press('Pakai dari Belanja Harian');
     await answered();
     expect(await limitsOf(first)).toMatchObject({
@@ -440,6 +492,16 @@ describe('the decision for refunds', () => {
     }
   });
 
+  it('AKSES-1: the refunds of an expense name their phone', async () => {
+    const { first, second, expense } = await phonesWithExpense();
+    await refundFrom(first, expense, 60_000);
+    await refundFrom(second, expense, 70_000);
+    await syncInOrder(second, first);
+
+    await open(first, `/records/${expense}`);
+    await card(/HP lain, 21 Des/);
+  });
+
   it('SINK-6: three refunds that are too much', async () => {
     const { first, second, third, wallet } = await phonesOfThree();
     const expense = await spendIn(first, wallet, 'fun', 100_000);
@@ -455,6 +517,23 @@ describe('the decision for refunds', () => {
     expect(screen.getAllByRole('radio')).toHaveLength(3);
   });
 
+  it('ANG-8: the maximum is not less than zero with three refunds', async () => {
+    const { first, second, third, wallet } = await phonesOfThree();
+    const expense = await spendIn(first, wallet, 'fun', 100_000);
+    await mustSync(first, second, third);
+    await refundFrom(first, expense, 60_000);
+    await refundFrom(second, expense, 70_000);
+    await refundFrom(third, expense, 50_000);
+    await mustSync(second, third, first);
+
+    await open(first);
+    await openRow(/, Dana kembali, lebih dari belanja, Pilih$/);
+    await fireEvent.press(await screen.findByRole('radio', { name: /^Rp 50\.000, / }));
+    await press('Ubah Rp 50.000');
+    await shows(/^Paling banyak Rp 0\./);
+    expect(screen.queryByText(/-Rp|−Rp/)).toBeNull();
+  });
+
   it.each(['Pertahankan keduanya', 'Hapus keduanya di semua HP'])(
     'SINK-6: a refund against the deletion of the expense, %s',
     async (button) => {
@@ -466,6 +545,8 @@ describe('the decision for refunds', () => {
       await open(first);
       await openRow(/, Belanja dihapus, dana kembali baru, Pilih$/);
       await heading('Pertahankan keduanya?');
+      await shows(/ dihapus di HP lain\. HP ini mencatat Rp 40\.000 kembali /);
+      screen.getByText('Dihapus di HP lain');
       await press(button);
       await answered();
     },
@@ -480,6 +561,10 @@ describe('the decision for refunds', () => {
     await open(first);
     await openRow(/, Dana kembali, lebih dari belanja, Pilih$/);
     await card(/^Dana kembali, Tidak dihitung dulu, \+Rp 80\.000$/);
+    await shows(
+      / diubah dari Rp 100\.000 jadi Rp 50\.000 di HP lain\. HP ini mencatat Rp 80\.000 /,
+    );
+    screen.getByText('Diubah di HP lain');
     screen.getByRole('button', { name: 'Ubah dana kembali' });
     screen.getByRole('button', { name: 'Ubah belanja' });
     await press('Hapus dana kembali');

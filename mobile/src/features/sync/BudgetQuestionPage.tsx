@@ -11,12 +11,13 @@ import type { BudgetQuestion } from '@/data/sync/budgetQuestions';
 import { hasCode } from '@/data/sync/syncRequest';
 import { useChooseBudgetAnswer, type Questions } from '@/hooks/queries/useQuestions';
 import { useDeleteRefund } from '@/hooks/queries/useRefunds';
+import { useChangeTime } from '@/hooks/useChangeTime';
 import { useBack } from '@/hooks/useLeaveAccount';
 import { t } from '@/i18n';
 import { gap, margin } from '@/theme';
 import { BudgetCards } from './BudgetCards';
 import { budgetPage, type BudgetAction } from './budgetViews';
-import { categoryOf, isAboutLimits } from './groupQuestion';
+import { chosenLimit } from './chosenLimit';
 import { VersionPhones } from './VersionPhones';
 
 const LARGE_TEXT = 1.3;
@@ -40,7 +41,8 @@ export function BudgetQuestionPage({
   const goBack = useBack();
   const { from } = useLocalSearchParams<{ from?: string }>();
   const { fontScale } = useWindowDimensions();
-  const page = budgetPage(question, data, fontScale >= LARGE_TEXT);
+  const changeTime = useChangeTime();
+  const page = budgetPage(question, data, fontScale >= LARGE_TEXT, (time) => changeTime(time).text);
   const choice = useChooseBudgetAnswer();
   const deletion = useDeleteRefund();
   const [selectedId, setSelectedId] = useState<string | undefined>(page.firstRadio);
@@ -53,11 +55,9 @@ export function BudgetQuestionPage({
   const isBusy = choice.isPending || deletion.isPending;
 
   const leave = (optionId: string) => {
-    if (from === 'budgets' && isAboutLimits(question)) {
-      router.dismissTo({
-        pathname: '/budgets',
-        params: { period: question.periodStart, chosen: categoryOf(question) },
-      });
+    const chosen = from === 'budgets' ? chosenLimit(question, data, optionId) : null;
+    if (chosen) {
+      router.dismissTo({ pathname: '/budgets', params: chosen });
       return;
     }
     if (from === 'start' && question.kind === 'start_day') {

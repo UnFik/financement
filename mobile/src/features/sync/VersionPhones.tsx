@@ -9,6 +9,8 @@ import type { Look } from './questionVersions';
 const PHONE_HEIGHT = 280;
 const PHONE_WIDTH = 220;
 
+type TimeKind = 'changed' | 'added' | 'plain';
+
 export interface PhoneView {
   readonly id: string;
   readonly phone: string;
@@ -16,6 +18,7 @@ export interface PhoneView {
   readonly value: string;
   readonly others: readonly string[];
   readonly time: number | null;
+  readonly timeKind?: TimeKind;
   readonly isDeleted: boolean;
   readonly state: string;
   readonly isInUse: boolean;
@@ -36,7 +39,8 @@ function VersionPhone({ view }: { view: PhoneView }) {
   const { colors } = useTheme();
   const changeTime = useChangeTime();
   const { isDeleted, isInUse, phone, look, time, caption, value, others, state } = view;
-  const timeText = time === null ? null : versionTime(changeTime(time), isDeleted);
+  const kind = isDeleted ? 'plain' : (view.timeKind ?? 'changed');
+  const timeText = time === null ? null : versionTime(changeTime(time), kind);
   return (
     <View
       accessible
@@ -77,8 +81,9 @@ function VersionPhone({ view }: { view: PhoneView }) {
   );
 }
 
-const versionTime = ({ text, isToday }: { text: string; isToday: boolean }, isDeleted: boolean) => {
-  if (!isDeleted) return t('syncQuestions.changedAt', { time: text });
+const versionTime = ({ text, isToday }: { text: string; isToday: boolean }, kind: TimeKind) => {
+  if (kind === 'changed') return t('syncQuestions.changedAt', { time: text });
+  if (kind === 'added') return t('syncBudgets.addedAt', { time: text });
   return isToday ? t('syncQuestions.deletedAt', { time: text }) : text;
 };
 

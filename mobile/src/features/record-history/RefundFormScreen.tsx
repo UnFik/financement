@@ -145,8 +145,8 @@ function RefundForm({ expense, refunds, refund }: RefundFormProps) {
   }
 
   const remaining = refund ? addMoney(left.amount, refund.amount) : left.amount;
-  const maximum =
-    refund?.isCounted && compareMoney(refund.amount, remaining) > 0 ? refund.amount : remaining;
+  const fits = remaining.amount > 0 ? remaining : zeroMoney;
+  const maximum = refund?.isCounted && compareMoney(refund.amount, fits) > 0 ? refund.amount : fits;
   const total =
     expense.kind === 'split'
       ? expense.parts.find((part) => part.category.id === categoryId)!.amount

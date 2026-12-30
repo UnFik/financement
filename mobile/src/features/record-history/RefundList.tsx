@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { ListRow } from '@/components/ListRow';
 import { Notice } from '@/components/Notice';
+import { phoneLabel } from '@/components/phoneLabel';
 import type { ExpenseRefunds } from '@/data/records/refunds';
 import { partsOf } from '@/domain/localDate';
 import { formatMoney, sumMoney, type Money } from '@/domain/money';
@@ -25,6 +26,7 @@ export function RefundList({ data, total, isSplit }: RefundListProps) {
     data.left.map(({ amount }) => amount),
     total.currency,
   );
+  const hasOtherPhone = data.refunds.some(({ isThisPhone }) => !isThisPhone);
   return (
     <View>
       <View style={styles.heading}>
@@ -36,7 +38,8 @@ export function RefundList({ data, total, isSplit }: RefundListProps) {
         </AppText>
       </View>
       {data.refunds.map((refund) => {
-        const date = formatDay(partsOf(refund.date), partsOf(today), 'dayMonth');
+        const day = formatDay(partsOf(refund.date), partsOf(today), 'dayMonth');
+        const date = hasOtherPhone ? `${phoneLabel(data.refunds, refund)}, ${day}` : day;
         return (
           <ListRow
             key={refund.id}

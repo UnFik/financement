@@ -1,4 +1,5 @@
 import { categoryChoice } from '@/components/CategoryPanel';
+import { phoneLabel as phoneText, thisPhoneFirst } from '@/components/phoneLabel';
 import type { IconName } from '@/components/Icon';
 import type { IconTone } from '@/components/IconTile';
 import type {
@@ -9,6 +10,7 @@ import type {
 } from '@/data/sync/budgetQuestions';
 import type { PhoneOfChange } from '@/data/sync/phoneOfItem';
 import type { QuestionRefund } from '@/data/sync/refundQuestions';
+import type { CategoryLabel } from '@/data/types';
 import { partsOf, type LocalDate } from '@/domain/localDate';
 import { formatMoney, sumMoney, zeroMoney, type Money } from '@/domain/money';
 import { periodAfter, periodAt, previewStartDay, type Period } from '@/domain/period';
@@ -37,7 +39,7 @@ export type BudgetAction =
 
 export interface BudgetChoice {
   readonly label: string;
-  readonly variant?: 'second';
+  readonly variant?: 'second' | 'text';
   readonly action: BudgetAction;
 }
 
@@ -109,19 +111,24 @@ function categoryName(data: Questions, id: string): string {
   return category ? nameOfCategory(category) : t('syncQuestions.unknown');
 }
 
-function categoryLook(data: Questions, id: string): Look {
-  const choice = categoryChoice({ id: '', name: '', icon: categoryOf(data, id)?.icon ?? 'other' });
+const lookOfIcon = (icon: string): Look => {
+  const choice = categoryChoice({ id: '', name: '', icon });
   return {
     icon: choice.icon ?? ('category' as IconName),
     tone: choice.tone ?? ('lilac' as IconTone),
   };
-}
+};
 
-function phoneText(options: readonly PhoneOfChange[], option: PhoneOfChange): string {
-  if (option.isThisPhone) return t('syncQuestions.thisPhone');
-  const isPair = options.length === 2 && options.some(({ isThisPhone }) => isThisPhone);
-  return (isPair ? null : option.phoneName) ?? t('sync.otherPhone');
-}
+const categoryLook = (data: Questions, id: string): Look =>
+  lookOfIcon(categoryOf(data, id)?.icon ?? 'other');
+
+const expenseLook = (category: CategoryLabel | null): Look =>
+  category ? lookOfIcon(category.icon) : { icon: 'split', tone: 'orange' };
+
+export type TimeText = (time: number) => string;
+
+const phoneAndTime = (phone: string, time: number | null, timeText: TimeText) =>
+  time === null ? phone : `${phone}, ${timeText(time)}`;
 
 const rangeText = ({ start, end }: Period) => formatDateRange(partsOf(start), partsOf(end));
 
@@ -206,8 +213,16 @@ function limitPage(
   question: QuestionOf<'limit' | 'duplicate'>,
   data: Questions,
   isList: boolean,
+  timeText: TimeText,
 ): BudgetPageView {
-  const { options, categoryId, periodStart, shownId } = question;
+  const { categoryId, periodStart, shownId } = question;
+  const options = thisPhoneFirst(question.options);
+  const isAdded = question.kind === 'limit' && question.isAdded;
+  const previous =
+    question.kind === 'limit' && question.previousAmount
+      ? formatMoney(question.previousAmount)
+      : null;
+  const timeKind = question.kind === 'duplicate' ? 'plain' : isAdded ? 'added' : 'changed';
   const name = categoryName(data, categoryId);
   const isDeletion = options.some(({ isDeleted }) => isDeleted);
   const phone = (option: VersionOption) => phoneText(options, option);
@@ -229,8 +244,14 @@ function limitPage(
     };
   };
   const stateOf = (option: VersionOption) => {
-    if (isDeletion) return t(option.isDeleted ? 'syncQuestions.gone' : 'syncQuestions.exists');
+    if (isDeletion) return t(option.isDeleted ? 'syncQuestions.notInUse' : 'syncQuestions.exists');
     return t(option.id === shownId ? 'syncQuestions.inUse' : 'syncQuestions.notInUse');
+  };
+  const textOf = () => {
+    const values = { name, period, phones };
+    if (question.kind === 'duplicate' || isAdded) return t('syncBudgets.addedText', values);
+    if (!previous) return t('syncBudgets.changedText', values);
+    return t('syncBudgets.changedFromText', { ...values, value: previous });
   };
   const changed = kept[0];
   const deleted = options.find(({ isDeleted }) => isDeleted);
@@ -240,16 +261,11 @@ function limitPage(
     text:
       isDeletion && changed && deleted
         ? t('syncBudgets.deletedText', {
-            name,
-            period,
+            name: previous ? `${name} ${previous}` : name,
             changed: phone(changed),
             deleted: phone(deleted),
           })
-        : t(question.kind === 'duplicate' ? 'syncBudgets.addedText' : 'syncBudgets.changedText', {
-            name,
-            period,
-            phones,
-          }),
+        : textOf(),
     info: isDeletion
       ? t('syncBudgets.keepInfo', { value: changed ? amount(changed) : '' })
       : t('syncQuestions.usedByAll', { value: shown ? amount(shown) : '' }),
@@ -261,17 +277,23 @@ function limitPage(
           caption: t('syncBudgets.limit'),
           value: option.isDeleted ? t('syncQuestions.deleted') : amount(option),
           others: [],
-          time: null,
+          time: option.time,
+          timeKind,
           isDeleted: option.isDeleted,
           state: stateOf(option),
           isInUse: isDeletion ? option.isDeleted : option.id === shownId,
-          look: categoryLook(data, categoryId),
+          look: option.isDeleted
+            ? ({ icon: 'delete', tone: 'grey' } as const)
+            : categoryLook(data, categoryId),
         })),
     radios: isList
       ? options.map((option) => ({
           id: option.id,
           title: option.isDeleted ? t('syncBudgets.deleteLimit') : amount(option),
-          detail: [phone(option), option.id === shownId && t('syncQuestions.inUse')]
+          detail: [
+            phoneAndTime(phone(option), option.time, timeText),
+            option.id === shownId && t('syncQuestions.inUse'),
+          ]
             .filter(Boolean)
             .join('. '),
           look: phoneLook(option.isDeleted),
@@ -286,18 +308,30 @@ function limitPage(
   };
 }
 
-function movePage(question: QuestionOf<'move'>, data: Questions): BudgetPageView {
+function movePage(
+  question: QuestionOf<'move'>,
+  data: Questions,
+  timeText: TimeText,
+): BudgetPageView {
   const preview = data.budget.moves.get(question.id) as MovePreview;
   const moves = question.options.filter(isMove);
   const isSources = moves.length === question.options.length;
   const [first] = moves;
   const target = categoryName(data, first?.targetCategoryId ?? '');
-  const optionPhones = question.options.map((option) =>
-    isMove(option) ? option : (option.limits[0] ?? { phoneName: null, isThisPhone: false }),
-  );
-  const views = question.options.map((option, index) => {
+  const originOf = (option: MoveOption | KeptLimitsOption) =>
+    isMove(option)
+      ? option
+      : (option.limits[0] ?? { phoneName: null, isThisPhone: false, time: null });
+  const optionPhones = question.options.map(originOf);
+  const listed = isSources ? thisPhoneFirst(moves) : question.options;
+  const orderOf = (id: string) => {
+    if (id === first?.targetCategoryId) return -1;
+    return data.categories.findIndex((category) => category.id === id);
+  };
+  const views = listed.map((option) => {
     const lines = preview.options.find(({ id }) => id === option.id);
-    const phone = phoneText(optionPhones, optionPhones[index]!);
+    const origin = originOf(option);
+    const phone = phoneAndTime(phoneText(optionPhones, origin), origin.time, timeText);
     const change = isMove(option)
       ? t('syncBudgets.movedFrom', {
           value: formatMoney(option.amount),
@@ -326,11 +360,13 @@ function movePage(question: QuestionOf<'move'>, data: Questions): BudgetPageView
         id: option.id,
         title,
         state: t(lines?.isUsed ? 'syncQuestions.inUse' : 'syncQuestions.notInUse'),
-        detail: `${phone}. ${change}`,
-        lines: (lines?.lines ?? []).map(({ categoryId, amount }) => ({
-          label: categoryName(data, categoryId),
-          value: amount ? formatMoney(amount) : t('syncQuestions.deleted'),
-        })),
+        detail: isSources ? phone : `${phone}. ${change}`,
+        lines: [...(lines?.lines ?? [])]
+          .sort((one, other) => orderOf(one.categoryId) - orderOf(other.categoryId))
+          .map(({ categoryId, amount }) => ({
+            label: categoryName(data, categoryId),
+            value: amount ? formatMoney(amount) : t('syncQuestions.deleted'),
+          })),
         isUsed: lines?.isUsed ?? false,
       },
     };
@@ -363,8 +399,13 @@ function movePage(question: QuestionOf<'move'>, data: Questions): BudgetPageView
 
 const atStart = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
-function startDayPage(question: QuestionOf<'start_day'>, data: Questions): BudgetPageView {
-  const { options, shownId } = question;
+function startDayPage(
+  question: QuestionOf<'start_day'>,
+  data: Questions,
+  timeText: TimeText,
+): BudgetPageView {
+  const { shownId } = question;
+  const options = thisPhoneFirst(question.options);
   const { history, today } = data.budget;
   const periodsOf = (day: number) => {
     const preview = previewStartDay(history, day, today);
@@ -384,7 +425,7 @@ function startDayPage(question: QuestionOf<'start_day'>, data: Questions): Budge
         id: option.id,
         title: t('settings.startDayValue', { day: option.startDay }),
         state: t(option.id === shownId ? 'syncQuestions.inUse' : 'syncQuestions.notInUse'),
-        detail: phoneText(options, option),
+        detail: phoneAndTime(phoneText(options, option), option.time, timeText),
         lines: [
           { label: t('syncBudgets.transition'), value: rangeText(transition) },
           { label: t('syncBudgets.next'), value: rangeText(next) },
@@ -404,8 +445,10 @@ function refundPage(
   question: QuestionOf<'refund'>,
   data: Questions,
   isList: boolean,
+  timeText: TimeText,
 ): BudgetPageView {
-  const { options, shownId } = question;
+  const { shownId } = question;
+  const options = thisPhoneFirst(question.options);
   const name = data.budget.expenseNames.get(question.expenseId) ?? '';
   const isDeletion = options.some(({ isDeleted }) => isDeleted);
   const amount = (value: Money) => formatMoney(value);
@@ -439,7 +482,7 @@ function refundPage(
           caption: t('recordHistory.refundRow'),
           value: option.isDeleted ? t('syncQuestions.deleted') : amount(option.amount),
           others: option.isDeleted ? [] : [dayText(option.date, data.budget.today)],
-          time: null,
+          time: option.time,
           isDeleted: option.isDeleted,
           state: t(option.id === shownId ? 'syncQuestions.inUse' : 'syncQuestions.notInUse'),
           isInUse: option.id === shownId,
@@ -450,7 +493,7 @@ function refundPage(
           id: option.id,
           title: option.isDeleted ? t('syncQuestions.deleteAll') : amount(option.amount),
           detail: [
-            phoneText(options, option),
+            phoneAndTime(phoneText(options, option), option.time, timeText),
             !option.isDeleted && dayText(option.date, data.budget.today),
             option.id === shownId && t('syncQuestions.inUse'),
           ]
@@ -477,16 +520,20 @@ function refundRecordRow(refund: QuestionRefund, data: Questions, mark?: string)
 
 function expenseRow(
   question: QuestionOf<'refunds' | 'refunded_deletion'>,
-  mark?: string,
+  note: { readonly mark?: string; readonly detail?: string },
 ): BudgetRecordRow {
   return {
     key: question.expenseId,
     title: question.name,
-    mark,
+    ...note,
     amount: formatMoney({ ...question.amount, amount: -question.amount.amount }),
-    look: { icon: 'category', tone: 'orange' },
+    look: expenseLook(question.category),
   };
 }
+
+const distinctPhones = (phones: readonly PhoneOfChange[]) => [
+  ...new Map(phones.map((phone) => [`${phone.isThisPhone} ${phone.phoneName}`, phone])).values(),
+];
 
 function oneRefundPage(
   question: QuestionOf<'refunds'>,
@@ -494,16 +541,35 @@ function oneRefundPage(
   data: Questions,
 ): BudgetPageView {
   const { id: refundId } = refund;
+  const { changedBy, previousAmount } = question;
+  const phones = distinctPhones(changedBy ? [changedBy, refund] : [refund]);
+  const changed = changedBy && phoneText(phones, changedBy);
   return {
     header: t('syncBudgets.headerRefund'),
     title: t('syncBudgets.tooMuchTitle'),
-    text: t('syncBudgets.smallerText', {
-      name: question.name,
-      amount: formatMoney(question.amount),
-      value: formatMoney(refund.amount),
-    }),
+    text:
+      changed && previousAmount
+        ? t('syncBudgets.smallerChangedText', {
+            name: question.name,
+            before: formatMoney(previousAmount),
+            amount: formatMoney(question.amount),
+            changed,
+            recorded: phoneText(phones, refund),
+            value: formatMoney(refund.amount),
+          })
+        : t('syncBudgets.smallerText', {
+            name: question.name,
+            amount: formatMoney(question.amount),
+            value: formatMoney(refund.amount),
+          }),
     info: t('syncBudgets.smallerInfo', { value: formatMoney(refund.amount) }),
-    rows: [expenseRow(question), refundRecordRow(refund, data, t('syncBudgets.notCounted'))],
+    rows: [
+      expenseRow(
+        question,
+        changed ? { detail: t('syncBudgets.changedOn', { phone: changed }) } : {},
+      ),
+      refundRecordRow(refund, data, t('syncBudgets.notCounted')),
+    ],
     choices: () => [
       { label: t('syncBudgets.changeRefund'), action: { type: 'editRefund', refundId } },
       {
@@ -513,15 +579,20 @@ function oneRefundPage(
       },
       {
         label: t('syncBudgets.deleteRefund'),
-        variant: 'second',
+        variant: 'text',
         action: { type: 'deleteRefund', refundId },
       },
     ],
   };
 }
 
-function tooMuchPage(question: QuestionOf<'refunds'>, data: Questions): BudgetPageView {
-  const { refunds, name, amount } = question;
+function tooMuchPage(
+  question: QuestionOf<'refunds'>,
+  data: Questions,
+  timeText: TimeText,
+): BudgetPageView {
+  const { name, amount } = question;
+  const refunds = thisPhoneFirst(question.refunds);
   const [only, ...rest] = refunds;
   if (only && rest.length === 0) return oneRefundPage(question, only, data);
   const counted = total(refunds.filter(({ isCounted }) => isCounted).map((it) => it.amount));
@@ -543,11 +614,10 @@ function tooMuchPage(question: QuestionOf<'refunds'>, data: Questions): BudgetPa
       id: refund.id,
       title: formatMoney(refund.amount),
       detail: [
-        phoneText(refunds, refund),
-        dayText(refund.date, data.budget.today),
+        phoneAndTime(phoneText(refunds, refund), refund.time, timeText),
         t(refund.isCounted ? 'syncBudgets.counted' : 'syncBudgets.notCounted'),
       ].join('. '),
-      look: refundLook,
+      look: phoneLook(false),
     })),
     firstRadio: refunds.find(({ isCounted }) => !isCounted)?.id,
     choices: (selectedId) =>
@@ -571,24 +641,35 @@ function expenseDeletedPage(
   question: QuestionOf<'refunded_deletion'>,
   data: Questions,
 ): BudgetPageView {
-  const { refunds, name, options } = question;
+  const { name, options, deletedBy } = question;
+  const refunds = thisPhoneFirst(question.refunds);
   const value = formatMoney(total(refunds.map((refund) => refund.amount)));
-  const isFromHere = refunds.some(({ isThisPhone }) => isThisPhone);
+  const isFromHere = refunds.every(({ isThisPhone }) => isThisPhone);
+  const phones = distinctPhones(deletedBy ? [deletedBy, ...refunds] : refunds);
+  const deleted = deletedBy && phoneText(phones, deletedBy);
+  const textOf = () => {
+    if (deletedBy?.isThisPhone) return t('syncBudgets.expenseKeptText', { name, value });
+    if (deleted && isFromHere) {
+      return t('syncBudgets.expenseDeletedText', { name, value, phone: deleted });
+    }
+    return t('syncBudgets.expenseUnknownText', { name, value });
+  };
   return {
     header: t('syncBudgets.headerExpenseDeleted'),
     title: t('syncBudgets.keepBothTitle'),
-    text: t(isFromHere ? 'syncBudgets.expenseDeletedText' : 'syncBudgets.expenseKeptText', {
-      name,
-      value,
-    }),
+    text: textOf(),
     info: t('syncBudgets.keepBothInfo'),
     rows: [
-      expenseRow(question, t('syncQuestions.deleted')),
+      expenseRow(question, {
+        mark: deleted
+          ? t('syncQuestions.deletedOn', { phone: deleted })
+          : t('syncQuestions.deleted'),
+      }),
       ...refunds.map((refund) =>
         refundRecordRow(
           refund,
           data,
-          t('syncBudgets.recordedOn', { phone: phoneText(refunds, refund) }),
+          t('syncBudgets.recordedOn', { phone: phoneText(phones, refund) }),
         ),
       ),
     ],
@@ -609,21 +690,22 @@ export function budgetPage(
   question: BudgetQuestion,
   data: Questions,
   isLargeText: boolean,
+  timeText: TimeText,
 ): BudgetPageView {
   switch (question.kind) {
     case 'limit':
     case 'duplicate':
-      return limitPage(question, data, isLargeText || question.options.length > 2);
+      return limitPage(question, data, isLargeText || question.options.length > 2, timeText);
     case 'move':
-      return movePage(question, data);
+      return movePage(question, data, timeText);
     case 'group':
       return groupPage(question, data);
     case 'start_day':
-      return startDayPage(question, data);
+      return startDayPage(question, data, timeText);
     case 'refund':
-      return refundPage(question, data, isLargeText || question.options.length > 2);
+      return refundPage(question, data, isLargeText || question.options.length > 2, timeText);
     case 'refunds':
-      return tooMuchPage(question, data);
+      return tooMuchPage(question, data, timeText);
     case 'refunded_deletion':
       return expenseDeletedPage(question, data);
   }

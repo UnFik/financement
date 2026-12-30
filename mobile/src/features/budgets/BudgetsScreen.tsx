@@ -66,6 +66,7 @@ export function BudgetsScreen() {
                   done: undefined,
                   warned: undefined,
                   chosen: undefined,
+                  gone: undefined,
                 })
               }
               onNext={() =>
@@ -74,6 +75,7 @@ export function BudgetsScreen() {
                   done: undefined,
                   warned: undefined,
                   chosen: undefined,
+                  gone: undefined,
                 })
               }
             />

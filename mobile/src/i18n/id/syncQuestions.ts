@@ -100,11 +100,15 @@ export const syncQuestions = {
 export const syncBudgets = {
   addedText:
     'Batas %{name}, %{period}, ditambah di %{phones} HP saat tanpa internet. Keduanya tidak dijumlahkan.',
+  addedAt: 'Ditambah %{time}',
   changeAmount: 'Ubah %{value}',
   changeExpense: 'Ubah belanja',
   changeLimit: 'Ubah batas',
   changeRefund: 'Ubah dana kembali',
   changedText: 'Batas %{name}, %{period}, diubah di %{phones} HP saat tanpa internet.',
+  changedFromText:
+    'Batas %{name}, %{period}. Sebelumnya %{value}, lalu diubah di %{phones} HP saat tanpa internet.',
+  changedOn: 'Diubah di %{phone}',
   chosen: 'Batas dipilih',
   chosenStartDay: 'Awal bulan dipilih',
   chosenStartDayText: 'Semua HP memakai tanggal %{day}.',
@@ -114,11 +118,13 @@ export const syncBudgets = {
   deleteLimit: 'Hapus batas di semua HP',
   deleteRefund: 'Hapus dana kembali',
   deletedText:
-    'Batas %{name}, %{period}, diubah di %{changed} dan dihapus di %{deleted} saat tanpa internet. Transaksi dan saldo tetap ada.',
+    'Batas %{name} diubah di %{changed} dan dihapus di %{deleted} saat tanpa internet. Transaksi dan saldo tetap ada.',
   expenseDeletedText:
-    '%{name} dihapus di HP lain. HP ini mencatat %{value} kembali untuk belanja itu saat tanpa internet.',
+    '%{name} dihapus di %{phone}. HP ini mencatat %{value} kembali untuk belanja itu saat tanpa internet.',
   expenseKeptText:
     '%{name} dihapus, tetapi HP lain mencatat %{value} kembali untuk belanja itu saat tanpa internet.',
+  expenseUnknownText:
+    '%{name} dihapus. Dana kembali %{value} dicatat untuk belanja itu saat tanpa internet.',
   fromSource: 'Dari %{name}',
   header: 'Pilih batas',
   headerDeleted: 'Batas dihapus',
@@ -157,6 +163,8 @@ export const syncBudgets = {
   rowSources: 'Untuk %{name}, %{count} sumber',
   rowStartDay: 'Tanggal %{days}',
   rowTooMuch: 'Dana kembali, lebih dari belanja',
+  smallerChangedText:
+    '%{name} diubah dari %{before} jadi %{amount} di %{changed}. %{recorded} mencatat %{value} kembali saat tanpa internet.',
   smallerInfo:
     '%{value} belum menambah saldo dan belum mengurangi pemakaian anggaran. Ubah salah satunya supaya cocok.',
   smallerText:
