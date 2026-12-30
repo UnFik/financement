@@ -14,6 +14,16 @@ const localItems = `
   UNION ALL
   SELECT 'record', id FROM records WHERE transfer_id IS NULL
   UNION ALL
+  SELECT 'bill', id FROM bills
+  UNION ALL
+  SELECT 'due', id FROM bill_dues
+  UNION ALL
+  SELECT 'payment', id FROM bill_payments
+  UNION ALL
+  SELECT 'routine', id FROM routines
+  UNION ALL
+  SELECT 'routine_period', id FROM routine_periods
+  UNION ALL
   SELECT 'refund', id FROM refunds
   UNION ALL
   SELECT 'start_day', id FROM start_day
