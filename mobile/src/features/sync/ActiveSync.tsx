@@ -129,7 +129,7 @@ export function ActiveSync({ status, count }: { status: SyncStatus; count: numbe
     (asks === 'running' ||
       (activity.isRunning && (status.unsentCount > 0 || status.lastSyncAt === null)));
   const today = useToday();
-  const { data, error } = useQuestions();
+  const { data, error, isFetchedAfterMount } = useQuestions();
   if (error) throw error;
   const questions = data?.questions.map((question) => showQuestion(question, data, today)) ?? [];
   const budgets = data?.budget.questions.map((question) => budgetRow(question, data)) ?? [];
@@ -141,6 +141,8 @@ export function ActiveSync({ status, count }: { status: SyncStatus; count: numbe
     : state;
   const isTrouble = !isSending && !isOffline && (status.problems.length > 0 || activity.trouble);
   useAnnouncement(asks === 'no' ? undefined : headline.title);
+
+  if (!isFetchedAfterMount) return null;
 
   const startSync = async () => {
     if (asks === 'running') return;

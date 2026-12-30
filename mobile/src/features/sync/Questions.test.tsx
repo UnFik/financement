@@ -3,7 +3,7 @@ import { Dimensions } from 'react-native';
 import { changeRecord, getRecord } from '@/data/records/recordRepository';
 import { deleteRecord, listDeletedRecords } from '@/data/records/trash';
 import { checkAccount } from '@/data/server/accountRepository';
-import { listQuestions } from '@/data/sync/questions';
+import * as questionData from '@/data/sync/questions';
 import { parseLocalDate } from '@/domain/localDate';
 import { rupiah } from '@/domain/money';
 import { expectPath, refreshApp } from '@/test/startApp';
@@ -58,6 +58,59 @@ async function changeAndDeletion(order: 'first' | 'second' = 'second') {
   await mustSync(start, end, start);
   return phones;
 }
+
+function holdList() {
+  const read = questionData.listQuestions;
+  let release = () => {};
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const spy = jest
+    .spyOn(questionData, 'listQuestions')
+    .mockImplementation((context) => gate.then(() => read(context)));
+  return {
+    release: () => {
+      release();
+      spy.mockRestore();
+    },
+  };
+}
+
+const showsSynced = () =>
+  screen.findByText('Semua sudah tersinkron', {}, { timeout: 1_000 }).then(
+    () => true,
+    () => false,
+  );
+
+describe('the list of questions', () => {
+  it('The list of questions is not ready', async () => {
+    const { first, second } = await twoAmounts();
+    await mustSync(second, first, second);
+    await checkAccount(first.context);
+    const list = holdList();
+    await openSync(first);
+    expect(await showsSynced()).toBe(false);
+    list.release();
+    await heading('1 catatan perlu dipilih');
+  });
+
+  it('The list of questions is not ready: the page opens again with an old list', async () => {
+    const { first, second } = await twoAmounts();
+    await checkAccount(first.context);
+    await openSync(first, '/account');
+    await press('Lanjut ke sinkronisasi');
+    await heading('Semua sudah tersinkron');
+    await press('Kembali');
+    await expectPath(/^\/account$/);
+    await mustSync(second, first);
+    const list = holdList();
+    await press('Lanjut ke sinkronisasi');
+    await expectPath(/^\/account\/sync$/);
+    expect(await showsSynced()).toBe(false);
+    list.release();
+    await heading('1 catatan perlu dipilih');
+  });
+});
 
 describe('two versions of a record', () => {
   it('SINK-5: shows the version that arrived first, and saves the selection', async () => {
@@ -251,7 +304,7 @@ describe('two versions of a record', () => {
     await press(/^Pakai Rp\s25\.000 dari HP ini$/);
     await shows('Versinya baru berubah');
     await waitFor(() => screen.getByRole('radio', { name: /^Rp\s35\.000, / }));
-    expect((await listQuestions(first.context))[0]?.versions).toHaveLength(3);
+    expect((await questionData.listQuestions(first.context))[0]?.versions).toHaveLength(3);
   });
 
   it('SINK-5: a question that another phone answered is closed', async () => {
@@ -378,7 +431,7 @@ describe('the list on "Sinkronisasi"', () => {
     await heading('Mana yang benar?');
     await press('Kembali');
     await heading('2 catatan perlu dipilih');
-    expect(await listQuestions(first.context)).toHaveLength(2);
+    expect(await questionData.listQuestions(first.context)).toHaveLength(2);
     expect(await amountOf(first, id)).toBe(30_000);
     await first.spend(wallet, 'Roti', 5_000);
     await press('Kopi, Nominalnya berbeda, Pilih');
