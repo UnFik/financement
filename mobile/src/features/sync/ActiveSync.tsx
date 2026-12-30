@@ -129,13 +129,15 @@ export function ActiveSync({ status, count }: { status: SyncStatus; count: numbe
     (asks === 'running' ||
       (activity.isRunning && (status.unsentCount > 0 || status.lastSyncAt === null)));
   const today = useToday();
-  const { data, error, isFetchedAfterMount } = useQuestions();
+  const { data, error, isFetching, isFetchedAfterMount } = useQuestions();
   if (error) throw error;
   const questions = data?.questions.map((question) => showQuestion(question, data, today)) ?? [];
   const budgets = data?.budget.questions.map((question) => budgetRow(question, data)) ?? [];
   const bills = data?.bills.map((entry) => billRow(entry, data, today)) ?? [];
-  const state = headlineOf(status, activity, isSending, count);
   const hasQuestions = questions.length + budgets.length + bills.length > 0;
+  const settled = headlineOf(status, activity, isSending, count);
+  const isReading = isFetching && !hasQuestions && settled.picture === 'syncDone';
+  const state = isReading ? headlineOf(status, activity, true, count) : settled;
   const headline: Headline = hasQuestions
     ? questionsHeadline(questions, [...budgets, ...bills], isOffline)
     : state;

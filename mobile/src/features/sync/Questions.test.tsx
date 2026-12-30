@@ -112,6 +112,24 @@ describe('the list of questions', () => {
   });
 });
 
+describe('a sync brings a question while the page is open', () => {
+  it('The list of questions is not ready: the sync brings the question', async () => {
+    const { first, second, id } = await phonesWithRecord(team, 'Kopi', 20_000, 2);
+    await first.change(id, 25_000);
+    await mustSync(first);
+    await checkAccount(first.context);
+    await openSync(first);
+    await heading('Semua sudah tersinkron');
+    await second.change(id, 30_000);
+    await mustSync(second);
+    const list = holdList();
+    await press('Sinkronkan sekarang');
+    expect(await showsSynced()).toBe(false);
+    list.release();
+    await heading('1 catatan perlu dipilih');
+  });
+});
+
 describe('two versions of a record', () => {
   it('SINK-5: shows the version that arrived first, and saves the selection', async () => {
     const { first, second, id, wallet } = await twoAmounts();
