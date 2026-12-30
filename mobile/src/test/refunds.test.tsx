@@ -1,6 +1,7 @@
 import { configure, waitFor, within } from '@testing-library/react-native';
 import { archiveCategory } from '@/data/categories/categoryRepository';
 import { saveAdjustment } from '@/data/records/adjustment';
+import * as recordRepository from '@/data/records/recordRepository';
 import { getRecord, saveRecord } from '@/data/records/recordRepository';
 import { getPeriodTotals } from '@/data/records/recordTotals';
 import { getExpenseRefunds, listDeletedRefunds, saveRefund } from '@/data/records/refunds';
@@ -254,6 +255,31 @@ describe('a new refund', () => {
     await save();
     expect(await find('Semua dana belanja ini sudah kembali.')).toBeOnTheScreen();
     expect(await refundsOf('Sepatu')).toHaveLength(2);
+  });
+
+  it('ANG-8: the form closes after a full refund when the pages read slowly', async () => {
+    await spendOn('Sepatu', 300_000);
+    await openForm('Sepatu');
+    await typeAmount('3', '0', '0', '000');
+    const read = recordRepository.getRecord;
+    const slow = jest.spyOn(recordRepository, 'getRecord').mockImplementation(async (...input) => {
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      return read(...input);
+    });
+    await save();
+
+    expect(await screen.findByText('Pengembalian dana dicatat')).toBeOnTheScreen();
+    await expectPath(/^\/records\/Sepatu$/);
+    slow.mockRestore();
+  });
+
+  it('ANG-8: a direct open of a fully refunded expense tells that all is back', async () => {
+    await spendOn('Sepatu', 300_000);
+    await refundOf('Sepatu', 300_000);
+    await open('/records/Sepatu/refund');
+
+    expect(await find('Semua dana belanja ini sudah kembali.')).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Simpan pengembalian dana' })).toBeNull();
   });
 
   it('ANG-8: nothing is left', async () => {

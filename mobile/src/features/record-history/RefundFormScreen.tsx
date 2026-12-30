@@ -43,13 +43,15 @@ export function RefundFormScreen() {
   const record = useRecord(id);
   const refunds = useExpenseRefunds(id);
   const router = useRouter();
+  const [isOpened, setIsOpened] = useState(false);
+  if (refunds.data?.canRefund && !isOpened) setIsOpened(true);
   const error = record.error ?? refunds.error;
   if (error) throw error;
   if (record.data === undefined || refunds.data === undefined) return null;
 
   const expense = record.data;
   const refund = refunds.data?.refunds.find((one) => one.id === refundId);
-  const isMissing = refundId ? !refund : !refunds.data?.canRefund;
+  const isMissing = refundId ? !refund : !isOpened && !refunds.data?.canRefund;
   if ((expense?.kind !== 'expense' && expense?.kind !== 'split') || !refunds.data || isMissing) {
     return (
       <Page onBack={() => router.back()}>
@@ -163,13 +165,14 @@ function RefundForm({ expense, refunds, refund }: RefundFormProps) {
       : t('recordHistory.refundMaximumText', { amount: formatMoney(maximum) });
   const isZero = amount.amount <= 0;
   const isOver = compareMoney(amount, maximum) > 0;
-  const problem = isOver
+  const mutation = refund ? changing : saving;
+  const entryProblem = isOver
     ? maximumText
     : isZero && isEntered
       ? t('recordHistory.refundAmountZero')
       : undefined;
+  const problem = mutation.isPending ? undefined : entryProblem;
   const expenseDate = formatDay(partsOf(expense.date), partsOf(today), 'dayMonth');
-  const mutation = refund ? changing : saving;
 
   const save = () => {
     if (refund) {
