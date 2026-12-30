@@ -263,6 +263,8 @@ Rincian teknis dari Tech Lead Manager, bisa diubah owner saat pemeriksaan MVP:
 | 153 | Jenis transaksi rutin | Pemasukan dan transfer. Pengeluaran rutin memakai Tagihan. | R-1 |
 | 154 | Tagihan yang salah dibuat | Tidak bisa dihapus, hanya dihentikan. | TAG-16 |
 | 155 | Tanggal periode di Beranda | Ditampilkan bila awal bulan bukan tanggal 1. Contoh: "25 Nov – 24 Des". | UMUM-1, TGL-5 |
+| 156 | Teks tempat sampah | "Terhapus permanen setelah 30 hari. Memulihkan mengembalikan saldo dan anggaran." | CAT-6 |
+| 157 | Batalkan "Lewati periode ini" | Bisa. Periode yang dilewati dibuka dari riwayat dan kembali belum dibayar atau menunggu konfirmasi. | TAG-4, R-1 |
 
 ## Masih terbuka
 
@@ -273,5 +275,4 @@ Tidak ada yang menahan pembuatan kode sampai MVP di server lokal.
 - Akun Rumahweb dan AWS serta domain: sebelum fitur server dibagikan ke orang dekat (nomor 125).
 - Harga paket berbayar: sebelum pembayaran dibuat (nomor 115).
 - Ikon aplikasi: owner memilih satu nomor dari 18 usulan (nomor 116).
-- Teks tempat sampah: "Memulihkan mengembalikan saldo." atau "Memulihkan mengembalikan saldo dan anggaran."
 - SumoPod (nomor 52 dan 113) dipastikan sebelum MVP dibagikan (nomor 130): modelnya menerima gambar, tempat foto diproses diketahui, dan hasil bacanya cukup tepat.
