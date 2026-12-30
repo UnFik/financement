@@ -1,5 +1,95 @@
 # Hasil uji emulator, tahap 2 dan 3
 
+## Uji ulang 30 Desember, build `a2b794d`
+
+### Keputusan
+
+**Tahap 2 dan 3 belum siap masuk `main`.**
+
+| Tahap | Siap? | Alasan |
+|---|---|---|
+| **2** (akun dan sinkronisasi) | **Ya** | QA-20 beres, 12.1 lulus penuh (`u2-22` sampai `u2-27`), pembaruan dari aplikasi lama lulus. |
+| **3** (anggaran dan pengembalian) | **Belum** | Satu cacat Sedang yang baru: **QA-25**. Pertanyaan pindah batas salah bila kategori sumber sudah pernah dipindah pada periode itu. |
+
+Yang menahan hanya QA-25. Tidak ada catatan atau uang yang hilang dalam uji ini.
+
+APK: x86_64 dari salinan bersih commit `a2b794d`, SHA-256 `8ff615a9…d0c24`. Emulator `qa-api26` (Android 8.0, 360 x 640), tanggal 30 Desember 2026, server hanya di `127.0.0.1`, data contoh. Cara uji dan batasnya sama dengan uji pertama di bawah.
+
+### Pembaruan dari aplikasi lama
+
+| Dari | Hasil | Yang diperiksa | Bukti |
+|---|---|---|---|
+| `c70af41` berisi data dan 5 perubahan belum terkirim | **Lulus** | Catatan, saldo, batas, pemindahan dan riwayat tetap sama. 5 perubahan tetap ada lalu terkirim. Migrasi 007 dengan SQLCipher jalan tanpa crash. Yang berbeda hanya teks Tempat sampah (disengaja) dan satu saran tutup yang baru. | `u2-02`, `u2-03-*`, `u2-04` |
+| v0.1.0 (bernama paket baru) | **Lulus** | Saldo Rp 1.915.500, Masuk Rp 1.500.000, Keluar Rp 84.500, transfer dan Tempat sampah sama. Pulihkan dan anggaran jalan. | `u2-18` sampai `u2-21` |
+
+### Keadaan cacat lama
+
+| Cacat | Keadaan | Catatan | Bukti |
+|---|---|---|---|
+| QA-20 HP kosong ditanya "Gabungkan catatan?" | **Beres** | HP yang menekan "Lewati" tidak ditanya dan akun tidak mendapat "Tunai" kosong. Kontrol: satu catatan, dompet yang diganti namanya, dan dompet yang dibuat di perkenalan tetap ditanya, dan tidak ada yang hilang. | `u2-07` sampai `u2-17` |
+| QA-17 "Hapus biaya" tidak terlihat | **Beres** | Terlihat tanpa menggeser pada teks 100% dan 200%. | `u2-102`, `u2-103` |
+| QA-18 Nominal panel terpotong pada 200% | **Beres** | Saldo awal, biaya, bagi kategori, batas dan pengembalian: nominal awal utuh, semua tombol angka dan "Simpan" terjangkau. Nominal panjang Rp 123.456.789 juga utuh. Catatan kecil: pada panel biaya transfer yang sudah tersimpan, judul terpotong separuh saat baru dibuka dan terlihat sesudah geser sedikit. | `u2-103` sampai `u2-111` |
+| QA-21 Halaman tidak menutup sesudah dana kembali penuh | **Beres** | Kembali ke detail belanja dengan pesan berhasil, 2 dari 2. | `u2-98`, `u2-99` |
+| QA-22 Dua pilihan kembar | **Sebagian (Rendah)** | Lihat bawah. | `u2-38`, `u2-39`, `u2-44`, `u2-45` |
+| QA-23 Periode di pertanyaan awal bulan | **Belum beres (Rendah)** | Lihat bawah. | `u2-91`, `u2-92`, `u2-93` |
+| QA-24 Peringatan baru sesudah awal bulan diganti dari HP lain | **Beres** | Tidak ada peringatan baru di kedua HP. | `u2-94` sampai `u2-97` |
+
+**QA-22.** Tiga pilihan sekarang berbeda: "Dari Transportasi", "Dari Hiburan, Rp 10.000" dan "Dari Hiburan, Rp 12.000". Yang masih salah: teks menyebut "tiga HP" padahal dua, tidak ada kartu "Dipakai sekarang", dan tidak ada pilihan yang sama dengan keadaan saat ini (kedua pemindahan terpakai). Memilih Rp 12.000 membatalkan tutup Rp 10.000, sehingga muncul "Lebih Rp 10.000".
+
+**QA-23.** Awal bulan 1. Tanpa internet pada 30 Desember, HP A memilih 25 dan HP B memilih 28. B tersambung dulu. Kartu "25" menulis "Peralihan 28 Des – 24 Jan" (seharusnya 1–24 Des, lalu 25 Des – 24 Jan). Kartu "28" menulis "Peralihan 28 Des – 27 Jan" (seharusnya 1–27 Des, lalu 28 Des – 27 Jan). Sama di kedua HP. Hasil sesudah memilih sudah benar. Dugaan: perbaikannya hanya berlaku bila perubahan dibuat sebelum tanggal baru, seperti contoh 21 Desember di spec.
+
+### Cacat baru
+
+#### QA-25. Pertanyaan pindah batas salah bila sumber sudah pernah dipindah (Sedang, tahap 3)
+
+- **Langkah:** pada periode yang sudah punya satu pemindahan dari kategori X, matikan internet di kedua HP. HP A: "Tutup Rp 6.000 dari Transportasi" (batas Rp 192.000). HP B: ubah batas Transportasi menjadi Rp 170.000. Sambungkan A dulu, lalu B.
+- **Diharapkan (spec `budget-sync`, "The move arrives before the change of the source"):** pemindahan yang dipakai, karena diterima lebih dulu: Makan Rp 141.000, Transportasi Rp 186.000.
+- **Nyata:** perubahan HP B yang "Dipakai sekarang" (Makan Rp 135.000, Transportasi Rp 170.000). Kartu "Pindah batas" menulis Transportasi **Rp 164.000**, yaitu 170.000 dikurangi 6.000. Angka ini tidak pernah dibuat siapa pun dan memakai kedua perubahan sekaligus, padahal halaman menulis hanya satu yang bisa dipakai.
+- **Diulang:** 2 dari 2. Pertama dengan Hiburan: seharusnya Rp 373.000, kartu menulis Rp 335.000, dan memilihnya menyimpan Rp 335.000 di kedua HP.
+- **Kontrol:** bila sumber belum pernah dipindah, hasilnya benar (`u2-84`, `u2-85`).
+- **Sementara:** pilihan "Pakai ubah batas" memberi angka yang benar.
+- **Dugaan sumber:** `moveState.ts`, syarat `isClean`.
+- **Bukti:** `u2-86`, `u2-87`, `u2-70`, `u2-71`, `u2-82`, `u2-83`.
+
+#### QA-26. "Semua sudah tersinkron" muncul padahal ada pertanyaan (Rendah, tahap 2)
+
+- **Langkah:** di HP yang punya data perlu dipilih, buka Pengaturan, lalu Sinkronisasi.
+- **Diharapkan:** daftar pertanyaan, atau tanda sedang memuat.
+- **Nyata:** selama beberapa detik tertulis "Semua sudah tersinkron" dan "Tidak ada yang perlu kamu lakukan", baru daftar muncul. Terlihat 2 kali. Emulator lambat, jadi lamanya di HP asli belum diketahui.
+- **Dugaan sumber:** `ActiveSync.tsx` menganggap daftar yang masih dimuat sebagai kosong.
+- **Bukti:** `u2-33`.
+
+#### QA-27. Judul pecah di tengah kata pada 200% (Rendah, tahap 3)
+
+- **Langkah:** teks 200%, buka pertanyaan dana kembali.
+- **Nyata:** judul tertulis "Penge / mbalian / dana".
+- **Bukti:** `u2-55`, `u2-58`.
+
+### Pertanyaan akhir dan dana kembali dari dua HP
+
+- **Dana kembali yang masih muat** dari dua HP: keduanya dihitung tanpa pertanyaan.
+- **Lebih dari belanja**, dan **hapus lawan dana kembali**: pertanyaannya benar. Sebelum dipilih hanya Rp 60.000 yang dihitung. "Ubah Rp 70.000" dibatasi ke Rp 40.000. "Hapus keduanya" sama di dua HP. Terang, gelap dan 200%: semua tombol terjangkau. Bukti `u2-47` sampai `u2-66`.
+- **Pertanyaan gabungan:** halaman utuh di terang, gelap dan 200% (`u2-70` sampai `u2-81`). Angkanya salah pada kasus QA-25.
+
+### Fungsi utama tahap 1
+
+Tambah, ubah (Rp 12.000 menjadi Rp 15.000), cari, hapus, pulihkan dan transfer dalam mode pesawat: **lulus**. Saldo Rp 1.805.000 dan Keluar Rp 195.000 cocok, lalu tersinkron sesudah online. Tidak ada crash aplikasi. Bukti `u2-112`, `u2-113`, `u2-115`, `u2-116`.
+
+### Belum terbukti
+
+- HP asli (12.5 dan 10.8), TalkBack, kamera dan pindai QR.
+- Dua HP yang menyala bersamaan. Di sini data ditukar di satu emulator.
+- Kecepatan dan data 5.000 catatan.
+- Halaman web bukti email di browser.
+- QA-23 dengan perubahan bertanggal sebelum tanggal baru (contoh 21 Desember).
+- Penyebab QA-23 dan QA-25 hanya dugaan dari membaca kode.
+- Migrasi 007 pada data yang sudah punya tagihan: aplikasi lama belum punya tagihan.
+- Ukuran layar selain 360 x 640 dan Android selain 8.0.
+
+---
+
+# Uji pertama, commit `c70af41`
+
 ## Ringkas
 
 | Tahap | Siap masuk `main`? | Alasan |
