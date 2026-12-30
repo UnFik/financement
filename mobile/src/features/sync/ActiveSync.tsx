@@ -17,6 +17,7 @@ import { useBack } from '@/hooks/useLeaveAccount';
 import { useToday } from '@/hooks/useToday';
 import { t } from '@/i18n';
 import { margin } from '@/theme';
+import { billRow } from './billViews';
 import { budgetRow } from './budgetViews';
 import { QuestionList, questionsHeadline } from './QuestionList';
 import { showQuestion } from './questionVersions';
@@ -132,10 +133,11 @@ export function ActiveSync({ status, count }: { status: SyncStatus; count: numbe
   if (error) throw error;
   const questions = data?.questions.map((question) => showQuestion(question, data, today)) ?? [];
   const budgets = data?.budget.questions.map((question) => budgetRow(question, data)) ?? [];
+  const bills = data?.bills.map((entry) => billRow(entry, data, today)) ?? [];
   const state = headlineOf(status, activity, isSending, count);
-  const hasQuestions = questions.length + budgets.length > 0;
+  const hasQuestions = questions.length + budgets.length + bills.length > 0;
   const headline: Headline = hasQuestions
-    ? questionsHeadline(questions, budgets, isOffline)
+    ? questionsHeadline(questions, [...budgets, ...bills], isOffline)
     : state;
   const isTrouble = !isSending && !isOffline && (status.problems.length > 0 || activity.trouble);
   useAnnouncement(asks === 'no' ? undefined : headline.title);
@@ -154,7 +156,7 @@ export function ActiveSync({ status, count }: { status: SyncStatus; count: numbe
       text={headline.text}
     >
       {hasQuestions && isTrouble && <Notice kind="warning" title={state.title} text={state.text} />}
-      {hasQuestions && <QuestionList questions={questions} budgets={budgets} />}
+      {hasQuestions && <QuestionList questions={questions} budgets={budgets} bills={bills} />}
       <SyncCard lastSyncAt={status.lastSyncAt} value={changeText(status.unsentCount)} />
       {state.info && <InfoCard text={state.info} />}
       <View style={styles.button}>

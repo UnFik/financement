@@ -9,7 +9,7 @@ import type { Look } from './questionVersions';
 const PHONE_HEIGHT = 280;
 const PHONE_WIDTH = 220;
 
-type TimeKind = 'changed' | 'added' | 'plain';
+type TimeKind = 'changed' | 'added' | 'plain' | 'time';
 
 export interface PhoneView {
   readonly id: string;
@@ -84,6 +84,7 @@ function VersionPhone({ view }: { view: PhoneView }) {
 const versionTime = ({ text, isToday }: { text: string; isToday: boolean }, kind: TimeKind) => {
   if (kind === 'changed') return t('syncQuestions.changedAt', { time: text });
   if (kind === 'added') return t('syncBudgets.addedAt', { time: text });
+  if (kind === 'time') return text;
   return isToday ? t('syncQuestions.deletedAt', { time: text }) : text;
 };
 

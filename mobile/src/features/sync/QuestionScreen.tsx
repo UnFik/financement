@@ -14,6 +14,8 @@ import { useToday } from '@/hooks/useToday';
 import { t } from '@/i18n';
 import { gap } from '@/theme';
 import { ActiveGate } from './ActiveGate';
+import { BillQuestionPage, RoutineAmountPage } from './BillQuestionPage';
+import { isRoutineAmount, routineAmountPage } from './billViews';
 import { BudgetQuestionPage } from './BudgetQuestionPage';
 import {
   cardTitle,
@@ -42,7 +44,13 @@ function OpenQuestion() {
   if (error) throw error;
   if (!data) return null;
   const question = data.questions.find(({ item }) => item.type === type && item.id === id);
-  if (question) return <QuestionPage shown={showQuestion(question, data, today)} />;
+  if (question) {
+    const shown = showQuestion(question, data, today);
+    if (!isRoutineAmount(shown)) return <QuestionPage shown={shown} />;
+    return <RoutineAmountPage view={(screen) => routineAmountPage(shown, data, today, screen)} />;
+  }
+  const bill = data.bills.find(({ question: it }) => it.kind === type && it.id === id);
+  if (bill) return <BillQuestionPage key={id} entry={bill} data={data} />;
   const budget = data.budget.questions.find((it) => it.kind === type && it.id === id);
   if (budget) return <BudgetQuestionPage key={budget.id} question={budget} data={data} />;
   return (

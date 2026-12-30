@@ -18,6 +18,7 @@ import { routines } from './routines';
 import { settings } from './settings';
 import { start } from './start';
 import { sync } from './sync';
+import { syncBills } from './syncBills';
 import { syncPhones } from './syncPhones';
 import { syncBudgets, syncQuestions } from './syncQuestions';
 import { trash } from './trash';
@@ -44,6 +45,7 @@ export const texts = {
   settings,
   start,
   sync,
+  syncBills,
   syncBudgets,
   syncQuestions,
   syncPhones,

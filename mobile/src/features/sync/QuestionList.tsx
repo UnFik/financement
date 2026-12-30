@@ -2,7 +2,9 @@ import { View } from 'react-native';
 import { InfoCard } from '@/components/InfoCard';
 import { ListRow } from '@/components/ListRow';
 import { useOpenQuestion } from '@/hooks/queries/useQuestions';
+import { useToday } from '@/hooks/useToday';
 import { t } from '@/i18n';
+import { routineRecordDetail, type BillRow } from './billViews';
 import type { BudgetRow } from './budgetViews';
 import { rowDetail } from './questionTexts';
 import type { ShownQuestion } from './questionVersions';
@@ -12,11 +14,11 @@ export const hasOnlyRecords = (questions: readonly ShownQuestion[]) =>
 
 export function questionsHeadline(
   questions: readonly ShownQuestion[],
-  budgets: readonly BudgetRow[],
+  others: readonly (BudgetRow | BillRow)[],
   isOffline: boolean,
 ) {
-  const count = questions.length + budgets.length;
-  const onlyRecords = budgets.length === 0 && hasOnlyRecords(questions);
+  const count = questions.length + others.length;
+  const onlyRecords = others.length === 0 && hasOnlyRecords(questions);
   const isOnTwoPhones = questions.every(({ versions }) => versions.length === 2);
   const text =
     onlyRecords && isOnTwoPhones ? 'syncQuestions.recordsText' : 'syncQuestions.dataText';
@@ -29,12 +31,15 @@ export function questionsHeadline(
 export function QuestionList({
   questions,
   budgets,
+  bills,
 }: {
   questions: readonly ShownQuestion[];
   budgets: readonly BudgetRow[];
+  bills: readonly BillRow[];
 }) {
   const open = useOpenQuestion();
-  const onlyRecords = budgets.length === 0 && hasOnlyRecords(questions);
+  const today = useToday();
+  const onlyRecords = budgets.length + bills.length === 0 && hasOnlyRecords(questions);
   return (
     <>
       <View>
@@ -43,13 +48,13 @@ export function QuestionList({
             key={`${shown.question.item.type} ${shown.question.item.id}`}
             {...shown.look}
             title={shown.name}
-            detail={rowDetail(shown, onlyRecords)}
+            detail={routineRecordDetail(shown, today) ?? rowDetail(shown, onlyRecords)}
             action={t('syncQuestions.open')}
             hasArrow
             onPress={() => open(shown.question.item)}
           />
         ))}
-        {budgets.map(({ question, title, detail, look }) => (
+        {[...budgets, ...bills].map(({ question, title, detail, look }) => (
           <ListRow
             key={`${question.kind} ${question.id}`}
             {...look}
