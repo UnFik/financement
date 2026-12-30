@@ -47,7 +47,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 - [x] 2.3 Calculate the amount, the estimate, "paid" and "left", and the terms after each scope of a change. Test: each scenario of "The amount is fixed or changes" and "A change of a repeated bill asks for its scope", and a paid later due date keeps its date and amount (TAG-6, TAG-8, TAG-18)
 - [x] 2.4 Decide which payments count. Test: "The same bill", "Two parts that fit", a smaller bill after two parts, and a control without rule 3 or without rule 4 fails (D-10)
 - [ ] 2.5 Add the part of the bills to the limits, the sources of a move, the totals and the warnings of stage 3. Test: each scenario of `bill-budgets` with an amount, of the changed `budgets` and `budget-warnings`, and "From day 1 to day 25" (TAG-11, TAG-12, ANG-10, L-18)
-- [ ] 2.6 Calculate the waiting periods of a regular record. Test: "Two periods", "Day 31", "A higher salary" and "The salary came late" (R-1.2, D-12)
+- [x] 2.6 Calculate the waiting periods of a regular record. Test: "Two periods", "Day 31", "A higher salary" and "The salary came late" (R-1.2, D-12)
 - [ ] 2.7 Calculate the plan of the reminders for 400 days, with opaque ids. Test: each scenario of the first two requirements of `bill-reminders`, the plan has no name and no amount, and a paid, skipped, changed or stopped due date is not in it (TAG-5, TAG-9, TAG-21, D-5, D-6)
 
 ## 3. Storage on the phone (Mobile Developer)
