@@ -2,12 +2,16 @@ import type { DataContext } from '@/data/context';
 import type { Sql } from '@/data/database/types';
 import { saveHistory } from '@/data/records/history';
 import type { BillData, BillPayment } from '@/domain/bills/billDues';
-import type { BillValues, DueValues, MonthKey } from '@/domain/bills/billValues';
-import type { LocalDate } from '@/domain/localDate';
+import { dueOf } from '@/domain/bills/due';
+import { dueStates, type DueState } from '@/domain/bills/dueStates';
+import type { BillValues, DueValues, MonthKey, PaymentValues } from '@/domain/bills/billValues';
+import { addDays, type LocalDate } from '@/domain/localDate';
 import { DomainError } from '@/domain/errors';
 import { dueId } from './ids';
 
 type Writer = Pick<DataContext, 'now' | 'newId'>;
+
+const MOVED_DATE_MARGIN_DAYS = 366;
 
 type BillRow = Omit<BillValues, 'terms' | 'made_category'> & {
   id: string;
@@ -139,4 +143,37 @@ export async function saveDueRow(
     [id, bill_id, due_key, JSON.stringify(changes), Number(is_skipped), created_at, updated_at],
   );
   await saveHistory(sql, context, { entity: 'due', id, before: before ?? null, after });
+}
+
+export function readDue({ values, changes, ...bill }: BillData, key: MonthKey): DueState {
+  const until = addDays(dueOf(values, key, changes).date, MOVED_DATE_MARGIN_DAYS);
+  const states = dueStates({ values, changes, ...bill }, until);
+  const due = states.find((state) => state.key === key);
+  if (!due) throw new DomainError('due_not_found');
+  return due;
+}
+
+export const ownChange = ({ changes }: BillData, key: MonthKey) =>
+  changes.find(({ due_key }) => due_key === key);
+
+export async function readPaymentLink(sql: Sql, recordId: string) {
+  return sql.first<{ id: string; bill_id: string; due_key: MonthKey; total: number | null }>(
+    'SELECT id, bill_id, due_key, total FROM bill_payments WHERE record_id = ?',
+    [recordId],
+  );
+}
+
+export async function insertPayment(
+  sql: Sql,
+  context: Writer,
+  id: string,
+  values: PaymentValues,
+): Promise<void> {
+  const { bill_id, due_key, record_id, total, known, created_at } = values;
+  await sql.run(
+    `INSERT INTO bill_payments (id, bill_id, due_key, record_id, total, known, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    [id, bill_id, due_key, record_id, total, JSON.stringify(known), created_at],
+  );
+  await saveHistory(sql, context, { entity: 'payment', id, before: null, after: values });
 }

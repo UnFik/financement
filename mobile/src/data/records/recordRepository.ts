@@ -1,3 +1,4 @@
+import { checkPaymentChange } from '@/data/bills/paymentRules';
 import type { DataContext } from '@/data/context';
 import type { Sql } from '@/data/database/types';
 import type { EntryInput, MoneyRecord, WriteEffects } from '@/data/types';
@@ -15,6 +16,7 @@ import {
   type NewRecordRow,
   type RecordRow,
 } from './recordRows';
+import { recountRefunds } from './refundRows';
 
 async function readFeeCategoryId(sql: Sql): Promise<string> {
   const row = await sql.first<{ id: string }>(
@@ -68,23 +70,39 @@ const walletIdsOf = (row: Pick<RecordRow, 'wallet_id' | 'destination_wallet_id'>
   row.destination_wallet_id,
 ];
 
+interface EntryExtras {
+  readonly keptCategoryIds?: readonly (string | null)[];
+  readonly link?: () => Promise<void>;
+}
+
+export async function writeEntry(
+  sql: Sql,
+  context: DataContext,
+  input: EntryInput,
+  { keptCategoryIds, link }: EntryExtras = {},
+): Promise<WriteEffects> {
+  const { values, parts, fee } = await checkEntry(sql, context, input, null, keptCategoryIds);
+  const { id, type, amount } = input;
+  const row = { id, type, currency: amount.currency, transfer_id: null, ...values };
+  const walletIds = walletIdsOf(values);
+  if (!input.movesOpeningBalance) await checkOpeningDates(sql, walletIds, input.date);
+  return writeWithWallets(
+    sql,
+    context,
+    { walletIds, move: { walletIds, date: input.date, keeps: 'balance' } },
+    async () => {
+      await insertRecord(sql, context, row, { parts });
+      if (fee !== null) await insertFee(sql, context, row, fee);
+      await link?.();
+      await recountRefunds(sql, [id]);
+    },
+  );
+}
+
 export function saveRecord(context: DataContext, input: EntryInput): Promise<WriteEffects> {
   return context.database.write(async (sql) => {
     if (await readSavedRecord(sql, input.id)) return noEffects;
-    const { values, parts, fee } = await checkEntry(sql, context, input);
-    const { id, type, amount } = input;
-    const row = { id, type, currency: amount.currency, transfer_id: null, ...values };
-    const walletIds = walletIdsOf(values);
-    if (!input.movesOpeningBalance) await checkOpeningDates(sql, walletIds, input.date);
-    return writeWithWallets(
-      sql,
-      context,
-      { walletIds, move: { walletIds, date: input.date, keeps: 'balance' } },
-      async () => {
-        await insertRecord(sql, context, row, { parts });
-        if (fee !== null) await insertFee(sql, context, row, fee);
-      },
-    );
+    return writeEntry(sql, context, input);
   });
 }
 
@@ -101,6 +119,7 @@ export function changeRecord(context: DataContext, input: EntryInput): Promise<W
   return context.database.write(async (sql) => {
     const before = await readChangeable(sql, input);
     const { values, parts, fee } = await checkEntry(sql, context, input, before);
+    const followAmount = await checkPaymentChange(sql, context, input);
     const walletIds = walletIdsOf(values);
     if (!input.movesOpeningBalance) await checkOpeningDates(sql, walletIds, input.date);
     return writeWithWallets(
@@ -114,6 +133,8 @@ export function changeRecord(context: DataContext, input: EntryInput): Promise<W
         await updateRecord(sql, context, before, values, parts);
         await changeFee(sql, context, { ...before.row, ...values }, fee);
         await followExpense(sql, context, before);
+        await followAmount();
+        await recountRefunds(sql, [input.id]);
       },
     );
   });

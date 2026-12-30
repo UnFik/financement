@@ -1,3 +1,5 @@
+import { settleBills } from '@/data/bills/settle';
+import { readNotCounted } from './notCounted';
 import { readPlaces } from '@/data/budgets/rows';
 import type { DataContext } from '@/data/context';
 import type { Sql, SqlValue } from '@/data/database/types';
@@ -105,15 +107,20 @@ async function refundedIds(sql: Sql): Promise<string[]> {
   return rows.map(({ id }) => id);
 }
 
+export const settlePayments = (sql: Sql) => recountRefunds(sql, []);
+
 export async function recountRefunds(sql: Sql, expenseIds?: readonly string[]): Promise<void> {
+  const moved = await settleBills(sql);
+  const notCounted = await readNotCounted(sql);
   const places = await readPlaces(sql, 'refund');
-  for (const expenseId of expenseIds ?? (await refundedIds(sql))) {
+  const ids = expenseIds ? new Set([...expenseIds, ...moved]) : await refundedIds(sql);
+  for (const expenseId of ids) {
     const rows = await readRefunds(sql, expenseId);
     const expense = rows.length > 0 ? await readSavedRecord(sql, expenseId) : null;
     if (!expense) continue;
     const counted = countedRefundIds(
       toExpense(expense).parts,
-      activeRefunds(rows).map((refund) => ({
+      (notCounted.has(expenseId) ? [] : activeRefunds(rows)).map((refund) => ({
         id: refund.id,
         categoryId: categoryOfRefund(expense, refund),
         amount: money(refund.amount, expense.row.currency),

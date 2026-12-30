@@ -18,7 +18,8 @@ jest.mock('@/data/migrations', () => {
     jest.requireActual<typeof import('@/data/migrations')>('@/data/migrations').migrations;
   const standIns = `
     CREATE VIEW listed_records AS SELECT * FROM present_records;
-    CREATE TABLE bill_payments (record_id TEXT, is_counted INTEGER);`;
+    CREATE TABLE bill_payments (id TEXT, bill_id TEXT, due_key TEXT, record_id TEXT, total INTEGER,
+      is_counted INTEGER, due_date TEXT);`;
   return {
     migrations: [...actual.slice(0, 5), `${actual[5]}\n${standIns}`],
     allMigrations: actual,

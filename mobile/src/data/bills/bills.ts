@@ -6,18 +6,16 @@ import { skipDue, takeSkipBack, type DueRef } from '@/domain/bills/billChanges';
 import { stoppedFrom, type BillData } from '@/domain/bills/billDues';
 import { changeFromDue, changeThisDue } from '@/domain/bills/billEdits';
 import type { BillTerm, DueFields, MonthKey, ReminderDays } from '@/domain/bills/billValues';
-import { dueStates, type DueState } from '@/domain/bills/dueStates';
 import { dateOfKey, firstSchedule, monthOf, onceSchedule, termAt } from '@/domain/bills/schedule';
 import { DomainError } from '@/domain/errors';
-import { addDays, partsOf, type LocalDate } from '@/domain/localDate';
+import { partsOf, type LocalDate } from '@/domain/localDate';
 import type { Money } from '@/domain/money';
 import { amountProblem } from '@/domain/records/entryAmount';
 import { throwProblems } from '@/domain/records/inputError';
 import { cleanName, nameProblem } from '@/domain/records/names';
 import { takeBudget, type BudgetChoice } from './billBudget';
-import { readBill, readBills, saveBillRow, saveDueRow } from './billRows';
-
-const MOVED_DATE_MARGIN_DAYS = 366;
+import { settlePayments } from '@/data/records/refundRows';
+import { readBill, readBills, readDue, ownChange, saveBillRow, saveDueRow } from './billRows';
 
 export type BillSchedule =
   | { readonly kind: 'once'; readonly date: LocalDate }
@@ -100,16 +98,6 @@ function scheduleAt(schedule: BillSchedule, current: LocalDate) {
 
 const termDate = ({ values }: BillData, key: MonthKey) => dateOfKey(termAt(values.terms, key), key);
 
-function readDue(bill: BillData, key: MonthKey): DueState {
-  const until = addDays(termDate(bill, key), MOVED_DATE_MARGIN_DAYS);
-  const due = dueStates(bill, until).find((state) => state.key === key);
-  if (!due) throw new DomainError('due_not_found');
-  return due;
-}
-
-const ownChange = ({ changes }: BillData, key: MonthKey) =>
-  changes.find(({ due_key }) => due_key === key);
-
 export function listBills(context: DataContext) {
   return context.database.write(async (sql) => ({
     bills: await readBills(sql),
@@ -185,6 +173,7 @@ export function changeBill(
     for (const change of edit.changes) {
       await saveDueRow(sql, context, ownChange(bill, change.due_key), change);
     }
+    await settlePayments(sql);
   });
 }
 
@@ -227,6 +216,7 @@ export function changeBillDue(
     const previous = ownChange(bill, key);
     const change = changeThisDue(previous, refOf(input), fields, context.now());
     await saveDueRow(sql, context, previous, change);
+    await settlePayments(sql);
   });
 }
 
@@ -247,6 +237,7 @@ async function writeDue(
     ? skipDue(previous, refOf(ref), context.now())
     : takeSkipBack(previous!, context.now());
   await saveDueRow(sql, context, previous, change);
+  await settlePayments(sql);
 }
 
 export function skipBillDue(context: DataContext, ref: BillDueRef): Promise<void> {
@@ -267,5 +258,6 @@ export function stopBill(context: DataContext, billId: string): Promise<void> {
       stopped_from: stoppedFrom(todayOf(context), changes),
       updated_at: context.now(),
     });
+    await settlePayments(sql);
   });
 }

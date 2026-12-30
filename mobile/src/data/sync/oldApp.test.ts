@@ -91,6 +91,10 @@ describe('an app without budgets stops the sync safely', () => {
     expect(await second.sync()).toMatchObject({ code: 'failed', reason: 'update_needed' });
     expect(await second.unsent()).toBe(3);
 
+    await second.context.database.run(
+      `CREATE TABLE bill_payments (id TEXT, bill_id TEXT, due_key TEXT, record_id TEXT,
+        total INTEGER, is_counted INTEGER, due_date TEXT)`,
+    );
     expect(await syncNow(second.context)).toEqual({ code: 'done' });
     await mustSync(first);
     expect(await getUnsentCount(second.context)).toBe(0);

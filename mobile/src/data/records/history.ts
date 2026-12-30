@@ -17,7 +17,7 @@ const toText = (value: object | null) => (value ? JSON.stringify(value, withoutC
 const toValue = (text: string | null) => (text ? (JSON.parse(text) as HistoryValue) : null);
 
 const isLocalOnly = (entity: HistoryEntity): entity is BillEntity =>
-  entity === 'bill' || entity === 'due';
+  entity === 'bill' || entity === 'due' || entity === 'payment';
 
 export async function saveHistory(
   sql: Sql,

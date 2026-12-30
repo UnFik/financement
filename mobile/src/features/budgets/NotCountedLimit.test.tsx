@@ -13,6 +13,13 @@ async function createFixtures() {
   const { data, category } = fixtures;
   await spend(fixtures, 'entertainment', 420_000);
   await spend(fixtures, 'entertainment', 100_000);
+  await saveRefund(data, {
+    id: 'refund',
+    expenseId: 'entertainment-420000',
+    categoryId: category('entertainment'),
+    amount: rupiah(20_000),
+    date: parseLocalDate('2026-12-21'),
+  });
   await data.database.run(
     `INSERT INTO bills (id, terms, made_category, created_at, updated_at)
      VALUES ('bill', '{}', 0, 1, 1)`,
@@ -21,13 +28,6 @@ async function createFixtures() {
     `INSERT INTO bill_payments (id, bill_id, due_key, record_id, known, created_at, is_counted)
      VALUES ('payment', 'bill', '2026-12', 'entertainment-100000', '{}', 1, 0)`,
   );
-  await saveRefund(data, {
-    id: 'refund',
-    expenseId: 'entertainment-420000',
-    categoryId: category('entertainment'),
-    amount: rupiah(20_000),
-    date: parseLocalDate('2026-12-21'),
-  });
   return fixtures;
 }
 

@@ -68,10 +68,11 @@ async function checkCategory(
   id: string,
   type: EntryInput['type'],
   before: SavedRecord | null,
+  keptIds: readonly (string | null)[],
 ) {
   const row = await readCategoryRow(sql, id);
   if (row.type !== type) throw new DomainError('category_not_found');
-  const isKept = before !== null && categoryIdsOf(before).includes(id);
+  const isKept = keptIds.includes(id) || (before !== null && categoryIdsOf(before).includes(id));
   if (row.archived_at !== null && !isKept) throw new DomainError('category_archived');
 }
 
@@ -80,6 +81,7 @@ export async function checkEntry(
   context: DataContext,
   input: EntryInput,
   before: SavedRecord | null = null,
+  keptCategoryIds: readonly (string | null)[] = [],
 ): Promise<CheckedEntry> {
   const problems = problemsOf(context, input, before);
   throwProblems(problems);
@@ -101,7 +103,7 @@ export async function checkEntry(
     if (id !== null) await checkWallet(sql, id, before);
   }
   for (const id of [values.category_id, ...parts.map(({ category_id }) => category_id)]) {
-    if (id !== null) await checkCategory(sql, id, input.type, before);
+    if (id !== null) await checkCategory(sql, id, input.type, before, keptCategoryIds);
   }
   return { values, parts, fee: feeOf(input)?.amount ?? null };
 }

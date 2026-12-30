@@ -11,6 +11,7 @@ import {
   type BillDueRef,
   type NewBill,
 } from '@/data/bills/bills';
+import { payBillDue, type NewPayment } from '@/data/bills/payments';
 import type { BuiltInNames } from '@/data/categories/builtInCategories';
 import { useData } from '@/hooks/DataProvider';
 import { useRead } from './useRead';
@@ -46,4 +47,9 @@ export function useTakeBillSkipBack() {
 export function useStopBill() {
   const context = useData();
   return useSend((billId: string) => stopBill(context, billId));
+}
+
+export function usePayBillDue() {
+  const context = useData();
+  return useSend((input: NewPayment) => payBillDue(context, input));
 }

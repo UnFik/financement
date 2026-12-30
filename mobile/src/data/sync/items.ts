@@ -393,6 +393,9 @@ export async function deleteHistory(sql: Sql, { type, id }: ItemRef) {
 export async function deleteItem(sql: Sql, item: ItemRef) {
   if (item.type === 'phone') return;
   await deleteHistory(sql, item);
+  if (item.type === 'record') {
+    await sql.run('DELETE FROM bill_payments WHERE record_id = ?', [item.id]);
+  }
   await sql.run(`DELETE FROM ${tables[item.type].name} WHERE id = ?`, [item.id]);
 }
 

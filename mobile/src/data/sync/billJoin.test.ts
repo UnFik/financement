@@ -14,6 +14,8 @@ it('SINK-7: counts a payment that does not count as a record on the phone', asyn
 
   const second = await createPhone('HP B');
   const record = await second.spend(await second.addWallet('Tunai', 50_000), 'Sewa', 5_000);
+  await team.join(second, credentials, code);
+  await mustSync(second);
   await second.context.database.run(
     `INSERT INTO bills (id, terms, made_category, created_at, updated_at)
      VALUES ('bill', '{}', 0, 1, 1)`,
@@ -23,8 +25,6 @@ it('SINK-7: counts a payment that does not count as a record on the phone', asyn
      VALUES ('payment', 'bill', '2026-12', ?, '{}', 1, 0)`,
     [record],
   );
-  await team.join(second, credentials, code);
-  await mustSync(second);
 
   expect(await getJoinQuestion(second.context)).toEqual({ onPhone: 1, inAccount: 1 });
 });
