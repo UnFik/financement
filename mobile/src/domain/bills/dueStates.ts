@@ -35,9 +35,10 @@ const amountWithPayment = (due: BillDue, first: BillPayment) =>
 
 function estimateFor(due: BillDue, terms: readonly BillTerm[], paid: readonly PaidDue[]) {
   const { from } = termAt(terms, due.key);
-  if (due.termAmount !== null && !paid.some(({ key }) => key >= from)) return due.termAmount;
   const before = paid.filter(({ key }) => key < due.key);
-  return before.sort((first, second) => first.key.localeCompare(second.key)).at(-1)?.amount ?? null;
+  const newest = before.sort((first, second) => first.key.localeCompare(second.key)).at(-1);
+  if (newest && newest.key >= from) return newest.amount;
+  return due.termAmount ?? newest?.amount ?? null;
 }
 
 export function dueStates(bill: BillData, until: LocalDate): readonly DueState[] {

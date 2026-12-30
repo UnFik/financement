@@ -148,6 +148,71 @@ describe('amount of a due date', () => {
   });
 });
 
+describe('order of the estimate', () => {
+  const changingTerm = (from: MonthKey, amount: number | null) => term(from, 19, amount, true);
+  const amountsOf = (bill: BillData) =>
+    dueStates(bill, '2027-02-28').map(({ key, amount }) => [key, amount]);
+
+  it('TAG-18: the newest payment of the term wins over the typed estimate', () => {
+    const bill = billOf(
+      { terms: [changingTerm('2026-11', 400_000)] },
+      { payments: [payment('2026-11', 450_000), payment('2026-12', 470_000)] },
+    );
+
+    expect(amountsOf(bill)[2]).toEqual(['2027-01', rupiah(470_000)]);
+  });
+
+  it('TAG-18: the typed estimate wins over a payment before the term', () => {
+    const bill = billOf(
+      { terms: [changingTerm('2026-11', 400_000), changingTerm('2026-12', 500_000)] },
+      { payments: [payment('2026-11', 450_000)] },
+    );
+
+    expect(amountsOf(bill)[1]).toEqual(['2026-12', rupiah(500_000)]);
+  });
+
+  it('TAG-18: a term without an estimate uses the newest payment before its start', () => {
+    const bill = billOf(
+      { terms: [changingTerm('2026-11', null), changingTerm('2026-12', null)] },
+      { payments: [payment('2026-11', 450_000)] },
+    );
+
+    expect(amountsOf(bill)[1]).toEqual(['2026-12', rupiah(450_000)]);
+  });
+
+  it('TAG-18: a paid later date does not replace the typed estimate of an earlier date', () => {
+    const bill = billOf(
+      { terms: [changingTerm('2026-12', 400_000)] },
+      { payments: [payment('2027-01', 500_000)] },
+    );
+
+    expect(amountsOf(bill)).toEqual([
+      ['2026-12', rupiah(400_000)],
+      ['2027-01', rupiah(500_000)],
+      ['2027-02', rupiah(500_000)],
+    ]);
+  });
+
+  it('TAG-18: a paid later date does not change the estimate from before the term', () => {
+    const terms = [changingTerm('2026-11', null), changingTerm('2026-12', null)];
+    const bill = billOf(
+      { terms },
+      { payments: [payment('2026-11', 450_000), payment('2027-01', 500_000)] },
+    );
+
+    expect(amountsOf(bill)[1]).toEqual(['2026-12', rupiah(450_000)]);
+  });
+
+  it('TAG-18: a paid later date gives no amount to a date without a source', () => {
+    const bill = billOf(
+      { terms: [changingTerm('2026-12', null)] },
+      { payments: [payment('2027-01', 500_000)] },
+    );
+
+    expect(amountsOf(bill)[0]).toEqual(['2026-12', null]);
+  });
+});
+
 describe('paid and left', () => {
   const installment = (payments: readonly BillPayment[] = []) =>
     billOf({ terms: [term('2026-09', 31, 620_000)], payments: 12 }, { payments });
