@@ -40,10 +40,13 @@ export function AmountEntry({ title, value, textsFor, extra, remove, onSave }: E
   const { state: draft, change, readNewest } = useNewestReducer(pressKey, value);
   const scroll = useRef<ScrollViewInstance>(null);
   const viewHeight = useRef(0);
-  const amountEnd = useRef(0);
+  const amountPlace = useRef({ top: 0, end: 0 });
+  const removeEnd = useRef(0);
   const showAmount = () => {
-    const hidden = amountEnd.current - viewHeight.current;
-    scroll.current?.scrollTo({ y: Math.max(hidden, 0), animated: false });
+    const { top, end } = amountPlace.current;
+    const lowest = (remove ? removeEnd.current : end) - viewHeight.current;
+    const highest = Math.max(top, end - viewHeight.current);
+    scroll.current?.scrollTo({ y: Math.max(0, Math.min(lowest, highest)), animated: false });
   };
   const extraText = extra?.textFor(draft);
   return (
@@ -53,6 +56,7 @@ export function AmountEntry({ title, value, textsFor, extra, remove, onSave }: E
         style={styles.scroll}
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
+        onContentSizeChange={showAmount}
         onLayout={({ nativeEvent }) => {
           viewHeight.current = nativeEvent.layout.height;
           showAmount();
@@ -87,14 +91,21 @@ export function AmountEntry({ title, value, textsFor, extra, remove, onSave }: E
         <View
           style={styles.amount}
           onLayout={({ nativeEvent }) => {
-            amountEnd.current = nativeEvent.layout.y + nativeEvent.layout.height;
+            const { y, height } = nativeEvent.layout;
+            amountPlace.current = { top: y, end: y + height };
             showAmount();
           }}
         >
           <EntryAmount value={draft} label={title} />
         </View>
         {remove && (
-          <View style={styles.remove}>
+          <View
+            style={styles.remove}
+            onLayout={({ nativeEvent }) => {
+              removeEnd.current = nativeEvent.layout.y + nativeEvent.layout.height;
+              showAmount();
+            }}
+          >
             <Button label={remove.label} variant="text" onPress={remove.onPress} />
           </View>
         )}
