@@ -84,7 +84,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 
 - [ ] 6.1 Add "Tagihan" with its groups, the empty page and the page of a bill. Test: each scenario of ""Tagihan" shows late bills first and then the next ones" "The history shows the payments of a bill" and, after 1.8, "A stopped bill stays on the page" (TAG-4, UMUM-3)
 - [x] 6.2 Add "Tambah tagihan" with its panels, and the question about the limit. Test: each scenario of "A user can add a bill", "The amount is fixed or changes" and "The app asks when the budget already has a limit" (TAG-10, TAG-11, TAG-18, TAG-19, TAG-21)
-- [ ] 6.3 Add "Ubah tagihan" with the scope, "Lewati periode ini", the skip that is taken back (after 1.7) and "Hentikan tagihan". Test: each scenario of these requirements (TAG-4, TAG-6, TAG-16)
+- [x] 6.3 Add "Ubah tagihan" with the scope, "Lewati periode ini", the skip that is taken back (after 1.7) and "Hentikan tagihan". Test: each scenario of these requirements (TAG-4, TAG-6, TAG-16)
 - [x] 6.4 Add the payment with its amount, a part, the card and "Batalkan tanda bayar". Test: each scenario of `bill-payments` with a page, and two fast taps make one record (TAG-2, TAG-3, TAG-8, TAG-15)
 - [ ] 6.5 Add the page of an installment. Test: each scenario of `installments` (TAG-7, TAG-13)
 - [ ] 6.6 Add "Transaksi rutin" with its waiting and its skipped periods (after 1.7) and its stopped schedules (after 1.8). Test: each scenario of `recurring-records` with a page (R-1)

@@ -7,6 +7,7 @@ export type ButtonVariant = 'main' | 'second' | 'text' | 'danger';
 
 interface ButtonProps {
   label: string;
+  accessibilityLabel?: string;
   onPress: () => void;
   variant?: ButtonVariant;
   icon?: IconName;
@@ -31,6 +32,7 @@ const DISABLED: Look = { background: 'surface', content: 'muted' };
 
 export function Button({
   label,
+  accessibilityLabel = label,
   onPress,
   variant = 'main',
   icon,
@@ -46,7 +48,7 @@ export function Button({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={label}
+      accessibilityLabel={accessibilityLabel}
       aria-busy={isBusy}
       aria-disabled={isOff}
       disabled={isOff}

@@ -1,1 +1,22 @@
-export const billChange = {};
+export const billChange = {
+  andLater: 'Ini dan seterusnya',
+  next: 'Lanjut',
+  nextDate: 'Jadwal · berikutnya %{date}',
+  restoredLabel: '%{name} %{date} batal dilewati. Belum dibayar, %{amount}. Saldo tetap.',
+  restoredLabelNoAmount: '%{name} %{date} batal dilewati. Belum dibayar. Saldo tetap.',
+  restoredText: 'Belum dibayar. Saldo tetap.',
+  restoredTitle: '%{name} %{date} batal dilewati',
+  scopeDetail: '%{date} · Periode ini',
+  scopeQuestion: 'Terapkan perubahan ke mana?',
+  scopeText: 'Riwayat pembayaran tidak berubah.',
+  skip: 'Lewati periode ini',
+  skippedDetail: 'Dilewati, tidak ada yang dicatat',
+  skippedLabel: '%{date}, dilewati, tidak ada yang dicatat',
+  stop: 'Hentikan tagihan',
+  stopEffect: 'Pos dan riwayat tetap ada. Batas tidak ditambah lagi mulai periode depan.',
+  stopQuestion: 'Hentikan %{name}?',
+  takeBack: 'Batal lewati',
+  takeBackLabel: 'Batal lewati %{name} %{date}, %{amount}',
+  takeBackLabelNoAmount: 'Batal lewati %{name} %{date}',
+  thisPeriod: 'Periode ini saja',
+} as const;

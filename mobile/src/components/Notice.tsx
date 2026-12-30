@@ -1,4 +1,5 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { useRef, type ComponentRef } from 'react';
+import { AccessibilityInfo, Pressable, StyleSheet, View } from 'react-native';
 import { useAnnouncement } from '@/hooks/useAnnouncement';
 import { useScrollMark } from '@/hooks/useFormScroll';
 import { gap, inset, margin, radius, touchTarget, useTheme, type ColorName } from '@/theme';
@@ -13,6 +14,8 @@ interface NoticeProps {
   title?: string;
   text: string;
   action?: { label: string; onPress: () => void };
+  accessibilityLabel?: string;
+  takesFocus?: boolean;
 }
 
 interface Look {
@@ -29,12 +32,24 @@ const LOOKS: Record<NoticeKind, Look> = {
   success: { background: 'primary', icon: 'check', iconColor: 'onPrimary', text: 'onPrimary' },
 };
 
-export function Notice({ kind = 'info', icon, title, text, action }: NoticeProps) {
+export function Notice({
+  kind = 'info',
+  icon,
+  title,
+  text,
+  action,
+  accessibilityLabel,
+  takesFocus = false,
+}: NoticeProps) {
   const { colors } = useTheme();
   const mark = useScrollMark('problem');
   const look = LOOKS[kind];
   const isError = kind === 'error';
-  const label = [title, text].filter(Boolean).join('. ');
+  const message = useRef<ComponentRef<typeof View>>(null);
+  const label = accessibilityLabel ?? [title, text].filter(Boolean).join('. ');
+  const focus = () => {
+    if (message.current) AccessibilityInfo.sendAccessibilityEvent(message.current, 'focus');
+  };
   useAnnouncement(label, { saysFirst: isError || kind === 'success' });
   return (
     <View
@@ -42,6 +57,8 @@ export function Notice({ kind = 'info', icon, title, text, action }: NoticeProps
       style={[styles.notice, { backgroundColor: colors[look.background] }]}
     >
       <View
+        ref={message}
+        onLayout={takesFocus ? focus : undefined}
         accessible
         accessibilityRole={isError ? 'alert' : undefined}
         accessibilityLiveRegion={isError ? 'assertive' : 'polite'}

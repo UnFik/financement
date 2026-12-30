@@ -20,7 +20,7 @@ import { useCategories } from '@/hooks/queries/useCategories';
 import { useClock } from '@/hooks/useClock';
 import { formatDateRange, formatDay, t } from '@/i18n';
 import { AmountPanel } from './AmountPanel';
-import { reminderOf, type BillDraft, type DraftBudget } from './billDraft';
+import { firstDueDate, reminderOf, type BillDraft, type DraftBudget } from './billDraft';
 import { amountField, scheduleField } from './fieldTexts';
 import { LimitQuestion } from './LimitQuestion';
 import { PaymentsPanel } from './PaymentsPanel';
@@ -171,8 +171,14 @@ export function BillFields({
       too_long: t('recordEntry.errorNameLong'),
       taken: t('billForm.nameTaken', { name: shownName }),
     }[problems.name as 'empty' | 'too_long' | 'taken'];
-  const amountShown = amountField(draft);
+  const isEstimateHidden = isEdit && isChanging;
+  const amountShown = amountField(isEstimateHidden ? { ...draft, amount: null } : draft);
   const scheduleShown = scheduleField(schedule, dueDate, today);
+  const isShortMonth = schedule.kind === 'monthly' && schedule.day >= 29;
+  const scheduleLabel =
+    isEdit && schedule.kind !== 'once' && !isShortMonth
+      ? t('billChange.nextDate', { date: dayText(firstDueDate(schedule, today)) })
+      : scheduleShown.label;
 
   return (
     <>
@@ -208,6 +214,12 @@ export function BillFields({
         />
         <SelectField
           {...scheduleShown}
+          label={scheduleLabel}
+          value={
+            isEdit && schedule.kind === 'monthly'
+              ? t('billForm.dateDay', { day: schedule.day })
+              : scheduleShown.value
+          }
           icon="calendar"
           placeholder={scheduleShown.value}
           onPress={() => setPanel('schedule')}
@@ -253,7 +265,7 @@ export function BillFields({
         isOpen={panel === 'amount'}
         value={draft}
         offersEstimate={!isEdit && budget.type !== 'none'}
-        lastAmount={isEdit ? lastAmount : undefined}
+        lastAmount={isEdit && budget.type !== 'none' ? lastAmount : undefined}
         onSave={change}
         onClose={close}
       />

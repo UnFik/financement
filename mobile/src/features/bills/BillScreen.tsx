@@ -24,6 +24,7 @@ import { BillCard, type CardLine } from './BillCard';
 import { BillHistory } from './BillHistory';
 import { amountKindText, dayText, fullDayText, scheduleText, statusText } from './billTexts';
 import { billName, dueAfterMovedDate, historyOf, shownDue } from './billViews';
+import { RestoredNotice } from './change/RestoredNotice';
 import { SkipButton } from './change/SkipButton';
 import { PayButtons } from './pay/PayButtons';
 
@@ -93,6 +94,7 @@ export function BillScreen() {
         <ScrollView style={styles.page} contentContainerStyle={styles.content}>
           <ActivatedWallets />
           <BudgetWarnings />
+          <RestoredNotice bill={bill} />
           {hasEnded ? (
             <BillCard
               name={name}
