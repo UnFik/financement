@@ -79,7 +79,7 @@ The confirmation SHALL show the amount of the period, and the user SHALL be able
 - **THEN** 25 December waits with Rp 5.000.000, and 25 November does not wait
 
 ### Requirement: A user can take the skip of a period back
-The page of a schedule SHALL show its skipped periods, and each one SHALL have a button that takes the skip back (decision 157, text in work). After one tap, the period SHALL wait for a confirmation again with the amount of the schedule for this period. No balance, total, budget or record SHALL change before the confirmation. A stop of the schedule SHALL NOT remove this button from a period before the stop.
+The page of a schedule SHALL show its skipped periods, and each one SHALL have the button "Batal lewati" (decision 157). After one tap, the period SHALL wait for a confirmation again with the amount of the schedule for this period, with a notice such as "Gaji 25 Okt batal dilewati" and "Menunggu lagi. Saldo tetap." No balance, total, budget or record SHALL change before the confirmation. A stop of the schedule SHALL NOT remove this button from a period before the stop.
 
 #### Scenario: The salary came late
 - **GIVEN** the user skipped "Gaji" Rp 5.000.000 of 25 October 2026, and 25 November waits

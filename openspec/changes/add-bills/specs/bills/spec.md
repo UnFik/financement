@@ -113,7 +113,7 @@ A bill SHALL be late from the day after its due date, by the local date (TGL-4).
 - **THEN** "Listrik" has no limit in this period, and the total limit goes down by Rp 485.000
 
 ### Requirement: A user can take a skip back
-A skipped due date in the history of the bill SHALL have a button that takes the skip back (decision 157, text in work). One tap SHALL open the due date again with the amount and the date that it had before the skip. It SHALL count again in the late bills, in the limit and in the reminders. No balance, no record and no other due date SHALL change.
+A skipped due date in the history of the bill SHALL have the button "Batal lewati" that takes the skip back (decision 157). One tap SHALL open the due date again with the amount and the date that it had before the skip, and show, for example, "Listrik 19 Des batal dilewati" with "Belum dibayar. Saldo tetap." It SHALL count again in the late bills, in the limit and in the reminders. No balance, no record and no other due date SHALL change.
 
 #### Scenario: Take the skip of "Listrik" back
 - **GIVEN** the user skipped "Listrik" Rp 485.000 of 19 December 2026, and today is 21 December
