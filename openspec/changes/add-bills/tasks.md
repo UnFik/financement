@@ -53,7 +53,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 ## 3. Storage on the phone (Mobile Developer)
 
 - [x] 3.1 Add migration 007. Do not change migrations 001 to 006. Test: each scenario of `local-data-safety`, from `v0.1.0`, from the last database of stage 2 and of stage 3, with a stop at each step, and unsent changes and the history keep their numbers (CAT-9, D-16)
-- [ ] 3.2 Add the views `present_records` and `listed_records`, and give each reader the correct one. Test: a payment that does not count is visible in the list and in no sum, and with 5,000 records the reads of task 3.9 of stage 3 still use an index (D-10)
+- [x] 3.2 Add the views `present_records` and `listed_records`, and give each reader the correct one. Test: a payment that does not count is visible in the list and in no sum, and with 5,000 records the reads of task 3.9 of stage 3 still use an index (D-10)
 - [ ] 3.3 Save, change, skip, take a skip back and stop a bill with its history, and make its category, in one transaction. Test: each scenario of `bills` with a save, two fast taps, and a failed write leaves no part (TAG-4, TAG-6, TAG-10, TAG-14, TAG-16)
 - [ ] 3.4 Save a payment with its record in one transaction, take it back, restore it and remove it after 30 days. Test: each scenario of `bill-payments`, and a stop after each write leaves all or nothing (TAG-2, TAG-3, TAG-8, TAG-15, D-9)
 - [ ] 3.5 Keep a record in "Transaksi" and its bill equal, and add `settleBills`. Test: each scenario of "A payment in "Transaksi" and the bill stay equal", a refund of a payment, and a calculation of all rows gives the stored values (TAG-3, D-17)

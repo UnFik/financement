@@ -60,7 +60,9 @@ export function LimitScreen() {
   const category = shown?.category ?? active.find(({ id }) => id === categoryId);
   const amount = typed ?? shown?.use.limit ?? zeroMoney;
   const used = sumMoney([
-    ...(records.data?.records ?? []).map(({ shownAmount }) => shownAmount),
+    ...(records.data?.records ?? [])
+      .filter(({ isCounted }) => isCounted)
+      .map(({ shownAmount }) => shownAmount),
     ...(records.data?.refunds ?? []).map(({ shownAmount }) => shownAmount),
   ]);
   const spent = money(-used.amount);

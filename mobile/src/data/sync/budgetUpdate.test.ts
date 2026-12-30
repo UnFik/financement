@@ -13,6 +13,8 @@ jest.mock('@/data/migrations', () => {
     jest.requireActual<typeof import('@/data/migrations')>('@/data/migrations').migrations;
   const standIns = `
     CREATE VIEW present_records AS SELECT * FROM records WHERE deleted_at IS NULL;
+    CREATE VIEW listed_records AS SELECT * FROM present_records;
+    CREATE TABLE bill_payments (record_id TEXT, is_counted INTEGER);
     CREATE TABLE refunds (id TEXT, expense_id TEXT, category_id TEXT, amount INTEGER,
       local_date TEXT, created_at INTEGER, is_counted INTEGER, deleted_at INTEGER);
     CREATE TABLE limits (id TEXT, created_at INTEGER);
@@ -55,7 +57,8 @@ it('CAT-9: an update from stage 2 keeps the unsent changes and the open question
   ];
   expect(await first.unsent()).toBe(3);
   await driver.execute(
-    `DROP VIEW present_records; DROP TABLE refunds; DROP TABLE limits;
+    `DROP VIEW listed_records; DROP VIEW present_records; DROP TABLE bill_payments;
+     DROP TABLE refunds; DROP TABLE limits;
      DROP TABLE limit_moves; DROP TABLE start_day; DROP TABLE budget_warnings;`,
   );
   await runMigrations(driver, allMigrations);

@@ -123,6 +123,6 @@ export async function getRecord(
   { database }: DataContext,
   id: string,
 ): Promise<MoneyRecord | null> {
-  const condition = 'r.id = ? AND EXISTS (SELECT 1 FROM present_records AS p WHERE p.id = r.id)';
+  const condition = 'r.id = ? AND EXISTS (SELECT 1 FROM listed_records AS p WHERE p.id = r.id)';
   return (await readRecords(database, condition, [id]))[0] ?? null;
 }

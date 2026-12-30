@@ -93,4 +93,18 @@ CREATE UNIQUE INDEX change_log_by_entry ON change_log (entry_id);
 CREATE INDEX change_log_by_transfer
   ON change_log (json_extract(COALESCE(value_after, value_before), '$.transfer_id'))
   WHERE entity = 'record';
+DROP VIEW present_records;
+CREATE VIEW listed_records AS
+  SELECT * FROM records AS record
+  WHERE deleted_at IS NULL
+    OR EXISTS (SELECT 1 FROM refunds WHERE expense_id = record.id AND refunds.deleted_at IS NULL);
+CREATE INDEX bill_payments_not_counted ON bill_payments (record_id) WHERE is_counted = 0;
+CREATE VIEW present_records AS
+  SELECT * FROM listed_records AS record
+  WHERE NOT EXISTS (
+      SELECT 1 FROM bill_payments WHERE record_id = record.id AND is_counted = 0
+    )
+    AND NOT EXISTS (
+      SELECT 1 FROM bill_payments WHERE record_id = record.transfer_id AND is_counted = 0
+    );
 `;

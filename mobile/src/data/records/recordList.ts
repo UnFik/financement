@@ -6,6 +6,7 @@ import { negateMoney, sumMoney, zeroMoney, type Money } from '@/domain/money';
 import type { Period } from '@/domain/period';
 import { nameContains } from '@/domain/records/names';
 import { readListedRefunds, type ListedRefund } from './listedRefunds';
+import { readNotCounted } from './notCounted';
 import { readRecords } from './recordReader';
 
 export interface RecordFilter {
@@ -25,6 +26,7 @@ export interface FixedNames {
 export interface ListedRecord {
   readonly record: MoneyRecord;
   readonly shownAmount: Money;
+  readonly isCounted: boolean;
 }
 
 export interface RecordDay {
@@ -49,17 +51,25 @@ function nameOf(record: MoneyRecord, fixedNames: FixedNames): string {
   return record.name;
 }
 
-export function toListed(record: MoneyRecord, categoryId: string | null): ListedRecord {
+export function toListed(
+  record: MoneyRecord,
+  categoryId: string | null,
+  notCounted: ReadonlySet<string>,
+): ListedRecord {
   const part =
     record.kind === 'split'
       ? record.parts.find(({ category }) => category.id === categoryId)
       : undefined;
   const amount = part?.amount ?? record.amount;
-  return { record, shownAmount: isExpense(record) ? negateMoney(amount) : amount };
+  return {
+    record,
+    shownAmount: isExpense(record) ? negateMoney(amount) : amount,
+    isCounted: !notCounted.has(record.id),
+  };
 }
 
 function totalOf(records: readonly ListedRecord[]): Money | null {
-  const expenses = records.filter(({ record }) => isExpense(record));
+  const expenses = records.filter(({ record, isCounted }) => isCounted && isExpense(record));
   return expenses.length > 0 ? sumMoney(expenses.map(({ shownAmount }) => shownAmount)) : null;
 }
 
@@ -119,7 +129,7 @@ export async function listRecords(
   fixedNames: FixedNames,
 ): Promise<RecordList> {
   const { search = '', period = null, walletId = null, categoryId = null } = filter;
-  const conditions = ['EXISTS (SELECT 1 FROM present_records AS shown WHERE shown.id = r.id)'];
+  const conditions = ['EXISTS (SELECT 1 FROM listed_records AS shown WHERE shown.id = r.id)'];
   const params: SqlValue[] = [];
   if (period) {
     conditions.push('r.local_date BETWEEN ? AND ?');
@@ -134,9 +144,10 @@ export async function listRecords(
       SELECT record_id FROM record_parts WHERE category_id = ?))`);
     params.push(categoryId, categoryId);
   }
+  const notCounted = await readNotCounted(database);
   const records = (await readRecords(database, conditions.join(' AND '), params))
     .filter((record) => nameContains(nameOf(record, fixedNames), search))
-    .map((record) => toListed(record, categoryId));
+    .map((record) => toListed(record, categoryId, notCounted));
   const refunds = await findRefunds(database, filter);
   return {
     count: records.length + refunds.length,

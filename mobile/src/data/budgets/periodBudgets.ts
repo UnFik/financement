@@ -2,6 +2,7 @@ import { readCategories } from '@/data/categories/categoryRows';
 import { todayOf, type DataContext } from '@/data/context';
 import type { Sql } from '@/data/database/types';
 import { readListedRefunds, type ListedRefund } from '@/data/records/listedRefunds';
+import { readNotCounted } from '@/data/records/notCounted';
 import { toListed, type ListedRecord } from '@/data/records/recordList';
 import { readRecords } from '@/data/records/recordReader';
 import { countedRefunds } from '@/data/records/refundSql';
@@ -107,7 +108,7 @@ export async function listBudgetRecords(
     const { start, end } = periodAt(periodStart ?? todayOf(context), changes);
     const records = await readRecords(
       sql,
-      `EXISTS (SELECT 1 FROM present_records AS shown WHERE shown.id = r.id)
+      `EXISTS (SELECT 1 FROM listed_records AS shown WHERE shown.id = r.id)
        AND r.type = 'expense' AND r.currency = ?
        AND r.local_date BETWEEN ? AND ?
        AND (r.category_id = ? OR r.id IN (
@@ -119,6 +120,7 @@ export async function listBudgetRecords(
       'refund.category_id = ? AND refund.currency = ? AND refund.local_date BETWEEN ? AND ?',
       [categoryId, zeroMoney.currency, start, end],
     );
-    return { records: records.map((record) => toListed(record, categoryId)), refunds };
+    const notCounted = await readNotCounted(sql);
+    return { records: records.map((record) => toListed(record, categoryId, notCounted)), refunds };
   });
 }

@@ -11,6 +11,8 @@ const facts = (row: BudgetRow) =>
 
 const amountOf = (row: BudgetRow) => row.value.shownAmount;
 
+const isCounted = (row: BudgetRow) => row.type === 'refund' || row.value.isCounted;
+
 export function budgetDays({ records, refunds }: BudgetRecords) {
   const rows: BudgetRow[] = [
     ...records.map((value) => ({ type: 'record', value }) as const),
@@ -24,5 +26,9 @@ export function budgetDays({ records, refunds }: BudgetRecords) {
     const { date } = facts(row);
     days.set(date, [...(days.get(date) ?? []), row]);
   }
-  return [...days].map(([date, data]) => ({ date, total: sumMoney(data.map(amountOf)), data }));
+  return [...days].map(([date, data]) => ({
+    date,
+    total: sumMoney(data.filter(isCounted).map(amountOf)),
+    data,
+  }));
 }

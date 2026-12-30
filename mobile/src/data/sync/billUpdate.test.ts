@@ -16,7 +16,13 @@ jest.mock('expo-crypto', () => jest.requireActual('@/data/crypto/webCrypto'));
 jest.mock('@/data/migrations', () => {
   const actual =
     jest.requireActual<typeof import('@/data/migrations')>('@/data/migrations').migrations;
-  return { migrations: actual.slice(0, 6), allMigrations: actual };
+  const standIns = `
+    CREATE VIEW listed_records AS SELECT * FROM present_records;
+    CREATE TABLE bill_payments (record_id TEXT, is_counted INTEGER);`;
+  return {
+    migrations: [...actual.slice(0, 5), `${actual[5]}\n${standIns}`],
+    allMigrations: actual,
+  };
 });
 
 const { allMigrations } = jest.requireMock<{ allMigrations: readonly string[] }>(
@@ -51,6 +57,7 @@ it('CAT-9: an update from stage 3 keeps the unsent changes and the limit that wa
   const unsent = await first.unsent();
   const limits = await limitsOf(first);
 
+  await driver.execute('DROP VIEW listed_records; DROP TABLE bill_payments;');
   await runMigrations(driver, allMigrations);
 
   expect(await first.unsent()).toBe(unsent);

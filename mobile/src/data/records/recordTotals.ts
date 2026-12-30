@@ -38,12 +38,12 @@ export async function getWalletTotals(
 }
 
 export async function hasRecords({ database }: DataContext): Promise<boolean> {
-  return (await database.first('SELECT 1 FROM present_records LIMIT 1')) !== null;
+  return (await database.first('SELECT 1 FROM listed_records LIMIT 1')) !== null;
 }
 
 export async function getOldestRecordDate({ database }: DataContext): Promise<LocalDate | null> {
   const row = await database.first<{ oldest: LocalDate | null }>(
-    'SELECT MIN(local_date) AS oldest FROM present_records',
+    'SELECT MIN(local_date) AS oldest FROM listed_records',
   );
   return row?.oldest ?? null;
 }
