@@ -1,4 +1,4 @@
-import { readCategories, readCategoryRow } from '@/data/categories/categoryRows';
+import { isArchivedRow, readCategories, readCategoryRow } from '@/data/categories/categoryRows';
 import { todayOf, type DataContext } from '@/data/context';
 import type { Sql } from '@/data/database/types';
 import type { Category, NewWarning } from '@/data/types';
@@ -80,7 +80,7 @@ export async function saveLimit(
     if (category.type !== 'expense') throw new DomainError('category_not_found');
     const shown = findShown(state, period, categoryId);
     const isThere = shown !== null && !shown.now.isDeleted;
-    if (!isThere && category.archived_at !== null) throw new DomainError('category_archived');
+    if (!isThere && isArchivedRow(category)) throw new DomainError('category_archived');
     if (isThere && shown.now.limit === amount.amount) return [];
     const { warnings } = await withBudgetWarnings(
       sql,

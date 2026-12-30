@@ -54,7 +54,10 @@ export type CategoryLabel = CategoryName & {
   readonly icon: string;
 };
 
-export type Category = CategoryLabel & { readonly isArchived: boolean };
+export type Category = CategoryLabel & {
+  readonly isArchived: boolean;
+  readonly madeByBill?: 'bill' | 'once';
+};
 
 interface RecordBase {
   readonly id: string;

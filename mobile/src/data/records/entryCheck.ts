@@ -1,4 +1,4 @@
-import { readCategoryRow } from '@/data/categories/categoryRows';
+import { readCategoryRow, isArchivedRow } from '@/data/categories/categoryRows';
 import { todayOf, type DataContext } from '@/data/context';
 import type { Sql } from '@/data/database/types';
 import type { EntryInput } from '@/data/types';
@@ -73,7 +73,7 @@ async function checkCategory(
   const row = await readCategoryRow(sql, id);
   if (row.type !== type) throw new DomainError('category_not_found');
   const isKept = keptIds.includes(id) || (before !== null && categoryIdsOf(before).includes(id));
-  if (row.archived_at !== null && !isKept) throw new DomainError('category_archived');
+  if (isArchivedRow(row) && !isKept) throw new DomainError('category_archived');
 }
 
 export async function checkEntry(

@@ -1,3 +1,4 @@
+import { settleArchives } from '@/data/bills/archive';
 import { withBudgetWarnings } from '@/data/budgets/warnings';
 import type { DataContext } from '@/data/context';
 import type { Sql } from '@/data/database/types';
@@ -43,6 +44,7 @@ export async function writeWithWallets(
 ): Promise<WriteEffects> {
   const before = await readAll(sql, walletIds);
   const { warnings } = await withBudgetWarnings(sql, context, 'record', write);
+  await settleArchives(sql, context);
   const activated: ActivatedWallet[] = [];
   for (const { id, openingBalance, openingDate, balance: oldBalance, isArchived } of before) {
     if (move && openingDate > move.date && move.walletIds.includes(id)) {

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AppState } from 'react-native';
+import { archiveEndedBudgets } from '@/data/bills/archive';
 import { addBuiltInCategories } from '@/data/categories/categoryRepository';
 import { todayOf, type DataContext } from '@/data/context';
 import { removeExpiredRecords } from '@/data/records/trash';
@@ -36,6 +37,7 @@ export function useToday(): LocalDate {
 async function startDay(context: DataContext): Promise<void> {
   await addBuiltInCategories(context);
   await removeExpiredRecords(context);
+  await archiveEndedBudgets(context);
 }
 
 export function useDayStart(): void {

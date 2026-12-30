@@ -1,3 +1,4 @@
+import { settleArchives } from '@/data/bills/archive';
 import { readCategoryRow, updateCategory } from '@/data/categories/categoryRows';
 import { ZERO_HASH } from '@/data/crypto/bytes';
 import { lastCheckpoint } from '@/data/crypto/checkpoints';
@@ -63,6 +64,7 @@ export async function followStageOneRules(sql: Sql, context: SyncContext): Promi
   for (const { id } of types) {
     await updateCategory(sql, context, await readCategoryRow(sql, id), { archived_at: null });
   }
+  await settleArchives(sql, context);
 }
 
 const otherPhones = async (sql: Sql, { list, phone }: CopyAccess) => {

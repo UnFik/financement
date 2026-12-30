@@ -26,6 +26,7 @@ export interface CategoryRow extends CategoryLabelRow {
   updated_at: number;
   archived_at: number | null;
   shown_name: string | null;
+  auto_archived: number;
 }
 
 function toName({ built_in_key: key, name, shown_name }: CategoryLabelRow): CategoryName {
@@ -42,9 +43,12 @@ export const toCategoryLabel = (row: CategoryLabelRow): CategoryLabel => ({
   ...toName(row),
 });
 
+export const isArchivedRow = (row: CategoryRow) =>
+  row.archived_at !== null || row.auto_archived === 1;
+
 const toCategory = (row: CategoryRow): Category => ({
   ...toCategoryLabel(row),
-  isArchived: row.archived_at !== null,
+  isArchived: isArchivedRow(row),
 });
 
 export async function readCategories(

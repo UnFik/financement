@@ -30,6 +30,7 @@ import {
   type CopyAccess,
   type SyncContext,
 } from './syncState';
+import { settleArchives } from '@/data/bills/archive';
 import { recountRefunds } from '@/data/records/refundRows';
 import { closeByRemoval, savePlaces, saveVersion } from './versionRows';
 
@@ -172,6 +173,7 @@ export async function takeChanges(
     }
     await applyReceived(sql, context, [...touched.values()].sort(inApplyOrder));
     if (changes.length > 0) await recountRefunds(sql);
+    await settleArchives(sql, context);
     if ((await requireState(sql)).is_joined === 1) {
       await refreshShownNames(sql, context.builtInNames);
     }

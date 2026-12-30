@@ -13,6 +13,7 @@ import type { Money } from '@/domain/money';
 import { amountProblem } from '@/domain/records/entryAmount';
 import { throwProblems } from '@/domain/records/inputError';
 import { cleanName, nameProblem } from '@/domain/records/names';
+import { settleArchives } from './archive';
 import { takeBudget, type BudgetChoice } from './billBudget';
 import { settlePayments } from '@/data/records/refundRows';
 import { readBill, readBills, readDue, ownChange, saveBillRow, saveDueRow } from './billRows';
@@ -50,6 +51,11 @@ export type BillChange = BillInput & BillDueRef;
 export type BillDueChange = BillFields & BillDueRef & { readonly date: LocalDate };
 
 const refOf = ({ billId, key }: BillDueRef): DueRef => ({ bill_id: billId, due_key: key });
+
+async function settle(sql: Sql, context: DataContext): Promise<void> {
+  await settlePayments(sql);
+  await settleArchives(sql, context);
+}
 
 function checkInput({ name, amount, budget, isChanging, schedule, payments }: BillInput) {
   const isWithoutEstimate = isChanging && (amount === null || budget.type === 'none');
@@ -173,7 +179,7 @@ export function changeBill(
     for (const change of edit.changes) {
       await saveDueRow(sql, context, ownChange(bill, change.due_key), change);
     }
-    await settlePayments(sql);
+    await settle(sql, context);
   });
 }
 
@@ -216,7 +222,7 @@ export function changeBillDue(
     const previous = ownChange(bill, key);
     const change = changeThisDue(previous, refOf(input), fields, context.now());
     await saveDueRow(sql, context, previous, change);
-    await settlePayments(sql);
+    await settle(sql, context);
   });
 }
 
@@ -237,7 +243,7 @@ async function writeDue(
     ? skipDue(previous, refOf(ref), context.now())
     : takeSkipBack(previous!, context.now());
   await saveDueRow(sql, context, previous, change);
-  await settlePayments(sql);
+  await settle(sql, context);
 }
 
 export function skipBillDue(context: DataContext, ref: BillDueRef): Promise<void> {
@@ -258,6 +264,6 @@ export function stopBill(context: DataContext, billId: string): Promise<void> {
       stopped_from: stoppedFrom(todayOf(context), changes),
       updated_at: context.now(),
     });
-    await settlePayments(sql);
+    await settle(sql, context);
   });
 }

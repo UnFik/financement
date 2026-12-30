@@ -1,4 +1,6 @@
-import type { DataContext } from '@/data/context';
+import { billCategories, madeByBill, settleArchives } from '@/data/bills/archive';
+import { readBills, saveBillRow } from '@/data/bills/billRows';
+import { todayOf, type DataContext } from '@/data/context';
 import type { Sql } from '@/data/database/types';
 import { refreshCategoryNames } from '@/data/sync/shownNames';
 import type { Category, CategoryType } from '@/data/types';
@@ -13,6 +15,7 @@ import {
 } from './builtInCategories';
 import {
   insertCategory,
+  isArchivedRow,
   readCategories,
   readCategoryRow,
   toCategoryLabel,
@@ -69,7 +72,12 @@ export function addBuiltInCategories(context: DataContext): Promise<void> {
 }
 
 export async function listCategories({ database }: DataContext): Promise<CategoryLists> {
-  const categories = await readCategories(database);
+  const makers = await database.all('SELECT 1 FROM bills WHERE made_category = 1 LIMIT 1');
+  const made = madeByBill(makers.length > 0 ? await database.write((sql) => readBills(sql)) : []);
+  const categories = (await readCategories(database)).map((category) => {
+    const source = made.get(category.id);
+    return source ? { ...category, madeByBill: source } : category;
+  });
   const active = categories.filter(({ isArchived }) => !isArchived);
   return {
     expense: active.filter(({ type }) => type === 'expense'),
@@ -121,19 +129,36 @@ export function changeCategory(
 export function archiveCategory(context: DataContext, id: string): Promise<void> {
   return context.database.write(async (sql) => {
     const row = await readCategoryRow(sql, id);
-    if (row.archived_at !== null) return;
-    const others = await readCategories(sql, 'archived_at IS NULL AND type = ? AND id <> ?', [
-      row.type,
-      id,
-    ]);
+    if (isArchivedRow(row)) return;
+    const others = await readCategories(
+      sql,
+      'archived_at IS NULL AND auto_archived = 0 AND type = ? AND id <> ?',
+      [row.type, id],
+    );
     if (others.length === 0) throw new DomainError('last_active_category');
+    const today = todayOf(context);
+    const isInUse = (await readBills(sql)).some(
+      (bill) => bill.values.stopped_from === null && billCategories(bill, today).has(id),
+    );
+    if (isInUse) throw new DomainError('category_in_bill');
     await updateCategory(sql, context, row, { archived_at: context.now() });
   });
+}
+
+async function keepAsOrdinary(sql: Sql, context: DataContext, categoryId: string) {
+  for (const { id, values } of await readBills(sql)) {
+    const isMaker = values.made_category && values.terms.at(-1)!.category_id === categoryId;
+    if (!isMaker) continue;
+    const next = { ...values, made_category: false, updated_at: context.now() };
+    await saveBillRow(sql, context, id, values, next);
+  }
 }
 
 export function activateCategory(context: DataContext, id: string): Promise<void> {
   return context.database.write(async (sql) => {
     const row = await readCategoryRow(sql, id);
+    if (row.auto_archived === 1) await keepAsOrdinary(sql, context, id);
     if (row.archived_at !== null) await updateCategory(sql, context, row, { archived_at: null });
+    await settleArchives(sql, context);
   });
 }

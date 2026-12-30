@@ -4,6 +4,7 @@ export type DomainErrorCode =
   | 'amount_out_of_range'
   | 'bill_not_found'
   | 'category_archived'
+  | 'category_in_bill'
   | 'category_not_found'
   | 'currency_mismatch'
   | 'database_newer'
