@@ -75,7 +75,8 @@ All source code of the app is in `mobile/src`. The one exception is the local mo
 - `settleBills` calculates the columns `is_counted` and `due_date` of the payments. Each write of a bill, a due date, a payment or a record of a payment must call it, and the sync calls it after each group.
 - `settleArchives` calculates the column `categories.auto_archived`. It runs after each write of a record, a wallet or a bill, after each sync and on a new day. For the user, a category is archived when `archived_at` or `auto_archived` is set (`isArchivedRow`). Do not test only `archived_at`.
 - A period of a schedule that waits is not stored. The record of a confirmation has an id that is calculated from the schedule and the key, so two phones make one record.
-- The changes of bills and schedules have rows in `change_log`. The sync does not send them yet. Format 3 of `design.md` adds this.
+- The changes of bills and schedules have rows in `change_log`. The sync sends them in format 3, and `data/sync/applyItem.ts` writes the bills before the records that need them. A payment waits in the inbox until its bill and its record are there.
+- `listBillQuestions` gives the questions of the bills and regular records: two versions, two payments of one due date, a payment with a skip, and a confirmation with a skip. Only the versions have an item. The app calculates the others from the data.
 - The reminders use the local module `mobile/modules/reminders` (Android). `domain/reminders` calculates the full plan for it. `data/reminders` sends the plan at the start, when the app comes to the front, after each write and after each sync. The plan has ids and days only, with no name and no amount. On a different system the module is not available.
 
 ## Database
