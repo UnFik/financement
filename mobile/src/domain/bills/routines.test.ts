@@ -144,6 +144,15 @@ describe('stop and change of a schedule', () => {
     expect(changed.terms.at(-1)).toMatchObject({ from: '2027-01', first: '2027-01', day: 28 });
   });
 
+  it('R-1: a period that moves to a passed day of this month waits at once', () => {
+    const recordedKeys = ['2026-10', '2026-11'] as const;
+    const before = routine({ recordedKeys });
+    const moved = changeRoutine(values(), salary('2026-10', 10), '2026-12-21', 1);
+
+    expect(dates(before, '2026-12-21')).toEqual([]);
+    expect(dates(routine({ values: moved, recordedKeys }), '2026-12-21')).toEqual(['2026-12-10']);
+  });
+
   it('a second change before the period comes replaces the first', () => {
     const once = changeRoutine(values(), salary('2026-10', 26), '2026-12-21', 1);
     const twice = changeRoutine(once, salary('2026-10', 27), '2026-12-22', 2);
