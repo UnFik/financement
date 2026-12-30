@@ -92,10 +92,10 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 - [x] 6.4 Add the payment with its amount, a part, the card and "Batalkan tanda bayar". Test: each scenario of `bill-payments` with a page, and two fast taps make one record (TAG-2, TAG-3, TAG-8, TAG-15)
 - [x] 6.5 Add the page of an installment. Test: each scenario of `installments` (TAG-7, TAG-13)
 - [x] 6.6 Add "Transaksi rutin" with its waiting and its skipped periods (after 1.7) and its stopped schedules (after 1.8). Test: each scenario of `recurring-records` with a page (R-1)
-- [ ] 6.7 Add "Notifikasi" and the first question about the permission. Test: each scenario of the last two requirements of `bill-reminders` (TAG-9, TAG-17)
+- [x] 6.7 Add "Notifikasi" and the first question about the permission. Test: each scenario of the last two requirements of `bill-reminders` (TAG-9, TAG-17)
 - [x] 6.8 Check the pages with 200% text, in light and in dark, and with the names for the screen reader. Test: each scenario of "A state of a bill is readable without colour" (AKSES-1 to AKSES-4)
 - [x] 6.9 Add the group "Selesai", the date that goes back to its normal day, and the menu in two rows with large text. Test: each scenario of "A finished bill stays on the page", "Move the date back", "A change that cannot be for one period" and "The menu with the largest text" (TAG-4, TAG-6, AKSES-3)
-- [ ] 6.10 Show the moved date in "Ubah tagihan", and give the two payment buttons their full names. Test: "Open the change of a moved date", "The buttons of a payment with a screen reader" and "Open an installment after its last payment" (TAG-6, TAG-7, AKSES-4)
+- [x] 6.10 Show the moved date in "Ubah tagihan", and give the two payment buttons their full names. Test: "Open the change of a moved date", "The buttons of a payment with a screen reader" and "Open an installment after its last payment" (TAG-6, TAG-7, AKSES-4)
 
 ## 7. Changes of other screens (Mobile Developer 2)
 
@@ -103,13 +103,13 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 - [x] 7.2 Add the bills to "Anggaran", the page of a category, the move, the copy and "Perlu ditindak". Test: each scenario of the changed `budgets` and `budget-warnings` with a page (TAG-11, TAG-12, ANG-10)
 - [x] 7.3 Add the marks and the automatic archive to "Kategori". Test: each scenario of ""Kategori" shows which categories come from a bill" and "Activate it again" (TAG-10, TAG-20)
 - [x] 7.4 Show in "Transaksi" and its detail that a record pays a bill, and that a payment does not count. Test: the refused restore tells its reason (TAG-3, D-10)
-- [ ] 7.5 Change the entrances and "Pengaturan". Test: each scenario of `app-navigation` (UMUM-3)
-- [ ] 7.6 Add the page "Batas tambahan" of frame 55A. Test: each scenario of "An amount that the user adds goes on top of the bills" with a page, also with 200% text (TAG-11, ANG-9)
+- [x] 7.5 Change the entrances and "Pengaturan". Test: each scenario of `app-navigation` (UMUM-3)
+- [x] 7.6 Add the page "Batas tambahan" of frame 55A. Test: each scenario of "An amount that the user adds goes on top of the bills" with a page, also with 200% text (TAG-11, ANG-9)
 
 ## 8. Sync screens (Mobile Developer 2)
 
-- [ ] 8.1 Add the questions for a bill, a schedule, a payment with a skip and two payments. Test: each scenario of `bill-sync` with a question, and the number on "Sinkronisasi" (SINK-5, SINK-6)
-- [ ] 8.2 Change the text of the consent. Test: each scenario of `sync-consent` (PRIV-7)
+- [x] 8.1 Add the questions for a bill, a schedule, a payment with a skip and two payments. Test: each scenario of `bill-sync` with a question, and the number on "Sinkronisasi" (SINK-5, SINK-6)
+- [x] 8.2 Change the text of the consent. Test: each scenario of `sync-consent` (PRIV-7)
 
 ## 9. Server (Backend Developer)
 

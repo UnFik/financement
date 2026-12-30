@@ -136,5 +136,5 @@ Keep the test page out of the product: use a separate entry file outside `mobile
 
 ## 13. Corrections after the phone test
 
-- [ ] 13.1 Do not show "Semua sudah tersinkron" while the app reads the list of questions (QA-26, Mobile Developer 2). Test: "The list of questions is not ready"
+- [x] 13.1 Do not show "Semua sudah tersinkron" while the app reads the list of questions (QA-26, Mobile Developer 2). Test: "The list of questions is not ready"
 - [ ] 13.2 phone test (emulator): open "Sinkronisasi" with one question (Quality Assurance)
