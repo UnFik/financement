@@ -1,17 +1,15 @@
+import { billFields, billOptionalFields } from './billContent';
 import type { Content, ItemType } from './content';
-
-type Check = (value: unknown) => boolean;
-
-const isText: Check = (value) => typeof value === 'string';
-const isNumber: Check = (value) => Number.isSafeInteger(value);
-const isFlag: Check = (value) => typeof value === 'boolean';
-const isList: Check = (value) => Array.isArray(value);
-const isObject: Check = (value) =>
-  typeof value === 'object' && value !== null && !Array.isArray(value);
-const orNull =
-  (check: Check): Check =>
-  (value) =>
-    value === null || check(value);
+import {
+  type Check,
+  hasShape,
+  isFlag,
+  isList,
+  isNumber,
+  isObject,
+  isText,
+  orNull,
+} from './fieldChecks';
 
 const times = { created_at: isNumber, updated_at: isNumber, deleted_at: orNull(isNumber) };
 
@@ -54,17 +52,17 @@ const fields: Partial<Record<ItemType, Readonly<Record<string, Check>>>> = {
     reason: orNull(isText),
     created_at: isNumber,
   },
+  ...billFields,
 };
+
+const optionalFields: Partial<Record<ItemType, Readonly<Record<string, Check>>>> =
+  billOptionalFields;
+
+const removable: readonly ItemType[] = ['refund', 'payment'];
 
 export function hasFields({ type, values }: Content): boolean {
   const expected = fields[type];
   if (!expected) return true;
-  if (values === null) return type === 'refund';
-  if (!isObject(values)) return false;
-  const found = values as Readonly<Record<string, unknown>>;
-  const names = Object.keys(expected);
-  return (
-    Object.keys(found).length === names.length &&
-    names.every((name) => Object.hasOwn(found, name) && expected[name]!(found[name]))
-  );
+  if (values === null) return removable.includes(type);
+  return hasShape(values, expected, optionalFields[type]);
 }

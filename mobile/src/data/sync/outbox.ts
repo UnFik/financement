@@ -11,7 +11,13 @@ export type SyncedType =
   | 'move'
   | 'start_day'
   | 'refund'
-  | 'warning';
+  | 'warning'
+  | 'bill'
+  | 'due'
+  | 'payment'
+  | 'routine'
+  | 'routine_period';
+
 export interface ItemRef {
   readonly type: SyncedType;
   readonly id: string;

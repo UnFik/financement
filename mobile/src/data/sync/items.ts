@@ -141,22 +141,76 @@ const tables = {
     name: 'budget_warnings',
     columns: ['id', 'limit_id', 'threshold', 'status', 'reason', 'created_at'],
   },
+  bill: {
+    name: 'bills',
+    columns: [
+      'id',
+      'terms',
+      'payments',
+      'made_category',
+      'stopped_from',
+      'created_at',
+      'updated_at',
+    ],
+    json: ['terms'],
+    flags: ['made_category'],
+  },
+  due: {
+    name: 'bill_dues',
+    columns: ['id', 'bill_id', 'due_key', 'changes', 'is_skipped', 'created_at', 'updated_at'],
+    json: ['changes'],
+    flags: ['is_skipped'],
+  },
+  payment: {
+    name: 'bill_payments',
+    columns: ['id', 'bill_id', 'due_key', 'record_id', 'total', 'known', 'created_at'],
+    json: ['known'],
+  },
+  routine: {
+    name: 'routines',
+    columns: ['id', 'type', 'terms', 'time_zone', 'stopped_on', 'created_at', 'updated_at'],
+    json: ['terms'],
+  },
+  routine_period: {
+    name: 'routine_periods',
+    columns: ['id', 'routine_id', 'period_key', 'is_skipped', 'created_at', 'updated_at'],
+    flags: ['is_skipped'],
+  },
 } as const;
 
-const budgetTypes: readonly SyncedType[] = ['limit', 'move', 'start_day', 'refund', 'warning'];
+const unlistedIdTypes: readonly SyncedType[] = [
+  'limit',
+  'move',
+  'start_day',
+  'refund',
+  'warning',
+  'bill',
+  'due',
+  'payment',
+  'routine',
+  'routine_period',
+];
 
 function fromRow(type: SyncedType, row: Row): ItemValues {
-  if (type === 'phone' || !budgetTypes.includes(type)) return row;
+  if (type === 'phone' || !unlistedIdTypes.includes(type)) return row;
   const table = tables[type];
   const json: readonly string[] = 'json' in table ? table.json : [];
   const flags: readonly string[] = 'flags' in table ? table.flags : [];
   const { id, ...values } = row;
-  return Object.fromEntries(
+  const item = Object.fromEntries(
     Object.entries(values).map(([name, value]) => {
       if (json.includes(name)) return [name, JSON.parse(String(value)) as unknown];
       return [name, flags.includes(name) ? value === 1 : value];
     }),
   );
+  if (type !== 'due') return item;
+  const { changes, ...due } = item;
+  return { ...due, ...(changes as ItemValues) };
+}
+
+function foldChanges(values: ItemValues): ItemValues {
+  const { bill_id, due_key, is_skipped, created_at, updated_at, id, ...changes } = values;
+  return { id, bill_id, due_key, changes, is_skipped, created_at, updated_at };
 }
 
 function toColumn(value: unknown): SqlValue {
@@ -365,7 +419,8 @@ export async function writeItem(sql: Sql, { type, id }: ItemRef, values: ItemVal
     );
     return;
   }
-  if (budgetTypes.includes(type)) return writeRow(sql, type, { ...values, id });
+  if (type === 'due') return writeRow(sql, type, foldChanges({ ...values, id }));
+  if (unlistedIdTypes.includes(type)) return writeRow(sql, type, { ...values, id });
   if (type !== 'record') return writeRow(sql, type, values);
   const fee = (values.fee ?? null) as ItemValues | null;
   await sql.run('DELETE FROM record_parts WHERE record_id = ?', [id]);

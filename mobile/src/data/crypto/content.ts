@@ -28,13 +28,21 @@ const ITEM_TYPES = {
   start_day: 9,
   refund: 10,
   warning: 11,
+  bill: 12,
+  due: 13,
+  payment: 14,
+  routine: 15,
+  routine_period: 16,
 } as const;
 const LENGTH_BYTES = 4;
 
 export type ItemType = keyof typeof ITEM_TYPES;
 export type Content = { type: ItemType; id: string; [field: string]: unknown };
 
-export const formatOf = (type: ItemType) => (ITEM_TYPES[type] <= ITEM_TYPES.note ? 1 : 2);
+export function formatOf(type: ItemType) {
+  if (ITEM_TYPES[type] <= ITEM_TYPES.note) return 1;
+  return ITEM_TYPES[type] <= ITEM_TYPES.warning ? 2 : 3;
+}
 
 export const hasFormat = ({ type }: Content, format: number) => format === formatOf(type);
 

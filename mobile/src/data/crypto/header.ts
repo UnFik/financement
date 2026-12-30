@@ -17,7 +17,7 @@ export type Header = {
   removes: string[];
 };
 
-export const FORMAT = 2;
+export const FORMAT = 3;
 export const MAX_REMOVES = 4096;
 
 const MAGIC = 'FNCH';
