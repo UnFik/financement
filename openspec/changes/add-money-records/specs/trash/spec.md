@@ -119,12 +119,12 @@ Thirty local days after the deletion, the app SHALL remove the record and its hi
 - **THEN** the trash does not have "Kopi", and all balances stay the same
 
 ### Requirement: The page explains the trash
-The page "Tempat sampah" SHALL explain that the app deletes records permanently after 30 days, and that a restore changes the balance (CAT-6). An empty trash SHALL explain itself and give one next step (UMUM-3).
+The page "Tempat sampah" SHALL explain that the app deletes records permanently after 30 days, and that a restore changes the balance and the budget (CAT-6, decision 156). An empty trash SHALL explain itself and give one next step (UMUM-3).
 
 #### Scenario: The trash has a record
 - **GIVEN** the trash has "Kopi"
 - **WHEN** the user opens "Tempat sampah"
-- **THEN** the page shows "Terhapus permanen setelah 30 hari. Memulihkan mengembalikan saldo."
+- **THEN** the page shows "Terhapus permanen setelah 30 hari. Memulihkan mengembalikan saldo dan anggaran."
 
 #### Scenario: The trash is empty
 - **GIVEN** the trash has no record

@@ -95,7 +95,9 @@ describe('Tempat sampah', () => {
     ]);
     expect(screen.getByLabelText('Parkir, −Rp\u00a018.000 · 18 Des, Sisa 27 hari')).toBeVisible();
     expect(
-      screen.getByText('Terhapus permanen setelah 30 hari. Memulihkan mengembalikan saldo.'),
+      screen.getByText(
+        'Terhapus permanen setelah 30 hari. Memulihkan mengembalikan saldo dan anggaran.',
+      ),
     ).toBeOnTheScreen();
   });
 

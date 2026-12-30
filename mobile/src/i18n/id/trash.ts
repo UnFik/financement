@@ -8,7 +8,7 @@ export const trash = {
   refundRefusedPart: 'Belum dipulihkan. Bagian kategorinya sudah tidak ada di %{name}.',
   restore: 'Pulihkan',
   restoreRecord: 'Pulihkan %{name}',
-  text: 'Terhapus permanen setelah 30 hari. Memulihkan mengembalikan saldo.',
+  text: 'Terhapus permanen setelah 30 hari. Memulihkan mengembalikan saldo dan anggaran.',
   title: 'Tempat sampah',
   withDate: '%{amount} · %{date}',
   withFee: '%{amount} · biaya %{fee}',
