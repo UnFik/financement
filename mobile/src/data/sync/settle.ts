@@ -4,13 +4,14 @@ import { lastCheckpoint } from '@/data/crypto/checkpoints';
 import type { Sql } from '@/data/database/types';
 import type { Session } from '@/data/server/sendRequest';
 import { readWallets, updateWallet } from '@/data/wallets/walletRows';
-import { applyItems, inApplyOrder } from './applyItem';
+import { inApplyOrder } from './applyItem';
 import { inGroups, queueItem, type ItemRef } from './outbox';
 import { addNote, prepareItem, prepareItems } from './prepare';
 import { numberProblem, saveProblem } from './problems';
 import { askRepairs, isStillListed, takeKept } from './receivePages';
 import { refreshShownNames } from './shownNames';
 import { readAccess, requireState, type CopyAccess, type SyncContext } from './syncState';
+import { applyReceived } from './syncWarnings';
 
 const DAY = 86_400_000;
 const DAYS_WITH_BOX = 35;
@@ -41,7 +42,7 @@ export async function retryInbox(sql: Sql, context: SyncContext): Promise<void> 
   const items = await sql.all<ItemRef>('SELECT type, item_id AS id FROM sync_inbox');
   for (const group of inGroups(items.sort(inApplyOrder))) {
     await prepareItems(sql, context, group);
-    await applyItems(sql, context, group);
+    await applyReceived(sql, context, group);
   }
 }
 

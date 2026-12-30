@@ -1,6 +1,9 @@
+import { readPlan } from '@/data/budgets/rows';
 import { readCurrent, warnSince, type CurrentBudget } from '@/data/budgets/warnings';
 import type { Sql } from '@/data/database/types';
 import type { NewWarning } from '@/data/types';
+import { applyItems } from './applyItem';
+import type { ItemRef } from './outbox';
 import { readState, type SyncContext } from './syncState';
 
 const key = 'syncBudgetsBefore';
@@ -21,6 +24,32 @@ export async function rememberBudgets(context: SyncContext): Promise<void> {
 
 export async function forgetBudgets(sql: Sql): Promise<void> {
   await sql.run('DELETE FROM settings WHERE key = ?', [key]);
+}
+
+const isSpending = ({ type }: ItemRef) =>
+  type === 'record' || type === 'refund' || type === 'warning';
+
+async function followNewPeriods(sql: Sql, context: SyncContext, before: string): Promise<void> {
+  if (JSON.stringify(await readPlan(sql)) === before) return;
+  if (!(await sql.first('SELECT 1 FROM settings WHERE key = ?', [key]))) return;
+  await forgetBudgets(sql);
+  await keepBudgets(sql, context);
+}
+
+export async function applyReceived(
+  sql: Sql,
+  context: SyncContext,
+  items: readonly ItemRef[],
+): Promise<void> {
+  if (!items.some(({ type }) => type === 'start_day')) return applyItems(sql, context, items);
+  const before = JSON.stringify(await readPlan(sql));
+  await applyItems(
+    sql,
+    context,
+    items.filter((item) => !isSpending(item)),
+  );
+  await followNewPeriods(sql, context, before);
+  await applyItems(sql, context, items.filter(isSpending));
 }
 
 export async function warnAfterSync(context: SyncContext): Promise<boolean> {

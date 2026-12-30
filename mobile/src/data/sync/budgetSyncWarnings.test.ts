@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { getPeriodBudgets } from '@/data/budgets/periodBudgets';
 import { saveRecord } from '@/data/records/recordRepository';
+import { saveStartDay } from '@/data/budgets/startDay';
 import { rupiah } from '@/domain/money';
 import { checkPassword } from './listSteps';
 import { stopSync } from './signOut';
@@ -94,6 +95,44 @@ describe('a warning is not repeated on the other phone', () => {
     expect(shownBy(first)).toEqual([]);
     expect(await budgetOf(first, 'travel')).toEqual({ used: 760_000, limit: 860_000 });
     await expectSameOnTheTwo(first, second, 'travel');
+  });
+
+  it.each([
+    ['2026-12-21', 25, '2026-12-10'],
+    ['2026-12-30', 25, '2026-12-28'],
+    ['2026-12-30', 28, '2026-12-29'],
+    ['2026-12-21', 25, '2026-12-21'],
+  ])(
+    'ANG-7: on %s, gives no warning on the phone that gets the start day %s',
+    async (today, startDay, date) => {
+      const { first, second, wallet } = await pair('food');
+      for (const phone of [first, second]) phone.context.setNow(`${today}T10:00:00+07:00`);
+      await first.spend(wallet, 'Besar', 1_530_000, {
+        date: date as never,
+        categoryId: categoryOf(first, 'food'),
+      });
+      await mustSync(first, second);
+      shownBy(second);
+      const before = await warningsOn(second);
+      await saveStartDay(first.context, startDay);
+      await mustSync(first, second);
+      expect(shownBy(second)).toEqual([]);
+      expect(await warningsOn(second)).toBe(before);
+    },
+  );
+
+  it('ANG-2: warns for a new record that comes with a new start day', async () => {
+    const { first, second, wallet } = await pair('fun');
+    for (const phone of [first, second]) phone.context.setNow('2026-12-30T10:00:00+07:00');
+    const today = { date: '2026-12-30' as never, categoryId: categoryOf(first, 'fun') };
+    await setLimit(first, 'fun', 1_000_000);
+    await mustSync(first, second);
+    await second.spend(wallet, 'Dua', 500_000, today);
+    await saveStartDay(first.context, 28);
+    await first.spend(wallet, 'Satu', 350_000, today);
+    await mustSync(first);
+    await mustSync(second);
+    expect(shownBy(second)).toEqual([{ threshold: 80, left: 150_000 }]);
   });
 
   it('SINK-6: keeps the warnings of a sync that fails for the next sync', async () => {

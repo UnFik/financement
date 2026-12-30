@@ -12,7 +12,7 @@ import type { Send } from '@/data/crypto/send';
 import type { Sql } from '@/data/database/types';
 import type { Session } from '@/data/server/sendRequest';
 import type { ItemValues } from '@/domain/sync/values';
-import { applyItems, inApplyOrder } from './applyItem';
+import { inApplyOrder } from './applyItem';
 import { fromBase64 } from './base64';
 import type { HistoryPart } from './items';
 import { refreshList } from './listSync';
@@ -20,6 +20,7 @@ import { keyOf, type ItemRef } from './outbox';
 import { prepareItems, saveNote, type ChainPoint } from './prepare';
 import { numberProblem, readKept, saveProblem, type ProblemKind } from './problems';
 import { refreshShownNames } from './shownNames';
+import { applyReceived } from './syncWarnings';
 import { toPage, type IncomingChange, type OwnAnswer, type PageAnswer } from './syncAnswers';
 import { sendSyncRequest, SyncError } from './syncRequest';
 import {
@@ -169,7 +170,7 @@ export async function takeChanges(
     for (const { change, place } of accepted) {
       await takeAccepted(sql, context, access, change, place, touched);
     }
-    await applyItems(sql, context, [...touched.values()].sort(inApplyOrder));
+    await applyReceived(sql, context, [...touched.values()].sort(inApplyOrder));
     if (changes.length > 0) await recountRefunds(sql);
     if ((await requireState(sql)).is_joined === 1) {
       await refreshShownNames(sql, context.builtInNames);
