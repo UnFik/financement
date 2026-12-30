@@ -107,11 +107,11 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 
 ## 10. Phone tests (Quality Assurance, sample data only)
 
-- [ ] 10.1 phone test (emulator): update an installed `v0.1.0` and an installed app of stage 2 with unsent changes, and compare records, balances and history (CAT-9)
-- [ ] 10.2 phone test (emulator): add, change, copy and move limits in airplane mode, and stop the app during a save (ANG-1, ANG-7, ANG-9, ANG-10, SINK-1)
-- [ ] 10.3 phone test (emulator): change the start day, and change the date of the emulator to 24 and 25 December, 28 February and 31 March (R-2.1, R-2.2, R-2.3)
-- [ ] 10.4 phone test (emulator): reach 80% and 100% with one and with several records, and check that no notification and no permission question comes (ANG-2, ANG-3, ANG-11)
-- [ ] 10.5 phone test (emulator): record, change, delete and restore a refund, and compare the wallet, Beranda and the budget (ANG-8)
-- [ ] 10.6 phone test (two emulators or two apps): run the scenarios of `budget-sync` for a limit, a move and a start day (SINK-5)
-- [ ] 10.7 phone test (emulator): use each new screen with 200% text, in light and in dark (AKSES-2, AKSES-3)
+- [x] 10.1 phone test (emulator): update an installed `v0.1.0` and an installed app of stage 2 with unsent changes, and compare records, balances and history (CAT-9)
+- [x] 10.2 phone test (emulator): add, change, copy and move limits in airplane mode, and stop the app during a save (ANG-1, ANG-7, ANG-9, ANG-10, SINK-1)
+- [x] 10.3 phone test (emulator): change the start day, and change the date of the emulator to 24 and 25 December, 28 February and 31 March (R-2.1, R-2.2, R-2.3)
+- [x] 10.4 phone test (emulator): reach 80% and 100% with one and with several records, and check that no notification and no permission question comes (ANG-2, ANG-3, ANG-11)
+- [x] 10.5 phone test (emulator): record, change, delete and restore a refund, and compare the wallet, Beranda and the budget (ANG-8)
+- [x] 10.6 phone test (two emulators or two apps): run the scenarios of `budget-sync` for a limit, a move and a start day (SINK-5)
+- [x] 10.7 phone test (emulator): use each new screen with 200% text, in light and in dark (AKSES-2, AKSES-3)
 - [ ] 10.8 phone test (real phone): TalkBack on "Anggaran", the move and "Awal bulan" (AKSES-4)
