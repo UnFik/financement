@@ -115,7 +115,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 
 - [x] 9.1 Add the examples of format 3 to the tests in Go. Test: formats 1 and 2 still work, and the code of the server does not change (SINK-4)
 - [x] 9.2 Search the open database and the log for data of bills after a full sync. Test: the scenario "Look at the server" (SINK-14, PRIV-1)
-- [ ] 9.3 Run the backup and the restore with bills. Test: after it, the two phones have the same bills, payments, limits and balances (SINK-21)
+- [x] 9.3 Run the backup and the restore with bills. Test: after it, the two phones have the same bills, payments, limits and balances (SINK-21)
 
 ## 10. Checks of all parts together (Tech Lead Manager)
 
