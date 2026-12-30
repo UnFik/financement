@@ -123,6 +123,7 @@ type Format2Case struct {
 	Name   string   `json:"name"`
 	Send   string   `json:"send"`
 	Stage3 []string `json:"stage_3"`
+	Stage4 []string `json:"stage_4"`
 }
 
 type Format2 struct {
@@ -134,6 +135,16 @@ type Format2 struct {
 
 func LoadFormat2(t testing.TB) Format2 {
 	t.Helper()
+	return loadNewer(t, "add-budgets/examples/format-2.json")
+}
+
+func LoadFormat3(t testing.TB) Format2 {
+	t.Helper()
+	return loadNewer(t, "add-bills/examples/format-3.json")
+}
+
+func loadNewer(t testing.TB, inChange string) Format2 {
+	t.Helper()
 	var file struct {
 		Types   map[string]byte   `json:"types"`
 		Items   []Item            `json:"items"`
@@ -141,7 +152,7 @@ func LoadFormat2(t testing.TB) Format2 {
 		Sends   map[string]Send   `json:"sends"`
 		Receive []Format2Case     `json:"receive"`
 	}
-	read(t, "add-budgets/examples/format-2.json", &file)
+	read(t, inChange, &file)
 	examples := Load(t)
 	examples.Changes, examples.Sends, examples.Receive, examples.Boxes = file.Changes, file.Sends, nil, map[string]Bytes{}
 	for name, change := range examples.Changes {
