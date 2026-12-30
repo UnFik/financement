@@ -47,6 +47,32 @@ it('TGL-5: uses the period from day 25 on Beranda and "Transaksi"', async () => 
   expect(screen.getByText(text('−Rp 100.000'))).toBeOnTheScreen();
 });
 
+it('TGL-5: Beranda shows the dates of the period', async () => {
+  const fixtures = await threeExpenses();
+  await startApp(fixtures.data, '/');
+
+  expect(await label()).toContain('25 Nov – 24 Des, Masuk');
+  expect(screen.getByText('25 Nov – 24 Des')).toBeOnTheScreen();
+});
+
+it('TGL-5: Beranda shows the dates of a transition period', async () => {
+  const fixtures = await createBudgetApp();
+  await spend(fixtures, 'food', 60_000);
+  await saveStartDay(fixtures.data, 25);
+  await startApp(fixtures.data, '/');
+
+  expect(await label()).toContain('1–24 Des, Masuk');
+});
+
+it('TGL-5: Beranda shows no dates with the start day 1', async () => {
+  const fixtures = await createBudgetApp();
+  await spend(fixtures, 'food', 60_000);
+  await startApp(fixtures.data, '/');
+
+  expect(await label()).not.toContain('–');
+  expect(screen.queryByText(/ – |\d–\d/)).toBeNull();
+});
+
 it('TGL-5: lists the periods by their dates in the month filter', async () => {
   const fixtures = await threeExpenses();
   await startApp(fixtures.data, '/records');
@@ -84,7 +110,9 @@ it('UMUM-1: starts the totals again on day 25 and keeps the balance', async () =
   fixtures.data.setNow('2026-12-25T09:00:00+07:00');
   await startApp(fixtures.data, '/');
 
-  expect(await label()).toBe('Saldo pribadi Rp 9.830.000, Masuk Rp 0, Keluar Rp 0');
+  expect(await label()).toBe(
+    'Saldo pribadi Rp 9.830.000, 25 Des – 24 Jan, Masuk Rp 0, Keluar Rp 0',
+  );
 });
 
 it('UMUM-1: shows Rp 0 and the money that came back for only a refund', async () => {

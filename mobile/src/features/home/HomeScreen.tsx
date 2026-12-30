@@ -101,6 +101,7 @@ export function HomeScreen() {
                 <MonthSummary
                   balance={personalBalance(wallets.data)}
                   totals={isEmpty ? undefined : totals.data}
+                  period={current.period}
                   onPress={() => router.navigate('/wallets')}
                 />
                 <BudgetWarnings />

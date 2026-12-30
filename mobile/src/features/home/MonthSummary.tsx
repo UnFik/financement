@@ -1,18 +1,21 @@
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { AppText } from '@/components/AppText';
+import { isCalendarMonth, periodLabel } from '@/components/periodNames';
 import { formatMoney, money, negateMoney, type Money } from '@/domain/money';
+import type { Period } from '@/domain/period';
 import { t } from '@/i18n';
 import { gap, inset, margin, radius, touchTarget, useTheme } from '@/theme';
 
 interface MonthSummaryProps {
   balance: Money;
   totals?: { readonly moneyIn: Money; readonly moneyOut: Money };
+  period?: Period;
   onPress: () => void;
 }
 
 const LARGE_TEXT = 1.3;
 
-export function MonthSummary({ balance, totals, onPress }: MonthSummaryProps) {
+export function MonthSummary({ balance, totals, period, onPress }: MonthSummaryProps) {
   const { colors } = useTheme();
   const { fontScale } = useWindowDimensions();
   const isStacked = fontScale >= LARGE_TEXT;
@@ -27,11 +30,14 @@ export function MonthSummary({ balance, totals, onPress }: MonthSummaryProps) {
       ] as const)
     : [];
   const shownBalance = formatMoney(balance);
+  const dates = totals && period && !isCalendarMonth(period) ? periodLabel(period) : null;
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={[
-        ...[[t('home.balance'), shownBalance], ...parts].map((texts) => texts.join(' ')),
+        [t('home.balance'), shownBalance].join(' '),
+        ...(dates ? [dates] : []),
+        ...parts.map((texts) => texts.join(' ')),
         ...(cameBack ? [cameBack] : []),
       ].join(', ')}
       onPress={onPress}
@@ -61,6 +67,11 @@ export function MonthSummary({ balance, totals, onPress }: MonthSummaryProps) {
             !isStacked && [styles.line, { borderLeftColor: colors.line }],
           ]}
         >
+          {dates && (
+            <AppText variant="detailMuted" color="muted">
+              {dates}
+            </AppText>
+          )}
           {parts.map(([label, amount]) => (
             <View key={label} style={styles.total}>
               <AppText variant="detailMuted" color="muted">
