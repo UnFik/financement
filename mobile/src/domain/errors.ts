@@ -14,6 +14,8 @@ export type DomainErrorCode =
   | 'due_not_found'
   | 'due_paid'
   | 'payment_over_left'
+  | 'period_not_waiting'
+  | 'routine_not_found'
   | 'encryption_missing'
   | 'favorite_not_found'
   | 'fee_follows_transfer'

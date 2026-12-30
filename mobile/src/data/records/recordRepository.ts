@@ -73,13 +73,14 @@ const walletIdsOf = (row: Pick<RecordRow, 'wallet_id' | 'destination_wallet_id'>
 interface EntryExtras {
   readonly keptCategoryIds?: readonly (string | null)[];
   readonly link?: () => Promise<void>;
+  readonly origin?: Pick<RecordRow, 'created_at' | 'time_zone'>;
 }
 
 export async function writeEntry(
   sql: Sql,
   context: DataContext,
   input: EntryInput,
-  { keptCategoryIds, link }: EntryExtras = {},
+  { keptCategoryIds, link, origin }: EntryExtras = {},
 ): Promise<WriteEffects> {
   const { values, parts, fee } = await checkEntry(sql, context, input, null, keptCategoryIds);
   const { id, type, amount } = input;
@@ -91,7 +92,7 @@ export async function writeEntry(
     context,
     { walletIds, move: { walletIds, date: input.date, keeps: 'balance' } },
     async () => {
-      await insertRecord(sql, context, row, { parts });
+      await insertRecord(sql, context, row, { parts, origin });
       if (fee !== null) await insertFee(sql, context, row, fee);
       await link?.();
       await recountRefunds(sql, [id]);

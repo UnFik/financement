@@ -157,7 +157,7 @@ export interface Favorite {
 }
 
 export type SyncedEntity = 'wallet' | 'category' | 'record' | 'favorite';
-export type BillEntity = 'bill' | 'due' | 'payment';
+export type BillEntity = 'bill' | 'due' | 'payment' | 'routine' | 'routine_period';
 export type HistoryEntity = SyncedEntity | BillEntity | 'limit' | 'move' | 'start_day' | 'refund';
 export type HistoryValue = Readonly<Record<string, unknown>>;
 

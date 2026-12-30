@@ -60,7 +60,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 - [x] 3.5 Keep a record in "Transaksi" and its bill equal, and add `settleBills`. Test: each scenario of "A payment in "Transaksi" and the bill stay equal", a refund of a payment, and a calculation of all rows gives the stored values (TAG-3, D-17)
 - [ ] 3.6 Read the budgets with bills and the period of the due date. Test: each scenario of `bill-budgets`, and the sum of the rows of a category is its used amount (TAG-11, TAG-12, TAG-13)
 - [ ] 3.7 Archive the budget of a one-time bill, and refuse the archive of a category in use. Test: each scenario of "The budget of a one-time bill archives itself" and "Archive a category in use", with a fixed clock (TAG-20, L-14, D-14)
-- [ ] 3.8 Save, change, confirm, skip, take a skip back and stop a regular record. Test: each scenario of `recurring-records`, two fast taps, and a confirmation after the record was removed (R-1, R-1.1, R-1.2, D-12)
+- [x] 3.8 Save, change, confirm, skip, take a skip back and stop a regular record. Test: each scenario of `recurring-records`, two fast taps, and a confirmation after the record was removed (R-1, R-1.1, R-1.2, D-12)
 - [ ] 3.9 Change `docs/architecture.md`. Test: the document agrees with `design.md`
 
 ## 4. Sync of the bills (Mobile Developer)

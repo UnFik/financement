@@ -16,8 +16,14 @@ const withoutCalculated = (key: string, value: unknown) =>
 const toText = (value: object | null) => (value ? JSON.stringify(value, withoutCalculated) : null);
 const toValue = (text: string | null) => (text ? (JSON.parse(text) as HistoryValue) : null);
 
-const isLocalOnly = (entity: HistoryEntity): entity is BillEntity =>
-  entity === 'bill' || entity === 'due' || entity === 'payment';
+const localOnly: ReadonlySet<HistoryEntity> = new Set([
+  'bill',
+  'due',
+  'payment',
+  'routine',
+  'routine_period',
+]);
+const isLocalOnly = (entity: HistoryEntity): entity is BillEntity => localOnly.has(entity);
 
 export async function saveHistory(
   sql: Sql,
