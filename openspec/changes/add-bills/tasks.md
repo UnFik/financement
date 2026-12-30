@@ -39,7 +39,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 - [x] 1.5 Draw the questions for two versions of a bill and of a schedule, for a payment and a skip, and for two payments, and the text of the consent. Test: each scenario of `bill-sync` with a question has a text (SINK-5, SINK-6, PRIV-7)
 - [x] 1.6 Draw "Notifikasi" with the permission given, refused and turned off, and with the switch off. Test: no text promises an exact time (TAG-9, TAG-17, UMUM-3)
 - [x] 1.7 Draw the entrance and the result of a skip that the user takes back, for a bill in its history and for a period of a regular record. Test: each scenario of "A user can take a skip back" and "A user can take the skip of a period back" has a screen and a text (TAG-4, R-1, decision 157)
-- [ ] 1.8 Draw the group "Dihentikan" on "Tagihan" and on "Transaksi rutin", also with 200% text. Test: each scenario of "A stopped bill stays on the page" and "A stopped schedule stays on the page" has a screen (TAG-16, R-1)
+- [x] 1.8 Draw the group "Dihentikan" on "Tagihan" and on "Transaksi rutin", also with 200% text. Test: each scenario of "A stopped bill stays on the page" and "A stopped schedule stays on the page" has a screen (TAG-16, R-1)
 
 ## 2. Calculation without storage (Mobile Developer 2)
 
