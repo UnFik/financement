@@ -459,8 +459,8 @@ describe('a saved refund', () => {
     await press('Simpan perubahan');
 
     await expectPath(/refunds\/refund-100000$/);
-    await waitFor(async () => expect(await balance('Saku')).toBe(550_000));
     expect((await screen.findAllByText(text('+Rp 150.000'))).length).toBeGreaterThan(0);
+    expect(await balance('Saku')).toBe(550_000);
   });
 
   it('CAT-6: deletes and restores', async () => {
@@ -488,7 +488,8 @@ describe('a saved refund', () => {
       await screen.findByText(/Dana kembali Rp\s100\.000 ikut masuk Tempat sampah\./),
     ).toBeOnTheScreen();
     await press('Hapus');
-    await waitFor(async () => expect(await balance('Saku')).toBe(700_000));
+    await expectPath(/^\/trash$/);
+    expect(await balance('Saku')).toBe(700_000);
     expect(await listDeletedRefunds(fixtures.data)).toEqual([]);
 
     await screen.unmount();
