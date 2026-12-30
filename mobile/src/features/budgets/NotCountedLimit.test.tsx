@@ -22,11 +22,11 @@ async function createFixtures() {
   });
   await data.database.run(
     `INSERT INTO bills (id, terms, made_category, created_at, updated_at)
-     VALUES ('bill', '{}', 0, 1, 1)`,
+     VALUES ('bill', '[{"from":"2026-12","first":"2026-12","day":20,"kind":"monthly","name":"Sewa","is_changing":false,"amount":100,"category_id":null,"adds_to_limit":false,"reminder":null}]', 0, 1, 1)`,
   );
   await data.database.run(
     `INSERT INTO bill_payments (id, bill_id, due_key, record_id, known, created_at, is_counted)
-     VALUES ('payment', 'bill', '2026-12', 'entertainment-100000', '{}', 1, 0)`,
+     VALUES ('payment', 'bill', '2026-12', 'entertainment-100000', '[]', 1, 0)`,
   );
   return fixtures;
 }

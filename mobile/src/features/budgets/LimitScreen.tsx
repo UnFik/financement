@@ -14,7 +14,7 @@ import { SaveFailed } from '@/components/SaveFailed';
 import { SelectField } from '@/components/SelectField';
 import { WalletAmount } from '@/components/WalletAmount';
 import type { NewWarning } from '@/data/types';
-import { money, sumMoney, zeroMoney, type Money } from '@/domain/money';
+import { addMoney, money, sumMoney, zeroMoney, type Money } from '@/domain/money';
 import { InputError } from '@/domain/records/inputError';
 import { nameOfCategory } from '@/hooks/queries/categoryNames';
 import {
@@ -58,7 +58,8 @@ export function LimitScreen() {
   const shown = data?.budgets.find(({ category }) => category.id === categoryId);
   const active = categories.data?.expense ?? [];
   const category = shown?.category ?? active.find(({ id }) => id === categoryId);
-  const amount = typed ?? shown?.use.limit ?? zeroMoney;
+  const own = shown && shown.rule.typed !== null ? shown : undefined;
+  const amount = typed ?? (own ? addMoney(own.typed, own.rule.moved) : zeroMoney);
   const used = sumMoney([
     ...(records.data?.records ?? [])
       .filter(({ isCounted }) => isCounted)
@@ -67,7 +68,7 @@ export function LimitScreen() {
   ]);
   const spent = money(-used.amount);
   const problems = saving.error instanceof InputError ? saving.error.problems : {};
-  const title = t(shown ? 'budgets.edit' : 'budgets.add');
+  const title = t(own ? 'budgets.edit' : 'budgets.add');
   const icon = category && isCategoryIconName(category.icon) ? category.icon : 'category';
 
   const finish = (done: 'saved' | 'copied', warnings: readonly NewWarning[]) =>
@@ -140,7 +141,7 @@ export function LimitScreen() {
               onPress={() => setPanel('period')}
             />
           </View>
-          {shown && !params.category && category && (
+          {own && !params.category && category && (
             <Notice text={t('budgets.alreadyLimited', { name: nameOfCategory(category) })} />
           )}
           {shown ? (
@@ -153,7 +154,7 @@ export function LimitScreen() {
             {offer.data && (
               <Button label={t('budgets.copy')} variant="second" onPress={() => setPanel('copy')} />
             )}
-            {shown && (
+            {own && (
               <Button
                 label={t('budgets.remove')}
                 variant="text"

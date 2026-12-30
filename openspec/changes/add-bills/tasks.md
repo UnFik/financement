@@ -58,7 +58,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 - [x] 3.3 Save, change, skip, take a skip back and stop a bill with its history, and make its category, in one transaction. Test: each scenario of `bills` with a save, two fast taps, and a failed write leaves no part (TAG-4, TAG-6, TAG-10, TAG-14, TAG-16)
 - [x] 3.4 Save a payment with its record in one transaction, take it back, restore it and remove it after 30 days. Test: each scenario of `bill-payments`, and a stop after each write leaves all or nothing (TAG-2, TAG-3, TAG-8, TAG-15, D-9)
 - [x] 3.5 Keep a record in "Transaksi" and its bill equal, and add `settleBills`. Test: each scenario of "A payment in "Transaksi" and the bill stay equal", a refund of a payment, and a calculation of all rows gives the stored values (TAG-3, D-17)
-- [ ] 3.6 Read the budgets with bills and the period of the due date. Test: each scenario of `bill-budgets`, and the sum of the rows of a category is its used amount (TAG-11, TAG-12, TAG-13)
+- [x] 3.6 Read the budgets with bills and the period of the due date. Test: each scenario of `bill-budgets`, and the sum of the rows of a category is its used amount (TAG-11, TAG-12, TAG-13)
 - [ ] 3.7 Archive the budget of a one-time bill, and refuse the archive of a category in use. Test: each scenario of "The budget of a one-time bill archives itself" and "Archive a category in use", with a fixed clock (TAG-20, L-14, D-14)
 - [x] 3.8 Save, change, confirm, skip, take a skip back and stop a regular record. Test: each scenario of `recurring-records`, two fast taps, and a confirmation after the record was removed (R-1, R-1.1, R-1.2, D-12)
 - [ ] 3.9 Change `docs/architecture.md`. Test: the document agrees with `design.md`

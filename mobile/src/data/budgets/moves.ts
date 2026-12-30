@@ -4,13 +4,13 @@ import { saveHistory } from '@/data/records/history';
 import type { NewWarning } from '@/data/types';
 import type { MoveBase, MoveValues } from '@/domain/budgets/budgetValues';
 import { moveConflicts } from '@/domain/budgets/moveChoice';
-import { moveOffer } from '@/domain/budgets/moveLimit';
-import { subtractMoney, type Money } from '@/domain/money';
+import { billMoveOffer } from '@/domain/bills/billLimits';
+import type { Money } from '@/domain/money';
 import type { Period } from '@/domain/period';
 import { findShown, openPeriods, readBudgetState, type BudgetState } from './budgetState';
 import { moveId } from './ids';
 import { writeLimit } from './limits';
-import { listBudgets, type PeriodBudget } from './periodBudgets';
+import { listBudgets } from './periodBudgets';
 import { withBudgetWarnings } from './warnings';
 
 export interface MoveInput {
@@ -18,13 +18,6 @@ export interface MoveInput {
   readonly sourceCategoryId: string;
   readonly amount: Money;
 }
-
-const toCategoryBudget = ({ category, typed, use }: PeriodBudget) => ({
-  categoryId: category.id,
-  typed,
-  moved: subtractMoney(use.limit, typed),
-  used: use.used,
-});
 
 async function writeOwnLimit(
   sql: Sql,
@@ -106,7 +99,10 @@ export function saveMove(
     let state = await readBudgetState(sql);
     const { current } = openPeriods(state.plan, todayOf(context));
     const budgets = await listBudgets(sql, state, current);
-    const offer = moveOffer(budgets.map(toCategoryBudget), targetCategoryId);
+    const offer = billMoveOffer(
+      budgets.map(({ rule }) => rule),
+      targetCategoryId,
+    );
     const isOffered =
       offer?.amount.amount === amount.amount &&
       offer.sources.some(({ categoryId }) => categoryId === sourceCategoryId);

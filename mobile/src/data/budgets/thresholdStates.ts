@@ -3,8 +3,9 @@ import { noWarnings, type Threshold, type ThresholdState } from '@/domain/budget
 import { tagOf } from '@/domain/budgets/startDayPlan';
 import { localDateAt, type LocalDate } from '@/domain/localDate';
 import { periodAt } from '@/domain/period';
-import { findShown, openPeriods, readBudgetState } from './budgetState';
+import { openPeriods, readBudgetState } from './budgetState';
 import { limitId } from './ids';
+import { listBudgets } from './periodBudgets';
 
 export type ShownThreshold = ThresholdState & { readonly on: LocalDate | null };
 
@@ -22,11 +23,12 @@ export function getThresholdStates(
     const period = periodStart
       ? periodAt(periodStart, state.plan.changes)
       : openPeriods(state.plan, todayOf(context)).current;
-    const found = findShown(state, period, categoryId);
-    if (!found || found.now.isDeleted) return null;
-    const id = found.isInherited
+    const budgets = await listBudgets(sql, state, period);
+    const budget = budgets.find(({ category }) => category.id === categoryId);
+    if (!budget) return null;
+    const id = budget.isInherited
       ? limitId(categoryId, period.start, tagOf(state.plan))
-      : found.limit.id;
+      : budget.limitId;
     const rows = await sql.all<{
       threshold: number;
       status: string;
@@ -35,6 +37,9 @@ export function getThresholdStates(
     }>('SELECT threshold, status, reason, created_at FROM budget_warnings WHERE limit_id = ?', [
       id,
     ]);
+    if (rows.length === 0 && budget.rule.isOnlyBills && budget.use.excess.amount === 0) {
+      return null;
+    }
     const stateOf = (threshold: Threshold): ShownThreshold => {
       const row = rows.find((it) => it.threshold === percentages[threshold]);
       if (!row) return { ...noWarnings[threshold], on: null };

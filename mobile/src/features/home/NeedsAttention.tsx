@@ -6,6 +6,8 @@ import { BudgetBar } from '@/components/BudgetBar';
 import { categoryIconTones, isCategoryIconName } from '@/components/categoryIcons';
 import { IconTile } from '@/components/IconTile';
 import { SectionHeading } from '@/components/SectionHeading';
+import type { PeriodBudget } from '@/data/budgets/periodBudgets';
+import { budgetsThatNeedAction } from '@/domain/bills/billLimits';
 import { formatMoney } from '@/domain/money';
 import { nameOfCategory } from '@/hooks/queries/categoryNames';
 import { usePeriodBudgets } from '@/hooks/queries/useBudgets';
@@ -13,18 +15,15 @@ import { t } from '@/i18n';
 import { gap, margin, radius, touchTarget, useTheme } from '@/theme';
 import { isLargeText } from '@/components/largeText';
 
-type PeriodBudget = NonNullable<ReturnType<typeof usePeriodBudgets>['data']>['budgets'][number];
-
-const rank = ({ use }: PeriodBudget) => use.percentage ?? Number.MAX_SAFE_INTEGER;
-
 export function NeedsAttention() {
   const router = useRouter();
   const { data, error } = usePeriodBudgets();
   if (error) throw error;
 
-  const rows = (data?.budgets ?? [])
-    .filter(({ use }) => use.level !== 'below')
-    .sort((first, second) => rank(second) - rank(first));
+  const budgets = data?.budgets ?? [];
+  const rows = budgetsThatNeedAction(budgets.map(({ rule }) => rule)).map(({ categoryId }) =>
+    budgets.find(({ category }) => category.id === categoryId)!,
+  );
   if (rows.length === 0) return null;
   return (
     <View>

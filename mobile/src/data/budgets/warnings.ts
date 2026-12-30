@@ -11,7 +11,8 @@ import {
   type WarningCause,
   type WarningState,
 } from '@/domain/budgets/budgetWarning';
-import type { BudgetUse } from '@/domain/budgets/budgetUse';
+import { warningLevel } from '@/domain/bills/billLimits';
+import type { BudgetLevel, BudgetUse } from '@/domain/budgets/budgetUse';
 import { openPeriods, readBudgetState } from './budgetState';
 import { limitId, warningId } from './ids';
 import { listBudgets } from './periodBudgets';
@@ -25,17 +26,21 @@ export interface CurrentBudget {
   readonly category: CategoryLabel;
   readonly limitId: string;
   readonly use: BudgetUse;
+  readonly level: BudgetLevel;
+  readonly isOnlyBills: boolean;
 }
 
 export async function readCurrent(sql: Sql, context: Writer): Promise<CurrentBudget[]> {
   const state = await readBudgetState(sql);
-  if (state.limits.length === 0) return [];
+  if (state.limits.length === 0 && !(await sql.first('SELECT 1 AS found FROM bills'))) return [];
   const { current } = openPeriods(state.plan, todayOf(context));
   const budgets = await listBudgets(sql, state, current);
-  return budgets.map(({ category, isInherited, limitId: shownId, use }) => ({
+  return budgets.map(({ category, isInherited, limitId: shownId, use, rule }) => ({
     category,
     limitId: isInherited ? limitId(category.id, current.start, tagOf(state.plan)) : shownId,
     use,
+    level: warningLevel(rule),
+    isOnlyBills: rule.isOnlyBills,
   }));
 }
 
@@ -55,11 +60,11 @@ async function readWarningState(sql: Sql, limit: string): Promise<WarningState> 
 async function saveWarnings(
   sql: Sql,
   context: Writer,
-  { limitId: limit, use }: CurrentBudget,
+  { limitId: limit, level }: CurrentBudget,
   cause: WarningCause,
 ) {
   const before = await readWarningState(sql, limit);
-  const { state, warning } = warningAfter(before, use.level, cause);
+  const { state, warning } = warningAfter(before, level, cause);
   for (const threshold of thresholds) {
     const after = state[threshold];
     if (before[threshold].status !== 'waiting' || after.status === 'waiting') continue;
@@ -92,7 +97,9 @@ export async function warnSince(
   const warnings: NewWarning[] = [];
   for (const budget of await readCurrent(sql, context)) {
     const { category, use } = budget;
-    const old = before.find((found) => found.category.id === category.id)?.use;
+    const previous = before.find((found) => found.category.id === category.id);
+    const isNewLimit = previous?.isOnlyBills && !budget.isOnlyBills;
+    const old = isNewLimit ? undefined : previous?.use;
     const cause = causeOf(old, use);
     if (!cause) continue;
     const threshold = await saveWarnings(sql, context, budget, cause);
