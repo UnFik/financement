@@ -102,10 +102,7 @@ CREATE VIEW listed_records AS
 CREATE INDEX bill_payments_not_counted ON bill_payments (record_id) WHERE is_counted = 0;
 CREATE VIEW present_records AS
   SELECT * FROM listed_records AS record
-  WHERE NOT EXISTS (
-      SELECT 1 FROM bill_payments WHERE record_id = record.id AND is_counted = 0
-    )
-    AND NOT EXISTS (
-      SELECT 1 FROM bill_payments WHERE record_id = record.transfer_id AND is_counted = 0
-    );
+  WHERE id NOT IN (SELECT record_id FROM bill_payments WHERE is_counted = 0)
+    AND (transfer_id IS NULL
+      OR transfer_id NOT IN (SELECT record_id FROM bill_payments WHERE is_counted = 0));
 `;

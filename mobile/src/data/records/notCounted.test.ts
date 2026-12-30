@@ -100,6 +100,15 @@ describe('a payment that does not count', () => {
     expect(await countRecords(budgets.data)).toBe(3);
   });
 
+  it('TAG-2: keeps each row that has no transfer in the sums', async () => {
+    await payByExpense();
+    await link('paid');
+    const rows = await budgets.data.database.all<{ name: string | null }>(
+      'SELECT name FROM present_records WHERE transfer_id IS NULL',
+    );
+    expect(rows).toHaveLength(1);
+  });
+
   it('TAG-2: a counted payment is in the sums as each other record', async () => {
     await payByExpense();
     const before = await sums();
