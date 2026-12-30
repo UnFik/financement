@@ -23,7 +23,7 @@ import { PeriodSwitch } from './PeriodSwitch';
 const menuPages = {
   home: '/',
   budgets: '/budgets',
-  bills: '/later/bills',
+  bills: '/bills',
   reports: '/later/reports',
 } as const satisfies Record<MenuPage, string>;
 

@@ -8,7 +8,7 @@ export function LatePayButton({ bill, due }: BillRow) {
   const [isPaying, setPaying] = useState(false);
   return (
     <>
-      <Button label={t('bills.paid')} onPress={() => setPaying(true)} isCompact />
+      <Button label={t('bills.paid')} onPress={() => setPaying(true)} />
       {isPaying && <PaySheet bill={bill} due={due} onClose={() => setPaying(false)} />}
     </>
   );

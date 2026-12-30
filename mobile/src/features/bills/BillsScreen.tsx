@@ -5,6 +5,8 @@ import { AmountText } from '@/components/AmountText';
 import { AppText } from '@/components/AppText';
 import { BudgetWarnings } from '@/components/BudgetWarnings';
 import { BottomMenu, type MenuPage } from '@/components/BottomMenu';
+import { Card } from '@/components/Card';
+import { categoryIconTones, isCategoryIconName } from '@/components/categoryIcons';
 import { EmptyState } from '@/components/EmptyState';
 import { InfoCard } from '@/components/InfoCard';
 import { ListRow } from '@/components/ListRow';
@@ -13,6 +15,7 @@ import { SectionHeading } from '@/components/SectionHeading';
 import type { DueState } from '@/domain/bills/dueStates';
 import { formatMoney } from '@/domain/money';
 import { useBills } from '@/hooks/queries/useBills';
+import { useCategories } from '@/hooks/queries/useCategories';
 import { useToday } from '@/hooks/useToday';
 import { t } from '@/i18n';
 import { contentWidth, gap, inset, margin, useTheme } from '@/theme';
@@ -34,7 +37,18 @@ export function BillsScreen() {
   const router = useRouter();
   const today = useToday();
   const { data, error } = useBills();
+  const categories = useCategories();
   if (error) throw error;
+  if (categories.error) throw categories.error;
+
+  const allCategories = categories.data
+    ? [...categories.data.expense, ...categories.data.archived]
+    : [];
+  const iconOf = (categoryId: string | null) => {
+    const name = allCategories.find(({ id }) => id === categoryId)?.icon;
+    const icon = name && isCategoryIconName(name) ? name : 'category';
+    return { icon, tone: categoryIconTones[icon] };
+  };
 
   const groups = data && billGroups(data.bills, today, data.history);
   const add = () => router.navigate('/bills/new');
@@ -42,11 +56,11 @@ export function BillsScreen() {
     router.navigate({ pathname: '/bills/[id]', params: key ? { id, key } : { id } });
   const row = ({ bill, due }: BillRow, line: string, isLate = false) => (
     <ListRow
+      {...iconOf(due.categoryId)}
       title={due.name}
       detail={line}
       detailColor={isLate ? 'late' : 'muted'}
       amount={amountOf(due)}
-      hasArrow
       onPress={() => open(bill.id, due.key)}
     />
   );
@@ -84,12 +98,10 @@ export function BillsScreen() {
               <AmountText variant="titlePage">{formatMoney(groups.unpaid)}</AmountText>
             </View>
             {groups.late.map((item) => (
-              <View key={`${item.bill.id} ${item.due.key}`} style={styles.group}>
+              <Card key={`${item.bill.id} ${item.due.key}`} background="warm">
                 {row(item, lateLine(item.due, today), true)}
-                <View style={styles.pay}>
-                  <LatePayButton {...item} />
-                </View>
-              </View>
+                <LatePayButton {...item} />
+              </Card>
             ))}
             {groups.upcoming.length > 0 && (
               <View style={styles.group}>
@@ -105,14 +117,20 @@ export function BillsScreen() {
               <View style={styles.group}>
                 <SectionHeading title={t('bills.stopped')} />
                 {groups.stopped.map(({ bill, name }) => (
-                  <ListRow key={bill.id} title={name} hasArrow onPress={() => open(bill.id)} />
+                  <ListRow
+                    key={bill.id}
+                    {...iconOf(bill.values.terms.at(-1)!.category_id)}
+                    title={name}
+                    hasArrow
+                    onPress={() => open(bill.id)}
+                  />
                 ))}
               </View>
             )}
             <InfoCard
-              icon="info"
+              icon="bell"
               title={t('bills.reminderTitle')}
-              text={`${t('bills.reminderWhere')}. ${t('bills.reminderPrivacy')}`}
+              text={`${t('bills.reminderWhere')}\n${t('bills.reminderPrivacy')}`}
             />
           </>
         )}
@@ -148,5 +166,4 @@ const styles = StyleSheet.create({
   },
   total: { alignItems: 'center', gap: gap.inline, paddingHorizontal: margin.card },
   group: { gap: gap.inline },
-  pay: { alignItems: 'flex-end', paddingHorizontal: margin.row },
 });

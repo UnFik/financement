@@ -205,7 +205,7 @@ describe('Beranda with records', () => {
     ['button', /^Kopi/, '/records'],
     ['button', 'Pengaturan', '/settings'],
     ['tab', 'Anggaran', '/budgets'],
-    ['tab', 'Tagihan', '/later/bills'],
+    ['tab', 'Tagihan', '/bills'],
     ['tab', 'Laporan', '/later/reports'],
   ] as const)('UMUM-7: the %s %s opens %s', async (role, name, path) => {
     await save(coffee());

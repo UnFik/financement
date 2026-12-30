@@ -73,9 +73,21 @@ describe('"Tagihan"', () => {
     await press('Internet');
 
     expect(await screen.findByText('Tagihan dihentikan')).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: /^Batal lewati Internet/ })).toBeOnTheScreen();
     expect(screen.getByLabelText('Jatuh tempo, Tidak ada lagi')).toBeOnTheScreen();
     expect(await screen.findByLabelText('Pos anggaran, Internet, tetap ada')).toBeOnTheScreen();
     expect(screen.queryByText('Ubah tagihan')).toBeNull();
+  });
+});
+
+describe('a stopped bill that is still late', () => {
+  it('stays with the late bills', async () => {
+    const data = await createBills(electricity);
+    await stopBill(data, 'electricity');
+    await startApp(data, '/bills');
+
+    expect(await screen.findByText('Sudah dibayar')).toBeOnTheScreen();
+    expect(screen.queryByText('Dihentikan')).toBeNull();
   });
 });
 

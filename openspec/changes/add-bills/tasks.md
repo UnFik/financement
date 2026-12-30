@@ -61,7 +61,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 - [x] 3.6 Read the budgets with bills and the period of the due date. Test: each scenario of `bill-budgets`, and the sum of the rows of a category is its used amount (TAG-11, TAG-12, TAG-13)
 - [x] 3.7 Archive the budget of a one-time bill, and refuse the archive of a category in use. Test: each scenario of "The budget of a one-time bill archives itself" and "Archive a category in use", with a fixed clock (TAG-20, L-14, D-14)
 - [x] 3.8 Save, change, confirm, skip, take a skip back and stop a regular record. Test: each scenario of `recurring-records`, two fast taps, and a confirmation after the record was removed (R-1, R-1.1, R-1.2, D-12)
-- [ ] 3.9 Change `docs/architecture.md`. Test: the document agrees with `design.md`
+- [x] 3.9 Change `docs/architecture.md`. Test: the document agrees with `design.md`
 
 ## 4. Sync of the bills (Mobile Developer)
 
@@ -82,7 +82,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 
 ## 6. Screens of bills (Mobile Developer 2)
 
-- [ ] 6.1 Add "Tagihan" with its groups, the empty page and the page of a bill. Test: each scenario of ""Tagihan" shows late bills first and then the next ones" "The history shows the payments of a bill" and, after 1.8, "A stopped bill stays on the page" (TAG-4, UMUM-3)
+- [x] 6.1 Add "Tagihan" with its groups, the empty page and the page of a bill. Test: each scenario of ""Tagihan" shows late bills first and then the next ones" "The history shows the payments of a bill" and, after 1.8, "A stopped bill stays on the page" (TAG-4, UMUM-3)
 - [x] 6.2 Add "Tambah tagihan" with its panels, and the question about the limit. Test: each scenario of "A user can add a bill", "The amount is fixed or changes" and "The app asks when the budget already has a limit" (TAG-10, TAG-11, TAG-18, TAG-19, TAG-21)
 - [x] 6.3 Add "Ubah tagihan" with the scope, "Lewati periode ini", the skip that is taken back (after 1.7) and "Hentikan tagihan". Test: each scenario of these requirements (TAG-4, TAG-6, TAG-16)
 - [x] 6.4 Add the payment with its amount, a part, the card and "Batalkan tanda bayar". Test: each scenario of `bill-payments` with a page, and two fast taps make one record (TAG-2, TAG-3, TAG-8, TAG-15)
