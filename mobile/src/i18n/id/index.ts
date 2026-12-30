@@ -1,4 +1,8 @@
 import { account } from './account';
+import { billChange } from './billChange';
+import { billForm } from './billForm';
+import { billPayment } from './billPayment';
+import { bills } from './bills';
 import { budgets } from './budgets';
 import { builtInCategoryNames, categories } from './categories';
 import { common } from './common';
@@ -19,6 +23,10 @@ import { wallets } from './wallets';
 
 export const texts = {
   account,
+  billChange,
+  billForm,
+  billPayment,
+  bills,
   budgets,
   categories,
   common,

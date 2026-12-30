@@ -1,0 +1,150 @@
+import { useRouter } from 'expo-router';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { AmountText } from '@/components/AmountText';
+import { AppText } from '@/components/AppText';
+import { BottomMenu, type MenuPage } from '@/components/BottomMenu';
+import { EmptyState } from '@/components/EmptyState';
+import { InfoCard } from '@/components/InfoCard';
+import { ListRow } from '@/components/ListRow';
+import { PageHeader } from '@/components/PageHeader';
+import { SectionHeading } from '@/components/SectionHeading';
+import type { DueState } from '@/domain/bills/dueStates';
+import { formatMoney } from '@/domain/money';
+import { useBills } from '@/hooks/queries/useBills';
+import { useToday } from '@/hooks/useToday';
+import { t } from '@/i18n';
+import { contentWidth, gap, inset, margin, useTheme } from '@/theme';
+import { lateLine, upcomingLine } from './billTexts';
+import { billGroups, type BillRow } from './billViews';
+import { LatePayButton } from './pay/LatePayButton';
+
+const menuPages = {
+  home: '/',
+  budgets: '/budgets',
+  bills: '/bills',
+  reports: '/later/reports',
+} as const satisfies Record<MenuPage, string>;
+
+const amountOf = ({ left }: DueState) => (left ? formatMoney(left) : undefined);
+
+export function BillsScreen() {
+  const { colors } = useTheme();
+  const router = useRouter();
+  const today = useToday();
+  const { data, error } = useBills();
+  if (error) throw error;
+
+  const groups = data && billGroups(data.bills, today, data.history);
+  const add = () => router.navigate('/bills/new');
+  const open = (id: string, key?: string) =>
+    router.navigate({ pathname: '/bills/[id]', params: key ? { id, key } : { id } });
+  const row = ({ bill, due }: BillRow, line: string, isLate = false) => (
+    <ListRow
+      title={due.name}
+      detail={line}
+      detailColor={isLate ? 'late' : 'muted'}
+      amount={amountOf(due)}
+      hasArrow
+      onPress={() => open(bill.id, due.key)}
+    />
+  );
+
+  return (
+    <SafeAreaView
+      edges={['top', 'left', 'right']}
+      style={[styles.page, { backgroundColor: colors.canvas }]}
+    >
+      <PageHeader
+        title={t('bills.title')}
+        action={
+          data?.bills.length ? { icon: 'add', label: t('bills.add'), onPress: add } : undefined
+        }
+      />
+      <ScrollView style={styles.page} contentContainerStyle={styles.content}>
+        {data?.bills.length === 0 && (
+          <EmptyState
+            title={t('bills.emptyTitle')}
+            text={t('bills.emptyText')}
+            action={{ label: t('bills.add'), onPress: add }}
+          />
+        )}
+        {groups && data.bills.length > 0 && (
+          <>
+            <View
+              accessible
+              accessibilityLabel={`${t('bills.unpaid')}, ${formatMoney(groups.unpaid)}`}
+              style={styles.total}
+            >
+              <AppText variant="detailMuted" color="muted">
+                {t('bills.unpaid')}
+              </AppText>
+              <AmountText variant="titlePage">{formatMoney(groups.unpaid)}</AmountText>
+            </View>
+            {groups.late.map((item) => (
+              <View key={`${item.bill.id} ${item.due.key}`} style={styles.group}>
+                {row(item, lateLine(item.due, today), true)}
+                <View style={styles.pay}>
+                  <LatePayButton {...item} />
+                </View>
+              </View>
+            ))}
+            {groups.upcoming.length > 0 && (
+              <View style={styles.group}>
+                <SectionHeading title={t('bills.upcoming')} />
+                {groups.upcoming.map((item) => (
+                  <View key={`${item.bill.id} ${item.due.key}`}>
+                    {row(item, upcomingLine(item.bill, item.due, today))}
+                  </View>
+                ))}
+              </View>
+            )}
+            {groups.stopped.length > 0 && (
+              <View style={styles.group}>
+                <SectionHeading title={t('bills.stopped')} />
+                {groups.stopped.map(({ bill, name }) => (
+                  <ListRow key={bill.id} title={name} hasArrow onPress={() => open(bill.id)} />
+                ))}
+              </View>
+            )}
+            <InfoCard
+              icon="info"
+              title={t('bills.reminderTitle')}
+              text={`${t('bills.reminderWhere')}. ${t('bills.reminderPrivacy')}`}
+            />
+          </>
+        )}
+      </ScrollView>
+      <BottomMenu
+        current="bills"
+        labels={{
+          home: t('home.title'),
+          budgets: t('home.budgets'),
+          add: t('home.addRecord'),
+          bills: t('home.bills'),
+          reports: t('home.reports'),
+        }}
+        onSelect={(page) => {
+          if (page === 'home') router.dismissTo('/');
+          else if (page !== 'bills') router.navigate(menuPages[page]);
+        }}
+        onAdd={() => router.navigate('/records/new')}
+      />
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  page: { flex: 1 },
+  content: {
+    flexGrow: 1,
+    width: '100%',
+    maxWidth: contentWidth,
+    alignSelf: 'center',
+    gap: gap.stack,
+    paddingBottom: inset.page,
+  },
+  total: { alignItems: 'center', gap: gap.inline, paddingHorizontal: margin.card },
+  group: { gap: gap.inline },
+  pay: { alignItems: 'flex-end', paddingHorizontal: margin.row },
+});
