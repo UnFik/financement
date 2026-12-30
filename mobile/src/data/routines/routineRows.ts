@@ -2,7 +2,12 @@ import type { DataContext } from '@/data/context';
 import type { Sql } from '@/data/database/types';
 import { saveHistory } from '@/data/records/history';
 import type { MonthKey } from '@/domain/bills/billValues';
-import type { RoutineData, RoutinePeriodValues, RoutineValues } from '@/domain/bills/routines';
+import {
+  takePeriodSkipBack,
+  type RoutineData,
+  type RoutinePeriodValues,
+  type RoutineValues,
+} from '@/domain/bills/routines';
 import { addMonths, dateOfKey, monthOf, termAt } from '@/domain/bills/schedule';
 import { DomainError } from '@/domain/errors';
 import type { LocalDate } from '@/domain/localDate';
@@ -116,6 +121,22 @@ export async function savePeriodRow(
     [id, routine_id, period_key, Number(is_skipped), created_at, updated_at],
   );
   await saveHistory(sql, context, { entity: 'routine_period', id, before: before ?? null, after });
+}
+
+export async function takeSkipAwayOfRecord(
+  sql: Sql,
+  context: Writer,
+  recordId: string,
+): Promise<void> {
+  const rows = await sql.all<PeriodRow>(
+    `SELECT routine_id, period_key, is_skipped, created_at, updated_at FROM routine_periods
+     WHERE is_skipped = 1`,
+  );
+  const skipped = rows
+    .map(toPeriod)
+    .find((row) => routineRecordId(row.routine_id, row.period_key) === recordId);
+  if (!skipped) return;
+  await savePeriodRow(sql, context, skipped, takePeriodSkipBack(skipped, context.now()));
 }
 
 export interface RoutinePeriodOfRecord {

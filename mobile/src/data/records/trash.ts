@@ -1,6 +1,7 @@
 import { readPaymentLink } from '@/data/bills/billRows';
 import { checkPaymentRestore } from '@/data/bills/paymentRules';
 import { todayOf, type DataContext } from '@/data/context';
+import { takeSkipAwayOfRecord } from '@/data/routines/routineRows';
 import type { Sql } from '@/data/database/types';
 import { findRemovable, removeItem } from '@/data/sync/removal';
 import type { MoneyRecord, WriteEffects } from '@/data/types';
@@ -91,6 +92,7 @@ export function restoreRecord(context: DataContext, id: string): Promise<WriteEf
     const deletedAt = row.deleted_at;
     if (row.deleted_date <= lastExpiredDate(context)) throw new DomainError('record_not_found');
     await checkPaymentRestore(sql, context, id);
+    await takeSkipAwayOfRecord(sql, context, id);
     return bringBack(sql, context, { row, records }, () =>
       restoreWithExpense(sql, context, id, deletedAt),
     );
