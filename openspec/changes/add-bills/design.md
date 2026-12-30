@@ -148,6 +148,8 @@ A new kind is a new term with its own `first`. The change from "Sekali" to "Bula
 
 **A skip** sets `is_skipped` in the `due` item. The page does not offer it for an installment, and not for a due date with a payment.
 
+**A skip that is taken back** (decision 157) sets `is_skipped` to `false` in the same item. The other own changes stay. The due date, its limit and its reminder come from the calculation, so no other write is necessary. The page does not offer it for a date that `stopped_from` removes.
+
 ### 4. The amount of a due date
 
 | No. | The due date has | Amount |
@@ -240,7 +242,7 @@ A period waits when its date is today or before, it is not after `stopped_on`, i
 | Confirm and skip | The record stays until the answer. A calculated question, as in decision 7 |
 | Confirm and stop | The record stays, and the schedule is stopped |
 
-- A skip is a `routine_period` item with a calculated id.
+- A skip is a `routine_period` item with a calculated id. To take it back sets the skip to `false` in the same item (decision 157), and the period waits again.
 - After a deletion of the record, the period waits again. A new confirmation brings back the same id. After the 30 days of the trash, the app sends the record as complete, as `prepareValues` already does for a removed item.
 - A change of the schedule adds a term from the first key whose old date did not come yet. Waiting periods and confirmed records do not change.
 - An archived wallet at the confirmation: the app refuses, and the text tells the user to activate the wallet: "Dompet ini diarsipkan. Aktifkan lagi dulu." A change of the schedule does not help, because a waiting period keeps its wallet. "Lewati periode ini" stays possible.
@@ -436,17 +438,17 @@ No new package is necessary.
 
 ## Points for the specs
 
-The Tech Lead Manager put points 1 to 4 into the specs on 30 December 2026.
+The Tech Lead Manager put points 1 to 5 into the specs on 30 December 2026.
 
 1. "Periode ini saja" on one phone and "Ini dan seterusnya" on another phone had no scenario. The two apply (`bill-sync`).
 2. The sum of a past period also changes when the user changes its own due date (`bill-budgets`).
 3. A category without a limit of the user is not a source and not a target of a move (`bill-budgets`, L-18).
 4. "Lewati periode ini" is not there for a due date with a payment (`bills`).
-5. No spec has a way to take a skip back. This is a known gap for the owner, and not a part of stage 4.
+5. The user can take a skip back from the history (`bills`, `recurring-records`, decision 157).
 
 ## Open Questions
 
-There is no open question that stops the work. Point 5 of "Points for the specs" can wait.
+There is no open question that stops the work.
 
 ## Answers to the questions of the proposal
 

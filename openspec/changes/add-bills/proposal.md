@@ -63,7 +63,7 @@ The number counts the scenarios of the requirements in the row. One scenario can
 | TAG-1 | `bill-schedule` | A monthly bill uses the last day of a short month | 3: Day 31; Day 29 and day 30; … |
 | TAG-2 | `bill-payments`, `bill-sync` | A payment makes one record for one due date; Two offline payments of one due date do not count two times | 8: Pay "Listrik"; Two fast taps; The same bill; Select one; … |
 | TAG-3 | `bill-payments` | A user can take a payment back; A payment in "Transaksi" and the bill stay equal | 7: Take "Listrik" back; One of two parts; Delete and restore; The due date is paid again; … |
-| TAG-4 | `bills`, `bill-schedule` | A bill stays late until the user pays or skips it; A user can skip one due date; The next date comes after a payment or a skip | 10: The due date itself; The detail of a late bill; Skip "Listrik"; The limit after the skip; … |
+| TAG-4 | `bills`, `bill-schedule` | A bill stays late until the user pays or skips it; A user can skip one due date; A user can take a skip back; The next date comes after a payment or a skip | 15: The due date itself; The detail of a late bill; Skip "Listrik"; The limit after the skip; … |
 | TAG-5 | `bill-reminders` | The app works without the permission for notifications | 4: Refuse the permission; The first question; … |
 | TAG-6 | `bills` | A change of a repeated bill asks for its scope | 4: Only this period; This period and later; … |
 | TAG-7 | `installments` | An installment stops after its last payment | 4: Installment 4 of 12; Pay installment 4; … |
@@ -82,7 +82,7 @@ The number counts the scenarios of the requirements in the row. One scenario can
 | TAG-20 | `bill-budgets` | The budget of a one-time bill archives itself | 5: "Servis motor" is paid in time; Paid after the period; … |
 | TAG-21 | `bill-reminders` | Each bill has one reminder with five choices; A one-time bill has no reminder in the past | 6: The default; The examples in the panel; Due in two days; Due today, after 09.00; … |
 | R-1.1 | `recurring-records`, `bill-sync` | A regular record waits for a confirmation; One period of a regular record is recorded once on two phones | 10: The salary comes; Confirm the salary; The same salary; Two different amounts; Confirm and skip; … |
-| R-1, decision 151 | `recurring-records` | A user can change the amount at the confirmation; A user can skip one period; A user can stop a schedule | 7: A lower salary; The salary did not come; Stop "Gaji"; … |
+| R-1, decisions 151 and 157 | `recurring-records` | A user can change the amount at the confirmation; A user can skip one period; A user can take the skip of a period back; A user can stop a schedule | 9: A lower salary; The salary did not come; Stop "Gaji"; … |
 | R-1.2 | `recurring-records` | All periods wait after a long time | 3: Two periods; Confirm one of the two; … |
 | TGL-2, TGL-6 | `bill-schedule` | A due date is a date without a time | 3: A different time zone; The local date decides; … |
 | TGL-3 | `bill-reminders` | The reminder comes at about 09.00 local time | 4: The app is closed; After a restart; … |

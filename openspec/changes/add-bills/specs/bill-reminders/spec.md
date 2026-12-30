@@ -78,12 +78,18 @@ A reminder SHALL show "Pengingat tagihan" and "Ada tagihan yang akan jatuh tempo
 - **THEN** "Tagihan" opens, and no bill is paid
 
 ### Requirement: A closed due date gives no reminder
-When a due date is paid in full, skipped, changed or stopped, its old reminder SHALL NOT come. A payment that the user takes back SHALL give the reminder again if its time did not pass. A partly paid bill SHALL keep its reminder.
+When a due date is paid in full, skipped, changed or stopped, its old reminder SHALL NOT come. A payment or a skip that the user takes back SHALL give the reminder again if its time did not pass. A partly paid bill SHALL keep its reminder.
 
 #### Scenario: Paid before the reminder
 - **GIVEN** "Cicilan motor" of 31 December 2026 has its reminder on 28 December
 - **WHEN** the user pays it on 21 December
 - **THEN** no reminder comes on 28 December, and the next one is on 28 January 2027
+
+#### Scenario: A skip is taken back before the reminder
+- **GIVEN** "Internet" of 25 December 2026 has its reminder on 22 December, and the user skipped this date
+- **WHEN** the user takes the skip back on 20 December
+- **THEN** the reminder comes on 22 December
+- **AND** when the user takes it back on 23 December, no reminder comes for 25 December
 
 #### Scenario: A different day
 - **GIVEN** "Internet" of 25 December has its reminder on 22 December

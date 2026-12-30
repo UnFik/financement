@@ -38,27 +38,28 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 - [x] 1.4 Draw the limit from bills on "Anggaran" and on the page of a category, "Masih ditagih", and a category with only bills over its limit. Test: the page offers "Tambah batas" and no move (TAG-11, TAG-12, ANG-10)
 - [x] 1.5 Draw the questions for two versions of a bill and of a schedule, for a payment and a skip, and for two payments, and the text of the consent. Test: each scenario of `bill-sync` with a question has a text (SINK-5, SINK-6, PRIV-7)
 - [x] 1.6 Draw "Notifikasi" with the permission given, refused and turned off, and with the switch off. Test: no text promises an exact time (TAG-9, TAG-17, UMUM-3)
+- [ ] 1.7 Draw the entrance and the result of a skip that the user takes back, for a bill in its history and for a period of a regular record. Test: each scenario of "A user can take a skip back" and "A user can take the skip of a period back" has a screen and a text (TAG-4, R-1, decision 157)
 
 ## 2. Calculation without storage (Mobile Developer 2)
 
-- [ ] 2.1 Calculate the date from a term and a key for the three schedules, with own changes and a changed first month. Test: each scenario of `bill-schedule` for days 29 to 31 and 29 February, "A different day", and a control that uses the date as the name fails (TAG-1, TAG-19, TGL-2, TGL-6, D-7)
-- [ ] 2.2 Calculate the list of due dates with payments, skips, a stop and a number of payments. Test: each scenario of "The next date comes after a payment or a skip", "A user can stop a bill" and `installments`, and one year without the app loses no date (TAG-4, TAG-7, TAG-16)
+- [x] 2.1 Calculate the date from a term and a key for the three schedules, with own changes and a changed first month. Test: each scenario of `bill-schedule` for days 29 to 31 and 29 February, "A different day", and a control that uses the date as the name fails (TAG-1, TAG-19, TGL-2, TGL-6, D-7)
+- [ ] 2.2 Calculate the list of due dates with payments, skips, a stop and a number of payments. Test: each scenario of "The next date comes after a payment or a skip", "A user can take a skip back", "A user can stop a bill" and `installments`, and one year without the app loses no date (TAG-4, TAG-7, TAG-16)
 - [ ] 2.3 Calculate the amount, the estimate, "paid" and "left", and the terms after each scope of a change. Test: each scenario of "The amount is fixed or changes" and "A change of a repeated bill asks for its scope", and a paid later due date keeps its date and amount (TAG-6, TAG-8, TAG-18)
 - [ ] 2.4 Decide which payments count. Test: "The same bill", "Two parts that fit", a smaller bill after two parts, and a control without rule 3 or without rule 4 fails (D-10)
 - [ ] 2.5 Add the part of the bills to the limits, the sources of a move, the totals and the warnings of stage 3. Test: each scenario of `bill-budgets` with an amount, of the changed `budgets` and `budget-warnings`, and "From day 1 to day 25" (TAG-11, TAG-12, ANG-10, L-18)
-- [ ] 2.6 Calculate the waiting periods of a regular record. Test: "Two periods", "Day 31" and "A higher salary" (R-1.2, D-12)
+- [ ] 2.6 Calculate the waiting periods of a regular record. Test: "Two periods", "Day 31", "A higher salary" and "The salary came late" (R-1.2, D-12)
 - [ ] 2.7 Calculate the plan of the reminders for 400 days, with opaque ids. Test: each scenario of the first two requirements of `bill-reminders`, the plan has no name and no amount, and a paid, skipped, changed or stopped due date is not in it (TAG-5, TAG-9, TAG-21, D-5, D-6)
 
 ## 3. Storage on the phone (Mobile Developer)
 
 - [ ] 3.1 Add migration 007. Do not change migrations 001 to 006. Test: each scenario of `local-data-safety`, from `v0.1.0`, from the last database of stage 2 and of stage 3, with a stop at each step, and unsent changes and the history keep their numbers (CAT-9, D-16)
 - [ ] 3.2 Add the views `present_records` and `listed_records`, and give each reader the correct one. Test: a payment that does not count is visible in the list and in no sum, and with 5,000 records the reads of task 3.9 of stage 3 still use an index (D-10)
-- [ ] 3.3 Save, change, skip and stop a bill with its history, and make its category, in one transaction. Test: each scenario of `bills` with a save, two fast taps, and a failed write leaves no part (TAG-4, TAG-6, TAG-10, TAG-14, TAG-16)
+- [ ] 3.3 Save, change, skip, take a skip back and stop a bill with its history, and make its category, in one transaction. Test: each scenario of `bills` with a save, two fast taps, and a failed write leaves no part (TAG-4, TAG-6, TAG-10, TAG-14, TAG-16)
 - [ ] 3.4 Save a payment with its record in one transaction, take it back, restore it and remove it after 30 days. Test: each scenario of `bill-payments`, and a stop after each write leaves all or nothing (TAG-2, TAG-3, TAG-8, TAG-15, D-9)
 - [ ] 3.5 Keep a record in "Transaksi" and its bill equal, and add `settleBills`. Test: each scenario of "A payment in "Transaksi" and the bill stay equal", a refund of a payment, and a calculation of all rows gives the stored values (TAG-3, D-17)
 - [ ] 3.6 Read the budgets with bills and the period of the due date. Test: each scenario of `bill-budgets`, and the sum of the rows of a category is its used amount (TAG-11, TAG-12, TAG-13)
 - [ ] 3.7 Archive the budget of a one-time bill, and refuse the archive of a category in use. Test: each scenario of "The budget of a one-time bill archives itself" and "Archive a category in use", with a fixed clock (TAG-20, L-14, D-14)
-- [ ] 3.8 Save, change, confirm, skip and stop a regular record. Test: each scenario of `recurring-records`, two fast taps, and a confirmation after the record was removed (R-1, R-1.1, R-1.2, D-12)
+- [ ] 3.8 Save, change, confirm, skip, take a skip back and stop a regular record. Test: each scenario of `recurring-records`, two fast taps, and a confirmation after the record was removed (R-1, R-1.1, R-1.2, D-12)
 - [ ] 3.9 Change `docs/architecture.md`. Test: the document agrees with `design.md`
 
 ## 4. Sync of the bills (Mobile Developer)
@@ -82,10 +83,10 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 
 - [ ] 6.1 Add "Tagihan" with its groups, the empty page and the page of a bill. Test: each scenario of ""Tagihan" shows late bills first and then the next ones" and "The history shows the payments of a bill" (TAG-4, UMUM-3)
 - [ ] 6.2 Add "Tambah tagihan" with its panels, and the question about the limit. Test: each scenario of "A user can add a bill", "The amount is fixed or changes" and "The app asks when the budget already has a limit" (TAG-10, TAG-11, TAG-18, TAG-19, TAG-21)
-- [ ] 6.3 Add "Ubah tagihan" with the scope, "Lewati periode ini" and "Hentikan tagihan". Test: each scenario of these requirements (TAG-4, TAG-6, TAG-16)
+- [ ] 6.3 Add "Ubah tagihan" with the scope, "Lewati periode ini", the skip that is taken back (after 1.7) and "Hentikan tagihan". Test: each scenario of these requirements (TAG-4, TAG-6, TAG-16)
 - [ ] 6.4 Add the payment with its amount, a part, the card and "Batalkan tanda bayar". Test: each scenario of `bill-payments` with a page, and two fast taps make one record (TAG-2, TAG-3, TAG-8, TAG-15)
 - [ ] 6.5 Add the page of an installment. Test: each scenario of `installments` (TAG-7, TAG-13)
-- [ ] 6.6 Add "Transaksi rutin" with its waiting periods. Test: each scenario of `recurring-records` with a page (R-1)
+- [ ] 6.6 Add "Transaksi rutin" with its waiting and its skipped periods (after 1.7). Test: each scenario of `recurring-records` with a page (R-1)
 - [ ] 6.7 Add "Notifikasi" and the first question about the permission. Test: each scenario of the last two requirements of `bill-reminders` (TAG-9, TAG-17)
 - [ ] 6.8 Check the pages with 200% text, in light and in dark, and with the names for the screen reader. Test: each scenario of "A state of a bill is readable without colour" (AKSES-1 to AKSES-4)
 
@@ -118,7 +119,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 ## 11. Phone tests (Quality Assurance, sample data only)
 
 - [ ] 11.1 phone test (emulator): update an installed app of stages 1, 2 and 3 with unsent changes, and compare records, balances, limits and history (CAT-9)
-- [ ] 11.2 phone test (emulator): add, change, pay, take back, skip and stop bills in airplane mode, and stop the app during a payment (TAG-1 to TAG-8, SINK-1)
+- [ ] 11.2 phone test (emulator): add, change, pay, take back, skip, take a skip back and stop bills in airplane mode, and stop the app during a payment (TAG-1 to TAG-8, SINK-1)
 - [ ] 11.3 phone test (emulator with Android 8 and emulator with API 33 or higher): get a reminder with the app closed, after a restart, after a new time zone, with the phone off at 09.00, and after a payment. Test: one reminder or none, and no amount on the locked screen (TAG-9)
 - [ ] 11.4 phone test (emulator with API 33 or higher): refuse and give the permission, and turn it off in Android (TAG-9, TAG-17)
 - [ ] 11.5 phone test (emulator): move the date over 24 and 25 December, 28 February and 31 March, and compare the late bills, the limits and the archived budget (TAG-1, TAG-11, TAG-20)

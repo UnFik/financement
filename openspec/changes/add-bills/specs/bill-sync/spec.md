@@ -75,6 +75,11 @@ When two phones make different changes of the same bill or schedule offline, the
 - **THEN** the record of Rp 485.000 is on the two phones, and the app asks "Listrik 19 Des dibayar?"
 - **AND** "Ya, pakai pembayaran" removes the skip, and "Tidak, lewati" moves the record to the trash
 
+#### Scenario: A skip is taken back on one phone
+- **GIVEN** the two phones have the skip of "Listrik" of 19 December
+- **WHEN** HP A takes the skip back and the two connect
+- **THEN** 19 December waits on the two phones with Rp 485.000, and the app asks nothing
+
 #### Scenario: Pay and stop
 - **GIVEN** HP A pays "Listrik" of 19 December, and HP B stops the bill offline
 - **WHEN** the two connect

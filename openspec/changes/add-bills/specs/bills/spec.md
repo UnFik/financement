@@ -112,6 +112,34 @@ A bill SHALL be late from the day after its due date, by the local date (TGL-4).
 - **WHEN** the user skips 19 December
 - **THEN** "Listrik" has no limit in this period, and the total limit goes down by Rp 485.000
 
+### Requirement: A user can take a skip back
+A skipped due date in the history of the bill SHALL have a button that takes the skip back (decision 157, text in work). One tap SHALL open the due date again with the amount and the date that it had before the skip. It SHALL count again in the late bills, in the limit and in the reminders. No balance, no record and no other due date SHALL change.
+
+#### Scenario: Take the skip of "Listrik" back
+- **GIVEN** the user skipped "Listrik" Rp 485.000 of 19 December 2026, and today is 21 December
+- **WHEN** the user opens the skipped date in the history and takes the skip back
+- **THEN** 19 December is late with Rp 485.000, and no balance and no record changes
+- **AND** the limit from this bill in 25 November to 24 December 2026 is Rp 485.000 again
+
+#### Scenario: Pay after the skip was taken back
+- **GIVEN** the user took the skip of 19 December back
+- **WHEN** the user pays Rp 485.000 for it
+- **THEN** 19 December is paid, there is one record, and the next date is 19 January 2027
+
+#### Scenario: A later date is already paid
+- **GIVEN** the user skipped 19 December 2026 and paid 19 January 2027
+- **WHEN** the user takes the skip of 19 December back
+- **THEN** only 19 December is late, and 19 January stays paid
+
+#### Scenario: Two fast taps
+- **WHEN** the user taps the button two times fast
+- **THEN** 19 December waits one time, and the history has one change
+
+#### Scenario: The date is after the stop
+- **GIVEN** the user skipped 19 January 2027, and then stopped the bill from 25 December 2026
+- **WHEN** the user opens the history
+- **THEN** 19 January has no button that takes the skip back
+
 ### Requirement: A change of a repeated bill asks for its scope
 After "Lanjut" in "Ubah tagihan", the app SHALL ask "Terapkan perubahan ke mana?" with "Periode ini saja" and "Ini dan seterusnya" (TAG-6). "This period" SHALL be the due date that the user opened. The payments in the history SHALL NOT change. A one-time bill SHALL NOT ask for the scope.
 
