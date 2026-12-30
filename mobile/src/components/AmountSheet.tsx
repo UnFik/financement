@@ -78,6 +78,13 @@ export function AmountEntry({ title, value, textsFor, extra, remove, onSave }: E
             </View>
           )}
         </View>
+      </ScrollView>
+      <View style={[styles.amount, isCompact && styles.compactAmount]}>
+        <EntryAmount
+          value={draft}
+          label={title}
+          largestScale={isLarge ? LARGEST_AMOUNT_TEXT : undefined}
+        />
         {remove && (
           <View style={styles.remove}>
             <Button
@@ -88,13 +95,6 @@ export function AmountEntry({ title, value, textsFor, extra, remove, onSave }: E
             />
           </View>
         )}
-      </ScrollView>
-      <View style={[styles.amount, isCompact && styles.compactAmount]}>
-        <EntryAmount
-          value={draft}
-          label={title}
-          largestScale={isLarge ? LARGEST_AMOUNT_TEXT : undefined}
-        />
       </View>
       <View style={[styles.keys, isCompact && styles.compactKeys]}>
         <Keys deleteLabel={t('recordEntry.deleteDigit')} isCompact={isCompact} onPress={change} />

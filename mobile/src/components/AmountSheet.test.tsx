@@ -117,12 +117,13 @@ describe('AmountSheet', () => {
     { height: 640, fontScale: 2 },
     { height: 800, fontScale: 2 },
   ])(
-    'AKSES-3: keeps the amount outside the part that scrolls, $height at $fontScale',
+    'AKSES-3: keeps the amount and "Hapus biaya" outside the part that scrolls, $height at $fontScale',
     async ({ height, fontScale }) => {
       window(height, fontScale);
       await openWithRemove();
 
       expect(isInScroll(screen.getByText(formatMoney(zeroMoney)))).toBe(false);
+      expect(scrollsWith('Hapus biaya')).toBe(false);
       expect(isInScroll(screen.getByRole('header'))).toBe(true);
     },
   );
