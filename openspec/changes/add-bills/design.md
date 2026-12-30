@@ -249,6 +249,7 @@ A period waits when its date is today or before, it is not after `stopped_on`, i
 | Confirm and stop | The record stays, and the schedule is stopped |
 
 - A skip is a `routine_period` item with a calculated id. To take it back sets the skip to `false` in the same item (decision 157), and the period waits again.
+- A restore of the record of a skipped period also takes the skip away, in the same transaction. There is no question on one phone.
 - After a deletion of the record, the period waits again. A new confirmation brings back the same id. After the 30 days of the trash, the app sends the record as complete, as `prepareValues` already does for a removed item.
 - A change of the schedule adds a term from the first key whose old date did not come yet. Waiting periods and confirmed records do not change.
 - An archived wallet at the confirmation: the app refuses, and the text tells the user to activate the wallet: "Dompet ini diarsipkan. Aktifkan lagi dulu." A change of the schedule does not help, because a waiting period keeps its wallet. "Lewati periode ini" stays possible.
@@ -271,7 +272,7 @@ The items `limit` and `move` of stage 3 have only the part of the user. The part
 | "Rumah" with "Tetap" | 1.000.000 | 485.000 | 1.000.000 |
 | "Rumah" in the next period, no limit typed | none | 485.000 | 485.000 |
 
-When the app does not ask, `adds_to_limit` is `false`. A limit that the user types later is then the full limit.
+When the app does not ask, `adds_to_limit` is `true`. An amount that the user types later is then an addition to the bills: 485.000 from "Listrik" and an addition of 40.000 make a limit of 525.000. The page thus shows "Batas tambahan", "Dari tagihan", "Tambahanmu" and "Batas jadi" (frame 55A). Only the answer "Tetap" gives `false`. When all bills of the category have `false`, the usual amount panel types the full limit.
 
 **Moves.** A category can give the amount that is left minus its unpaid bills. A category without a limit of the user is not a source and not a target, because a move changes only the part of the user (L-18). Its page offers "Tambah batas" when it is over the limit.
 
@@ -458,6 +459,14 @@ After the review of tasks 3.6 to 3.9 and 6.1 to 6.4, the Tech Lead Manager added
 7. A moved date can go back to its normal day (`bills`).
 8. A finished bill had no entrance, thus the user could not take its skip or its last payment back. The group "Selesai" uses the row of "Dihentikan" (`bills`).
 9. A finished bill does not keep its category in use (`bill-budgets`).
+
+After the review of sections 4 to 7, the Tech Lead Manager added points 10 to 14.
+
+10. The design (frame 55A) adds an amount to the bills, but decision 9 replaced the limit. The design is correct, because the page offers "Tambah batas" when only bills are over the limit (`bill-budgets`).
+11. A finished installment has no "Ubah tagihan". The user takes its last payment back first (`bills`).
+12. The schedule in "Ubah tagihan" shows the date that waits, also when the user moved it (`bills`).
+13. A restore of a regular record takes the skip of its period away, as for a payment (`recurring-records`).
+14. The names of "Sudah dibayar" and "Batalkan tanda bayar" for a screen reader contain the bill and its date (`bills`, AKSES-4).
 
 ## Open Questions
 

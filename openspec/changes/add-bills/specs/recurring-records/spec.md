@@ -91,6 +91,11 @@ The page of a schedule SHALL show its skipped periods, and each one SHALL have t
 - **WHEN** the user confirms it with Rp 5.000.000
 - **THEN** there is one income of Rp 5.000.000 for 25 October, and only 25 November waits
 
+#### Scenario: Restore the record of a skipped period
+- **GIVEN** the user confirmed "Gaji" of 25 October, deleted its record and then skipped 25 October
+- **WHEN** the user restores the record from the trash
+- **THEN** the record counts, 25 October is not skipped and does not wait, and the app does not ask
+
 ### Requirement: A user can stop a schedule
 "Hentikan jadwal" SHALL ask for a confirmation (decision 151), and the confirmation SHALL name the periods that still wait: "Tidak ada periode baru. 25 Nov tetap menunggu, dan catatan lama tetap ada." After the confirmation, no new period SHALL come. A period that already waits SHALL stay until the user confirms or skips it. The confirmed records SHALL stay.
 

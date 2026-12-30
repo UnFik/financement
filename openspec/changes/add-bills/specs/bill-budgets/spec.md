@@ -55,6 +55,25 @@ When the selected category has a limit of the user, the app SHALL ask with "Dari
 - **WHEN** the next period starts
 - **THEN** the limit of "Rumah" is Rp 485.000 from the bill, and after a limit of Rp 1.000.000 for "Rumah" it is Rp 1.485.000 with "Tambah batas" or Rp 1.000.000 with "Tetap"
 
+### Requirement: An amount that the user adds goes on top of the bills
+When a category has a limit only from bills and the app did not ask about "Tambah batas", an amount that the user types SHALL be an addition to these bills (TAG-11, ANG-9). The page SHALL show "Batas tambahan", "Dari tagihan", "Tambahanmu" and "Batas jadi". After the answer "Tetap", the user SHALL type the full limit.
+
+#### Scenario: Add an amount to a budget with only a bill
+- **GIVEN** "Listrik" has a limit of Rp 485.000 only from its bill, and it is over this limit by Rp 40.000
+- **WHEN** the user taps "Tambah batas" and types Rp 40.000
+- **THEN** the page shows "Dari tagihan" Rp 485.000, "Tambahanmu" Rp 40.000 and "Batas jadi" Rp 525.000
+- **AND** after "Simpan", the limit is Rp 525.000, and "Listrik" is not over its limit
+
+#### Scenario: The bill changes after the addition
+- **GIVEN** the user added Rp 40.000 to the bill of Rp 485.000
+- **WHEN** the user pays the changing bill with Rp 512.000
+- **THEN** the limit is Rp 552.000
+
+#### Scenario: Remove the addition
+- **GIVEN** the limit is Rp 525.000 with an addition of Rp 40.000
+- **WHEN** the user taps "Hapus batas"
+- **THEN** the limit is Rp 485.000 from the bill
+
 ### Requirement: An unpaid bill is not used money
 Before the payment, the budget SHALL show "Terpakai Rp 0", "! Belum dibayar" and the due date for the bill. After the payment, the paid amount SHALL be used and the date of the payment SHALL show (TAG-12). "Anggaran" SHALL show these budgets in the section "Dari tagihan" with their total limit, and the summary SHALL include them.
 

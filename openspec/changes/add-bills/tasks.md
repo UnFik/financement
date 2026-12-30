@@ -64,6 +64,8 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 - [x] 3.8 Save, change, confirm, skip, take a skip back and stop a regular record. Test: each scenario of `recurring-records`, two fast taps, and a confirmation after the record was removed (R-1, R-1.1, R-1.2, D-12)
 - [x] 3.9 Change `docs/architecture.md`. Test: the document agrees with `design.md`
 - [x] 3.10 Let the user archive the category of a finished bill. Test: "Archive the category of a finished bill", the same for a skipped one-time bill and for the last payment of an installment, and a control: 11 of 12 payments keep the refusal (L-14)
+- [ ] 3.11 Save `adds_to_limit` as `true` when the app does not ask. Test: each scenario of "An amount that the user adds goes on top of the bills", and "Tetap" keeps `false` (TAG-11, ANG-9)
+- [ ] 3.12 Take the skip away when the user restores the record of a regular period. Test: "Restore the record of a skipped period", and a failed write leaves no part (R-1.2)
 
 ## 4. Sync of the bills (Mobile Developer)
 
@@ -93,6 +95,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 - [ ] 6.7 Add "Notifikasi" and the first question about the permission. Test: each scenario of the last two requirements of `bill-reminders` (TAG-9, TAG-17)
 - [x] 6.8 Check the pages with 200% text, in light and in dark, and with the names for the screen reader. Test: each scenario of "A state of a bill is readable without colour" (AKSES-1 to AKSES-4)
 - [x] 6.9 Add the group "Selesai", the date that goes back to its normal day, and the menu in two rows with large text. Test: each scenario of "A finished bill stays on the page", "Move the date back", "A change that cannot be for one period" and "The menu with the largest text" (TAG-4, TAG-6, AKSES-3)
+- [ ] 6.10 Show the moved date in "Ubah tagihan", and give the two payment buttons their full names. Test: "Open the change of a moved date", "The buttons of a payment with a screen reader" and "Open an installment after its last payment" (TAG-6, TAG-7, AKSES-4)
 
 ## 7. Changes of other screens (Mobile Developer 2)
 
@@ -101,6 +104,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 - [x] 7.3 Add the marks and the automatic archive to "Kategori". Test: each scenario of ""Kategori" shows which categories come from a bill" and "Activate it again" (TAG-10, TAG-20)
 - [x] 7.4 Show in "Transaksi" and its detail that a record pays a bill, and that a payment does not count. Test: the refused restore tells its reason (TAG-3, D-10)
 - [ ] 7.5 Change the entrances and "Pengaturan". Test: each scenario of `app-navigation` (UMUM-3)
+- [ ] 7.6 Add the page "Batas tambahan" of frame 55A. Test: each scenario of "An amount that the user adds goes on top of the bills" with a page, also with 200% text (TAG-11, ANG-9)
 
 ## 8. Sync screens (Mobile Developer 2)
 

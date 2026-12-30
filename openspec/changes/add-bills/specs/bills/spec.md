@@ -164,6 +164,11 @@ After "Lanjut" in "Ubah tagihan", the app SHALL ask "Terapkan perubahan ke mana?
 - **WHEN** the user selects day 25 in "Ubah tagihan" and then "Periode ini saja"
 - **THEN** the dates are 25 December 2026 and 25 January 2027, and the page does not show "Kembali ke tanggal 25"
 
+#### Scenario: Open the change of a moved date
+- **GIVEN** the user moved 25 December 2026 to 28 December with "Periode ini saja"
+- **WHEN** the user opens "Ubah tagihan"
+- **THEN** the schedule shows 28 December as the next date, until the user selects a different schedule
+
 #### Scenario: A change that cannot be for one period
 - **WHEN** the user changes "Internet" from "Bulanan" to "Tahunan" and taps "Lanjut"
 - **THEN** the panel has "Ini dan seterusnya" and does not have "Periode ini saja"
@@ -215,6 +220,7 @@ A bill is finished when it is not stopped, each of its due dates is paid or skip
 - **GIVEN** the 12 installments of "Cicilan motor" are paid
 - **WHEN** the user taps "Cicilan motor" in "Selesai"
 - **THEN** the page shows its 12 payments, and the user can take the last payment back
+- **AND** the page does not show "Ubah tagihan" before the user takes a payment back
 
 #### Scenario: A bill that repeats
 - **GIVEN** the user paid "Internet" of 25 December 2026
@@ -264,6 +270,11 @@ Each state of a bill SHALL be in text and not only in colour (AKSES-1). With the
 - **GIVEN** the phone uses its largest text size
 - **WHEN** the user opens "Tagihan" and "Listrik"
 - **THEN** the full amounts are visible, and the user can reach "Sudah dibayar" and "Lewati periode ini"
+
+#### Scenario: The buttons of a payment with a screen reader
+- **GIVEN** "Listrik" Rp 485.000 is due on 19 December 2026
+- **WHEN** a screen reader reads "Sudah dibayar", and after the payment "Batalkan tanda bayar"
+- **THEN** each name contains "Listrik" and "19 Desember 2026" (AKSES-4)
 
 #### Scenario: The menu with the largest text
 - **GIVEN** the phone uses its largest text size, and one bill is late
