@@ -65,6 +65,8 @@ Use **Design System** in the same file. The library has 57 sets with 215 variant
 
 **After the linked limits, 30 December 2026:** The file has 854 frames: 12 new in row 0.27. The accessibility audit of the whole file found no issues in Light or Dark. All 7,325 links have an existing target. Four of the new frames show the text at 200%.
 
+**After stage 4, 30 December 2026:** The file has 933 frames: 79 new, 13 older ones changed. The accessibility audit of the whole file found no issues in Light or Dark. All 7,863 links have an existing target. The frames with a number that ends in Z show the text at 200%. A real phone, an emulator and a screen reader were not used.
+
 | Pair | Light | Dark |
 | --- | ---: | ---: |
 | Ink on Canvas | 17.54 | 17.43 |
@@ -283,11 +285,38 @@ Use two columns of 177 × 143 cards with radius 22. The gaps are 10 across and 1
 - **01 Anggaran:** put the section **Dari tagihan** with its total limit at y = 724, below the coverage button. It opens 01A, the scrolled view. The summary includes the budgets from bills.
 - **Row of an unpaid bill:** show **Terpakai Rp 0**, an empty bar, **! Belum dibayar · 19 Des** in `Color/Late` and the limit. After payment, show the amount used, a full bar and the payment date.
 - **Budget detail:** before payment, mark the limit of a variable bill with **Perkiraan**. It uses the last amount. After payment, show the payment. The budget uses the period of the due date. Laporan uses the payment date (TAG-17). State both in one short note.
-- **Installment:** count the full Rp 620.000 in the budget. Show **Masuk pos** and **Masuk laporan** together, with one sentence. Laporan counts only the interest, Rp 120.000.
+- **Installment:** count the full Rp 620.000 in the budget. In stage 4, **Keluar** counts the full amount too, and one sentence says so. From stage 5, show **Masuk pos** and **Masuk laporan** together. Laporan then counts only the interest, Rp 120.000.
 - **Tambah batas and Ubah batas:** the add button, and **Atur batas** on the empty Anggaran, open an empty Tambah batas. If the category already has a limit in that period, open Ubah batas with its use and one sentence. Never show two limits for one category in one period.
-- **Sample totals:** four categories Rp 6.500.000 and two bill budgets Rp 1.105.000 make Rp 7.605.000. Used: Rp 5.508.000 and Rp 620.000, or 81%. Left: Rp 1.477.000. Laporan and Beranda show Rp 5.628.000 out, because they count only the interest.
+- **Sample totals:** four categories Rp 6.500.000 and two bill budgets Rp 1.105.000 make Rp 7.605.000. Used: Rp 5.508.000 and Rp 620.000, or 81%. Left: Rp 1.477.000. In stage 4, Beranda shows Rp 6.128.000 out, because it counts the full installment (decision 149). Laporan shows Rp 5.628.000, because it counts only the interest from stage 5.
 
 The other Anggaran screens are described in [Detail and form screens](#detail-and-form-screens).
+
+### Stage 4 bills on 30 December 2026
+
+Eleven rows got 79 frames for the change `add-bills` (decisions 149 to 155). See the [screen table, the exact texts and the open points](figcraft/tahap-4/LAYAR-TAHAP-4.md). The same folder has the Light and Dark images.
+
+| Row | Frames | Requirement |
+| --- | --- | --- |
+| 0.29 | 59 to 59EZ bill and salary data that needs a choice | SINK-5, SINK-6, TAG-2, R-1.1, UMUM-5, TAG-6, TAG-4, AKSES-1, AKSES-3 |
+| 0.30 | 60 to 60AZ notifications without permission | TAG-5, UMUM-7, TAG-9, TAG-21, AKSES-3 |
+| 1.34 | 56 to 56AZ form of a regular record | R-1, R-1.1, CAT-3, AKSES-3 |
+| 1.35 | 57 to 57DZ confirm or skip a period | R-1.1, R-1.2, CAT-1, CAT-3, AKSES-3 |
+| 1.36 | 58 to 58AZ stop a schedule | R-1, R-1.1, AKSES-3 |
+| 2.13 | 55 to 55Z limits from bills | ANG-10, TAG-11, TAG-12, ANG-9, TAG-8, AKSES-3 |
+| 3.16 | 50A to 50FZ amount at the payment | TAG-18, TAG-2, AKSES-3 |
+| 3.17 | 51 to 51CZ partial payment of each bill | TAG-8, TAG-4, AKSES-3 |
+| 3.18 | 52 to 52Z payment of a credit card bill | TAG-15, CAT-10, AKSES-3 |
+| 3.19 | 53 to 53Z skipped, stopped and finished bills | TAG-4, TAG-16, TAG-6, TAG-3, CAT-6, TAG-7, AKSES-3 |
+| 3.20 | 54 to 54EZ errors of the bill form | TAG-1, TAG-6, TAG-10, TAG-11, TAG-20, CAT-7, AKSES-3 |
+
+- **Amount at the payment (07, 50 to 50F):** the row **Nominal** opens the keypad. Start with the last amount or the estimate. Without one, show **Isi nominal**.
+- **Partial payment (51 to 51C):** every bill can have it. The rest is the maximum, and the error repeats that amount.
+- **Credit card bill (52 to 52D):** the payment is a transfer to a card, so **Keluar** does not grow.
+- **Installment:** count the full Rp 620.000 in the budget and in **Keluar** in stage 4. The split into principal and interest starts in stage 5.
+- **Bill limits (55 to 55D):** money for bills cannot move to a different category. Offer **Tambah batas** only.
+- **Regular record (57 to 58B):** a new amount is for one period only. The wallet of a waiting period cannot change, thus its row has no arrow.
+- **Two phones (59 to 59G):** name the amount, the phone and the time of each version. Show which one the app uses now.
+- **Notifications (60 to 60B):** say that the phone must give the permission. Never promise an exact time.
 
 ### Tagihan
 

@@ -94,7 +94,7 @@ PRD disetujui owner pada 23 Desember 2026. Data contoh saja. Status [ADA] = suda
 
 ## 5. Laporan
 - Laporan bulan: masuk, keluar, selisih, rentang periode tertulis (LAP-1, LAP-4)
-- Per kategori + perbandingan bulan lalu, label "baru" (LAP-3); cicilan hanya bunga (TAG-13)
+- Per kategori + perbandingan bulan lalu, label "baru" (LAP-3); cicilan hanya bunga mulai tahap 5, di tahap 4 dihitung penuh (TAG-13, keputusan 149)
 - Tren 6 bulan, "belum ada catatan" (LAP-5)
 - Transaksi asal dari angka yang ditekan (LAP-6)
 - Versi teks/angka untuk setiap grafik (AKSES-7)
@@ -217,3 +217,18 @@ Sembilan puluh delapan layar baru, 12 di antaranya dari 30 Desember 2026. Gambar
 - Hapus batas, baris 2.11 (ANG-12, ANG-1, UMUM-3): 13 80045, 13A 80093, 13B 80154, 13C 80226
 - Anggaran, teks 200%, baris 2.12 (ANG-1, AKSES-3, ANG-7, ANG-10, ANG-2, ANG-8): 14 80300, 14A 80364, 14B 80400, 14C 80428, 14D 80463, 14E 80506, 14F 80533, 14G 80776
 - Layar yang diubah: 10 2507, 10Z 71636, 06 2411 (judulnya sekarang "Awal bulan"), 22A 28223 (teks tentang batas kategori yang diarsipkan)
+
+## Tambahan 30 Desember 2026: tahap 4 Tagihan
+Tujuh puluh sembilan layar baru. Gambar, pintu masuk, dan teks pasti setiap skenario ada di `figcraft/tahap-4/LAYAR-TAHAP-4.md`.
+- Tagihan dan gaji yang perlu dipilih, baris 0.29 (SINK-5, SINK-6, TAG-2, R-1.1, UMUM-5, TAG-6, TAG-4, AKSES-1, AKSES-3): 59 84964, 59A 85026, 59B 85069, 59C 85120, 59D 85165, 59E 85216, 59F 85265, 59G 85312, 59AZ 85356, 59BZ 85382, 59CZ 85408, 59DZ 85434, 59EZ 85460
+- Notifikasi, baris 0.30 (TAG-5, UMUM-7, TAG-9, TAG-21, AKSES-3): 60 85488, 60A 85540, 60B 85584, 60AZ 85623
+- Isian transaksi rutin, baris 1.34 (R-1, R-1.1, CAT-3, AKSES-3): 56 83757, 56A 83835, 56B 83915, 56C 83991, 56Z 84033, 56AZ 84069
+- Konfirmasi dan lewati periode, baris 1.35 (R-1.1, R-1.2, CAT-1, CAT-3, AKSES-3): 57 84107, 57A 84189, 57B 84286, 57C 84368, 57D 84421, 57E 84507, 57F 84560, 57G 84644, 57Z 84709, 57DZ 84737
+- Hentikan jadwal, baris 1.36 (R-1, R-1.1, AKSES-3): 58 84769, 58A 84842, 58B 84904, 58AZ 84944
+- Batas dari tagihan, baris 2.13 (ANG-10, TAG-11, TAG-12, ANG-9, TAG-8, AKSES-3): 55 83486, 55A 83531, 55B 83582, 55C 83644, 55D 83689, 55Z 83731
+- Nominal saat membayar, baris 3.16 (TAG-18, TAG-2, AKSES-3): 50A 81606, 50B 81677, 50C 81742, 50D 81790, 50F 81858, 50E 81930, 50Z 82004, 50FZ 82034
+- Bayar sebagian untuk semua tagihan, baris 3.17 (TAG-8, TAG-4, AKSES-3): 51 82068, 51A 82108, 51B 82158, 51C 82205, 51AZ 82258, 51CZ 82287
+- Bayar tagihan kartu kredit, baris 3.18 (TAG-15, CAT-10, AKSES-3): 52 82315, 52A 82355, 52B 82423, 52C 82485, 52D 82529, 52Z 82597
+- Dilewati, dihentikan, dan cicilan selesai, baris 3.19 (TAG-4, TAG-16, TAG-6, TAG-3, CAT-6, TAG-7, AKSES-3): 53 82629, 53A 82680, 53B 82715, 53C 82769, 53D 82813, 53E 82848, 53Z 82922
+- Isian tagihan yang perlu diperbaiki, baris 3.20 (TAG-1, TAG-6, TAG-10, TAG-11, TAG-20, CAT-7, AKSES-3): 54 82950, 54A 83021, 54B 83093, 54C 83165, 54D 83276, 54E 83346, 54Z 83383, 54BZ 83423, 54EZ 83461
+- Layar yang diubah: 2276, 2507, 2822, 3806, 3952, 4015, 4128, 22116, 28050, 37091, 39846, 40102, 71636

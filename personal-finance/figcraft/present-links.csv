@@ -68,7 +68,7 @@
 0.01   Mulai,03 / Beranda   ·   UMUM-1,Tab,Tambah,01 / Catat transaksi   ·   CAT-2 CAT-8 CAT-12,1.01   Catat transaksi
 0.01   Mulai,03 / Beranda   ·   UMUM-1,Tab,Tagihan,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
 0.01   Mulai,03 / Beranda   ·   UMUM-1,Tab,Laporan,01 / Laporan   ·   LAP-1 LAP-4 R-2,5.01   Rincian pengeluaran
-0.01   Mulai,03 / Beranda   ·   UMUM-1,Control,Shell/Header action,05 / Pengaturan   ·   R-2 AMAN-3 AI-1 STRUK-16 UMUM-7,0.03   Preferensi
+0.01   Mulai,03 / Beranda   ·   UMUM-1,Title,Shell/Header action,05 / Pengaturan   ·   R-2 AMAN-3 AI-1 STRUK-16 UMUM-7,0.03   Preferensi
 0.01   Mulai,03A / Beranda digulir   ·   UMUM-1,Up,03A / Beranda digulir   ·   UMUM-1,03 / Beranda   ·   UMUM-1,0.01   Mulai
 0.01   Mulai,03A / Beranda digulir   ·   UMUM-1,Right,03A / Beranda digulir   ·   UMUM-1,04 / Buka aplikasi   ·   AMAN-3,0.02   Akses dan keamanan
 0.01   Mulai,03A / Beranda digulir   ·   UMUM-1,Left,03A / Beranda digulir   ·   UMUM-1,03 / Beranda   ·   UMUM-1,0.01   Mulai
@@ -1734,6 +1734,119 @@
 0.28   Beranda dan Pengaturan tahap 3,47A / Pengaturan tanpa akun   ·   UMUM-3 TGL-5,Control,Pengaturan/Baris/Buka,"28A / Dibuat di tahap berikutnya, dari Pengaturan   ·   UMUM-7",0.13   Pengaturan dan bagian tahap berikutnya
 0.28   Beranda dan Pengaturan tahap 3,47A / Pengaturan tanpa akun   ·   UMUM-3 TGL-5,Control,Pengaturan/Baris/Buka,"28A / Dibuat di tahap berikutnya, dari Pengaturan   ·   UMUM-7",0.13   Pengaturan dan bagian tahap berikutnya
 0.28   Beranda dan Pengaturan tahap 3,47A / Pengaturan tanpa akun   ·   UMUM-3 TGL-5,Control,Pengaturan/Baris/Buka,"28A / Dibuat di tahap berikutnya, dari Pengaturan   ·   UMUM-7",0.13   Pengaturan dan bagian tahap berikutnya
+0.29   Tagihan dan gaji yang perlu dipilih,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,Right,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,59A / Listrik dibayar di dua HP   ·   TAG-2 SINK-5 UMUM-5,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,Back,Back,"47 / Pengaturan, sinkronisasi belum aktif   ·   SINK-8 UMUM-3 TGL-5",0.28   Beranda dan Pengaturan tahap 3
+0.29   Tagihan dan gaji yang perlu dipilih,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,Title,Pengaturan,59A / Listrik dibayar di dua HP   ·   TAG-2 SINK-5 UMUM-5,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,Control,Pengaturan/Baris/Buka,59A / Listrik dibayar di dua HP   ·   TAG-2 SINK-5 UMUM-5,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,Control,Pengaturan/Baris/Buka,"59B / Internet, dua versi tagihan   ·   SINK-5 TAG-6",0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,Control,Pengaturan/Baris/Buka,59C / Listrik dibayar dan dilewati   ·   SINK-6 TAG-2 TAG-4,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,Control,Pengaturan/Baris/Buka,"59D / Gaji 25 Des, dua nominal   ·   R-1.1 SINK-5",0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,Control,Pengaturan/Baris/Buka,59E / Gaji dicatat dan dilewati   ·   R-1.1 SINK-6,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59A / Listrik dibayar di dua HP   ·   TAG-2 SINK-5 UMUM-5,Left,59A / Listrik dibayar di dua HP   ·   TAG-2 SINK-5 UMUM-5,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59A / Listrik dibayar di dua HP   ·   TAG-2 SINK-5 UMUM-5,Right,59A / Listrik dibayar di dua HP   ·   TAG-2 SINK-5 UMUM-5,"59B / Internet, dua versi tagihan   ·   SINK-5 TAG-6",0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59A / Listrik dibayar di dua HP   ·   TAG-2 SINK-5 UMUM-5,Status,Hening/Status/Entry,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59A / Listrik dibayar di dua HP   ·   TAG-2 SINK-5 UMUM-5,Back,Back,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59A / Listrik dibayar di dua HP   ·   TAG-2 SINK-5 UMUM-5,Title,Pengaturan,"59B / Internet, dua versi tagihan   ·   SINK-5 TAG-6",0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59A / Listrik dibayar di dua HP   ·   TAG-2 SINK-5 UMUM-5,Control,Action/Button,59G / Pembayaran sudah dipilih   ·   TAG-2 SINK-5,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59A / Listrik dibayar di dua HP   ·   TAG-2 SINK-5 UMUM-5,Control,Action/Button,59G / Pembayaran sudah dipilih   ·   TAG-2 SINK-5,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59B / Internet, dua versi tagihan   ·   SINK-5 TAG-6",Left,"59B / Internet, dua versi tagihan   ·   SINK-5 TAG-6",59A / Listrik dibayar di dua HP   ·   TAG-2 SINK-5 UMUM-5,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59B / Internet, dua versi tagihan   ·   SINK-5 TAG-6",Right,"59B / Internet, dua versi tagihan   ·   SINK-5 TAG-6",59C / Listrik dibayar dan dilewati   ·   SINK-6 TAG-2 TAG-4,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59B / Internet, dua versi tagihan   ·   SINK-5 TAG-6",Status,Hening/Status/Entry,59A / Listrik dibayar di dua HP   ·   TAG-2 SINK-5 UMUM-5,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59B / Internet, dua versi tagihan   ·   SINK-5 TAG-6",Back,Back,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59B / Internet, dua versi tagihan   ·   SINK-5 TAG-6",Title,Pengaturan,59C / Listrik dibayar dan dilewati   ·   SINK-6 TAG-2 TAG-4,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59B / Internet, dua versi tagihan   ·   SINK-5 TAG-6",Control,Action/Button,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59B / Internet, dua versi tagihan   ·   SINK-5 TAG-6",Control,Action/Button,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59C / Listrik dibayar dan dilewati   ·   SINK-6 TAG-2 TAG-4,Left,59C / Listrik dibayar dan dilewati   ·   SINK-6 TAG-2 TAG-4,"59B / Internet, dua versi tagihan   ·   SINK-5 TAG-6",0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59C / Listrik dibayar dan dilewati   ·   SINK-6 TAG-2 TAG-4,Right,59C / Listrik dibayar dan dilewati   ·   SINK-6 TAG-2 TAG-4,"59D / Gaji 25 Des, dua nominal   ·   R-1.1 SINK-5",0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59C / Listrik dibayar dan dilewati   ·   SINK-6 TAG-2 TAG-4,Status,Hening/Status/Entry,"59B / Internet, dua versi tagihan   ·   SINK-5 TAG-6",0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59C / Listrik dibayar dan dilewati   ·   SINK-6 TAG-2 TAG-4,Back,Back,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59C / Listrik dibayar dan dilewati   ·   SINK-6 TAG-2 TAG-4,Title,Pengaturan,"59D / Gaji 25 Des, dua nominal   ·   R-1.1 SINK-5",0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59C / Listrik dibayar dan dilewati   ·   SINK-6 TAG-2 TAG-4,Control,Action/Button,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59C / Listrik dibayar dan dilewati   ·   SINK-6 TAG-2 TAG-4,Control,Action/Button,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59D / Gaji 25 Des, dua nominal   ·   R-1.1 SINK-5",Left,"59D / Gaji 25 Des, dua nominal   ·   R-1.1 SINK-5",59C / Listrik dibayar dan dilewati   ·   SINK-6 TAG-2 TAG-4,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59D / Gaji 25 Des, dua nominal   ·   R-1.1 SINK-5",Right,"59D / Gaji 25 Des, dua nominal   ·   R-1.1 SINK-5",59E / Gaji dicatat dan dilewati   ·   R-1.1 SINK-6,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59D / Gaji 25 Des, dua nominal   ·   R-1.1 SINK-5",Status,Hening/Status/Entry,59C / Listrik dibayar dan dilewati   ·   SINK-6 TAG-2 TAG-4,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59D / Gaji 25 Des, dua nominal   ·   R-1.1 SINK-5",Back,Back,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59D / Gaji 25 Des, dua nominal   ·   R-1.1 SINK-5",Title,Pengaturan,59E / Gaji dicatat dan dilewati   ·   R-1.1 SINK-6,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59D / Gaji 25 Des, dua nominal   ·   R-1.1 SINK-5",Control,Action/Button,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59D / Gaji 25 Des, dua nominal   ·   R-1.1 SINK-5",Control,Action/Button,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59E / Gaji dicatat dan dilewati   ·   R-1.1 SINK-6,Left,59E / Gaji dicatat dan dilewati   ·   R-1.1 SINK-6,"59D / Gaji 25 Des, dua nominal   ·   R-1.1 SINK-5",0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59E / Gaji dicatat dan dilewati   ·   R-1.1 SINK-6,Right,59E / Gaji dicatat dan dilewati   ·   R-1.1 SINK-6,59F / Listrik perlu dipilih   ·   TAG-2 AKSES-1,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59E / Gaji dicatat dan dilewati   ·   R-1.1 SINK-6,Status,Hening/Status/Entry,"59D / Gaji 25 Des, dua nominal   ·   R-1.1 SINK-5",0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59E / Gaji dicatat dan dilewati   ·   R-1.1 SINK-6,Back,Back,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59E / Gaji dicatat dan dilewati   ·   R-1.1 SINK-6,Title,Pengaturan,59F / Listrik perlu dipilih   ·   TAG-2 AKSES-1,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59E / Gaji dicatat dan dilewati   ·   R-1.1 SINK-6,Control,Action/Button,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59E / Gaji dicatat dan dilewati   ·   R-1.1 SINK-6,Control,Action/Button,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59F / Listrik perlu dipilih   ·   TAG-2 AKSES-1,Left,59F / Listrik perlu dipilih   ·   TAG-2 AKSES-1,59E / Gaji dicatat dan dilewati   ·   R-1.1 SINK-6,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59F / Listrik perlu dipilih   ·   TAG-2 AKSES-1,Right,59F / Listrik perlu dipilih   ·   TAG-2 AKSES-1,59G / Pembayaran sudah dipilih   ·   TAG-2 SINK-5,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59F / Listrik perlu dipilih   ·   TAG-2 AKSES-1,Status,Hening/Status/Entry,59E / Gaji dicatat dan dilewati   ·   R-1.1 SINK-6,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59F / Listrik perlu dipilih   ·   TAG-2 AKSES-1,Back,Back,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+0.29   Tagihan dan gaji yang perlu dipilih,59F / Listrik perlu dipilih   ·   TAG-2 AKSES-1,Title,Pengaturan,59G / Pembayaran sudah dipilih   ·   TAG-2 SINK-5,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59F / Listrik perlu dipilih   ·   TAG-2 AKSES-1,Control,Riwayat/Baris/Perlu dipilih,59A / Listrik dibayar di dua HP   ·   TAG-2 SINK-5 UMUM-5,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59F / Listrik perlu dipilih   ·   TAG-2 AKSES-1,Control,Action/Button,59A / Listrik dibayar di dua HP   ·   TAG-2 SINK-5 UMUM-5,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59G / Pembayaran sudah dipilih   ·   TAG-2 SINK-5,Left,59G / Pembayaran sudah dipilih   ·   TAG-2 SINK-5,59F / Listrik perlu dipilih   ·   TAG-2 AKSES-1,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59G / Pembayaran sudah dipilih   ·   TAG-2 SINK-5,Right,59G / Pembayaran sudah dipilih   ·   TAG-2 SINK-5,"59AZ / Listrik dibayar dua kali, teks 200%   ·   TAG-2 AKSES-3",0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59G / Pembayaran sudah dipilih   ·   TAG-2 SINK-5,Status,Hening/Status/Entry,59F / Listrik perlu dipilih   ·   TAG-2 AKSES-1,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,59G / Pembayaran sudah dipilih   ·   TAG-2 SINK-5,Back,Back,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+0.29   Tagihan dan gaji yang perlu dipilih,59G / Pembayaran sudah dipilih   ·   TAG-2 SINK-5,Title,Pengaturan,"59AZ / Listrik dibayar dua kali, teks 200%   ·   TAG-2 AKSES-3",0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59AZ / Listrik dibayar dua kali, teks 200%   ·   TAG-2 AKSES-3",Left,"59AZ / Listrik dibayar dua kali, teks 200%   ·   TAG-2 AKSES-3",59G / Pembayaran sudah dipilih   ·   TAG-2 SINK-5,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59AZ / Listrik dibayar dua kali, teks 200%   ·   TAG-2 AKSES-3",Right,"59AZ / Listrik dibayar dua kali, teks 200%   ·   TAG-2 AKSES-3","59BZ / Internet, dua versi, teks 200%   ·   SINK-5 AKSES-3",0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59AZ / Listrik dibayar dua kali, teks 200%   ·   TAG-2 AKSES-3",Status,Hening/Status/Entry,59G / Pembayaran sudah dipilih   ·   TAG-2 SINK-5,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59AZ / Listrik dibayar dua kali, teks 200%   ·   TAG-2 AKSES-3",Back,Back,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59AZ / Listrik dibayar dua kali, teks 200%   ·   TAG-2 AKSES-3",Title,Title,"59BZ / Internet, dua versi, teks 200%   ·   SINK-5 AKSES-3",0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59AZ / Listrik dibayar dua kali, teks 200%   ·   TAG-2 AKSES-3",Control,Teks 200%/Tombol,59G / Pembayaran sudah dipilih   ·   TAG-2 SINK-5,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59AZ / Listrik dibayar dua kali, teks 200%   ·   TAG-2 AKSES-3",Control,Teks 200%/Tombol,59G / Pembayaran sudah dipilih   ·   TAG-2 SINK-5,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59BZ / Internet, dua versi, teks 200%   ·   SINK-5 AKSES-3",Left,"59BZ / Internet, dua versi, teks 200%   ·   SINK-5 AKSES-3","59AZ / Listrik dibayar dua kali, teks 200%   ·   TAG-2 AKSES-3",0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59BZ / Internet, dua versi, teks 200%   ·   SINK-5 AKSES-3",Right,"59BZ / Internet, dua versi, teks 200%   ·   SINK-5 AKSES-3","59CZ / Listrik dibayar atau dilewati, teks 200%   ·   SINK-6 AKSES-3",0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59BZ / Internet, dua versi, teks 200%   ·   SINK-5 AKSES-3",Status,Hening/Status/Entry,"59AZ / Listrik dibayar dua kali, teks 200%   ·   TAG-2 AKSES-3",0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59BZ / Internet, dua versi, teks 200%   ·   SINK-5 AKSES-3",Back,Back,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59BZ / Internet, dua versi, teks 200%   ·   SINK-5 AKSES-3",Title,Title,"59CZ / Listrik dibayar atau dilewati, teks 200%   ·   SINK-6 AKSES-3",0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59BZ / Internet, dua versi, teks 200%   ·   SINK-5 AKSES-3",Control,Teks 200%/Tombol,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59BZ / Internet, dua versi, teks 200%   ·   SINK-5 AKSES-3",Control,Teks 200%/Tombol,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59CZ / Listrik dibayar atau dilewati, teks 200%   ·   SINK-6 AKSES-3",Left,"59CZ / Listrik dibayar atau dilewati, teks 200%   ·   SINK-6 AKSES-3","59BZ / Internet, dua versi, teks 200%   ·   SINK-5 AKSES-3",0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59CZ / Listrik dibayar atau dilewati, teks 200%   ·   SINK-6 AKSES-3",Right,"59CZ / Listrik dibayar atau dilewati, teks 200%   ·   SINK-6 AKSES-3","59DZ / Gaji dua nominal, teks 200%   ·   R-1.1 AKSES-3",0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59CZ / Listrik dibayar atau dilewati, teks 200%   ·   SINK-6 AKSES-3",Status,Hening/Status/Entry,"59BZ / Internet, dua versi, teks 200%   ·   SINK-5 AKSES-3",0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59CZ / Listrik dibayar atau dilewati, teks 200%   ·   SINK-6 AKSES-3",Back,Back,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59CZ / Listrik dibayar atau dilewati, teks 200%   ·   SINK-6 AKSES-3",Title,Title,"59DZ / Gaji dua nominal, teks 200%   ·   R-1.1 AKSES-3",0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59CZ / Listrik dibayar atau dilewati, teks 200%   ·   SINK-6 AKSES-3",Control,Teks 200%/Tombol,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59CZ / Listrik dibayar atau dilewati, teks 200%   ·   SINK-6 AKSES-3",Control,Teks 200%/Tombol,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59DZ / Gaji dua nominal, teks 200%   ·   R-1.1 AKSES-3",Left,"59DZ / Gaji dua nominal, teks 200%   ·   R-1.1 AKSES-3","59CZ / Listrik dibayar atau dilewati, teks 200%   ·   SINK-6 AKSES-3",0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59DZ / Gaji dua nominal, teks 200%   ·   R-1.1 AKSES-3",Right,"59DZ / Gaji dua nominal, teks 200%   ·   R-1.1 AKSES-3","59EZ / Gaji dicatat atau dilewati, teks 200%   ·   R-1.1 AKSES-3",0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59DZ / Gaji dua nominal, teks 200%   ·   R-1.1 AKSES-3",Status,Hening/Status/Entry,"59CZ / Listrik dibayar atau dilewati, teks 200%   ·   SINK-6 AKSES-3",0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59DZ / Gaji dua nominal, teks 200%   ·   R-1.1 AKSES-3",Back,Back,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59DZ / Gaji dua nominal, teks 200%   ·   R-1.1 AKSES-3",Title,Title,"59EZ / Gaji dicatat atau dilewati, teks 200%   ·   R-1.1 AKSES-3",0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59DZ / Gaji dua nominal, teks 200%   ·   R-1.1 AKSES-3",Control,Teks 200%/Tombol,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59DZ / Gaji dua nominal, teks 200%   ·   R-1.1 AKSES-3",Control,Teks 200%/Tombol,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59EZ / Gaji dicatat atau dilewati, teks 200%   ·   R-1.1 AKSES-3",Left,"59EZ / Gaji dicatat atau dilewati, teks 200%   ·   R-1.1 AKSES-3","59DZ / Gaji dua nominal, teks 200%   ·   R-1.1 AKSES-3",0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59EZ / Gaji dicatat atau dilewati, teks 200%   ·   R-1.1 AKSES-3",Status,Hening/Status/Entry,"59DZ / Gaji dua nominal, teks 200%   ·   R-1.1 AKSES-3",0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59EZ / Gaji dicatat atau dilewati, teks 200%   ·   R-1.1 AKSES-3",Back,Back,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59EZ / Gaji dicatat atau dilewati, teks 200%   ·   R-1.1 AKSES-3",Control,Teks 200%/Tombol,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,0.29   Tagihan dan gaji yang perlu dipilih
+0.29   Tagihan dan gaji yang perlu dipilih,"59EZ / Gaji dicatat atau dilewati, teks 200%   ·   R-1.1 AKSES-3",Control,Teks 200%/Tombol,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,0.29   Tagihan dan gaji yang perlu dipilih
+0.30   Notifikasi,"60 / Pengaturan, notifikasi tidak diizinkan   ·   TAG-5 UMUM-7",Right,"60 / Pengaturan, notifikasi tidak diizinkan   ·   TAG-5 UMUM-7",60A / Notifikasi tanpa izin   ·   TAG-5 TAG-9,0.30   Notifikasi
+0.30   Notifikasi,"60 / Pengaturan, notifikasi tidak diizinkan   ·   TAG-5 UMUM-7",Back,Back,03 / Beranda   ·   UMUM-1,0.01   Mulai
+0.30   Notifikasi,"60 / Pengaturan, notifikasi tidak diizinkan   ·   TAG-5 UMUM-7",Title,Pengaturan,60A / Notifikasi tanpa izin   ·   TAG-5 TAG-9,0.30   Notifikasi
+0.30   Notifikasi,"60 / Pengaturan, notifikasi tidak diizinkan   ·   TAG-5 UMUM-7",Control,Pengaturan/Baris/Buka,06 / Awal bulan   ·   TGL-5 R-2.1–3,0.03   Preferensi
+0.30   Notifikasi,"60 / Pengaturan, notifikasi tidak diizinkan   ·   TAG-5 UMUM-7",Control,Pengaturan/Baris/Buka,60A / Notifikasi tanpa izin   ·   TAG-5 TAG-9,0.30   Notifikasi
+0.30   Notifikasi,"60 / Pengaturan, notifikasi tidak diizinkan   ·   TAG-5 UMUM-7",Control,Pengaturan/Baris/Buka,22AC / Kategori dengan tagihan   ·   CAT-7 TAG-20,1.23   Ubah dan arsipkan kategori
+0.30   Notifikasi,"60 / Pengaturan, notifikasi tidak diizinkan   ·   TAG-5 UMUM-7",Control,Pengaturan/Baris/Buka,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+0.30   Notifikasi,"60 / Pengaturan, notifikasi tidak diizinkan   ·   TAG-5 UMUM-7",Control,Pengaturan/Baris/Buka,01 / Impor transaksi   ·   IMP-1,6.01   Siapkan berkas
+0.30   Notifikasi,60A / Notifikasi tanpa izin   ·   TAG-5 TAG-9,Left,60A / Notifikasi tanpa izin   ·   TAG-5 TAG-9,"60 / Pengaturan, notifikasi tidak diizinkan   ·   TAG-5 UMUM-7",0.30   Notifikasi
+0.30   Notifikasi,60A / Notifikasi tanpa izin   ·   TAG-5 TAG-9,Right,60A / Notifikasi tanpa izin   ·   TAG-5 TAG-9,60B / Pengingat tagihan dimatikan   ·   TAG-5 TAG-21,0.30   Notifikasi
+0.30   Notifikasi,60A / Notifikasi tanpa izin   ·   TAG-5 TAG-9,Status,Hening/Status/Entry,"60 / Pengaturan, notifikasi tidak diizinkan   ·   TAG-5 UMUM-7",0.30   Notifikasi
+0.30   Notifikasi,60A / Notifikasi tanpa izin   ·   TAG-5 TAG-9,Back,Back,05B / Pengaturan digulir   ·   R-2 AMAN-3 UMUM-7,0.03   Preferensi
+0.30   Notifikasi,60A / Notifikasi tanpa izin   ·   TAG-5 TAG-9,Title,Pengaturan,60B / Pengingat tagihan dimatikan   ·   TAG-5 TAG-21,0.30   Notifikasi
+0.30   Notifikasi,60A / Notifikasi tanpa izin   ·   TAG-5 TAG-9,Control,Action/Button,05B / Pengaturan digulir   ·   R-2 AMAN-3 UMUM-7,0.03   Preferensi
+0.30   Notifikasi,60B / Pengingat tagihan dimatikan   ·   TAG-5 TAG-21,Left,60B / Pengingat tagihan dimatikan   ·   TAG-5 TAG-21,60A / Notifikasi tanpa izin   ·   TAG-5 TAG-9,0.30   Notifikasi
+0.30   Notifikasi,60B / Pengingat tagihan dimatikan   ·   TAG-5 TAG-21,Right,60B / Pengingat tagihan dimatikan   ·   TAG-5 TAG-21,"60AZ / Notifikasi tanpa izin, teks 200%   ·   TAG-5 AKSES-3",0.30   Notifikasi
+0.30   Notifikasi,60B / Pengingat tagihan dimatikan   ·   TAG-5 TAG-21,Status,Hening/Status/Entry,60A / Notifikasi tanpa izin   ·   TAG-5 TAG-9,0.30   Notifikasi
+0.30   Notifikasi,60B / Pengingat tagihan dimatikan   ·   TAG-5 TAG-21,Back,Back,05B / Pengaturan digulir   ·   R-2 AMAN-3 UMUM-7,0.03   Preferensi
+0.30   Notifikasi,60B / Pengingat tagihan dimatikan   ·   TAG-5 TAG-21,Title,Pengaturan,"60AZ / Notifikasi tanpa izin, teks 200%   ·   TAG-5 AKSES-3",0.30   Notifikasi
+0.30   Notifikasi,60B / Pengingat tagihan dimatikan   ·   TAG-5 TAG-21,Control,Pengaturan/Baris/Saklar mati,24 / Notifikasi   ·   TAG-5 KEL-13,0.03   Preferensi
+0.30   Notifikasi,60B / Pengingat tagihan dimatikan   ·   TAG-5 TAG-21,Control,Action/Button,05B / Pengaturan digulir   ·   R-2 AMAN-3 UMUM-7,0.03   Preferensi
+0.30   Notifikasi,"60AZ / Notifikasi tanpa izin, teks 200%   ·   TAG-5 AKSES-3",Left,"60AZ / Notifikasi tanpa izin, teks 200%   ·   TAG-5 AKSES-3",60B / Pengingat tagihan dimatikan   ·   TAG-5 TAG-21,0.30   Notifikasi
+0.30   Notifikasi,"60AZ / Notifikasi tanpa izin, teks 200%   ·   TAG-5 AKSES-3",Status,Hening/Status/Entry,60B / Pengingat tagihan dimatikan   ·   TAG-5 TAG-21,0.30   Notifikasi
+0.30   Notifikasi,"60AZ / Notifikasi tanpa izin, teks 200%   ·   TAG-5 AKSES-3",Back,Back,05B / Pengaturan digulir   ·   R-2 AMAN-3 UMUM-7,0.03   Preferensi
+0.30   Notifikasi,"60AZ / Notifikasi tanpa izin, teks 200%   ·   TAG-5 AKSES-3",Control,Teks 200%/Tombol,05B / Pengaturan digulir   ·   R-2 AMAN-3 UMUM-7,0.03   Preferensi
 1.01   Catat transaksi,01 / Catat transaksi   ·   CAT-2 CAT-8 CAT-12,Right,01 / Catat transaksi   ·   CAT-2 CAT-8 CAT-12,01A / Nominal terisi   ·   CAT-2,1.01   Catat transaksi
 1.01   Catat transaksi,01 / Catat transaksi   ·   CAT-2 CAT-8 CAT-12,Left,01 / Catat transaksi   ·   CAT-2 CAT-8 CAT-12,27H / Kunci baru gagal   ·   AI-3 AI-4,0.10   Kunci API sendiri
 1.01   Catat transaksi,01 / Catat transaksi   ·   CAT-2 CAT-8 CAT-12,Status,Hening/Status/Entry,27H / Kunci baru gagal   ·   AI-3 AI-4,0.10   Kunci API sendiri
@@ -1999,7 +2112,8 @@
 1.04   Transaksi rutin,09 / Transaksi rutin   ·   R-1.1 R-1.2,Status,Hening/Status/Entry,04 / Favorit   ·   UMUM-3,1.03   Favorit
 1.04   Transaksi rutin,09 / Transaksi rutin   ·   R-1.1 R-1.2,Back,Back,05 / Pengaturan   ·   R-2 AMAN-3 AI-1 STRUK-16 UMUM-7,0.03   Preferensi
 1.04   Transaksi rutin,09 / Transaksi rutin   ·   R-1.1 R-1.2,Title,Pengaturan,10 / Jadwal rutin   ·   R-1.1,1.04   Transaksi rutin
-1.04   Transaksi rutin,09 / Transaksi rutin   ·   R-1.1 R-1.2,Control,Action/Button,10 / Jadwal rutin   ·   R-1.1,1.04   Transaksi rutin
+1.04   Transaksi rutin,09 / Transaksi rutin   ·   R-1.1 R-1.2,Control,Action/Button,57 / Konfirmasi Gaji 25 Okt   ·   R-1.1 R-1.2,1.35   Konfirmasi dan lewati periode
+1.04   Transaksi rutin,09 / Transaksi rutin   ·   R-1.1 R-1.2,Control,Action/Button,58 / Ubah jadwal Gaji   ·   R-1 R-1.1,1.36   Hentikan jadwal
 1.04   Transaksi rutin,10 / Jadwal rutin   ·   R-1.1,Right,10 / Jadwal rutin   ·   R-1.1,05 / Jadwal   ·   UMUM-3,1.04   Transaksi rutin
 1.04   Transaksi rutin,10 / Jadwal rutin   ·   R-1.1,Left,10 / Jadwal rutin   ·   R-1.1,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
 1.04   Transaksi rutin,10 / Jadwal rutin   ·   R-1.1,Status,Hening/Status/Entry,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
@@ -4936,6 +5050,159 @@
 1.33   Pengembalian dana untuk belanja yang dibagi,33H / Ganti kategori bagian yang punya dana kembali   ·   ANG-8 R-4.1,Status,Hening/Status/Entry,"33G / Bagi belanja, bagian lebih kecil dari yang kembali   ·   ANG-8 R-4.1",1.33   Pengembalian dana untuk belanja yang dibagi
 1.33   Pengembalian dana untuk belanja yang dibagi,33H / Ganti kategori bagian yang punya dana kembali   ·   ANG-8 R-4.1,Back,Back,33D / Tersimpan untuk Rumah   ·   ANG-8 R-4.1,1.33   Pengembalian dana untuk belanja yang dibagi
 1.33   Pengembalian dana untuk belanja yang dibagi,33H / Ganti kategori bagian yang punya dana kembali   ·   ANG-8 R-4.1,Control,Action/Button,"13AI / Ubah pembagian, tambah kategori   ·   R-4.1 CAT-5",1.20   Ubah yang dibagi
+1.34   Isian transaksi rutin,"56 / Jadwal gaji, dengan kategori   ·   R-1 R-1.1",Right,"56 / Jadwal gaji, dengan kategori   ·   R-1 R-1.1","56A / Jadwal transfer, dua dompet   ·   R-1 CAT-3",1.34   Isian transaksi rutin
+1.34   Isian transaksi rutin,"56 / Jadwal gaji, dengan kategori   ·   R-1 R-1.1",Back,Back,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.34   Isian transaksi rutin,"56 / Jadwal gaji, dengan kategori   ·   R-1 R-1.1",Title,Pengaturan,"56A / Jadwal transfer, dua dompet   ·   R-1 CAT-3",1.34   Isian transaksi rutin
+1.34   Isian transaksi rutin,"56 / Jadwal gaji, dengan kategori   ·   R-1 R-1.1",Control,Action/Button,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.34   Isian transaksi rutin,"56A / Jadwal transfer, dua dompet   ·   R-1 CAT-3",Left,"56A / Jadwal transfer, dua dompet   ·   R-1 CAT-3","56 / Jadwal gaji, dengan kategori   ·   R-1 R-1.1",1.34   Isian transaksi rutin
+1.34   Isian transaksi rutin,"56A / Jadwal transfer, dua dompet   ·   R-1 CAT-3",Right,"56A / Jadwal transfer, dua dompet   ·   R-1 CAT-3",56B / Pilih dompet tujuan   ·   R-1 CAT-3,1.34   Isian transaksi rutin
+1.34   Isian transaksi rutin,"56A / Jadwal transfer, dua dompet   ·   R-1 CAT-3",Status,Hening/Status/Entry,"56 / Jadwal gaji, dengan kategori   ·   R-1 R-1.1",1.34   Isian transaksi rutin
+1.34   Isian transaksi rutin,"56A / Jadwal transfer, dua dompet   ·   R-1 CAT-3",Back,Back,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.34   Isian transaksi rutin,"56A / Jadwal transfer, dua dompet   ·   R-1 CAT-3",Title,Pengaturan,56B / Pilih dompet tujuan   ·   R-1 CAT-3,1.34   Isian transaksi rutin
+1.34   Isian transaksi rutin,"56A / Jadwal transfer, dua dompet   ·   R-1 CAT-3",Control,Form/09/Rail/Wallet/Select/Continue,56B / Pilih dompet tujuan   ·   R-1 CAT-3,1.34   Isian transaksi rutin
+1.34   Isian transaksi rutin,"56A / Jadwal transfer, dua dompet   ·   R-1 CAT-3",Control,Action/Button,"56C / Transaksi rutin, dua jadwal   ·   R-1 R-1.1",1.34   Isian transaksi rutin
+1.34   Isian transaksi rutin,56B / Pilih dompet tujuan   ·   R-1 CAT-3,Left,56B / Pilih dompet tujuan   ·   R-1 CAT-3,"56A / Jadwal transfer, dua dompet   ·   R-1 CAT-3",1.34   Isian transaksi rutin
+1.34   Isian transaksi rutin,56B / Pilih dompet tujuan   ·   R-1 CAT-3,Right,56B / Pilih dompet tujuan   ·   R-1 CAT-3,"56C / Transaksi rutin, dua jadwal   ·   R-1 R-1.1",1.34   Isian transaksi rutin
+1.34   Isian transaksi rutin,56B / Pilih dompet tujuan   ·   R-1 CAT-3,Status,Hening/Status/Entry,"56A / Jadwal transfer, dua dompet   ·   R-1 CAT-3",1.34   Isian transaksi rutin
+1.34   Isian transaksi rutin,56B / Pilih dompet tujuan   ·   R-1 CAT-3,Back,Back,"56A / Jadwal transfer, dua dompet   ·   R-1 CAT-3",1.34   Isian transaksi rutin
+1.34   Isian transaksi rutin,56B / Pilih dompet tujuan   ·   R-1 CAT-3,Title,Pengaturan,"56C / Transaksi rutin, dua jadwal   ·   R-1 R-1.1",1.34   Isian transaksi rutin
+1.34   Isian transaksi rutin,56B / Pilih dompet tujuan   ·   R-1 CAT-3,Control,Sheet/Scrim,"56A / Jadwal transfer, dua dompet   ·   R-1 CAT-3",1.34   Isian transaksi rutin
+1.34   Isian transaksi rutin,56B / Pilih dompet tujuan   ·   R-1 CAT-3,Control,Pos anggaran/Pilihan/Aktif,"56A / Jadwal transfer, dua dompet   ·   R-1 CAT-3",1.34   Isian transaksi rutin
+1.34   Isian transaksi rutin,56B / Pilih dompet tujuan   ·   R-1 CAT-3,Control,Pos anggaran/Pilihan/Biasa,"56A / Jadwal transfer, dua dompet   ·   R-1 CAT-3",1.34   Isian transaksi rutin
+1.34   Isian transaksi rutin,56B / Pilih dompet tujuan   ·   R-1 CAT-3,Control,Pengaturan/Baris/Buka,18 / Tambah dompet   ·   CAT-1,1.08   Tambah dan kelola dompet
+1.34   Isian transaksi rutin,"56C / Transaksi rutin, dua jadwal   ·   R-1 R-1.1",Left,"56C / Transaksi rutin, dua jadwal   ·   R-1 R-1.1",56B / Pilih dompet tujuan   ·   R-1 CAT-3,1.34   Isian transaksi rutin
+1.34   Isian transaksi rutin,"56C / Transaksi rutin, dua jadwal   ·   R-1 R-1.1",Right,"56C / Transaksi rutin, dua jadwal   ·   R-1 R-1.1","56Z / Jadwal gaji, teks 200%   ·   R-1 AKSES-3",1.34   Isian transaksi rutin
+1.34   Isian transaksi rutin,"56C / Transaksi rutin, dua jadwal   ·   R-1 R-1.1",Status,Hening/Status/Entry,56B / Pilih dompet tujuan   ·   R-1 CAT-3,1.34   Isian transaksi rutin
+1.34   Isian transaksi rutin,"56C / Transaksi rutin, dua jadwal   ·   R-1 R-1.1",Back,Back,05 / Pengaturan   ·   R-2 AMAN-3 AI-1 STRUK-16 UMUM-7,0.03   Preferensi
+1.34   Isian transaksi rutin,"56C / Transaksi rutin, dua jadwal   ·   R-1 R-1.1",Title,Pengaturan,"56Z / Jadwal gaji, teks 200%   ·   R-1 AKSES-3",1.34   Isian transaksi rutin
+1.34   Isian transaksi rutin,"56C / Transaksi rutin, dua jadwal   ·   R-1 R-1.1",Control,Rincian/Baris/Buka,58 / Ubah jadwal Gaji   ·   R-1 R-1.1,1.36   Hentikan jadwal
+1.34   Isian transaksi rutin,"56C / Transaksi rutin, dua jadwal   ·   R-1 R-1.1",Control,Rincian/Baris/Buka,"56A / Jadwal transfer, dua dompet   ·   R-1 CAT-3",1.34   Isian transaksi rutin
+1.34   Isian transaksi rutin,"56C / Transaksi rutin, dua jadwal   ·   R-1 R-1.1",Control,Action/Button,"56 / Jadwal gaji, dengan kategori   ·   R-1 R-1.1",1.34   Isian transaksi rutin
+1.34   Isian transaksi rutin,"56Z / Jadwal gaji, teks 200%   ·   R-1 AKSES-3",Left,"56Z / Jadwal gaji, teks 200%   ·   R-1 AKSES-3","56C / Transaksi rutin, dua jadwal   ·   R-1 R-1.1",1.34   Isian transaksi rutin
+1.34   Isian transaksi rutin,"56Z / Jadwal gaji, teks 200%   ·   R-1 AKSES-3",Right,"56Z / Jadwal gaji, teks 200%   ·   R-1 AKSES-3","56AZ / Jadwal transfer, teks 200%   ·   R-1 AKSES-3",1.34   Isian transaksi rutin
+1.34   Isian transaksi rutin,"56Z / Jadwal gaji, teks 200%   ·   R-1 AKSES-3",Status,Hening/Status/Entry,"56C / Transaksi rutin, dua jadwal   ·   R-1 R-1.1",1.34   Isian transaksi rutin
+1.34   Isian transaksi rutin,"56Z / Jadwal gaji, teks 200%   ·   R-1 AKSES-3",Back,Back,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.34   Isian transaksi rutin,"56Z / Jadwal gaji, teks 200%   ·   R-1 AKSES-3",Title,Title,"56AZ / Jadwal transfer, teks 200%   ·   R-1 AKSES-3",1.34   Isian transaksi rutin
+1.34   Isian transaksi rutin,"56Z / Jadwal gaji, teks 200%   ·   R-1 AKSES-3",Control,Teks 200%/Tombol,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.34   Isian transaksi rutin,"56AZ / Jadwal transfer, teks 200%   ·   R-1 AKSES-3",Left,"56AZ / Jadwal transfer, teks 200%   ·   R-1 AKSES-3","56Z / Jadwal gaji, teks 200%   ·   R-1 AKSES-3",1.34   Isian transaksi rutin
+1.34   Isian transaksi rutin,"56AZ / Jadwal transfer, teks 200%   ·   R-1 AKSES-3",Status,Hening/Status/Entry,"56Z / Jadwal gaji, teks 200%   ·   R-1 AKSES-3",1.34   Isian transaksi rutin
+1.34   Isian transaksi rutin,"56AZ / Jadwal transfer, teks 200%   ·   R-1 AKSES-3",Back,Back,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.34   Isian transaksi rutin,"56AZ / Jadwal transfer, teks 200%   ·   R-1 AKSES-3",Control,Teks 200%/Tombol,"56C / Transaksi rutin, dua jadwal   ·   R-1 R-1.1",1.34   Isian transaksi rutin
+1.35   Konfirmasi dan lewati periode,57 / Konfirmasi Gaji 25 Okt   ·   R-1.1 R-1.2,Right,57 / Konfirmasi Gaji 25 Okt   ·   R-1.1 R-1.2,57A / Nominal Gaji 25 Okt   ·   R-1.1,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,57 / Konfirmasi Gaji 25 Okt   ·   R-1.1 R-1.2,Back,Back,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.35   Konfirmasi dan lewati periode,57 / Konfirmasi Gaji 25 Okt   ·   R-1.1 R-1.2,Title,Pengaturan,57A / Nominal Gaji 25 Okt   ·   R-1.1,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,57 / Konfirmasi Gaji 25 Okt   ·   R-1.1 R-1.2,Control,Rincian/Baris/Buka,58 / Ubah jadwal Gaji   ·   R-1 R-1.1,1.36   Hentikan jadwal
+1.35   Konfirmasi dan lewati periode,57 / Konfirmasi Gaji 25 Okt   ·   R-1.1 R-1.2,Control,Sheet/Scrim,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.35   Konfirmasi dan lewati periode,57 / Konfirmasi Gaji 25 Okt   ·   R-1.1 R-1.2,Control,Form/09/Rail/Money/Input/Continue,57A / Nominal Gaji 25 Okt   ·   R-1.1,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,57 / Konfirmasi Gaji 25 Okt   ·   R-1.1 R-1.2,Control,Action/Button,57C / Gaji 25 Okt sudah dicatat   ·   R-1.1,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,57 / Konfirmasi Gaji 25 Okt   ·   R-1.1 R-1.2,Control,Action/Button,57E / Gaji 25 Okt dilewati   ·   R-1.1,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,57 / Konfirmasi Gaji 25 Okt   ·   R-1.1 R-1.2,Control,Action/Button,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.35   Konfirmasi dan lewati periode,57A / Nominal Gaji 25 Okt   ·   R-1.1,Left,57A / Nominal Gaji 25 Okt   ·   R-1.1,57 / Konfirmasi Gaji 25 Okt   ·   R-1.1 R-1.2,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,57A / Nominal Gaji 25 Okt   ·   R-1.1,Right,57A / Nominal Gaji 25 Okt   ·   R-1.1,"57B / Konfirmasi Gaji, nominal diganti   ·   R-1.1",1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,57A / Nominal Gaji 25 Okt   ·   R-1.1,Status,Hening/Status/Entry,57 / Konfirmasi Gaji 25 Okt   ·   R-1.1 R-1.2,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,57A / Nominal Gaji 25 Okt   ·   R-1.1,Back,Back,57 / Konfirmasi Gaji 25 Okt   ·   R-1.1 R-1.2,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,57A / Nominal Gaji 25 Okt   ·   R-1.1,Title,Pengaturan,"57B / Konfirmasi Gaji, nominal diganti   ·   R-1.1",1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,57A / Nominal Gaji 25 Okt   ·   R-1.1,Control,Rincian/Baris/Buka,58 / Ubah jadwal Gaji   ·   R-1 R-1.1,1.36   Hentikan jadwal
+1.35   Konfirmasi dan lewati periode,57A / Nominal Gaji 25 Okt   ·   R-1.1,Control,Sheet/Scrim,57 / Konfirmasi Gaji 25 Okt   ·   R-1.1 R-1.2,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,"57B / Konfirmasi Gaji, nominal diganti   ·   R-1.1",Left,"57B / Konfirmasi Gaji, nominal diganti   ·   R-1.1",57A / Nominal Gaji 25 Okt   ·   R-1.1,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,"57B / Konfirmasi Gaji, nominal diganti   ·   R-1.1",Right,"57B / Konfirmasi Gaji, nominal diganti   ·   R-1.1",57C / Gaji 25 Okt sudah dicatat   ·   R-1.1,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,"57B / Konfirmasi Gaji, nominal diganti   ·   R-1.1",Status,Hening/Status/Entry,57A / Nominal Gaji 25 Okt   ·   R-1.1,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,"57B / Konfirmasi Gaji, nominal diganti   ·   R-1.1",Back,Back,57A / Nominal Gaji 25 Okt   ·   R-1.1,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,"57B / Konfirmasi Gaji, nominal diganti   ·   R-1.1",Title,Pengaturan,57C / Gaji 25 Okt sudah dicatat   ·   R-1.1,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,"57B / Konfirmasi Gaji, nominal diganti   ·   R-1.1",Control,Rincian/Baris/Buka,58 / Ubah jadwal Gaji   ·   R-1 R-1.1,1.36   Hentikan jadwal
+1.35   Konfirmasi dan lewati periode,"57B / Konfirmasi Gaji, nominal diganti   ·   R-1.1",Control,Sheet/Scrim,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.35   Konfirmasi dan lewati periode,"57B / Konfirmasi Gaji, nominal diganti   ·   R-1.1",Control,Form/09/Rail/Money/Input/Continue,57A / Nominal Gaji 25 Okt   ·   R-1.1,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,"57B / Konfirmasi Gaji, nominal diganti   ·   R-1.1",Control,Action/Button,57C / Gaji 25 Okt sudah dicatat   ·   R-1.1,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,"57B / Konfirmasi Gaji, nominal diganti   ·   R-1.1",Control,Action/Button,57E / Gaji 25 Okt dilewati   ·   R-1.1,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,"57B / Konfirmasi Gaji, nominal diganti   ·   R-1.1",Control,Action/Button,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.35   Konfirmasi dan lewati periode,57C / Gaji 25 Okt sudah dicatat   ·   R-1.1,Left,57C / Gaji 25 Okt sudah dicatat   ·   R-1.1,"57B / Konfirmasi Gaji, nominal diganti   ·   R-1.1",1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,57C / Gaji 25 Okt sudah dicatat   ·   R-1.1,Right,57C / Gaji 25 Okt sudah dicatat   ·   R-1.1,"57D / Konfirmasi Gaji, nominal kosong   ·   R-1.1",1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,57C / Gaji 25 Okt sudah dicatat   ·   R-1.1,Status,Hening/Status/Entry,"57B / Konfirmasi Gaji, nominal diganti   ·   R-1.1",1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,57C / Gaji 25 Okt sudah dicatat   ·   R-1.1,Back,Back,05 / Pengaturan   ·   R-2 AMAN-3 AI-1 STRUK-16 UMUM-7,0.03   Preferensi
+1.35   Konfirmasi dan lewati periode,57C / Gaji 25 Okt sudah dicatat   ·   R-1.1,Title,Pengaturan,"57D / Konfirmasi Gaji, nominal kosong   ·   R-1.1",1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,57C / Gaji 25 Okt sudah dicatat   ·   R-1.1,Control,Rincian/Baris/Buka,57 / Konfirmasi Gaji 25 Okt   ·   R-1.1 R-1.2,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,57C / Gaji 25 Okt sudah dicatat   ·   R-1.1,Control,Rincian/Baris/Buka,58 / Ubah jadwal Gaji   ·   R-1 R-1.1,1.36   Hentikan jadwal
+1.35   Konfirmasi dan lewati periode,57C / Gaji 25 Okt sudah dicatat   ·   R-1.1,Control,Action/Button,57 / Konfirmasi Gaji 25 Okt   ·   R-1.1 R-1.2,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,57C / Gaji 25 Okt sudah dicatat   ·   R-1.1,Control,Action/Button,58 / Ubah jadwal Gaji   ·   R-1 R-1.1,1.36   Hentikan jadwal
+1.35   Konfirmasi dan lewati periode,"57D / Konfirmasi Gaji, nominal kosong   ·   R-1.1",Left,"57D / Konfirmasi Gaji, nominal kosong   ·   R-1.1",57C / Gaji 25 Okt sudah dicatat   ·   R-1.1,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,"57D / Konfirmasi Gaji, nominal kosong   ·   R-1.1",Right,"57D / Konfirmasi Gaji, nominal kosong   ·   R-1.1",57E / Gaji 25 Okt dilewati   ·   R-1.1,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,"57D / Konfirmasi Gaji, nominal kosong   ·   R-1.1",Status,Hening/Status/Entry,57C / Gaji 25 Okt sudah dicatat   ·   R-1.1,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,"57D / Konfirmasi Gaji, nominal kosong   ·   R-1.1",Back,Back,57 / Konfirmasi Gaji 25 Okt   ·   R-1.1 R-1.2,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,"57D / Konfirmasi Gaji, nominal kosong   ·   R-1.1",Title,Pengaturan,57E / Gaji 25 Okt dilewati   ·   R-1.1,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,"57D / Konfirmasi Gaji, nominal kosong   ·   R-1.1",Control,Rincian/Baris/Buka,58 / Ubah jadwal Gaji   ·   R-1 R-1.1,1.36   Hentikan jadwal
+1.35   Konfirmasi dan lewati periode,"57D / Konfirmasi Gaji, nominal kosong   ·   R-1.1",Control,Sheet/Scrim,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.35   Konfirmasi dan lewati periode,"57D / Konfirmasi Gaji, nominal kosong   ·   R-1.1",Control,Form/09/Rail/Money/Input/Continue,57A / Nominal Gaji 25 Okt   ·   R-1.1,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,"57D / Konfirmasi Gaji, nominal kosong   ·   R-1.1",Control,Action/Button,"57D / Konfirmasi Gaji, nominal kosong   ·   R-1.1",1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,"57D / Konfirmasi Gaji, nominal kosong   ·   R-1.1",Control,Action/Button,57E / Gaji 25 Okt dilewati   ·   R-1.1,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,"57D / Konfirmasi Gaji, nominal kosong   ·   R-1.1",Control,Action/Button,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.35   Konfirmasi dan lewati periode,57E / Gaji 25 Okt dilewati   ·   R-1.1,Left,57E / Gaji 25 Okt dilewati   ·   R-1.1,"57D / Konfirmasi Gaji, nominal kosong   ·   R-1.1",1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,57E / Gaji 25 Okt dilewati   ·   R-1.1,Right,57E / Gaji 25 Okt dilewati   ·   R-1.1,57F / Dompetnya diarsipkan   ·   R-1.1 CAT-1,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,57E / Gaji 25 Okt dilewati   ·   R-1.1,Status,Hening/Status/Entry,"57D / Konfirmasi Gaji, nominal kosong   ·   R-1.1",1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,57E / Gaji 25 Okt dilewati   ·   R-1.1,Back,Back,05 / Pengaturan   ·   R-2 AMAN-3 AI-1 STRUK-16 UMUM-7,0.03   Preferensi
+1.35   Konfirmasi dan lewati periode,57E / Gaji 25 Okt dilewati   ·   R-1.1,Title,Pengaturan,57F / Dompetnya diarsipkan   ·   R-1.1 CAT-1,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,57E / Gaji 25 Okt dilewati   ·   R-1.1,Control,Rincian/Baris/Buka,57 / Konfirmasi Gaji 25 Okt   ·   R-1.1 R-1.2,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,57E / Gaji 25 Okt dilewati   ·   R-1.1,Control,Rincian/Baris/Buka,58 / Ubah jadwal Gaji   ·   R-1 R-1.1,1.36   Hentikan jadwal
+1.35   Konfirmasi dan lewati periode,57E / Gaji 25 Okt dilewati   ·   R-1.1,Control,Action/Button,57 / Konfirmasi Gaji 25 Okt   ·   R-1.1 R-1.2,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,57E / Gaji 25 Okt dilewati   ·   R-1.1,Control,Action/Button,58 / Ubah jadwal Gaji   ·   R-1 R-1.1,1.36   Hentikan jadwal
+1.35   Konfirmasi dan lewati periode,57F / Dompetnya diarsipkan   ·   R-1.1 CAT-1,Left,57F / Dompetnya diarsipkan   ·   R-1.1 CAT-1,57E / Gaji 25 Okt dilewati   ·   R-1.1,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,57F / Dompetnya diarsipkan   ·   R-1.1 CAT-1,Right,57F / Dompetnya diarsipkan   ·   R-1.1 CAT-1,57G / Konfirmasi transfer 26 Des   ·   R-1.1 CAT-3,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,57F / Dompetnya diarsipkan   ·   R-1.1 CAT-1,Status,Hening/Status/Entry,57E / Gaji 25 Okt dilewati   ·   R-1.1,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,57F / Dompetnya diarsipkan   ·   R-1.1 CAT-1,Back,Back,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.35   Konfirmasi dan lewati periode,57F / Dompetnya diarsipkan   ·   R-1.1 CAT-1,Title,Pengaturan,57G / Konfirmasi transfer 26 Des   ·   R-1.1 CAT-3,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,57F / Dompetnya diarsipkan   ·   R-1.1 CAT-1,Control,Rincian/Baris/Buka,58 / Ubah jadwal Gaji   ·   R-1 R-1.1,1.36   Hentikan jadwal
+1.35   Konfirmasi dan lewati periode,57F / Dompetnya diarsipkan   ·   R-1.1 CAT-1,Control,Sheet/Scrim,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.35   Konfirmasi dan lewati periode,57F / Dompetnya diarsipkan   ·   R-1.1 CAT-1,Control,Action/Button,16 / Dompet   ·   CAT-1 UMUM-7,1.07   Daftar dompet
+1.35   Konfirmasi dan lewati periode,57F / Dompetnya diarsipkan   ·   R-1.1 CAT-1,Control,Action/Button,57E / Gaji 25 Okt dilewati   ·   R-1.1,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,57F / Dompetnya diarsipkan   ·   R-1.1 CAT-1,Control,Action/Button,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.35   Konfirmasi dan lewati periode,57G / Konfirmasi transfer 26 Des   ·   R-1.1 CAT-3,Left,57G / Konfirmasi transfer 26 Des   ·   R-1.1 CAT-3,57F / Dompetnya diarsipkan   ·   R-1.1 CAT-1,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,57G / Konfirmasi transfer 26 Des   ·   R-1.1 CAT-3,Right,57G / Konfirmasi transfer 26 Des   ·   R-1.1 CAT-3,"57Z / Konfirmasi Gaji, teks 200%   ·   R-1.1 AKSES-3",1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,57G / Konfirmasi transfer 26 Des   ·   R-1.1 CAT-3,Status,Hening/Status/Entry,57F / Dompetnya diarsipkan   ·   R-1.1 CAT-1,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,57G / Konfirmasi transfer 26 Des   ·   R-1.1 CAT-3,Back,Back,"56C / Transaksi rutin, dua jadwal   ·   R-1 R-1.1",1.34   Isian transaksi rutin
+1.35   Konfirmasi dan lewati periode,57G / Konfirmasi transfer 26 Des   ·   R-1.1 CAT-3,Title,Pengaturan,"57Z / Konfirmasi Gaji, teks 200%   ·   R-1.1 AKSES-3",1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,57G / Konfirmasi transfer 26 Des   ·   R-1.1 CAT-3,Control,Sheet/Scrim,"56C / Transaksi rutin, dua jadwal   ·   R-1 R-1.1",1.34   Isian transaksi rutin
+1.35   Konfirmasi dan lewati periode,57G / Konfirmasi transfer 26 Des   ·   R-1.1 CAT-3,Control,Action/Button,"56C / Transaksi rutin, dua jadwal   ·   R-1 R-1.1",1.34   Isian transaksi rutin
+1.35   Konfirmasi dan lewati periode,57G / Konfirmasi transfer 26 Des   ·   R-1.1 CAT-3,Control,Action/Button,"56C / Transaksi rutin, dua jadwal   ·   R-1 R-1.1",1.34   Isian transaksi rutin
+1.35   Konfirmasi dan lewati periode,57G / Konfirmasi transfer 26 Des   ·   R-1.1 CAT-3,Control,Action/Button,"56C / Transaksi rutin, dua jadwal   ·   R-1 R-1.1",1.34   Isian transaksi rutin
+1.35   Konfirmasi dan lewati periode,"57Z / Konfirmasi Gaji, teks 200%   ·   R-1.1 AKSES-3",Left,"57Z / Konfirmasi Gaji, teks 200%   ·   R-1.1 AKSES-3",57G / Konfirmasi transfer 26 Des   ·   R-1.1 CAT-3,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,"57Z / Konfirmasi Gaji, teks 200%   ·   R-1.1 AKSES-3",Right,"57Z / Konfirmasi Gaji, teks 200%   ·   R-1.1 AKSES-3","57DZ / Nominal kosong, teks 200%   ·   R-1.1 AKSES-3",1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,"57Z / Konfirmasi Gaji, teks 200%   ·   R-1.1 AKSES-3",Status,Hening/Status/Entry,57G / Konfirmasi transfer 26 Des   ·   R-1.1 CAT-3,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,"57Z / Konfirmasi Gaji, teks 200%   ·   R-1.1 AKSES-3",Back,Back,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.35   Konfirmasi dan lewati periode,"57Z / Konfirmasi Gaji, teks 200%   ·   R-1.1 AKSES-3",Title,Title,"57DZ / Nominal kosong, teks 200%   ·   R-1.1 AKSES-3",1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,"57Z / Konfirmasi Gaji, teks 200%   ·   R-1.1 AKSES-3",Control,Teks 200%/Tombol,57C / Gaji 25 Okt sudah dicatat   ·   R-1.1,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,"57Z / Konfirmasi Gaji, teks 200%   ·   R-1.1 AKSES-3",Control,Teks 200%/Tombol,57E / Gaji 25 Okt dilewati   ·   R-1.1,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,"57Z / Konfirmasi Gaji, teks 200%   ·   R-1.1 AKSES-3",Control,Teks 200%/Tombol,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.35   Konfirmasi dan lewati periode,"57DZ / Nominal kosong, teks 200%   ·   R-1.1 AKSES-3",Left,"57DZ / Nominal kosong, teks 200%   ·   R-1.1 AKSES-3","57Z / Konfirmasi Gaji, teks 200%   ·   R-1.1 AKSES-3",1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,"57DZ / Nominal kosong, teks 200%   ·   R-1.1 AKSES-3",Status,Hening/Status/Entry,"57Z / Konfirmasi Gaji, teks 200%   ·   R-1.1 AKSES-3",1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,"57DZ / Nominal kosong, teks 200%   ·   R-1.1 AKSES-3",Back,Back,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.35   Konfirmasi dan lewati periode,"57DZ / Nominal kosong, teks 200%   ·   R-1.1 AKSES-3",Control,Teks 200%/Tombol,"57DZ / Nominal kosong, teks 200%   ·   R-1.1 AKSES-3",1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,"57DZ / Nominal kosong, teks 200%   ·   R-1.1 AKSES-3",Control,Teks 200%/Tombol,57E / Gaji 25 Okt dilewati   ·   R-1.1,1.35   Konfirmasi dan lewati periode
+1.35   Konfirmasi dan lewati periode,"57DZ / Nominal kosong, teks 200%   ·   R-1.1 AKSES-3",Control,Teks 200%/Tombol,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.36   Hentikan jadwal,58 / Ubah jadwal Gaji   ·   R-1 R-1.1,Right,58 / Ubah jadwal Gaji   ·   R-1 R-1.1,58A / Hentikan Gaji   ·   R-1.1,1.36   Hentikan jadwal
+1.36   Hentikan jadwal,58 / Ubah jadwal Gaji   ·   R-1 R-1.1,Back,Back,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.36   Hentikan jadwal,58 / Ubah jadwal Gaji   ·   R-1 R-1.1,Title,Pengaturan,58A / Hentikan Gaji   ·   R-1.1,1.36   Hentikan jadwal
+1.36   Hentikan jadwal,58 / Ubah jadwal Gaji   ·   R-1 R-1.1,Control,Action/Button,09 / Transaksi rutin   ·   R-1.1 R-1.2,1.04   Transaksi rutin
+1.36   Hentikan jadwal,58 / Ubah jadwal Gaji   ·   R-1 R-1.1,Control,Action/Button,58A / Hentikan Gaji   ·   R-1.1,1.36   Hentikan jadwal
+1.36   Hentikan jadwal,58A / Hentikan Gaji   ·   R-1.1,Left,58A / Hentikan Gaji   ·   R-1.1,58 / Ubah jadwal Gaji   ·   R-1 R-1.1,1.36   Hentikan jadwal
+1.36   Hentikan jadwal,58A / Hentikan Gaji   ·   R-1.1,Right,58A / Hentikan Gaji   ·   R-1.1,58B / Gaji dihentikan   ·   R-1.1,1.36   Hentikan jadwal
+1.36   Hentikan jadwal,58A / Hentikan Gaji   ·   R-1.1,Status,Hening/Status/Entry,58 / Ubah jadwal Gaji   ·   R-1 R-1.1,1.36   Hentikan jadwal
+1.36   Hentikan jadwal,58A / Hentikan Gaji   ·   R-1.1,Back,Back,58 / Ubah jadwal Gaji   ·   R-1 R-1.1,1.36   Hentikan jadwal
+1.36   Hentikan jadwal,58A / Hentikan Gaji   ·   R-1.1,Title,Pengaturan,58B / Gaji dihentikan   ·   R-1.1,1.36   Hentikan jadwal
+1.36   Hentikan jadwal,58A / Hentikan Gaji   ·   R-1.1,Control,Sheet/Scrim,58 / Ubah jadwal Gaji   ·   R-1 R-1.1,1.36   Hentikan jadwal
+1.36   Hentikan jadwal,58A / Hentikan Gaji   ·   R-1.1,Control,Action/Danger,58B / Gaji dihentikan   ·   R-1.1,1.36   Hentikan jadwal
+1.36   Hentikan jadwal,58A / Hentikan Gaji   ·   R-1.1,Control,Action/Button,58 / Ubah jadwal Gaji   ·   R-1 R-1.1,1.36   Hentikan jadwal
+1.36   Hentikan jadwal,58B / Gaji dihentikan   ·   R-1.1,Left,58B / Gaji dihentikan   ·   R-1.1,58A / Hentikan Gaji   ·   R-1.1,1.36   Hentikan jadwal
+1.36   Hentikan jadwal,58B / Gaji dihentikan   ·   R-1.1,Right,58B / Gaji dihentikan   ·   R-1.1,"58AZ / Hentikan Gaji, teks 200%   ·   R-1.1 AKSES-3",1.36   Hentikan jadwal
+1.36   Hentikan jadwal,58B / Gaji dihentikan   ·   R-1.1,Status,Hening/Status/Entry,58A / Hentikan Gaji   ·   R-1.1,1.36   Hentikan jadwal
+1.36   Hentikan jadwal,58B / Gaji dihentikan   ·   R-1.1,Back,Back,05 / Pengaturan   ·   R-2 AMAN-3 AI-1 STRUK-16 UMUM-7,0.03   Preferensi
+1.36   Hentikan jadwal,58B / Gaji dihentikan   ·   R-1.1,Title,Pengaturan,"58AZ / Hentikan Gaji, teks 200%   ·   R-1.1 AKSES-3",1.36   Hentikan jadwal
+1.36   Hentikan jadwal,58B / Gaji dihentikan   ·   R-1.1,Control,Rincian/Baris/Buka,57 / Konfirmasi Gaji 25 Okt   ·   R-1.1 R-1.2,1.35   Konfirmasi dan lewati periode
+1.36   Hentikan jadwal,58B / Gaji dihentikan   ·   R-1.1,Control,Action/Button,57 / Konfirmasi Gaji 25 Okt   ·   R-1.1 R-1.2,1.35   Konfirmasi dan lewati periode
+1.36   Hentikan jadwal,58B / Gaji dihentikan   ·   R-1.1,Control,Action/Button,"56 / Jadwal gaji, dengan kategori   ·   R-1 R-1.1",1.34   Isian transaksi rutin
+1.36   Hentikan jadwal,"58AZ / Hentikan Gaji, teks 200%   ·   R-1.1 AKSES-3",Left,"58AZ / Hentikan Gaji, teks 200%   ·   R-1.1 AKSES-3",58B / Gaji dihentikan   ·   R-1.1,1.36   Hentikan jadwal
+1.36   Hentikan jadwal,"58AZ / Hentikan Gaji, teks 200%   ·   R-1.1 AKSES-3",Status,Hening/Status/Entry,58B / Gaji dihentikan   ·   R-1.1,1.36   Hentikan jadwal
+1.36   Hentikan jadwal,"58AZ / Hentikan Gaji, teks 200%   ·   R-1.1 AKSES-3",Back,Back,58 / Ubah jadwal Gaji   ·   R-1 R-1.1,1.36   Hentikan jadwal
+1.36   Hentikan jadwal,"58AZ / Hentikan Gaji, teks 200%   ·   R-1.1 AKSES-3",Control,Teks 200%/Tombol,58B / Gaji dihentikan   ·   R-1.1,1.36   Hentikan jadwal
+1.36   Hentikan jadwal,"58AZ / Hentikan Gaji, teks 200%   ·   R-1.1 AKSES-3",Control,Teks 200%/Tombol,58 / Ubah jadwal Gaji   ·   R-1 R-1.1,1.36   Hentikan jadwal
 2.01   Atur dan salin batas,01 / Anggaran   ·   ANG-1 ANG-4,Right,01 / Anggaran   ·   ANG-1 ANG-4,01A / Anggaran digulir   ·   ANG-1 TAG-12,2.04   Pos dari tagihan
 2.01   Atur dan salin batas,01 / Anggaran   ·   ANG-1 ANG-4,Left,01 / Anggaran   ·   ANG-1 ANG-4,"12G / Detail penyesuaian, kartu lebih bayar   ·   4.4 CAT-6",1.17   Detail tiap jenis
 2.01   Atur dan salin batas,01 / Anggaran   ·   ANG-1 ANG-4,Control,Hening/Status/Budget,"12G / Detail penyesuaian, kartu lebih bayar   ·   4.4 CAT-6",1.17   Detail tiap jenis
@@ -5525,6 +5792,42 @@
 "2.12   Anggaran, teks 200%","14G / Anggaran, dua kali pindah batas, teks 200%   ·   ANG-10 AKSES-3",Status,Hening/Status/Entry,"14F / Pengembalian dana, teks 200%   ·   ANG-8 AKSES-3","2.12   Anggaran, teks 200%"
 "2.12   Anggaran, teks 200%","14G / Anggaran, dua kali pindah batas, teks 200%   ·   ANG-10 AKSES-3",Back,Back,"14 / Anggaran, teks 200%   ·   ANG-1 AKSES-3","2.12   Anggaran, teks 200%"
 "2.12   Anggaran, teks 200%","14G / Anggaran, dua kali pindah batas, teks 200%   ·   ANG-10 AKSES-3",Control,Teks 200%/Tombol,"14B / Tambah batas, teks 200%   ·   ANG-1 AKSES-3","2.12   Anggaran, teks 200%"
+2.13   Batas dari tagihan,55 / Listrik melebihi batas   ·   ANG-10 TAG-11 TAG-12,Right,55 / Listrik melebihi batas   ·   ANG-10 TAG-11 TAG-12,55A / Tambah batas Listrik   ·   ANG-9 ANG-10 TAG-11,2.13   Batas dari tagihan
+2.13   Batas dari tagihan,55 / Listrik melebihi batas   ·   ANG-10 TAG-11 TAG-12,Back,Back,01 / Anggaran   ·   ANG-1 ANG-4,2.01   Atur dan salin batas
+2.13   Batas dari tagihan,55 / Listrik melebihi batas   ·   ANG-10 TAG-11 TAG-12,Title,Pengaturan,55A / Tambah batas Listrik   ·   ANG-9 ANG-10 TAG-11,2.13   Batas dari tagihan
+2.13   Batas dari tagihan,55 / Listrik melebihi batas   ·   ANG-10 TAG-11 TAG-12,Control,Action/Button,55A / Tambah batas Listrik   ·   ANG-9 ANG-10 TAG-11,2.13   Batas dari tagihan
+2.13   Batas dari tagihan,55A / Tambah batas Listrik   ·   ANG-9 ANG-10 TAG-11,Left,55A / Tambah batas Listrik   ·   ANG-9 ANG-10 TAG-11,55 / Listrik melebihi batas   ·   ANG-10 TAG-11 TAG-12,2.13   Batas dari tagihan
+2.13   Batas dari tagihan,55A / Tambah batas Listrik   ·   ANG-9 ANG-10 TAG-11,Right,55A / Tambah batas Listrik   ·   ANG-9 ANG-10 TAG-11,"55B / Tutup dari, pos dengan tagihan   ·   ANG-10 TAG-12",2.13   Batas dari tagihan
+2.13   Batas dari tagihan,55A / Tambah batas Listrik   ·   ANG-9 ANG-10 TAG-11,Status,Hening/Status/Entry,55 / Listrik melebihi batas   ·   ANG-10 TAG-11 TAG-12,2.13   Batas dari tagihan
+2.13   Batas dari tagihan,55A / Tambah batas Listrik   ·   ANG-9 ANG-10 TAG-11,Back,Back,55 / Listrik melebihi batas   ·   ANG-10 TAG-11 TAG-12,2.13   Batas dari tagihan
+2.13   Batas dari tagihan,55A / Tambah batas Listrik   ·   ANG-9 ANG-10 TAG-11,Title,Pengaturan,"55B / Tutup dari, pos dengan tagihan   ·   ANG-10 TAG-12",2.13   Batas dari tagihan
+2.13   Batas dari tagihan,55A / Tambah batas Listrik   ·   ANG-9 ANG-10 TAG-11,Control,Action/Button,01 / Anggaran   ·   ANG-1 ANG-4,2.01   Atur dan salin batas
+2.13   Batas dari tagihan,"55B / Tutup dari, pos dengan tagihan   ·   ANG-10 TAG-12",Left,"55B / Tutup dari, pos dengan tagihan   ·   ANG-10 TAG-12",55A / Tambah batas Listrik   ·   ANG-9 ANG-10 TAG-11,2.13   Batas dari tagihan
+2.13   Batas dari tagihan,"55B / Tutup dari, pos dengan tagihan   ·   ANG-10 TAG-12",Right,"55B / Tutup dari, pos dengan tagihan   ·   ANG-10 TAG-12","55C / Rumah, masih ditagih   ·   TAG-12 ANG-10",2.13   Batas dari tagihan
+2.13   Batas dari tagihan,"55B / Tutup dari, pos dengan tagihan   ·   ANG-10 TAG-12",Status,Hening/Status/Entry,55A / Tambah batas Listrik   ·   ANG-9 ANG-10 TAG-11,2.13   Batas dari tagihan
+2.13   Batas dari tagihan,"55B / Tutup dari, pos dengan tagihan   ·   ANG-10 TAG-12",Back,Back,03 / Makan & Minum   ·   ANG-1 ANG-4,2.01   Atur dan salin batas
+2.13   Batas dari tagihan,"55B / Tutup dari, pos dengan tagihan   ·   ANG-10 TAG-12",Title,Pengaturan,"55C / Rumah, masih ditagih   ·   TAG-12 ANG-10",2.13   Batas dari tagihan
+2.13   Batas dari tagihan,"55B / Tutup dari, pos dengan tagihan   ·   ANG-10 TAG-12",Control,Sheet/Scrim,03 / Makan & Minum   ·   ANG-1 ANG-4,2.01   Atur dan salin batas
+2.13   Batas dari tagihan,"55B / Tutup dari, pos dengan tagihan   ·   ANG-10 TAG-12",Control,Pos anggaran/Pilihan/Biasa,01C / Pindah batas dari Hiburan   ·   ANG-10,2.05   Pindah batas
+2.13   Batas dari tagihan,"55B / Tutup dari, pos dengan tagihan   ·   ANG-10 TAG-12",Control,Pos anggaran/Pilihan/Biasa,01D / Pindah batas dari Transportasi   ·   ANG-10,2.05   Pindah batas
+2.13   Batas dari tagihan,"55C / Rumah, masih ditagih   ·   TAG-12 ANG-10",Left,"55C / Rumah, masih ditagih   ·   TAG-12 ANG-10","55B / Tutup dari, pos dengan tagihan   ·   ANG-10 TAG-12",2.13   Batas dari tagihan
+2.13   Batas dari tagihan,"55C / Rumah, masih ditagih   ·   TAG-12 ANG-10",Right,"55C / Rumah, masih ditagih   ·   TAG-12 ANG-10","55D / Pos Uang sekolah, dibayar sebagian   ·   TAG-8 TAG-12",2.13   Batas dari tagihan
+2.13   Batas dari tagihan,"55C / Rumah, masih ditagih   ·   TAG-12 ANG-10",Status,Hening/Status/Entry,"55B / Tutup dari, pos dengan tagihan   ·   ANG-10 TAG-12",2.13   Batas dari tagihan
+2.13   Batas dari tagihan,"55C / Rumah, masih ditagih   ·   TAG-12 ANG-10",Back,Back,01 / Anggaran   ·   ANG-1 ANG-4,2.01   Atur dan salin batas
+2.13   Batas dari tagihan,"55C / Rumah, masih ditagih   ·   TAG-12 ANG-10",Title,Pengaturan,"55D / Pos Uang sekolah, dibayar sebagian   ·   TAG-8 TAG-12",2.13   Batas dari tagihan
+2.13   Batas dari tagihan,"55C / Rumah, masih ditagih   ·   TAG-12 ANG-10",Control,Rincian/Baris/Buka,12 / Listrik   ·   TAG-4,3.03   Jadwal dan pengingat
+2.13   Batas dari tagihan,"55C / Rumah, masih ditagih   ·   TAG-12 ANG-10",Control,Action/Button,02 / Ubah batas   ·   ANG-1 ANG-9,2.01   Atur dan salin batas
+2.13   Batas dari tagihan,"55D / Pos Uang sekolah, dibayar sebagian   ·   TAG-8 TAG-12",Left,"55D / Pos Uang sekolah, dibayar sebagian   ·   TAG-8 TAG-12","55C / Rumah, masih ditagih   ·   TAG-12 ANG-10",2.13   Batas dari tagihan
+2.13   Batas dari tagihan,"55D / Pos Uang sekolah, dibayar sebagian   ·   TAG-8 TAG-12",Right,"55D / Pos Uang sekolah, dibayar sebagian   ·   TAG-8 TAG-12","55Z / Listrik melebihi batas, teks 200%   ·   ANG-10 AKSES-3",2.13   Batas dari tagihan
+2.13   Batas dari tagihan,"55D / Pos Uang sekolah, dibayar sebagian   ·   TAG-8 TAG-12",Status,Hening/Status/Entry,"55C / Rumah, masih ditagih   ·   TAG-12 ANG-10",2.13   Batas dari tagihan
+2.13   Batas dari tagihan,"55D / Pos Uang sekolah, dibayar sebagian   ·   TAG-8 TAG-12",Back,Back,01 / Anggaran   ·   ANG-1 ANG-4,2.01   Atur dan salin batas
+2.13   Batas dari tagihan,"55D / Pos Uang sekolah, dibayar sebagian   ·   TAG-8 TAG-12",Title,Pengaturan,"55Z / Listrik melebihi batas, teks 200%   ·   ANG-10 AKSES-3",2.13   Batas dari tagihan
+2.13   Batas dari tagihan,"55D / Pos Uang sekolah, dibayar sebagian   ·   TAG-8 TAG-12",Control,Rincian/Baris/Buka,"51B / Uang sekolah, sisa Rp 320.000   ·   TAG-8 TAG-4",3.17   Bayar sebagian untuk semua tagihan
+2.13   Batas dari tagihan,"55D / Pos Uang sekolah, dibayar sebagian   ·   TAG-8 TAG-12",Control,Action/Button,"51C / Bayar sisa, terlalu besar   ·   TAG-8",3.17   Bayar sebagian untuk semua tagihan
+2.13   Batas dari tagihan,"55Z / Listrik melebihi batas, teks 200%   ·   ANG-10 AKSES-3",Left,"55Z / Listrik melebihi batas, teks 200%   ·   ANG-10 AKSES-3","55D / Pos Uang sekolah, dibayar sebagian   ·   TAG-8 TAG-12",2.13   Batas dari tagihan
+2.13   Batas dari tagihan,"55Z / Listrik melebihi batas, teks 200%   ·   ANG-10 AKSES-3",Status,Hening/Status/Entry,"55D / Pos Uang sekolah, dibayar sebagian   ·   TAG-8 TAG-12",2.13   Batas dari tagihan
+2.13   Batas dari tagihan,"55Z / Listrik melebihi batas, teks 200%   ·   ANG-10 AKSES-3",Back,Back,01 / Anggaran   ·   ANG-1 ANG-4,2.01   Atur dan salin batas
+2.13   Batas dari tagihan,"55Z / Listrik melebihi batas, teks 200%   ·   ANG-10 AKSES-3",Control,Teks 200%/Tombol,55A / Tambah batas Listrik   ·   ANG-9 ANG-10 TAG-11,2.13   Batas dari tagihan
 3.01   Kelola tagihan,01 / Tagihan   ·   TAG-4 TAG-9,Right,01 / Tagihan   ·   TAG-4 TAG-9,02 / Tambah tagihan   ·   TAG-1 TAG-7 TAG-10,3.01   Kelola tagihan
 3.01   Kelola tagihan,01 / Tagihan   ·   TAG-4 TAG-9,Left,01 / Tagihan   ·   TAG-4 TAG-9,07 / Anggaran   ·   UMUM-3,2.03   Kondisi kosong
 3.01   Kelola tagihan,01 / Tagihan   ·   TAG-4 TAG-9,Status,Hening/Status/Bills,07 / Anggaran   ·   UMUM-3,2.03   Kondisi kosong
@@ -5590,6 +5893,7 @@
 3.02   Pembayaran,07 / Sudah dibayar   ·   TAG-2 TAG-10,Control,Sheet/Scrim,12 / Listrik   ·   TAG-4,3.03   Jadwal dan pengingat
 3.02   Pembayaran,07 / Sudah dibayar   ·   TAG-2 TAG-10,Control,Action/Button,"09 / Pos Listrik, sudah dibayar   ·   TAG-12",2.04   Pos dari tagihan
 3.02   Pembayaran,07 / Sudah dibayar   ·   TAG-2 TAG-10,Control,Action/Button,12 / Listrik   ·   TAG-4,3.03   Jadwal dan pengingat
+3.02   Pembayaran,07 / Sudah dibayar   ·   TAG-2 TAG-10,Control,Form/09/Rail/Money/Input/Continue,50A / Nominal Listrik   ·   TAG-18 TAG-2,3.16   Nominal saat membayar
 3.02   Pembayaran,08 / Batalkan tanda bayar   ·   TAG-3,Right,08 / Batalkan tanda bayar   ·   TAG-3,09 / Ubah jadwal   ·   TAG-6,3.03   Jadwal dan pengingat
 3.02   Pembayaran,08 / Batalkan tanda bayar   ·   TAG-3,Left,08 / Batalkan tanda bayar   ·   TAG-3,07A / Bayar Internet   ·   TAG-2 TAG-10 TAG-17,3.02   Pembayaran
 3.02   Pembayaran,08 / Batalkan tanda bayar   ·   TAG-3,Status,Hening/Status/Entry,07A / Bayar Internet   ·   TAG-2 TAG-10 TAG-17,3.02   Pembayaran
@@ -5658,7 +5962,7 @@
 3.03   Jadwal dan pengingat,12 / Listrik   ·   TAG-4,Back,Back,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
 3.03   Jadwal dan pengingat,12 / Listrik   ·   TAG-4,Title,Pengaturan,12A / Internet   ·   TAG-4,3.03   Jadwal dan pengingat
 3.03   Jadwal dan pengingat,12 / Listrik   ·   TAG-4,Control,Action/Button,07 / Sudah dibayar   ·   TAG-2 TAG-10,3.02   Pembayaran
-3.03   Jadwal dan pengingat,12 / Listrik   ·   TAG-4,Control,Action/Button,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.03   Jadwal dan pengingat,12 / Listrik   ·   TAG-4,Control,Action/Button,"53 / Listrik, 19 Des dilewati   ·   TAG-4","3.19   Dilewati, dihentikan, dan cicilan selesai"
 3.03   Jadwal dan pengingat,12 / Listrik   ·   TAG-4,Control,Action/Button,03 / Ubah tagihan   ·   TAG-1 TAG-6 TAG-11 TAG-16,3.01   Kelola tagihan
 3.03   Jadwal dan pengingat,12A / Internet   ·   TAG-4,Right,12A / Internet   ·   TAG-4,08 / Tagihan   ·   UMUM-3,3.04   Kondisi kosong
 3.03   Jadwal dan pengingat,12A / Internet   ·   TAG-4,Left,12A / Internet   ·   TAG-4,12 / Listrik   ·   TAG-4,3.03   Jadwal dan pengingat
@@ -5732,7 +6036,7 @@
 3.05   Pos anggaran tagihan,03C / Hentikan tagihan   ·   TAG-16,Title,Pengaturan,04 / Sekali bayar   ·   TAG-10 TAG-14 TAG-19 TAG-20 TAG-21,3.01   Kelola tagihan
 3.05   Pos anggaran tagihan,03C / Hentikan tagihan   ·   TAG-16,Control,Action/Button,09 / Ubah jadwal   ·   TAG-6,3.03   Jadwal dan pengingat
 3.05   Pos anggaran tagihan,03C / Hentikan tagihan   ·   TAG-16,Control,Sheet/Scrim,03 / Ubah tagihan   ·   TAG-1 TAG-6 TAG-11 TAG-16,3.01   Kelola tagihan
-3.05   Pos anggaran tagihan,03C / Hentikan tagihan   ·   TAG-16,Control,Action/Danger,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.05   Pos anggaran tagihan,03C / Hentikan tagihan   ·   TAG-16,Control,Action/Danger,"53A / Listrik dihentikan, masih terlambat   ·   TAG-16 TAG-4","3.19   Dilewati, dihentikan, dan cicilan selesai"
 3.05   Pos anggaran tagihan,03C / Hentikan tagihan   ·   TAG-16,Control,Action/Button,03 / Ubah tagihan   ·   TAG-1 TAG-6 TAG-11 TAG-16,3.01   Kelola tagihan
 3.06   Masuk pos yang sudah ada,02C / Masuk pos Transportasi   ·   TAG-11,Right,02C / Masuk pos Transportasi   ·   TAG-11,02D / Masuk pos Rumah   ·   TAG-11,3.06   Masuk pos yang sudah ada
 3.06   Masuk pos yang sudah ada,02C / Masuk pos Transportasi   ·   TAG-11,Left,02C / Masuk pos Transportasi   ·   TAG-11,02A / Pilih pos anggaran   ·   TAG-10 TAG-11,3.05   Pos anggaran tagihan
@@ -6555,6 +6859,240 @@
 "3.15   Pengingat, ubah tagihan","03Y / Ubah tagihan, kartu kredit, pengingat 7 hari   ·   TAG-21",Control,Action/Button,09 / Ubah jadwal   ·   TAG-6,3.03   Jadwal dan pengingat
 "3.15   Pengingat, ubah tagihan","03Y / Ubah tagihan, kartu kredit, pengingat 7 hari   ·   TAG-21",Control,Form/09/Rail/Category/Select/Continue,03A / Pindah pos anggaran   ·   TAG-11,3.05   Pos anggaran tagihan
 "3.15   Pengingat, ubah tagihan","03Y / Ubah tagihan, kartu kredit, pengingat 7 hari   ·   TAG-21",Control,Action/Button,03C / Hentikan tagihan   ·   TAG-16,3.05   Pos anggaran tagihan
+3.16   Nominal saat membayar,50A / Nominal Listrik   ·   TAG-18 TAG-2,Right,50A / Nominal Listrik   ·   TAG-18 TAG-2,"50B / Bayar Listrik, nominal diganti   ·   TAG-18 TAG-2",3.16   Nominal saat membayar
+3.16   Nominal saat membayar,50A / Nominal Listrik   ·   TAG-18 TAG-2,Back,Back,07 / Sudah dibayar   ·   TAG-2 TAG-10,3.02   Pembayaran
+3.16   Nominal saat membayar,50A / Nominal Listrik   ·   TAG-18 TAG-2,Title,Pengaturan,"50B / Bayar Listrik, nominal diganti   ·   TAG-18 TAG-2",3.16   Nominal saat membayar
+3.16   Nominal saat membayar,50A / Nominal Listrik   ·   TAG-18 TAG-2,Control,Sheet/Scrim,07 / Sudah dibayar   ·   TAG-2 TAG-10,3.02   Pembayaran
+3.16   Nominal saat membayar,"50B / Bayar Listrik, nominal diganti   ·   TAG-18 TAG-2",Left,"50B / Bayar Listrik, nominal diganti   ·   TAG-18 TAG-2",50A / Nominal Listrik   ·   TAG-18 TAG-2,3.16   Nominal saat membayar
+3.16   Nominal saat membayar,"50B / Bayar Listrik, nominal diganti   ·   TAG-18 TAG-2",Right,"50B / Bayar Listrik, nominal diganti   ·   TAG-18 TAG-2","50C / Listrik lunas, perkiraan berikutnya   ·   TAG-18 TAG-2",3.16   Nominal saat membayar
+3.16   Nominal saat membayar,"50B / Bayar Listrik, nominal diganti   ·   TAG-18 TAG-2",Status,Hening/Status/Entry,50A / Nominal Listrik   ·   TAG-18 TAG-2,3.16   Nominal saat membayar
+3.16   Nominal saat membayar,"50B / Bayar Listrik, nominal diganti   ·   TAG-18 TAG-2",Back,Back,50A / Nominal Listrik   ·   TAG-18 TAG-2,3.16   Nominal saat membayar
+3.16   Nominal saat membayar,"50B / Bayar Listrik, nominal diganti   ·   TAG-18 TAG-2",Title,Pengaturan,"50C / Listrik lunas, perkiraan berikutnya   ·   TAG-18 TAG-2",3.16   Nominal saat membayar
+3.16   Nominal saat membayar,"50B / Bayar Listrik, nominal diganti   ·   TAG-18 TAG-2",Control,Sheet/Scrim,12 / Listrik   ·   TAG-4,3.03   Jadwal dan pengingat
+3.16   Nominal saat membayar,"50B / Bayar Listrik, nominal diganti   ·   TAG-18 TAG-2",Control,Form/09/Rail/Money/Input/Continue,50A / Nominal Listrik   ·   TAG-18 TAG-2,3.16   Nominal saat membayar
+3.16   Nominal saat membayar,"50B / Bayar Listrik, nominal diganti   ·   TAG-18 TAG-2",Control,Action/Button,"50C / Listrik lunas, perkiraan berikutnya   ·   TAG-18 TAG-2",3.16   Nominal saat membayar
+3.16   Nominal saat membayar,"50B / Bayar Listrik, nominal diganti   ·   TAG-18 TAG-2",Control,Action/Button,12 / Listrik   ·   TAG-4,3.03   Jadwal dan pengingat
+3.16   Nominal saat membayar,"50C / Listrik lunas, perkiraan berikutnya   ·   TAG-18 TAG-2",Left,"50C / Listrik lunas, perkiraan berikutnya   ·   TAG-18 TAG-2","50B / Bayar Listrik, nominal diganti   ·   TAG-18 TAG-2",3.16   Nominal saat membayar
+3.16   Nominal saat membayar,"50C / Listrik lunas, perkiraan berikutnya   ·   TAG-18 TAG-2",Right,"50C / Listrik lunas, perkiraan berikutnya   ·   TAG-18 TAG-2","50D / Bayar Air, belum ada nominal   ·   TAG-18",3.16   Nominal saat membayar
+3.16   Nominal saat membayar,"50C / Listrik lunas, perkiraan berikutnya   ·   TAG-18 TAG-2",Status,Hening/Status/Entry,"50B / Bayar Listrik, nominal diganti   ·   TAG-18 TAG-2",3.16   Nominal saat membayar
+3.16   Nominal saat membayar,"50C / Listrik lunas, perkiraan berikutnya   ·   TAG-18 TAG-2",Back,Back,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.16   Nominal saat membayar,"50C / Listrik lunas, perkiraan berikutnya   ·   TAG-18 TAG-2",Title,Pengaturan,"50D / Bayar Air, belum ada nominal   ·   TAG-18",3.16   Nominal saat membayar
+3.16   Nominal saat membayar,"50C / Listrik lunas, perkiraan berikutnya   ·   TAG-18 TAG-2",Control,Action/Button,03 / Ubah tagihan   ·   TAG-1 TAG-6 TAG-11 TAG-16,3.01   Kelola tagihan
+3.16   Nominal saat membayar,"50D / Bayar Air, belum ada nominal   ·   TAG-18",Left,"50D / Bayar Air, belum ada nominal   ·   TAG-18","50C / Listrik lunas, perkiraan berikutnya   ·   TAG-18 TAG-2",3.16   Nominal saat membayar
+3.16   Nominal saat membayar,"50D / Bayar Air, belum ada nominal   ·   TAG-18",Right,"50D / Bayar Air, belum ada nominal   ·   TAG-18","50F / Bayar Air, nominal kosong   ·   TAG-18",3.16   Nominal saat membayar
+3.16   Nominal saat membayar,"50D / Bayar Air, belum ada nominal   ·   TAG-18",Status,Hening/Status/Entry,"50C / Listrik lunas, perkiraan berikutnya   ·   TAG-18 TAG-2",3.16   Nominal saat membayar
+3.16   Nominal saat membayar,"50D / Bayar Air, belum ada nominal   ·   TAG-18",Back,Back,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.16   Nominal saat membayar,"50D / Bayar Air, belum ada nominal   ·   TAG-18",Title,Pengaturan,"50F / Bayar Air, nominal kosong   ·   TAG-18",3.16   Nominal saat membayar
+3.16   Nominal saat membayar,"50D / Bayar Air, belum ada nominal   ·   TAG-18",Control,Sheet/Scrim,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.16   Nominal saat membayar,"50D / Bayar Air, belum ada nominal   ·   TAG-18",Control,Form/09/Rail/Money/Input/Continue,50E / Nominal Air   ·   TAG-18,3.16   Nominal saat membayar
+3.16   Nominal saat membayar,"50D / Bayar Air, belum ada nominal   ·   TAG-18",Control,Action/Button,"50F / Bayar Air, nominal kosong   ·   TAG-18",3.16   Nominal saat membayar
+3.16   Nominal saat membayar,"50D / Bayar Air, belum ada nominal   ·   TAG-18",Control,Action/Button,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.16   Nominal saat membayar,"50F / Bayar Air, nominal kosong   ·   TAG-18",Left,"50F / Bayar Air, nominal kosong   ·   TAG-18","50D / Bayar Air, belum ada nominal   ·   TAG-18",3.16   Nominal saat membayar
+3.16   Nominal saat membayar,"50F / Bayar Air, nominal kosong   ·   TAG-18",Right,"50F / Bayar Air, nominal kosong   ·   TAG-18",50E / Nominal Air   ·   TAG-18,3.16   Nominal saat membayar
+3.16   Nominal saat membayar,"50F / Bayar Air, nominal kosong   ·   TAG-18",Status,Hening/Status/Entry,"50D / Bayar Air, belum ada nominal   ·   TAG-18",3.16   Nominal saat membayar
+3.16   Nominal saat membayar,"50F / Bayar Air, nominal kosong   ·   TAG-18",Back,Back,"50D / Bayar Air, belum ada nominal   ·   TAG-18",3.16   Nominal saat membayar
+3.16   Nominal saat membayar,"50F / Bayar Air, nominal kosong   ·   TAG-18",Title,Pengaturan,50E / Nominal Air   ·   TAG-18,3.16   Nominal saat membayar
+3.16   Nominal saat membayar,"50F / Bayar Air, nominal kosong   ·   TAG-18",Control,Sheet/Scrim,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.16   Nominal saat membayar,"50F / Bayar Air, nominal kosong   ·   TAG-18",Control,Form/09/Rail/Money/Input/Continue,50E / Nominal Air   ·   TAG-18,3.16   Nominal saat membayar
+3.16   Nominal saat membayar,"50F / Bayar Air, nominal kosong   ·   TAG-18",Control,Action/Button,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.16   Nominal saat membayar,50E / Nominal Air   ·   TAG-18,Left,50E / Nominal Air   ·   TAG-18,"50F / Bayar Air, nominal kosong   ·   TAG-18",3.16   Nominal saat membayar
+3.16   Nominal saat membayar,50E / Nominal Air   ·   TAG-18,Right,50E / Nominal Air   ·   TAG-18,"50Z / Bayar Listrik, teks 200%   ·   TAG-18 AKSES-3",3.16   Nominal saat membayar
+3.16   Nominal saat membayar,50E / Nominal Air   ·   TAG-18,Status,Hening/Status/Entry,"50F / Bayar Air, nominal kosong   ·   TAG-18",3.16   Nominal saat membayar
+3.16   Nominal saat membayar,50E / Nominal Air   ·   TAG-18,Back,Back,"50D / Bayar Air, belum ada nominal   ·   TAG-18",3.16   Nominal saat membayar
+3.16   Nominal saat membayar,50E / Nominal Air   ·   TAG-18,Title,Pengaturan,"50Z / Bayar Listrik, teks 200%   ·   TAG-18 AKSES-3",3.16   Nominal saat membayar
+3.16   Nominal saat membayar,50E / Nominal Air   ·   TAG-18,Control,Sheet/Scrim,"50D / Bayar Air, belum ada nominal   ·   TAG-18",3.16   Nominal saat membayar
+3.16   Nominal saat membayar,"50Z / Bayar Listrik, teks 200%   ·   TAG-18 AKSES-3",Left,"50Z / Bayar Listrik, teks 200%   ·   TAG-18 AKSES-3",50E / Nominal Air   ·   TAG-18,3.16   Nominal saat membayar
+3.16   Nominal saat membayar,"50Z / Bayar Listrik, teks 200%   ·   TAG-18 AKSES-3",Right,"50Z / Bayar Listrik, teks 200%   ·   TAG-18 AKSES-3","50FZ / Nominal kosong, teks 200%   ·   TAG-18 AKSES-3",3.16   Nominal saat membayar
+3.16   Nominal saat membayar,"50Z / Bayar Listrik, teks 200%   ·   TAG-18 AKSES-3",Status,Hening/Status/Entry,50E / Nominal Air   ·   TAG-18,3.16   Nominal saat membayar
+3.16   Nominal saat membayar,"50Z / Bayar Listrik, teks 200%   ·   TAG-18 AKSES-3",Back,Back,12 / Listrik   ·   TAG-4,3.03   Jadwal dan pengingat
+3.16   Nominal saat membayar,"50Z / Bayar Listrik, teks 200%   ·   TAG-18 AKSES-3",Title,Title,"50FZ / Nominal kosong, teks 200%   ·   TAG-18 AKSES-3",3.16   Nominal saat membayar
+3.16   Nominal saat membayar,"50Z / Bayar Listrik, teks 200%   ·   TAG-18 AKSES-3",Control,Teks 200%/Tombol,"50C / Listrik lunas, perkiraan berikutnya   ·   TAG-18 TAG-2",3.16   Nominal saat membayar
+3.16   Nominal saat membayar,"50Z / Bayar Listrik, teks 200%   ·   TAG-18 AKSES-3",Control,Teks 200%/Tombol,12 / Listrik   ·   TAG-4,3.03   Jadwal dan pengingat
+3.16   Nominal saat membayar,"50FZ / Nominal kosong, teks 200%   ·   TAG-18 AKSES-3",Left,"50FZ / Nominal kosong, teks 200%   ·   TAG-18 AKSES-3","50Z / Bayar Listrik, teks 200%   ·   TAG-18 AKSES-3",3.16   Nominal saat membayar
+3.16   Nominal saat membayar,"50FZ / Nominal kosong, teks 200%   ·   TAG-18 AKSES-3",Status,Hening/Status/Entry,"50Z / Bayar Listrik, teks 200%   ·   TAG-18 AKSES-3",3.16   Nominal saat membayar
+3.16   Nominal saat membayar,"50FZ / Nominal kosong, teks 200%   ·   TAG-18 AKSES-3",Back,Back,"50D / Bayar Air, belum ada nominal   ·   TAG-18",3.16   Nominal saat membayar
+3.16   Nominal saat membayar,"50FZ / Nominal kosong, teks 200%   ·   TAG-18 AKSES-3",Control,Teks 200%/Tombol,"50FZ / Nominal kosong, teks 200%   ·   TAG-18 AKSES-3",3.16   Nominal saat membayar
+3.16   Nominal saat membayar,"50FZ / Nominal kosong, teks 200%   ·   TAG-18 AKSES-3",Control,Teks 200%/Tombol,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51 / Uang sekolah, bisa dibayar sebagian   ·   TAG-8 TAG-4",Right,"51 / Uang sekolah, bisa dibayar sebagian   ·   TAG-8 TAG-4","51A / Bayar sebagian, Uang sekolah   ·   TAG-8",3.17   Bayar sebagian untuk semua tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51 / Uang sekolah, bisa dibayar sebagian   ·   TAG-8 TAG-4",Back,Back,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51 / Uang sekolah, bisa dibayar sebagian   ·   TAG-8 TAG-4",Title,Pengaturan,"51A / Bayar sebagian, Uang sekolah   ·   TAG-8",3.17   Bayar sebagian untuk semua tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51 / Uang sekolah, bisa dibayar sebagian   ·   TAG-8 TAG-4",Control,Action/Button,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51 / Uang sekolah, bisa dibayar sebagian   ·   TAG-8 TAG-4",Control,Action/Button,"51A / Bayar sebagian, Uang sekolah   ·   TAG-8",3.17   Bayar sebagian untuk semua tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51 / Uang sekolah, bisa dibayar sebagian   ·   TAG-8 TAG-4",Control,Action/Button,03 / Ubah tagihan   ·   TAG-1 TAG-6 TAG-11 TAG-16,3.01   Kelola tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51 / Uang sekolah, bisa dibayar sebagian   ·   TAG-8 TAG-4",Control,Action/Button,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51A / Bayar sebagian, Uang sekolah   ·   TAG-8",Left,"51A / Bayar sebagian, Uang sekolah   ·   TAG-8","51 / Uang sekolah, bisa dibayar sebagian   ·   TAG-8 TAG-4",3.17   Bayar sebagian untuk semua tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51A / Bayar sebagian, Uang sekolah   ·   TAG-8",Right,"51A / Bayar sebagian, Uang sekolah   ·   TAG-8","51B / Uang sekolah, sisa Rp 320.000   ·   TAG-8 TAG-4",3.17   Bayar sebagian untuk semua tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51A / Bayar sebagian, Uang sekolah   ·   TAG-8",Status,Hening/Status/Entry,"51 / Uang sekolah, bisa dibayar sebagian   ·   TAG-8 TAG-4",3.17   Bayar sebagian untuk semua tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51A / Bayar sebagian, Uang sekolah   ·   TAG-8",Back,Back,"51 / Uang sekolah, bisa dibayar sebagian   ·   TAG-8 TAG-4",3.17   Bayar sebagian untuk semua tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51A / Bayar sebagian, Uang sekolah   ·   TAG-8",Title,Pengaturan,"51B / Uang sekolah, sisa Rp 320.000   ·   TAG-8 TAG-4",3.17   Bayar sebagian untuk semua tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51A / Bayar sebagian, Uang sekolah   ·   TAG-8",Control,Action/Button,"51B / Uang sekolah, sisa Rp 320.000   ·   TAG-8 TAG-4",3.17   Bayar sebagian untuk semua tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51B / Uang sekolah, sisa Rp 320.000   ·   TAG-8 TAG-4",Left,"51B / Uang sekolah, sisa Rp 320.000   ·   TAG-8 TAG-4","51A / Bayar sebagian, Uang sekolah   ·   TAG-8",3.17   Bayar sebagian untuk semua tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51B / Uang sekolah, sisa Rp 320.000   ·   TAG-8 TAG-4",Right,"51B / Uang sekolah, sisa Rp 320.000   ·   TAG-8 TAG-4","51C / Bayar sisa, terlalu besar   ·   TAG-8",3.17   Bayar sebagian untuk semua tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51B / Uang sekolah, sisa Rp 320.000   ·   TAG-8 TAG-4",Status,Hening/Status/Entry,"51A / Bayar sebagian, Uang sekolah   ·   TAG-8",3.17   Bayar sebagian untuk semua tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51B / Uang sekolah, sisa Rp 320.000   ·   TAG-8 TAG-4",Back,Back,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51B / Uang sekolah, sisa Rp 320.000   ·   TAG-8 TAG-4",Title,Pengaturan,"51C / Bayar sisa, terlalu besar   ·   TAG-8",3.17   Bayar sebagian untuk semua tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51B / Uang sekolah, sisa Rp 320.000   ·   TAG-8 TAG-4",Control,Action/Button,"51C / Bayar sisa, terlalu besar   ·   TAG-8",3.17   Bayar sebagian untuk semua tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51B / Uang sekolah, sisa Rp 320.000   ·   TAG-8 TAG-4",Control,Action/Button,03 / Ubah tagihan   ·   TAG-1 TAG-6 TAG-11 TAG-16,3.01   Kelola tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51C / Bayar sisa, terlalu besar   ·   TAG-8",Left,"51C / Bayar sisa, terlalu besar   ·   TAG-8","51B / Uang sekolah, sisa Rp 320.000   ·   TAG-8 TAG-4",3.17   Bayar sebagian untuk semua tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51C / Bayar sisa, terlalu besar   ·   TAG-8",Right,"51C / Bayar sisa, terlalu besar   ·   TAG-8","51AZ / Bayar sebagian, teks 200%   ·   TAG-8 AKSES-3",3.17   Bayar sebagian untuk semua tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51C / Bayar sisa, terlalu besar   ·   TAG-8",Status,Hening/Status/Entry,"51B / Uang sekolah, sisa Rp 320.000   ·   TAG-8 TAG-4",3.17   Bayar sebagian untuk semua tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51C / Bayar sisa, terlalu besar   ·   TAG-8",Back,Back,"51B / Uang sekolah, sisa Rp 320.000   ·   TAG-8 TAG-4",3.17   Bayar sebagian untuk semua tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51C / Bayar sisa, terlalu besar   ·   TAG-8",Title,Pengaturan,"51AZ / Bayar sebagian, teks 200%   ·   TAG-8 AKSES-3",3.17   Bayar sebagian untuk semua tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51C / Bayar sisa, terlalu besar   ·   TAG-8",Control,Action/Button,"51C / Bayar sisa, terlalu besar   ·   TAG-8",3.17   Bayar sebagian untuk semua tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51AZ / Bayar sebagian, teks 200%   ·   TAG-8 AKSES-3",Left,"51AZ / Bayar sebagian, teks 200%   ·   TAG-8 AKSES-3","51C / Bayar sisa, terlalu besar   ·   TAG-8",3.17   Bayar sebagian untuk semua tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51AZ / Bayar sebagian, teks 200%   ·   TAG-8 AKSES-3",Right,"51AZ / Bayar sebagian, teks 200%   ·   TAG-8 AKSES-3","51CZ / Terlalu besar, teks 200%   ·   TAG-8 AKSES-3",3.17   Bayar sebagian untuk semua tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51AZ / Bayar sebagian, teks 200%   ·   TAG-8 AKSES-3",Status,Hening/Status/Entry,"51C / Bayar sisa, terlalu besar   ·   TAG-8",3.17   Bayar sebagian untuk semua tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51AZ / Bayar sebagian, teks 200%   ·   TAG-8 AKSES-3",Back,Back,"51 / Uang sekolah, bisa dibayar sebagian   ·   TAG-8 TAG-4",3.17   Bayar sebagian untuk semua tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51AZ / Bayar sebagian, teks 200%   ·   TAG-8 AKSES-3",Title,Title,"51CZ / Terlalu besar, teks 200%   ·   TAG-8 AKSES-3",3.17   Bayar sebagian untuk semua tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51AZ / Bayar sebagian, teks 200%   ·   TAG-8 AKSES-3",Control,Teks 200%/Tombol,"51B / Uang sekolah, sisa Rp 320.000   ·   TAG-8 TAG-4",3.17   Bayar sebagian untuk semua tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51CZ / Terlalu besar, teks 200%   ·   TAG-8 AKSES-3",Left,"51CZ / Terlalu besar, teks 200%   ·   TAG-8 AKSES-3","51AZ / Bayar sebagian, teks 200%   ·   TAG-8 AKSES-3",3.17   Bayar sebagian untuk semua tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51CZ / Terlalu besar, teks 200%   ·   TAG-8 AKSES-3",Status,Hening/Status/Entry,"51AZ / Bayar sebagian, teks 200%   ·   TAG-8 AKSES-3",3.17   Bayar sebagian untuk semua tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51CZ / Terlalu besar, teks 200%   ·   TAG-8 AKSES-3",Back,Back,"51B / Uang sekolah, sisa Rp 320.000   ·   TAG-8 TAG-4",3.17   Bayar sebagian untuk semua tagihan
+3.17   Bayar sebagian untuk semua tagihan,"51CZ / Terlalu besar, teks 200%   ·   TAG-8 AKSES-3",Control,Teks 200%/Tombol,"51CZ / Terlalu besar, teks 200%   ·   TAG-8 AKSES-3",3.17   Bayar sebagian untuk semua tagihan
+3.18   Bayar tagihan kartu kredit,52 / Kartu kredit   ·   TAG-15 CAT-10,Right,52 / Kartu kredit   ·   TAG-15 CAT-10,52A / Bayar kartu kredit   ·   TAG-15 CAT-10,3.18   Bayar tagihan kartu kredit
+3.18   Bayar tagihan kartu kredit,52 / Kartu kredit   ·   TAG-15 CAT-10,Back,Back,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.18   Bayar tagihan kartu kredit,52 / Kartu kredit   ·   TAG-15 CAT-10,Title,Pengaturan,52A / Bayar kartu kredit   ·   TAG-15 CAT-10,3.18   Bayar tagihan kartu kredit
+3.18   Bayar tagihan kartu kredit,52 / Kartu kredit   ·   TAG-15 CAT-10,Control,Action/Button,52A / Bayar kartu kredit   ·   TAG-15 CAT-10,3.18   Bayar tagihan kartu kredit
+3.18   Bayar tagihan kartu kredit,52 / Kartu kredit   ·   TAG-15 CAT-10,Control,Action/Button,03 / Ubah tagihan   ·   TAG-1 TAG-6 TAG-11 TAG-16,3.01   Kelola tagihan
+3.18   Bayar tagihan kartu kredit,52 / Kartu kredit   ·   TAG-15 CAT-10,Control,Action/Button,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.18   Bayar tagihan kartu kredit,52A / Bayar kartu kredit   ·   TAG-15 CAT-10,Left,52A / Bayar kartu kredit   ·   TAG-15 CAT-10,52 / Kartu kredit   ·   TAG-15 CAT-10,3.18   Bayar tagihan kartu kredit
+3.18   Bayar tagihan kartu kredit,52A / Bayar kartu kredit   ·   TAG-15 CAT-10,Right,52A / Bayar kartu kredit   ·   TAG-15 CAT-10,52B / Pilih kartu kredit   ·   TAG-15 CAT-10,3.18   Bayar tagihan kartu kredit
+3.18   Bayar tagihan kartu kredit,52A / Bayar kartu kredit   ·   TAG-15 CAT-10,Status,Hening/Status/Entry,52 / Kartu kredit   ·   TAG-15 CAT-10,3.18   Bayar tagihan kartu kredit
+3.18   Bayar tagihan kartu kredit,52A / Bayar kartu kredit   ·   TAG-15 CAT-10,Back,Back,52 / Kartu kredit   ·   TAG-15 CAT-10,3.18   Bayar tagihan kartu kredit
+3.18   Bayar tagihan kartu kredit,52A / Bayar kartu kredit   ·   TAG-15 CAT-10,Title,Pengaturan,52B / Pilih kartu kredit   ·   TAG-15 CAT-10,3.18   Bayar tagihan kartu kredit
+3.18   Bayar tagihan kartu kredit,52A / Bayar kartu kredit   ·   TAG-15 CAT-10,Control,Sheet/Scrim,52 / Kartu kredit   ·   TAG-15 CAT-10,3.18   Bayar tagihan kartu kredit
+3.18   Bayar tagihan kartu kredit,52A / Bayar kartu kredit   ·   TAG-15 CAT-10,Control,Form/09/Rail/Wallet/Select/End,52B / Pilih kartu kredit   ·   TAG-15 CAT-10,3.18   Bayar tagihan kartu kredit
+3.18   Bayar tagihan kartu kredit,52A / Bayar kartu kredit   ·   TAG-15 CAT-10,Control,Action/Button,52C / Kartu kredit lunas   ·   TAG-15 CAT-10,3.18   Bayar tagihan kartu kredit
+3.18   Bayar tagihan kartu kredit,52A / Bayar kartu kredit   ·   TAG-15 CAT-10,Control,Action/Button,52 / Kartu kredit   ·   TAG-15 CAT-10,3.18   Bayar tagihan kartu kredit
+3.18   Bayar tagihan kartu kredit,52B / Pilih kartu kredit   ·   TAG-15 CAT-10,Left,52B / Pilih kartu kredit   ·   TAG-15 CAT-10,52A / Bayar kartu kredit   ·   TAG-15 CAT-10,3.18   Bayar tagihan kartu kredit
+3.18   Bayar tagihan kartu kredit,52B / Pilih kartu kredit   ·   TAG-15 CAT-10,Right,52B / Pilih kartu kredit   ·   TAG-15 CAT-10,52C / Kartu kredit lunas   ·   TAG-15 CAT-10,3.18   Bayar tagihan kartu kredit
+3.18   Bayar tagihan kartu kredit,52B / Pilih kartu kredit   ·   TAG-15 CAT-10,Status,Hening/Status/Entry,52A / Bayar kartu kredit   ·   TAG-15 CAT-10,3.18   Bayar tagihan kartu kredit
+3.18   Bayar tagihan kartu kredit,52B / Pilih kartu kredit   ·   TAG-15 CAT-10,Back,Back,52A / Bayar kartu kredit   ·   TAG-15 CAT-10,3.18   Bayar tagihan kartu kredit
+3.18   Bayar tagihan kartu kredit,52B / Pilih kartu kredit   ·   TAG-15 CAT-10,Title,Pengaturan,52C / Kartu kredit lunas   ·   TAG-15 CAT-10,3.18   Bayar tagihan kartu kredit
+3.18   Bayar tagihan kartu kredit,52B / Pilih kartu kredit   ·   TAG-15 CAT-10,Control,Sheet/Scrim,52A / Bayar kartu kredit   ·   TAG-15 CAT-10,3.18   Bayar tagihan kartu kredit
+3.18   Bayar tagihan kartu kredit,52B / Pilih kartu kredit   ·   TAG-15 CAT-10,Control,Pos anggaran/Pilihan/Aktif,52A / Bayar kartu kredit   ·   TAG-15 CAT-10,3.18   Bayar tagihan kartu kredit
+3.18   Bayar tagihan kartu kredit,52B / Pilih kartu kredit   ·   TAG-15 CAT-10,Control,Pos anggaran/Pilihan/Biasa,52A / Bayar kartu kredit   ·   TAG-15 CAT-10,3.18   Bayar tagihan kartu kredit
+3.18   Bayar tagihan kartu kredit,52B / Pilih kartu kredit   ·   TAG-15 CAT-10,Control,Pengaturan/Baris/Buka,18H / Tambah kartu kredit   ·   CAT-1,1.25   Kelola dan arsipkan dompet
+3.18   Bayar tagihan kartu kredit,52C / Kartu kredit lunas   ·   TAG-15 CAT-10,Left,52C / Kartu kredit lunas   ·   TAG-15 CAT-10,52B / Pilih kartu kredit   ·   TAG-15 CAT-10,3.18   Bayar tagihan kartu kredit
+3.18   Bayar tagihan kartu kredit,52C / Kartu kredit lunas   ·   TAG-15 CAT-10,Right,52C / Kartu kredit lunas   ·   TAG-15 CAT-10,52D / Belum ada kartu kredit   ·   TAG-15 CAT-10,3.18   Bayar tagihan kartu kredit
+3.18   Bayar tagihan kartu kredit,52C / Kartu kredit lunas   ·   TAG-15 CAT-10,Status,Hening/Status/Entry,52B / Pilih kartu kredit   ·   TAG-15 CAT-10,3.18   Bayar tagihan kartu kredit
+3.18   Bayar tagihan kartu kredit,52C / Kartu kredit lunas   ·   TAG-15 CAT-10,Back,Back,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.18   Bayar tagihan kartu kredit,52C / Kartu kredit lunas   ·   TAG-15 CAT-10,Title,Pengaturan,52D / Belum ada kartu kredit   ·   TAG-15 CAT-10,3.18   Bayar tagihan kartu kredit
+3.18   Bayar tagihan kartu kredit,52D / Belum ada kartu kredit   ·   TAG-15 CAT-10,Left,52D / Belum ada kartu kredit   ·   TAG-15 CAT-10,52C / Kartu kredit lunas   ·   TAG-15 CAT-10,3.18   Bayar tagihan kartu kredit
+3.18   Bayar tagihan kartu kredit,52D / Belum ada kartu kredit   ·   TAG-15 CAT-10,Right,52D / Belum ada kartu kredit   ·   TAG-15 CAT-10,"52Z / Bayar kartu kredit, teks 200%   ·   TAG-15 AKSES-3",3.18   Bayar tagihan kartu kredit
+3.18   Bayar tagihan kartu kredit,52D / Belum ada kartu kredit   ·   TAG-15 CAT-10,Status,Hening/Status/Entry,52C / Kartu kredit lunas   ·   TAG-15 CAT-10,3.18   Bayar tagihan kartu kredit
+3.18   Bayar tagihan kartu kredit,52D / Belum ada kartu kredit   ·   TAG-15 CAT-10,Back,Back,52 / Kartu kredit   ·   TAG-15 CAT-10,3.18   Bayar tagihan kartu kredit
+3.18   Bayar tagihan kartu kredit,52D / Belum ada kartu kredit   ·   TAG-15 CAT-10,Title,Pengaturan,"52Z / Bayar kartu kredit, teks 200%   ·   TAG-15 AKSES-3",3.18   Bayar tagihan kartu kredit
+3.18   Bayar tagihan kartu kredit,52D / Belum ada kartu kredit   ·   TAG-15 CAT-10,Control,Sheet/Scrim,52 / Kartu kredit   ·   TAG-15 CAT-10,3.18   Bayar tagihan kartu kredit
+3.18   Bayar tagihan kartu kredit,52D / Belum ada kartu kredit   ·   TAG-15 CAT-10,Control,Form/09/Rail/Wallet/Select/End,18H / Tambah kartu kredit   ·   CAT-1,1.25   Kelola dan arsipkan dompet
+3.18   Bayar tagihan kartu kredit,52D / Belum ada kartu kredit   ·   TAG-15 CAT-10,Control,Action/Button,18H / Tambah kartu kredit   ·   CAT-1,1.25   Kelola dan arsipkan dompet
+3.18   Bayar tagihan kartu kredit,52D / Belum ada kartu kredit   ·   TAG-15 CAT-10,Control,Action/Button,52 / Kartu kredit   ·   TAG-15 CAT-10,3.18   Bayar tagihan kartu kredit
+3.18   Bayar tagihan kartu kredit,"52Z / Bayar kartu kredit, teks 200%   ·   TAG-15 AKSES-3",Left,"52Z / Bayar kartu kredit, teks 200%   ·   TAG-15 AKSES-3",52D / Belum ada kartu kredit   ·   TAG-15 CAT-10,3.18   Bayar tagihan kartu kredit
+3.18   Bayar tagihan kartu kredit,"52Z / Bayar kartu kredit, teks 200%   ·   TAG-15 AKSES-3",Status,Hening/Status/Entry,52D / Belum ada kartu kredit   ·   TAG-15 CAT-10,3.18   Bayar tagihan kartu kredit
+3.18   Bayar tagihan kartu kredit,"52Z / Bayar kartu kredit, teks 200%   ·   TAG-15 AKSES-3",Back,Back,52 / Kartu kredit   ·   TAG-15 CAT-10,3.18   Bayar tagihan kartu kredit
+3.18   Bayar tagihan kartu kredit,"52Z / Bayar kartu kredit, teks 200%   ·   TAG-15 AKSES-3",Control,Teks 200%/Tombol,52C / Kartu kredit lunas   ·   TAG-15 CAT-10,3.18   Bayar tagihan kartu kredit
+3.18   Bayar tagihan kartu kredit,"52Z / Bayar kartu kredit, teks 200%   ·   TAG-15 AKSES-3",Control,Teks 200%/Tombol,52 / Kartu kredit   ·   TAG-15 CAT-10,3.18   Bayar tagihan kartu kredit
+"3.19   Dilewati, dihentikan, dan cicilan selesai","53 / Listrik, 19 Des dilewati   ·   TAG-4",Right,"53 / Listrik, 19 Des dilewati   ·   TAG-4","53A / Listrik dihentikan, masih terlambat   ·   TAG-16 TAG-4","3.19   Dilewati, dihentikan, dan cicilan selesai"
+"3.19   Dilewati, dihentikan, dan cicilan selesai","53 / Listrik, 19 Des dilewati   ·   TAG-4",Back,Back,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+"3.19   Dilewati, dihentikan, dan cicilan selesai","53 / Listrik, 19 Des dilewati   ·   TAG-4",Title,Pengaturan,"53A / Listrik dihentikan, masih terlambat   ·   TAG-16 TAG-4","3.19   Dilewati, dihentikan, dan cicilan selesai"
+"3.19   Dilewati, dihentikan, dan cicilan selesai","53 / Listrik, 19 Des dilewati   ·   TAG-4",Control,Action/Button,07 / Sudah dibayar   ·   TAG-2 TAG-10,3.02   Pembayaran
+"3.19   Dilewati, dihentikan, dan cicilan selesai","53 / Listrik, 19 Des dilewati   ·   TAG-4",Control,Action/Button,03 / Ubah tagihan   ·   TAG-1 TAG-6 TAG-11 TAG-16,3.01   Kelola tagihan
+"3.19   Dilewati, dihentikan, dan cicilan selesai","53A / Listrik dihentikan, masih terlambat   ·   TAG-16 TAG-4",Left,"53A / Listrik dihentikan, masih terlambat   ·   TAG-16 TAG-4","53 / Listrik, 19 Des dilewati   ·   TAG-4","3.19   Dilewati, dihentikan, dan cicilan selesai"
+"3.19   Dilewati, dihentikan, dan cicilan selesai","53A / Listrik dihentikan, masih terlambat   ·   TAG-16 TAG-4",Right,"53A / Listrik dihentikan, masih terlambat   ·   TAG-16 TAG-4",53B / Tagihan dihentikan   ·   TAG-16,"3.19   Dilewati, dihentikan, dan cicilan selesai"
+"3.19   Dilewati, dihentikan, dan cicilan selesai","53A / Listrik dihentikan, masih terlambat   ·   TAG-16 TAG-4",Status,Hening/Status/Entry,"53 / Listrik, 19 Des dilewati   ·   TAG-4","3.19   Dilewati, dihentikan, dan cicilan selesai"
+"3.19   Dilewati, dihentikan, dan cicilan selesai","53A / Listrik dihentikan, masih terlambat   ·   TAG-16 TAG-4",Back,Back,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+"3.19   Dilewati, dihentikan, dan cicilan selesai","53A / Listrik dihentikan, masih terlambat   ·   TAG-16 TAG-4",Title,Pengaturan,53B / Tagihan dihentikan   ·   TAG-16,"3.19   Dilewati, dihentikan, dan cicilan selesai"
+"3.19   Dilewati, dihentikan, dan cicilan selesai","53A / Listrik dihentikan, masih terlambat   ·   TAG-16 TAG-4",Control,Action/Button,07 / Sudah dibayar   ·   TAG-2 TAG-10,3.02   Pembayaran
+"3.19   Dilewati, dihentikan, dan cicilan selesai","53A / Listrik dihentikan, masih terlambat   ·   TAG-16 TAG-4",Control,Action/Button,53B / Tagihan dihentikan   ·   TAG-16,"3.19   Dilewati, dihentikan, dan cicilan selesai"
+"3.19   Dilewati, dihentikan, dan cicilan selesai",53B / Tagihan dihentikan   ·   TAG-16,Left,53B / Tagihan dihentikan   ·   TAG-16,"53A / Listrik dihentikan, masih terlambat   ·   TAG-16 TAG-4","3.19   Dilewati, dihentikan, dan cicilan selesai"
+"3.19   Dilewati, dihentikan, dan cicilan selesai",53B / Tagihan dihentikan   ·   TAG-16,Right,53B / Tagihan dihentikan   ·   TAG-16,"53C / Internet, tanggal periode ini diubah   ·   TAG-6","3.19   Dilewati, dihentikan, dan cicilan selesai"
+"3.19   Dilewati, dihentikan, dan cicilan selesai",53B / Tagihan dihentikan   ·   TAG-16,Status,Hening/Status/Entry,"53A / Listrik dihentikan, masih terlambat   ·   TAG-16 TAG-4","3.19   Dilewati, dihentikan, dan cicilan selesai"
+"3.19   Dilewati, dihentikan, dan cicilan selesai",53B / Tagihan dihentikan   ·   TAG-16,Back,Back,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+"3.19   Dilewati, dihentikan, dan cicilan selesai",53B / Tagihan dihentikan   ·   TAG-16,Title,Pengaturan,"53C / Internet, tanggal periode ini diubah   ·   TAG-6","3.19   Dilewati, dihentikan, dan cicilan selesai"
+"3.19   Dilewati, dihentikan, dan cicilan selesai","53C / Internet, tanggal periode ini diubah   ·   TAG-6",Left,"53C / Internet, tanggal periode ini diubah   ·   TAG-6",53B / Tagihan dihentikan   ·   TAG-16,"3.19   Dilewati, dihentikan, dan cicilan selesai"
+"3.19   Dilewati, dihentikan, dan cicilan selesai","53C / Internet, tanggal periode ini diubah   ·   TAG-6",Right,"53C / Internet, tanggal periode ini diubah   ·   TAG-6",53D / Pembayaran tidak bisa dipulihkan   ·   TAG-3 CAT-6,"3.19   Dilewati, dihentikan, dan cicilan selesai"
+"3.19   Dilewati, dihentikan, dan cicilan selesai","53C / Internet, tanggal periode ini diubah   ·   TAG-6",Status,Hening/Status/Entry,53B / Tagihan dihentikan   ·   TAG-16,"3.19   Dilewati, dihentikan, dan cicilan selesai"
+"3.19   Dilewati, dihentikan, dan cicilan selesai","53C / Internet, tanggal periode ini diubah   ·   TAG-6",Back,Back,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+"3.19   Dilewati, dihentikan, dan cicilan selesai","53C / Internet, tanggal periode ini diubah   ·   TAG-6",Title,Pengaturan,53D / Pembayaran tidak bisa dipulihkan   ·   TAG-3 CAT-6,"3.19   Dilewati, dihentikan, dan cicilan selesai"
+"3.19   Dilewati, dihentikan, dan cicilan selesai","53C / Internet, tanggal periode ini diubah   ·   TAG-6",Control,Action/Button,07A / Bayar Internet   ·   TAG-2 TAG-10 TAG-17,3.02   Pembayaran
+"3.19   Dilewati, dihentikan, dan cicilan selesai","53C / Internet, tanggal periode ini diubah   ·   TAG-6",Control,Action/Button,03 / Ubah tagihan   ·   TAG-1 TAG-6 TAG-11 TAG-16,3.01   Kelola tagihan
+"3.19   Dilewati, dihentikan, dan cicilan selesai",53D / Pembayaran tidak bisa dipulihkan   ·   TAG-3 CAT-6,Left,53D / Pembayaran tidak bisa dipulihkan   ·   TAG-3 CAT-6,"53C / Internet, tanggal periode ini diubah   ·   TAG-6","3.19   Dilewati, dihentikan, dan cicilan selesai"
+"3.19   Dilewati, dihentikan, dan cicilan selesai",53D / Pembayaran tidak bisa dipulihkan   ·   TAG-3 CAT-6,Right,53D / Pembayaran tidak bisa dipulihkan   ·   TAG-3 CAT-6,"53E / Cicilan motor, 12 dari 12 lunas   ·   TAG-7","3.19   Dilewati, dihentikan, dan cicilan selesai"
+"3.19   Dilewati, dihentikan, dan cicilan selesai",53D / Pembayaran tidak bisa dipulihkan   ·   TAG-3 CAT-6,Status,Hening/Status/Entry,"53C / Internet, tanggal periode ini diubah   ·   TAG-6","3.19   Dilewati, dihentikan, dan cicilan selesai"
+"3.19   Dilewati, dihentikan, dan cicilan selesai",53D / Pembayaran tidak bisa dipulihkan   ·   TAG-3 CAT-6,Back,Back,15 / Tempat sampah   ·   CAT-6,1.06   Ubah dan hapus
+"3.19   Dilewati, dihentikan, dan cicilan selesai",53D / Pembayaran tidak bisa dipulihkan   ·   TAG-3 CAT-6,Title,Pengaturan,"53E / Cicilan motor, 12 dari 12 lunas   ·   TAG-7","3.19   Dilewati, dihentikan, dan cicilan selesai"
+"3.19   Dilewati, dihentikan, dan cicilan selesai","53E / Cicilan motor, 12 dari 12 lunas   ·   TAG-7",Left,"53E / Cicilan motor, 12 dari 12 lunas   ·   TAG-7",53D / Pembayaran tidak bisa dipulihkan   ·   TAG-3 CAT-6,"3.19   Dilewati, dihentikan, dan cicilan selesai"
+"3.19   Dilewati, dihentikan, dan cicilan selesai","53E / Cicilan motor, 12 dari 12 lunas   ·   TAG-7",Right,"53E / Cicilan motor, 12 dari 12 lunas   ·   TAG-7","53Z / Listrik, dilewati, teks 200%   ·   TAG-4 AKSES-3","3.19   Dilewati, dihentikan, dan cicilan selesai"
+"3.19   Dilewati, dihentikan, dan cicilan selesai","53E / Cicilan motor, 12 dari 12 lunas   ·   TAG-7",Status,Hening/Status/Entry,53D / Pembayaran tidak bisa dipulihkan   ·   TAG-3 CAT-6,"3.19   Dilewati, dihentikan, dan cicilan selesai"
+"3.19   Dilewati, dihentikan, dan cicilan selesai","53E / Cicilan motor, 12 dari 12 lunas   ·   TAG-7",Back,Back,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+"3.19   Dilewati, dihentikan, dan cicilan selesai","53E / Cicilan motor, 12 dari 12 lunas   ·   TAG-7",Title,Pengaturan,"53Z / Listrik, dilewati, teks 200%   ·   TAG-4 AKSES-3","3.19   Dilewati, dihentikan, dan cicilan selesai"
+"3.19   Dilewati, dihentikan, dan cicilan selesai","53Z / Listrik, dilewati, teks 200%   ·   TAG-4 AKSES-3",Left,"53Z / Listrik, dilewati, teks 200%   ·   TAG-4 AKSES-3","53E / Cicilan motor, 12 dari 12 lunas   ·   TAG-7","3.19   Dilewati, dihentikan, dan cicilan selesai"
+"3.19   Dilewati, dihentikan, dan cicilan selesai","53Z / Listrik, dilewati, teks 200%   ·   TAG-4 AKSES-3",Status,Hening/Status/Entry,"53E / Cicilan motor, 12 dari 12 lunas   ·   TAG-7","3.19   Dilewati, dihentikan, dan cicilan selesai"
+"3.19   Dilewati, dihentikan, dan cicilan selesai","53Z / Listrik, dilewati, teks 200%   ·   TAG-4 AKSES-3",Back,Back,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+"3.19   Dilewati, dihentikan, dan cicilan selesai","53Z / Listrik, dilewati, teks 200%   ·   TAG-4 AKSES-3",Control,Teks 200%/Tombol,07 / Sudah dibayar   ·   TAG-2 TAG-10,3.02   Pembayaran
+"3.19   Dilewati, dihentikan, dan cicilan selesai","53Z / Listrik, dilewati, teks 200%   ·   TAG-4 AKSES-3",Control,Teks 200%/Tombol,03 / Ubah tagihan   ·   TAG-1 TAG-6 TAG-11 TAG-16,3.01   Kelola tagihan
+3.20   Isian tagihan yang perlu diperbaiki,54 / Nominal belum diisi   ·   TAG-1 TAG-6,Right,54 / Nominal belum diisi   ·   TAG-1 TAG-6,54A / Nama belum diisi   ·   TAG-1,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54 / Nominal belum diisi   ·   TAG-1 TAG-6,Back,Back,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.20   Isian tagihan yang perlu diperbaiki,54 / Nominal belum diisi   ·   TAG-1 TAG-6,Title,Pengaturan,54A / Nama belum diisi   ·   TAG-1,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54 / Nominal belum diisi   ·   TAG-1 TAG-6,Control,Form/09/Rail/Category/Select/Continue,54C / Pilih kategori yang sudah ada   ·   TAG-10 TAG-11,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54 / Nominal belum diisi   ·   TAG-1 TAG-6,Control,Action/Button,54 / Nominal belum diisi   ·   TAG-1 TAG-6,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54A / Nama belum diisi   ·   TAG-1,Left,54A / Nama belum diisi   ·   TAG-1,54 / Nominal belum diisi   ·   TAG-1 TAG-6,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54A / Nama belum diisi   ·   TAG-1,Right,54A / Nama belum diisi   ·   TAG-1,54B / Nama sudah jadi kategori   ·   TAG-10,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54A / Nama belum diisi   ·   TAG-1,Status,Hening/Status/Entry,54 / Nominal belum diisi   ·   TAG-1 TAG-6,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54A / Nama belum diisi   ·   TAG-1,Back,Back,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.20   Isian tagihan yang perlu diperbaiki,54A / Nama belum diisi   ·   TAG-1,Title,Pengaturan,54B / Nama sudah jadi kategori   ·   TAG-10,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54A / Nama belum diisi   ·   TAG-1,Control,Form/09/Rail/Category/Select/Continue,54C / Pilih kategori yang sudah ada   ·   TAG-10 TAG-11,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54A / Nama belum diisi   ·   TAG-1,Control,Action/Button,54A / Nama belum diisi   ·   TAG-1,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54B / Nama sudah jadi kategori   ·   TAG-10,Left,54B / Nama sudah jadi kategori   ·   TAG-10,54A / Nama belum diisi   ·   TAG-1,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54B / Nama sudah jadi kategori   ·   TAG-10,Right,54B / Nama sudah jadi kategori   ·   TAG-10,54C / Pilih kategori yang sudah ada   ·   TAG-10 TAG-11,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54B / Nama sudah jadi kategori   ·   TAG-10,Status,Hening/Status/Entry,54A / Nama belum diisi   ·   TAG-1,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54B / Nama sudah jadi kategori   ·   TAG-10,Back,Back,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.20   Isian tagihan yang perlu diperbaiki,54B / Nama sudah jadi kategori   ·   TAG-10,Title,Pengaturan,54C / Pilih kategori yang sudah ada   ·   TAG-10 TAG-11,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54B / Nama sudah jadi kategori   ·   TAG-10,Control,Form/09/Rail/Category/Select/Continue,54C / Pilih kategori yang sudah ada   ·   TAG-10 TAG-11,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54B / Nama sudah jadi kategori   ·   TAG-10,Control,Action/Button,54B / Nama sudah jadi kategori   ·   TAG-10,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54C / Pilih kategori yang sudah ada   ·   TAG-10 TAG-11,Left,54C / Pilih kategori yang sudah ada   ·   TAG-10 TAG-11,54B / Nama sudah jadi kategori   ·   TAG-10,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54C / Pilih kategori yang sudah ada   ·   TAG-10 TAG-11,Right,54C / Pilih kategori yang sudah ada   ·   TAG-10 TAG-11,54D / Tagihan memakai kategori yang ada   ·   TAG-10 TAG-11,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54C / Pilih kategori yang sudah ada   ·   TAG-10 TAG-11,Status,Hening/Status/Entry,54B / Nama sudah jadi kategori   ·   TAG-10,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54C / Pilih kategori yang sudah ada   ·   TAG-10 TAG-11,Back,Back,54B / Nama sudah jadi kategori   ·   TAG-10,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54C / Pilih kategori yang sudah ada   ·   TAG-10 TAG-11,Title,Pengaturan,54D / Tagihan memakai kategori yang ada   ·   TAG-10 TAG-11,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54C / Pilih kategori yang sudah ada   ·   TAG-10 TAG-11,Control,Form/09/Rail/Category/Select/Continue,54C / Pilih kategori yang sudah ada   ·   TAG-10 TAG-11,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54C / Pilih kategori yang sudah ada   ·   TAG-10 TAG-11,Control,Action/Button,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.20   Isian tagihan yang perlu diperbaiki,54C / Pilih kategori yang sudah ada   ·   TAG-10 TAG-11,Control,Sheet/Scrim,54B / Nama sudah jadi kategori   ·   TAG-10,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54C / Pilih kategori yang sudah ada   ·   TAG-10 TAG-11,Control,Pos anggaran/Pilihan/Biasa,54D / Tagihan memakai kategori yang ada   ·   TAG-10 TAG-11,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54C / Pilih kategori yang sudah ada   ·   TAG-10 TAG-11,Control,Pos anggaran/Pilihan/Biasa,54D / Tagihan memakai kategori yang ada   ·   TAG-10 TAG-11,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54C / Pilih kategori yang sudah ada   ·   TAG-10 TAG-11,Control,Pos anggaran/Pilihan/Biasa,54D / Tagihan memakai kategori yang ada   ·   TAG-10 TAG-11,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54C / Pilih kategori yang sudah ada   ·   TAG-10 TAG-11,Control,Pos anggaran/Pilihan/Biasa,"02B / Kartu kredit, tanpa pos   ·   TAG-15",3.05   Pos anggaran tagihan
+3.20   Isian tagihan yang perlu diperbaiki,54D / Tagihan memakai kategori yang ada   ·   TAG-10 TAG-11,Left,54D / Tagihan memakai kategori yang ada   ·   TAG-10 TAG-11,54C / Pilih kategori yang sudah ada   ·   TAG-10 TAG-11,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54D / Tagihan memakai kategori yang ada   ·   TAG-10 TAG-11,Right,54D / Tagihan memakai kategori yang ada   ·   TAG-10 TAG-11,54E / Kategori dipakai tagihan   ·   TAG-20 CAT-7,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54D / Tagihan memakai kategori yang ada   ·   TAG-10 TAG-11,Status,Hening/Status/Entry,54C / Pilih kategori yang sudah ada   ·   TAG-10 TAG-11,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54D / Tagihan memakai kategori yang ada   ·   TAG-10 TAG-11,Back,Back,54C / Pilih kategori yang sudah ada   ·   TAG-10 TAG-11,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54D / Tagihan memakai kategori yang ada   ·   TAG-10 TAG-11,Title,Pengaturan,54E / Kategori dipakai tagihan   ·   TAG-20 CAT-7,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54D / Tagihan memakai kategori yang ada   ·   TAG-10 TAG-11,Control,Form/09/Rail/Category/Select/Continue,54C / Pilih kategori yang sudah ada   ·   TAG-10 TAG-11,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54D / Tagihan memakai kategori yang ada   ·   TAG-10 TAG-11,Control,Action/Button,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.20   Isian tagihan yang perlu diperbaiki,54E / Kategori dipakai tagihan   ·   TAG-20 CAT-7,Left,54E / Kategori dipakai tagihan   ·   TAG-20 CAT-7,54D / Tagihan memakai kategori yang ada   ·   TAG-10 TAG-11,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54E / Kategori dipakai tagihan   ·   TAG-20 CAT-7,Right,54E / Kategori dipakai tagihan   ·   TAG-20 CAT-7,"54Z / Nominal dan nama kosong, teks 200%   ·   TAG-1 AKSES-3",3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54E / Kategori dipakai tagihan   ·   TAG-20 CAT-7,Status,Hening/Status/Entry,54D / Tagihan memakai kategori yang ada   ·   TAG-10 TAG-11,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54E / Kategori dipakai tagihan   ·   TAG-20 CAT-7,Back,Back,"22AD / Kategori dengan tagihan, digulir   ·   CAT-7 TAG-20",1.23   Ubah dan arsipkan kategori
+3.20   Isian tagihan yang perlu diperbaiki,54E / Kategori dipakai tagihan   ·   TAG-20 CAT-7,Title,Pengaturan,"54Z / Nominal dan nama kosong, teks 200%   ·   TAG-1 AKSES-3",3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,54E / Kategori dipakai tagihan   ·   TAG-20 CAT-7,Control,Action/Button,"22AD / Kategori dengan tagihan, digulir   ·   CAT-7 TAG-20",1.23   Ubah dan arsipkan kategori
+3.20   Isian tagihan yang perlu diperbaiki,54E / Kategori dipakai tagihan   ·   TAG-20 CAT-7,Control,Action/Button,54E / Kategori dipakai tagihan   ·   TAG-20 CAT-7,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,"54Z / Nominal dan nama kosong, teks 200%   ·   TAG-1 AKSES-3",Left,"54Z / Nominal dan nama kosong, teks 200%   ·   TAG-1 AKSES-3",54E / Kategori dipakai tagihan   ·   TAG-20 CAT-7,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,"54Z / Nominal dan nama kosong, teks 200%   ·   TAG-1 AKSES-3",Right,"54Z / Nominal dan nama kosong, teks 200%   ·   TAG-1 AKSES-3","54BZ / Nama sudah jadi kategori, teks 200%   ·   TAG-10 AKSES-3",3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,"54Z / Nominal dan nama kosong, teks 200%   ·   TAG-1 AKSES-3",Status,Hening/Status/Entry,54E / Kategori dipakai tagihan   ·   TAG-20 CAT-7,3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,"54Z / Nominal dan nama kosong, teks 200%   ·   TAG-1 AKSES-3",Back,Back,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.20   Isian tagihan yang perlu diperbaiki,"54Z / Nominal dan nama kosong, teks 200%   ·   TAG-1 AKSES-3",Title,Title,"54BZ / Nama sudah jadi kategori, teks 200%   ·   TAG-10 AKSES-3",3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,"54Z / Nominal dan nama kosong, teks 200%   ·   TAG-1 AKSES-3",Control,Teks 200%/Tombol,"54Z / Nominal dan nama kosong, teks 200%   ·   TAG-1 AKSES-3",3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,"54BZ / Nama sudah jadi kategori, teks 200%   ·   TAG-10 AKSES-3",Left,"54BZ / Nama sudah jadi kategori, teks 200%   ·   TAG-10 AKSES-3","54Z / Nominal dan nama kosong, teks 200%   ·   TAG-1 AKSES-3",3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,"54BZ / Nama sudah jadi kategori, teks 200%   ·   TAG-10 AKSES-3",Right,"54BZ / Nama sudah jadi kategori, teks 200%   ·   TAG-10 AKSES-3","54EZ / Kategori dipakai tagihan, teks 200%   ·   TAG-20 AKSES-3",3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,"54BZ / Nama sudah jadi kategori, teks 200%   ·   TAG-10 AKSES-3",Status,Hening/Status/Entry,"54Z / Nominal dan nama kosong, teks 200%   ·   TAG-1 AKSES-3",3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,"54BZ / Nama sudah jadi kategori, teks 200%   ·   TAG-10 AKSES-3",Back,Back,01 / Tagihan   ·   TAG-4 TAG-9,3.01   Kelola tagihan
+3.20   Isian tagihan yang perlu diperbaiki,"54BZ / Nama sudah jadi kategori, teks 200%   ·   TAG-10 AKSES-3",Title,Title,"54EZ / Kategori dipakai tagihan, teks 200%   ·   TAG-20 AKSES-3",3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,"54BZ / Nama sudah jadi kategori, teks 200%   ·   TAG-10 AKSES-3",Control,Teks 200%/Tombol,"54BZ / Nama sudah jadi kategori, teks 200%   ·   TAG-10 AKSES-3",3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,"54EZ / Kategori dipakai tagihan, teks 200%   ·   TAG-20 AKSES-3",Left,"54EZ / Kategori dipakai tagihan, teks 200%   ·   TAG-20 AKSES-3","54BZ / Nama sudah jadi kategori, teks 200%   ·   TAG-10 AKSES-3",3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,"54EZ / Kategori dipakai tagihan, teks 200%   ·   TAG-20 AKSES-3",Status,Hening/Status/Entry,"54BZ / Nama sudah jadi kategori, teks 200%   ·   TAG-10 AKSES-3",3.20   Isian tagihan yang perlu diperbaiki
+3.20   Isian tagihan yang perlu diperbaiki,"54EZ / Kategori dipakai tagihan, teks 200%   ·   TAG-20 AKSES-3",Back,Back,"22AD / Kategori dengan tagihan, digulir   ·   CAT-7 TAG-20",1.23   Ubah dan arsipkan kategori
+3.20   Isian tagihan yang perlu diperbaiki,"54EZ / Kategori dipakai tagihan, teks 200%   ·   TAG-20 AKSES-3",Control,Teks 200%/Tombol,"22AD / Kategori dengan tagihan, digulir   ·   CAT-7 TAG-20",1.23   Ubah dan arsipkan kategori
+3.20   Isian tagihan yang perlu diperbaiki,"54EZ / Kategori dipakai tagihan, teks 200%   ·   TAG-20 AKSES-3",Control,Teks 200%/Tombol,"54EZ / Kategori dipakai tagihan, teks 200%   ·   TAG-20 AKSES-3",3.20   Isian tagihan yang perlu diperbaiki
 4.01   Ringkasan dan saldo,01 / Kekayaan pribadi   ·   KAY-1 KEL-14,Right,01 / Kekayaan pribadi   ·   KAY-1 KEL-14,13 / Saldo dompet   ·   KAY-1,4.01   Ringkasan dan saldo
 4.01   Ringkasan dan saldo,01 / Kekayaan pribadi   ·   KAY-1 KEL-14,Left,01 / Kekayaan pribadi   ·   KAY-1 KEL-14,09 / Riwayat   ·   UMUM-3,3.04   Kondisi kosong
 4.01   Ringkasan dan saldo,01 / Kekayaan pribadi   ·   KAY-1 KEL-14,Status,Hening/Status/Entry,09 / Riwayat   ·   UMUM-3,3.04   Kondisi kosong

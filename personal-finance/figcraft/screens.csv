@@ -12,7 +12,7 @@ Alur fitur 0–8,F0   /   Umum dan Beranda,0.02   Akses dan keamanan,1,04 / Buka
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.02   Akses dan keamanan,2,07 / Keamanan   ·   AMAN-3 AMAN-4,8,False
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.03   Preferensi,1,05 / Pengaturan   ·   R-2 AMAN-3 AI-1 STRUK-16 UMUM-7,13,False
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.03   Preferensi,2,06 / Awal bulan   ·   TGL-5 R-2.1–3,6,False
-Alur fitur 0–8,F0   /   Umum dan Beranda,0.03   Preferensi,3,24 / Notifikasi   ·   TAG-5 KEL-13,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.03   Preferensi,3,24 / Notifikasi   ·   TAG-5 KEL-13,7,False
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.03   Preferensi,4,"05A / Pengaturan, kunci sendiri   ·   AI-1 STRUK-16 UMUM-7",13,False
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.03   Preferensi,5,05B / Pengaturan digulir   ·   R-2 AMAN-3 UMUM-7,13,False
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.03   Preferensi,6,"05C / Pengaturan digulir, kunci sendiri   ·   AI-1 UMUM-7",13,False
@@ -226,6 +226,23 @@ Alur fitur 0–8,F0   /   Umum dan Beranda,0.28   Beranda dan Pengaturan tahap 3
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.28   Beranda dan Pengaturan tahap 3,3,"46B / Beranda, hanya dana kembali bulan ini   ·   ANG-8 UMUM-1",8,False
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.28   Beranda dan Pengaturan tahap 3,4,"47 / Pengaturan, sinkronisasi belum aktif   ·   SINK-8 UMUM-3 TGL-5",12,False
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.28   Beranda dan Pengaturan tahap 3,5,47A / Pengaturan tanpa akun   ·   UMUM-3 TGL-5,12,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.29   Tagihan dan gaji yang perlu dipilih,1,59 / Lima data tagihan perlu dipilih   ·   SINK-5 SINK-6 TAG-2 R-1.1,10,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.29   Tagihan dan gaji yang perlu dipilih,2,59A / Listrik dibayar di dua HP   ·   TAG-2 SINK-5 UMUM-5,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.29   Tagihan dan gaji yang perlu dipilih,3,"59B / Internet, dua versi tagihan   ·   SINK-5 TAG-6",8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.29   Tagihan dan gaji yang perlu dipilih,4,59C / Listrik dibayar dan dilewati   ·   SINK-6 TAG-2 TAG-4,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.29   Tagihan dan gaji yang perlu dipilih,5,"59D / Gaji 25 Des, dua nominal   ·   R-1.1 SINK-5",8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.29   Tagihan dan gaji yang perlu dipilih,6,59E / Gaji dicatat dan dilewati   ·   R-1.1 SINK-6,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.29   Tagihan dan gaji yang perlu dipilih,7,59F / Listrik perlu dipilih   ·   TAG-2 AKSES-1,7,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.29   Tagihan dan gaji yang perlu dipilih,8,59G / Pembayaran sudah dipilih   ·   TAG-2 SINK-5,6,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.29   Tagihan dan gaji yang perlu dipilih,9,"59AZ / Listrik dibayar dua kali, teks 200%   ·   TAG-2 AKSES-3",9,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.29   Tagihan dan gaji yang perlu dipilih,10,"59BZ / Internet, dua versi, teks 200%   ·   SINK-5 AKSES-3",9,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.29   Tagihan dan gaji yang perlu dipilih,11,"59CZ / Listrik dibayar atau dilewati, teks 200%   ·   SINK-6 AKSES-3",9,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.29   Tagihan dan gaji yang perlu dipilih,12,"59DZ / Gaji dua nominal, teks 200%   ·   R-1.1 AKSES-3",9,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.29   Tagihan dan gaji yang perlu dipilih,13,"59EZ / Gaji dicatat atau dilewati, teks 200%   ·   R-1.1 AKSES-3",9,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.30   Notifikasi,1,"60 / Pengaturan, notifikasi tidak diizinkan   ·   TAG-5 UMUM-7",7,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.30   Notifikasi,2,60A / Notifikasi tanpa izin   ·   TAG-5 TAG-9,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.30   Notifikasi,3,60B / Pengingat tagihan dimatikan   ·   TAG-5 TAG-21,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.30   Notifikasi,4,"60AZ / Notifikasi tanpa izin, teks 200%   ·   TAG-5 AKSES-3",8,False
 Alur fitur 0–8,F1   /   Catat uang,1.01   Catat transaksi,1,01 / Catat transaksi   ·   CAT-2 CAT-8 CAT-12,7,True
 Alur fitur 0–8,F1   /   Catat uang,1.01   Catat transaksi,2,01A / Nominal terisi   ·   CAT-2,7,False
 Alur fitur 0–8,F1   /   Catat uang,1.01   Catat transaksi,3,01B / Favorit dipilih   ·   R-3.1 R-3.3,7,False
@@ -576,6 +593,26 @@ Alur fitur 0–8,F1   /   Catat uang,1.33   Pengembalian dana untuk belanja yang
 Alur fitur 0–8,F1   /   Catat uang,1.33   Pengembalian dana untuk belanja yang dibagi,7,33F / Hapus bagian yang punya dana kembali   ·   ANG-8 R-4.1,8,False
 Alur fitur 0–8,F1   /   Catat uang,1.33   Pengembalian dana untuk belanja yang dibagi,8,"33G / Bagi belanja, bagian lebih kecil dari yang kembali   ·   ANG-8 R-4.1",8,False
 Alur fitur 0–8,F1   /   Catat uang,1.33   Pengembalian dana untuk belanja yang dibagi,9,33H / Ganti kategori bagian yang punya dana kembali   ·   ANG-8 R-4.1,8,False
+Alur fitur 0–8,F1   /   Catat uang,1.34   Isian transaksi rutin,1,"56 / Jadwal gaji, dengan kategori   ·   R-1 R-1.1",10,False
+Alur fitur 0–8,F1   /   Catat uang,1.34   Isian transaksi rutin,2,"56A / Jadwal transfer, dua dompet   ·   R-1 CAT-3",10,False
+Alur fitur 0–8,F1   /   Catat uang,1.34   Isian transaksi rutin,3,56B / Pilih dompet tujuan   ·   R-1 CAT-3,11,False
+Alur fitur 0–8,F1   /   Catat uang,1.34   Isian transaksi rutin,4,"56C / Transaksi rutin, dua jadwal   ·   R-1 R-1.1",8,False
+Alur fitur 0–8,F1   /   Catat uang,1.34   Isian transaksi rutin,5,"56Z / Jadwal gaji, teks 200%   ·   R-1 AKSES-3",9,False
+Alur fitur 0–8,F1   /   Catat uang,1.34   Isian transaksi rutin,6,"56AZ / Jadwal transfer, teks 200%   ·   R-1 AKSES-3",9,False
+Alur fitur 0–8,F1   /   Catat uang,1.35   Konfirmasi dan lewati periode,1,57 / Konfirmasi Gaji 25 Okt   ·   R-1.1 R-1.2,16,False
+Alur fitur 0–8,F1   /   Catat uang,1.35   Konfirmasi dan lewati periode,2,57A / Nominal Gaji 25 Okt   ·   R-1.1,13,False
+Alur fitur 0–8,F1   /   Catat uang,1.35   Konfirmasi dan lewati periode,3,"57B / Konfirmasi Gaji, nominal diganti   ·   R-1.1",16,False
+Alur fitur 0–8,F1   /   Catat uang,1.35   Konfirmasi dan lewati periode,4,57C / Gaji 25 Okt sudah dicatat   ·   R-1.1,11,False
+Alur fitur 0–8,F1   /   Catat uang,1.35   Konfirmasi dan lewati periode,5,"57D / Konfirmasi Gaji, nominal kosong   ·   R-1.1",19,False
+Alur fitur 0–8,F1   /   Catat uang,1.35   Konfirmasi dan lewati periode,6,57E / Gaji 25 Okt dilewati   ·   R-1.1,11,False
+Alur fitur 0–8,F1   /   Catat uang,1.35   Konfirmasi dan lewati periode,7,57F / Dompetnya diarsipkan   ·   R-1.1 CAT-1,17,False
+Alur fitur 0–8,F1   /   Catat uang,1.35   Konfirmasi dan lewati periode,8,57G / Konfirmasi transfer 26 Des   ·   R-1.1 CAT-3,13,False
+Alur fitur 0–8,F1   /   Catat uang,1.35   Konfirmasi dan lewati periode,9,"57Z / Konfirmasi Gaji, teks 200%   ·   R-1.1 AKSES-3",9,False
+Alur fitur 0–8,F1   /   Catat uang,1.35   Konfirmasi dan lewati periode,10,"57DZ / Nominal kosong, teks 200%   ·   R-1.1 AKSES-3",10,False
+Alur fitur 0–8,F1   /   Catat uang,1.36   Hentikan jadwal,1,58 / Ubah jadwal Gaji   ·   R-1 R-1.1,10,False
+Alur fitur 0–8,F1   /   Catat uang,1.36   Hentikan jadwal,2,58A / Hentikan Gaji   ·   R-1.1,10,False
+Alur fitur 0–8,F1   /   Catat uang,1.36   Hentikan jadwal,3,58B / Gaji dihentikan   ·   R-1.1,9,False
+Alur fitur 0–8,F1   /   Catat uang,1.36   Hentikan jadwal,4,"58AZ / Hentikan Gaji, teks 200%   ·   R-1.1 AKSES-3",6,False
 Alur fitur 0–8,F2   /   Anggaran,2.01   Atur dan salin batas,1,01 / Anggaran   ·   ANG-1 ANG-4,9,True
 Alur fitur 0–8,F2   /   Anggaran,2.01   Atur dan salin batas,2,02 / Ubah batas   ·   ANG-1 ANG-9,8,False
 Alur fitur 0–8,F2   /   Anggaran,2.01   Atur dan salin batas,3,03 / Makan & Minum   ·   ANG-1 ANG-4,9,False
@@ -644,13 +681,19 @@ Alur fitur 0–8,F2   /   Anggaran,"2.12   Anggaran, teks 200%",5,"14D / Pindah 
 Alur fitur 0–8,F2   /   Anggaran,"2.12   Anggaran, teks 200%",6,"14E / Peringatan, teks 200%   ·   ANG-2 AKSES-3",5,False
 Alur fitur 0–8,F2   /   Anggaran,"2.12   Anggaran, teks 200%",7,"14F / Pengembalian dana, teks 200%   ·   ANG-8 AKSES-3",8,False
 Alur fitur 0–8,F2   /   Anggaran,"2.12   Anggaran, teks 200%",8,"14G / Anggaran, dua kali pindah batas, teks 200%   ·   ANG-10 AKSES-3",11,False
+Alur fitur 0–8,F2   /   Anggaran,2.13   Batas dari tagihan,1,55 / Listrik melebihi batas   ·   ANG-10 TAG-11 TAG-12,9,False
+Alur fitur 0–8,F2   /   Anggaran,2.13   Batas dari tagihan,2,55A / Tambah batas Listrik   ·   ANG-9 ANG-10 TAG-11,7,False
+Alur fitur 0–8,F2   /   Anggaran,2.13   Batas dari tagihan,3,"55B / Tutup dari, pos dengan tagihan   ·   ANG-10 TAG-12",9,False
+Alur fitur 0–8,F2   /   Anggaran,2.13   Batas dari tagihan,4,"55C / Rumah, masih ditagih   ·   TAG-12 ANG-10",8,False
+Alur fitur 0–8,F2   /   Anggaran,2.13   Batas dari tagihan,5,"55D / Pos Uang sekolah, dibayar sebagian   ·   TAG-8 TAG-12",7,False
+Alur fitur 0–8,F2   /   Anggaran,2.13   Batas dari tagihan,6,"55Z / Listrik melebihi batas, teks 200%   ·   ANG-10 AKSES-3",8,False
 Alur fitur 0–8,F3   /   Tagihan,3.01   Kelola tagihan,1,01 / Tagihan   ·   TAG-4 TAG-9,8,True
 Alur fitur 0–8,F3   /   Tagihan,3.01   Kelola tagihan,2,02 / Tambah tagihan   ·   TAG-1 TAG-7 TAG-10,9,False
 Alur fitur 0–8,F3   /   Tagihan,3.01   Kelola tagihan,3,03 / Ubah tagihan   ·   TAG-1 TAG-6 TAG-11 TAG-16,9,False
 Alur fitur 0–8,F3   /   Tagihan,3.01   Kelola tagihan,4,04 / Sekali bayar   ·   TAG-10 TAG-14 TAG-19 TAG-20 TAG-21,9,False
-Alur fitur 0–8,F3   /   Tagihan,3.02   Pembayaran,1,05 / Cicilan motor   ·   TAG-7 TAG-8,9,False
+Alur fitur 0–8,F3   /   Tagihan,3.02   Pembayaran,1,05 / Cicilan motor   ·   TAG-7 TAG-8,10,False
 Alur fitur 0–8,F3   /   Tagihan,3.02   Pembayaran,2,06 / Bayar sebagian   ·   TAG-8 TAG-13,7,False
-Alur fitur 0–8,F3   /   Tagihan,3.02   Pembayaran,3,07 / Sudah dibayar   ·   TAG-2 TAG-10,9,False
+Alur fitur 0–8,F3   /   Tagihan,3.02   Pembayaran,3,07 / Sudah dibayar   ·   TAG-2 TAG-10,10,False
 Alur fitur 0–8,F3   /   Tagihan,3.02   Pembayaran,4,08 / Batalkan tanda bayar   ·   TAG-3,7,False
 Alur fitur 0–8,F3   /   Tagihan,3.02   Pembayaran,5,07A / Bayar Internet   ·   TAG-2 TAG-10 TAG-17,9,False
 Alur fitur 0–8,F3   /   Tagihan,3.02   Pembayaran,6,"05A / Cicilan motor, dibayar sebagian   ·   TAG-8",10,False
@@ -743,6 +786,42 @@ Alur fitur 0–8,F3   /   Tagihan,"3.15   Pengingat, ubah tagihan",3,"03V / Ubah
 Alur fitur 0–8,F3   /   Tagihan,"3.15   Pengingat, ubah tagihan",4,"03W / Ubah tagihan, kartu kredit, tanpa pengingat   ·   TAG-21",10,False
 Alur fitur 0–8,F3   /   Tagihan,"3.15   Pengingat, ubah tagihan",5,"03X / Ubah tagihan, kartu kredit, pengingat hari jatuh tempo   ·   TAG-21",10,False
 Alur fitur 0–8,F3   /   Tagihan,"3.15   Pengingat, ubah tagihan",6,"03Y / Ubah tagihan, kartu kredit, pengingat 7 hari   ·   TAG-21",10,False
+Alur fitur 0–8,F3   /   Tagihan,3.16   Nominal saat membayar,1,50A / Nominal Listrik   ·   TAG-18 TAG-2,7,False
+Alur fitur 0–8,F3   /   Tagihan,3.16   Nominal saat membayar,2,"50B / Bayar Listrik, nominal diganti   ·   TAG-18 TAG-2",10,False
+Alur fitur 0–8,F3   /   Tagihan,3.16   Nominal saat membayar,3,"50C / Listrik lunas, perkiraan berikutnya   ·   TAG-18 TAG-2",7,False
+Alur fitur 0–8,F3   /   Tagihan,3.16   Nominal saat membayar,4,"50D / Bayar Air, belum ada nominal   ·   TAG-18",10,False
+Alur fitur 0–8,F3   /   Tagihan,3.16   Nominal saat membayar,5,"50F / Bayar Air, nominal kosong   ·   TAG-18",13,False
+Alur fitur 0–8,F3   /   Tagihan,3.16   Nominal saat membayar,6,50E / Nominal Air   ·   TAG-18,7,False
+Alur fitur 0–8,F3   /   Tagihan,3.16   Nominal saat membayar,7,"50Z / Bayar Listrik, teks 200%   ·   TAG-18 AKSES-3",9,False
+Alur fitur 0–8,F3   /   Tagihan,3.16   Nominal saat membayar,8,"50FZ / Nominal kosong, teks 200%   ·   TAG-18 AKSES-3",10,False
+Alur fitur 0–8,F3   /   Tagihan,3.17   Bayar sebagian untuk semua tagihan,1,"51 / Uang sekolah, bisa dibayar sebagian   ·   TAG-8 TAG-4",7,False
+Alur fitur 0–8,F3   /   Tagihan,3.17   Bayar sebagian untuk semua tagihan,2,"51A / Bayar sebagian, Uang sekolah   ·   TAG-8",7,False
+Alur fitur 0–8,F3   /   Tagihan,3.17   Bayar sebagian untuk semua tagihan,3,"51B / Uang sekolah, sisa Rp 320.000   ·   TAG-8 TAG-4",7,False
+Alur fitur 0–8,F3   /   Tagihan,3.17   Bayar sebagian untuk semua tagihan,4,"51C / Bayar sisa, terlalu besar   ·   TAG-8",9,False
+Alur fitur 0–8,F3   /   Tagihan,3.17   Bayar sebagian untuk semua tagihan,5,"51AZ / Bayar sebagian, teks 200%   ·   TAG-8 AKSES-3",7,False
+Alur fitur 0–8,F3   /   Tagihan,3.17   Bayar sebagian untuk semua tagihan,6,"51CZ / Terlalu besar, teks 200%   ·   TAG-8 AKSES-3",7,False
+Alur fitur 0–8,F3   /   Tagihan,3.18   Bayar tagihan kartu kredit,1,52 / Kartu kredit   ·   TAG-15 CAT-10,7,False
+Alur fitur 0–8,F3   /   Tagihan,3.18   Bayar tagihan kartu kredit,2,52A / Bayar kartu kredit   ·   TAG-15 CAT-10,10,False
+Alur fitur 0–8,F3   /   Tagihan,3.18   Bayar tagihan kartu kredit,3,52B / Pilih kartu kredit   ·   TAG-15 CAT-10,8,False
+Alur fitur 0–8,F3   /   Tagihan,3.18   Bayar tagihan kartu kredit,4,52C / Kartu kredit lunas   ·   TAG-15 CAT-10,6,False
+Alur fitur 0–8,F3   /   Tagihan,3.18   Bayar tagihan kartu kredit,5,52D / Belum ada kartu kredit   ·   TAG-15 CAT-10,10,False
+Alur fitur 0–8,F3   /   Tagihan,3.18   Bayar tagihan kartu kredit,6,"52Z / Bayar kartu kredit, teks 200%   ·   TAG-15 AKSES-3",9,False
+Alur fitur 0–8,F3   /   Tagihan,"3.19   Dilewati, dihentikan, dan cicilan selesai",1,"53 / Listrik, 19 Des dilewati   ·   TAG-4",8,False
+Alur fitur 0–8,F3   /   Tagihan,"3.19   Dilewati, dihentikan, dan cicilan selesai",2,"53A / Listrik dihentikan, masih terlambat   ·   TAG-16 TAG-4",6,False
+Alur fitur 0–8,F3   /   Tagihan,"3.19   Dilewati, dihentikan, dan cicilan selesai",3,53B / Tagihan dihentikan   ·   TAG-16,7,False
+Alur fitur 0–8,F3   /   Tagihan,"3.19   Dilewati, dihentikan, dan cicilan selesai",4,"53C / Internet, tanggal periode ini diubah   ·   TAG-6",6,False
+Alur fitur 0–8,F3   /   Tagihan,"3.19   Dilewati, dihentikan, dan cicilan selesai",5,53D / Pembayaran tidak bisa dipulihkan   ·   TAG-3 CAT-6,6,False
+Alur fitur 0–8,F3   /   Tagihan,"3.19   Dilewati, dihentikan, dan cicilan selesai",6,"53E / Cicilan motor, 12 dari 12 lunas   ·   TAG-7",10,False
+Alur fitur 0–8,F3   /   Tagihan,"3.19   Dilewati, dihentikan, dan cicilan selesai",7,"53Z / Listrik, dilewati, teks 200%   ·   TAG-4 AKSES-3",9,False
+Alur fitur 0–8,F3   /   Tagihan,3.20   Isian tagihan yang perlu diperbaiki,1,54 / Nominal belum diisi   ·   TAG-1 TAG-6,11,False
+Alur fitur 0–8,F3   /   Tagihan,3.20   Isian tagihan yang perlu diperbaiki,2,54A / Nama belum diisi   ·   TAG-1,12,False
+Alur fitur 0–8,F3   /   Tagihan,3.20   Isian tagihan yang perlu diperbaiki,3,54B / Nama sudah jadi kategori   ·   TAG-10,12,False
+Alur fitur 0–8,F3   /   Tagihan,3.20   Isian tagihan yang perlu diperbaiki,4,54C / Pilih kategori yang sudah ada   ·   TAG-10 TAG-11,18,False
+Alur fitur 0–8,F3   /   Tagihan,3.20   Isian tagihan yang perlu diperbaiki,5,54D / Tagihan memakai kategori yang ada   ·   TAG-10 TAG-11,10,False
+Alur fitur 0–8,F3   /   Tagihan,3.20   Isian tagihan yang perlu diperbaiki,6,54E / Kategori dipakai tagihan   ·   TAG-20 CAT-7,7,False
+Alur fitur 0–8,F3   /   Tagihan,3.20   Isian tagihan yang perlu diperbaiki,7,"54Z / Nominal dan nama kosong, teks 200%   ·   TAG-1 AKSES-3",11,False
+Alur fitur 0–8,F3   /   Tagihan,3.20   Isian tagihan yang perlu diperbaiki,8,"54BZ / Nama sudah jadi kategori, teks 200%   ·   TAG-10 AKSES-3",10,False
+Alur fitur 0–8,F3   /   Tagihan,3.20   Isian tagihan yang perlu diperbaiki,9,"54EZ / Kategori dipakai tagihan, teks 200%   ·   TAG-20 AKSES-3",7,False
 Alur fitur 0–8,F4   /   Kekayaan,4.01   Ringkasan dan saldo,1,01 / Kekayaan pribadi   ·   KAY-1 KEL-14,9,False
 Alur fitur 0–8,F4   /   Kekayaan,4.01   Ringkasan dan saldo,2,13 / Saldo dompet   ·   KAY-1,9,False
 Alur fitur 0–8,F4   /   Kekayaan,4.02   Target tabungan,1,02 / Target tabungan   ·   KAY-2,6,False
