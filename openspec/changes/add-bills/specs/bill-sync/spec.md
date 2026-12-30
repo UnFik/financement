@@ -70,7 +70,7 @@ When two phones make different changes of the same bill or schedule offline, the
 - **THEN** 19 December is paid, the bill is stopped, and the app asks nothing
 
 ### Requirement: One period of a regular record is recorded once on two phones
-The same period of the same schedule SHALL be one item on all phones. When two phones confirm it offline, only one record SHALL count (R-1.1). Equal records SHALL give no question. Different records SHALL give a question.
+The same period of the same schedule SHALL be one item on all phones. When two phones confirm it offline, only one record SHALL count (R-1.1). Equal records SHALL give no question. Different records SHALL give a question. A confirmation against a skip or a stop SHALL never lose the record.
 
 #### Scenario: The same salary
 - **GIVEN** "Rekening Utama" has Rp 1.000.000, and each phone confirms "Gaji" Rp 5.000.000 of 25 December offline
@@ -81,6 +81,21 @@ The same period of the same schedule SHALL be one item on all phones. When two p
 - **GIVEN** the two phones are offline on 25 December 2026
 - **WHEN** each phone shows the waiting period of "Gaji", and the two connect
 - **THEN** there is one waiting period
+
+#### Scenario: Two different amounts
+- **GIVEN** "Rekening Utama" has Rp 1.000.000, HP A confirms 25 December offline with Rp 4.750.000 and HP B with Rp 5.000.000
+- **WHEN** HP B connects first and then HP A connects
+- **THEN** the two phones have one income that counts, a balance of Rp 6.000.000 and a mark, and the app asks which amount is correct (text in work)
+
+#### Scenario: Confirm and skip
+- **GIVEN** HP A confirms 25 December, and HP B skips it offline
+- **WHEN** the two connect in any order
+- **THEN** the income is on the two phones, and the app asks which one is correct (text in work)
+
+#### Scenario: Confirm and stop
+- **GIVEN** HP A confirms 25 December, and HP B stops the schedule offline on 26 December
+- **WHEN** the two connect
+- **THEN** the income is on the two phones, the schedule is stopped, and the app asks nothing
 
 ### Requirement: Each phone gives its own reminders
 Each phone SHALL give reminders by its own permission and local time. When a phone receives a payment, a skip or a change from another phone, it SHALL update its reminders. The server SHALL NOT send a reminder and SHALL NOT know a due date.

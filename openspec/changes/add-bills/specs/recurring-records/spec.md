@@ -48,6 +48,49 @@ On its day, a schedule SHALL give one period with the state "Menunggu". A balanc
 - **WHEN** the user deletes the record
 - **THEN** the balance goes back, and 25 December waits again and can make one record
 
+### Requirement: A user can change the amount at the confirmation
+The confirmation SHALL show the amount of the period, and the user SHALL be able to change it before the record is made (decision 151; screen in work). The new amount SHALL apply only to this record. The schedule and the other periods SHALL keep their amount. The amount SHALL be more than Rp 0 and SHALL follow the limits of an amount in stage 1.
+
+#### Scenario: A lower salary
+- **GIVEN** "Gaji" Rp 5.000.000 waits for 25 October and 25 November 2026, and "Rekening Utama" has Rp 1.000.000
+- **WHEN** the user changes the amount of 25 October to Rp 4.750.000 and confirms
+- **THEN** one income of Rp 4.750.000 has the date 25 October, and "Rekening Utama" has Rp 5.750.000
+- **AND** 25 November still waits with Rp 5.000.000, and the schedule stays Rp 5.000.000
+
+#### Scenario: Close without a confirmation
+- **WHEN** the user changes the amount and closes the panel
+- **THEN** the period waits with Rp 5.000.000, and no balance changes
+
+#### Scenario: An amount of zero
+- **WHEN** the user types Rp 0
+- **THEN** the app makes no record and shows what is wrong next to the amount
+
+### Requirement: A user can skip one period
+"Lewati periode ini" SHALL close only the selected period without a record (decision 151; screen in work). No balance, total or budget SHALL change. The period SHALL NOT wait again. The other periods and the schedule SHALL NOT change.
+
+#### Scenario: The salary did not come
+- **GIVEN** "Gaji" Rp 5.000.000 waits for 25 October and 25 November 2026
+- **WHEN** the user skips 25 October
+- **THEN** only 25 November waits, "Belum masuk saldo" is Rp 5.000.000, and "Transaksi" has no new record
+
+#### Scenario: The next period comes
+- **GIVEN** the user skipped 25 November
+- **WHEN** 25 December 2026 comes
+- **THEN** 25 December waits with Rp 5.000.000, and 25 November does not wait
+
+### Requirement: A user can stop a schedule
+"Hentikan jadwal" SHALL ask for a confirmation (decision 151; screen in work). After the confirmation, no new period SHALL come. A period that already waits SHALL stay until the user confirms or skips it. The confirmed records SHALL stay.
+
+#### Scenario: Stop "Gaji"
+- **GIVEN** today is 21 December 2026, 25 October is confirmed, and 25 November waits
+- **WHEN** the user stops "Gaji" and confirms
+- **THEN** 25 November still waits, 25 October stays in "Transaksi", and no "Berikutnya" is on the page for "Gaji"
+- **AND** no period waits on 25 December
+
+#### Scenario: Keep the schedule
+- **WHEN** the user taps "Kembali" in the panel
+- **THEN** the schedule does not change
+
 ### Requirement: All periods wait after a long time
 When the app was not opened for more than one period, each period SHALL wait separately (R-1.2). The oldest one SHALL be first. The days 29 to 31 SHALL use the rule of a monthly bill (TAG-1).
 

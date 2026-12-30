@@ -11,7 +11,7 @@ After stage 3, a user knows how much money is left for a category, but must reme
 - Installments with a number of payments that stop after the last one.
 - A bill makes its own budget or goes into an existing one. The payment counts in the budget period of its due date.
 - One reminder for each bill at about 09.00 local time, without an amount on the locked screen.
-- "Transaksi rutin": an income or a transfer waits for a confirmation in each period.
+- "Transaksi rutin": an income or a transfer waits for a confirmation in each period. The user can change the amount, skip a period or stop the schedule.
 - Sync of all these parts, with a question when two phones made different changes.
 - **Changes of the behaviour of stages 1 to 3:** "Tagihan", "Transaksi rutin" and "Notifikasi" open the real pages. Beranda has late bills, the row of the week and "Akan datang". A limit can have a part from bills. "Salin dari bulan lalu" copies only the limits of the user. A paid bill at 100% gives no budget warning.
 - **An app of stage 2 or 3 stops its sync** when another phone sends the first bill or schedule. It asks for an update and keeps all its data.
@@ -47,7 +47,7 @@ This change is the row "4. Tagihan" of the table in PRD section 3 (line 460), wi
 | Result in stage 4 | Codes |
 |---|---|
 | Complete | TAG-1 to TAG-12, TAG-14 to TAG-21, R-1.1, R-1.2, TGL-2, TGL-3, TGL-4, TGL-6 |
-| One part only | TAG-13: the full amount in the budget. The report with only the interest needs a debt of stage 5 or the answer to T-1 |
+| One part only | TAG-13: the full amount in the budget. The report with only the interest needs a debt of stage 5 (decision 149) |
 | Complete with this change | UMUM-1: the nearest due date |
 | Tested again for the new data | SINK-1, SINK-2, SINK-4 to SINK-7, SINK-14, CAT-6, CAT-9, CAT-10, ANG-1, ANG-2, ANG-7, ANG-10, R-2.2, R-2.3 |
 | Obeyed, not complete here | UMUM-3, UMUM-5, UMUM-7, TGL-1, TGL-5, PRIV-1, PRIV-7, AKSES-1, AKSES-3, AKSES-5 |
@@ -81,7 +81,8 @@ The number counts the scenarios of the requirements in the row. One scenario can
 | TAG-19 | `bill-schedule` | A user can select one of three schedules; A yearly bill of 29 February uses 28 February in a normal year | 5: The three choices; A one-time bill; 29 February; A vehicle tax; … |
 | TAG-20 | `bill-budgets` | The budget of a one-time bill archives itself | 5: "Servis motor" is paid in time; Paid after the period; … |
 | TAG-21 | `bill-reminders` | Each bill has one reminder with five choices; A one-time bill has no reminder in the past | 6: The default; The examples in the panel; Due in two days; Due today, after 09.00; … |
-| R-1.1 | `recurring-records`, `bill-sync` | A regular record waits for a confirmation; One period of a regular record is recorded once on two phones | 7: The salary comes; Confirm the salary; The same salary; The period appears on the two phones; … |
+| R-1.1 | `recurring-records`, `bill-sync` | A regular record waits for a confirmation; One period of a regular record is recorded once on two phones | 10: The salary comes; Confirm the salary; The same salary; Two different amounts; Confirm and skip; … |
+| R-1, decision 151 | `recurring-records` | A user can change the amount at the confirmation; A user can skip one period; A user can stop a schedule | 7: A lower salary; The salary did not come; Stop "Gaji"; … |
 | R-1.2 | `recurring-records` | All periods wait after a long time | 3: Two periods; Confirm one of the two; … |
 | TGL-2, TGL-6 | `bill-schedule` | A due date is a date without a time | 3: A different time zone; The local date decides; … |
 | TGL-3 | `bill-reminders` | The reminder comes at about 09.00 local time | 4: The app is closed; After a restart; … |
@@ -102,33 +103,34 @@ The number counts the scenarios of the requirements in the row. One scenario can
 | Part | Stage |
 |---|---|
 | Debts, and the principal and interest of an installment that is connected to a debt (KAY-4, KAY-5) | 5 |
-| The report, "Masuk laporan", and the text "Laporan hanya menghitung bunga…" of design screen 10 in group 2.04 | 5 and 6, see T-1 |
+| The report, "Masuk laporan", and the text "Laporan hanya menghitung bunga…" of design screen 10 in group 2.04 | 5 and 6 (decision 149) |
 | Bills in a shared wallet, and the row "Belanja Rumah" on "Notifikasi" | 9 |
 | iPhone reminders | After the MVP. The PRD says that their accuracy is not examined |
 | The app pays a bill or reads a bank account | Not in the PRD. The user pays outside the app |
 | R-5, the money that is left after coming bills, and R-6, a reminder to record | Postponed by the owner (PRD line 717) |
 | More than one reminder for a bill, an own reminder time, a repeated reminder for a late bill | Not in the PRD (TAG-21, TGL-3) |
 | Weekly or other schedules | Not in the PRD (TAG-19) |
-| A reminder for "Transaksi rutin" | Not in the PRD |
+| A reminder for "Transaksi rutin", and a regular expense | Not in the PRD (decision 153). A regular expense is a bill |
+| The deletion of a bill | Decision 154. The user stops the bill |
 
-## Questions for the owner
+## Answers of the owner
 
-Only the owner can answer these questions. The texts are in Indonesian because they go to the owner. The specs use the last column until the answer.
+The owner answered these questions on 30 December 2026. The numbers are the numbers in `KEPUTUSAN.md` on the branch `shared-files`. The question and answer texts are in Indonesian because they come from the owner.
 
-| No. | Pertanyaan | Pilihan | Saran dan alasan | Dipakai sampai dijawab |
-|---|---|---|---|---|
-| T-1 | Cicilan motor Rp620.000 berisi pokok Rp500.000 dan bunga Rp120.000. Fitur Utang baru ada di tahap 5. Di tahap 4, berapa yang dihitung sebagai uang keluar? | A. Rp620.000 penuh dulu, dipisah mulai tahap 5. B. Kolom pokok dan bunga yang boleh dilewati sudah ada di tahap 4. C. Kolom itu wajib diisi | A. PRD sendiri bilang cicilan tanpa catatan utang dihitung penuh. Kalau pokok dipisah sekarang, belum ada utang yang berkurang | A |
-| T-2 | Tagihan yang sudah lunas membuat posnya terpakai 100%. Perlu muncul peringatan anggaran? | A. Tidak, bila pos itu hanya berisi tagihan dan tidak lebih dari batasnya. B. Ya, sama seperti kategori lain | A. Membayar tepat sesuai tagihan itu hasil yang baik. Kalau tidak, setiap tagihan lunas masuk "Perlu ditindak" | A |
-| T-3 | Kalau tagihan bulan ini dilewati, batas anggarannya bagaimana? | A. Batas dari tagihan itu hilang untuk periode ini saja. B. Batas tetap, jadi uangnya terlihat sebagai sisa | A. Tidak ada yang akan dibayar, jadi sisa anggaran tidak terlihat lebih besar dari sebenarnya | A |
-| T-4 | Transaksi rutin boleh untuk jenis apa saja? | A. Pemasukan dan transfer. B. Pemasukan, transfer, dan pengeluaran | A. PRD menyebut gaji dan transfer rutin. Pengeluaran rutin sudah punya Tagihan | A |
-| T-5 | Gaji bulan ini tidak masuk, atau jumlahnya beda. Apa yang bisa dilakukan? | A. Bisa ubah jumlah saat konfirmasi, bisa lewati periode itu, dan bisa hentikan jadwal. B. Hanya konfirmasi. Jumlah diubah lewat catatannya sesudah itu | A. Tanpa "lewati" dan "hentikan", periode yang tidak terjadi menunggu selamanya. Ini tambahan kecil di luar PRD, jadi perlu izin | B |
-| T-6 | Tagihan yang salah dibuat boleh dihapus? PRD hanya punya "Hentikan" | A. Tidak. Pakai "Lewati periode ini", lalu "Hentikan tagihan". B. Ya, hanya bila belum ada pembayaran. C. Ya, selalu | A untuk MVP. Hasilnya hampir sama, dan riwayat tidak bisa hilang | A |
+| No. | Pertanyaan | Jawaban | Keputusan |
+|---|---|---|---|
+| T-1 | Berapa yang dihitung sebagai uang keluar untuk cicilan Rp620.000 dengan pokok Rp500.000 dan bunga Rp120.000? | Rp620.000 penuh dulu. Dipisah mulai tahap 5 | 149 |
+| T-2 | Perlu peringatan anggaran bila tagihan yang lunas membuat posnya terpakai 100%? | Tidak, kecuali lewat batas | 152 |
+| T-3 | Kalau tagihan bulan ini dilewati, batas anggarannya bagaimana? | Hilang untuk periode ini saja | 150 |
+| T-4 | Transaksi rutin boleh untuk jenis apa saja? | Pemasukan dan transfer | 153 |
+| T-5 | Gaji tidak masuk atau jumlahnya beda. Apa yang bisa dilakukan? | Ubah jumlah saat konfirmasi, lewati periode itu, dan hentikan jadwal. Ini tambahan kecil di luar PRD yang diizinkan owner | 151 |
+| T-6 | Tagihan yang salah dibuat boleh dihapus? | Tidak, hentikan saja | 154 |
 
-## Questions for the Tech Lead Manager
+## Decisions of the Tech Lead Manager
 
-The sources have no complete answer, but the owner does not need to decide. The specs use the recommendation.
+The sources have no complete answer, but the owner does not need to decide. The Tech Lead Manager accepted all recommendations on 29 December 2026.
 
-| No. | Question | Recommendation in the specs | Spec |
+| No. | Question | Decision | Spec |
 |---|---|---|---|
 | L-1 | Which date does a payment have? The panel has no date | Today. The user can change the date of the record later | `bill-payments` |
 | L-2 | Can a bill be paid without a record? The PRD says "menawarkan" and "paling banyak satu transaksi", the design has only "Catat pembayaran" and "Batal" | No. A payment always has a record | `bill-payments` |
@@ -196,12 +198,12 @@ After F-10, no reminder comes until the user opens the app again. The specs do n
 
 ## Differences between the documents
 
-This change does not choose between the documents. The last column tells what the specs use until the Tech Lead Manager decides.
+The last column tells what the specs use. The owner decided 1 and 2 (decision 149). The Tech Lead Manager accepted the others on 30 December 2026.
 
 | No. | Difference | Where | Used in the specs |
 |---|---|---|---|
-| 1 | TAG-13 says that the report counts only the interest of Rp 120.000 in stage 4. A paragraph of the PRD says that an installment without its debt counts in full, and debts come in stage 5. The form has no field for the interest | `PRD.md` lines 196, 226 and 232; frame 02 of group 3.01 | The full amount, T-1 |
-| 2 | "Keluar" is Rp 5.628.000 in the design, with only the interest. With the full installment it is Rp 6.128.000 | `design.md` line 286; `screens.csv` line 9 | Rp 6.128.000, T-1 |
+| 1 | TAG-13 says that the report counts only the interest of Rp 120.000 in stage 4. A paragraph of the PRD says that an installment without its debt counts in full, and debts come in stage 5. The form has no field for the interest | `PRD.md` lines 196, 226 and 232; frame 02 of group 3.01 | The full amount, decision 149 |
+| 2 | "Keluar" is Rp 5.628.000 in the design, with only the interest. With the full installment it is Rp 6.128.000 | `design.md` line 286; `screens.csv` line 9 | Rp 6.128.000, decision 149 |
 | 3 | TAG-4 lets the user skip each bill, but an installment has no "Lewati periode ini" | `PRD.md` line 187; `design.md` line 306 | No skip for an installment |
 | 4 | TAG-8 is about each bill, but only the installment has "Bayar sebagian" | `PRD.md` line 191; `screens.csv` lines 640 and 650 | Each bill. The screen for other bills is missing |
 | 5 | A changing amount is "Diisi saat membayar", but the panel of the payment shows Rp 485.000 and has no field | `screens.csv` line 641; `PRD.md` line 201 | The user can type the amount. The screen is missing |
@@ -216,7 +218,7 @@ This change does not choose between the documents. The last column tells what th
 
 ### Screens and texts that are missing
 
-The design team draws them (decision 129). The specs mark them with "(text in work)" or "(screen in work)": the amount of a changing bill at the payment; "Bayar sebagian" for a bill that is not an installment; the card for a credit card bill; the result of a skip in the history; errors of the form and of a payment that is too large; a refused restore; a bill that uses a category; a paid installment 12 of 12; the note about the full installment; two payments or two versions of a bill; the category and the second wallet of a regular record; the bill in the consent; "Notifikasi" without the permission in "Pengaturan".
+The design team draws them (decision 129). The specs mark them with "(text in work)" or "(screen in work)": the amount of a changing bill at the payment; "Bayar sebagian" for a bill that is not an installment; the card for a credit card bill; the result of a skip in the history; errors of the form and of a payment that is too large; a refused restore; a bill that uses a category; a paid installment 12 of 12; the note about the full installment; two payments or two versions of a bill; the category and the second wallet of a regular record; the change of the amount, the skip and the stop of a regular record; two amounts, or a confirmation and a skip, of one period on two phones; the bill in the consent; "Notifikasi" without the permission in "Pengaturan".
 
 ## Impact
 

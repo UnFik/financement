@@ -135,6 +135,11 @@ A change of the start day SHALL NOT remove a limit or make it smaller because th
 - **WHEN** the user opens Beranda and then "Transaksi"
 - **THEN** "Keluar" is Rp 100.000, and the filter shows "25 Nov – 24 Des" with two records and −Rp 100.000
 
+#### Scenario: Beranda shows the dates of the period
+- **GIVEN** the start day is 25 since October 2026, and today is 21 December
+- **WHEN** the user opens Beranda
+- **THEN** the totals have the dates "25 Nov – 24 Des"
+
 #### Scenario: Start day 1
 - **GIVEN** the user did not change the start day
 - **WHEN** the user opens Beranda, "Transaksi" and a wallet after the update of the app
