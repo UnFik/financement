@@ -1,4 +1,5 @@
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { AmountText } from '@/components/AmountText';
 import { AppText } from '@/components/AppText';
 import { IconTile } from '@/components/IconTile';
 import type { IconName } from '@/components/Icon';
@@ -10,6 +11,8 @@ import { formatMoney, negateMoney } from '@/domain/money';
 import { formatDay, t } from '@/i18n';
 import { gap, inset, margin, radius, touchTarget, useTheme } from '@/theme';
 import { isLargeText } from '@/components/largeText';
+
+const PART_MARK = ' · ';
 
 interface TrashRowProps {
   icon: IconName;
@@ -35,6 +38,7 @@ export function TrashRow({ icon, tone, name, detail, days, isDisabled, onRestore
   const { fontScale } = useWindowDimensions();
   const daysLeft = t('trash.daysLeft', { count: days });
   const isStacked = isLargeText(fontScale);
+  const lines = isStacked ? detail.split(PART_MARK) : [detail];
   return (
     <View style={[styles.row, isStacked && styles.stacked]}>
       <View
@@ -45,9 +49,17 @@ export function TrashRow({ icon, tone, name, detail, days, isDisabled, onRestore
         <IconTile name={icon} tone={tone} />
         <View style={styles.beside}>
           <AppText variant="bodyLead">{name}</AppText>
-          <AppText variant="detailCaption" color="muted">
-            {detail}
-          </AppText>
+          {lines.map((line, index) =>
+            lines.length > 1 ? (
+              <AmountText key={index} variant="detailCaption" color="muted">
+                {line}
+              </AmountText>
+            ) : (
+              <AppText key={index} variant="detailCaption" color="muted">
+                {line}
+              </AppText>
+            ),
+          )}
           <AppText variant="detailCaption" color="muted">
             {daysLeft}
           </AppText>

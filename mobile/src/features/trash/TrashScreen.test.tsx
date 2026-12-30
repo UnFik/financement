@@ -13,6 +13,7 @@ import { rupiah } from '@/domain/money';
 import { periodOf } from '@/domain/period';
 import { createTestData, type TestData } from '@/test/createTestData';
 import { createWrapper } from '@/test/renderWithData';
+import { resetWindow, setWindow } from '@/test/setWindow';
 import { TrashScreen } from './TrashScreen';
 
 let context: TestData;
@@ -48,6 +49,22 @@ const transfer = () =>
   });
 
 describe('Tempat sampah', () => {
+  it.each([Math.fround(1.3), 2])(
+    'AKSES-3: keeps each amount of a transfer whole on its own line with text at %d times',
+    async (fontScale) => {
+      await setWindow({ width: 360, height: 640, fontScale });
+      await saveAndDelete(transfer());
+      await open();
+      for (const line of ['Rp\u00a050.000', 'biaya Rp\u00a02.500']) {
+        const text = await screen.findByText(line);
+        expect(text).toHaveProp('numberOfLines', 1);
+        expect(text).toHaveProp('adjustsFontSizeToFit', true);
+      }
+      expect(screen.getByLabelText(/Rp 50\.000 · biaya Rp 2\.500/)).toBeVisible();
+      await resetWindow();
+    },
+  );
+
   it('TGL-1, decision 97: a deletion of a different year has the year', async () => {
     setDay('2026-12-31');
     await saveAndDelete(coffee({ id: 'parking', name: 'Parkir' }));

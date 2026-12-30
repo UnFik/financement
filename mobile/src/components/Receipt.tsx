@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Line, Svg } from 'react-native-svg';
 import { gap, inset, margin, radius, useTheme } from '@/theme';
+import { AmountText } from './AmountText';
 import { AppText } from './AppText';
 import type { IconName } from './Icon';
 import { IconTile, type IconTone } from './IconTile';
@@ -23,6 +24,7 @@ interface ReceiptProps {
 
 const CIRCLE = 76;
 const NOTCH = 22;
+const ONE_AMOUNT = /^\D{0,4}\d[\d.]*$/;
 export function Receipt({ record, picture, amount, type, values, open }: ReceiptProps) {
   const { colors } = useTheme();
   const { fontScale } = useWindowDimensions();
@@ -65,22 +67,25 @@ export function Receipt({ record, picture, amount, type, values, open }: Receipt
         <View style={[styles.notch, canvas]} />
       </View>
       <View style={styles.values}>
-        {values.map(({ label, value }, index) => (
-          <View
-            key={`${index} ${label}`}
-            accessible={!open}
-            accessibilityLabel={open ? undefined : `${label}, ${value}`}
-            style={[
-              isLarge ? styles.stacked : styles.row,
-              index > 0 && [styles.separator, { borderColor: colors.track }],
-            ]}
-          >
-            <AppText color="muted">{label}</AppText>
-            <AppText variant="bodyLabel" style={!isLarge && styles.value}>
-              {value}
-            </AppText>
-          </View>
-        ))}
+        {values.map(({ label, value }, index) => {
+          const ValueText = ONE_AMOUNT.test(value) ? AmountText : AppText;
+          return (
+            <View
+              key={`${index} ${label}`}
+              accessible={!open}
+              accessibilityLabel={open ? undefined : `${label}, ${value}`}
+              style={[
+                isLarge ? styles.stacked : styles.row,
+                index > 0 && [styles.separator, { borderColor: colors.track }],
+              ]}
+            >
+              <AppText color="muted">{label}</AppText>
+              <ValueText variant="bodyLabel" style={!isLarge && styles.value}>
+                {value}
+              </ValueText>
+            </View>
+          );
+        })}
       </View>
     </>
   );
