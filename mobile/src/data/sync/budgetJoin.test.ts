@@ -11,7 +11,16 @@ import { mergeRecords } from './join';
 import { testNames } from './testNames';
 import { listBudgetQuestions } from './budgetQuestions';
 import { takeSyncWarnings } from './syncWarnings';
-import { answer, categoryOf, setLimit, spendIn, type Name } from '@/test/sync/budgets';
+import {
+  answer,
+  budgetPair,
+  categoryOf,
+  limitsOf as limitsOfSides,
+  setLimit,
+  spendIn,
+  type Name,
+} from '@/test/sync/budgets';
+import { lostAnswer } from '@/test/sync/network';
 import { createPhone, mustSync, startSync, startTeam, type Phone } from '@/test/sync/phones';
 
 jest.mock('expo-crypto', () => jest.requireActual('@/data/crypto/webCrypto'));
@@ -187,5 +196,41 @@ describe('a join keeps the budgets of the two sides', () => {
     await mustSync(first, second);
     expect(takeSyncWarnings(first.context)).toEqual([]);
     expect(await first.count('budget_warnings')).toBe(1);
+  });
+});
+
+describe('a start day that a new phone changes before its first sync', () => {
+  const inboxOf = (phone: Phone) => phone.count('sync_inbox');
+
+  async function newPhone() {
+    const limits = { fun: 900_000, travel: 1_100_000 };
+    const { first, credentials, code } = await budgetPair(team, limits);
+    const third = await createPhone('HP C');
+    third.context.setNow('2026-12-21T11:00:00+07:00');
+    await team.join(third, credentials, code);
+    return { first, third };
+  }
+
+  it.each([
+    ['without a connection', () => team.network.goOffline()],
+    ['after a stop of the first sync', () => team.network.on('/v1/copy/changes', lostAnswer)],
+  ])('SINK-7: holds the received items only until the selection, %s', async (_, stop) => {
+    const { first, third } = await newPhone();
+    stop();
+    expect((await third.sync()).code).toBe('failed');
+    await saveStartDay(third.context, 25);
+    team.network.goOnline();
+
+    await mustSync(third, third);
+
+    expect(await third.state()).toBe('join_question');
+    expect(await inboxOf(third)).toBeGreaterThan(0);
+    expect(await limitsOfSides(third)).toEqual({});
+
+    await merge(first, third);
+
+    expect(await inboxOf(third)).toBe(0);
+    expect(await inboxOf(first)).toBe(0);
+    expect(await startDayOf(third)).toEqual(await startDayOf(first));
   });
 });
