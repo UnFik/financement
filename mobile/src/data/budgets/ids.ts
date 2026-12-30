@@ -7,9 +7,9 @@ import type { MoveValues } from '@/domain/budgets/budgetValues';
 const ID_BYTES = 16;
 const TAG_BYTES = 8;
 
-function namedId(name: string, text: string): string {
+export function namedId(name: string, text: string, version: 'v2' | 'v3' = 'v2'): string {
   const bytes = sha256(
-    join(toUtf8(`financement/v2/${name}`), new Uint8Array(1), toUtf8(text)),
+    join(toUtf8(`financement/${version}/${name}`), new Uint8Array(1), toUtf8(text)),
   ).slice(0, ID_BYTES);
   bytes[6] = ((bytes[6] ?? 0) & 0x0f) | 0x80;
   bytes[8] = ((bytes[8] ?? 0) & 0x3f) | 0x80;
