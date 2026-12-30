@@ -56,7 +56,7 @@ export function billInput(
     isChanging,
     amount: draft.amount?.amount === 0 && isChanging ? null : draft.amount,
     budget: choice,
-    addsToLimit: addsToLimit === true,
+    addsToLimit: addsToLimit !== false,
     reminder,
     schedule,
     payments: schedule.kind === 'monthly' ? payments : null,

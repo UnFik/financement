@@ -64,7 +64,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 - [x] 3.8 Save, change, confirm, skip, take a skip back and stop a regular record. Test: each scenario of `recurring-records`, two fast taps, and a confirmation after the record was removed (R-1, R-1.1, R-1.2, D-12)
 - [x] 3.9 Change `docs/architecture.md`. Test: the document agrees with `design.md`
 - [x] 3.10 Let the user archive the category of a finished bill. Test: "Archive the category of a finished bill", the same for a skipped one-time bill and for the last payment of an installment, and a control: 11 of 12 payments keep the refusal (L-14)
-- [ ] 3.11 Save `adds_to_limit` as `true` when the app does not ask. Test: each scenario of "An amount that the user adds goes on top of the bills", and "Tetap" keeps `false` (TAG-11, ANG-9)
+- [x] 3.11 Save `adds_to_limit` as `true` when the app does not ask. Test: each scenario of "An amount that the user adds goes on top of the bills", and "Tetap" keeps `false` (TAG-11, ANG-9)
 - [ ] 3.12 Take the skip away when the user restores the record of a regular period. Test: "Restore the record of a skipped period", and a failed write leaves no part (R-1.2)
 
 ## 4. Sync of the bills (Mobile Developer)

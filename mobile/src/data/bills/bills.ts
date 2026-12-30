@@ -82,7 +82,7 @@ function termValues(
     is_changing: isChanging,
     amount: isChanging && budget.type === 'none' ? null : (amount?.amount ?? null),
     category_id: categoryId,
-    adds_to_limit: budget.type === 'existing' && addsToLimit,
+    adds_to_limit: budget.type !== 'existing' || addsToLimit,
     reminder,
   };
 }
@@ -208,7 +208,7 @@ export function changeBillDue(
     checkDueDate(bill, key, date);
     const request = { budget, name, currentCategoryId: due.categoryId };
     const categoryId = await takeBudget(sql, context, request, builtInNames);
-    const adds = budget.type === 'existing' && addsToLimit;
+    const adds = budget.type !== 'existing' || addsToLimit;
     const fields: DueFields = {
       ...(cleanName(name) !== due.name && { name: cleanName(name) }),
       ...(date !== due.date && { date }),

@@ -1,7 +1,6 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { saveBill, type NewBill } from '@/data/bills/bills';
 import { payBillDue } from '@/data/bills/payments';
-import { saveLimit } from '@/data/budgets/limits';
 import { saveStartDay } from '@/data/budgets/startDay';
 import { builtInIcons } from '@/data/categories/builtInCategories';
 import { saveRecord } from '@/data/records/recordRepository';
@@ -186,17 +185,12 @@ describe('the full amount of an installment', () => {
   });
 
   it('uses the budget with the full amount', async () => {
-    const { data, pay, open } = await createMotorcycle(3, '2026-12-31');
-    await saveLimit(data, {
-      categoryId: 'motorcycle-category',
-      periodStart: parseLocalDate('2026-12-01'),
-      amount: rupiah(620_000),
-    });
+    const { pay, open } = await createMotorcycle(3, '2026-12-31');
     await pay(3, '2026-12-31');
     await open('/budgets/motorcycle-category');
     expect(
       await screen.findByLabelText(
-        /^Cicilan motor, Terpakai 100%, Sisa Rp.0, Terpakai Rp.620\.000 dari/,
+        /^Cicilan motor, Terpakai 100%, Dibayar 31 Des, Sisa Rp.0, Terpakai Rp.620\.000 dari Rp.620\.000$/,
       ),
     ).toBeOnTheScreen();
   });
