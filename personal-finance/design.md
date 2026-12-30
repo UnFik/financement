@@ -69,6 +69,8 @@ Use **Design System** in the same file. The library has 57 sets with 215 variant
 
 **After the skip that is taken back, 30 December 2026:** The file has 950 frames: 17 new, 4 older ones changed. The accessibility audit of the whole file found no issues in Light or Dark. All 7,975 links have an existing target. Nine of the new frames show the text at 200%, 360 wide. A real phone, an emulator and a screen reader were not used.
 
+**After the group of stopped items, 30 December 2026:** The file has 958 frames: 8 new, 17 older ones changed. On 8 of these 17, only the links changed. The accessibility audit of the whole file found no issues in Light or Dark. All 8,054 links have an existing target. Five of the new frames show the text at 200%, 360 wide. A real phone, an emulator and a screen reader were not used.
+
 | Pair | Light | Dark |
 | --- | ---: | ---: |
 | Ink on Canvas | 17.54 | 17.43 |
@@ -289,13 +291,13 @@ Use two columns of 177 × 143 cards with radius 22. The gaps are 10 across and 1
 - **Budget detail:** before payment, mark the limit of a variable bill with **Perkiraan**. It uses the last amount. After payment, show the payment. The budget uses the period of the due date. Laporan uses the payment date (TAG-17). State both in one short note.
 - **Installment:** count the full Rp 620.000 in the budget. In stage 4, **Keluar** counts the full amount too, and one sentence says so. From stage 5, show **Masuk pos** and **Masuk laporan** together. Laporan then counts only the interest, Rp 120.000.
 - **Tambah batas and Ubah batas:** the add button, and **Atur batas** on the empty Anggaran, open an empty Tambah batas. If the category already has a limit in that period, open Ubah batas with its use and one sentence. Never show two limits for one category in one period.
-- **Sample totals:** four categories Rp 6.500.000 and two bill budgets Rp 1.105.000 make Rp 7.605.000. Used: Rp 5.508.000 and Rp 620.000, or 81%. Left: Rp 1.477.000. In stage 4, Beranda shows Rp 6.128.000 out, because it counts the full installment (decision 149). Laporan shows Rp 5.628.000, because it counts only the interest from stage 5.
+- **Sample totals:** four categories Rp 6.500.000 and two bill budgets Rp 1.105.000 make Rp 7.605.000. Used: Rp 5.508.000 and Rp 620.000, or 81%. Left: Rp 1.477.000. In stage 4, Beranda shows Rp 6.128.000 out, because it counts the full installment (decision 149). Beranda of stages 1 and 2 has no bills and shows Rp 5.508.000. Laporan shows Rp 5.628.000, because it counts only the interest from stage 5.
 
 The other Anggaran screens are described in [Detail and form screens](#detail-and-form-screens).
 
 ### Stage 4 bills on 30 December 2026
 
-Thirteen rows got 96 frames for the change `add-bills` (decisions 149 to 155 and 157). See the [screen table, the exact texts and the open points](figcraft/tahap-4/LAYAR-TAHAP-4.md). The same folder has the Light and Dark images.
+Fifteen rows got 104 frames for the change `add-bills` (decisions 149 to 155 and 157). See the [screen table, the exact texts and the open points](figcraft/tahap-4/LAYAR-TAHAP-4.md). The same folder has the Light and Dark images.
 
 | Row | Frames | Requirement |
 | --- | --- | --- |
@@ -305,6 +307,7 @@ Thirteen rows got 96 frames for the change `add-bills` (decisions 149 to 155 and
 | 1.35 | 57 to 57DZ confirm or skip a period | R-1.1, R-1.2, CAT-1, CAT-3, AKSES-3 |
 | 1.36 | 58 to 58AZ stop a schedule | R-1, R-1.1, AKSES-3 |
 | 1.37 | 62 to 62CZ a skipped period that is taken back | R-1.1, AKSES-3 |
+| 1.38 | 58C to 58CZ a stopped schedule on Transaksi rutin | R-1.1, AKSES-3 |
 | 2.13 | 55 to 55Z limits from bills | ANG-10, TAG-11, TAG-12, ANG-9, TAG-8, AKSES-3 |
 | 3.16 | 50A to 50FZ amount at the payment | TAG-18, TAG-2, AKSES-3 |
 | 3.17 | 51 to 51CZ partial payment of each bill | TAG-8, TAG-4, AKSES-3 |
@@ -312,6 +315,7 @@ Thirteen rows got 96 frames for the change `add-bills` (decisions 149 to 155 and
 | 3.19 | 53 to 53Z skipped, stopped and finished bills | TAG-4, TAG-16, TAG-6, TAG-3, CAT-6, TAG-7, AKSES-3 |
 | 3.20 | 54 to 54EZ errors of the bill form | TAG-1, TAG-6, TAG-10, TAG-11, TAG-20, CAT-7, AKSES-3 |
 | 3.21 | 61 to 61CZ a skip of a bill that is taken back | TAG-4, TAG-16, TAG-2, AKSES-3 |
+| 3.22 | 63 to 63BZ a stopped bill on Tagihan, and the menu with large text | TAG-16, TAG-2, AKSES-3 |
 
 - **Amount at the payment (07, 50 to 50F):** the row **Nominal** opens the keypad. Start with the last amount or the estimate. Without one, show **Isi nominal**.
 - **Partial payment (51 to 51C):** every bill can have it. The rest is the maximum, and the error repeats that amount.
@@ -321,6 +325,8 @@ Thirteen rows got 96 frames for the change `add-bills` (decisions 149 to 155 and
 - **Regular record (57 to 58B):** a new amount is for one period only. The wallet of a waiting period cannot change, thus its row has no arrow.
 - **Two phones (59 to 59G):** name the amount, the phone and the time of each version. Show which one the app uses now.
 - **Skip that is taken back (53, 53B, 61 to 61C, 62 to 62C):** the skipped row has the button **Batal lewati**, 114 × 48. One tap does it, with no question. Then show the notice and move the focus of the screen reader to it. A due date after the stop of the bill has no button. A row without this button uses the usual row component.
+- **Stopped items (63, 58B, 58C):** show the group **Dihentikan** last. Each row has an icon, the name and an arrow, with no amount. Do not show the group when it is empty. A stopped bill that is late stays with the late bills (63A).
+- **Menu with large text (63Z, 63AZ, 63BZ):** above 130%, use two rows of 56 dp with the add button in the centre. Put each label to the right of its icon. Let the labels grow to 1.8x, not more. Do not hide a page in another menu. This layout is a design choice and needs approval.
 - **Notifications (60 to 60B):** say that the phone must give the permission. Never promise an exact time.
 
 ### Tagihan

@@ -238,3 +238,10 @@ Tujuh belas layar baru untuk tugas 1.7 (keputusan 157). Gambar dan teksnya ada d
 - Batal lewati periode rutin, baris 1.37 (R-1.1, AKSES-3): 62 86049, 62A 86134, 62B 86212, 62C 86257, 62Z 86310, 62AZ 86356, 62BZ 86399, 62CZ 86421
 - Batal lewati tagihan, baris 3.21 (TAG-4, TAG-16, TAG-2, AKSES-3): 61 85693, 61A 85743, 61B 85800, 61C 85856, 53BZ 85904, 61Z 85932, 61AZ 85962, 61BZ 85995, 61CZ 86023
 - Layar yang diubah: 53 82629, 53B 82715, 53Z 82922, 57E 84507 (tautannya saja)
+
+## Tambahan 30 Desember 2026: grup Dihentikan
+Delapan layar baru untuk tugas 1.8. Gambar dan teksnya ada di `figcraft/tahap-4/LAYAR-TAHAP-4.md`.
+- Jadwal yang dihentikan di daftar, baris 1.38 (R-1.1, AKSES-3): 58C 88129, 58BZ 88160, 58CZ 88198
+- Tagihan yang dihentikan di daftar, baris 3.22 (TAG-16, TAG-2, AKSES-3): 63 87787, 63A 87864, 63Z 87944, 63AZ 88010, 63BZ 88075
+- Layar yang diubah: 58B 84904, dan jumlah Keluar di Beranda 37091, 39846, 40102, 59211, 75073, 75155, 75237, 75319
+- Hanya tautannya: 53A 82680, 53B 82715, 53BZ 85904, 58AZ 84944, 61B 85800, 61BZ 85995, 62B 86212, 62BZ 86399
