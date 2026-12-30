@@ -75,7 +75,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 ## 5. Reminders on Android (Mobile Developer)
 
 - [ ] 5.1 Make the module `mobile/modules/reminders` with one receiver. Test: the manifest of the built app has the receiver and the two permissions, has no permission for exact alarms or vibration, and the size and the start of the app are measured before and after
-- [ ] 5.2 Add the plan, the single alarm and the five reasons to run. Test: JUnit with a fixed clock for "After a restart", "A different time zone", "The phone was off", three bills on one day, a day after the due date, and no reminder two times (TAG-9, D-1 to D-4)
+- [x] 5.2 Add the plan, the single alarm and the five reasons to run. Test: JUnit with a fixed clock for "After a restart", "A different time zone", "The phone was off", three bills on one day, a day after the due date, and no reminder two times (TAG-9, D-1 to D-4)
 - [ ] 5.3 Send the plan at the start, after each write and after each sync. Test: each scenario of "A closed due date gives no reminder" and "Each phone gives its own reminders", and a new bill with a passed time gives nothing (D-6, L-12)
 - [ ] 5.4 Add the state of the permission, the request, the channel and the tap. Test: a refusal changes no bill, and the notification has only the two texts of the spec (TAG-9, PRIV-1)
 
