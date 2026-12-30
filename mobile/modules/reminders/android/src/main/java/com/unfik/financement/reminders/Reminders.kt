@@ -8,6 +8,7 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
+import android.net.Uri
 import android.os.Build
 import java.util.TimeZone
 
@@ -17,6 +18,7 @@ object Reminders {
   private const val ACTION_ALARM = "com.unfik.financement.reminders.ALARM"
   private const val CHANNEL_ID = "bills"
   private const val NOTIFICATION_ID = 1
+  private const val BILLS_LINK = "financement://bills"
 
   @Synchronized
   fun setPlan(context: Context, incoming: List<Reminder>, texts: ReminderTexts) {
@@ -38,6 +40,15 @@ object Reminders {
 
   @Synchronized
   fun plannedIds(context: Context): List<String> = ReminderPlan.ids(read(preferences(context)))
+
+  fun isAllowed(context: Context): Boolean {
+    val manager = notifications(context)
+    if (!manager.areNotificationsEnabled()) {
+      return false
+    }
+    return Build.VERSION.SDK_INT < Build.VERSION_CODES.O ||
+      manager.getNotificationChannel(CHANNEL_ID)?.importance != NotificationManager.IMPORTANCE_NONE
+  }
 
   @Synchronized
   fun run(context: Context) {
@@ -91,8 +102,18 @@ object Reminders {
       .setContentTitle(preferences.getString("title", null))
       .setContentText(preferences.getString("body", null))
       .setVisibility(Notification.VISIBILITY_PUBLIC)
+      .setContentIntent(openBills(context))
+      .setAutoCancel(true)
     notifications(context).notify(NOTIFICATION_ID, builder.build())
   }
+
+  private fun openBills(context: Context) =
+    PendingIntent.getActivity(
+      context,
+      0,
+      Intent(Intent.ACTION_VIEW, Uri.parse(BILLS_LINK)).setPackage(context.packageName),
+      PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+    )
 
   private fun schedule(context: Context, time: Long?) {
     val manager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager

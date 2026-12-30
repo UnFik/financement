@@ -30,6 +30,10 @@ class RemindersModule : Module() {
       Reminders.plannedIds(context())
     }
 
+    AsyncFunction("isAllowed") { ->
+      Reminders.isAllowed(context())
+    }
+
     AsyncFunction("setPlan") { reminders: List<ReminderRecord>, texts: TextsRecord ->
       Reminders.setPlan(
         context(),

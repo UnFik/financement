@@ -1,9 +1,19 @@
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useEffectEvent } from 'react';
-import { AppState } from 'react-native';
+import { AppState, PermissionsAndroid } from 'react-native';
+import type { DataContext } from '@/data/context';
+import {
+  getReminderSettings,
+  setBillReminders,
+  takeFirstQuestion,
+} from '@/data/reminders/reminderSettings';
 import { sendReminderPlan } from '@/data/reminders/reminderSync';
+import type { ReminderDays } from '@/domain/bills/billValues';
 import { t } from '@/i18n';
 import { useData } from './DataProvider';
+import { useRead } from './queries/useRead';
+import { useSend } from './queries/useSend';
+import { useWrite } from './queries/useWrite';
 import { useToday } from './useToday';
 
 function useOnActive(run: () => void) {
@@ -32,4 +42,24 @@ export function useReminderPlan(): void {
     },
   });
   useOnActive(() => void refetch());
+}
+
+export function useReminderSettings() {
+  const query = useRead(['reminderSettings'], getReminderSettings);
+  useOnActive(() => void query.refetch());
+  return query;
+}
+
+export function useSaveReminderSettings() {
+  const context = useData();
+  return useSend((isOn: boolean) => setBillReminders(context, isOn));
+}
+
+async function askOnce(context: DataContext, reminder: ReminderDays | null): Promise<void> {
+  if (!(await takeFirstQuestion(context, reminder))) return;
+  await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS!);
+}
+
+export function useAskForReminders(): (reminder: ReminderDays | null) => void {
+  return useWrite(askOnce).mutate;
 }
