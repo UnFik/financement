@@ -25,6 +25,7 @@ import {
   noFilters,
   toRecordFilter,
 } from './recordFilter';
+import { useBillPayments } from './useBillPayments';
 
 export function RecordsScreen() {
   const { data: history, error } = useStartDayHistory();
@@ -37,6 +38,7 @@ function Records({ history }: { history: StartDayHistory }) {
   const router = useRouter();
   const waiting = useWaiting('record');
   const today = useToday();
+  const payments = useBillPayments();
   const [filters, setFilters] = useState(noFilters);
   const { data, error, isPlaceholderData } = useRecords(
     toRecordFilter(filters, today, history),
@@ -69,6 +71,7 @@ function Records({ history }: { history: StartDayHistory }) {
           <RecordDays
             days={data.days}
             today={today}
+            payments={payments}
             waiting={waiting}
             header={
               <View style={styles.filters}>

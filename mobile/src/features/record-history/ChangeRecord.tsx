@@ -16,6 +16,8 @@ import { amountProblem } from '@/domain/records/entryAmount';
 import { hasEntryInput, type EntryForm, type WalletSide } from '@/domain/records/entryForm';
 import { changeEntry } from '@/domain/records/entryState';
 import type { InputProblems } from '@/domain/records/inputError';
+import { PaymentOverLeftError } from '@/domain/records/paymentErrors';
+import { formatMoney, type Money } from '@/domain/money';
 import type { ExpenseRefund } from '@/data/records/refunds';
 import { useChangeRecord } from '@/hooks/queries/useRecords';
 import { useEntrySave } from '@/hooks/useEntrySave';
@@ -28,6 +30,7 @@ import { margin } from '@/theme';
 import { ChangeFields } from './ChangeFields';
 import { ChangePage } from './ChangePage';
 import { keptParts, refundBlocks } from './refundChange';
+import { useBillPayments } from './useBillPayments';
 
 interface ChangeRecordProps {
   id: string;
@@ -54,10 +57,21 @@ export function ChangeRecord({
   const [panel, setPanel] = useState<EntryPanel | null>(null);
   const [reveal, setReveal] = useState<ScrollReason>();
   const blocks = refundBlocks(start, form, refunds, today);
+  const isPayment = useBillPayments().has(id);
+  const [overLeft, setOverLeft] = useState<{ left: Money; amount: EntryForm['amount'] }>();
   const found = errorTextsOf(problems, form.type);
   const errors = {
     ...found,
-    amount: blocks.amount ?? found.amount,
+    destinationWallet:
+      isPayment && problems.destinationWallet === 'missing'
+        ? t('recordHistory.billNeedsCard')
+        : found.destinationWallet,
+    amount:
+      blocks.amount ??
+      found.amount ??
+      (overLeft?.amount === form.amount
+        ? t('recordHistory.billOverLeft', { amount: formatMoney(overLeft.left) })
+        : undefined),
     category: blocks.category ?? found.category,
     date: blocks.date ?? found.date,
   };
@@ -79,6 +93,12 @@ export function ChangeRecord({
       });
     },
     onProblems: showProblems,
+    onRefused: (error) => {
+      if (!(error instanceof PaymentOverLeftError)) return false;
+      setOverLeft({ left: error.left, amount: form.amount });
+      setReveal({ mark: 'problem' });
+      return true;
+    },
   });
 
   const startAddition = useWalletAddition(wallets, (side, walletId) =>

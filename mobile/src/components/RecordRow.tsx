@@ -30,10 +30,15 @@ export type RowRecord = RowBase &
     | { readonly kind: 'adjustment' }
   );
 
+export interface RowPayment {
+  readonly isCounted: boolean;
+}
+
 export interface RecordRowProps<Row extends RowRecord = RowRecord> {
   record: Row;
   shownAmount: Money;
   detail?: string;
+  payment?: RowPayment;
   isWaiting?: boolean;
   onOpen: (id: string) => void;
 }
@@ -76,14 +81,29 @@ function walletsOf(record: RowRecord): string {
 export const shownRecordId = (record: RowRecord) =>
   record.kind === 'fee' ? record.transferId : record.id;
 
-export function RecordRow({ record, shownAmount, detail, isWaiting, onOpen }: RecordRowProps) {
+function paymentTexts(record: RowRecord, detail: string, payment?: RowPayment) {
+  if (!payment) return { detail };
+  if (!payment.isCounted) return { detail, mark: t('syncBudgets.notCounted') };
+  if (record.kind === 'fee') return { detail };
+  return { detail: t('recordHistory.billDetail', { detail }) };
+}
+
+export function RecordRow({
+  record,
+  shownAmount,
+  detail,
+  payment,
+  isWaiting,
+  onOpen,
+}: RecordRowProps) {
+  const texts = paymentTexts(record, detail ?? walletsOf(record), payment);
   return (
     <ListRow
       {...recordPicture(record)}
       title={recordName(record)}
-      detail={detail ?? walletsOf(record)}
+      detail={texts.detail}
       amount={formatMoney(shownAmount, record.kind === 'transfer' ? 'never' : 'always')}
-      mark={isWaiting ? t('syncQuestions.mark') : undefined}
+      mark={isWaiting ? t('syncQuestions.mark') : texts.mark}
       onPress={() => onOpen(shownRecordId(record))}
     />
   );

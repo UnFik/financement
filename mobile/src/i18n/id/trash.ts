@@ -2,6 +2,7 @@ export const trash = {
   daysLeft: 'Sisa %{count} hari',
   emptyText: 'Transaksi yang dihapus akan muncul di sini.',
   emptyTitle: 'Tidak ada yang dihapus',
+  paidRefused: 'Belum dipulihkan. %{name} %{date} sudah dibayar dengan catatan lain.',
   refund: 'Dana kembali · %{amount}',
   refundRefusedDate: 'Belum dipulihkan. Tanggal dana kembali tidak cocok lagi dengan %{name}.',
   refundRefusedLeft: 'Belum dipulihkan. Untuk %{name}, hanya %{amount} yang masih bisa kembali.',

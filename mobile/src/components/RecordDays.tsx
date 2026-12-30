@@ -9,7 +9,13 @@ import { contentWidth, gap, inset, margin } from '@/theme';
 import { AmountText } from './AmountText';
 import { AppText } from './AppText';
 import { ListRow } from './ListRow';
-import { RecordRow, shownRecordId, type RecordRowProps, type RowRecord } from './RecordRow';
+import {
+  RecordRow,
+  shownRecordId,
+  type RecordRowProps,
+  type RowPayment,
+  type RowRecord,
+} from './RecordRow';
 
 type DayRow<Row extends RowRecord> = Readonly<Pick<RecordRowProps<Row>, 'record' | 'shownAmount'>>;
 
@@ -36,6 +42,7 @@ interface RecordDaysProps<Row extends RowRecord> {
   footer?: ReactElement;
   empty?: ReactElement;
   detailOf?: (record: Row) => string;
+  payments?: ReadonlyMap<string, RowPayment>;
   waiting?: Waiting;
   onOpen: (id: string) => void;
 }
@@ -47,6 +54,7 @@ export function RecordDays<Row extends RowRecord>({
   footer,
   empty,
   detailOf,
+  payments,
   waiting,
   onOpen,
 }: RecordDaysProps<Row>) {
@@ -77,6 +85,7 @@ export function RecordDays<Row extends RowRecord>({
             record={record}
             shownAmount={shownAmount}
             detail={detailOf?.(record)}
+            payment={payments?.get(shownRecordId(record))}
             isWaiting={isWaiting}
             onOpen={isWaiting && waiting ? waiting.open : onOpen}
           />

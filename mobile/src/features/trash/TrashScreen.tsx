@@ -10,12 +10,14 @@ import { PageHeader } from '@/components/PageHeader';
 import { SaveFailed } from '@/components/SaveFailed';
 import type { DeletedRefund } from '@/data/records/refunds';
 import type { WriteEffects } from '@/data/types';
+import { partsOf } from '@/domain/localDate';
 import { formatMoney } from '@/domain/money';
+import { DuePaidError } from '@/domain/records/paymentErrors';
 import { RefundError } from '@/domain/refunds/refundErrors';
 import { useDeletedRecords, useRestoreRecord } from '@/hooks/queries/useRecords';
 import { useDeletedRefunds, useRestoreRefund } from '@/hooks/queries/useRefunds';
 import { useToday } from '@/hooks/useToday';
-import { t } from '@/i18n';
+import { formatDay, t } from '@/i18n';
 import { contentWidth, gap, inset, margin, useTheme } from '@/theme';
 import { recordTrashRow, TrashRow } from './TrashRow';
 
@@ -44,13 +46,18 @@ export function TrashScreen() {
     refund.mutate(id, { onSuccess });
   };
   const isPending = record.isPending || refund.isPending;
+  const paidAgain = record.error instanceof DuePaidError ? record.error : undefined;
   const refusal =
     refund.error instanceof RefundError
       ? refusalOf(
           refund.error,
           refunds.data?.find(({ id }) => id === refund.variables),
         )
-      : undefined;
+      : paidAgain &&
+        t('trash.paidRefused', {
+          name: paidAgain.dueName,
+          date: formatDay(partsOf(paidAgain.dueDate), partsOf(today), 'dayMonth'),
+        });
 
   const rows =
     records.data && refunds.data
@@ -114,7 +121,7 @@ export function TrashScreen() {
         />
       )}
       <SaveFailed
-        error={record.error}
+        error={paidAgain ? null : record.error}
         onRetry={() => record.variables && restoreRecord(record.variables)}
         onClose={record.reset}
       />

@@ -11,6 +11,7 @@ interface EntrySaveOptions<Result> {
   mutation: Pick<UseMutationResult<Result, Error, EntryInput>, 'mutate' | 'isPending'>;
   onSaved: (result: Result) => void;
   onProblems: (problems: InputProblems) => void;
+  onRefused?: (error: Error) => boolean;
 }
 
 export type EntrySave = ReturnType<typeof useEntrySave>;
@@ -21,6 +22,7 @@ export function useEntrySave<Result>({
   mutation: { mutate, isPending },
   onSaved,
   onProblems,
+  onRefused,
 }: EntrySaveOptions<Result>) {
   const [sheet, setSheet] = useState<'opening' | 'failure' | null>(null);
   const [openings, setOpenings] = useState<OpeningDateError['wallets']>([]);
@@ -37,6 +39,8 @@ export function useEntrySave<Result>({
         } else if (error instanceof OpeningDateError) {
           setOpenings(error.wallets);
           setSheet('opening');
+        } else if (onRefused?.(error)) {
+          setSheet(null);
         } else {
           setSheet('failure');
         }

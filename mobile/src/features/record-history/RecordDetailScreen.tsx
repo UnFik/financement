@@ -7,19 +7,23 @@ import { BudgetWarnings, warnedParams } from '@/components/BudgetWarnings';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { ConfirmSheet } from '@/components/ConfirmSheet';
+import { Notice } from '@/components/Notice';
 import { PageHeader } from '@/components/PageHeader';
 import { Receipt } from '@/components/Receipt';
 import { SaveFailed } from '@/components/SaveFailed';
+import { partsOf } from '@/domain/localDate';
 import { sumMoney } from '@/domain/money';
 import { useExpenseRefunds } from '@/hooks/queries/useRefunds';
 import { useDeleteRecord, useRecord } from '@/hooks/queries/useRecords';
-import { t } from '@/i18n';
+import { useToday } from '@/hooks/useToday';
+import { formatDay, t } from '@/i18n';
 import { contentWidth, gap, inset, margin, useTheme } from '@/theme';
 import { deleteQuestion } from './deleteQuestion';
 import { recordDetail } from './recordDetail';
 import { RecordMissing } from './RecordMissing';
 import { RefundList } from './RefundList';
 import { RefundSaved } from './RefundSaved';
+import { useBillPayments } from './useBillPayments';
 
 export function RecordDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -28,6 +32,8 @@ export function RecordDetailScreen() {
   const { data: record, error } = useRecord(id);
   const refunds = useExpenseRefunds(id);
   const deletion = useDeleteRecord();
+  const today = useToday();
+  const payment = useBillPayments().get(id);
   const [isAsking, setIsAsking] = useState(false);
 
   if (error) throw error;
@@ -45,6 +51,13 @@ export function RecordDetailScreen() {
           record.amount.currency,
         )
       : undefined;
+  const paid = payment && {
+    name: payment.billName,
+    date: formatDay(partsOf(payment.dueDate), partsOf(today), 'dayMonth'),
+  };
+  const billValues = paid
+    ? [{ label: t('recordHistory.billRow'), value: t('recordHistory.billValue', paid) }]
+    : [];
   const remove = () =>
     deletion.mutate(id, {
       onSuccess: ({ activated, warnings }) =>
@@ -76,11 +89,14 @@ export function RecordDetailScreen() {
             <RefundSaved wallet={record.wallet.name} refunds={listed} />
             <ActivatedWallets />
             <BudgetWarnings />
+            {paid && !payment.isCounted && (
+              <Notice kind="warning" text={t('recordHistory.billNotCounted', paid)} />
+            )}
             <Receipt
               record={record}
               amount={detail.amount}
               type={detail.type}
-              values={detail.values}
+              values={[...detail.values, ...billValues]}
             />
             {detail.note && (
               <AppText variant="detailCaption" color="muted" style={styles.note}>

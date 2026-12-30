@@ -2,6 +2,13 @@ export const recordHistory = {
   addRecord: 'Catat transaksi',
   adjustAgain: 'Sesuaikan saldo lagi',
   adjustment: 'Penyesuaian saldo',
+  billDetail: '%{detail} · Bayar tagihan',
+  billNeedsCard: 'Ini pembayaran tagihan kartu. Pilih kartu kredit sebagai tujuan.',
+  billNotCounted:
+    'Tidak dihitung dulu. %{name} %{date} sudah dibayar dengan catatan lain, jadi saldo dan total tidak berubah.',
+  billOverLeft: 'Paling banyak %{amount}, sesuai sisa tagihan ini.',
+  billRow: 'Bayar tagihan',
+  billValue: '%{name}, %{date}',
   category: 'Kategori',
   categoryAll: 'Semua kategori',
   categoryAllText: 'Pengeluaran dan pemasukan',
