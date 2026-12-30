@@ -43,7 +43,7 @@ const noPlaces: Places = { place: null, firstPlace: null };
 
 export async function readPlaces(
   sql: Sql,
-  type: 'limit' | 'move' | 'refund',
+  type: 'limit' | 'move' | 'refund' | 'payment',
 ): Promise<ReadonlyMap<string, Places>> {
   const items = await sql.all<{ id: string }>(
     'SELECT DISTINCT item_id AS id FROM sync_versions WHERE type = ?',

@@ -15,6 +15,7 @@ jest.mock('@/data/migrations', () => {
     CREATE VIEW present_records AS SELECT * FROM records WHERE deleted_at IS NULL;
     CREATE VIEW listed_records AS SELECT * FROM present_records;
     CREATE TABLE bills (id TEXT, made_category INTEGER);
+    CREATE TABLE routines (id TEXT);
     ALTER TABLE categories ADD COLUMN auto_archived INTEGER NOT NULL DEFAULT 0;
     CREATE TABLE bill_payments (id TEXT, bill_id TEXT, due_key TEXT, record_id TEXT, total INTEGER,
       is_counted INTEGER, due_date TEXT);
@@ -60,7 +61,7 @@ it('CAT-9: an update from stage 2 keeps the unsent changes and the open question
   ];
   expect(await first.unsent()).toBe(3);
   await driver.execute(
-    `ALTER TABLE categories DROP COLUMN auto_archived; DROP VIEW listed_records; DROP VIEW present_records; DROP TABLE bill_payments; DROP TABLE bills;
+    `ALTER TABLE categories DROP COLUMN auto_archived; DROP VIEW listed_records; DROP VIEW present_records; DROP TABLE bill_payments; DROP TABLE bills; DROP TABLE routines;
      DROP TABLE refunds; DROP TABLE limits;
      DROP TABLE limit_moves; DROP TABLE start_day; DROP TABLE budget_warnings;`,
   );

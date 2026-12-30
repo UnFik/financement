@@ -7,6 +7,11 @@ const ignoredByType: Readonly<Record<string, readonly string[]>> = {
   limit: ['created_at', 'made_in'],
   move: ['created_at'],
   refund: ['created_at'],
+  bill: ['created_at'],
+  due: ['created_at'],
+  payment: ['created_at'],
+  routine: ['created_at'],
+  routine_period: ['created_at'],
 };
 
 function inKeyOrder(value: unknown, ignored: readonly string[]): unknown {

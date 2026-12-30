@@ -92,6 +92,7 @@ describe('an app without budgets stops the sync safely', () => {
     expect(await second.unsent()).toBe(3);
 
     await second.context.database.run('CREATE TABLE bills (id TEXT, made_category INTEGER)');
+    await second.context.database.run('CREATE TABLE routines (id TEXT)');
     await second.context.database.run(
       'ALTER TABLE categories ADD COLUMN auto_archived INTEGER NOT NULL DEFAULT 0',
     );

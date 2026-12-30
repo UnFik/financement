@@ -167,6 +167,9 @@ export async function takeChanges(
       if (type !== 'note') touched.set(`${type}/${id}`, { type, id });
     }
     for (const item of ownItems) touched.set(keyOf(item), item);
+    if (changes.length > 0) {
+      for (const item of await readWaitingLinks(sql)) touched.set(keyOf(item), item);
+    }
     await prepareItems(sql, context, [...touched.values()].sort(inApplyOrder));
     for (const { change, place } of accepted) {
       await takeAccepted(sql, context, access, change, place, touched);
@@ -188,6 +191,12 @@ export async function takeChanges(
     return damaged;
   });
 }
+
+const readWaitingLinks = (sql: Sql) =>
+  sql.all<ItemRef>(
+    `SELECT type, item_id AS id FROM sync_inbox
+     WHERE type IN ('bill', 'due', 'payment', 'routine', 'routine_period')`,
+  );
 
 type Accepted = Extract<ReceivedChange, { code: 'accept' }>;
 

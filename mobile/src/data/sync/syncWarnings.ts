@@ -27,7 +27,7 @@ export async function forgetBudgets(sql: Sql): Promise<void> {
 }
 
 const isSpending = ({ type }: ItemRef) =>
-  type === 'record' || type === 'refund' || type === 'warning';
+  type === 'record' || type === 'payment' || type === 'refund' || type === 'warning';
 
 async function followNewPeriods(sql: Sql, context: SyncContext, before: string): Promise<void> {
   if (JSON.stringify(await readPlan(sql)) === before) return;

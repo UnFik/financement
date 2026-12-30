@@ -459,30 +459,43 @@ export interface PresentNeeds {
   readonly categories: ReadonlySet<unknown>;
   readonly records: ReadonlySet<unknown>;
   readonly limits: ReadonlySet<unknown>;
+  readonly bills: ReadonlySet<unknown>;
+  readonly routines: ReadonlySet<unknown>;
 }
 
 export async function readNeeds(sql: Sql): Promise<PresentNeeds> {
-  const idsOf = async (table: 'wallets' | 'categories' | 'records' | 'limits') =>
-    new Set((await sql.all<{ id: string }>(`SELECT id FROM ${table}`)).map(({ id }) => id));
+  const idsOf = async (
+    table: 'wallets' | 'categories' | 'records' | 'limits' | 'bills' | 'routines',
+  ) => new Set((await sql.all<{ id: string }>(`SELECT id FROM ${table}`)).map(({ id }) => id));
   return {
     wallets: await idsOf('wallets'),
     categories: await idsOf('categories'),
     records: await idsOf('records'),
     limits: await idsOf('limits'),
+    bills: await idsOf('bills'),
+    routines: await idsOf('routines'),
   };
 }
 
 export function hasEachNeed(values: ItemValues, present: PresentNeeds): boolean {
   const parts = (values.parts ?? []) as readonly ItemValues[];
   const fee = (values.fee ?? {}) as ItemValues;
-  const wallets = [values.wallet_id, values.destination_wallet_id, fee.wallet_id];
-  const categories = [values, fee, ...parts].map(({ category_id: id }) => id);
+  const terms = (values.terms ?? []) as readonly ItemValues[];
+  const wallets = [
+    values.wallet_id,
+    values.destination_wallet_id,
+    fee.wallet_id,
+    ...terms.flatMap(({ wallet_id: from, to_wallet_id: to }) => [from, to]),
+  ];
+  const categories = [values, fee, ...parts, ...terms].map(({ category_id: id }) => id);
   const isPresent = (ids: readonly unknown[], known: ReadonlySet<unknown>) =>
     ids.every((id) => typeof id !== 'string' || known.has(id));
   return (
     isPresent(wallets, present.wallets) &&
     isPresent(categories, present.categories) &&
-    isPresent([values.expense_id], present.records) &&
+    isPresent([values.expense_id, values.record_id], present.records) &&
+    isPresent([values.bill_id], present.bills) &&
+    isPresent([values.routine_id], present.routines) &&
     isPresent([values.source_id, values.target_id], present.limits)
   );
 }

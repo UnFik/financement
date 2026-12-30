@@ -24,15 +24,32 @@ const applyOrder = [
   'wallet',
   'category',
   'favorite',
+  'bill',
+  'due',
   'record',
+  'payment',
   'refund',
   'start_day',
   'limit',
   'move',
   'warning',
+  'routine',
+  'routine_period',
 ];
 
-const needingTypes: readonly string[] = ['record', 'refund', 'limit', 'move'];
+const needingTypes: readonly string[] = [
+  'bill',
+  'due',
+  'record',
+  'payment',
+  'refund',
+  'limit',
+  'move',
+  'routine',
+  'routine_period',
+];
+
+const countingTypes: readonly string[] = ['bill', 'due', 'record', 'payment', 'refund'];
 
 export const inApplyOrder = (first: ItemRef, second: ItemRef) =>
   applyOrder.indexOf(first.type) - applyOrder.indexOf(second.type);
@@ -103,7 +120,7 @@ export async function applyItems(
     }
   }
   await removeFromInbox(sql, applied);
-  if (ready.some(({ type }) => type === 'record' || type === 'refund')) await recountRefunds(sql);
+  if (ready.some(({ type }) => countingTypes.includes(type))) await recountRefunds(sql);
 }
 
 const readWaiting = (sql: Sql, items: readonly ItemRef[]) =>

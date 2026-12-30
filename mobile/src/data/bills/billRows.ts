@@ -1,3 +1,4 @@
+import { readPlaces } from '@/data/budgets/rows';
 import type { DataContext } from '@/data/context';
 import type { Sql } from '@/data/database/types';
 import { saveHistory } from '@/data/records/history';
@@ -53,20 +54,16 @@ const toDue = ({ changes, is_skipped, ...values }: DueRow): DueValues => ({
   is_skipped: is_skipped === 1,
 });
 
-const toPayment = ({
-  id,
-  amount,
-  local_date,
-  deleted_at,
-  known,
-  ...values
-}: PaymentRow): BillPayment => ({
+const toPayment = (
+  { id, amount, local_date, deleted_at, known, ...values }: PaymentRow,
+  firstPlace: number | null,
+): BillPayment => ({
   id,
   values: { ...values, known: JSON.parse(known) as string[] },
   amount: Math.abs(amount),
   paidOn: local_date,
   isInTrash: deleted_at !== null,
-  firstPlace: null,
+  firstPlace,
 });
 
 export async function readBills(sql: Sql, id: string | null = null): Promise<BillData[]> {
@@ -86,11 +83,14 @@ export async function readBills(sql: Sql, id: string | null = null): Promise<Bil
      WHERE ?1 IS NULL OR payment.bill_id = ?1 ORDER BY payment.created_at, payment.id`,
     [id],
   );
+  const places = payments.length > 0 ? await readPlaces(sql, 'payment') : null;
   return bills.map((row) => ({
     id: row.id,
     values: toValues(row),
     changes: dues.filter(({ bill_id }) => bill_id === row.id).map(toDue),
-    payments: payments.filter(({ bill_id }) => bill_id === row.id).map(toPayment),
+    payments: payments
+      .filter(({ bill_id }) => bill_id === row.id)
+      .map((payment) => toPayment(payment, places?.get(payment.id)?.firstPlace ?? null)),
   }));
 }
 

@@ -19,6 +19,7 @@ jest.mock('@/data/migrations', () => {
   const standIns = `
     CREATE VIEW listed_records AS SELECT * FROM present_records;
     CREATE TABLE bills (id TEXT, made_category INTEGER);
+    CREATE TABLE routines (id TEXT);
     ALTER TABLE categories ADD COLUMN auto_archived INTEGER NOT NULL DEFAULT 0;
     CREATE TABLE bill_payments (id TEXT, bill_id TEXT, due_key TEXT, record_id TEXT, total INTEGER,
       is_counted INTEGER, due_date TEXT);`;
@@ -61,7 +62,7 @@ it('CAT-9: an update from stage 3 keeps the unsent changes and the limit that wa
   const limits = await limitsOf(first);
 
   await driver.execute(
-    'ALTER TABLE categories DROP COLUMN auto_archived; DROP VIEW listed_records; DROP TABLE bill_payments; DROP TABLE bills;',
+    'ALTER TABLE categories DROP COLUMN auto_archived; DROP VIEW listed_records; DROP TABLE bill_payments; DROP TABLE bills; DROP TABLE routines;',
   );
   await runMigrations(driver, allMigrations);
 
