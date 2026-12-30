@@ -50,6 +50,12 @@ export function useReminderSettings() {
   return query;
 }
 
+export function useAreRemindersBlocked(): boolean {
+  const { data, error } = useReminderSettings();
+  if (error) throw error;
+  return data !== undefined && data.isAvailable && !data.isAllowed;
+}
+
 export function useSaveReminderSettings() {
   const context = useData();
   return useSend((isOn: boolean) => setBillReminders(context, isOn));

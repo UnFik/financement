@@ -10,6 +10,7 @@ import { InputError } from '@/domain/records/inputError';
 import { useData } from '@/hooks/DataProvider';
 import { useBills, useSaveBill } from '@/hooks/queries/useBills';
 import { useClock } from '@/hooks/useClock';
+import { useAskForReminders } from '@/hooks/useReminders';
 import { useToday } from '@/hooks/useToday';
 import { builtInCategoryNames, t } from '@/i18n';
 import { margin } from '@/theme';
@@ -44,6 +45,7 @@ function NewBillForm({ today, history }: { today: LocalDate; history: StartDayHi
   const [ids] = useState(() => ({ bill: context.newId(), category: context.newId() }));
   const [draft, setDraft] = useState(start);
   const saving = useSaveBill(builtInCategoryNames);
+  const askForReminders = useAskForReminders();
   const problems = saving.error instanceof InputError ? saving.error.problems : {};
   const dueDate = firstDueDate(draft.schedule, today);
 
@@ -56,7 +58,12 @@ function NewBillForm({ today, history }: { today: LocalDate; history: StartDayHi
     const reminder = reminderOf(draft, dueDate, moment);
     saving.send(
       { id: ids.bill, ...billInput(draft, ids.category, reminder) },
-      { onSuccess: () => router.dismissTo('/bills') },
+      {
+        onSuccess: () => {
+          askForReminders(reminder);
+          router.dismissTo('/bills');
+        },
+      },
     );
   };
 

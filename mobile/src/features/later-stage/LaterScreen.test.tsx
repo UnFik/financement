@@ -6,7 +6,6 @@ const names = {
   budget: 'Anggaran',
   reports: 'Laporan',
   import: 'Impor transaksi',
-  notifications: 'Notifikasi',
   security: 'Keamanan',
   dataInfo: 'Tentang data',
   aiFeatures: 'Fitur AI',

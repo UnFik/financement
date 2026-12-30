@@ -7,7 +7,6 @@ export const laterParts = {
   camera: 'laterStage.camera',
   dataInfo: 'laterStage.dataInfo',
   import: 'laterStage.import',
-  notifications: 'laterStage.notifications',
   receiptPhotos: 'laterStage.receiptPhotos',
   reports: 'laterStage.reports',
   security: 'laterStage.security',

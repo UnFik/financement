@@ -10,12 +10,14 @@ import { categoryIconTones, isCategoryIconName } from '@/components/categoryIcon
 import { EmptyState } from '@/components/EmptyState';
 import { InfoCard } from '@/components/InfoCard';
 import { ListRow } from '@/components/ListRow';
+import { Notice } from '@/components/Notice';
 import { PageHeader } from '@/components/PageHeader';
 import { SectionHeading } from '@/components/SectionHeading';
 import type { DueState } from '@/domain/bills/dueStates';
 import { formatMoney } from '@/domain/money';
 import { useBills } from '@/hooks/queries/useBills';
 import { useCategories } from '@/hooks/queries/useCategories';
+import { useAreRemindersBlocked } from '@/hooks/useReminders';
 import { useToday } from '@/hooks/useToday';
 import { t } from '@/i18n';
 import { contentWidth, gap, inset, margin, useTheme } from '@/theme';
@@ -38,6 +40,7 @@ export function BillsScreen() {
   const today = useToday();
   const { data, error } = useBills();
   const categories = useCategories();
+  const areRemindersBlocked = useAreRemindersBlocked();
   if (error) throw error;
   if (categories.error) throw categories.error;
 
@@ -97,6 +100,14 @@ export function BillsScreen() {
               </AppText>
               <AmountText variant="titlePage">{formatMoney(groups.unpaid)}</AmountText>
             </View>
+            {areRemindersBlocked && (
+              <Notice
+                kind="warning"
+                icon="bellOff"
+                title={t('reminders.offTitle')}
+                text={t('reminders.offText')}
+              />
+            )}
             {groups.late.map((item) => (
               <Card key={`${item.bill.id} ${item.due.key}`} background="warm">
                 {row(item, lateLine(item.due, today), true)}

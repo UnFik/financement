@@ -18,12 +18,12 @@ import { useOpenQuestion } from '@/hooks/queries/useQuestions';
 import { useRoutines } from '@/hooks/queries/useRoutines';
 import { useStartDayHistory } from '@/hooks/queries/useStartDay';
 import { useSyncStatus } from '@/hooks/queries/useSyncState';
+import { useReminderSettings } from '@/hooks/useReminders';
 import { useToday } from '@/hooks/useToday';
 import { t } from '@/i18n';
 import { contentWidth, gap, inset, margin, radius, useTheme } from '@/theme';
 
-type LaterRow =
-  'aiFeatures' | 'dataInfo' | 'import' | 'notifications' | 'receiptPhotos' | 'security';
+type LaterRow = 'aiFeatures' | 'dataInfo' | 'import' | 'receiptPhotos' | 'security';
 
 type AccountPagePath = '/account/data' | '/account/security';
 
@@ -56,9 +56,14 @@ export function SettingsScreen() {
   const today = useToday();
   const { data: routines = [], error: routineError } = useRoutines();
   const waitingRecords = routines.flatMap((routine) => waitingPeriods(routine, today)).length;
+  const { data: reminders, error: reminderError } = useReminderSettings();
+  const permission = reminders?.isAvailable
+    ? t(reminders.isAllowed ? 'reminders.allowed' : 'reminders.refused')
+    : undefined;
+  const isRefused = reminders?.isAvailable === true && !reminders.isAllowed;
   const startDayText =
     startDays && t('settings.startDayValue', { day: selectedStartDay(startDays) });
-  const error = accountError ?? syncError ?? startDayError ?? routineError;
+  const error = accountError ?? syncError ?? startDayError ?? routineError ?? reminderError;
   if (error) throw error;
   const isSignedIn = account != null && account.endReason === null;
 
@@ -106,7 +111,14 @@ export function SettingsScreen() {
                 : router.navigate('/start-day')
             }
           />
-          {later('notifications', 'phone', 'lilac')}
+          <ListRow
+            title={t('settings.notifications')}
+            detail={permission}
+            icon={isRefused ? 'bellOff' : 'bell'}
+            tone={isRefused ? 'orange' : 'lilac'}
+            hasArrow
+            onPress={() => router.navigate('/notifications')}
+          />
           <ListRow
             title={t('settings.categories')}
             detail={

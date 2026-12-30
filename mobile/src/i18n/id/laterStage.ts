@@ -5,7 +5,6 @@ export const laterStage = {
   camera: 'Kamera',
   dataInfo: 'Tentang data',
   import: 'Impor transaksi',
-  notifications: 'Notifikasi',
   receiptPhotos: 'Simpan foto struk',
   reports: 'Laporan',
   security: 'Keamanan',

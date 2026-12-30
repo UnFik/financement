@@ -32,6 +32,7 @@ async function show({
     {
       settings: SettingsScreen,
       'later/[part]': Page,
+      notifications: Page,
       'start-day': Page,
       'categories/index': Page,
       'account/sign-in': Page,
@@ -49,7 +50,6 @@ describe('SettingsScreen', () => {
   });
 
   it.each([
-    ['Notifikasi', 'notifications'],
     ['Impor transaksi', 'import'],
     ['Fitur AI', 'aiFeatures'],
     ['Simpan foto struk', 'receiptPhotos'],
@@ -60,6 +60,12 @@ describe('SettingsScreen', () => {
     await fireEvent.press(await row(`${name}, Tahap berikutnya`));
     expect(screen).toHavePathname(`/later/${part}`);
     await testRouter.back('/settings');
+  });
+
+  it('UMUM-7: "Notifikasi" shows no state on a phone without reminders and opens the real page', async () => {
+    await show();
+    await fireEvent.press(await row('Notifikasi'));
+    expect(screen).toHavePathname('/notifications');
   });
 
   it('TGL-5: "Awal bulan" shows the day 1 and opens its page', async () => {

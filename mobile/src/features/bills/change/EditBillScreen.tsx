@@ -17,6 +17,7 @@ import { billInput, firstDueDate, type BillDraft } from '@/features/bills/form/b
 import { FormPage } from '@/features/bills/form/FormPage';
 import { useData } from '@/hooks/DataProvider';
 import { useBills, useChangeBill, useChangeBillDue, useStopBill } from '@/hooks/queries/useBills';
+import { useAskForReminders } from '@/hooks/useReminders';
 import { useToday } from '@/hooks/useToday';
 import { builtInCategoryNames, t } from '@/i18n';
 import { gap, margin } from '@/theme';
@@ -64,6 +65,7 @@ function EditForm({ bill, dueKey, today, history }: EditFormProps) {
   const changing = useChangeBill(builtInCategoryNames);
   const changingDue = useChangeBillDue(builtInCategoryNames);
   const stopping = useStopBill();
+  const askForReminders = useAskForReminders();
 
   const { due, start } = edited;
   const isOnce = start.schedule.kind === 'once';
@@ -81,6 +83,7 @@ function EditForm({ bill, dueKey, today, history }: EditFormProps) {
   };
   const options = {
     onSuccess: () => {
+      askForReminders(draft.reminder ?? null);
       setChoosing(false);
       router.back();
     },
