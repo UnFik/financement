@@ -122,7 +122,7 @@ Rule 2 keeps the history when a term or a stop removes the date.
 
 **Example.** "Internet", day 25, from `2026-11`. The user changes 25 December to day 28 with "Periode ini saja". The key stays `2026-12`, its date is 28 December, and `2027-01` stays 25 January.
 
-**The list.** "Akan jatuh tempo" has each open date whose budget period started, and the first open date after them (L-5). The app calculates the period with the start days of stage 3. It calculates only up to the end of the next period, and for the reminders up to 400 days.
+**The list.** "Akan jatuh tempo" has two kinds of dates that are not late: each open date whose budget period started, and the first open date of the bill (L-5). Thus 19 January is not in the list on 24 December while 19 December is open, and it is in the list after the payment or the skip of 19 December. A first open date far in the future is also in the list. The search for it has no last day, because the terms give the next key directly. The app calculates the period with the start days of stage 3. All other dates are calculated only up to the end of the current period, and for the reminders up to 400 days.
 
 Not used:
 
@@ -160,7 +160,13 @@ A new kind is a new term with its own `first`. The change from "Sekali" to "Bula
 | 4 | "Berubah" and a full payment | The amount of the record of this payment. A changed record thus changes the due date |
 | 5 | "Berubah" and no payment | The estimate |
 
-The estimate is the amount of the newest due date before it that has a payment. If the term has a typed estimate and no payment is after the start of the term, it is the typed estimate. If there is none, the amount is not known, and the limit gets nothing.
+The estimate comes from the first of these that exists:
+
+1. The amount of the newest due date with a payment that is before this one and not before the start of its term.
+2. The typed estimate of its term.
+3. The amount of the newest due date with a payment before the start of its term.
+
+A payment of a later due date never changes the estimate of an earlier one. If there is none, the amount is not known, and the limit gets nothing.
 
 For row 1 with "Berubah", a later payment replaces the own amount, because the typed amount is the real one (TAG-18).
 
@@ -271,7 +277,7 @@ When the app does not ask, `adds_to_limit` is `false`. A limit that the user typ
 
 **Copy and delete.** "Salin dari bulan lalu" copies the part of the user (L-8). "Hapus batas" removes it, and the limit is the sum of the bills again.
 
-**Warnings.** The id of a warning uses the calculated `limitId`, so it needs no row in `limits`. A limit that has only bills gives no warning while the use is not higher than the limit (decision 152).
+**Warnings.** The id of a warning uses the calculated `limitId`, so it needs no row in `limits`. A category gives no warning while its limit and its use come only from bills and the use is not higher than the limit (decision 152). One expense that pays no bill, or a limit of the user, gives the usual warnings at 80% and 100% again. "Perlu ditindak" uses the same rule.
 
 **A new start day.** The bills are calculated again for the new periods. Each date is in one period. The start days of stage 3 never change a past period, so a past sum stays.
 
@@ -329,7 +335,7 @@ Stage 5 can add its own item with the id of the bill and the id of the debt. `bi
 
 `records` is not made again, so its data and its indexes do not move. The migration runs in one transaction. A stop at each step gives the old database.
 
-The reads must keep the speed of task 3.9 of stage 3: the new part of the view looks up one row with an index for each record.
+The reads must keep the speed of task 3.9 of stage 3. The new part of the view reads the payments that do not count one time, with the partial index `bill_payments_not_counted`, and compares each record with this short list. A lookup for each record is approximately two times slower with 5,000 records. `transfer_id` can be `NULL`, and the view keeps these rows.
 
 ### 15. The reminders have their own small module (D-1, D-2, D-3)
 
@@ -361,7 +367,7 @@ The page of Android about these messages permits them for an app that uses alarm
 
 - The app calculates the plan again and sends it as a whole: at the start, when it comes to the front, after each write that can change a bill, and after each sync. A paid, skipped, changed or stopped due date is then not in the plan. If its notification is visible, the module removes it.
 - The plan has the reminders of the next 400 days. A monthly bill thus continues for more than one year without the app. A yearly bill has at least its next date.
-- A reminder whose time already passed enters the plan only if it was in the plan before with the same id and was not shown. A new bill, a payment that the user took back and a new installation thus give no late reminder (L-12).
+- A reminder whose time already passed enters the plan only if it was in the plan before with the same id. It stays there until its due date passes or the due date is closed, so its visible notification stays while the bill is open. The module remembers which reminders it showed and shows none two times. A new bill, a payment that the user took back and a new installation thus give no late reminder (L-12).
 - A payment on HP A removes the reminder on HP B only after HP B has a sync. If HP B is offline, it shows the reminder. The spec permits this.
 - After some months without use, Android can take the permission back and stop the app (F-9). After a forced stop, no reminder comes until the user opens the app (F-10). The app cannot change this. "Notifikasi" shows the true state when it opens.
 
