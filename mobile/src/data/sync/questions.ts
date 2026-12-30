@@ -1,6 +1,7 @@
-import type { DataContext } from '@/data/context';
+import { todayOf, type DataContext } from '@/data/context';
 import type { Sql } from '@/data/database/types';
 import { saveHistory } from '@/data/records/history';
+import { readRoutineOfRecord, type RoutinePeriodOfRecord } from '@/data/routines/routineRows';
 import type { SyncedEntity } from '@/data/types';
 import type { Version } from '@/domain/sync/versions';
 import { isSameValue, type ItemValues } from '@/domain/sync/values';
@@ -29,12 +30,18 @@ export interface QuestionVersion {
   readonly isThisPhone: boolean;
 }
 
-export interface Question {
-  readonly item: QuestionItem;
+export interface BillItem {
+  readonly type: 'bill' | 'due' | 'routine' | 'routine_period';
+  readonly id: string;
+}
+
+export interface Question<Item = QuestionItem> {
+  readonly item: Item;
   readonly shownId: string;
   readonly versions: readonly QuestionVersion[];
   readonly hasDeletion: boolean;
   readonly differences: readonly string[];
+  readonly routine?: RoutinePeriodOfRecord;
 }
 
 export interface BudgetItem {
@@ -42,7 +49,7 @@ export interface BudgetItem {
   readonly id: string;
 }
 
-type ChoosableItem = QuestionItem | BudgetItem;
+type ChoosableItem = QuestionItem | BudgetItem | BillItem;
 
 export interface Selection {
   readonly item: ChoosableItem;
@@ -52,6 +59,7 @@ export interface Selection {
 
 export type SelectionResult = 'saved' | 'changed' | 'not_ready';
 
+const needingTypes: readonly string[] = ['record', 'bill', 'due', 'routine', 'routine_period'];
 const ignoredFields = ['updated_at', 'last_used_at', 'created_at', 'made_in'];
 
 function differencesOf(versions: readonly QuestionVersion[]): string[] {
@@ -115,11 +123,14 @@ export async function listQuestionItems({
   return (await readQuestions<QuestionItem>(database, listedTypes)).map(({ item }) => item);
 }
 
-export async function listQuestions(context: SyncContext): Promise<Question[]> {
+export async function readVersionQuestions<Item extends QuestionItem | BillItem>(
+  context: SyncContext,
+  types: readonly Item['type'][],
+) {
   const { database } = context;
   await prepareWaitingEdits(context);
   const phoneOf = await readPhoneNames(database);
-  return (await readQuestions<QuestionItem>(database, listedTypes)).flatMap(({ item, known }) => {
+  return (await readQuestions<Item>(database, types)).flatMap(({ item, known }) => {
     const { shown, open } = known.resolution;
     if (!shown) return [];
     const versions = distinct(open).map(({ id, kind, phone }): QuestionVersion => {
@@ -130,16 +141,29 @@ export async function listQuestions(context: SyncContext): Promise<Question[]> {
         ...phoneOf(phone),
       };
     });
-    return [
-      {
-        item,
-        shownId: versions.find(({ id }) => id === shown.id)?.id ?? versions[0]?.id ?? shown.id,
-        versions,
-        hasDeletion: versions.some(({ kind }) => kind === 'deleted'),
-        differences: differencesOf(versions),
-      },
-    ];
+    const question: Question<Item> = {
+      item,
+      shownId: versions.find(({ id }) => id === shown.id)?.id ?? versions[0]?.id ?? shown.id,
+      versions,
+      hasDeletion: versions.some(({ kind }) => kind === 'deleted'),
+      differences: differencesOf(versions),
+    };
+    return [question];
   });
+}
+
+export async function listQuestions(context: SyncContext): Promise<Question[]> {
+  const questions = await readVersionQuestions<QuestionItem>(context, listedTypes);
+  const today = todayOf(context);
+  const shown: Question[] = [];
+  for (const question of questions) {
+    const routine =
+      question.item.type === 'record'
+        ? await readRoutineOfRecord(context.database, today, question.item.id)
+        : null;
+    shown.push(routine ? { ...question, routine } : question);
+  }
+  return shown;
 }
 
 const withoutFee = ({ fee, ...values }: ItemValues) => values;
@@ -181,7 +205,9 @@ async function selectValues(
 ): Promise<SelectionResult> {
   const found = contents.get(chosen.id)?.values;
   if (!found) return 'not_ready';
-  if (item.type === 'record' && !hasEachNeed(found, await readNeeds(sql))) return 'not_ready';
+  if (needingTypes.includes(item.type) && !hasEachNeed(found, await readNeeds(sql))) {
+    return 'not_ready';
+  }
   const values = { ...found, updated_at: context.now() };
   for (const { id, key } of distinct(open)) {
     const other = contents.get(id)?.values;

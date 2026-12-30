@@ -25,6 +25,7 @@ const nothing = {
   isWarningUnsent: false,
   questions: [],
   budgetQuestions: [],
+  billQuestions: [],
   problems: [],
   notices: [],
 };

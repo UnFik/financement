@@ -31,17 +31,23 @@ async function readWithFee(sql: Sql, id: string) {
   return { row: record.row, records: fee ? [record, fee] : [record] };
 }
 
-export function deleteRecord(context: DataContext, id: string): Promise<WriteEffects> {
-  return context.database.write(async (sql) => {
-    const { row, records } = await readWithFee(sql, id);
-    if (row.deleted_at !== null) return noEffects;
-    const deletion = { deleted_at: context.now(), deleted_date: todayOf(context) };
-    const walletIds = [row.wallet_id, row.destination_wallet_id];
-    return writeWithWallets(sql, context, { walletIds }, async () => {
-      for (const record of records) await updateRecord(sql, context, record, deletion);
-      await deleteWithExpense(sql, context, id, deletion);
-    });
+export async function deleteRecordIn(
+  sql: Sql,
+  context: DataContext,
+  id: string,
+): Promise<WriteEffects> {
+  const { row, records } = await readWithFee(sql, id);
+  if (row.deleted_at !== null) return noEffects;
+  const deletion = { deleted_at: context.now(), deleted_date: todayOf(context) };
+  const walletIds = [row.wallet_id, row.destination_wallet_id];
+  return writeWithWallets(sql, context, { walletIds }, async () => {
+    for (const record of records) await updateRecord(sql, context, record, deletion);
+    await deleteWithExpense(sql, context, id, deletion);
   });
+}
+
+export function deleteRecord(context: DataContext, id: string): Promise<WriteEffects> {
+  return context.database.write((sql) => deleteRecordIn(sql, context, id));
 }
 
 async function bringBack(

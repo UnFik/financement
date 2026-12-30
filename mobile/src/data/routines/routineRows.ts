@@ -3,7 +3,7 @@ import type { Sql } from '@/data/database/types';
 import { saveHistory } from '@/data/records/history';
 import type { MonthKey } from '@/domain/bills/billValues';
 import type { RoutineData, RoutinePeriodValues, RoutineValues } from '@/domain/bills/routines';
-import { addMonths, monthOf } from '@/domain/bills/schedule';
+import { addMonths, dateOfKey, monthOf, termAt } from '@/domain/bills/schedule';
 import { DomainError } from '@/domain/errors';
 import type { LocalDate } from '@/domain/localDate';
 import { routinePeriodId, routineRecordId } from './ids';
@@ -116,4 +116,32 @@ export async function savePeriodRow(
     [id, routine_id, period_key, Number(is_skipped), created_at, updated_at],
   );
   await saveHistory(sql, context, { entity: 'routine_period', id, before: before ?? null, after });
+}
+
+export interface RoutinePeriodOfRecord {
+  readonly routineId: string;
+  readonly key: MonthKey;
+  readonly type: RoutineValues['type'];
+  readonly name: string;
+  readonly date: LocalDate;
+}
+
+export async function readRoutineOfRecord(
+  sql: Sql,
+  today: LocalDate,
+  recordId: string,
+): Promise<RoutinePeriodOfRecord | null> {
+  for (const { id, values, recordedKeys } of await readRoutines(sql, today)) {
+    const key = recordedKeys.find((recorded) => routineRecordId(id, recorded) === recordId);
+    if (!key) continue;
+    const term = termAt(values.terms, key);
+    return {
+      routineId: id,
+      key,
+      type: values.type,
+      name: term.name,
+      date: dateOfKey(term, key),
+    };
+  }
+  return null;
 }

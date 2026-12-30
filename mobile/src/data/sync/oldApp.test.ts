@@ -94,6 +94,12 @@ describe('an app without budgets stops the sync safely', () => {
     await second.context.database.run('CREATE TABLE bills (id TEXT, made_category INTEGER)');
     await second.context.database.run('CREATE TABLE routines (id TEXT)');
     await second.context.database.run(
+      'CREATE TABLE bill_dues (id TEXT, bill_id TEXT, due_key TEXT, is_skipped INTEGER)',
+    );
+    await second.context.database.run(
+      'CREATE TABLE routine_periods (id TEXT, routine_id TEXT, period_key TEXT, is_skipped INTEGER)',
+    );
+    await second.context.database.run(
       'ALTER TABLE categories ADD COLUMN auto_archived INTEGER NOT NULL DEFAULT 0',
     );
     await second.context.database.run(
