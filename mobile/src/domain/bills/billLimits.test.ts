@@ -1,8 +1,11 @@
+import { budgetUse } from '@/domain/budgets/budgetUse';
+import { noWarnings, warningAfter } from '@/domain/budgets/budgetWarning';
 import { rupiah, zeroMoney } from '@/domain/money';
 import { periodAt, type Period, type StartDayHistory } from '@/domain/period';
 import type { LocalDate } from '@/domain/localDate';
 import type { BillData, BillPayment } from './billDues';
 import type { BillTerm, DueValues, MonthKey } from './billValues';
+import { lateDues } from './billList';
 import { dueStates } from './dueStates';
 import {
   amountToGive,
@@ -10,8 +13,11 @@ import {
   billBudgetTotals,
   billMoveOffer,
   billShares,
+  budgetsThatNeedAction,
+  categoriesWithOtherExpense,
   offersLimit,
   usedInPeriod,
+  warningLevel,
   type BillBudget,
   type DatedExpense,
   type UserLimit,
@@ -114,6 +120,7 @@ const read = ({ bills = [], limits = [], expenses = [], period = NOVEMBER }: Rea
       period,
     ),
     usedInPeriod(expenses, [], period),
+    categoriesWithOtherExpense(expenses, period),
   );
 
 const of = (budgets: readonly BillBudget[], categoryId: string) =>
@@ -127,6 +134,7 @@ const motor = billOf({ id: 'motor', day: 30, amount: 620_000, from: '2026-11' })
 describe('limit from bills', () => {
   it('TAG-10: a new bill gives its amount to the period of its due date', () => {
     expect(of(read({ bills: [listrik] }), 'listrik')?.limit).toEqual(rupiah(485_000));
+    expect(billBudgetTotals(read({ bills: [listrik] })).total.limit).toEqual(rupiah(485_000));
   });
 
   it('TAG-14: a yearly bill adds its full amount to one period', () => {
@@ -381,5 +389,222 @@ describe('new start day', () => {
   it('R-2.3: from day 1 to day 25 keeps each date in one period', () => {
     expect(sum('2026-12-21')).toEqual(rupiah(485_000));
     expect(sum('2026-12-25')).toEqual(rupiah(1_105_000));
+  });
+});
+
+describe('limit of a changing bill before its first amount', () => {
+  it('TAG-18: uses the typed estimate of a new bill', () => {
+    const bill = billOf({
+      id: 'motor',
+      day: 31,
+      amount: 620_000,
+      term: { is_changing: true },
+    });
+
+    expect(read({ bills: [bill], period: DECEMBER })[0]).toMatchObject({
+      limit: rupiah(620_000),
+      isEstimate: true,
+    });
+  });
+});
+
+describe('period of a payment', () => {
+  it('TAG-17: the payment of 25 December counts in the period from 25 December', () => {
+    const history: StartDayHistory = [
+      { startDay: 25, from: '2026-01-25', transitionStart: '2026-01-01' },
+    ];
+    const spent = [expense('internet', 350_000, '2026-12-21', '2026-12-25')];
+
+    expect(periodAt('2026-12-25', history)).toEqual(DECEMBER);
+    expect(usedInPeriod(spent, [], DECEMBER).get('internet')).toEqual(rupiah(350_000));
+    expect(usedInPeriod(spent, [], NOVEMBER).size).toBe(0);
+  });
+
+  it('TAG-18: the real amount of a changing bill is all used', () => {
+    const bill = billOf(
+      { id: 'listrik', day: 19, amount: 485_000, term: { is_changing: true } },
+      { payments: [payment('listrik', '2026-12', 512_000)] },
+    );
+    const [budget] = read({
+      bills: [bill],
+      expenses: [expense('listrik', 512_000, '2026-12-21', '2026-12-19')],
+    });
+
+    expect(budget).toMatchObject({ limit: rupiah(512_000), isEstimate: false });
+    expect(budgetUse(budget!)).toMatchObject({ used: rupiah(512_000), left: zeroMoney });
+  });
+});
+
+describe('warnings of a budget with bills', () => {
+  const paid = { ...listrik, payments: [payment('listrik', '2026-12', 485_000)] };
+  const billExpense = expense('listrik', 485_000, '2026-12-21', '2026-12-19');
+  const warningOf = (read: BillBudget) =>
+    warningAfter(noWarnings, warningLevel(read), 'record').warning;
+
+  it('ANG-2: gives no warning when a bill uses all of its own budget', () => {
+    const [budget] = read({ bills: [paid], expenses: [billExpense] });
+
+    expect(budgetUse(budget!)).toMatchObject({ percentage: 100, left: zeroMoney });
+    expect(warningOf(budget!)).toBeNull();
+    expect(warningAfter(noWarnings, warningLevel(budget!), 'record').state).toEqual(noWarnings);
+  });
+
+  it('ANG-2: gives no warning for a part of 80% or more', () => {
+    const [budget] = read({
+      bills: [listrik],
+      expenses: [expense('listrik', 400_000, '2026-12-21', '2026-12-19')],
+    });
+
+    expect(warningOf(budget!)).toBeNull();
+  });
+
+  it('ANG-2: gives a warning when only bills use more than the limit', () => {
+    const [budget] = read({
+      bills: [paid],
+      expenses: [expense('listrik', 500_000, '2026-12-21', '2026-12-19')],
+    });
+
+    expect(warningOf(budget!)).toBe('reached');
+  });
+
+  it('ANG-2: gives the usual warnings after one expense that pays no bill', () => {
+    const other = (amount: number) =>
+      read({ bills: [listrik], expenses: [expense('listrik', amount)] })[0]!;
+    const over = read({ bills: [paid], expenses: [billExpense, expense('listrik', 40_000)] })[0]!;
+    const full = read({
+      bills: [listrik],
+      expenses: [
+        expense('listrik', 400_000, '2026-12-21', '2026-12-19'),
+        expense('listrik', 85_000),
+      ],
+    })[0]!;
+
+    expect(warningOf(other(400_000))).toBe('near');
+    expect(warningOf(full)).toBe('reached');
+    expect(warningOf(over)).toBe('reached');
+  });
+
+  it('ANG-2: an expense of a different period keeps the budget without a warning', () => {
+    const [budget] = read({
+      bills: [paid],
+      expenses: [billExpense, expense('listrik', 40_000, '2026-11-24')],
+    });
+
+    expect(warningOf(budget!)).toBeNull();
+  });
+
+  it('ANG-2: gives the usual warnings with a limit of the user', () => {
+    const rumah = billOf({ id: 'listrik', day: 19, amount: 485_000, category: 'rumah' });
+    const [budget] = read({
+      bills: [{ ...rumah, payments: [payment('listrik', '2026-12', 485_000)] }],
+      limits: [limit('rumah', 1_000_000)],
+      expenses: [expense('rumah', 395_000), expense('rumah', 485_000, '2026-12-21', '2026-12-19')],
+    });
+    const kept = read({
+      bills: [billOf({ id: 'listrik', day: 19, amount: 485_000, term: { adds_to_limit: false } })],
+      limits: [limit('listrik', 485_000)],
+      expenses: [billExpense],
+    });
+
+    expect(budget).toMatchObject({ limit: rupiah(1_485_000), used: rupiah(880_000) });
+    expect(warningOf(kept[0]!)).toBe('reached');
+  });
+
+  it('ANG-2: a bill in a budget with a limit of the user that keeps it gives 88%', () => {
+    const rumah = billOf({
+      id: 'listrik',
+      day: 19,
+      amount: 485_000,
+      category: 'rumah',
+      term: { adds_to_limit: false },
+    });
+    const [budget] = read({
+      bills: [rumah],
+      limits: [limit('rumah', 1_000_000)],
+      expenses: [expense('rumah', 395_000), expense('rumah', 485_000, '2026-12-21', '2026-12-19')],
+    });
+
+    expect(budgetUse(budget!)).toMatchObject({ percentage: 88, left: rupiah(120_000) });
+    expect(warningOf(budget!)).toBe('near');
+  });
+});
+
+describe('budgets that need action', () => {
+  const limits = [
+    limit('makan', 2_500_000),
+    limit('belanja', 1_800_000),
+    limit('transportasi', 1_200_000),
+    limit('hiburan', 1_000_000),
+  ];
+  const spent = [
+    expense('hiburan', 420_000),
+    expense('belanja', 1_548_000),
+    expense('makan', 2_680_000),
+    expense('transportasi', 860_000),
+  ];
+  const rowsOf = (budgets: readonly BillBudget[]) =>
+    budgetsThatNeedAction(budgets).map((budget) => {
+      const { percentage, left, excess } = budgetUse(budget);
+      return [budget.categoryId, percentage, left, excess];
+    });
+
+  it('ANG-11: shows two categories, the higher percentage first', () => {
+    expect(rowsOf(read({ limits, expenses: spent }))).toEqual([
+      ['makan', 107, zeroMoney, rupiah(180_000)],
+      ['belanja', 86, rupiah(252_000), zeroMoney],
+    ]);
+  });
+
+  it('ANG-11: shows three categories after the move', () => {
+    const moved = [
+      limit('makan', 2_500_000, 180_000),
+      limits[1]!,
+      limit('transportasi', 1_200_000, -180_000),
+      limits[3]!,
+    ];
+
+    expect(rowsOf(read({ limits: moved, expenses: spent })).map((row) => row.slice(0, 2))).toEqual([
+      ['makan', 100],
+      ['belanja', 86],
+      ['transportasi', 84],
+    ]);
+  });
+
+  it('UMUM-3: shows no row below 80% and without a limit', () => {
+    const expenses = [expense('makan', 1_999_999), expense('lain', 5_000_000)];
+
+    expect(rowsOf(read({ limits, expenses }))).toEqual([]);
+    expect(lateDues([], '2026-12-21')).toEqual([]);
+  });
+
+  it('TAG-4: counts a late bill with the two categories', () => {
+    const late = lateDues(dueStates(listrik, '2026-12-21'), '2026-12-21');
+    const budgets = read({ bills: [listrik], limits, expenses: spent });
+
+    expect(late).toMatchObject([{ date: '2026-12-19', amount: rupiah(485_000) }]);
+    expect(late.length + budgetsThatNeedAction(budgets).length).toBe(3);
+  });
+
+  it('TAG-12: does not show a paid bill in its own budget', () => {
+    const paid = { ...motor, payments: [payment('motor', '2026-11', 620_000)] };
+    const budgets = read({
+      bills: [paid],
+      expenses: [expense('motor', 620_000, '2026-11-30', '2026-11-30')],
+    });
+
+    expect(rowsOf(budgets)).toEqual([]);
+  });
+
+  it('ANG-11: shows a budget with only bills over its limit', () => {
+    const paid = { ...listrik, payments: [payment('listrik', '2026-12', 485_000)] };
+    const budgets = read({
+      bills: [paid],
+      expenses: [
+        expense('listrik', 485_000, '2026-12-21', '2026-12-19'),
+        expense('listrik', 40_000),
+      ],
+    });
+
+    expect(rowsOf(budgets)).toEqual([['listrik', 108, zeroMoney, rupiah(40_000)]]);
   });
 });

@@ -38,7 +38,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 - [x] 1.4 Draw the limit from bills on "Anggaran" and on the page of a category, "Masih ditagih", and a category with only bills over its limit. Test: the page offers "Tambah batas" and no move (TAG-11, TAG-12, ANG-10)
 - [x] 1.5 Draw the questions for two versions of a bill and of a schedule, for a payment and a skip, and for two payments, and the text of the consent. Test: each scenario of `bill-sync` with a question has a text (SINK-5, SINK-6, PRIV-7)
 - [x] 1.6 Draw "Notifikasi" with the permission given, refused and turned off, and with the switch off. Test: no text promises an exact time (TAG-9, TAG-17, UMUM-3)
-- [ ] 1.7 Draw the entrance and the result of a skip that the user takes back, for a bill in its history and for a period of a regular record. Test: each scenario of "A user can take a skip back" and "A user can take the skip of a period back" has a screen and a text (TAG-4, R-1, decision 157)
+- [x] 1.7 Draw the entrance and the result of a skip that the user takes back, for a bill in its history and for a period of a regular record. Test: each scenario of "A user can take a skip back" and "A user can take the skip of a period back" has a screen and a text (TAG-4, R-1, decision 157)
 
 ## 2. Calculation without storage (Mobile Developer 2)
 
@@ -46,7 +46,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 - [x] 2.2 Calculate the list of due dates with payments, skips, a stop and a number of payments. Test: each scenario of "The next date comes after a payment or a skip", "A user can take a skip back", "A user can stop a bill" and `installments`, and one year without the app loses no date (TAG-4, TAG-7, TAG-16)
 - [x] 2.3 Calculate the amount, the estimate, "paid" and "left", and the terms after each scope of a change. Test: each scenario of "The amount is fixed or changes" and "A change of a repeated bill asks for its scope", and a paid later due date keeps its date and amount (TAG-6, TAG-8, TAG-18)
 - [x] 2.4 Decide which payments count. Test: "The same bill", "Two parts that fit", a smaller bill after two parts, and a control without rule 3 or without rule 4 fails (D-10)
-- [ ] 2.5 Add the part of the bills to the limits, the sources of a move, the totals and the warnings of stage 3. Test: each scenario of `bill-budgets` with an amount, of the changed `budgets` and `budget-warnings`, and "From day 1 to day 25" (TAG-11, TAG-12, ANG-10, L-18)
+- [x] 2.5 Add the part of the bills to the limits, the sources of a move, the totals and the warnings of stage 3. Test: each scenario of `bill-budgets` with an amount, of the changed `budgets` and `budget-warnings`, and "From day 1 to day 25" (TAG-11, TAG-12, ANG-10, L-18)
 - [x] 2.6 Calculate the waiting periods of a regular record. Test: "Two periods", "Day 31", "A higher salary" and "The salary came late" (R-1.2, D-12)
 - [x] 2.7 Calculate the plan of the reminders for 400 days, with opaque ids. Test: each scenario of the first two requirements of `bill-reminders`, the plan has no name and no amount, and a paid, skipped, changed or stopped due date is not in it (TAG-5, TAG-9, TAG-21, D-5, D-6)
 

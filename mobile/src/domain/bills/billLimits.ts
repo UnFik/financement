@@ -1,4 +1,10 @@
-import { budgetUse, totalUse, usedByCategory, type BudgetUse } from '@/domain/budgets/budgetUse';
+import {
+  budgetUse,
+  totalUse,
+  usedByCategory,
+  type BudgetLevel,
+  type BudgetUse,
+} from '@/domain/budgets/budgetUse';
 import type { LocalDate } from '@/domain/localDate';
 import { addMoney, compareMoney, money, sumMoney, zeroMoney, type Money } from '@/domain/money';
 import type { Period } from '@/domain/period';
@@ -24,6 +30,7 @@ export interface BillBudget extends UserLimit {
   readonly isEstimate: boolean;
   readonly used: Money;
   readonly limit: Money;
+  readonly isOnlyBills: boolean;
 }
 
 export interface DatedExpense extends EntryPart {
@@ -85,10 +92,22 @@ export function usedInPeriod(
   );
 }
 
+export function categoriesWithOtherExpense(
+  expenses: readonly DatedExpense[],
+  period: Period,
+): ReadonlySet<string> {
+  return new Set(
+    expenses
+      .filter(({ date, dueDate }) => dueDate === null && isInside(date, period))
+      .map(({ categoryId }) => categoryId),
+  );
+}
+
 export function billBudgets(
   limits: readonly UserLimit[],
   shares: ReadonlyMap<string, BillShare>,
   used: ReadonlyMap<string, Money>,
+  withOtherExpense: ReadonlySet<string>,
 ): readonly BillBudget[] {
   const typed = new Map(limits.map((limit) => [limit.categoryId, limit]));
   const categories = new Set([...typed.keys(), ...shares.keys()]);
@@ -99,7 +118,8 @@ export function billBudgets(
     const { all, added, unpaid, isEstimate } = share ?? noShare;
     const limit = own.typed === null ? all : sumMoney([own.typed, own.moved, added]);
     const spent = used.get(categoryId) ?? zeroMoney;
-    return [{ ...own, billed: all, unpaid, isEstimate, used: spent, limit }];
+    const isOnlyBills = own.typed === null && !withOtherExpense.has(categoryId);
+    return [{ ...own, billed: all, unpaid, isEstimate, used: spent, limit, isOnlyBills }];
   });
 }
 
@@ -129,6 +149,25 @@ export function billMoveOffer(
 
 export function offersLimit(budget: BillBudget): boolean {
   return budget.typed === null && budgetUse(budget).excess.amount > 0;
+}
+
+export function warningLevel(budget: BillBudget): BudgetLevel {
+  const { excess, level } = budgetUse(budget);
+  return budget.isOnlyBills && excess.amount === 0 ? 'below' : level;
+}
+
+export function budgetsThatNeedAction(budgets: readonly BillBudget[]): readonly BillBudget[] {
+  const rank = (budget: BillBudget) => {
+    const { level, percentage } = budgetUse(budget);
+    return { isReached: Number(level === 'reached'), percentage: percentage ?? Infinity };
+  };
+  return budgets
+    .filter((budget) => warningLevel(budget) !== 'below')
+    .sort((first, second) => {
+      const before = rank(first);
+      const after = rank(second);
+      return after.isReached - before.isReached || after.percentage - before.percentage || 0;
+    });
 }
 
 export function billBudgetTotals(budgets: readonly BillBudget[]): BillBudgetTotals {
