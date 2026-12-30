@@ -3,11 +3,13 @@ import { DataProvider } from '@/hooks/DataProvider';
 import { FirstStartProvider } from '@/hooks/FirstStart';
 import { SyncProvider } from '@/hooks/SyncProvider';
 import { useAppStart } from '@/hooks/useAppStart';
+import { useReminderPlan } from '@/hooks/useReminders';
 import { useDayStart } from '@/hooks/useToday';
 import { StartError } from './StartError';
 
 function DayStart({ children }: PropsWithChildren) {
   useDayStart();
+  useReminderPlan();
   return children;
 }
 

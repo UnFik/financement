@@ -26,12 +26,18 @@ class RemindersModule : Module() {
   override fun definition() = ModuleDefinition {
     Name("Reminders")
 
+    AsyncFunction("plannedIds") { ->
+      Reminders.plannedIds(context())
+    }
+
     AsyncFunction("setPlan") { reminders: List<ReminderRecord>, texts: TextsRecord ->
       Reminders.setPlan(
-        appContext.reactContext ?: throw Exceptions.ReactContextLost(),
+        context(),
         reminders.map { Reminder(it.id, it.remindOn, it.dueOn) },
         ReminderTexts(texts.title, texts.body, texts.channel)
       )
     }
   }
+
+  private fun context() = appContext.reactContext ?: throw Exceptions.ReactContextLost()
 }

@@ -131,6 +131,17 @@ class ReminderPlanTest {
   }
 
   @Test
+  fun givesEachIdOfTheLastPlanWithTheShownOnes() {
+    val later = Reminder("b1", "2027-01-28", "2027-01-31")
+    val state = ReminderPlan.run(planned(motor, later), at(28, 9), wib, true).state
+
+    assertEquals(setOf("a1", "b1"), ReminderPlan.ids(state).toSet())
+
+    val again = ReminderPlan.replace(state, listOf(motor, later), at(28, 10), wib)
+    assertEquals(setOf("a1"), again.visible)
+  }
+
+  @Test
   fun forgetsTheVisibleNotificationWhenItsDueDatesAreClosed() {
     val shown = ReminderPlan.run(planned(motor), at(28, 9), wib, true).state
 

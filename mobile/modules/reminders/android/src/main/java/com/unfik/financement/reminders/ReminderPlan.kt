@@ -43,6 +43,9 @@ object ReminderPlan {
     )
   }
 
+  fun ids(state: ReminderState): List<String> =
+    (state.plan.map { it.id } + state.shown.keys).distinct()
+
   fun encode(state: ReminderState): String =
     (state.plan.map { listOf("plan", it.id, it.remindOn, it.dueOn) } +
       state.shown.map { listOf("shown", it.key, it.value) } +

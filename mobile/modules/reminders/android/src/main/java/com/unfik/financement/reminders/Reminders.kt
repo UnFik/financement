@@ -37,6 +37,9 @@ object Reminders {
   }
 
   @Synchronized
+  fun plannedIds(context: Context): List<String> = ReminderPlan.ids(read(preferences(context)))
+
+  @Synchronized
   fun run(context: Context) {
     val preferences = preferences(context)
     val result = ReminderPlan.run(
