@@ -356,6 +356,31 @@ describe('three phones with moves and typed limits', () => {
     60_000,
   );
 
+  it.each([1, 2, 3, 4, 5, 6])(
+    'ANG-10: ends each question when the sources already had a move, for the random order %i',
+    async (seed) => {
+      const { phones, wallet } = await threePhones();
+      const [first] = phones as [Phone, Phone, Phone];
+      await spendIn(first, wallet, 'travel', 1_300_000);
+      await move(first, 'fun', 100_000, 'travel');
+      await mustSync(...phones, ...phones);
+      expect(await limitsOf(first)).toMatchObject({ fun: 900_000, travel: 1_300_000 });
+      await randomSteps(phones, seed);
+      await expectEqualPhones(phones);
+      for (let count = 0; count < 20; count += 1) {
+        const [question] = await decisionsOf(first);
+        if (!question) break;
+        const texts = describeOptions(first, question);
+        await answer(first, texts[(seed + count) % texts.length]!);
+        await mustSync(...phones, ...phones);
+      }
+
+      await expectEqualPhones(phones);
+      await expectSettled(...phones);
+    },
+    60_000,
+  );
+
   it.each(['the first move', 'the second move'] as const)(
     'ANG-10: keeps the same total limit after a repair and a restore, with %s sent again first',
     async (early) => {

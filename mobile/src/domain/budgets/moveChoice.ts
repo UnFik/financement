@@ -1,6 +1,6 @@
 import { isSameValue } from '@/domain/sync/values';
 import type { MoveBase, MoveValues, MoveWin, PlacedLimit, PlacedMove } from './budgetValues';
-import { applyMoves, type MoveResult } from './moveState';
+import { applyMoves, isMadeState, type MoveResult } from './moveState';
 
 export interface WaitingLimit {
   readonly limitId: string;
@@ -126,7 +126,7 @@ export function selectedMove({
       state.waiting !== null ||
       (state.limit === own.amount && state.moves.length === own.moves.length);
     const isKnown = own.moves.every((id) => base.moves.includes(id) || insteadOf.includes(id));
-    if (isPlain && isKnown && base.limit === base.typed) {
+    if (isPlain && isKnown && isMadeState(base, counted)) {
       over.push({
         limit_id: limitId,
         typed: own.amount,

@@ -203,7 +203,7 @@ A move is **one** change with the two limits, the amount and the base of each li
 |---|---|
 | The move is in `moves` of the limit | It is already in the amount. Nothing to add |
 | The state is equal to the base | It fits |
-| The limit has a different typed amount or is deleted. No other move changed it, the base has no calculated part, the limit does not know this move and the server received the shown version of the limit **later** than the move | It fits with the amount of the base. The typed amount or the deletion waits with a mark |
+| The limit has a different typed amount or is deleted. No other move changed it, the limit does not know this move, each move in the base counts when the base has a calculated part, and the server received the shown version of the limit **later** than the move | It fits with the amount of the base. The typed amount or the deletion waits with a mark |
 | The limit is in `over` of the move: the user selected the move against this amount | It fits with the amount of the base, without a mark |
 | The limit or a move in the base is not on this phone yet | The move waits without a mark. More data must come |
 | Each other case | It does not fit |
@@ -215,11 +215,12 @@ A move counts only when **both** limits fit. Otherwise it changes nothing and ha
 - Two equal moves have the same id and are one item.
 - An expense is not in the base. The scenario with "! 102%" thus keeps the move and the expense.
 - A move whose base has a move that does not count waits too.
+- A base with a calculated part is a state that a phone saw. Its moves count before this move, thus the app can use it again when the source already had a move in this period (QA-25).
 - Nothing of this is stored and nothing is sent. Each phone calculates the same result from the same changes.
 - In the third row, the place is that of the version that the page shows, and not that of the first version of the limit. The place of the move is its first version, or the version with `is_based_again`.
 - **After a repair or a restore of the server**, a change can get a new place (decision 17 of `add-account-and-sync`). The phone then calculates the result again, also when only the place changed. An amount can thus change one time after a restore: between two moves, and between a move and a change of the limit of its source. In the test, "Makan & Minum" is then Rp 2.680.000 and not Rp 2.500.000 when HP A connects first. The refund that counts can also be a different one. All phones show the same amounts and marks, and no change is lost. Tasks 4.3, 4.5 and 8.3 test this.
 
-**Measured**: all scenarios of `budget-moves` for the storage and of the move in `budget-sync` have the amounts of the specs. In 2,000 random runs, three phones added, typed, deleted, moved and selected with stops after 1 to 3 changes. In 144,000 views, no total of the limits had a half move, and all phones were equal at the end. The control that lets one half count failed 8,379 times.
+**Measured**: all scenarios of `budget-moves` for the storage and of the move in `budget-sync` have the amounts of the specs. In 2,000 random runs, three phones added, typed, deleted, moved and selected with stops after 1 to 3 changes. In 144,000 views, no total of the limits had a half move, and all phones were equal at the end. The control that lets one half count failed 8,378 times.
 
 A known oddity: when a phone types a limit two times offline, and a move comes between the two versions on the server, the side that is shown can change one time before the user answers. The mark stays, and no amount is lost.
 

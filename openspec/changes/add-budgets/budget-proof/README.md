@@ -16,7 +16,7 @@ A control removes one rule. It must find failures, because a test that cannot fa
 
 | Program | What it proves | Passed | Control |
 |---|---|---|---|
-| `moves.mjs` | The scenarios for limits and moves, and 2,000 random runs with three phones. The connection stops after 1 to 3 changes. 144,000 views have no half move | 396,549 of 396,549 | One half of a move counts: 8,379 failures. The base is not compared: 1 failure |
+| `moves.mjs` | The scenarios for limits and moves, and 2,000 random runs with three phones. The connection stops after 1 to 3 changes. 144,000 views have no half move | 396,609 of 396,609 | One half of a move counts: 8,378 failures. The base is not compared: 1 failure |
 | `start-day.mjs` | The scenarios for the start day, and 5,000 random runs with 58,113 changes of the start day and 47,537 limits | 478,913 of 478,913 | A limit goes to the period with its first day: 5,094 failures |
 | `shared-period.mjs` | A selection of the start day puts two limits in one period, and one of them has a move. 3,000 random runs, 3,863 moves that must wait | 25,202 of 25,202 | A move with a limit that is not shown counts: 2,416 failures |
 | `refunds.mjs` | The scenarios for refunds, and 3,000 random runs with three phones, 2,465 marked refunds and 1,162 questions about a deleted expense | 90,133 of 90,133 | The order of the clock of the phone: 1 failure |

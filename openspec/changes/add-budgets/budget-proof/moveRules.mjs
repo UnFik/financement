@@ -39,8 +39,9 @@ export function evaluate(limits, moves, use = rules) {
     }
   }
   const gone = new Set([...excluded.keys(), ...moves.filter((it) => !isKept(it)).map(({ id }) => id)]);
+  const isMade = (base) => base.limit === base.typed || base.moves.every((id) => counted.includes(id));
   const isClean = (base, own) =>
-    base.limit === base.typed && own.moves.every((id) => base.moves.includes(id) || gone.has(id));
+    isMade(base) && own.moves.every((id) => base.moves.includes(id) || gone.has(id));
   const counted = [];
   const marks = [];
   const quiet = [];

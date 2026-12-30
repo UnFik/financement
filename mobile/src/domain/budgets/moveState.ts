@@ -71,11 +71,14 @@ export function findReplaced(moves: readonly PlacedMove[]): ReadonlyMap<string, 
   return replaced;
 }
 
+export const isMadeState = (base: MoveBase, counted: readonly string[]) =>
+  base.limit === base.typed || base.moves.every((id) => counted.includes(id));
+
 function toSide(
   entry: Entry | undefined,
   id: string,
   move: PlacedMove,
-  gone: ReadonlySet<string>,
+  { gone, counted }: { gone: ReadonlySet<string>; counted: readonly string[] },
 ): Side {
   const side = {
     id,
@@ -107,7 +110,7 @@ function toSide(
     !own.without.includes(move.id) && (state.isDeleted || isReceivedAfter(limit, move));
   const isUntouched = state.limit === own.amount && isSameSet(state.moves, own.moves);
   const isClean =
-    base.limit === base.typed && own.moves.every((it) => base.moves.includes(it) || gone.has(it));
+    isMadeState(base, counted) && own.moves.every((it) => base.moves.includes(it) || gone.has(it));
   if (isUntouched && isClean && (isSelected || isTypedLater)) {
     return { ...side, isFit: true, isSelected, base };
   }
@@ -159,7 +162,7 @@ export function applyMoves(
       if (isOpen) marks.push({ moveId: move.id, limitIds: both });
       continue;
     }
-    const sides = both.map((id) => toSide(entries.get(id), id, move, gone));
+    const sides = both.map((id) => toSide(entries.get(id), id, move, { gone, counted }));
     const isEarly =
       sides.some(({ state }) => !state) ||
       Object.values(bases).some((base) => base.moves.some((id) => !known.has(id)));
