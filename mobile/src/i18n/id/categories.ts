@@ -22,6 +22,8 @@ export const categories = {
   change: 'Ubah kategori',
   count: '%{count} kategori',
   expense: 'Pengeluaran',
+  fromBill: 'Dari tagihan',
+  fromOneTimeBill: 'Dari tagihan sekali bayar',
   icon: 'Ikon',
   iconCategory: 'Kategori',
   iconChange: 'Ketuk untuk mengganti',
@@ -46,6 +48,8 @@ export const categories = {
   iconTitle: 'Pilih ikon',
   iconTransport: 'Transportasi',
   income: 'Pemasukan',
+  inBill:
+    '%{name} dipakai tagihan yang masih aktif. Hentikan tagihannya atau pindahkan ke pos lain dulu.',
   lastExpense:
     '%{name} satu-satunya kategori pengeluaran yang aktif. Aktifkan atau tambah kategori lain dulu.',
   lastIncome:
@@ -56,6 +60,7 @@ export const categories = {
   namePlaceholder: 'Misalnya Olahraga',
   nameTaken: 'Kategori %{name} sudah ada. Pakai nama lain.',
   nameTooLong: 'Nama paling panjang 50 huruf',
+  nowOrdinary: 'Sekarang kategori biasa, jadi tidak diarsipkan otomatis lagi.',
   noResult: 'Tidak ada hasil',
   noResultText: 'Coba nama kategori lain.',
   notFound: 'Kategori tidak ditemukan',

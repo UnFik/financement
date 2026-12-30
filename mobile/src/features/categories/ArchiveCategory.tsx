@@ -19,12 +19,16 @@ export function ArchiveCategory({ category }: { category: Category }) {
     router.dismissTo('/categories'),
   );
   const name = nameOf(category);
-  const isLast = hasErrorCode(error, 'last_active_category');
+  const refusal = hasErrorCode(error, 'last_active_category')
+    ? t(LAST_TEXTS[category.type], { name })
+    : hasErrorCode(error, 'category_in_bill')
+      ? t('categories.inBill', { name })
+      : undefined;
   const archive = () => mutate(category.id, { onError: () => setIsAsking(false) });
 
   return (
     <>
-      {isLast && <Notice kind="error" text={t(LAST_TEXTS[category.type], { name })} />}
+      {refusal && <Notice kind="error" text={refusal} />}
       <Button
         label={t('categories.archive')}
         variant="text"
@@ -44,7 +48,7 @@ export function ArchiveCategory({ category }: { category: Category }) {
         onConfirm={archive}
         onCancel={() => setIsAsking(false)}
       />
-      <SaveFailed error={isLast ? null : error} onRetry={archive} onClose={reset} />
+      <SaveFailed error={refusal ? null : error} onRetry={archive} onClose={reset} />
     </>
   );
 }

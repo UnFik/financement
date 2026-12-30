@@ -13,7 +13,14 @@ export const nameOf = (category: Category) => categoryNameOf(category, builtInCa
 
 export const listNameOf = ({ type }: Pick<Category, 'type'>) => t(LIST_NAMES[type]);
 
-export function rowOf(category: Category, detail: string) {
+const BILL_MARKS = {
+  bill: 'categories.fromBill',
+  once: 'categories.fromOneTimeBill',
+} as const;
+
+export function rowOf(category: Category, otherwise: string) {
+  const source = category.madeByBill;
+  const detail = source ? t(BILL_MARKS[category.isArchived ? source : 'bill']) : otherwise;
   const { title, icon, tone } = categoryChoice(
     { id: category.id, name: nameOf(category), icon: category.icon },
     detail,

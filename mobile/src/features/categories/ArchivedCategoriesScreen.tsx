@@ -20,11 +20,16 @@ export function ArchivedCategoriesScreen() {
   if (error) throw error;
   if (!lists) return null;
   const { archived } = lists;
-  const activate = (id: string) =>
+  const activate = (id: string) => {
+    const fromBill = archived.find((category) => category.id === id)?.madeByBill;
     activation.mutate(id, {
       onSuccess: () =>
-        router.dismissTo({ pathname: '/categories', params: { changed: id, change: 'activated' } }),
+        router.dismissTo({
+          pathname: '/categories',
+          params: { changed: id, change: 'activated', fromBill },
+        }),
     });
+  };
 
   return (
     <CategoryFrame title={t('categories.archived')}>

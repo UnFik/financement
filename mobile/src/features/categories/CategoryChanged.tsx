@@ -1,11 +1,13 @@
 import { useRouter } from 'expo-router';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { ListRow } from '@/components/ListRow';
 import { Notice } from '@/components/Notice';
 import { SectionHeading } from '@/components/SectionHeading';
 import type { Category } from '@/data/types';
 import { t } from '@/i18n';
+import { margin } from '@/theme';
 import { CategoryPage } from './CategoryPage';
 import { listNameOf, nameOf, rowOf } from './categoryRows';
 
@@ -13,6 +15,7 @@ interface CategoryChangedProps {
   category: Category;
   activeCount: number;
   isNew: boolean;
+  isFreedFromBill: boolean;
   onShowAll: () => void;
 }
 
@@ -21,7 +24,13 @@ const ADDED_TEXTS = {
   income: 'categories.addedIncome',
 } as const;
 
-export function CategoryChanged({ category, activeCount, isNew, onShowAll }: CategoryChangedProps) {
+export function CategoryChanged({
+  category,
+  activeCount,
+  isNew,
+  isFreedFromBill,
+  onShowAll,
+}: CategoryChangedProps) {
   const router = useRouter();
   const name = nameOf(category);
   return (
@@ -47,6 +56,15 @@ export function CategoryChanged({ category, activeCount, isNew, onShowAll }: Cat
           }
         />
       </View>
+      {isFreedFromBill && (
+        <AppText color="muted" style={styles.note}>
+          {t('categories.nowOrdinary')}
+        </AppText>
+      )}
     </CategoryPage>
   );
 }
+
+const styles = StyleSheet.create({
+  note: { paddingHorizontal: margin.row },
+});

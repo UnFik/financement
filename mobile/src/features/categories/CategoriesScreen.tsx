@@ -21,7 +21,11 @@ const FIRST_ROWS = 20;
 export function CategoriesScreen() {
   const router = useRouter();
   const waiting = useWaiting('category');
-  const { changed, change } = useLocalSearchParams<{ changed?: string; change?: string }>();
+  const { changed, change, fromBill } = useLocalSearchParams<{
+    changed?: string;
+    change?: string;
+    fromBill?: string;
+  }>();
   const [search, setSearch] = useState('');
   const { data: lists, error } = useCategories();
   if (error) throw error;
@@ -34,9 +38,10 @@ export function CategoriesScreen() {
         category={category}
         activeCount={lists[category.type].length}
         isNew={change === 'added'}
+        isFreedFromBill={fromBill === 'once' && !category.madeByBill}
         onShowAll={() => {
           setSearch('');
-          router.setParams({ changed: undefined, change: undefined });
+          router.setParams({ changed: undefined, change: undefined, fromBill: undefined });
         }}
       />
     );
