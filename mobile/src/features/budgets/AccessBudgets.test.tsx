@@ -4,6 +4,7 @@ import { nextStart, type BudgetFixtures } from '@/test/budgetFixtures';
 import { resetWindow, setWindow } from '@/test/setWindow';
 import { choose, press, pressKeys, startApp } from '@/test/startApp';
 import { createBudgetApp, spend } from '@/test/startBudgets';
+import { topPage } from '@/test/topPage';
 
 const spoken = () => jest.spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions');
 const said = (announce: ReturnType<typeof spoken>, text: RegExp) =>
@@ -93,4 +94,56 @@ it('AKSES-4: says that a limit is moved', async () => {
 
   expect(await screen.findByText('Batas dipindah')).toBeOnTheScreen();
   said(announce, /^Batas dipindah/);
+});
+
+type Host = ReturnType<typeof topPage>;
+
+const textOf = (node: Host): string =>
+  node.children.map((child) => (typeof child === 'string' ? child : textOf(child))).join('');
+const nameOf = (node: Host): string => node.props.accessibilityLabel ?? textOf(node);
+const controls = () =>
+  topPage().queryAll(({ props }) => ['button', 'radio'].includes(props.accessibilityRole));
+const cutTexts = () =>
+  topPage()
+    .queryAll(({ props }) => props.numberOfLines > 0 && !props.adjustsFontSizeToFit)
+    .map(textOf);
+const expectNamed = (...names: string[]) => {
+  const spokenNames = controls().map((control) => nameOf(control).replace(/\s/g, ' '));
+  expect(spokenNames).toEqual(expect.arrayContaining(names));
+  expect(spokenNames).not.toContain('');
+  expect(cutTexts()).toEqual([]);
+};
+
+it('AKSES-3: names each control and cuts no text on the budget pages at 200%', async () => {
+  await open(await budgets());
+  await screen.findByRole('button', { name: card });
+  expectNamed(
+    'Tambah batas',
+    'Periode sebelumnya',
+    'Periode berikutnya',
+    'Hiburan, 42%, Sisa Rp 580.000',
+    'Tutup Rp 180.000 dari Hiburan',
+  );
+
+  await press('Tutup Rp 180.000 dari Hiburan');
+  expectNamed('Tutup', 'Hiburan, Sisa Rp 580.000', 'Pindahkan Rp 180.000', 'Batal');
+
+  await press('Batal');
+  await press(card);
+  await screen.findByRole('button', { name: 'Ubah batas' });
+  expectNamed('Kembali', 'Ubah batas');
+
+  await press('Ubah batas');
+  expectNamed('Batas, Rp 2.500.000', 'Kategori, Makan & Minum', 'Simpan batas', 'Hapus batas');
+});
+
+it('AKSES-3: names each control of "Tambah batas" and the copy panel at 200%', async () => {
+  const fixtures = await budgets();
+  fixtures.data.setNow('2027-01-02T09:00:00+07:00');
+  await open(fixtures, `/budgets/limit?period=${nextStart}`);
+  await screen.findByRole('button', { name: 'Salin dari bulan lalu' });
+  expectNamed('Kembali', 'Batas, Rp 0', 'Kategori, Pilih kategori', 'Simpan batas');
+
+  await press('Salin dari bulan lalu');
+  expectNamed('Tutup', 'Salin batas', 'Batal');
 });
