@@ -14,6 +14,7 @@ import {
   type CategoryBudget,
   type MoveOffer,
 } from '@/domain/budgets/moveLimit';
+import { amountToGive } from '@/domain/bills/billLimits';
 import { formatMoney } from '@/domain/money';
 import type { Period } from '@/domain/period';
 import { nameOfCategory } from '@/hooks/queries/categoryNames';
@@ -52,6 +53,19 @@ export function MoveSheet({
     return category ? nameOfCategory(category) : '';
   };
   const amount = formatMoney(offer.amount);
+  const hasBills = budgets.some(({ rule }) => rule.unpaid.amount > 0);
+  const kept = budgets.filter(
+    ({ category, rule }) =>
+      rule.unpaid.amount > 0 &&
+      category.id !== offer.categoryId &&
+      !offer.sources.some(({ categoryId }) => categoryId === category.id),
+  );
+  const detailOf = (source: CategoryBudget) => {
+    const rule = budgets.find(({ category }) => category.id === source.categoryId)?.rule;
+    return hasBills && rule
+      ? t('budgets.canGiveAmount', { amount: formatMoney(amountToGive(rule)) })
+      : t('budgets.left', { amount: formatMoney(categoryUse(source).left) });
+  };
   const close = () => {
     if (!isBusy) onClose();
   };
@@ -73,6 +87,11 @@ export function MoveSheet({
         <AppText variant="detailMuted" color="muted" style={styles.center}>
           {t('budgets.movePeriod', { amount, period: periodLabel(period) })}
         </AppText>
+        {kept.length > 0 && (
+          <AppText variant="detailMuted" color="muted" style={styles.center}>
+            {t('budgets.billMoneyStays')}
+          </AppText>
+        )}
       </View>
       <View accessibilityRole="radiogroup" accessibilityLabel={t('budgets.moveSource')}>
         {offer.sources.map((source) => {
@@ -85,12 +104,29 @@ export function MoveSheet({
               choice={{
                 value: source.categoryId,
                 title: nameOf(source.categoryId),
-                detail: t('budgets.left', { amount: formatMoney(categoryUse(source).left) }),
+                detail: detailOf(source),
                 icon,
                 tone: categoryIconTones[icon],
               }}
               isSelected={source.categoryId === sourceId}
               onPress={() => onSelect(source.categoryId)}
+            />
+          );
+        })}
+        {kept.map(({ category, rule }) => {
+          const icon = isCategoryIconName(category.icon) ? category.icon : ('category' as const);
+          return (
+            <ChoiceRow
+              key={category.id}
+              choice={{
+                value: category.id,
+                title: nameOfCategory(category),
+                disabledReason: t('budgets.forBills', { amount: formatMoney(rule.unpaid) }),
+                icon,
+                tone: categoryIconTones[icon],
+              }}
+              isSelected={false}
+              onPress={() => undefined}
             />
           );
         })}

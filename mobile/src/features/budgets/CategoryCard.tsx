@@ -6,12 +6,16 @@ import { IconTile } from '@/components/IconTile';
 import type { PeriodBudget } from '@/data/budgets/periodBudgets';
 import { formatMoney } from '@/domain/money';
 import { nameOfCategory } from '@/hooks/queries/categoryNames';
+import { useToday } from '@/hooks/useToday';
 import { t } from '@/i18n';
 import { gap } from '@/theme';
 import { BudgetBar } from '@/components/BudgetBar';
+import { billStatus, isFromBills, limitLine } from './billBudgetTexts';
 import { cameBackLine, isOver } from './budgetTexts';
 
-export function CategoryCard({ budget: { category, use } }: { budget: PeriodBudget }) {
+export function CategoryCard({ budget }: { budget: PeriodBudget }) {
+  const { category, use, dues } = budget;
+  const today = useToday();
   const icon = isCategoryIconName(category.icon) ? category.icon : 'category';
   const tone = categoryIconTones[icon];
   const isExcess = isOver(use);
@@ -21,10 +25,14 @@ export function CategoryCard({ budget: { category, use } }: { budget: PeriodBudg
       ? t('budgets.over')
       : t('budgets.overWithPercentage', { percentage: use.percentage })
     : t('budgets.used', { percentage: use.percentage ?? 0 });
+  const bill = isFromBills(budget) && !isExcess ? billStatus(dues, today) : null;
+  const statuses = [bill && use.used.amount === 0 ? null : status, bill].filter(
+    (line) => line !== null,
+  );
   const title = t(isExcess ? 'budgets.excessTitle' : 'budgets.leftTitle');
   const amount = formatMoney(isExcess ? use.excess : use.left);
   const spent = cameBackLine(use) ?? t('budgets.spentOf', { amount: formatMoney(use.used) });
-  const limit = t('budgets.limitOf', { amount: formatMoney(use.limit) });
+  const limit = limitLine(budget);
   const archived = category.isArchived ? t('budgets.archived') : null;
   return (
     <Card>
@@ -32,7 +40,7 @@ export function CategoryCard({ budget: { category, use } }: { budget: PeriodBudg
         accessible
         accessibilityLabel={[
           nameOfCategory(category),
-          status,
+          ...statuses,
           archived,
           `${title} ${amount}`,
           `${spent} ${limit}`,
@@ -45,9 +53,11 @@ export function CategoryCard({ budget: { category, use } }: { budget: PeriodBudg
           <IconTile name={icon} tone={tone} />
           <View style={styles.names}>
             <AppText variant="bodyLead">{nameOfCategory(category)}</AppText>
-            <AppText variant="detailStrong" color={color}>
-              {status}
-            </AppText>
+            {statuses.map((line) => (
+              <AppText key={line} variant="detailStrong" color={color}>
+                {line}
+              </AppText>
+            ))}
             {archived && (
               <AppText variant="detailCaption" color="muted">
                 {archived}
