@@ -287,7 +287,7 @@ describe('"Bayar sebagian"', () => {
     await screen.findByLabelText('Dompet, Rekening Utama');
     await press('Lunasi cicilan ke-4');
 
-    expect(await screen.findByText('Lunas · dibayar 21 Des')).toBeOnTheScreen();
+    expect(await screen.findByLabelText('Cicilan ke-4, Lunas 21 Des')).toBeOnTheScreen();
     expect(
       await screen.findByLabelText('Cicilan ke-4, 21 Des, dua kali bayar, Rp 620.000'),
     ).toBeOnTheScreen();
@@ -418,7 +418,7 @@ describe('a payment that changes in "Transaksi"', () => {
     const { data, pay, open } = await createMotorcycle();
     await pay('2026-12', 'december', 620_000);
     await open('2026-12');
-    await screen.findByText('Lunas · dibayar 21 Des');
+    await screen.findByLabelText('Cicilan ke-4, Lunas 21 Des');
 
     const record = (await getRecord(data, 'december'))!;
     await changeRecord(data, {
@@ -509,7 +509,7 @@ describe('"Riwayat pembayaran"', () => {
 
     await screen.findByLabelText('Cicilan ke-1, 30 Sep, Rp 620.000');
     const rows = screen
-      .getAllByLabelText(/^Cicilan ke-/)
+      .getAllByLabelText(/^Cicilan ke-\d+, /)
       .map(({ props }) => (props.accessibilityLabel as string).replaceAll('\u00a0', ' '));
     expect(rows).toEqual([
       'Cicilan ke-3, 30 Nov, Rp 620.000',

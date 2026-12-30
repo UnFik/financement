@@ -2,6 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ActivatedWallets } from '@/components/ActivatedWallets';
+import { AppText } from '@/components/AppText';
 import { BudgetWarnings } from '@/components/BudgetWarnings';
 import { Button } from '@/components/Button';
 import { InfoCard } from '@/components/InfoCard';
@@ -24,6 +25,8 @@ import { BillCard, type CardLine } from './BillCard';
 import { BillHistory } from './BillHistory';
 import { amountKindText, dayText, fullDayText, scheduleText, statusText } from './billTexts';
 import { billName, dueAfterMovedDate, historyOf, shownDue } from './billViews';
+import { InstallmentCard } from './InstallmentCard';
+import { countsText, installmentOf, titleText } from './installmentViews';
 import { RestoredNotice } from './change/RestoredNotice';
 import { SkipButton } from './change/SkipButton';
 import { PayButtons } from './pay/PayButtons';
@@ -60,6 +63,14 @@ function stoppedLines(bill: BillData, categories: readonly Category[]): readonly
   return [...lines, { label: t('bills.detailBudget'), value }];
 }
 
+function Note({ text }: { readonly text: string }) {
+  return (
+    <AppText variant="detailMuted" color="muted" style={styles.note}>
+      {text}
+    </AppText>
+  );
+}
+
 export function BillScreen() {
   const { colors } = useTheme();
   const router = useRouter();
@@ -78,6 +89,9 @@ export function BillScreen() {
   const isOpen = due !== undefined && !due.isPaid;
   const isLate = isOpen && due.date < today;
   const hasEnded = isStopped && !isOpen;
+  const installment = bill && due && installmentOf(bill, due, today);
+  const isFinished = installment?.isFinished === true;
+  const fullAmount = installment?.shown.amount;
   const name = due?.name ?? (bill && billName(bill)) ?? '';
   const amount = due && (due.isPaid ? due.paidAmount : due.left);
   const allCategories = categories.data
@@ -101,8 +115,15 @@ export function BillScreen() {
               status={t('bills.stoppedStatus')}
               isLate={false}
               amount={amount ? formatMoney(amount) : undefined}
-              lines={stoppedLines(bill, allCategories)}
+              lines={[
+                ...(installment
+                  ? [{ label: titleText(installment), value: countsText(installment) }]
+                  : []),
+                ...stoppedLines(bill, allCategories),
+              ]}
             />
+          ) : installment ? (
+            <InstallmentCard installment={installment} today={today} />
           ) : (
             due && (
               <BillCard
@@ -122,10 +143,10 @@ export function BillScreen() {
               amount={dayText(next.date, today)}
             />
           )}
-          {(isOpen || !isStopped) && (
+          {(isOpen || (!isStopped && !isFinished)) && (
             <View style={styles.actions}>
               {isOpen && <PayButtons bill={bill} due={due} />}
-              {!isStopped && (
+              {!isStopped && !isFinished && (
                 <Button
                   label={t('bills.change')}
                   variant="second"
@@ -141,6 +162,10 @@ export function BillScreen() {
             </View>
           )}
           <BillHistory bill={bill} current={due} dues={history} today={today} />
+          {isFinished && <Note text={t('bills.installmentEnded')} />}
+          {!isFinished && fullAmount && (
+            <Note text={t('bills.installmentFull', { amount: formatMoney(fullAmount) })} />
+          )}
         </ScrollView>
       )}
     </SafeAreaView>
@@ -156,5 +181,6 @@ const styles = StyleSheet.create({
     gap: gap.stack,
     paddingBottom: inset.page,
   },
+  note: { paddingHorizontal: margin.button },
   actions: { gap: gap.inline, paddingHorizontal: margin.button },
 });
