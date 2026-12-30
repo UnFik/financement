@@ -209,6 +209,18 @@ Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,17
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,18,45C / Awal bulan sesudah memilih   ·   SINK-5 R-2.3,7,False
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,19,"40Z / Data perlu dipilih, teks 200%   ·   SINK-5 AKSES-3",7,False
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,20,"41Z / Pilih batas, teks 200%   ·   SINK-5 AKSES-3",8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,21,40B / Batas yang terhubung dan dana kembali   ·   SINK-5 SINK-6 ANG-8 ANG-10,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,22,"41D / Batas dua kategori, dua pilihan   ·   SINK-5 ANG-10",8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,23,"41E / Batas dua kategori, pilihan kedua   ·   SINK-5 ANG-10",8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,24,"41F / Batas dua kategori, empat pilihan   ·   SINK-5 ANG-10",10,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,25,"41G / Anggaran, dua kategori perlu dipilih   ·   SINK-5 AKSES-1",9,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,26,41H / Anggaran sesudah memilih dua kategori   ·   SINK-5 ANG-10,10,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,27,"44E / Dana kembali, dua jumlah   ·   SINK-5 ANG-8",8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,28,44F / Dana kembali diubah dan dihapus   ·   SINK-6 ANG-8,8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,29,"41DZ / Batas dua kategori, teks 200%   ·   SINK-5 AKSES-3",8,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,30,"41FZ / Empat pilihan, teks 200%   ·   SINK-5 AKSES-3",10,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,31,"44EZ / Dana kembali, dua jumlah, teks 200%   ·   SINK-5 AKSES-3",9,False
+Alur fitur 0–8,F0   /   Umum dan Beranda,0.27   Anggaran yang perlu dipilih,32,"44FZ / Dana kembali dihapus, teks 200%   ·   SINK-6 AKSES-3",9,False
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.28   Beranda dan Pengaturan tahap 3,1,"46 / Beranda, dua kategori perlu ditindak   ·   UMUM-1 UMUM-3 ANG-11",12,False
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.28   Beranda dan Pengaturan tahap 3,2,"46A / Beranda, tidak ada yang perlu ditindak   ·   UMUM-1 UMUM-3",9,False
 Alur fitur 0–8,F0   /   Umum dan Beranda,0.28   Beranda dan Pengaturan tahap 3,3,"46B / Beranda, hanya dana kembali bulan ini   ·   ANG-8 UMUM-1",8,False

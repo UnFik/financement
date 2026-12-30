@@ -25,7 +25,7 @@ This decision covers visual design. The [PRD](PRD.md) defines product behavior. 
 
 ## Component library
 
-Use **Design System** in the same file. The library has 57 sets with 215 variants and 22 Hening source blocks. Stage 1 added 37 single components on 24 December 2026 and 29 on 28 December 2026. Stage 2 added 5 sets and 17 single components on 28 December 2026. The review of stage 2 added 3 sets and 10 single components on 29 December 2026 and removed one. Use only instances as direct children of product frames. Keep criteria in the frame name. See the [screen index](figcraft/screens.csv), [library preview](figcraft/system.png) and [page exports and audits](figcraft/hening-previews.zip). Stage 3 added 6 sets and 9 single components on 29 December 2026. The library preview and the page exports do not show the stage 2 and stage 3 components. See the [stage 2 components](figcraft/tahap-2/komponen-baru-terang.png) and the [components after the review](figcraft/tahap-2/komponen-baru-2-terang.png). See also the [stage 3 components](figcraft/tahap-3/komponen-baru-terang.png).
+Use **Design System** in the same file. The library has 57 sets with 215 variants and 22 Hening source blocks. Stage 1 added 37 single components on 24 December 2026 and 29 on 28 December 2026. Stage 2 added 5 sets and 17 single components on 28 December 2026. The review of stage 2 added 3 sets and 10 single components on 29 December 2026 and removed one. Use only instances as direct children of product frames. Keep criteria in the frame name. See the [screen index](figcraft/screens.csv), [library preview](figcraft/system.png) and [page exports and audits](figcraft/hening-previews.zip). Stage 3 added 6 sets and 9 single components on 29 December 2026, and 2 sets on 30 December 2026. The library preview and the page exports do not show the stage 2 and stage 3 components. See the [stage 2 components](figcraft/tahap-2/komponen-baru-terang.png) and the [components after the review](figcraft/tahap-2/komponen-baru-2-terang.png). See also the [stage 3 components](figcraft/tahap-3/komponen-baru-terang.png).
 
 - Use a Primitives value through a Semantic alias. Set Semantic to Light or Dark on the parent. Use Color/Canvas for the background, Color/Ink for text and Color/OnPrimary on Color/Primary. The Dark palette follows Pendar.
 - Use Color/Tile Rose #FFE1E8, Color/Tile Gold #FFEBCA, Color/Tile Mint #CCF5ED and Color/Tile Iris #E8E0FF for every icon tile. They are equal in Light and Dark. There is no blue tile: the four blue ones now use Tile Iris with the glyph #5943CA.
@@ -62,6 +62,8 @@ Use **Design System** in the same file. The library has 57 sets with 215 variant
 **After the review of stage 2, 29 December 2026:** The file has 756 frames: 50 new, 17 changed. The accessibility audit of the whole file found no issues in Light or Dark. All 6,662 prototype links have an existing target. The new and changed screens have no touch target smaller than 48 x 48. The title that opens the next state in the prototype is not a control of the app. A comparison of the document data shows changes on the affected screens, their component board, the positions and the links only. A real phone and a screen reader were not used. `figcraft/present-links.csv` leaves out 49 links from titles and arrows of older screens.
 
 **After stage 3, 29 December 2026:** The file has 842 frames: 86 new, 4 older ones changed. The accessibility audit of the whole file found no issues in Light or Dark. All 7,247 links in `figcraft/present-links.csv` have an existing target. Three drawings of stage 3 data choices and consent and eight drawings of budgets and refunds show the text at 200%. A real phone, an emulator and a screen reader were not used.
+
+**After the linked limits, 30 December 2026:** The file has 854 frames: 12 new in row 0.27. The accessibility audit of the whole file found no issues in Light or Dark. All 7,325 links have an existing target. Four of the new frames show the text at 200%.
 
 | Pair | Light | Dark |
 | --- | ---: | ---: |
@@ -482,11 +484,13 @@ The format of the recovery code agrees with the server design: 28 characters in 
 
 ### Stage 3: budgets, refunds and warnings in the app
 
-Ten rows got 86 frames on 29 December 2026 for the change `add-budgets`. See the [screen table, the exact texts and the decisions](figcraft/tahap-3/LAYAR-TAHAP-3.md). The same folder has the Light and Dark images.
+Ten rows got 86 frames on 29 December 2026 for the change `add-budgets`, and row 0.27 got 12 more on 30 December 2026. See the [screen table, the exact texts and the decisions](figcraft/tahap-3/LAYAR-TAHAP-3.md). The same folder has the Light and Dark images.
 
 | Row | Frames | Requirement |
 | --- | --- | --- |
 | 0.27 | 40 to 45C, 40Z, 41Z budget data that needs a choice | SINK-5, SINK-6 |
+| 0.27 | 40B, 41D to 41H, 41DZ, 41FZ limits of two categories in one choice | SINK-5, ANG-10 |
+| 0.27 | 44E, 44F, 44EZ, 44FZ two versions of one refund | SINK-5, SINK-6, ANG-8 |
 | 0.28 | 46 to 47A Beranda and Pengaturan without bills | UMUM-1, UMUM-3, SINK-8 |
 | 1.30 | 30 to 30F record a refund | ANG-8 |
 | 1.31 | 31 to 31G refunds in Transaksi | ANG-8, CAT-6 |
@@ -501,6 +505,8 @@ Ten rows got 86 frames on 29 December 2026 for the change `add-budgets`. See the
 - **Warning page (12D to 12F):** the app shows the warning only in the app. Say **Tidak ditampilkan** for a warning that did not show. The older 04C and 05 say **Tidak dikirim** and stay as they are.
 - **Moves (11J, 14G):** show one line for each move, with its amount and its source.
 - **Refund limit (33E to 33H):** a part cannot become smaller than its refund, and the user cannot delete it or change its category. Show the reason and do not save the change.
+- **Linked limits (41D to 41H):** ask one question for all categories that a move connects. Each option lists each category with its final amount, its phone and its time. The option in use is selected first, and the button names the selected option.
+- **Two versions of one refund (44E, 44F):** keep both versions until the user selects one. A change is not lost when the other phone deleted the refund.
 - **Consent (10, 10Z):** state that the server can see if the account uses budgets or refunds and the number of changes, but not the content.
 - **Words:** use **bulan** for the setting and a full month. Use **periode** for the date range on a page.
 

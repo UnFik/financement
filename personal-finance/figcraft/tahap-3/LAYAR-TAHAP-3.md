@@ -6,17 +6,17 @@ Masuk dan Keluar berisi nomor layar dari tautan ketuk, tanpa tautan di bilah sta
 
 ## Ringkasan
 
-86 layar baru dan 4 layar lama yang diubah. Koreksi pada hari yang sama menambah 33G, 33H, 11J, dan 14G, serta mengubah teks di 10, 10Z, 12E, 12F, dan 22A.
+98 layar baru dan 4 layar lama yang diubah. Koreksi pada hari yang sama menambah 33G, 33H, 11J, dan 14G, serta mengubah teks di 10, 10Z, 12E, 12F, dan 22A. Tambahan 30 Desember 2026: 12 layar untuk batas yang dipilih bersama dan dua versi dana kembali (40B, 41D sampai 41H, 44E, 44F, 41DZ, 41FZ, 44EZ, 44FZ).
 
 | Tugas | Isi | Layar |
 | --- | --- | --- |
 | 1.1 | Pengembalian dana | 1.30 sampai 1.33: 30 sampai 33H |
 | 1.2 | Peringatan di aplikasi | 2.10: 12 sampai 12G |
-| 1.3 | Data yang perlu dipilih | 0.27: 40 sampai 45C, 40Z, 41Z |
+| 1.3 | Data yang perlu dipilih | 0.27: 40 sampai 45C, 40Z, 41Z, dan tambahan 7.1: 40B, 41D sampai 41H, 44E, 44F |
 | 1.4 | Anggaran, Beranda, dan Pengaturan tanpa tagihan | 2.09: 11 sampai 11J. 0.28: 46 sampai 47A. Diubah: 22A di 1.09 |
 | 1.5 | Persetujuan dan judul "Awal bulan" | Diubah: 10 dan 10Z di F0, serta 06 di 0.03 |
 | 1.6 | Hapus batas | 2.11: 13 sampai 13C |
-| Semua | Teks 200% untuk layar yang padat | 2.12: 14 sampai 14G. 0.27: 40Z, 41Z |
+| Semua | Teks 200% untuk layar yang padat | 2.12: 14 sampai 14G. 0.27: 40Z, 41Z, 41DZ, 41FZ, 44EZ, 44FZ |
 
 ## Skenario "in work" dan teks pastinya
 
@@ -57,6 +57,11 @@ Ada 17 tanda "(text in work)" atau "(screen in work)" di specs. Semua kutipan di
 | 1.3 | Hapus lawan ubah batas | 41C | "Batas Hiburan Rp 1.000.000 diubah di HP ini dan dihapus di HP lain saat tanpa internet. Transaksi dan saldo tetap ada." |
 | 1.3 | Pindah batas lawan ubah batas | 42 | "Dua HP mengubah batas Hiburan saat tanpa internet. Hanya satu perubahan yang bisa dipakai." |
 | 1.3 | Dua pindah batas untuk kategori yang sama | 42A | "Kelebihan Rp 180.000 di Makan & Minum ditutup di dua HP saat tanpa internet. Cukup satu yang dipakai." |
+| 7.1 | budget-sync: A move uses two limits that are not shown | 41D, 41E, 41DZ | "Mana yang benar?", "Batas Hiburan dan Transportasi, 25 Nov – 24 Des, berbeda di dua HP. Keduanya dipilih bersama karena ada pindah batas.", "Jumlahnya sudah menghitung pindah batas. Sampai kamu memilih, semua HP memakai pilihan 1.", "Pakai pilihan 1", "Pakai pilihan 2" |
+| 7.1 | budget-sync: One selection for the categories of a move | 41F, 41FZ, sesudah memilih 41H | 41F: "berbeda di tiga HP", 41H: "Batas dipilih", "Hiburan dan Transportasi" |
+| 7.1 | Dua kategori bertanda sebelum dipilih | 41G | "Perlu dipilih" di kartu Transportasi dan Hiburan |
+| 7.1 | Satu dana kembali, dua jumlah | 44E, 44EZ | "Dana kembali untuk Sepatu, 21 Des. Sebelumnya Rp 100.000, lalu diubah di dua HP saat tanpa internet.", "Sampai kamu memilih, saldo dan anggaran memakai Rp 80.000.", "Pakai Rp 120.000 dari HP ini", "Pakai Rp 80.000 dari HP lain" |
+| 7.1 | Satu dana kembali, diubah dan dihapus | 44F, 44FZ | "Pertahankan dananya?", "Dana kembali Rp 100.000 untuk Tiket konser diubah di HP ini dan dihapus di HP lain saat tanpa internet. Belanjanya tetap ada.", "Rp 120.000 tidak akan hilang sebelum kamu memilih.", "Pertahankan Rp 120.000", "Hapus di semua HP" |
 | 1.3 | Dua tanggal awal bulan | 43, 45B, 45C | "Awal bulan diubah di dua HP saat tanpa internet. Tanggal transaksimu tidak berubah." |
 | 1.3 | Dana kembali lawan hapus belanja | 44B | "Sepatu dihapus di HP lain. HP ini mencatat Rp 40.000 kembali untuk belanja itu saat tanpa internet." |
 | 1.3 | Dana kembali lawan belanja yang lebih kecil | 44C, 44D | "Tiket konser diubah dari Rp 100.000 jadi Rp 50.000 di HP lain. HP ini mencatat Rp 80.000 kembali saat tanpa internet." |
@@ -68,7 +73,7 @@ Ada 17 tanda "(text in work)" atau "(screen in work)" di specs. Semua kutipan di
 | 1.6 | Hapus batas, konfirmasi, dan hasilnya | 13, 13A, 13B, 13C | "Batas untuk 25 Nov – 24 Des dihapus. Transaksi dan saldomu tetap ada." |
 | 1.6 | Batas di periode yang sudah lewat | 11H, 11I | "Periode ini sudah selesai, jadi batasnya tidak bisa diubah atau dihapus." |
 
-## 86 layar baru
+## 98 layar baru
 
 ### 0.27 Anggaran yang perlu dipilih
 
@@ -94,6 +99,18 @@ Ada 17 tanda "(text in work)" atau "(screen in work)" di specs. Semua kutipan di
 | 76876 | 45C / Awal bulan sesudah memilih | SINK-5, R-2.3 | 43 | 47 (0.28) |
 | 76921 | 40Z / Data perlu dipilih, teks 200% | SINK-5, AKSES-3 | 41Z | 47 (0.28), 12 (0.05), 41Z, 11A (0.05) |
 | 76943 | 41Z / Pilih batas, teks 200% | SINK-5, AKSES-3 | 40Z | 40Z, 45A |
+| 80907 | 40B / Batas yang terhubung dan dana kembali | SINK-5, SINK-6, ANG-8, ANG-10 | 41D, 41E, 41F, 44E, 44F, 41DZ, 41FZ, 44EZ, 44FZ | 47 (0.28), 41D, 44E, 44F |
+| 80948 | 41D / Batas dua kategori, dua pilihan | SINK-5, ANG-10 | 40B, 41E, 41G | 40B, 41E |
+| 81001 | 41E / Batas dua kategori, pilihan kedua | SINK-5, ANG-10 | 41D | 40B, 41D, 41H |
+| 81054 | 41F / Batas dua kategori, empat pilihan | SINK-5, ANG-10 | keadaan saja | 40B |
+| 81139 | 41G / Anggaran, dua kategori perlu dipilih | SINK-5, AKSES-1 | keadaan saja | 41D |
+| 81234 | 41H / Anggaran sesudah memilih dua kategori | SINK-5, ANG-10 | 41E | tidak ada |
+| 81328 | 44E / Dana kembali, dua jumlah | SINK-5, ANG-8 | 40B | 40B |
+| 81373 | 44F / Dana kembali diubah dan dihapus | SINK-6, ANG-8 | 40B | 40B |
+| 81417 | 41DZ / Batas dua kategori, teks 200% | SINK-5, AKSES-3 | keadaan saja | 40B |
+| 81466 | 41FZ / Empat pilihan, teks 200% | SINK-5, AKSES-3 | keadaan saja | 40B |
+| 81545 | 44EZ / Dana kembali, dua jumlah, teks 200% | SINK-5, AKSES-3 | keadaan saja | 40B |
+| 81571 | 44FZ / Dana kembali dihapus, teks 200% | SINK-6, AKSES-3 | keadaan saja | 40B |
 
 ### 0.28 Beranda dan Pengaturan tahap 3
 
@@ -102,7 +119,7 @@ Ada 17 tanda "(text in work)" atau "(screen in work)" di specs. Semua kutipan di
 | 76976 | 46 / Beranda, dua kategori perlu ditindak | UMUM-1, UMUM-3, ANG-11 | 12 (2.10), 12A (2.10), 12B (2.10), 12C (2.10), 14E (2.12) | 16 (1.07), 11 (2.09), 03 (2.01), 11 (1.05), 12 (1.05) |
 | 77068 | 46A / Beranda, tidak ada yang perlu ditindak | UMUM-1, UMUM-3 | keadaan saja | 16 (1.07), 11 (1.05), 12 (1.05) |
 | 77139 | 46B / Beranda, hanya dana kembali bulan ini | ANG-8, UMUM-1 | keadaan saja | 16 (1.07), 11 (1.05), 31A (1.31) |
-| 77205 | 47 / Pengaturan, sinkronisasi belum aktif | SINK-8, UMUM-3, TGL-5 | 40 (0.27), 40A (0.27), 45C (0.27), 40Z (0.27) | 03B (0.12), 06 (0.03), 28A (0.13), 22 (1.09) |
+| 77205 | 47 / Pengaturan, sinkronisasi belum aktif | SINK-8, UMUM-3, TGL-5 | 40 (0.27), 40A (0.27), 40B (0.27), 45C (0.27), 40Z (0.27) | 03B (0.12), 06 (0.03), 28A (0.13), 22 (1.09) |
 | 77281 | 47A / Pengaturan tanpa akun | UMUM-3, TGL-5 | keadaan saja | 03B (0.12), 06 (0.03), 28A (0.13), 22 (1.09) |
 
 ### 1.30 Catat pengembalian dana
@@ -243,7 +260,11 @@ Ada 17 tanda "(text in work)" atau "(screen in work)" di specs. Semua kutipan di
 | 11-teks-200-1 | 14, 14A, 14B, 14C |
 | 11-teks-200-2 | 14D, 14E, 14F, 14G |
 | 12-kategori-diarsipkan | 22A |
-| komponen-baru-terang | 15 komponen baru di Hening Library |
+| 13-batas-yang-terhubung-1 | 40B, 41D, 41E, 41F |
+| 13-batas-yang-terhubung-2 | 41G, 41H |
+| 13-batas-yang-terhubung-3 | 41DZ, 41FZ |
+| 14-dana-kembali-dua-versi | 44E, 44F, 44EZ, 44FZ |
+| komponen-baru-terang | 15 komponen dari 29 Desember. Dua set dari 30 Desember tidak ada di gambar ini |
 
 ## Keputusan untuk 8 perbedaan
 
@@ -257,6 +278,13 @@ Ada 17 tanda "(text in work)" atau "(screen in work)" di specs. Semua kutipan di
 | 6 | "Tidak muncul di anggaran" di halaman arsip kategori | Mengikuti specs. Teks 22A sudah diganti |
 | 7 | "2 catatan perlu dipilih" di layar lama 11B (0.05) | 40 memakai "2 data perlu dipilih". Layar lama tetap |
 | 8 | Tautan "Ubah batas" dari 11C dan 11E | Menuju 13 |
+
+## Aturan untuk pilihan beberapa batas
+
+- Komponen: "Sinkron/Pilihan beberapa batas" dan "Teks 200%/Pilihan beberapa batas". Setiap kategori adalah satu baris, jadi tiga kategori berarti tiga baris. Versi tiga kategori belum digambar.
+- Setiap baris memuat jumlah akhir, HP asal, dan jamnya. Dalam satu pilihan, HP dan jam setiap baris bisa berbeda.
+- Saat dibuka, pilihan yang sedang dipakai sudah terpilih. Tombol di bawah mengikuti pilihan itu. "HP lain" cukup jika hanya ada dua HP. Dengan tiga HP atau lebih, pakai nama HP.
+- Jumlah di pilihan 3 dan 4 pada 41F adalah contoh tampilan, bukan angka dari skenario.
 
 ## Belum diuji
 

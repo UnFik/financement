@@ -205,8 +205,8 @@ Lima puluh layar baru. Layar yang diubah dan pintu masuknya ada di `figcraft/tah
 - Usulan ikon aplikasi dan gambar pembuka, belum dipasang: `ikon/perbandingan-ikon.png`
 
 ## Tambahan 29 Desember 2026: tahap 3 Anggaran
-Delapan puluh enam layar baru. Gambar, pintu masuk, dan teks pasti setiap skenario ada di `figcraft/tahap-3/LAYAR-TAHAP-3.md`.
-- Anggaran yang perlu dipilih, baris 0.27 (SINK-5, ANG-8, SINK-6, ANG-10, ANG-9, ANG-12, R-2.3, TGL-5, AKSES-1, AKSES-3): 40 75920, 40A 76000, 41 76065, 41A 76108, 41B 76151, 41C 76196, 42 76239, 42A 76285, 43 76337, 44 76383, 44A 76422, 44B 76496, 44C 76535, 44D 76575, 45 76613, 45A 76704, 45B 76797, 45C 76876, 40Z 76921, 41Z 76943
+Sembilan puluh delapan layar baru, 12 di antaranya dari 30 Desember 2026. Gambar, pintu masuk, dan teks pasti setiap skenario ada di `figcraft/tahap-3/LAYAR-TAHAP-3.md`.
+- Anggaran yang perlu dipilih, baris 0.27 (SINK-5, ANG-8, SINK-6, ANG-10, ANG-9, ANG-12, R-2.3, TGL-5, AKSES-1, AKSES-3): 40 75920, 40A 76000, 41 76065, 41A 76108, 41B 76151, 41C 76196, 42 76239, 42A 76285, 43 76337, 44 76383, 44A 76422, 44B 76496, 44C 76535, 44D 76575, 45 76613, 45A 76704, 45B 76797, 45C 76876, 40Z 76921, 41Z 76943, 40B 80907, 41D 80948, 41E 81001, 41F 81054, 41G 81139, 41H 81234, 44E 81328, 44F 81373, 41DZ 81417, 41FZ 81466, 44EZ 81545, 44FZ 81571
 - Beranda dan Pengaturan tahap 3, baris 0.28 (UMUM-1, UMUM-3, ANG-11, ANG-8, SINK-8, TGL-5): 46 76976, 46A 77068, 46B 77139, 47 77205, 47A 77281
 - Catat pengembalian dana, baris 1.30 (ANG-8, CAT-5, CAT-13, TGL-1, CAT-7): 30 77360, 30A 77419, 30B 77457, 30C 77516, 30D 77554, 30E 77659, 30F 77736
 - Pengembalian dana di Transaksi, baris 1.31 (ANG-8, CAT-6, CAT-5): 31 77815, 31A 77876, 31B 77916, 31C 77954, 31D 78005, 31E 78037, 31F 78090, 31G 78158
