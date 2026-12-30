@@ -1,3 +1,4 @@
+import { readPaymentLink } from '@/data/bills/billRows';
 import { checkPaymentRestore } from '@/data/bills/paymentRules';
 import { todayOf, type DataContext } from '@/data/context';
 import type { Sql } from '@/data/database/types';
@@ -148,6 +149,8 @@ export function removeExpiredRecords(context: DataContext): Promise<void> {
     );
     for (const { id } of await findRemovable(sql, 'record', expired)) {
       await removeRefunds(sql, context, await readRefunds(sql, id));
+      const link = await readPaymentLink(sql, id);
+      if (link) await removeItem(sql, context, { type: 'payment', id: link.id });
       await removeItem(sql, context, { type: 'record', id });
     }
   });

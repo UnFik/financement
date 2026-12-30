@@ -68,7 +68,7 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 ## 4. Sync of the bills (Mobile Developer)
 
 - [x] 4.1 Add format 3 with fixed examples in `examples/format-3.json`. Do not change formats 1 and 2. Test: the examples of formats 1 and 2 give the same bytes, and a type in the wrong format gives `content_bad` (SINK-14, D-15)
-- [ ] 4.2 Put each write of section 3 in the queue in the same transaction, in the send order of decision 5. Test: a failed write leaves no row, a repeated send makes one item, and an update without a bill sends nothing (SINK-1, SINK-4)
+- [x] 4.2 Put each write of section 3 in the queue in the same transaction, in the send order of decision 5. Test: a failed write leaves no row, a repeated send makes one item, and an update without a bill sends nothing (SINK-1, SINK-4)
 - [ ] 4.3 Apply bills, due dates and payments from another phone. Test: a stop after each change never shows a payment without its record, and the random test of three phones with its controls gives equal phones (D-9, D-10)
 - [ ] 4.4 Add the two versions of a bill and the calculated questions. Test: each scenario of "Different changes of one bill ask the user" and "Two offline payments of one due date do not count two times", with one answer that ends the question on the two phones (SINK-5, SINK-6, D-11)
 - [ ] 4.5 Add regular records from another phone. Test: each scenario of "One period of a regular record is recorded once on two phones", in two time zones (R-1.1, D-12)

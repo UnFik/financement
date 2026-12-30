@@ -67,18 +67,27 @@ const isDeletedOrSmallerRefund = `type = 'refund' AND NOT EXISTS (
     ORDER BY changed_at, entry_id LIMIT 1
   ), 0))`;
 
+const typeOrder = [
+  'bill',
+  'due',
+  'payment',
+  'record',
+  'refund',
+  'start_day',
+  'limit',
+  'move',
+  'routine',
+  'routine_period',
+];
+
 const sendOrder = `CASE
   WHEN type = 'phone' THEN 0
   WHEN type = 'wallet' THEN 1
   WHEN type = 'category' THEN 2
   WHEN type = 'favorite' THEN 3
   WHEN ${isDeletedOrSmallerRefund} THEN 4
-  WHEN type = 'record' THEN 5
-  WHEN type = 'refund' THEN 6
-  WHEN type = 'start_day' THEN 7
-  WHEN type = 'limit' THEN 8
-  WHEN type = 'move' THEN 9
-  ELSE 10
+  ${typeOrder.map((type, index) => `WHEN type = '${type}' THEN ${index + 5}`).join('\n  ')}
+  ELSE ${typeOrder.length + 5}
 END`;
 
 export async function prepareQueue(context: SyncContext): Promise<number> {
