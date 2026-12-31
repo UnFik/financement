@@ -77,6 +77,16 @@ A reminder SHALL show "Pengingat tagihan" and "Ada tagihan yang akan jatuh tempo
 - **WHEN** the user taps the reminder and opens the phone
 - **THEN** "Tagihan" opens, and no bill is paid
 
+#### Scenario: Android stopped the app in the background
+- **GIVEN** the user opened the app and went to the home screen, and Android stopped the app to save memory
+- **WHEN** the user taps the reminder
+- **THEN** "Tagihan" opens and not Beranda, and no bill is paid
+
+#### Scenario: The app is open on a different page
+- **GIVEN** the app is open on "Anggaran"
+- **WHEN** the user taps the reminder
+- **THEN** "Tagihan" opens one time, and a later start of the app from its icon does not open "Tagihan" because of this tap
+
 ### Requirement: A closed due date gives no reminder
 When a due date is paid in full, skipped, changed or stopped, its old reminder SHALL NOT come. A payment or a skip that the user takes back SHALL give the reminder again if its time did not pass. A partly paid bill SHALL keep its reminder.
 

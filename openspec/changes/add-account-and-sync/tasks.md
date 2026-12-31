@@ -138,3 +138,5 @@ Keep the test page out of the product: use a separate entry file outside `mobile
 
 - [x] 13.1 Do not show "Semua sudah tersinkron" while the app reads the list of questions (QA-26, Mobile Developer 2). Test: "The list of questions is not ready"
 - [x] 13.2 phone test (emulator): open "Sinkronisasi" with one question (Quality Assurance)
+- [ ] 13.3 Open Beranda from "Ke Beranda" after the join of a new phone, also when the user started in "Pengaturan" (QA-28, Mobile Developer). Test: "Go to Beranda after the join"
+- [ ] 13.4 phone test (emulator): examine 13.3 on a new build (Quality Assurance)

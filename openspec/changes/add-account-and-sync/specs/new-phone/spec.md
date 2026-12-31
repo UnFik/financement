@@ -88,6 +88,11 @@ The user SHALL be able to open the records on a new phone with the recovery code
 - **WHEN** the user enters the code
 - **THEN** HP B tells that this step needs internet and does not tell that the code is wrong (text in work)
 
+#### Scenario: Go to Beranda after the join
+- **GIVEN** the user started the sign-in from "Pengaturan", and the page tells "Catatanmu sudah terbuka"
+- **WHEN** the user taps "Ke Beranda"
+- **THEN** Beranda opens, and the back button of Android does not return to the pages of the sign-in
+
 ### Requirement: The app asks before it joins two sets of records
 When the phone already has other records, the app SHALL show the number of records on the phone and in the account after the records of the account are open (SINK-7, SINK-16). The user SHALL select "Gabungkan" or "Batal". The app SHALL delete and send nothing before the selection. The rule for equal names is in the spec `sync`.
 

@@ -474,6 +474,11 @@ After the review of sections 5 to 8, the Tech Lead Manager added points 15 to 17
 16. A phone that did not ask for the permission is different from a phone where the user refused. The app remembers only that it asked. The state itself still comes from Android (`bill-reminders`).
 17. The rows of "Tagihan" are the same with and without the permission (`bill-reminders`).
 
+The phone test and the server tests of 31 December 2026 added these points:
+
+18. After a restore of the server, the version in use can change. It depends on the phone that connects first. In the test of 9.3, "Internet" is Rp 375.000 when HP A connects first and Rp 400.000 when HP B connects first. The payment that counts can also be a different one. This is the same rule as in `add-budgets` (part "After a repair or a restore of the server"). The two phones stay equal, each question stays open, and no data is lost.
+19. A tap on a reminder opened Beranda when Android had stopped the app in the background (QA-29). Android then makes the activity again with its old intent and gives the link to `onNewIntent`. React Native 0.88.2 ignores the link at this time, because its context is not ready (`ReactHostImpl.onNewIntent`), and the first link comes from the old intent. The app must keep the new intent as the intent of the activity. It must use one link one time only.
+
 ## Open Questions
 
 There is no open question that stops the work.

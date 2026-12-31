@@ -139,3 +139,11 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 
 - [ ] 12.1 Show "Hapus tambahan" and its texts for an addition (Mobile Developer 2). Test: "Remove the addition" with the page, the question and the result, also with 200% text (TAG-11, ANG-12)
 - [ ] 12.2 Divide "not asked" from "refused" on "Pengaturan", "Tagihan" and "Notifikasi" (Mobile Developer 2). Test: the three scenarios of "A phone that did not ask can ask from "Notifikasi"" (TAG-5, TAG-9)
+
+## 13. Corrections after the first phone test
+
+- [ ] 13.1 Open "Tagihan" from a reminder after Android stopped the app in the background (QA-29, Mobile Developer). Test: "Android stopped the app in the background" and "The app is open on a different page", on an emulator with the test build and `am kill` (TAG-9)
+- [ ] 13.2 Do not divide a word in the row "Pengingat" with 200% text (QA-30, Mobile Developer 2). Test: each text of the row stays complete at 360 dp, also in the other rows of the bill forms (AKSES-3)
+- [ ] 13.3 Keep all number keys above the buttons of Android in each amount panel (QA-31, Mobile Developer 2). Test: at 360 x 640 with three buttons, each panel shows the keys and its button without a scroll (AKSES-3)
+- [ ] 13.4 Make a tool outside the product that fills a test phone with 50 bills and three years of records (Mobile Developer). Test: the data passes the same checks as data from the app, and the release build does not contain the tool (AKSES-2)
+- [ ] 13.5 phone test (emulator): examine 12.1, 12.2 and 13.1 to 13.3 on a new build, and finish 11.6 and 11.7 (Quality Assurance)

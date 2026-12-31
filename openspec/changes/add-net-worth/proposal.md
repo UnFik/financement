@@ -111,7 +111,7 @@ The questions are in Indonesian because they are for the owner. The Tech Lead Ma
 
 ## Decisions for the Tech Lead Manager
 
-The sources have no complete answer, but the owner does not need to decide. The specs use each recommendation.
+The sources have no complete answer, but the owner does not need to decide. The Tech Lead Manager accepted each recommendation on 31 December 2026. The specs use them.
 
 | No. | Question | Recommendation | Spec |
 |---|---|---|---|
