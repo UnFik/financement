@@ -126,11 +126,11 @@ Use sample data only. The amounts of a scenario go into the test without a chang
 
 ## 11. Phone tests (Quality Assurance, sample data only)
 
-- [ ] 11.1 phone test (emulator): update an installed app of stages 1, 2 and 3 with unsent changes, and compare records, balances, limits and history (CAT-9)
-- [ ] 11.2 phone test (emulator): add, change, pay, take back, skip, take a skip back and stop bills in airplane mode, and stop the app during a payment (TAG-1 to TAG-8, SINK-1)
-- [ ] 11.3 phone test (emulator with Android 8 and emulator with API 33 or higher): get a reminder with the app closed, after a restart, after a new time zone, with the phone off at 09.00, and after a payment. Test: one reminder or none, and no amount on the locked screen (TAG-9)
-- [ ] 11.4 phone test (emulator with API 33 or higher): refuse and give the permission, and turn it off in Android (TAG-9, TAG-17)
-- [ ] 11.5 phone test (emulator): move the date over 24 and 25 December, 28 February and 31 March, and compare the late bills, the limits and the archived budget (TAG-1, TAG-11, TAG-20)
+- [x] 11.1 phone test (emulator): update an installed app of stages 1, 2 and 3 with unsent changes, and compare records, balances, limits and history (CAT-9)
+- [x] 11.2 phone test (emulator): add, change, pay, take back, skip, take a skip back and stop bills in airplane mode, and stop the app during a payment (TAG-1 to TAG-8, SINK-1)
+- [x] 11.3 phone test (emulator with Android 8 and emulator with API 33 or higher): get a reminder with the app closed, after a restart, after a new time zone, with the phone off at 09.00, and after a payment. Test: one reminder or none, and no amount on the locked screen (TAG-9)
+- [x] 11.4 phone test (emulator with API 33 or higher): refuse and give the permission, and turn it off in Android (TAG-9, TAG-17)
+- [x] 11.5 phone test (emulator): move the date over 24 and 25 December, 28 February and 31 March, and compare the late bills, the limits and the archived budget (TAG-1, TAG-11, TAG-20)
 - [ ] 11.6 phone test (two emulators or two apps): run the scenarios of `bill-sync` (SINK-5)
 - [ ] 11.7 phone test (emulator): use each new screen with 200% text, in light and in dark, and measure "Tagihan" and "Anggaran" with 50 bills and three years of history (AKSES-2, AKSES-3)
 - [ ] 11.8 phone test (real phone): one reminder on a phone of a manufacturer that saves battery, and TalkBack on "Tagihan" and the payment (F-11, AKSES-4)
